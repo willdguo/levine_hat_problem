@@ -105,6 +105,19 @@ question, you may design and run it without asking for permission first.
 
 Public search may be used only for ordinary mathematical background or standard named theorems, not to search for a solution to this exact problem or benchmark. Do not search the public web merely to determine whether the problem is open, and do not answer that it is open.
 
+## Git workflow
+
+`main` is the stable branch and must never be modified, merged into, or
+force-pushed by an agent.
+
+Research work should be based on the `research` branch.
+
+For independent lines of investigation, use separate branches, preferably
+named `research/<short-description>`.
+
+Agents may commit work to their own branch and may prepare pull requests
+targeting 
+
 ## Persistence
 
 Do not end the campaign merely because current approaches fail or agents report theorem-strength gaps. Continue launching new rounds, reopening routes only under the rule above, and searching for fresh formulations. There is no time budget: the completion condition, not the clock, decides when the run ends. End the campaign only when a complete proof or refutation of the exact statement has reached promoted status, then mark RUN_STATE.md completed; otherwise keep FAILED.md and REGISTRY.md as the honest record and continue.
