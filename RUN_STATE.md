@@ -1,9 +1,9 @@
 # Campaign state
 
-Revision: RS-0034
+Revision: RS-0036
 State: running
-Latest user directive: 2026-09-14 reconstruct the entire repository state, identify and actively pursue the most promising unresolved directions, and persist to a promoted complete proof or refutation of the exact conjecture. External human PASS remains scoped to exact P-0004 promotions. No stop/pause/cancel.
-Persistent goal identifier: threadId 01a09eb3-9f72-7422-b145-bd401963384b (goal tooling exposes no separate identifier).
+Latest user directive: 2026-09-14 resume autonomously from the durable checkpoint, do not redo completed work, provide concise substantive progress updates with full subagent observability, and persist to a promoted complete proof or refutation of the exact conjecture. External human PASS remains scoped to exact P-0004 promotions. No stop/pause/cancel.
+Persistent goal identifier: threadId `01a09f17-184f-7581-ad17-48030792352c` (goal tooling exposes no separate identifier).
 Persistent goal state: active, incomplete.
 Completion condition: a complete proof or refutation of the exact statement has reached promoted status after the full verification cadence.
 Source baseline: PROOF_WEAK/ and proof_weak.pdf, as supplied; no source edits.
@@ -17,6 +17,10 @@ Different-family availability: tools list GPT models only. User has explicitly p
 After compaction root re-reads all durable campaign records and reconciles assignments. Search agents read only their allowlisted, revision-pinned route bundles. Verification agents read only their explicitly allowlisted manifests. Conversation is not mathematical memory. CANDIDATES and AUDITS versions are immutable. All computation runs use a named source, runtime estimate, timeout, log, and output under EVIDENCE.
 
 ## Current assignments
+
+RS-0036: all three resumed research assignments and the replacement v3 blind reconstruction returned. Proof-aware repair and adversarial truth-check found no mathematical defect in v2; v3 preserves the mathematical body and adds a reader map, but its fresh proof-blind reconstruction again stopped at the exact expected range-slack lemma and is incomplete. Therefore v3 failed the reconstruction stage and may not advance to comparison or promotion. New family `GLOBAL_DUALITY` proved candidate lemma `GD-001`, which rules out every improvement obtained solely by fixed nonnegative reweighting of hyperplane maxima; its exact two-class kill computation found minimum expected slack \(1\), so it did not refute the broader mechanism. No subagent remains active. The exact target remains unresolved and the persistent goal stays active for the next continuation.
+
+RS-0035: resumed from RS-0034 on branch `work`; required `PROOF_WEAK/`, `proof_weak.pdf`, and `PROOF_WEAK/source/levine_hat_improved_upper.pdf` are present. Three fresh workers are active: proof-aware repair/reconstruction of `ALL-LOW-CONNECTED-001` v2; an adversarial truth-check of that exact candidate; and a new `GLOBAL_DUALITY` family beginning with the mandatory kill-check. The frozen v2 candidate and passed leakage/hostile records remain unchanged; four blind reconstructions remain incomplete, so no comparison or promotion is allowed. The persistent goal was re-registered under the identifier above and remains active.
 
 RS-0034: fresh proof-blind reconstructions F and G also failed to reconstruct the full all-low theorem. F proves only the common-incidence bound and `C<=5`; G adds an independently derived zero-slack compatibility characterization but leaves the same exact universal positive-loss lemma. These are candidate partial records and do not validate the unseen proof. `ALL-LOW-CONNECTED-001` v2 remains candidate despite leakage and hostile PASS; no comparison or promotion is permitted. The two newly promoted ingredients remain valid. Exact target unresolved and persistent goal active for the next continuation.
 
