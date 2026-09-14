@@ -1,0 +1,7 @@
+All 16 input byte bindings matched.
+All 16,384 reconstruction row scores and all 210 restricted tokens matched the recurrence.
+All 1,024 maxima and 16 sums matched in each of three complete tables.
+All fixed endpoint, frequency, surviving-class, sharpness and rational claims matched.
+Local sums: 320, 316, 322, 322, 322, 320, 322, 316, 320, 316, 322, 320, 320, 322, 320
+Global maximum sum: 670
+No candidate or reconstruction program was imported or executed.

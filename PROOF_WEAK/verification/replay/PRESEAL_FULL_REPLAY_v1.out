@@ -1,0 +1,16 @@
+BEGIN replay_sle14.sh
+P-SLE14-001 full replay: expected under 300 s; internal timeout 900 s; integer-only output.
+P-SLE14-001 full_replay=PASS
+END replay_sle14.sh exit_code=0 wall_seconds=5
+BEGIN replay_selected_one.sh
+P-SELECTED-ONE-001 full replay: three exact C++20 checks; conservative internal-timeout sum 1800 s; declared planning memory 2 GiB.
+P-SELECTED-ONE-001 full_replay=PASS
+END replay_selected_one.sh exit_code=0 wall_seconds=113
+BEGIN replay_zsc_fp.sh
+P-ZSC-FP-001 full replay: historical compile+census+frontier was under 13 s; internal census timeout 1800 s; declared planning memory 2 GiB.
+/var/folders/2c/8kf0vwr15x127jqd7bwmhqq40000gn/T//proof-weak-zsc-fp.7shqWw/evidence/source/kill_union_census_v3.cpp:770:13: warning: unused function 'uint128_string' [-Wunused-function]
+  770 | std::string uint128_string(u128 value) {
+      |             ^~~~~~~~~~~~~~
+1 warning generated.
+P-ZSC-FP-001 full_replay=PASS
+END replay_zsc_fp.sh exit_code=0 wall_seconds=13

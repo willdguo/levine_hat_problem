@@ -1,0 +1,9 @@
+# HYPERPLANE_RECURSION independent W1 v1
+
+Fresh isolated context, zero prior independent credits. Root novelty check: no close prior route beyond the conditional-coset family already recorded; this is a distinct first search following its preparatory kill. Baseline pinned before this wave: S-0001, route-filtered AC-0001/F-0001/P-0001. No later live-family content is included.
+
+Exact allowlist: STATEMENT.md; this brief; ROUTES/HYPERPLANE_RECURSION/BASELINE_AUDIT_AC0001.md, BASELINE_FAILED_F0001.md, BASELINE_PROVED_P0001.md, KILL_DELIVERABLE_v1.md; personally created W1 artifacts. No other live route, registry, root state, CANDIDATES, AUDITS, source/archive or conversation. No children. Every kill result is self-audited only, not a promoted premise; independently prove anything used.
+
+Task: analyze the two-peak coset family specified at the end of KILL_DELIVERABLE_v1.md, retaining arbitrary endpoint identifications and all shared H classes. Prove or refute the proposed unconditional E Delta<=13/4, or derive an exact substitute that is useful for the global target. Do not revive pointwise conditional caps or assume the nonlinear fold has an ordinary projection law. Classify the endpoint-pair sharing patterns and couple both peaks with F's actual values and maximum. A special-family result is not campaign completion; state exactly the remaining unrestricted gap and a decisive next test.
+
+Require a complete proved lemma, explicit construction/counterexample to a named assertion, or exact obstruction with decisive next test. Save an immediate input manifest, early working argument, and immutable SEARCH_DELIVERABLE_W1_v1.md. Status labels exactly candidate/self-audited as earned. Proof work first. No mathematical computation unless you first provide a named source, proved count/runtime estimate, timeout, log/output paths under EVIDENCE/HYPERPLANE_RECURSION and receive root advance registration. Never inline stdin. No public solution search.

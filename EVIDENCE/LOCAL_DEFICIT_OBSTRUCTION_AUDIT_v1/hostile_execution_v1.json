@@ -1,0 +1,17 @@
+{
+  "source": "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/LOCAL_DEFICIT_OBSTRUCTION_AUDIT_v1/hostile_exact_v1.py",
+  "source_sha256": "81496baf634ac9f807ae7295fbcf0c451523c0d66fb56424e367857220ce601f",
+  "runner_sha256": "a080d9125bc0931d849c85659e75cfefba8686ff07256cb965b9a4563fc235ea",
+  "started_utc": "2026-09-11T23:13:00.260464+00:00",
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+    "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/LOCAL_DEFICIT_OBSTRUCTION_AUDIT_v1/hostile_exact_v1.py"
+  ],
+  "timeout_seconds": 60,
+  "log": "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/LOCAL_DEFICIT_OBSTRUCTION_AUDIT_v1/hostile_run_v1.log",
+  "return_code": 0,
+  "timed_out": false,
+  "elapsed_seconds": 0.24291554186493158,
+  "ended_utc": "2026-09-11T23:13:00.503203+00:00",
+  "log_sha256": "0dbdfbe900df09dd2d1459b995bacae6d4c73d7fdc53f7243c8f72dffe51890b"
+}

@@ -1,0 +1,14 @@
+source=singletons_w2_v1.cpp
+partition=c(a,b)=2*(a-1)+b, a=1..15, b=0..1
+rank3_leaves=2187
+rank3_weights=16384
+rank3_max_numerator=45760
+rank4_leaves=14348907
+rank4_weights=1073741824
+rank4_max_numerator=5340499456
+A3_each=2507/512
+A4=41887943/4194304
+E_Delta=14844559/4194304
+E_Delta_below_21_over_32=0
+D=1035/512
+elapsed_seconds=0.151579

@@ -1,0 +1,3 @@
+# MANY_CLASSES kill synthesis v1
+
+Root read KILL_DELIVERABLE_v1.md in full. Exact proposed C>=10 theorem remains unresolved; no target counterexample. The self-audited C2->C3 split example raises A4 by1/8 with both partitions none-sharp, refuting universal split-decrease but not existential compression. The C10 graph example correctly distinguishes class count from graphic rank and makes no score/sharpness claim. This is a bounded preparatory check, zero independent credits, and no route closure. Constructive independent W1 and same-context adversarial continuation now proceed with isolated same-family bundles.

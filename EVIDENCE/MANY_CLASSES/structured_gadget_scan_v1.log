@@ -1,0 +1,12 @@
+Named runner: run_structured_gadget_scan_v1.py
+source SHA-256: 73051378b0b675f68a65403e119d51e59b06986b42999f652460f30efcbf5c7d
+kernel SHA-256: 0a122e158bd1fc6b0940b423baaf4ea727d9defd6808f0e0f311c007164ad9ea
+runner SHA-256: a08217f0617e2a97ec5e9dc9a100c30b11b9661ade41aca6b0779d60fccf94f8
+plan SHA-256: aeb1ffbc9b8885cda80e6c5d276d5be9bb9d30a086afdd71faf26ca760889370
+Compile timeout 60 s; executable timeout 180 s; internal scan limit 120 s.
+Derived exact checks passed: pi10, all 37 merges, pi11, 30 local restrictions.
+New G check passed: 10603/1024, all 36 exact merge drops, all 15 nonsharp restrictions.
+Structured scan: 1586/1586 distinct partitions processed; none-sharp 1586; strict-loss witnesses 0; complete yes.
+Best admissible record 26: 10603/1024; minimum merge drop -11/1024.
+Runner completed successfully.
+Final status completed; elapsed 1.526 s.

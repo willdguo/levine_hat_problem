@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+    "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/LOCAL_STRUCTURE/W4_high_cycle_orbits_v1.py"
+  ],
+  "elapsed_seconds": 0.1890128750819713,
+  "log_sha256": "362b4087863b4954624b3ba5abd6dc88217a849a2261d56b2d3d093627647a9a",
+  "members_sha256": "f5aae3d6c48a80d464a4d633086b56e24b69e3fbaa8c75cbae3029d584db23ff",
+  "orbit_count": 6,
+  "runner_sha256": "24660adc5f9f1531fa0d4ff919dbe9b127006ef2b42ccae70ff7bec6ed3b98f7",
+  "source_sha256": "caaf24f5617cea618eb5107411eb284fe650b4d8020d7db7174cf9f5d59b34c3",
+  "status": "complete",
+  "summary_sha256": "d41025ed38c84855009bea3e201583fc58d674ad472775ff107b9df82dcdb551",
+  "timeout_seconds": 120
+}

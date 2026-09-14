@@ -1,0 +1,28 @@
+{
+  "review": "LEAKAGE_v1",
+  "candidate_version": "ALL_LOW_CONNECTED_v1",
+  "scope": "Leakage review only; no mathematical audit, execution, reconstruction, or promotion.",
+  "inputs": [
+    {
+      "path": "STATEMENT.md",
+      "sha256": "e97fa105989167164add9cc09f0db99616a5e97641e970aeb3ccd447485e3020",
+      "bytes": 6546
+    },
+    {
+      "path": "CANDIDATES/ALL_LOW_CONNECTED_v1/CANDIDATE_PROOF.md",
+      "sha256": "9432d2ebfe3e23ba5eb1c68700213879dfd4ba25a78815a52b772ef01550a700",
+      "bytes": 39241
+    },
+    {
+      "path": "CANDIDATES/ALL_LOW_CONNECTED_v1/CLAIM_CONTRACT.md",
+      "sha256": "80437614d529adbd011c31711cbad23b741e4565227fffdef0fe40a37775b094",
+      "bytes": 3098
+    },
+    {
+      "path": "CANDIDATES/ALL_LOW_CONNECTED_v1/RECONSTRUCTION_BRIEF.md",
+      "sha256": "6e3186c722ba578bc26e77681c7268d8eed1f7401632852d750015080c3b0094",
+      "bytes": 377
+    }
+  ],
+  "other_inputs_read": []
+}

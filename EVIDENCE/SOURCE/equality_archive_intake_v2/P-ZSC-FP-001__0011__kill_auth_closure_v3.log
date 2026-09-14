@@ -1,0 +1,5 @@
+mode=AUTH-CLOSURE-V3
+status=PASS
+stdin=DEVNULL
+elapsed_seconds=0.744170
+command=python3 EVIDENCE/R-ZEROSHARP-COMP/kill_check_v3.py auth

@@ -1,0 +1,4 @@
+EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v2.cpp:302:15: error: 'auto' deduced as 'std::uint64_t' (aka 'unsigned long long') in declaration of 'bn' and deduced as 'Counts19' (aka 'array<unsigned __int128, 23>') in declaration of 'bs'
+  302 |         const auto bn=budget.nodes,bsn=budget.safe_nodes,bs=budget.safe,bu=budget.unsafe;
+      |               ^       ~~~~~~~~~~~~                          ~~~~~~~~~~~
+1 error generated.

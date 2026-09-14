@@ -1,0 +1,36 @@
+{
+  "artifact": "LOCAL_DEFICIT_OBSTRUCTION_v1 leakage input manifest",
+  "reviewer_task": "/root/leak_local_deficit_v1",
+  "created_utc": "2026-09-11T23:07:05.175905+00:00",
+  "review_output": "AUDITS/LOCAL_DEFICIT_OBSTRUCTION_v1/LEAKAGE_v1.md",
+  "review_type": "leakage only; no mathematical audit or promotion",
+  "verdict": "PASS",
+  "inputs": [
+    {
+      "path": "STATEMENT.md",
+      "sha256": "e97fa105989167164add9cc09f0db99616a5e97641e970aeb3ccd447485e3020"
+    },
+    {
+      "path": "CANDIDATES/LOCAL_DEFICIT_OBSTRUCTION_v1/CANDIDATE_PROOF_v1.md",
+      "sha256": "a087181773faf62559d34dd5baa4e745b4098ce74a82ca38a89fc3b3eea5f4fa"
+    },
+    {
+      "path": "CANDIDATES/LOCAL_DEFICIT_OBSTRUCTION_v1/CLAIM_CONTRACT_v1.md",
+      "sha256": "4362161e81bedcfad6da1d79db8d514be982bdca7adcec4eaf3440afc4dbf30f"
+    },
+    {
+      "path": "CANDIDATES/LOCAL_DEFICIT_OBSTRUCTION_v1/PREAUDIT_BRIEF_v1.md",
+      "sha256": "c912ba2448b7a1099b54d50e68d9977d0427c3382ddb3e3358b74054bec75deb"
+    }
+  ],
+  "access_attestation": {
+    "allowed_inputs_only": true,
+    "other_candidate_evidence_audit_route_root_records_read": false,
+    "referenced_files_followed": false,
+    "children_spawned": false,
+    "web_used": false,
+    "mathematical_execution_performed": false,
+    "frozen_inputs_modified": false
+  },
+  "report_sha256": "8f776bc38d4de04abab9be04023ea96f22abf31444505f751865eb5e3733b8be"
+}

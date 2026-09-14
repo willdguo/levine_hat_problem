@@ -1,0 +1,15 @@
+{
+  "elapsed_seconds": 0.03813695884309709,
+  "global_denominator": 64,
+  "global_numerator": 670,
+  "hard_deadline_seconds": 60,
+  "literal_global_assignments": 64,
+  "literal_local_assignments": 960,
+  "log_sha256": "cda52f5c28409f35bd37f54de6e91ed835036c19d4336cc5adde3d9c0e7126cc",
+  "output_sha256": "d499e75c6d19bf6ec5bc07ff17241d5d61900f68f958334cfbedb6c21ca70a65",
+  "plan_sha256": "63f42568c13eda177626e37ad9822bf44167ef7c2fc7571af49e5de45a809a64",
+  "row_evaluations": 16384,
+  "source_sha256": "6f20562cf8abc7772577fd70c28482211496347319aa299c2901f9b95f4bdced",
+  "status": "complete",
+  "table_sha256": "f2f0c880cb414fdff82899c8baec3a5661b81e0dded9e3adfd96fb384b79e93c"
+}

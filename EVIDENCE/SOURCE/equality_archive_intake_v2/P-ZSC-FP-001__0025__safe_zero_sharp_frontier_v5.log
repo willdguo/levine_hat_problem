@@ -1,0 +1,7 @@
+mode=EMIT-SAFE-FRONTIER-V5
+status=PASS
+stdin=DEVNULL
+network=not_used
+command=python3 EVIDENCE/R-ZEROSHARP-COMP/emit_safe_frontier_v5.py
+elapsed_seconds=0.589462
+cpu_seconds=0.580439

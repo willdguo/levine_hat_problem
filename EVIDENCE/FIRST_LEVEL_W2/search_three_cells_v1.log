@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/FIRST_LEVEL_W2/search_three_cells_v1.py", line 10, in <module>
+    from scipy.optimize import linprog
+ModuleNotFoundError: No module named 'scipy'
+
+RUNNER_EXIT_CODE=1

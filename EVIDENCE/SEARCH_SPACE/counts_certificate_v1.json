@@ -1,0 +1,14 @@
+{
+  "source_sha256": "b068e092efcd9188be909c9d46ec922e671f53358aa3b10ed3346f1e1269518b",
+  "plan_sha256": "1ec74a88bd089b7d05fa1e78de000fd2ebd4be2ba04ff32fa0e51587305ed140",
+  "runner_sha256": "0c184061eef6cf9b809dea205ad28282fdfd6debddab9a8f1110a849634c30b2",
+  "timeout_seconds": 30,
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+    "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/SEARCH_SPACE/counts_v1.py"
+  ],
+  "status": "complete",
+  "output_sha256": "e7c381fd5a184200a45ac50867e6f8d77fafaae6c3d3f683e535429842bcff0e",
+  "elapsed_seconds": 0.0370446250308305,
+  "log_sha256": "33e3f1195134e5cac2714bbadee23cb0c3ef8214bf466a9a08d43e813c5c01ff"
+}

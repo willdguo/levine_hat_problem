@@ -1,0 +1,960 @@
+[
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "archive_bytes": 4751360,
+    "archive_sha256": "b7eb5521ddf3df2949d354c156a6f4234e886237d25d5d1e06e8c061d3971487"
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "AUDIT_CHECKLIST.md",
+    "bytes": 60817,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave12_pair_skeleton_census_v1.cpp",
+    "bytes": 21194,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave15_partial_loss_frontier_v1.cpp",
+    "bytes": 8797,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave18_evidence_sha256_manifest_v1.out",
+    "bytes": 9413,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave18_exactly_one_next_test_v1.md",
+    "bytes": 3703,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave18_final_hashes_v1.out",
+    "bytes": 1942,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave18_proper_counts_v1.cpp",
+    "bytes": 6186,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave18_recursive_hash_check_v1.out",
+    "bytes": 3373045,
+    "type": "b'0'",
+    "content_read": false,
+    "exclusion_reason": "metadata only: exceeds 2,000,000-byte per-member text cap"
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave18_uniform_cover_outer_v1.cpp",
+    "bytes": 16909,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave18_uniform_cover_v2.cpp",
+    "bytes": 15120,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_auth_block_check_v1.log",
+    "bytes": 93,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_auth_block_check_v1.out",
+    "bytes": 223,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_auth_block_check_v1.pl",
+    "bytes": 2443,
+    "type": "b'0'",
+    "content_read": false
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_auth_block_check_v1.run.log",
+    "bytes": 39,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_auth_block_check_v1.run.out",
+    "bytes": 146,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_build_amendment_v2.md",
+    "bytes": 984,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_build_amendment_v3.md",
+    "bytes": 837,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_plan_v1.md",
+    "bytes": 2419,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v1.build.log",
+    "bytes": 2665,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v1.build.out",
+    "bytes": 0,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v1.cert",
+    "bytes": 458,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v1.cpp",
+    "bytes": 5936,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v1.log",
+    "bytes": 230,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v1.out",
+    "bytes": 1028,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v2.build.log",
+    "bytes": 3729,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v2.build.out",
+    "bytes": 0,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v2.cpp",
+    "bytes": 497,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v3.bin",
+    "bytes": 149640,
+    "type": "b'0'",
+    "content_read": false
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v3.build.log",
+    "bytes": 0,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v3.build.out",
+    "bytes": 0,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v3.cpp",
+    "bytes": 5950,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v3.run.log",
+    "bytes": 0,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v3.run.out",
+    "bytes": 0,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_evidence_sha256_manifest_v3.out",
+    "bytes": 12776,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_final_hashes_v3.out",
+    "bytes": 1454,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_hash_inventory_amendment_v2.md",
+    "bytes": 715,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_hash_inventory_amendment_v3.md",
+    "bytes": 512,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_hash_inventory_plan_v1.md",
+    "bytes": 869,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_hash_inventory_v1.pl",
+    "bytes": 7105,
+    "type": "b'0'",
+    "content_read": false
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_hash_inventory_v1.run.log",
+    "bytes": 136,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_hash_inventory_v1.run.out",
+    "bytes": 89,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_hash_inventory_v2.pl",
+    "bytes": 1678,
+    "type": "b'0'",
+    "content_read": false
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_hash_inventory_v2.run.log",
+    "bytes": 147,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_hash_inventory_v2.run.out",
+    "bytes": 89,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_hash_inventory_v3.log",
+    "bytes": 77,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_hash_inventory_v3.pl",
+    "bytes": 2335,
+    "type": "b'0'",
+    "content_read": false
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_hash_inventory_v3.run.log",
+    "bytes": 39,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_hash_inventory_v3.run.out",
+    "bytes": 142,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_plan_v1.md",
+    "bytes": 2359,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_run_amendment_v2.md",
+    "bytes": 961,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_v1.bin",
+    "bytes": 187832,
+    "type": "b'0'",
+    "content_read": false
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_v1.build.log",
+    "bytes": 0,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_v1.build.out",
+    "bytes": 0,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_v1.cpp",
+    "bytes": 14582,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_v1.run.log",
+    "bytes": 0,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_v1.run.out",
+    "bytes": 0,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_v2.bin",
+    "bytes": 187800,
+    "type": "b'0'",
+    "content_read": false
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_v2.build.log",
+    "bytes": 0,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_v2.build.out",
+    "bytes": 0,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_v2.cert",
+    "bytes": 774,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_v2.log",
+    "bytes": 352,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_v2.out",
+    "bytes": 558,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_v2.run.log",
+    "bytes": 0,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_v2.run.out",
+    "bytes": 0,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_v2_filter.pl",
+    "bytes": 404,
+    "type": "b'0'",
+    "content_read": false
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_recursive_hash_recheck_v1.log",
+    "bytes": 86,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_recursive_hash_recheck_v1.out",
+    "bytes": 198,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_recursive_hash_recheck_v1.pl",
+    "bytes": 1900,
+    "type": "b'0'",
+    "content_read": false
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_recursive_hash_recheck_v1.run.log",
+    "bytes": 30,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_recursive_hash_recheck_v1.run.out",
+    "bytes": 97,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_build_amendment_v3.md",
+    "bytes": 1118,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_plan_v1.md",
+    "bytes": 2476,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_run_amendment_v2.md",
+    "bytes": 951,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v1.bin",
+    "bytes": 203840,
+    "type": "b'0'",
+    "content_read": false
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v1.build.log",
+    "bytes": 0,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v1.build.out",
+    "bytes": 0,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v1.cpp",
+    "bytes": 14885,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v1.per_skeleton.cert",
+    "bytes": 1,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v1.run.log",
+    "bytes": 0,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v1.run.out",
+    "bytes": 0,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v2.build.log",
+    "bytes": 436,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v2.build.out",
+    "bytes": 0,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v2.cpp",
+    "bytes": 16501,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v3.bin",
+    "bytes": 185760,
+    "type": "b'0'",
+    "content_read": false
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v3.build.log",
+    "bytes": 0,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v3.build.out",
+    "bytes": 0,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v3.cert",
+    "bytes": 715,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v3.log",
+    "bytes": 377,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v3.out",
+    "bytes": 2458,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v3.per_skeleton.cert",
+    "bytes": 2824,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v3.run.log",
+    "bytes": 0,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v3.run.out",
+    "bytes": 0,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v3.witness",
+    "bytes": 32,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v3_filter.pl",
+    "bytes": 652,
+    "type": "b'0'",
+    "content_read": false
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave5_seven_sharp_skeleton_v1.cpp",
+    "bytes": 17870,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave5_seven_sharp_skeleton_v2.cpp",
+    "bytes": 14354,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave6_five_sharp_skeleton_v1.cpp",
+    "bytes": 11047,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave6_six_sharp_skeleton_v1.cpp",
+    "bytes": 11081,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "EVIDENCE/R-WALSH-MAX/wave7_four_sharp_skeleton_v1.cpp",
+    "bytes": 14260,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "ROUTES/R-WALSH-MAX/baseline_audit_view_AC-0001.md",
+    "bytes": 1429,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "ROUTES/R-WALSH-MAX/baseline_failed_view_F-0001.md",
+    "bytes": 101,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "ROUTES/R-WALSH-MAX/baseline_proved_view_P-0001.md",
+    "bytes": 93,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "ROUTES/R-WALSH-MAX/input_manifest_wave18_v1.md",
+    "bytes": 2239,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "ROUTES/R-WALSH-MAX/input_manifest_wave19_v1.md",
+    "bytes": 2524,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "ROUTES/R-WALSH-MAX/search_brief_wave18_v1.md",
+    "bytes": 3906,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "ROUTES/R-WALSH-MAX/search_brief_wave19_v1.md",
+    "bytes": 4091,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "ROUTES/R-WALSH-MAX/wave18_deliverable_v1.md",
+    "bytes": 12276,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "ROUTES/R-WALSH-MAX/wave19_deliverable_v1.md",
+    "bytes": 12293,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "member": "STATEMENT.md",
+    "bytes": 3721,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "archive_bytes": 5068800,
+    "archive_sha256": "398fc130c784fb9be822184ceef2bf77c61545cf1d7c5e5ef8c8138fbd0c2c63"
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "plans/kill_runtime_plan_v3.md",
+    "bytes": 7480,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "plans/kill_runtime_plan_v3_amendment1.md",
+    "bytes": 1128,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "plans/kill_reconciliation_runtime_plan_v4.md",
+    "bytes": 3361,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "plans/safe_frontier_runtime_plan_v5.md",
+    "bytes": 1783,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "inputs/direct_wave4_s15_g7_core_interface_v5.txt",
+    "bytes": 2059975,
+    "type": "b'0'",
+    "content_read": false,
+    "exclusion_reason": "metadata only: exceeds 2,000,000-byte per-member text cap"
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "source/kill_check_v3.py",
+    "bytes": 23943,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "source/kill_union_census_v3.cpp",
+    "bytes": 52895,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "source/kill_reconcile_v4.py",
+    "bytes": 22991,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "source/emit_safe_frontier_v5.py",
+    "bytes": 8808,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "process/kill_auth_closure_v3.out",
+    "bytes": 5330,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "process/kill_auth_closure_v3.cert",
+    "bytes": 384,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "process/kill_auth_closure_v3.log",
+    "bytes": 136,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "process/kill_union_compile_v3.out",
+    "bytes": 271,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "process/kill_union_compile_v3.log",
+    "bytes": 593,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "results/kill_union_census_v3.out",
+    "bytes": 912,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "results/kill_union_census_v3.cert",
+    "bytes": 338382,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "results/kill_union_census_v3.log",
+    "bytes": 1227,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "results/kill_augmented_additions_v3.txt",
+    "bytes": 335714,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "preserved_failures/kill_reconciliation_v3.out",
+    "bytes": 84,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "preserved_failures/kill_reconciliation_v3.log",
+    "bytes": 196,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "reconciliation/kill_reconciliation_v4.out",
+    "bytes": 1356,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "reconciliation/kill_reconciliation_v4.cert",
+    "bytes": 542,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "reconciliation/kill_reconciliation_v4.log",
+    "bytes": 187,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "frontier/safe_zero_sharp_frontier_v5.txt",
+    "bytes": 2169344,
+    "type": "b'0'",
+    "content_read": false,
+    "exclusion_reason": "metadata only: exceeds 2,000,000-byte per-member text cap"
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "frontier/safe_zero_sharp_frontier_v5.cert",
+    "bytes": 642,
+    "type": "b'0'",
+    "content_read": true
+  },
+  {
+    "archive": "PROOF_WEAK/propositions/P-ZSC-FP-001/EVIDENCE_ARCHIVE_v3.tar",
+    "member": "frontier/safe_zero_sharp_frontier_v5.log",
+    "bytes": 183,
+    "type": "b'0'",
+    "content_read": true
+  }
+]

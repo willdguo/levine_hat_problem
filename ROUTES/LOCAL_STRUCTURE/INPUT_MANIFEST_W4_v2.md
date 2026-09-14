@@ -1,0 +1,13 @@
+# LOCAL_STRUCTURE W4 final input manifest — v2
+
+Status: self-audited administrative record. Matured W4 continuation; no new independent credit.
+
+The first and sole initial input was SEARCH_BRIEF_W4_v1.md. A combined read then requested only STATEMENT.md, SEARCH_DELIVERABLE_W1R2_v2.md, SEARCH_DELIVERABLE_W2_v2.md, SEARCH_DELIVERABLE_W3_v1.md, WORKING_W3_v3.md, and ROUTES/SHARED_PROMOTED_P0003.md. The combined output was truncated. Full follow-up reads inspected SEARCH_DELIVERABLE_W3_v1.md and SEARCH_DELIVERABLE_W2_v2.md. The statement, the visible W1R2 material, WORKING_W3_v3.md, and the frozen promoted snapshot were visible in the combined output. No unviewed truncated material is represented as having been read.
+
+Additional inputs were the worker's own W4 drafts, named source/runner/plan files, completed output summaries and logs, selected literal witness records, and the full orbit summary. The full 1001-record classifier witness payload and 13440-member orbit payload were generated and processed by the registered tools but were not manually inspected line by line. Both payloads are digest-bound.
+
+Root supplied administrative registration acknowledgements before each named runner was started. The root's operational review is not an independent mathematical audit. The first registered attempt failed during compilation; no mathematical executable ran. The compiler-corrected retry and the separately registered exact orbit decomposition completed. Exact commands, source/runner/output digests, statuses, logs, timings, and timeouts are preserved under EVIDENCE/LOCAL_STRUCTURE. The mathematical source was not changed between compiler attempts.
+
+Environment-only probes located clang++, Python, and the system SDK. Apart from these probes, reads of allowlisted or personally created files, artifact writes, and the three registered runners were the only tool operations. No inline-stdin mathematical code, unregistered mathematical execution, random sampling, public exact-problem search, subagent, other live route, current registry, candidate, audit, root mathematical record, source archive, or sibling conversation was accessed. The root registration records themselves were not read.
+
+The final theorem's finite coverage and score computations use only S-0001 and reductions reproved in the deliverable. They do not assume W2/W3 specialized theorems or the external nonsharp numerical gap. Prior route claims retain their stated status and are mentioned only as context for subsequent work. All new W4 mathematical claims remain self-audited, without verifier-backed, promoted, independently audited, independent-reconstruction, or cross-family status. The target remains unresolved.

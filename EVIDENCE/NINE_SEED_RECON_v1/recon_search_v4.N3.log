@@ -1,0 +1,32 @@
+INPUT STATEMENT.md e97fa105989167164add9cc09f0db99616a5e97641e970aeb3ccd447485e3020
+INPUT CANDIDATES/NINE_SEED_EXTENSION_v1/CLAIM_CONTRACT_v1.md e9f999fca7449aacb816b2e50bab31769cdb69bec8df3eb631764075c3b9554c
+INPUT CANDIDATES/NINE_SEED_EXTENSION_v1/PREAUDIT_BRIEF_v1.md afa691ba7aff41fc85abf81b4957f2966762e3f6b398939dade27edb300f0792
+SEED N3 seconds=120
+C 6 total=656100000000 discharged=656100000000 unresolved=0 bad=0 accounting=PASS
+C 7 total=9026551996416 discharged=9026551996416 unresolved=0 bad=0 accounting=PASS
+C 8 total=39004053790592 discharged=39004053790592 unresolved=0 bad=0 accounting=PASS
+C 9 total=76740676262656 discharged=76740676262656 unresolved=0 bad=0 accounting=PASS
+C 10 total=81586871509312 discharged=81586871509312 unresolved=0 bad=0 accounting=PASS
+C 11 total=51792941727744 discharged=51792941727744 unresolved=0 bad=0 accounting=PASS
+C 12 total=20936646167360 discharged=20936646167360 unresolved=0 bad=0 accounting=PASS
+C 13 total=5626952926848 discharged=5626952926848 unresolved=0 bad=0 accounting=PASS
+C 14 total=1034932208624 discharged=1034932208624 unresolved=0 bad=0 accounting=PASS
+C 15 total=132637706240 discharged=132637706240 unresolved=0 bad=0 accounting=PASS
+C 16 total=11949326384 discharged=11949326384 unresolved=0 bad=0 accounting=PASS
+C 17 total=756356832 discharged=756356832 unresolved=0 bad=0 accounting=PASS
+C 18 total=33257112 discharged=33257112 unresolved=0 bad=0 accounting=PASS
+C 19 total=989184 discharged=989184 unresolved=0 bad=0 accounting=PASS
+C 20 total=18888 discharged=18888 unresolved=0 bad=0 accounting=PASS
+C 21 total=208 discharged=208 unresolved=0 bad=0 accounting=PASS
+C 22 total=1 discharged=1 unresolved=0 bad=0 accounting=PASS
+nodes=80016856 scorings=80015773 assignments=16431517760
+depth=0 visited=1 pruned=0
+depth=1 visited=22 pruned=0
+depth=2 visited=1060 pruned=0
+depth=3 visited=57402 pruned=1170
+depth=4 visited=3460214 pruned=2522123
+depth=5 visited=66426311 pruned=66282787
+depth=6 visited=8461076 pruned=8435485
+depth=7 visited=1424369 pruned=1420916
+depth=8 visited=186401 pruned=186401
+STATUS COMPLETE_BOUND

@@ -1,0 +1,3 @@
+command=perl EVIDENCE/R-WALSH-MAX/wave19_hash_inventory_v1.pl
+stdout_bytes=0
+exit_code=2

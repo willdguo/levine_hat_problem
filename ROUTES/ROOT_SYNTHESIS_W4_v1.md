@@ -1,0 +1,15 @@
+# Root synthesis of matured W4 and completed preliminary work
+
+All claims below retain the exact labels of their linked versions. No new independent-wave credit arises from these matured continuations. Root read complete ZONOTOPE W4, INCIDENCE W3/W4, LOCAL_STRUCTURE W4v2, and HYPERPLANE_RECURSION killv1. FIRST_LEVEL W2 already has its own synthesis and second credit. No content from those routes was shared with an unmatured family.
+
+ZONOTOPE W4 proves on paper (self-audited) nine saturated pair cuts force S<=28,P<=74, and at most eight implies P<=78. Thus C5 singleton defectD>=6 is covered, leaving D1..5 and C>=6. Its exact equality construction defeats the stronger P<=71+D, not the target. Pause this viable route pending a distinct eight-saturated geometry assignment; stall classification method failure.
+
+INCIDENCE W3 self-audited reconstructs a C5 all-nonsharp D19/32 witness, B_circ0, B_rel1=1/8; its one-relation feature is fully proved, and one graph's32768 orientations exhaustively certified. The universal missing feature inequality remains as strong as the target and is not inherited as a premise. W4 adds a different actual support-probability mechanism, with paper p>=3/16 and EDelta>=p/2, covering D>=9/16. The exact paired-one witness forbids a uniform stronger statewise coefficient. Root's same-family parallel-label note improves p>=3/8 for <=12 distinct edges; a continuing worker verifies/sharpens it. Neither result covers the full small-D domain.
+
+LOCAL_STRUCTURE W4v2 completes beta>=3 above-five classification, not all cycles. W5's separately registered classifier and exact orbit postprocess now report a missing intermediate321/64 orbit. Complete frozen W5 proof is still pending and no classification is promoted. Root challenges the attractive local-catalog approach: even a correct full local catalogue does not imply any global compatible deficit bound. A next assignment must prove a specified global certificate or test a precise inequality, not rename that gap.
+
+HYPERPLANE_RECURSION kill has substantive self-audited exact recursion, conditional-cap and closure obstructions, and a concentrated-coset bound. It earns zero credits. Fresh W1 now investigates a distinct two-peak scope under the original isolated baselines. PREFIX_EXTENSION is a new genuinely different finite exact extension/certificate mechanism; fresh proof-only kill precedes search, no live classification seeds supplied.
+
+CUT_ENVELOPE_OBSTRUCTION_v1 remains retracted for its false local class count, with no promoted dependencies affected. Exact v2 leakage/hostile/reconstruction returned; fresh comparison is running. Close only the exact auxiliary orientation-free bound after full success. This does not kill every Fourier correction mechanism and cannot refute the target.
+
+The favored combined direction is only a search decision: quantitative shared-support loss plus fully specified local restrictions and complete extension certificates. No theorem is asserted for that combination, and unmatured PREFIX_EXTENSION/HYPERPLANE_RECURSION receive none of this live-route content.

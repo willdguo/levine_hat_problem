@@ -1,0 +1,15 @@
+{
+  "addition_representatives": 8263,
+  "input_hashes": {
+    "direct_wave4_s15_g7_core_interface_v5.txt": "78b28d2798f47b0dbec2c5a06a4f04772a41b5b4ce28b2c77b7d4c286b66fc5c",
+    "kill_augmented_additions_v3.txt": "5dd950890a167696291fce4ddf521250ed416abbe6e42b365565e2822f3f5025",
+    "kill_reconciliation_v4.out": "c234c7cc46d2b830aee455204a5866543acaa98af8094875b65a78f9839c8476"
+  },
+  "interface_nonsharp_representatives": 44923,
+  "network": "not_used",
+  "output_sha256": "146707f005df3d598e53d608257cd7b805eceec7f0ed5c0fe4e4953b55b0dff6",
+  "relations": 65615083,
+  "representatives": 53186,
+  "result": "PASS",
+  "stdin": "closed"
+}

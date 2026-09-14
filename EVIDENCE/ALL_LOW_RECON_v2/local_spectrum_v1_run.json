@@ -1,0 +1,38 @@
+{
+  "source": "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/ALL_LOW_RECON_v2/local_spectrum_v1.cpp",
+  "source_sha256": "6df9015b012dfe413416412fb940e397396be1b55be93a58bf48605f059edbed",
+  "steps": [
+    {
+      "argv": [
+        "/usr/bin/clang++",
+        "-std=c++17",
+        "-O3",
+        "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/ALL_LOW_RECON_v2/local_spectrum_v1.cpp",
+        "-o",
+        "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/ALL_LOW_RECON_v2/local_spectrum_v1.bin"
+      ],
+      "timeout_seconds": 60,
+      "elapsed_seconds": 0.6785662174224854,
+      "returncode": 0,
+      "timed_out": false,
+      "stdout": "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/ALL_LOW_RECON_v2/local_spectrum_v1_compile.stdout",
+      "stderr": "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/ALL_LOW_RECON_v2/local_spectrum_v1_compile.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/ALL_LOW_RECON_v2/local_spectrum_v1.bin"
+      ],
+      "timeout_seconds": 3600,
+      "elapsed_seconds": 17.37390923500061,
+      "returncode": 0,
+      "timed_out": false,
+      "stdout": "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/ALL_LOW_RECON_v2/local_spectrum_v1_execute.stdout",
+      "stderr": "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/ALL_LOW_RECON_v2/local_spectrum_v1_execute.stderr",
+      "stdout_sha256": "1a537e0d3581a9d4bb32e5fc651343f1a35d2f71380c5a91045a8fecf29beedc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "binary_sha256": "f75eb52bb54ba5ec9478d259e4b373121736f41af5dac41d75d3e7f23dbae4fa"
+}

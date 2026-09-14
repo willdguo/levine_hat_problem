@@ -1,0 +1,3 @@
+process_exit=2
+stderr=missing explicit inventory entry: ROUTES/R-WALSH-MAX/baseline_audit.md
+result=FAILED_CLOSED_BEFORE_MANIFEST_WRITE

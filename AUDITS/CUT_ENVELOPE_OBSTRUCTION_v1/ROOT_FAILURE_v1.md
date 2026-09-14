@@ -1,0 +1,9 @@
+# Exact-version mathematical failure and retraction
+
+Candidate CUT-ENVELOPE-OBSTRUCTION-001 proofv1 SHA2569f30ca832b0052dc3ed26520a18c773001994686841941c8c0e394b225c4f59a is **retracted**. Root found a false statement when reading the independently produced reconstruction, before comparison/promotion: the proof asserts that each of the seven restrictions containingfrequency8 uses all four classes. For low-frequency triple{2,4,6}, the edges are02,03,23 with both copies and an extra23; class1 disappears, leaving three classes. For triple{3,5,6}, the edges are12,13,23 with both copies and an extra23; class0 disappears, again leaving three classes.
+
+The mathematical conclusion of the contract may still be true, and the independent reconstruction explicitly checks these cases correctly. That does not validate the false exact candidate version. Its hostilePASS failed to catch this assertion; all original audit records remain immutable. No comparator was dispatched and no verifier-backed/promotion status was attained. No promoted result depends on this version, so recursive promoted retraction is empty. The original isolated kill deliverable did not contain root's added blanket four-class assertion and retains its own self-audited status.
+
+Required repair is a NEW proof version explicitly retaining locally absent classes and checking these two three-class restrictions. A fresh full cadence is required; no priorPASS transfers. This is a local proof failure, not a counterexample to the target or to the auxiliary contract, and does not close any route.
+
+Inputs root used to discover the defect: current STATEMENT, candidate proofv1, complete blind RECONSTRUCTION_v1.md SHA2563fb7d88dc7a2ccb0baf299a98fd57a2f9b989f0c187d784dd7ee718c5db8b91c, and existing root authorized campaign context. This is a root comparison check, not a fresh hostile or blind-verification role.

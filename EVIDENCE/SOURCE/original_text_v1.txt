@@ -1,0 +1,308 @@
+                  A Strict Improvement to the Upper Bound
+               for the Two-Player Infinite Levine Hat Problem
+                                  An exact computer-assisted proof
+
+                                            August 2, 2026
+
+
+                                                  Abstract
+          For the two-player infinite Levine hat problem, with measurable strategies, we prove the
+      strict improvement
+                                     809    81   1
+                             V2 ≤        =     −    = 0.361160714285 . . . .
+                                    2240   224 2240
+      The argument uses the balanced-matrix hint directly on the infinite game, a rank-four affine
+      matrix, and two exact finite certificates. A symmetry-free enumeration proves a gap below
+      the rank-three extremizers. A second symmetry-free search proves that at least three of the
+      fifteen rank-three hyperplane restrictions in rank four must fall into that gap. All reductions,
+      normalizations, pruning inequalities, and verification commands are given below. This is a
+      stricter upper bound; it does not prove the conjectured value V2 = 7/20.
+
+                                                          809    81    1
+                              Main result.        V2 ≤         =    −     .
+                                                          2240   224 2240
+
+1    The infinite game and the balanced-matrix hint
+Let X = (X1 , X2 , . . .) and Y = (Y1 , Y2 , . . .) be independent sequences of independent uniform signs.
+Player 1 observes Y and chooses f (Y ); Player 2 observes X and chooses g(X). The strategies are
+assumed measurable. They win when
+
+                                           Xf (Y ) = Yg(X) = 1.
+
+The supremum of the winning probability is denoted by V2 .
+    We first prove the infinite-game form of the matrix method. This avoids any unspoken limiting
+step.
+    Let M be an m × n matrix with entries in {0, 1}. Assume that its columns are distinct and that
+every column contains exactly m/2 ones. If π is a partition of the n columns into C classes, define
+                                                  X               n
+                                                                  X
+                              AM (π) := 2−C                max          Mrj eπ(j) .                      (1)
+                                                          1≤r≤m
+                                               e∈{0,1}C           j=1
+
+Lemma 1 (Balanced-matrix hint). For every such matrix,
+                                                  1
+                                           V2 ≤     max AM (π).                                          (2)
+                                                  n π
+This inequality applies directly to measurable strategies on infinite stacks.
+
+                                                      1
+Proof. Give the players extra public information as follows. Independently sample rows R1 , R2 , . . .
+of M , uniformly with replacement, and form n candidate sign stacks
+                              Zkj = 2MRk j − 1               (1 ≤ j ≤ n, k ≥ 1).
+Each Z j is an independent fair-sign sequence in its coordinates, since column j is balanced.
+Independently choose J uniformly from [n] and give Player 2 the actual stack X = Z J . The entire
+candidate family H = (Z 1 , . . . , Z n ) is the extra public hint; J itself is not announced. The other
+stack Y is an independent fair-sign sequence. Thus the marginal law of (X, Y ) is exactly the law of
+the original game.
+    Distinct columns disagree on at least one row. Consequently, for every i ̸= j, the probability
+that Z i = Z j is zero. Since there are finitely many pairs, Player 2 can recover J from (X, H) almost
+surely.
+    Condition on a realization of H outside this null event. Player 2’s response assigns an index
+kj ∈ N to each possible candidate j. Equality of the indices kj partitions [n] into classes; call this
+partition π. The variables
+                                               eπ(j) = 1{Yk =1}
+                                                               j
+
+are independent fair bits, one per class. For fixed Y , if Player 1 chooses coordinate ℓ, the vector of
+candidate hats at that coordinate is the row (MRℓ ,1 , . . . , MRℓ ,n ). Hence, conditionally on (H, Y ),
+the chance over the uniform J of winning is at most
+                                                     n
+                                          1     X
+                                            max   Mrj eπ(j) .
+                                          n r
+                                                 j=1
+
+Average first over Y and then over the hint. The conditional partition may depend on the hint, but
+it is always one of the finitely many π, so the result is bounded by the right side of (2). Finally, a
+player may ignore the extra hint, and therefore the optimum in the original game is no larger than
+the optimum in this hinted experiment.
+Remark 2. The construction above is an infinite-stack coupling, not an appeal to a finite approx-
+imation. All recovery and selection maps used in the proof may be made measurable by choosing
+the least matching candidate and the least coordinate of a desired row type. Null collisions can be
+handled arbitrarily.
+
+
+2    The affine matrices
+For d ≥ 1, let Md have rows indexed by x ∈ Fd2 and columns indexed by
+                                       (a, b) ∈ (Fd2 \ {0}) × F2 ,
+with entry
+                                    La,b (x) := a · x + b (mod 2).
+The matrix has 2d rows and 2(2d − 1) distinct balanced columns. For a partition π of these columns
+into C classes, write                    X          XX
+                        Ad (π) := 2−C          max         eπ(a,b) La,b (x).                    (3)
+                                                     x∈Fd2
+                                         e∈{0,1}C             a̸=0 b∈F2
+
+Lemma 1 gives
+                                                 1
+                                      V2 ≤                    max Ad (π).                            (4)
+                                             2(2d − 1)         π
+
+We will use d = 4, so the denominator in (4) is 30.
+
+                                                         2
+3    The exact rank-three gap
+The first finite ingredient is the following strengthened form of the rank-three estimate.
+
+Proposition 3 (Exact rank-three certificate). For every partition π of the fourteen nonconstant
+affine columns on F32 ,
+                                                      81
+                                            A3 (π) ≤ .                                              (5)
+                                                      16
+There are exactly 3920 labelled equality partitions. Every other partition satisfies the strict gap
+                                                     161   81  1
+                                        A3 (π) ≤         =    − .                                   (6)
+                                                     32    16 32
+The equality partitions form eight orbits under AGL(3, 2).
+
+Exhaustive encoding
+Order the columns as
+                              (1, 0), (1, 1), (2, 0), (2, 1), . . . , (7, 0), (7, 1),
+where 1, . . . , 7 are the nonzero three-bit vectors. Every set partition of these fourteen tokens has
+a unique restricted-growth word q0 q1 · · · q13 : q0 = 0 and each later qj is an old class label or the
+next unused label. Recursing over exactly these choices enumerates every partition once, without
+symmetry reduction.
+   At a node where r complementary pairs have been placed, suppose C classes have appeared. Let
+                                 X                          X          X
+                         Rx,c =      Lj (x),     S = 2−C         max      ec Rx,c .
+                                                                             x
+                              j:qj =c                           e∈{0,1}C          c
+
+
+The value S is computed exactly by iterating over at most 214 bit states and eight rows.
+
+Lemma 4 (Completion bound). Every completion of this node has score at most
+                                                   3
+                                                S + (7 − r).                                        (7)
+                                                   4
+Proof. For an unplaced pair (a, 0), (a, 1) and fixed row x, exactly one of La,0 (x), La,1 (x) is one.
+Its contribution is therefore one of the two class bits attached to the pair and is at most their
+maximum. If the two tokens eventually lie in distinct classes, the expected maximum is 3/4; if their
+class bits coincide, it is 1/2. In either case the expectation is at most 3/4. Use maxx (Ux + Vx ) ≤
+maxx Ux + maxx Vx and sum over the remaining pairs. This argument allows new classes, old classes,
+and identifications between the two tokens, so it applies to every completion.
+
+    The verifier prunes whenever (7) is at most 161/32. At a terminal node above that threshold it
+accepts only exact equality with 81/16; any other value terminates the program with a counterexam-
+ple. All scores have the form N/2C , and both pruning and terminal comparisons are cross-multiplied
+integer comparisons. Thus there is no floating-point arithmetic and no numerical tolerance.
+    The source file is affine partition certificate.cpp. The symmetry-free invocation is ob-
+tained with the flags no-sym second. Its complete summary output is
+
+
+
+
+                                                        3
+ witness_affine=81/16 /14
+ CERTIFIED max_classes=14 Emax<=81/16 graph=25/64
+   nodes=11464981 prunes=11222849 leaves=9747948
+   equalities=3920 min_positive_affine_gap=1/0
+ CERTIFIED_SECOND_AFFINE_VALUE<=161/32
+ equality_orbits=0
+
+Here leaves counts terminal nodes and the unused min positive affine gap accumulator is
+printed as 1/0 in second-gap mode. It has no role in the certificate.
+    For completeness of the equality classification, the ordinary exact run prints the eight repre-
+sentatives listed in Appendix A. Expanding them under the 168 · 8 = 1344 affine transformations
+produces 3920 distinct labelled partitions. Each representative is checked to have score 81/16, and
+affine changes of variables preserve the score. Since the symmetry-free enumeration found exactly
+3920 equality partitions, this orbit union is the entire equality set. This proves Proposition 3 and
+does not rely on symmetry pruning for either inequality.
+
+
+4    Thirteen extremal hyperplanes are impossible
+There are fifteen three-dimensional linear hyperplanes in F42 . They may be written
+                             Hz = {a ∈ F42 : a · z = 0},     z ∈ F42 \ {0}.
+If Π is a partition of the thirty rank-four affine columns, its restriction to the fourteen columns with
+a ∈ Hz \ {0} is a rank-three partition, denoted Π|Hz .
+Proposition 5 (Exact compatibility certificate). For every rank-four partition Π, at most twelve
+of the fifteen restrictions Π|Hz attain A3 = 81/16.
+Proof. Two distinct hyperplanes meet in a two-dimensional subspace, which contains three nonzero
+frequencies and hence six affine columns. If two local restrictions come from one global partition,
+their equivalence relations on these six common columns must agree.
+    The exact verifier rank4 extremal 13 certificate.py performs the following finite search.
+ 1. It expands the eight representatives from Appendix A under all 1344 elements of AGL(3, 2)
+    and asserts that the result has exactly 3920 distinct labelled relations. It also directly checks
+    the score 81/16 of every representative.
+ 2. It transports all 3920 relations to each of the fifteen hyperplanes and asserts that every local
+    domain still has size 3920.
+ 3. For each pair of hyperplanes and each local option, it records the 15 pair-equality bits of the
+    induced relation on their six common columns.
+ 4. On the thirteen hyperplanes with normals 1, . . . , 13, it starts with the full 3920-element domain
+    at every variable. A depth-first search picks a smallest remaining domain, tries every value in
+    it, and filters every other domain by equality of the precomputed overlap signature. It returns
+    SAT only after assigning all thirteen variables.
+This is ordinary exhaustive constraint propagation: every value of the chosen variable is tried, and
+filtering deletes exactly the locally incompatible values. Hence an assignment satisfying all necessary
+pairwise conditions can be missed neither by the recursion nor by a symmetry normalization; no
+symmetry normalization is used. The exact output is
+
+                                                   4
+ subset=normals_1_to_13 patterns=3920 satisfiable=False nodes=45809
+
+Thus those thirteen hyperplanes cannot all be extremal. Finally, a set of thirteen hyperplanes is
+the complement of an unordered pair of distinct nonzero normals. Over F2 , every such pair is
+linearly independent, so GL(4, 2) is transitive on the unordered pairs. Every thirteen-set is therefore
+equivalent to the tested one. If any thirteen restrictions of a global partition were extremal, they
+would give an assignment accepted by the search after such a change of variables, a contradiction.
+
+    Only a necessary compatibility condition was used. Therefore the UNSAT conclusion is enough
+for Proposition 5; no claim that pairwise compatibility is sufficient is needed.
+
+
+5    Hyperplane averaging and the improved bound
+Lemma 6 (Rank-four incidence inequality). For every partition Π of the thirty rank-four affine
+columns,                                   X
+                                7A4 (Π) ≤     A3 (Π|Hz ).                                   (8)
+                                                 z̸=0
+
+Proof. Fix the random bit of every class of Π. For a global row x ∈ F42 , evaluate every restricted
+row sum at the linear functional on Hz induced by a 7→ a · x. Each nonzero frequency a belongs
+to exactly seven hyperplanes: the equation a · z = 0 has eight solutions in z, one of which is zero.
+Hence, before maximizing,
+                   X                                                         
+                       restricted row sum at x|Hz = 7 global row sum at x .
+                    z̸=0
+
+Choose x to maximize the global row sum, and then bound each restricted row sum by its own
+maximum. This gives the desired inequality for every fixed global class-bit state. Averaging over
+those independent bits gives (8): unused global class bits disappear, while the bits of the classes
+meeting a restriction have exactly the independent fair law in the definition of its rank-three
+score.
+
+Theorem 7. For the two-player infinite Levine hat problem,
+
+                                            809    81    1
+                                     V2 ≤        =    −     .
+                                            2240   224 2240
+Proof. Fix a rank-four partition Π. By Proposition 5, at most twelve of its fifteen hyperplane
+restrictions are extremal. Proposition 3 bounds those twelve by 81/16 and the other three by 161/32.
+Lemma 6 gives
+                                                                
+                                            1        81      161
+                                   A4 (Π) ≤     12 ·    +3·
+                                            7        16      32
+                                            2427
+                                          =      .
+                                             224
+The rank-four affine matrix has thirty columns. Apply (4):
+                                      1               2427      809
+                              V2 ≤      max A4 (Π) ≤          =      .
+                                     30 Π            224 · 30   2240
+Finally 81/224 = 810/2240, so the improvement is exactly 1/2240.
+
+                                                  5
+6     Reproduction and independent checks
+From the directory containing the three source files, the certificates can be rerun with
+ c++ -O3 -std=c++17 affine_partition_certificate.cpp \
+   -o affine_partition_certificate_check
+ ./affine_partition_certificate_check no-sym second
+ python3 -u rank4_extremal_13_certificate.py
+
+The first program uses only integer arithmetic. The second uses Python integers, sets, tuples, and
+exhaustive depth-first search; it imports no third-party package. The two searches address different
+finite assertions: the first establishes the complete local value gap and equality count, while the
+second rules out thirteen mutually compatible local equality patterns. The SHA-256 hashes of the
+verified source files are, respectively,
+ 711aebb17aa00a72e5107ff0d01d1cb06df3c9aef6910270301ebc1a1d1f114a
+ ac44525feebe0b14904af5d6111143b24b2b0b73fb9ffdc93580f99d6d5309b0
+
+     The following logical checks are independent of the search heuristics.
+
+    • Restricted-growth words give a bijection with all set partitions, so the rank-three no-symmetry
+      run is exhaustive.
+
+    • Lemma 4 is a proved upper bound for every completion; therefore pruning cannot discard a
+      counterexample.
+
+    • The cardinality match 3920 = 3920 proves completeness of the eight affine orbit representatives
+      without trusting symmetry pruning.
+
+    • The rank-four search keeps the complete local domain at its root and uses only a necessary
+      consequence of global compatibility. UNSAT therefore implies the claimed obstruction.
+
+    • Lemmas 1 and 6 are analytic and combinatorial deductions proved above; neither is delegated
+      to code.
+
+
+A      The eight equality representatives
+The entries below are restricted-growth class labels in the column order (1, 0), (1, 1), . . . , (7, 0), (7, 1):
+
+                                     (0, 1, 0, 1, 0, 2, 0, 3, 1, 3, 1, 3, 0, 3),
+                                     (0, 1, 0, 1, 2, 0, 0, 3, 1, 3, 1, 3, 0, 3),
+                                     (0, 1, 0, 1, 2, 3, 0, 2, 1, 2, 1, 3, 0, 3),
+                                     (0, 1, 0, 1, 2, 3, 0, 4, 1, 4, 1, 4, 0, 4),
+                                     (0, 1, 0, 2, 0, 3, 0, 4, 1, 4, 2, 4, 3, 4),
+                                     (0, 1, 0, 2, 0, 3, 0, 4, 1, 4, 2, 4, 5, 4),
+                                     (0, 1, 0, 2, 1, 2, 0, 3, 1, 3, 4, 0, 4, 1),
+                                     (0, 1, 0, 2, 1, 2, 0, 3, 1, 3, 4, 0, 5, 1).
+
+
+
+References
+[1] J. Buhler, C. Freiling, R. Graham, J. Kariv, J. R. Roche, M. Tiefenbruck, C. Van Alten, and D. Yeroshkin,
+                                                       6
+    On Levine’s Notorious Hat Puzzle, Integers 21A (2021), Article A8. https://math.colgate.edu/
+    ~integers/graham8/graham8.pdf
+

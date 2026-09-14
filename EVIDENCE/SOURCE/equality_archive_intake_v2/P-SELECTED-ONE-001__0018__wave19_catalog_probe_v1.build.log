@@ -1,0 +1,25 @@
+EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v1.cpp:98:43: error: no matching function for call to 'integer_histogram'
+   98 |         << "catalog_local_block_hist=" << integer_histogram(catalog_block_hist) << "\n"
+      |                                           ^~~~~~~~~~~~~~~~~
+EVIDENCE/R-WALSH-MAX/wave5_seven_sharp_skeleton_v1.cpp:412:20: note: candidate function not viable: no known conversion from 'map<[...], int>' to 'const map<[...], std::uint64_t>' for 1st argument
+  412 | static std::string integer_histogram(const std::map<int, std::uint64_t>& histogram) {
+      |                    ^                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v1.cpp:99:45: error: no matching function for call to 'integer_histogram'
+   99 |         << "catalog_selected_loss_hist=" << integer_histogram(catalog_loss_hist) << "\n"
+      |                                             ^~~~~~~~~~~~~~~~~
+EVIDENCE/R-WALSH-MAX/wave5_seven_sharp_skeleton_v1.cpp:412:20: note: candidate function not viable: no known conversion from 'map<[...], int>' to 'const map<[...], std::uint64_t>' for 1st argument
+  412 | static std::string integer_histogram(const std::map<int, std::uint64_t>& histogram) {
+      |                    ^                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v1.cpp:100:41: error: no matching function for call to 'integer_histogram'
+  100 |         << "orbit_local_block_hist=" << integer_histogram(orbit_block_hist) << "\n"
+      |                                         ^~~~~~~~~~~~~~~~~
+EVIDENCE/R-WALSH-MAX/wave5_seven_sharp_skeleton_v1.cpp:412:20: note: candidate function not viable: no known conversion from 'map<[...], int>' to 'const map<[...], std::uint64_t>' for 1st argument
+  412 | static std::string integer_histogram(const std::map<int, std::uint64_t>& histogram) {
+      |                    ^                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v1.cpp:101:43: error: no matching function for call to 'integer_histogram'
+  101 |         << "orbit_selected_loss_hist=" << integer_histogram(orbit_loss_hist) << "\n";
+      |                                           ^~~~~~~~~~~~~~~~~
+EVIDENCE/R-WALSH-MAX/wave5_seven_sharp_skeleton_v1.cpp:412:20: note: candidate function not viable: no known conversion from 'map<[...], int>' to 'const map<[...], std::uint64_t>' for 1st argument
+  412 | static std::string integer_histogram(const std::map<int, std::uint64_t>& histogram) {
+      |                    ^                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+4 errors generated.

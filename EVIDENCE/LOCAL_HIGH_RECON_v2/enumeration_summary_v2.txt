@@ -1,0 +1,18 @@
+status=candidate
+group_permutations=2688
+orbit_representatives=27329
+high_orbit_representatives=14
+depth=1 visited=1 rejected=0
+depth=2 visited=1 rejected=0
+depth=3 visited=3 rejected=0
+depth=4 visited=7 rejected=0
+depth=5 visited=27 rejected=0
+depth=6 visited=87 rejected=79
+depth=7 visited=39 rejected=0
+depth=8 visited=170 rejected=135
+depth=9 visited=199 rejected=0
+depth=10 visited=1019 rejected=778
+depth=11 visited=1491 rejected=0
+depth=12 visited=8327 rejected=6544
+depth=13 visited=12467 rejected=0
+depth=14 visited=79071 rejected=51742

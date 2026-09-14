@@ -1,0 +1,8 @@
+All 64 assignments and all 16 original rows evaluated for 15 restrictions and the global partition.
+Local maximum sums: 320, 316, 322, 322, 322, 320, 322, 316, 320, 316, 322, 320, 320, 322, 320
+Local scores: 5, 79/16, 161/32, 161/32, 161/32, 5, 161/32, 79/16, 5, 79/16, 161/32, 5, 5, 161/32, 5
+Local score sum: 75
+Total deficit from 161/32: 15/32
+Global maximum sum: 670
+Global score: 335/32
+All fixed-contract assertions verified by direct integer summation.

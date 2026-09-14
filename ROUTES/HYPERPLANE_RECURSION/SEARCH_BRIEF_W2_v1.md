@@ -1,0 +1,9 @@
+# HYPERPLANE_RECURSION independent W2 v1
+
+Fresh isolated context, ONE independent credit earned. Before dispatch root checked FAILED F-0005: same family's fixed-split increment cap is self-audited false, not a closed route; this differs materially by bounding the complete coupled score, rather than its increment alone. No mathematical content from any other live route is supplied.
+
+Allowed inputs ONLY: STATEMENT.md S-0001; this brief; ROUTES/HYPERPLANE_RECURSION/BASELINE_AUDIT_AC0001.md, BASELINE_FAILED_F0001.md, BASELINE_PROVED_P0001.md, KILL_DELIVERABLE_v1.md, SEARCH_DELIVERABLE_W1_v1.md; personally created W2 artifacts. No root synthesis, mutable records, other routes, candidates/audits or source archive. Prior claims are self-audited, not promoted premises; prove afresh anything used.
+
+Distinct task: prove the full two-peak score bound by controlling the exact W1 residual EZ<=19/4, or give a fully verified counterexample meeting all fifteen nonsharp conditions and exceeding the original target. Keep every possible three/four-coset-endpoint sharing pattern and arbitrary separated H assignments. Seek a quantitative tradeoff between the event N range and the event I two-row gap/correction, using the fact that their coefficients arise from the same actual endpoint bits. A weaker special case must include its exact remaining gap and decisive next test; the residual identity alone earns no credit. Do not reinstate a false fixed-split increment cap.
+
+Save immediate manifest, early working proof and immutable SEARCH_DELIVERABLE_W2_v1.md. Return a proved lemma, construction/counterexample, or exact obstruction with decisive test. No children. No executable mathematics without a named source, count/runtime analysis, timeout, logs/output under EVIDENCE/HYPERPLANE_RECURSION and root advance registration; never inline stdin. No web solution search. This wave may earn the second credit only after substantive delivery and root synthesis.

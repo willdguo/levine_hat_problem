@@ -1,0 +1,130 @@
+{
+  "all_subprocess_stdin": "DEVNULL",
+  "classifier_outputs_byte_identical": true,
+  "inputs": {
+    "AUDITS/LOCAL_HIGH_CATALOGUE_v2/HOSTILE_ASSIGNMENT_v1.md": "f0699551acc46ee884a504e0a4a706f37799638b59e0179be1f1bbae411e6e01",
+    "AUDIT_CHECKLIST.md": "00a4a9eea81a158c749e4c7c4a14be4f319abe28d0ba7d19ef8c18144c23c200",
+    "CANDIDATES/LOCAL_HIGH_CATALOGUE_v2/CANDIDATE_PROOF_v2.md": "22d1ae4df759c3b3bb7737e48cda0d9b5638e5b079a53525586a7e2d590194a6",
+    "CANDIDATES/LOCAL_HIGH_CATALOGUE_v2/CLAIM_CONTRACT_v2.md": "1558f7385cdbc4ad7ffb22f9d45f7aee27b554150805d20664ee9e576095333a",
+    "EVIDENCE/LOCAL_STRUCTURE/W4_high_cycle_certificate_v2.json": "20dc65a254561947f7ddb023d866d851345132d1a7379213293b3151a5fd4325",
+    "EVIDENCE/LOCAL_STRUCTURE/W4_high_cycle_classifier_v1.cpp": "ab88589041007126163ca9c3f524c8acd7a8880525939d24410fa71ff2bc90ea",
+    "EVIDENCE/LOCAL_STRUCTURE/W4_high_cycle_run_v2.log": "90c413c62f5ef5a5e74684ddbfd45b49c65d8552b2401033c5bd30ecb7172a4a",
+    "EVIDENCE/LOCAL_STRUCTURE/W4_high_cycle_runner_v2.py": "0da542ef63002286fcccda44873c49727e0e36b8233c30ca9188d9e91cc1cf41",
+    "EVIDENCE/LOCAL_STRUCTURE/W4_high_cycle_summary_v2.json": "e3f810a82a60c333f4ed10125768a6116e687f8c2976d6dc4097a9c38a112ee7",
+    "EVIDENCE/LOCAL_STRUCTURE/W4_high_cycle_witnesses_v2.jsonl": "ca7efbfc2de8938b57a7b2aa474456f4ff35402b445f5b468966e6e3c3aeff94",
+    "EVIDENCE/LOCAL_STRUCTURE/W5_complete_local_orbit_members_v1.jsonl": "58afa559539bd12474763ed55289f9ae37c42b7daf0fbba6dde0b25e63a84fde",
+    "EVIDENCE/LOCAL_STRUCTURE/W5_complete_local_orbit_summary_v1.json": "7f46139a1c9900dab38d5eed0242393530fdaaf715f4c0d46966bde194610478",
+    "EVIDENCE/LOCAL_STRUCTURE/W5_complete_local_orbits_certificate_v1.json": "d27926cea9fe9d1fb03f72b27b8728b78e70445654c98fc9ba5ba05b9e172089",
+    "EVIDENCE/LOCAL_STRUCTURE/W5_complete_local_orbits_run_v1.log": "7a59d135c5625ff5c7a660a22b76c543cd72224b83ab8957efdf04e457b219f6",
+    "EVIDENCE/LOCAL_STRUCTURE/W5_complete_local_orbits_runner_v1.py": "320dc915710742b27c02d530d4a4e426d28726b924e505f551c69a86d742ad40",
+    "EVIDENCE/LOCAL_STRUCTURE/W5_complete_local_orbits_v1.py": "76ed7efd7f32544739af96eda506cb9f4e7a2ec79ba6472bb9c4776496869882",
+    "EVIDENCE/LOCAL_STRUCTURE/W5_low_cycle_certificate_v1.json": "d3316f5212c7709f17cc6e67badb9d0d74e9d18cd16b02c88672e63e32b98b0d",
+    "EVIDENCE/LOCAL_STRUCTURE/W5_low_cycle_classifier_v1.cpp": "307e17d7570dfa6f1953b2d6bcc6109ed8e23ba0a3a65f4ef50bd894d144f48a",
+    "EVIDENCE/LOCAL_STRUCTURE/W5_low_cycle_run_v1.log": "e4ee90b618d0a9cabb3ce1784db28d0047fda7ea0a609227c76514ae12c7be9d",
+    "EVIDENCE/LOCAL_STRUCTURE/W5_low_cycle_runner_v1.py": "52960e294d18f38c8ea83f6c67776a95be5a36a3210f198db61317ea14ae49b1",
+    "EVIDENCE/LOCAL_STRUCTURE/W5_low_cycle_summary_v1.json": "ae0edbf88b1bc733b409ad853e238550951acb0a8f0bd315eba62de314d63de2",
+    "EVIDENCE/LOCAL_STRUCTURE/W5_low_cycle_witnesses_v1.jsonl": "c750d0b006da0c6dcb2290337d2875f6b7d1b96e2f43708cae0d0d6c33947e42",
+    "STATEMENT.md": "e97fa105989167164add9cc09f0db99616a5e97641e970aeb3ccd447485e3020"
+  },
+  "mathematical_role": "source-aware hostile replay; no proof-blind or cross-family status",
+  "orbit_members_byte_identical": true,
+  "orbit_summary_equal_except_expected_input_directory": true,
+  "output_hashes": {
+    "W4_high_cycle_summary_v2.json": "e3f810a82a60c333f4ed10125768a6116e687f8c2976d6dc4097a9c38a112ee7",
+    "W4_high_cycle_witnesses_v2.jsonl": "ca7efbfc2de8938b57a7b2aa474456f4ff35402b445f5b468966e6e3c3aeff94",
+    "W5_complete_local_orbit_members_v1.jsonl": "58afa559539bd12474763ed55289f9ae37c42b7daf0fbba6dde0b25e63a84fde",
+    "W5_complete_local_orbit_summary_v1.json": "7bb1092d961ca2db5c7437b540c36c8df6998a33a13b2e1148dab1c03fee2146",
+    "W5_low_cycle_summary_v1.json": "ae0edbf88b1bc733b409ad853e238550951acb0a8f0bd315eba62de314d63de2",
+    "W5_low_cycle_witnesses_v1.jsonl": "c750d0b006da0c6dcb2290337d2875f6b7d1b96e2f43708cae0d0d6c33947e42",
+    "hostile_high_v1.bin": "0380da1b274b7140fdee047d8decc7990a618efd890efa0dd9d703dfffd5eda9",
+    "hostile_low_v1.bin": "87293377b6640f4bd045a3ff225ab801c2a0dd4029a5f73726a2ebfd6f951f00",
+    "hostile_run_v1.log": "8617745102f1af0cb14705f5c4759897e14a0e759bd07412c3e79cf6a8c317a1",
+    "hostile_verification_v1.json": "e1fe1e6b03a5a3f636bf662501f127e47e48b43ffb4ada71c2e52f05a39f5be8"
+  },
+  "own_input_hashes": {
+    "hostile_high_source_v1.cpp": "ab88589041007126163ca9c3f524c8acd7a8880525939d24410fa71ff2bc90ea",
+    "hostile_low_source_v1.cpp": "307e17d7570dfa6f1953b2d6bcc6109ed8e23ba0a3a65f4ef50bd894d144f48a",
+    "hostile_orbit_source_v1.py": "76ed7efd7f32544739af96eda506cb9f4e7a2ec79ba6472bb9c4776496869882",
+    "hostile_plan_v1.md": "224b0b4aa511cc4463373f471ec33527a1b1e9ab4f0b87fb306ee424e4249156",
+    "hostile_runner_v1.py": "7ebc7e9cdb959c98507052985b1dce07b60e93fa42820a564381246193c7b0ca",
+    "hostile_verify_v1.py": "6dc528dc49ea4b979b5d48fc5d569822fcda8d6ed541166bbdd28ca7c3eff80e"
+  },
+  "stages": [
+    {
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/clang++",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-std=c++17",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-UNDEBUG",
+        "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/LOCAL_HIGH_HOSTILE_v2/hostile_high_source_v1.cpp",
+        "-o",
+        "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/LOCAL_HIGH_HOSTILE_v2/hostile_high_v1.bin"
+      ],
+      "elapsed_seconds": 0.9124644999392331,
+      "name": "compile_high",
+      "timeout_seconds": 120
+    },
+    {
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/clang++",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-std=c++17",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-UNDEBUG",
+        "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/LOCAL_HIGH_HOSTILE_v2/hostile_low_source_v1.cpp",
+        "-o",
+        "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/LOCAL_HIGH_HOSTILE_v2/hostile_low_v1.bin"
+      ],
+      "elapsed_seconds": 0.5160942920483649,
+      "name": "compile_low",
+      "timeout_seconds": 120
+    },
+    {
+      "command": [
+        "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/LOCAL_HIGH_HOSTILE_v2/hostile_high_v1.bin",
+        "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/LOCAL_HIGH_HOSTILE_v2/W4_high_cycle_witnesses_v2.jsonl",
+        "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/LOCAL_HIGH_HOSTILE_v2/W4_high_cycle_summary_v2.json"
+      ],
+      "elapsed_seconds": 0.5072101659607142,
+      "name": "replay_high",
+      "timeout_seconds": 120
+    },
+    {
+      "command": [
+        "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/LOCAL_HIGH_HOSTILE_v2/hostile_low_v1.bin",
+        "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/LOCAL_HIGH_HOSTILE_v2/W5_low_cycle_witnesses_v1.jsonl",
+        "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/LOCAL_HIGH_HOSTILE_v2/W5_low_cycle_summary_v1.json"
+      ],
+      "elapsed_seconds": 1.8779137909878045,
+      "name": "replay_low",
+      "timeout_seconds": 120
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/LOCAL_HIGH_HOSTILE_v2/hostile_orbit_source_v1.py"
+      ],
+      "elapsed_seconds": 0.4633307501208037,
+      "name": "replay_orbits",
+      "timeout_seconds": 120
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.11/bin/python3",
+        "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/LOCAL_HIGH_HOSTILE_v2/hostile_verify_v1.py"
+      ],
+      "elapsed_seconds": 4.281872041057795,
+      "name": "new_hostile_verifier",
+      "timeout_seconds": 600
+    }
+  ],
+  "status": "complete",
+  "total_seconds": 8.563424875028431
+}
