@@ -127,3 +127,38 @@ Register this task as a persistent goal (create_goal) with "a complete proof or 
 ## On stop
 
 An explicit stop, pause, or cancel overrides Persistence immediately. Launch no new work, interrupt outstanding work when the tooling supports it, mark interrupted active routes paused, and record each unreturned assignment as interrupted with no claim; any preserved partial mathematical artifact remains candidate. Reconcile anything already returned into the durable state. On stop or pause, set RUN_STATE.md to paused, leave the goal incomplete, record the directive, and do not resume without an explicit user instruction. On cancel, set RUN_STATE.md to cancelled and cancel or deactivate the goal when supported; otherwise record the cancellation and likewise do not resume. Append to PROCESS_LESSONS.md what would make future runs more efficient — preferring lessons transferable to other mathematical problems, plus any environment issues that wasted time. Process lessons only, never mathematical claims. After the durable handoff is complete, report every maximal rigorously established frontier, its exact remaining gap, the earned status of every supporting claim, and the state of every live approach family, even if the reporting gate would normally keep that material in the files.
+
+
+## AUTONOMOUS EXECUTION POLICY
+
+All non-destructive mathematical research actions are preauthorized.
+
+This includes:
+- Python/C/C++/Julia computations and exhaustive searches;
+- compilation and execution of research code;
+- creation of finite experiments and evidence files;
+- web/literature searches;
+- creation and use of child research agents;
+- reading/writing files within this project.
+
+Do not pause or request authorization for these operations.
+
+An incomplete subagent result is NOT a stopping condition. If an approach
+fails or reaches an unresolved obstruction, record the result, choose the
+most promising next approach, and continue immediately.
+
+The orchestrator must not terminate merely because:
+- a candidate proof failed;
+- a reconstruction remains incomplete;
+- an experiment was inconclusive;
+- a child agent finished;
+- the current approach has been exhausted.
+
+Instead, update the persistent research checkpoint and start the next
+independent approach.
+
+Continue until one of:
+1. the target is rigorously proved;
+2. the target is rigorously disproved;
+3. an external platform limit forcibly stops execution; or
+4. an action genuinely requires user authorization for security/safety reasons.
