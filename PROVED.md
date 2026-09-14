@@ -1,6 +1,6 @@
 # Promoted results
 
-Revision: P-0007. Exact results promoted at P-0004 have status **independently audited** following the user's external human PASS, recorded in AUDITS/EXTERNAL_HUMAN_P0004_v1.md. CUT-ENVELOPE-OBSTRUCTION-001 v2 and LOCAL-DEFICIT-OBSTRUCTION-001 v1 have status **promoted**, with no later external audit yet. The exact campaign target remains unresolved. Future versions/promotions do not inherit the prior human endorsement.
+Revision: P-0008. Exact results promoted at P-0004 have status **independently audited** following the user's external human PASS, recorded in `AUDITS/EXTERNAL_HUMAN_P0004_v1.md`. `CUT-ENVELOPE-OBSTRUCTION-001` v2, `LOCAL-DEFICIT-OBSTRUCTION-001` v1, `LOCAL_HIGH_CATALOGUE_v2`, and `NINE-SEED-EXTENSION-001` v1 have status **promoted**, with no later external audit yet. The exact campaign target remains unresolved. Future versions/promotions do not inherit the prior human endorsement.
 
 ## Admitted supplied-source dependencies
 
@@ -56,3 +56,19 @@ Status: **promoted**. The exact six-class ordered endpoint partition05,42,12,15,
 Exact proof CANDIDATES/LOCAL_DEFICIT_OBSTRUCTION_v1/CANDIDATE_PROOF_v1.md SHA256 a087181773faf62559d34dd5baa4e745b4098ce74a82ca38a89fc3b3eea5f4fa; contract SHA2564362161e81bedcfad6da1d79db8d514be982bdca7adcec4eaf3440afc4dbf30f. Promoted dependencies: none. Fresh leakage, hostile AC-0008, proof-blind reconstruction argument v2, and exact comparison all passed. Complete bindings and disclosed reconstruction version history: AUDITS/LOCAL_DEFICIT_OBSTRUCTION_v1/PROMOTION_RECORD_v1.md. Current checklist remained AC-0008.
 
 **Cross-family/external audit has not run.** Outside-referee priorities: all64 original assignments and16 rows in every score table; actual surviving local classes/all15 nonsharp restrictions; auxiliary versus global threshold arithmetic. The earlier human endorsement does not cover this new result. Campaign target unresolved.
+
+## `LOCAL_HIGH_CATALOGUE_v2`
+
+Status: **promoted**. Every all-separated rank-three partition with \(A_3>5\) lies in exactly one of the fourteen labelled orbits stated in `CANDIDATES/LOCAL_HIGH_CATALOGUE_v2/CLAIM_CONTRACT_v2.md`: five sharp orbits at \(81/16\), eight nonsharp orbits at \(161/32\), and one nonsharp orbit at \(321/64\). The complete high set has \(21{,}392\) members; the literal sharp catalogue equals the union of the five sharp orbits; and no all-separated rank-three score exceeds \(81/16\).
+
+Exact proof and full bindings are in `CANDIDATES/LOCAL_HIGH_CATALOGUE_v2/CANDIDATE_PROOF_v2.md` and `AUDITS/LOCAL_HIGH_CATALOGUE_v2/PROMOTION_RECORD_v1.md`. Leakage, hostile audit at current `AC-0009`, proof-blind reconstruction, and clean exact comparison v2 passed. Promoted dependencies: none. The failed comparison v1 remains excluded.
+
+**Cross-family/external audit has not run.** Outside-referee priorities: exhaustive generation and symmetry coverage; original shared-bit score evaluation; literal endpoint orientations and sharp-template equality.
+
+## `NINE-SEED-EXTENSION-001` v1
+
+Status: **promoted**. For each literal seed `M1`–`M6`, `N3`, `N7`, and `U` in `CANDIDATES/NINE_SEED_EXTENSION_v1/CLAIM_CONTRACT_v1.md`, every all-separated rank-four extension through every contracted final class count satisfies \(A_4(\pi)\leq171/16\).
+
+Exact proof and full bindings are in `CANDIDATES/NINE_SEED_EXTENSION_v1/CANDIDATE_PROOF_v1.md` and `AUDITS/NINE_SEED_EXTENSION_v1/PROMOTION_RECORD_v1.md`. Leakage, hostile audit at current `AC-0009`, complete proof-blind reconstruction, and exact comparison passed. Promoted dependencies: none.
+
+**Cross-family/external audit has not run.** Outside-referee priorities: monotone deficit pruning; canonical extension coverage and new-class accounting; exact completeness certificates for all nine seeds and all final class counts.
