@@ -1,0 +1,113 @@
+{
+  "scope": "fresh replay of every finite computation used in the proof; no new theorem audit",
+  "status": "COMPLETE_EXACT_REFERENCE_RECONCILIATION",
+  "completed_stages": [
+    "local",
+    "nine",
+    "selected",
+    "nonseparated"
+  ],
+  "elapsed_seconds": 155.66701404191554,
+  "compiler": "/usr/bin/clang++",
+  "sdk": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+  "tested_platform": "macOS-26.3.1-arm64-arm-64bit",
+  "untested_platforms": "No cross-platform execution claim.",
+  "supplement_manifest_sha256": "9f97a93a98f66c1f44305a1fa04c8a88af7d3b1651e74d3afcba60017298d0ec",
+  "steps": [
+    {
+      "name": "local-high",
+      "elapsed_seconds": 1.9158359998837113,
+      "returncode": 0,
+      "timeout_seconds": 750
+    },
+    {
+      "name": "local-low",
+      "elapsed_seconds": 2.5234215408563614,
+      "returncode": 0,
+      "timeout_seconds": 750
+    },
+    {
+      "name": "local-orbits",
+      "elapsed_seconds": 0.5583792917896062,
+      "returncode": 0,
+      "timeout_seconds": 150
+    },
+    {
+      "name": "nine-full",
+      "elapsed_seconds": 44.02423783391714,
+      "returncode": 0,
+      "timeout_seconds": 1710
+    },
+    {
+      "name": "selected-catalog-compile",
+      "elapsed_seconds": 2.4191754581406713,
+      "returncode": 0,
+      "timeout_seconds": 120
+    },
+    {
+      "name": "selected-catalog",
+      "elapsed_seconds": 0.5132163339294493,
+      "returncode": 0,
+      "timeout_seconds": 330
+    },
+    {
+      "name": "selected-cover-filter",
+      "elapsed_seconds": 0.012573540909215808,
+      "returncode": 0,
+      "timeout_seconds": 30
+    },
+    {
+      "name": "selected-cover-compile",
+      "elapsed_seconds": 2.362391290953383,
+      "returncode": 0,
+      "timeout_seconds": 120
+    },
+    {
+      "name": "selected-cover",
+      "elapsed_seconds": 94.04976154095493,
+      "returncode": 0,
+      "timeout_seconds": 930
+    },
+    {
+      "name": "selected-outer-filter",
+      "elapsed_seconds": 0.02150291600264609,
+      "returncode": 0,
+      "timeout_seconds": 30
+    },
+    {
+      "name": "selected-outer-compile",
+      "elapsed_seconds": 2.5859833750873804,
+      "returncode": 0,
+      "timeout_seconds": 120
+    },
+    {
+      "name": "selected-outer",
+      "elapsed_seconds": 1.322341457940638,
+      "returncode": 0,
+      "timeout_seconds": 630
+    },
+    {
+      "name": "nonseparated-compile",
+      "elapsed_seconds": 0.45779870892874897,
+      "returncode": 0,
+      "timeout_seconds": 120
+    },
+    {
+      "name": "nonseparated",
+      "elapsed_seconds": 2.874509957851842,
+      "returncode": 0,
+      "timeout_seconds": 930
+    }
+  ],
+  "complete_runtime_record": {
+    "record_identifier": "EVIDENCE/PUBLICATION_v1/replay_v1/replay_result.json",
+    "sha256": "f662bfc16fead02de456c92472a9b04a531124391f2b9f84a92bffeffd30cc43"
+  },
+  "generated_output_hash_manifest": {
+    "record_identifier": "EVIDENCE/PUBLICATION_v1/replay_v1/replay_output_hashes.json",
+    "sha256": "d5193c319e4038a32bd9f7343fd82abf86e1294a6aa5059453da87ca44d95d7a"
+  },
+  "generated_files_rehashed": 80,
+  "references": "../reproducibility/references/",
+  "record_note": "External record identifiers are provenance identities, not files required to read or reproduce the proof."
+}

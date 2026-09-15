@@ -1,0 +1,297 @@
+{
+  "book_path": "PROOF_BOOK.md",
+  "book_bytes": 343673,
+  "book_sha256": "d649d6d90d69b64efdc7f54cdf1c08c8a0a887e45646da69eabc971bbf52deae",
+  "index_units": "zero-based bytes; endpoints are offset plus length",
+  "original_source_bytes_unchanged": true,
+  "source_segments": [
+    {
+      "source_path": "STATEMENT.md",
+      "label": "fixed campaign statement",
+      "chapter": null,
+      "offset_bytes_zero_based": 19910,
+      "length_bytes": 6546,
+      "sha256": "e97fa105989167164add9cc09f0db99616a5e97641e970aeb3ccd447485e3020"
+    },
+    {
+      "source_path": "CANDIDATES/FINAL_ASSEMBLY_v1/CLAIM_CONTRACT_v1.md",
+      "label": "full claim contract",
+      "chapter": "FINAL_ASSEMBLY_v1",
+      "offset_bytes_zero_based": 26939,
+      "length_bytes": 4854,
+      "sha256": "a92b32f97f1c24fdbf37b7312387a216572647f782e93d76a4be300eca200aaf"
+    },
+    {
+      "source_path": "CANDIDATES/FINAL_ASSEMBLY_v1/CANDIDATE_PROOF_v1.md",
+      "label": "full proof",
+      "chapter": "FINAL_ASSEMBLY_v1",
+      "offset_bytes_zero_based": 32162,
+      "length_bytes": 28954,
+      "sha256": "beba89e10579a1a1bf81417d1f64f22b24cfff5734f3710e43d06114fcc11c5f"
+    },
+    {
+      "source_path": "CANDIDATES/FINAL_ASSEMBLY_v1/PROMOTED_DEPENDENCIES_v1.md",
+      "label": "exact dependency statements",
+      "chapter": "FINAL_ASSEMBLY_v1",
+      "offset_bytes_zero_based": 61504,
+      "length_bytes": 18419,
+      "sha256": "a24ba0b58c1ce539b3149f635d07289ad87c3ab11237d4884de722adae1d582d"
+    },
+    {
+      "source_path": "CANDIDATES/ALL_LOW_CONNECTED_v4/CLAIM_CONTRACT_v4.md",
+      "label": "full claim contract",
+      "chapter": "ALL_LOW_CONNECTED_v4",
+      "offset_bytes_zero_based": 80462,
+      "length_bytes": 3645,
+      "sha256": "3eb97fd9d65e898da60d6193bb429edd2b76cdbf548852d98b52b8c0e7923f45"
+    },
+    {
+      "source_path": "CANDIDATES/ALL_LOW_CONNECTED_v4/CANDIDATE_PROOF_v4.md",
+      "label": "full proof",
+      "chapter": "ALL_LOW_CONNECTED_v4",
+      "offset_bytes_zero_based": 84488,
+      "length_bytes": 11901,
+      "sha256": "25502d50a68e872745844647bec830ba08ebe950ead0f06830108865d9627a33"
+    },
+    {
+      "source_path": "CANDIDATES/ALL_LOW_CONNECTED_v4/PROMOTED_DEPENDENCIES_v4.md",
+      "label": "exact dependency statements",
+      "chapter": "ALL_LOW_CONNECTED_v4",
+      "offset_bytes_zero_based": 96788,
+      "length_bytes": 8444,
+      "sha256": "c283ecfcadc02b1543f58fcf9a4f5ab5d5cfe8c3b8f15ce186cc5b506249810a"
+    },
+    {
+      "source_path": "CANDIDATES/INC_SINGLE_DOUBLE_v1/CLAIM_CONTRACT_v1.md",
+      "label": "full claim contract",
+      "chapter": "INC_SINGLE_DOUBLE_v1",
+      "offset_bytes_zero_based": 105774,
+      "length_bytes": 1255,
+      "sha256": "db8b812b82ed0ef3aaa729de83ab932e9cdfae1abb70af40335f32c6d771b178"
+    },
+    {
+      "source_path": "CANDIDATES/INC_SINGLE_DOUBLE_v1/CANDIDATE_PROOF_v1.md",
+      "label": "full proof",
+      "chapter": "INC_SINGLE_DOUBLE_v1",
+      "offset_bytes_zero_based": 107409,
+      "length_bytes": 8474,
+      "sha256": "945e880c50b54dd0282c3fd4ccd495684d4f760c110153528bf1f9befc5a0d0c"
+    },
+    {
+      "source_path": "CANDIDATES/INC_DENSE_SUPPORT_v1/CLAIM_CONTRACT_v1.md",
+      "label": "full claim contract",
+      "chapter": "INC_DENSE_SUPPORT_v1",
+      "offset_bytes_zero_based": 116419,
+      "length_bytes": 1420,
+      "sha256": "3aaae8476c988fd4566c7b914bf20392f8d024e5bbbe49bc680996dc40bdea90"
+    },
+    {
+      "source_path": "CANDIDATES/INC_DENSE_SUPPORT_v1/CANDIDATE_PROOF_v1.md",
+      "label": "full proof",
+      "chapter": "INC_DENSE_SUPPORT_v1",
+      "offset_bytes_zero_based": 118220,
+      "length_bytes": 17361,
+      "sha256": "4b7f88426b99c7dc0806f2f6f9d9a67185fade10ac2f41891a26509595bc948c"
+    },
+    {
+      "source_path": "CANDIDATES/INC_SPARSE_SHORT_CYCLES_v1/CLAIM_CONTRACT_v1.md",
+      "label": "full claim contract",
+      "chapter": "INC_SPARSE_SHORT_CYCLES_v1",
+      "offset_bytes_zero_based": 136141,
+      "length_bytes": 1393,
+      "sha256": "9a9f85084125db86167d205fbb7dd27941bd531fa7e8c3b618cb8353e5d9bc43"
+    },
+    {
+      "source_path": "CANDIDATES/INC_SPARSE_SHORT_CYCLES_v1/CANDIDATE_PROOF_v1.md",
+      "label": "full proof",
+      "chapter": "INC_SPARSE_SHORT_CYCLES_v1",
+      "offset_bytes_zero_based": 137938,
+      "length_bytes": 9113,
+      "sha256": "2dc592192e409f861e8b710cb9a1efe156912b4a3a2b5632b916703bbd917869"
+    },
+    {
+      "source_path": "CANDIDATES/INC_RANK_NINE_TREE_v1/CLAIM_CONTRACT_v1.md",
+      "label": "full claim contract",
+      "chapter": "INC_RANK_NINE_TREE_v1",
+      "offset_bytes_zero_based": 147597,
+      "length_bytes": 1285,
+      "sha256": "9c636a07afed58f9c7baf6fd785c5d593a4a119f98a4c9452cabc16d6997acbe"
+    },
+    {
+      "source_path": "CANDIDATES/INC_RANK_NINE_TREE_v1/CANDIDATE_PROOF_v1.md",
+      "label": "full proof",
+      "chapter": "INC_RANK_NINE_TREE_v1",
+      "offset_bytes_zero_based": 149267,
+      "length_bytes": 11472,
+      "sha256": "10421ea89200c83585e2493cc1718730f865dfec97e0088f2ec6ba57187cf163"
+    },
+    {
+      "source_path": "CANDIDATES/INC_CLIQUE_BOUND_v1/CLAIM_CONTRACT_v1.md",
+      "label": "full claim contract",
+      "chapter": "INC_CLIQUE_BOUND_v1",
+      "offset_bytes_zero_based": 161271,
+      "length_bytes": 857,
+      "sha256": "44b4606f6b77bf33ffcdcff8d94e8d7938d95651386173a2b262ab18c350484a"
+    },
+    {
+      "source_path": "CANDIDATES/INC_CLIQUE_BOUND_v1/CANDIDATE_PROOF_v1.md",
+      "label": "full proof",
+      "chapter": "INC_CLIQUE_BOUND_v1",
+      "offset_bytes_zero_based": 162505,
+      "length_bytes": 10113,
+      "sha256": "443547080c7a59ad6e9e827b7dcbd5d0ff3db6e80e373e338e8aaaffbc7b35e4"
+    },
+    {
+      "source_path": "CANDIDATES/INC_CLIQUE_PROBABILITY_v1/CLAIM_CONTRACT_v1.md",
+      "label": "full claim contract",
+      "chapter": "INC_CLIQUE_PROBABILITY_v1",
+      "offset_bytes_zero_based": 173173,
+      "length_bytes": 1333,
+      "sha256": "d8e13c0d5316e4ac96a85ee460c2631b77d647aff134787ae35ce29a503cc49f"
+    },
+    {
+      "source_path": "CANDIDATES/INC_CLIQUE_PROBABILITY_v1/CANDIDATE_PROOF_v1.md",
+      "label": "full proof",
+      "chapter": "INC_CLIQUE_PROBABILITY_v1",
+      "offset_bytes_zero_based": 174907,
+      "length_bytes": 12050,
+      "sha256": "012f7a44d8402201d55f7d22b7b27ceccf04f104313437ffcb8aece16ed1cb06"
+    },
+    {
+      "source_path": "CANDIDATES/COMPONENT_AVERAGING_v1/CLAIM_CONTRACT_v1.md",
+      "label": "full claim contract",
+      "chapter": "COMPONENT_AVERAGING_v1",
+      "offset_bytes_zero_based": 187519,
+      "length_bytes": 1429,
+      "sha256": "5289efdb4eed18034caebb7b64b253dff59b06107905be06e9bede28095576c8"
+    },
+    {
+      "source_path": "CANDIDATES/COMPONENT_AVERAGING_v1/CANDIDATE_PROOF_v1.md",
+      "label": "full proof",
+      "chapter": "COMPONENT_AVERAGING_v1",
+      "offset_bytes_zero_based": 189336,
+      "length_bytes": 4108,
+      "sha256": "0fe57e33a462501f7ddbeb0a91f2f8d7405d05133c1cabe3b8b0fb97b5a3d9bb"
+    },
+    {
+      "source_path": "CANDIDATES/LOCAL_HIGH_CATALOGUE_v2/CLAIM_CONTRACT_v2.md",
+      "label": "full claim contract",
+      "chapter": "LOCAL_HIGH_CATALOGUE_v2",
+      "offset_bytes_zero_based": 193995,
+      "length_bytes": 5347,
+      "sha256": "1558f7385cdbc4ad7ffb22f9d45f7aee27b554150805d20664ee9e576095333a"
+    },
+    {
+      "source_path": "CANDIDATES/LOCAL_HIGH_CATALOGUE_v2/CANDIDATE_PROOF_v2.md",
+      "label": "full proof",
+      "chapter": "LOCAL_HIGH_CATALOGUE_v2",
+      "offset_bytes_zero_based": 199735,
+      "length_bytes": 33959,
+      "sha256": "22d1ae4df759c3b3bb7737e48cda0d9b5638e5b079a53525586a7e2d590194a6"
+    },
+    {
+      "source_path": "CANDIDATES/NINE_SEED_EXTENSION_v1/CLAIM_CONTRACT_v1.md",
+      "label": "full claim contract",
+      "chapter": "NINE_SEED_EXTENSION_v1",
+      "offset_bytes_zero_based": 234242,
+      "length_bytes": 3415,
+      "sha256": "e9f999fca7449aacb816b2e50bab31769cdb69bec8df3eb631764075c3b9554c"
+    },
+    {
+      "source_path": "CANDIDATES/NINE_SEED_EXTENSION_v1/CANDIDATE_PROOF_v1.md",
+      "label": "full proof",
+      "chapter": "NINE_SEED_EXTENSION_v1",
+      "offset_bytes_zero_based": 238046,
+      "length_bytes": 14549,
+      "sha256": "0a9dcdf1415d17d8ec2c263279bb16c0d0ecdd98ed8c4539cc7885b6870cafff"
+    },
+    {
+      "source_path": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/CLAIM_CONTRACT_v2.md",
+      "label": "full claim contract",
+      "chapter": "P_SELECTED_ONE_001_v2",
+      "offset_bytes_zero_based": 253181,
+      "length_bytes": 8405,
+      "sha256": "204c995ab0846d23a963f394ea5bf810592f2fd1e651944b29f3fd4ad5b6e191"
+    },
+    {
+      "source_path": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/CANDIDATE_PROOF_v2.md",
+      "label": "full proof",
+      "chapter": "P_SELECTED_ONE_001_v2",
+      "offset_bytes_zero_based": 262011,
+      "length_bytes": 12426,
+      "sha256": "b156cc8c6f636d5317abab10b192195da3676d290ae6976d8824bd8e6a8dbb84"
+    },
+    {
+      "source_path": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/PROMOTED_DEPENDENCIES_v2.md",
+      "label": "exact dependency statements",
+      "chapter": "P_SELECTED_ONE_001_v2",
+      "offset_bytes_zero_based": 274879,
+      "length_bytes": 681,
+      "sha256": "0f72a1249f4da61b46d29293a58ce52620463aaa9ad749c57344056e3d722d77"
+    },
+    {
+      "source_path": "PROOF_WEAK/propositions/P-SLE14-001/ERRATA_AND_PATH_MAP.md",
+      "label": "authoritative source erratum",
+      "chapter": "P_SLE14_001_v1",
+      "offset_bytes_zero_based": 276320,
+      "length_bytes": 4120,
+      "sha256": "9a3b97a0f6d27da09b43d7622cba208ca8fa15d45d9e47ed4e02c66574ae1f71"
+    },
+    {
+      "source_path": "PROOF_WEAK/propositions/P-SLE14-001/CLAIM_CONTRACT_v1.md",
+      "label": "full claim contract",
+      "chapter": "P_SLE14_001_v1",
+      "offset_bytes_zero_based": 280835,
+      "length_bytes": 2175,
+      "sha256": "fa89b80d718cf9c0a4401e5c0b031740e8a2838459ecd3a1b13d6d75cb9ee0fd"
+    },
+    {
+      "source_path": "PROOF_WEAK/propositions/P-SLE14-001/CANDIDATE_PROOF_v1.md",
+      "label": "full proof",
+      "chapter": "P_SLE14_001_v1",
+      "offset_bytes_zero_based": 283407,
+      "length_bytes": 12485,
+      "sha256": "b08a81ec5d0c1a13cb853856ab3d65b86457ecef98410d9e183f0e0cdee97402"
+    },
+    {
+      "source_path": "PROOF_WEAK/propositions/P-SLE14-001/PROMOTED_DEPENDENCIES_v1.md",
+      "label": "exact dependency statements",
+      "chapter": "P_SLE14_001_v1",
+      "offset_bytes_zero_based": 296306,
+      "length_bytes": 319,
+      "sha256": "966090d8a394b7bb019bb495e1bb710814977f3a82a1c605ef6dfa1237666e48"
+    },
+    {
+      "source_path": "CANDIDATES/ATTAINMENT_v1/CLAIM_CONTRACT_v1.md",
+      "label": "full claim contract",
+      "chapter": "ATTAINMENT_v1",
+      "offset_bytes_zero_based": 297157,
+      "length_bytes": 1113,
+      "sha256": "50d253cd7784156dd3dd011574faeedca964a39c52eb341ac753562954ad88a7"
+    },
+    {
+      "source_path": "CANDIDATES/ATTAINMENT_v1/CANDIDATE_PROOF_v1.md",
+      "label": "full proof",
+      "chapter": "ATTAINMENT_v1",
+      "offset_bytes_zero_based": 298622,
+      "length_bytes": 3801,
+      "sha256": "c011e4822d8603b9132b59cb5a584e1c257a2ab3751648daded0545dc724e7df"
+    },
+    {
+      "source_path": "CANDIDATES/BALANCED_MATRIX_BOUND_v1/CLAIM_CONTRACT_v1.md",
+      "label": "full claim contract",
+      "chapter": "BALANCED_MATRIX_BOUND_v1",
+      "offset_bytes_zero_based": 302969,
+      "length_bytes": 2416,
+      "sha256": "818977f64bd09c722ca4ce90f3f3ff2bbe87cd08d4ff1960d711d012a906cd8a"
+    },
+    {
+      "source_path": "CANDIDATES/BALANCED_MATRIX_BOUND_v1/CANDIDATE_PROOF_v1.md",
+      "label": "full proof",
+      "chapter": "BALANCED_MATRIX_BOUND_v1",
+      "offset_bytes_zero_based": 305782,
+      "length_bytes": 11017,
+      "sha256": "1286f20fb7d0f183080229a88fc30c868534487c40083820dd828f5d73aa3677"
+    }
+  ]
+}

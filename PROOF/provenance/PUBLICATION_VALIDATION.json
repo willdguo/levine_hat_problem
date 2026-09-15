@@ -1,0 +1,252 @@
+{
+  "edition": "Publication v1",
+  "validation_result": "PASS",
+  "mathematical_result": {
+    "finite_optimum": "A_4(P_4) = 171/16",
+    "game_bound": "V_2 <= 57/160 = 0.35625",
+    "status": "independently audited",
+    "authority": "HUMAN_AUDIT.json",
+    "source_identity_map": "SOURCE_MAP.json"
+  },
+  "scope": "Publication fidelity, computational reproduction, compilation, layout and file integrity. Not a new mathematical claim or machine formalization.",
+  "manuscript_files": {
+    "main.tex": "3e56a1a36656b6d1f77a9fb6beea384c5e985425a717b19633ee6c58e3f20558",
+    "sections/alllow.tex": "0fd6f22a132aca6e351412a9c47b383aac30cf339169a439ef7b0a13df12ad5b",
+    "sections/attainment.tex": "4d193795aca41d2f317c294eaf7fe26966fc29e3b20a9dc12cd67ebe0b931cfe",
+    "sections/catalogue.tex": "66a429a1a85b05bfa97c42aac3e6542c8ae274110c6468c452cea8bd237406f2",
+    "sections/components.tex": "436c94498ccc2fea446194cae40e3cd418a0d5b785f064a4ce2d0f44849deccb",
+    "sections/computation.tex": "bfa865fd06000c5cc5b2b51fd0f545b8f5b41eac3f30235b7d39ec9e4afbd42e",
+    "sections/global.tex": "0e2d27e05c607b6ec66906f7fb6a2d3c13e03bac3762214c57e2db5118b7886a",
+    "sections/graph_cliques.tex": "d4d4a67fa13763f29f5400db1efb368011efe4f24d4e7235f1f77fa841e1d072",
+    "sections/graph_dense.tex": "2dc737df248b5cd3ec13da11c2c7c221bb904e2fdd6647bc920bf37a3349ec91",
+    "sections/graph_double.tex": "11cef6b28e9e1e6e7967b56143ca5d8e4d56058649de4939fdc6b2421f08ec86",
+    "sections/graph_probability.tex": "4cd42927ade834973e1cd1b86a006e71d673a6ff7eef9e03ba2ab3135aa5c759",
+    "sections/graph_ranknine.tex": "0b6666b7c0ab552af8a4e59ede9450edae3cc44f4c54e8135028cbf0eb9a9ad0",
+    "sections/graph_sparse.tex": "5e59a391b98f352da04ccadb8bbd1b3ce94d59e2cc222975d095f269fe15e46d",
+    "sections/matrix.tex": "294ed0b349ca7b3b5f4f80fc9219a253e65586ab939a4dcf0282c4df889805a4",
+    "sections/nonseparated.tex": "4ac4a988d24a4617a506ec16fee08fb0dd66ef6921c6a59388f1985499420d53",
+    "sections/seeds.tex": "cf98d45162873a576e9b13974a936a354cf7de7dd1d96239b3281991df95dc2b",
+    "sections/sharp.tex": "9acddb3459884e637ae42ef65a5210addcd7a24bb2dace24c52f1ca83c96ea84"
+  },
+  "pdf": {
+    "file": "../main.pdf",
+    "sha256": "f17571aed8715e0ca7f6da255b8b40561ad170fffd92f993c130a038773fb547",
+    "pages": 60,
+    "bytes": 637912
+  },
+  "transcription_reviews": [
+    {
+      "record_identifier": "EVIDENCE/PUBLICATION_v1/reviews/fidelity_a_v1.md",
+      "sha256": "18c21827c0ffbf6bb152a90e266a771bf502d5775de50fe1b27e41e8615b2dee",
+      "verdict": "PASS",
+      "scope": "complete transcription fidelity to the named original proofs and contracts",
+      "reviewed_input_hashes": {
+        "PROOF/sections/alllow.tex": "44ef2df9a5241ee624820a7bc23ccc332f87ed417c33f45cc7e2b241c7b309a3",
+        "CANDIDATES/ALL_LOW_CONNECTED_v4/CANDIDATE_PROOF_v4.md": "25502d50a68e872745844647bec830ba08ebe950ead0f06830108865d9627a33",
+        "CANDIDATES/ALL_LOW_CONNECTED_v4/CLAIM_CONTRACT_v4.md": "3eb97fd9d65e898da60d6193bb429edd2b76cdbf548852d98b52b8c0e7923f45",
+        "PROOF/sections/graph_dense.tex": "2dc737df248b5cd3ec13da11c2c7c221bb904e2fdd6647bc920bf37a3349ec91",
+        "CANDIDATES/INC_DENSE_SUPPORT_v1/CANDIDATE_PROOF_v1.md": "4b7f88426b99c7dc0806f2f6f9d9a67185fade10ac2f41891a26509595bc948c",
+        "CANDIDATES/INC_DENSE_SUPPORT_v1/CLAIM_CONTRACT_v1.md": "3aaae8476c988fd4566c7b914bf20392f8d024e5bbbe49bc680996dc40bdea90",
+        "PROOF/sections/graph_double.tex": "11cef6b28e9e1e6e7967b56143ca5d8e4d56058649de4939fdc6b2421f08ec86",
+        "CANDIDATES/INC_SINGLE_DOUBLE_v1/CANDIDATE_PROOF_v1.md": "945e880c50b54dd0282c3fd4ccd495684d4f760c110153528bf1f9befc5a0d0c",
+        "CANDIDATES/INC_SINGLE_DOUBLE_v1/CLAIM_CONTRACT_v1.md": "db8b812b82ed0ef3aaa729de83ab932e9cdfae1abb70af40335f32c6d771b178",
+        "PROOF/sections/graph_sparse.tex": "5e59a391b98f352da04ccadb8bbd1b3ce94d59e2cc222975d095f269fe15e46d",
+        "CANDIDATES/INC_SPARSE_SHORT_CYCLES_v1/CANDIDATE_PROOF_v1.md": "2dc592192e409f861e8b710cb9a1efe156912b4a3a2b5632b916703bbd917869",
+        "CANDIDATES/INC_SPARSE_SHORT_CYCLES_v1/CLAIM_CONTRACT_v1.md": "9a9f85084125db86167d205fbb7dd27941bd531fa7e8c3b618cb8353e5d9bc43",
+        "PROOF/main.tex": "3e56a1a36656b6d1f77a9fb6beea384c5e985425a717b19633ee6c58e3f20558"
+      },
+      "publication_sections": [
+        "sections/alllow.tex",
+        "sections/graph_dense.tex",
+        "sections/graph_double.tex",
+        "sections/graph_sparse.tex"
+      ]
+    },
+    {
+      "record_identifier": "EVIDENCE/PUBLICATION_v1/reviews/fidelity_b_v1.md",
+      "sha256": "be1e6245bd02f5c6a23a4cf451c8b033d7ad68eefb9293f51da41ea39531c4d3",
+      "verdict": "PASS",
+      "scope": "complete transcription fidelity to the named original proofs and contracts",
+      "reviewed_input_hashes": {
+        "PROOF/main.tex": "3e56a1a36656b6d1f77a9fb6beea384c5e985425a717b19633ee6c58e3f20558",
+        "PROOF/sections/graph_ranknine.tex": "0b6666b7c0ab552af8a4e59ede9450edae3cc44f4c54e8135028cbf0eb9a9ad0",
+        "PROOF/sections/graph_cliques.tex": "d4d4a67fa13763f29f5400db1efb368011efe4f24d4e7235f1f77fa841e1d072",
+        "PROOF/sections/graph_probability.tex": "4cd42927ade834973e1cd1b86a006e71d673a6ff7eef9e03ba2ab3135aa5c759",
+        "CANDIDATES/INC_RANK_NINE_TREE_v1/CANDIDATE_PROOF_v1.md": "10421ea89200c83585e2493cc1718730f865dfec97e0088f2ec6ba57187cf163",
+        "CANDIDATES/INC_RANK_NINE_TREE_v1/CLAIM_CONTRACT_v1.md": "9c636a07afed58f9c7baf6fd785c5d593a4a119f98a4c9452cabc16d6997acbe",
+        "CANDIDATES/INC_CLIQUE_BOUND_v1/CANDIDATE_PROOF_v1.md": "443547080c7a59ad6e9e827b7dcbd5d0ff3db6e80e373e338e8aaaffbc7b35e4",
+        "CANDIDATES/INC_CLIQUE_BOUND_v1/CLAIM_CONTRACT_v1.md": "44b4606f6b77bf33ffcdcff8d94e8d7938d95651386173a2b262ab18c350484a",
+        "CANDIDATES/INC_CLIQUE_PROBABILITY_v1/CANDIDATE_PROOF_v1.md": "012f7a44d8402201d55f7d22b7b27ceccf04f104313437ffcb8aece16ed1cb06",
+        "CANDIDATES/INC_CLIQUE_PROBABILITY_v1/CLAIM_CONTRACT_v1.md": "d8e13c0d5316e4ac96a85ee460c2631b77d647aff134787ae35ce29a503cc49f"
+      },
+      "publication_sections": [
+        "sections/graph_ranknine.tex",
+        "sections/graph_cliques.tex",
+        "sections/graph_probability.tex"
+      ]
+    },
+    {
+      "record_identifier": "EVIDENCE/PUBLICATION_v1/reviews/fidelity_global_v1.md",
+      "sha256": "779afc1d01826a03fe8ffc257364248411afab94e2ddef72b13d3a5e2011e22b",
+      "verdict": "PASS",
+      "scope": "complete transcription fidelity to the named original proofs and contracts",
+      "reviewed_input_hashes": {
+        "PROOF/main.tex": "3e56a1a36656b6d1f77a9fb6beea384c5e985425a717b19633ee6c58e3f20558",
+        "PROOF/sections/global.tex": "0e2d27e05c607b6ec66906f7fb6a2d3c13e03bac3762214c57e2db5118b7886a",
+        "PROOF/sections/matrix.tex": "294ed0b349ca7b3b5f4f80fc9219a253e65586ab939a4dcf0282c4df889805a4",
+        "PROOF/sections/components.tex": "436c94498ccc2fea446194cae40e3cd418a0d5b785f064a4ce2d0f44849deccb",
+        "PROOF/sections/attainment.tex": "4d193795aca41d2f317c294eaf7fe26966fc29e3b20a9dc12cd67ebe0b931cfe",
+        "CANDIDATES/FINAL_ASSEMBLY_v1/CANDIDATE_PROOF_v1.md": "beba89e10579a1a1bf81417d1f64f22b24cfff5734f3710e43d06114fcc11c5f",
+        "CANDIDATES/FINAL_ASSEMBLY_v1/CLAIM_CONTRACT_v1.md": "a92b32f97f1c24fdbf37b7312387a216572647f782e93d76a4be300eca200aaf",
+        "CANDIDATES/FINAL_ASSEMBLY_v1/PROMOTED_DEPENDENCIES_v1.md": "a24ba0b58c1ce539b3149f635d07289ad87c3ab11237d4884de722adae1d582d",
+        "CANDIDATES/BALANCED_MATRIX_BOUND_v1/CANDIDATE_PROOF_v1.md": "1286f20fb7d0f183080229a88fc30c868534487c40083820dd828f5d73aa3677",
+        "CANDIDATES/BALANCED_MATRIX_BOUND_v1/CLAIM_CONTRACT_v1.md": "818977f64bd09c722ca4ce90f3f3ff2bbe87cd08d4ff1960d711d012a906cd8a",
+        "CANDIDATES/COMPONENT_AVERAGING_v1/CANDIDATE_PROOF_v1.md": "0fe57e33a462501f7ddbeb0a91f2f8d7405d05133c1cabe3b8b0fb97b5a3d9bb",
+        "CANDIDATES/COMPONENT_AVERAGING_v1/CLAIM_CONTRACT_v1.md": "5289efdb4eed18034caebb7b64b253dff59b06107905be06e9bede28095576c8",
+        "CANDIDATES/ATTAINMENT_v1/CANDIDATE_PROOF_v1.md": "c011e4822d8603b9132b59cb5a584e1c257a2ab3751648daded0545dc724e7df",
+        "CANDIDATES/ATTAINMENT_v1/CLAIM_CONTRACT_v1.md": "50d253cd7784156dd3dd011574faeedca964a39c52eb341ac753562954ad88a7"
+      },
+      "publication_sections": [
+        "sections/global.tex",
+        "sections/matrix.tex",
+        "sections/components.tex",
+        "sections/attainment.tex"
+      ]
+    },
+    {
+      "record_identifier": "EVIDENCE/PUBLICATION_v1/reviews/fidelity_local_v1.md",
+      "sha256": "3974d1e3926f8d1968c450330759458b94e45cf62eea0ef96956b58d9e03e76e",
+      "verdict": "PASS",
+      "scope": "complete transcription fidelity to the named original proofs and contracts",
+      "reviewed_input_hashes": {
+        "PROOF/sections/catalogue.tex": "66a429a1a85b05bfa97c42aac3e6542c8ae274110c6468c452cea8bd237406f2",
+        "PROOF/sections/seeds.tex": "cf98d45162873a576e9b13974a936a354cf7de7dd1d96239b3281991df95dc2b",
+        "PROOF/main.tex": "3e56a1a36656b6d1f77a9fb6beea384c5e985425a717b19633ee6c58e3f20558",
+        "CANDIDATES/LOCAL_HIGH_CATALOGUE_v2/CANDIDATE_PROOF_v2.md": "22d1ae4df759c3b3bb7737e48cda0d9b5638e5b079a53525586a7e2d590194a6",
+        "CANDIDATES/LOCAL_HIGH_CATALOGUE_v2/CLAIM_CONTRACT_v2.md": "1558f7385cdbc4ad7ffb22f9d45f7aee27b554150805d20664ee9e576095333a",
+        "CANDIDATES/NINE_SEED_EXTENSION_v1/CANDIDATE_PROOF_v1.md": "0a9dcdf1415d17d8ec2c263279bb16c0d0ecdd98ed8c4539cc7885b6870cafff",
+        "CANDIDATES/NINE_SEED_EXTENSION_v1/CLAIM_CONTRACT_v1.md": "e9f999fca7449aacb816b2e50bab31769cdb69bec8df3eb631764075c3b9554c",
+        "PROOF/reproducibility/provenance/INVENTORY.json": "54088564719be13dab8ad5a773c2c4c9446ef1661ca72aea170a799b3d22ef4e",
+        "PROOF/reproducibility/SHA256SUMS.txt": "9f97a93a98f66c1f44305a1fa04c8a88af7d3b1651e74d3afcba60017298d0ec",
+        "PROOF/reproducibility/references/local/W4_high_cycle_summary_v2.json": "e3f810a82a60c333f4ed10125768a6116e687f8c2976d6dc4097a9c38a112ee7",
+        "PROOF/reproducibility/references/local/W5_low_cycle_summary_v1.json": "ae0edbf88b1bc733b409ad853e238550951acb0a8f0bd315eba62de314d63de2",
+        "PROOF/reproducibility/references/local/W4_high_cycle_certificate_v2.json": "20dc65a254561947f7ddb023d866d851345132d1a7379213293b3151a5fd4325",
+        "PROOF/reproducibility/references/local/W5_low_cycle_certificate_v1.json": "d3316f5212c7709f17cc6e67badb9d0d74e9d18cd16b02c88672e63e32b98b0d",
+        "PROOF/reproducibility/references/local/W5_complete_local_orbits_certificate_v1.json": "d27926cea9fe9d1fb03f72b27b8728b78e70445654c98fc9ba5ba05b9e172089",
+        "PROOF/reproducibility/references/local/W5_complete_local_orbit_summary_v1.json": "7f46139a1c9900dab38d5eed0242393530fdaaf715f4c0d46966bde194610478",
+        "PROOF/reproducibility/references/local/W5_complete_local_orbit_members_v1.jsonl": "58afa559539bd12474763ed55289f9ae37c42b7daf0fbba6dde0b25e63a84fde",
+        "PROOF/reproducibility/references/nine/certificate.json": "215a6a454150cbfa24b5f05d1789eea8ac9011161170c7704bdfc3bac4375806",
+        "PROOF/reproducibility/references/nine/summary.json": "a6f4da1007ab3fdfdf61eec352105a2e79bca923b452b943b9e4e726e03907a7",
+        "PROOF/reproducibility/references/nine/output.jsonl": "277f58bca69ce57d02ed61ce4828d31f437df366ff070241e26e1761460ed4f9"
+      },
+      "publication_sections": [
+        "sections/catalogue.tex",
+        "sections/seeds.tex"
+      ]
+    },
+    {
+      "record_identifier": "EVIDENCE/PUBLICATION_v1/reviews/fidelity_cases_v1.md",
+      "sha256": "4210ee6dc7aa6ca28b8b0191666f06f1ebf06436afafe9d13372c64658ede73c",
+      "verdict": "PASS",
+      "scope": "complete transcription fidelity to the named original proofs and contracts",
+      "reviewed_input_hashes": {
+        "PROOF/sections/sharp.tex": "9acddb3459884e637ae42ef65a5210addcd7a24bb2dace24c52f1ca83c96ea84",
+        "PROOF/sections/nonseparated.tex": "4ac4a988d24a4617a506ec16fee08fb0dd66ef6921c6a59388f1985499420d53",
+        "PROOF_WEAK/propositions/P-SELECTED-ONE-001/CANDIDATE_PROOF_v2.md": "b156cc8c6f636d5317abab10b192195da3676d290ae6976d8824bd8e6a8dbb84",
+        "PROOF_WEAK/propositions/P-SELECTED-ONE-001/CLAIM_CONTRACT_v2.md": "204c995ab0846d23a963f394ea5bf810592f2fd1e651944b29f3fd4ad5b6e191",
+        "PROOF_WEAK/propositions/P-SLE14-001/CANDIDATE_PROOF_v1.md": "b08a81ec5d0c1a13cb853856ab3d65b86457ecef98410d9e183f0e0cdee97402",
+        "PROOF_WEAK/propositions/P-SLE14-001/CLAIM_CONTRACT_v1.md": "fa89b80d718cf9c0a4401e5c0b031740e8a2838459ecd3a1b13d6d75cb9ee0fd",
+        "PROOF_WEAK/propositions/P-SLE14-001/ERRATA_AND_PATH_MAP.md": "9a3b97a0f6d27da09b43d7622cba208ca8fa15d45d9e47ed4e02c66574ae1f71",
+        "PROOF/main.tex": "3e56a1a36656b6d1f77a9fb6beea384c5e985425a717b19633ee6c58e3f20558",
+        "PROOF/sections/catalogue.tex": "66a429a1a85b05bfa97c42aac3e6542c8ae274110c6468c452cea8bd237406f2",
+        "PROOF/reproducibility/README.md": "1a0840a2a64fa365912139195ae82a31e226f511a730b023b8b221fb030167d6",
+        "PROOF/reproducibility/provenance/INVENTORY.json": "54088564719be13dab8ad5a773c2c4c9446ef1661ca72aea170a799b3d22ef4e"
+      },
+      "publication_sections": [
+        "sections/sharp.tex",
+        "sections/nonseparated.tex"
+      ]
+    },
+    {
+      "record_identifier": "EVIDENCE/PUBLICATION_v1/reviews/repro_fidelity_v1.md",
+      "sha256": "8280ae54ae77bdcb6fd1e4b0ee5f2716cc65f50931374d8456f9ee708d9dbf6f",
+      "verdict": "PASS",
+      "scope": "supplement fidelity"
+    },
+    {
+      "record_identifier": "EVIDENCE/PUBLICATION_v1/reviews/package_editorial_v1.md",
+      "sha256": "305f449878bcdbde28fb3abb74299a08ac5bdf05812b40fb6a96cd7ac00d7314",
+      "verdict": "PASS",
+      "scope": "publication instructions and build interface"
+    }
+  ],
+  "post_review_prose_only_changes": {
+    "source_sha256": "44ef2df9a5241ee624820a7bc23ccc332f87ed417c33f45cc7e2b241c7b309a3",
+    "final_sha256": "0fd6f22a132aca6e351412a9c47b383aac30cf339169a439ef7b0a13df12ad5b",
+    "operation": "three exact publication prose cleanups recommended by fidelity_a_v1",
+    "replacements": [
+      [
+        "Promoted Theorem~\\ref{double:bound}, `INC-SINGLE-DOUBLE-001` version 1, applies",
+        "Theorem~\\ref{double:bound} applies"
+      ],
+      [
+        "\\ref{ranknine:cut-bound}, applies",
+        "\\ref{ranknine:cut-bound} applies"
+      ],
+      [
+        "\\ref{sparse:bound}, applies",
+        "\\ref{sparse:bound} applies"
+      ]
+    ],
+    "mathematical_changes": []
+  },
+  "computation_appendix_typography_changes": {
+    "scope": "Typography only; no mathematical changes",
+    "before_sha256": "c47d6ce1a6f812b09cd9c87d4a0689b2366a2578a60ab6cdf561fd8f335a6176",
+    "after_sha256": "bfa865fd06000c5cc5b2b51fd0f545b8f5b41eac3f30235b7d39ec9e4afbd42e",
+    "replacements": [
+      [
+        "\\path{python3 reproducibility/replay.py verify}",
+        "\\texttt{python3 reproducibility/replay.py verify}"
+      ],
+      [
+        "\\path{python3 build.py}",
+        "\\texttt{python3 build.py}"
+      ]
+    ]
+  },
+  "reproducibility": {
+    "record": "REPRODUCTION.json",
+    "sha256": "9f97a93a98f66c1f44305a1fa04c8a88af7d3b1651e74d3afcba60017298d0ec",
+    "file_count": 60,
+    "reference_reconciliation": "COMPLETE_EXACT_REFERENCE_RECONCILIATION"
+  },
+  "compilation": {
+    "passes": 3,
+    "returncodes": [
+      0,
+      0,
+      0
+    ],
+    "unresolved_references": false,
+    "missing_glyphs": false,
+    "overfull_boxes": 0,
+    "record": {
+      "record_identifier": "EVIDENCE/PUBLICATION_v1/build_v2/build_report.json",
+      "sha256": "0dcd722c692a043bcc50ccedb9d858a2045952796809c8d809d948f02bca6c00"
+    }
+  },
+  "visual_review": {
+    "verdict": "PASS",
+    "reviewer": "root",
+    "scope": "All 60 final pages inspected in five contact sheets; final page 60 inspected at full page size. Earlier full-page checks of pages 1,16,25,30,33,37,54 were retained; only command typography on page 60 changed.",
+    "all_pages_rendered": true,
+    "physical_overflow_pages": [],
+    "record": {
+      "record_identifier": "EVIDENCE/PUBLICATION_v1/render_v2/render_report.json",
+      "sha256": "c17793c3c069a3f5a909a466b55a8f1c128fa833da6a8036b4b973e3d6328a84"
+    }
+  },
+  "omissions": "No unused approach, superseded proof, exploratory run, binary, archive or build intermediate is required or included.",
+  "record_note": "Hash-bound historical source/review identifiers refer to campaign provenance, not external mathematical dependencies. All mathematical arguments and finite reproduction inputs are included in this package."
+}

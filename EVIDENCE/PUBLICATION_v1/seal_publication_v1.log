@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/PUBLICATION_v1/seal_publication.py", line 135, in <module>
+    assert p.suffix in allowed,str(p)
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: /Users/williamguo/Documents/codex/Levine Hat Problem/PROOF/reproducibility/references/selected/wave19_uniform_edge_cover_v3.cert

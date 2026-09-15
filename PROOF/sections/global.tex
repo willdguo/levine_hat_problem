@@ -1,0 +1,453 @@
+\section{The rank-four bound and its assembly}
+\label{global:section}
+
+\subsection{Partitions, local scores, and the game}
+
+Let \(V=\F_2^4\), with \(a=(a_1,a_2,a_3,a_4)\) encoded by
+\(a_1+2a_2+4a_3+8a_4\), and put
+\[
+\Omega_4=(V\setminus\{0\})\times\F_2.
+\]
+Let \(\mathcal P_4\) denote the set of all partitions of these thirty
+labelled tokens into nonempty classes. For \(\pi\in\mathcal P_4\), write
+\(C(\pi)\) for its number of classes and \(c_\pi(a,b)\) for the class of
+\((a,b)\). Assign one independent fair bit \(e_c\) to each actual class,
+shared by all its tokens. Define
+\begin{align}
+ L_{a,b}(x)&=(a\cdot x+b\pmod 2)\in\{0,1\},\label{global:affine}\\
+ F_{\pi,e}(x)&=\sum_{a\ne0}\sum_{b\in\F_2}
+                 e_{c_\pi(a,b)}L_{a,b}(x),\label{global:score}\\
+ A_4(\pi)&=\E_e\max_{x\in V}F_{\pi,e}(x)
+ =2^{-C(\pi)}\sum_{e\in\{0,1\}^{C(\pi)}}\max_{x\in V}F_{\pi,e}(x).
+ \label{global:A4}
+\end{align}
+Each binary affine value is interpreted as the integer zero or one.
+Every maximum includes all sixteen rows, including zero. Complementary
+tokens remain distinct even when their classes coincide. The domain includes
+every class count from one through thirty, singleton classes, arbitrary
+cross-frequency identifications, and every pattern of loops or parallel edges
+in the class graph defined below. Write
+\(A_4(\mathcal P_4)=\max_{\pi\in\mathcal P_4}A_4(\pi)\); this is an actual
+maximum because \(\mathcal P_4\) is finite.
+
+A partition is \emph{all-separated} if
+\(c_\pi(a,0)\ne c_\pi(a,1)\) for every \(a\ne0\). Its \emph{class graph}
+is the undirected multigraph with one vertex per actual class and one edge
+occurrence, labelled \(a\), between \(c_\pi(a,0)\) and \(c_\pi(a,1)\).
+Parallel edges are allowed; all separation is exactly the absence of loops.
+
+For \(z\in V\setminus\{0\}\), let
+\[
+H_z=\{a\in V:a\cdot z=0\},\qquad H_0=\{a\in V:a_4=0\}.
+\]
+Here \(H_0\) is separate notation for the fixed coordinate hyperplane,
+not the value of the formula for \(H_z\) at zero. The fifteen \(H_z\),
+\(z\ne0\), are precisely the three-dimensional linear subspaces of \(V\).
+To restrict a partition to such a subspace \(P\), intersect each original
+class with \((P\setminus\{0\})\times\F_2\) and delete empty intersections.
+Surviving classes are neither split nor merged. If \(J_P\) is their set of
+original names, its score is
+\begin{equation}
+A(P)=\E_\eta\max_{\lambda\in P^*}
+ \sum_{a\in P\setminus\{0\}}\sum_{b\in\F_2}
+ \eta_{c_\pi(a,b)}(\lambda(a)+b\pmod2),
+\label{global:local}
+\end{equation}
+where \((\eta_c)_{c\in J_P}\) are independent fair bits and \(P^*\) is the
+space of all eight binary linear functionals on \(P\). A restriction is
+\emph{sharp} when \(A(P)=81/16\); a partition is \emph{none-sharp} when
+none of its fifteen restrictions is sharp. We also use \(W=\F_2^3\),
+encoded in the same low-bit-first order, and write \(A_3\) for the score
+on its fourteen tokens defined by the same rule.
+
+For the hat game, let \(S=\{-1,1\}^{\mathbb N}\), where
+\(\mathbb N=\{1,2,\ldots\}\), with the product sigma algebra and fair
+product measure \(\nu\). Let \(X,Y\) be independent random elements of
+\(S\), each of law \(\nu\). A strategy pair consists of arbitrary
+measurable functions \(f,g:S\to\mathbb N\): Player 1 chooses coordinate
+\(f(Y)\) of \(X\), and Player 2 chooses coordinate \(g(X)\) of \(Y\).
+Define
+\begin{equation}
+V_2=\sup_{f,g}\P\bigl(X_{f(Y)}=1\text{ and }Y_{g(X)}=1\bigr).
+\label{global:game}
+\end{equation}
+There is no bound on the chosen coordinates and no assumption that a strategy
+depends on finitely many coordinates. Strategies measurable for the
+completion of \(\nu\), or specified only almost everywhere, are included
+by taking measurable versions, as justified in the proof of
+Theorem~\ref{core:matrix}.
+
+\begin{theorem}\label{core:main}
+Every partition \(\pi\in\mathcal P_4\) satisfies
+\[
+A_4(\pi)\le\frac{171}{16}.
+\]
+Moreover,
+\[
+A_4(\mathcal P_4)=\frac{171}{16},
+\qquad V_2\le\frac{57}{160}=0.35625.
+\]
+In particular, the upper bound holds for every none-sharp all-separated
+partition.
+\end{theorem}
+
+The proof uses eight results proved in the later sections. The local
+catalogue, Theorem~\ref{core:catalogue}, identifies every all-separated
+rank-three restriction with score above five: it is either sharp or lies
+in one of nine specified nonsharp orbits. Theorem~\ref{core:seeds} bounds
+all separated extensions of the nine literal seeds.
+Theorem~\ref{core:alllow} treats connected partitions whose fifteen local
+scores are at most five. Theorem~\ref{core:components} expresses any
+all-separated score as an exact convex average of connected scores.
+Theorems~\ref{core:sharp} and~\ref{core:nonsep} handle, respectively, a
+sharp restriction and a nonseparated complementary pair.
+Theorem~\ref{core:attainment} gives a matching six-class partition.
+Finally, Theorem~\ref{core:matrix} transfers the finite bound to arbitrary
+measurable strategies. The remaining work in this section verifies the
+global transports, their exact class-bit laws, and the exhaustive assembly
+of these results.
+
+\subsection{Linear coordinates and actual local class-bit laws}
+\label{global:coordinates}
+
+Let \(T:V\to V\) be invertible. Transport a partition by the token bijection
+\[
+(a,b)\longmapsto(Ta,b),\qquad c_{\pi_T}(Ta,b)=c_\pi(a,b).
+\]
+Each original class has one transported class and retains its original bit.
+For every assignment \(e\) and row \(y\),
+\begin{align*}
+F_{\pi_T,e}(y)
+ &=\sum_{a\ne0,b}e_{c_\pi(a,b)}((Ta)\cdot y+b\pmod2)\\
+ &=F_{\pi,e}(T^{\mathsf T}y).
+\end{align*}
+The transpose is invertible, so it permutes all sixteen rows, including
+zero. Thus each assignment's maximum, and consequently its expectation,
+is unchanged:
+\begin{equation}
+A_4(\pi_T)=A_4(\pi).
+\label{global:linear-invariance}
+\end{equation}
+The token bijection also preserves separation, nonempty classes, repeated
+edges, and class identity.
+
+Any prescribed linear isomorphism \(P\to H_0\) extends to an invertible
+map on \(V\): choose a basis of \(P\), map it to its prescribed basis of
+\(H_0\), choose one vector outside each subspace, and map these fourth
+basis vectors to each other. The same argument extends any prescribed
+element of \(GL(3,2)\) acting on \(H_0\).
+
+For a linear isomorphism \(i:W\to P\), the restrictions
+\(a\mapsto a\cdot x\), \(x\in V\), realize every functional on \(P\).
+Indeed, any values on a basis of \(P\) extend by assigning an arbitrary
+value to a fourth basis vector, and the nondegenerate dot product identifies
+every functional on \(V\) with a unique vector \(x\). Pullback along \(i\)
+therefore gives exactly all eight functionals on \(W\). Hence the local
+maximum in \eqref{global:local} is the rank-three maximum used in the
+local theorems, independently of the chosen coordinates.
+
+Each surviving local class is the nonempty intersection of exactly one
+original global class with the local token set. Distinct surviving classes
+come from distinct global classes. Their bits are a subcollection of the
+original independent fair bits, and so have exactly the independent fair
+distribution in \eqref{global:local}. Absent original classes contribute
+nothing. This is a marginal-law statement for a single restriction; it
+does not assert independence between restrictions on different planes.
+
+\subsection{Ambient lifts of the complete local mask group}
+\label{global:masks}
+
+Theorem~\ref{core:catalogue} uses the local action
+\begin{equation}
+c'(Ma,b)=c(a,b+q_a),\qquad
+M\in GL(3,2),\quad q\in\mathcal H,
+\label{global:local-action}
+\end{equation}
+together with bijective class renaming, where
+\[
+K:\F_2^7\longrightarrow W,\qquad
+K(q)=\sum_{a\ne0}q_a a,
+\qquad \mathcal H=\ker K.
+\]
+The columns of \(K\) include the coordinate vectors, so \(K\) is onto
+and \(\dim\mathcal H=4\). For \(t\in W\), put
+\(h_t=(a\cdot t)_{a\ne0}\). If \(t\ne0\), its support is the
+four-point affine plane \(\{a:a\cdot t=1\}\). Writing this plane as
+\(a_0+\operatorname{span}(u,v)\), the sum of its vectors is
+\[
+a_0+(a_0+u)+(a_0+v)+(a_0+u+v)=0.
+\]
+Thus \(K(h_t)=0\), also when \(t=0\). The map \(t\mapsto h_t\) is
+injective because its entries at the coordinate frequencies recover \(t\).
+Its image has dimension three, and every nonzero word in it has weight four.
+
+Let \(\mathbf j\) be the all-one word of length seven. Each coordinate
+equals one at four of the seven nonzero vectors, so \(K(\mathbf j)=0\).
+Its weight seven shows that it is not an evaluation word. Consequently
+\begin{equation}
+\mathcal H=\{h_t+\varepsilon\mathbf j:
+                     t\in W,\ \varepsilon\in\F_2\},
+\label{global:mask-decomposition}
+\end{equation}
+with a unique such representation. This accounts for every allowed mask.
+
+An evaluation mask on a three-dimensional frequency subspace is a linear
+functional there, and extends to \(a\mapsto a\cdot s\) on \(V\) by the
+basis-extension argument above. Define the global endpoint swap
+\[
+c_{\pi_s}(a,b)=c_\pi(a,b+a\cdot s).
+\]
+For fixed \(e\), substituting \(b'=b+a\cdot s\) in the score gives
+\[
+F_{\pi_s,e}(x)=F_{\pi,e}(x+s).
+\]
+Translation permutes every row, so this operation preserves each
+assignment's maximum and \(A_4\).
+
+The remaining word \(\mathbf j\) lifts by reversing every global
+complementary pair. Put
+\[
+c_{\pi_R}(a,b)=c_\pi(a,b+1),\qquad
+B(e)=\sum_{a\ne0,b}e_{c_\pi(a,b)}.
+\]
+The sum \(B(e)\) counts token occurrences, including repeated occurrences
+of the same class. Since \(L_{a,b+1}(x)=1-L_{a,b}(x)\),
+\[
+F_{\pi_R,e}(x)=B(e)-F_{\pi,e}(x).
+\]
+The two complementary affine tokens at each frequency sum to one, whence
+\[
+\sum_{a\ne0,b}L_{a,b}(x)=15,
+\qquad F_{\pi,1-e}(x)=15-F_{\pi,e}(x).
+\]
+It follows that
+\[
+\max_xF_{\pi_R,e}(x)=\max_xF_{\pi,1-e}(x)+B(e)-15.
+\]
+Complementing all original class bits is a bijection of their fair cube.
+Each of the thirty token occurrences has bit expectation \(1/2\), even
+when its class occurs elsewhere; hence \(\E B=15\). Taking expectations
+proves
+\begin{equation}
+A_4(\pi_R)=A_4(\pi).
+\label{global:reversal}
+\end{equation}
+This is an expectation identity, not an equality of maxima for a fixed
+original bit assignment. No independence between repeated occurrences of
+a class was used. Both endpoint operations are token bijections, preserve
+class identities and separation, and introduce no empty classes.
+
+Combining an evaluation swap with reversal lifts every mask in
+\eqref{global:mask-decomposition}. When the selected plane is \(H_0\),
+write \(q_a=a\cdot t+\varepsilon\), and take
+\(s=(t_1,t_2,t_3,0)\). Before applying a frequency map, the global map is
+\[
+c'(a,b)=c_\pi(a,b+a\cdot s+\varepsilon).
+\]
+Its restriction realizes the exact mask. The effects on outside frequencies
+are permitted by Theorem~\ref{core:seeds}, which fixes no outside pattern.
+
+\subsection{Literal orbit transport, inverses, and class renaming}
+\label{global:orbit}
+
+The actions \((M,q)\) in \eqref{global:local-action} form a group. Applying
+\((M,q)\) and then \((N,r)\) gives linear map \(NM\) and source mask
+\(u_a=q_a+r_{Ma}\). Its frequency sum is
+\[
+\sum_{a\ne0}u_a a=K(q)+M^{-1}K(r)=0.
+\]
+The inverse of \((M,q)\) has linear map \(M^{-1}\) and mask
+\(\widetilde q_u=q_{M^{-1}u}\), with
+\[
+K(\widetilde q)=M K(q)=0.
+\]
+Thus orbit membership provides a transformation from a given restriction
+to its literal seed, in the direction required below. Class renamings
+commute with token permutations and are invertible.
+
+Suppose an all-separated global partition \(\pi\) has an actual
+restriction to some \(P\) whose score exceeds five and differs from
+\(81/16\). Send \(P\) to \(H_0\) by an ambient linear map, obtaining
+\(\pi'\). By Section~\ref{global:coordinates}, the full score, local
+score, and local class equivalences are preserved.
+Theorem~\ref{core:catalogue} places this restriction in the orbit of one
+of the nine nonsharp literal seeds, and rules out every other score above
+five. The literal ordered seeds, including the displayed noncanonical
+names in \(N_7\), are the same seeds used in Theorem~\ref{core:seeds}.
+
+Choose \((M,q)\) sending the current local restriction to its seed,
+followed by the required class renaming. Extend \(M\) to an invertible
+map \(T\) of \(V\) preserving \(H_0\), and lift \(q\) as in
+Section~\ref{global:masks}. Applying the mask first and the frequency map
+second gives exactly
+\[
+c_\sigma(Ta,b)=c_{\pi'}(a,b+a\cdot s+\varepsilon).
+\]
+On \(H_0\), this is
+\(c_\sigma(Ma,b)=c_{\pi'}(a,b+q_a)\), the prescribed local action.
+Each ambient operation preserves the full score.
+
+A local name belongs to one actual full class whenever that class meets
+\(H_0\). Rename these full classes by the bijection from the local orbit
+equivalence, and give every remaining full class a distinct fresh name
+outside the seed names. This is a bijection of original full classes: it
+neither merges classes nor splits a class. Carry each original fair bit
+along this bijection, preserving its complete joint law and every token
+contribution. This also handles the displayed names of \(N_7\).
+
+The resulting all-separated \(\sigma\) has the literal seed as its
+induced equivalence relation and satisfies \(A_4(\sigma)=A_4(\pi)\).
+If the seed has \(r\) classes, every additional class contains at least
+one of the sixteen outside tokens, so
+\[
+r\le C(\sigma)\le r+16.
+\]
+All outside identifications, including identifications with seed classes,
+are in the domain of Theorem~\ref{core:seeds}. Therefore
+\begin{equation}
+A_4(\pi)=A_4(\sigma)\le\frac{171}{16}.
+\label{global:high-bound}
+\end{equation}
+This argument does not require connectedness or any statement about the
+other fourteen scores after transport.
+
+\subsection{The exhaustive finite case assembly}
+\label{global:assembly}
+
+First let \(\pi\) be connected and all-separated. Its loopless class
+graph has fifteen edge occurrences and at least two vertices. A spanning
+tree has \(C(\pi)-1\) edge occurrences, so
+\[
+2\le C(\pi)\le16.
+\]
+Parallel edges do not affect this count. Consider its fifteen actual
+local scores.
+\begin{enumerate}
+\item If one score is \(81/16\), Theorem~\ref{core:catalogue} identifies
+the restriction with an element of the literal sharp catalogue
+\(\mathcal S_P\). Every restriction is all-separated with between two
+and fourteen nonempty classes, as required by that theorem. The catalogue
+has exactly the templates, masks, coordinates, and canonicalization used
+in Theorem~\ref{core:sharp}. That theorem therefore gives
+\(A_4(\pi)\le171/16\). A single eligible plane suffices, irrespective
+of how many other planes are sharp.
+\item Suppose none of the scores is \(81/16\), and all fifteen are at
+most five. Theorem~\ref{core:alllow} applies to the connected class graph
+and to the actual local rows and bit laws verified in
+Section~\ref{global:coordinates}. Thus \(A_4(\pi)\le171/16\).
+\item Suppose none of the scores is \(81/16\), and at least one is
+greater than five. The literal orbit transport of
+Section~\ref{global:orbit} applies to that high nonsharp restriction,
+and \eqref{global:high-bound} gives \(A_4(\pi)\le171/16\).
+\end{enumerate}
+These cases are disjoint and exhaustive. Equality with \(81/16\) is
+included in the first case and equality with five in the second. We
+classify the actual restrictions of the current partition, never
+independently selectable local partitions, and assert no independence
+among the fifteen restrictions.
+
+Now let \(\pi\) be any all-separated partition. By
+Theorem~\ref{core:components},
+\[
+A_4(\pi)=\sum_{i=1}^m\lambda_iA_4(\pi_i)
+\le\sum_{i=1}^m\lambda_i\frac{171}{16}
+=\frac{171}{16},
+\]
+where each leaf \(\pi_i\) is connected and all-separated, the rational
+weights are nonnegative and sum to one, and all leaves retain the same
+thirty labelled tokens. Each leaf uses its own actual classes and local
+restrictions. A none-sharp original partition may yield a sharp leaf;
+such a leaf is covered by the first case above. No preservation of
+none-sharpness is required.
+
+If \(\pi\) is not all-separated, define
+\[
+s_\pi=\bigl|\{a\ne0:c_\pi(a,0)\ne c_\pi(a,1)\}\bigr|.
+\]
+At least one of the fifteen pairs has equal endpoint classes, so
+\(s_\pi\le14\). Theorem~\ref{core:nonsep} gives the same upper bound.
+The two alternatives include every partition, including the one-class
+partition and every loop pattern. Thus
+\[
+\max_{\pi\in\mathcal P_4}A_4(\pi)\le\frac{171}{16}.
+\]
+The six-class witness of Theorem~\ref{core:attainment} belongs to
+\(\mathcal P_4\) and has the matching score, proving
+\begin{equation}
+\max_{\pi\in\mathcal P_4}A_4(\pi)=\frac{171}{16}.
+\label{global:optimum}
+\end{equation}
+The attainment assertion requires no none-sharp hypothesis for its witness.
+
+\subsection{The affine matrix and the measurable-game bound}
+\label{global:matrix-application}
+
+Index all sixteen rows by \(x\in V\), equivalently by
+\(r(x)=1+x_1+2x_2+4x_3+8x_4\). Index all thirty columns by
+\((a,b)\in\Omega_4\), equivalently by
+\[
+j(a,b)=2(a-1)+b+1\in\{1,\ldots,30\},
+\]
+where \(a\) is its integer encoding. Both index maps are bijections.
+Set
+\[
+M_{r(x),j(a,b)}=L_{a,b}(x)=(a\cdot x+b\pmod2).
+\]
+This is a binary matrix with \(m=16\) and \(n=30\), and includes the
+zero row.
+
+For fixed \((a,b)\), choose a coordinate \(i\) with \(a_i=1\) and
+let \(u\) be that coordinate vector. Translation by \(u\) is a
+fixed-point-free involution on \(V\), dividing the sixteen rows into
+eight pairs, and
+\[
+L_{a,b}(x+u)=1-L_{a,b}(x).
+\]
+Exactly one row in each pair has value one. Every column therefore has
+exactly eight ones, equal to \(m/2\).
+
+The labelled columns are pairwise distinct. Equality of the columns for
+\((a,b)\) and \((a',b')\) at zero gives \(b=b'\); equality on all
+rows then implies
+\[
+(a+a')\cdot x=0\qquad(x\in V).
+\]
+Testing the coordinate vectors yields \(a=a'\). Thus no row or column
+needs to be removed to meet the hypotheses of Theorem~\ref{core:matrix}.
+
+The column index bijection induces a bijection between all partitions
+\(\tau\) of \(\{1,\ldots,30\}\) and all partitions
+\(\pi\in\mathcal P_4\), by
+\[
+(a,b)\sim_\pi(a',b')
+\quad\Longleftrightarrow\quad
+j(a,b)\sim_\tau j(a',b').
+\]
+Its inverse sends each token partition to a unique column partition.
+Nonempty actual classes correspond bijectively, with no splitting or
+merging, for every class count from one through thirty and without a
+separation assumption. Carrying the actual class bits along the bijection
+preserves the independent fair law and every shared occurrence. For each
+assignment and every row,
+\[
+\sum_{j=1}^{30}M_{r(x),j}e_{c_\tau(j)}
+=\sum_{a\ne0}\sum_{b\in\F_2}L_{a,b}(x)e_{c_\pi(a,b)}.
+\]
+Both maxima use the same sixteen rows and both expectations the same
+complete class-bit cube. Hence
+\[
+A_M(\tau)=A_4(\pi),\qquad
+\max_{\tau\in\mathcal P_{30}}A_M(\tau)
+=\max_{\pi\in\mathcal P_4}A_4(\pi).
+\]
+The measurable game in Theorem~\ref{core:matrix} is precisely
+\eqref{global:game}: each player chooses a coordinate on their own stack
+using the other stack, and both chosen signs must be one. Applying that
+theorem with the verified values \(m=16\), \(n=30\), and then using
+\eqref{global:optimum}, gives
+\[
+V_2\le\frac1{30}\max_{\tau\in\mathcal P_{30}}A_M(\tau)
+=\frac1{30}\max_{\pi\in\mathcal P_4}A_4(\pi)
+=\frac{171}{480}=\frac{57}{160}=0.35625.
+\]
+This completes the proof of Theorem~\ref{core:main}.

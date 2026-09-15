@@ -1,0 +1,3409 @@
+
+--- PAGE 1 ---
+A rank-four bound for Levine’s
+two-player hat problem
+Abstract
+In Levine’s two-player hat problem, each player sees an independent infinite stack
+of fair binary hats on the other player and chooses a position in their own stack. Both
+selected hats must have the prescribed colour. We prove the upper bound V ≤57/160=
+2
+0.35625 for arbitrary measurable strategies. The finite result underlying the bound is
+max A (π) = 171/16, where π ranges over every partition of the thirty nonconstant
+π 4
+affinebinaryfunctionsonF4. Theproofcombinesexactfiniteclassificationsandextension
+2
+certificates with an analytic incidence estimate for the remaining all-separated case. A
+six-class partition attains the finite optimum. All mathematical arguments, including the
+measurable-game reduction, are given here; the accompanying supplement contains the
+source code, reference outputs, certificates, and instructions for reproducing every finite
+computation used.
+Contents
+1 The rank-four bound and its assembly 4
+1.1 Partitions, local scores, and the game . . . . . . . . . . . . . . . . . . . . . . 4
+1.2 Linear coordinates and actual local class-bit laws . . . . . . . . . . . . . . . . 5
+1.3 Ambient lifts of the complete local mask group . . . . . . . . . . . . . . . . . 6
+1.4 Literal orbit transport, inverses, and class renaming . . . . . . . . . . . . . . 7
+1.5 The exhaustive finite case assembly . . . . . . . . . . . . . . . . . . . . . . . . 8
+1.6 The affine matrix and the measurable-game bound . . . . . . . . . . . . . . . 9
+2 A balanced-matrix bound for measurable strategies 10
+3 Averaging over class-graph components 12
+4 An exact six-class attainment partition 13
+5 The complete rank-three catalogue above five 15
+5.1 Objects and the classification . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+5.2 An exhaustive graph domain . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+5.3 Score symmetries and complete orientation coverage . . . . . . . . . . . . . . 17
+5.4 A safe score filter . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+5.5 Exact scores and finite inventories . . . . . . . . . . . . . . . . . . . . . . . . 19
+5.6 Orbit comparison and literal attainment . . . . . . . . . . . . . . . . . . . . . 20
+5.7 Finite certificate and conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+6 Every extension of the nine nonsharp seeds 22
+6.1 The exact loss and its monotonicity . . . . . . . . . . . . . . . . . . . . . . . . 22
+6.2 Exact evaluation on the full assignment cube . . . . . . . . . . . . . . . . . . 23
+6.3 Complete extension enumeration and terminal counts . . . . . . . . . . . . . 23
+1
+
+--- PAGE 2 ---
+6.4 Completed finite certificate . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+7 Extensions of a sharp hyperplane restriction 26
+7.1 The head-demand score-loss identity . . . . . . . . . . . . . . . . . . . . . . . 26
+7.2 Literal catalogue construction and symmetry coverage . . . . . . . . . . . . . 27
+7.3 The exact extension skeleton and its total count. . . . . . . . . . . . . . . . . 27
+7.4 Exact partial-loss certificates . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+7.5 Exhaustion and independent reconciliation . . . . . . . . . . . . . . . . . . . . 29
+8 Partitions with a nonseparated complementary pair 30
+8.1 The class-incidence identity, including loops . . . . . . . . . . . . . . . . . . . 30
+8.2 The cases with at most thirteen separated labels . . . . . . . . . . . . . . . . 31
+8.3 A universal seven-edge loss lemma . . . . . . . . . . . . . . . . . . . . . . . . 32
+8.4 The case of fourteen separated labels . . . . . . . . . . . . . . . . . . . . . . . 33
+9 The connected case with all local scores at most five 34
+9.1 Original objects and hypotheses . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+9.2 A uniform support bound . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+9.3 Complementation and expected score ranges . . . . . . . . . . . . . . . . . . . 36
+9.4 The pointwise incidence loss . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+9.5 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+10 Dense graphs and graphs on at most six vertices 38
+10.1 Original probability space and elementary obstructions . . . . . . . . . . . . . 38
+10.2 Multiplicities: the case of at most thirteen endpoint pairs . . . . . . . . . . . 39
+10.3 Reduction for at most six vertices . . . . . . . . . . . . . . . . . . . . . . . . . 40
+10.4 The complete graph on six vertices . . . . . . . . . . . . . . . . . . . . . . . . 41
+10.5 One missing pair and one doubled pair on six vertices . . . . . . . . . . . . . 42
+10.5.1 Disjoint pairs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+10.5.2 Pairs sharing a vertex . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+11 Graphs with a single doubled endpoint pair 43
+11.1 The original linear probability space . . . . . . . . . . . . . . . . . . . . . . . 43
+11.2 Exactly four frequency normals can cover the selected branch . . . . . . . . . 44
+11.3 The seven-edge simple subgraph has edge-vector rank at least four . . . . . . 44
+11.4 Count the covering assignments in the original dual space . . . . . . . . . . . 45
+11.5 Finish the support bound . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+12 Sparse graphs and short even edge sets 46
+12.1 Cycle-space dimension . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+12.2 Even edge sets with at most three edges . . . . . . . . . . . . . . . . . . . . . 47
+12.3 Incidence with hyperplanes . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+12.4 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+13 A spanning-tree bound for ten vertices 49
+13.1 Compatible subsets of nine frequency labels . . . . . . . . . . . . . . . . . . . 49
+13.2 A spanning tree containing no complete halfspace . . . . . . . . . . . . . . . . 51
+13.3 Application to the random cut . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+2
+
+--- PAGE 3 ---
+14 Four-clique bounds with fifteen edges 52
+14.1 Neighbor transfers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+14.2 Triangle estimates through nine edges . . . . . . . . . . . . . . . . . . . . . . 54
+14.3 Four-clique estimates through nine edges . . . . . . . . . . . . . . . . . . . . . 54
+15 Cut probabilities from hyperplane components 55
+15.1 Cut multiplicities under the original vertex bits . . . . . . . . . . . . . . . . . 55
+15.2 Hyperplane components and overlap charging . . . . . . . . . . . . . . . . . . 56
+15.3 Seven-edge component types and four-cliques . . . . . . . . . . . . . . . . . . 57
+15.4 The three vertex counts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 58
+16 Computational supplement and reproduction 59
+3
+
+--- PAGE 4 ---
+1 The rank-four bound and its assembly
+1.1 Partitions, local scores, and the game
+Let V = F4, with a = (a ,a ,a ,a ) encoded by a +2a +4a +8a , and put
+2 1 2 3 4 1 2 3 4
+Ω = (V \{0})×F .
+4 2
+Let P denote the set of all partitions of these thirty labelled tokens into nonempty classes.
+4
+For π ∈ P , write C(π) for its number of classes and c (a,b) for the class of (a,b). Assign
+4 π
+one independent fair bit e to each actual class, shared by all its tokens. Define
+c
+L (x) = (a·x+b (mod 2)) ∈ {0,1}, (1.1)
+a,b
+F (x) = X X e L (x), (1.2)
+π,e cπ(a,b) a,b
+a̸=0b∈F
+2
+A (π) = E maxF (x) = 2−C(π) X maxF (x). (1.3)
+4 e π,e π,e
+x∈V x∈V
+e∈{0,1}C(π)
+Each binary affine value is interpreted as the integer zero or one. Every maximum includes
+all sixteen rows, including zero. Complementary tokens remain distinct even when their
+classes coincide. The domain includes every class count from one through thirty, singleton
+classes, arbitrary cross-frequency identifications, and every pattern of loops or parallel edges
+in the class graph defined below. Write A (P ) = max A (π); this is an actual maximum
+4 4 π∈P4 4
+because P is finite.
+4
+A partition is all-separated if c (a,0) ̸= c (a,1) for every a ̸= 0. Its class graph is the
+π π
+undirected multigraph with one vertex per actual class and one edge occurrence, labelled a,
+between c (a,0) and c (a,1). Parallel edges are allowed; all separation is exactly the absence
+π π
+of loops.
+For z ∈ V \{0}, let
+H = {a ∈ V : a·z = 0}, H = {a ∈ V : a = 0}.
+z 0 4
+Here H is separate notation for the fixed coordinate hyperplane, not the value of the formula
+0
+for H at zero. The fifteen H , z ̸= 0, are precisely the three-dimensional linear subspaces of
+z z
+V. TorestrictapartitiontosuchasubspaceP, intersecteachoriginalclasswith(P\{0})×F
+2
+and delete empty intersections. Surviving classes are neither split nor merged. If J is their
+P
+set of original names, its score is
+A(P) = E max X X η (λ(a)+b (mod 2)), (1.4)
+η
+λ∈P∗
+cπ(a,b)
+a∈P\{0}b∈F
+2
+where (η ) are independent fair bits and P∗ is the space of all eight binary linear
+c c∈JP
+functionals on P. A restriction is sharp when A(P) = 81/16; a partition is none-sharp when
+none of its fifteen restrictions is sharp. We also use W = F3, encoded in the same low-bit-first
+2
+order, and write A for the score on its fourteen tokens defined by the same rule.
+3
+For the hat game, let S = {−1,1} N, where N = {1,2,...}, with the product sigma algebra
+and fair product measure ν. Let X,Y be independent random elements of S, each of law
+ν. A strategy pair consists of arbitrary measurable functions f,g : S → N: Player 1 chooses
+coordinate f(Y) of X, and Player 2 chooses coordinate g(X) of Y. Define
+V = supP(cid:0) X = 1 and Y = 1(cid:1) . (1.5)
+2 f(Y) g(X)
+f,g
+There is no bound on the chosen coordinates and no assumption that a strategy depends on
+finitely many coordinates. Strategies measurable for the completion of ν, or specified only
+almost everywhere, are included by taking measurable versions, as justified in the proof of
+Theorem 2.1.
+4
+
+--- PAGE 5 ---
+Theorem 1.1. Every partition π ∈ P satisfies
+4
+171
+A (π) ≤ .
+4 16
+Moreover,
+171 57
+A (P ) = , V ≤ = 0.35625.
+4 4 16 2 160
+In particular, the upper bound holds for every none-sharp all-separated partition.
+The proof uses eight results proved in the later sections. The local catalogue, Theorem 5.1,
+identifies every all-separated rank-three restriction with score above five: it is either sharp or
+lies in one of nine specified nonsharp orbits. Theorem 6.1 bounds all separated extensions
+of the nine literal seeds. Theorem 9.1 treats connected partitions whose fifteen local scores
+are at most five. Theorem 3.1 expresses any all-separated score as an exact convex average
+of connected scores. Theorems 7.1 and 8.1 handle, respectively, a sharp restriction and a
+nonseparated complementary pair. Theorem 4.1 gives a matching six-class partition. Finally,
+Theorem 2.1 transfers the finite bound to arbitrary measurable strategies. The remaining
+workinthissectionverifiestheglobaltransports, theirexactclass-bitlaws, andtheexhaustive
+assembly of these results.
+1.2 Linear coordinates and actual local class-bit laws
+Let T : V → V be invertible. Transport a partition by the token bijection
+(a,b) 7−→ (Ta,b), c (Ta,b) = c (a,b).
+πT π
+Each original class has one transported class and retains its original bit. For every assignment
+e and row y,
+F (y) = X e ((Ta)·y+b (mod 2))
+πT,e cπ(a,b)
+a̸=0,b
+= F (TTy).
+π,e
+The transpose is invertible, so it permutes all sixteen rows, including zero. Thus each
+assignment’s maximum, and consequently its expectation, is unchanged:
+A (π ) = A (π). (1.6)
+4 T 4
+The token bijection also preserves separation, nonempty classes, repeated edges, and class
+identity.
+Any prescribed linear isomorphism P → H extends to an invertible map on V: choose a
+0
+basis of P, map it to its prescribed basis of H , choose one vector outside each subspace, and
+0
+map these fourth basis vectors to each other. The same argument extends any prescribed
+element of GL(3,2) acting on H .
+0
+For a linear isomorphism i : W → P, the restrictions a 7→ a·x, x ∈ V, realize every
+functional on P. Indeed, any values on a basis of P extend by assigning an arbitrary value to
+a fourth basis vector, and the nondegenerate dot product identifies every functional on V
+with a unique vector x. Pullback along i therefore gives exactly all eight functionals on W.
+Hence the local maximum in (1.4) is the rank-three maximum used in the local theorems,
+independently of the chosen coordinates.
+Each surviving local class is the nonempty intersection of exactly one original global
+class with the local token set. Distinct surviving classes come from distinct global classes.
+Their bits are a subcollection of the original independent fair bits, and so have exactly the
+independent fair distribution in (1.4). Absent original classes contribute nothing. This is
+a marginal-law statement for a single restriction; it does not assert independence between
+restrictions on different planes.
+5
+
+--- PAGE 6 ---
+1.3 Ambient lifts of the complete local mask group
+Theorem 5.1 uses the local action
+c′(Ma,b) = c(a,b+q ), M ∈ GL(3,2), q ∈ H, (1.7)
+a
+together with bijective class renaming, where
+K : F7 −→ W, K(q) = X q a, H = kerK.
+2 a
+a̸=0
+The columns of K include the coordinate vectors, so K is onto and dimH = 4. For t ∈ W,
+put h = (a·t) . If t ̸= 0, its support is the four-point affine plane {a : a·t = 1}. Writing
+t a̸=0
+this plane as a +span(u,v), the sum of its vectors is
+0
+a +(a +u)+(a +v)+(a +u+v) = 0.
+0 0 0 0
+Thus K(h ) = 0, also when t = 0. The map t 7→ h is injective because its entries at the
+t t
+coordinate frequencies recover t. Its image has dimension three, and every nonzero word in it
+has weight four.
+Let j be the all-one word of length seven. Each coordinate equals one at four of the
+seven nonzero vectors, so K(j) = 0. Its weight seven shows that it is not an evaluation word.
+Consequently
+H = {h +εj : t ∈ W, ε ∈ F }, (1.8)
+t 2
+with a unique such representation. This accounts for every allowed mask.
+An evaluation mask on a three-dimensional frequency subspace is a linear functional there,
+and extends to a 7→ a·s on V by the basis-extension argument above. Define the global
+endpoint swap
+c (a,b) = c (a,b+a·s).
+πs π
+For fixed e, substituting b′ = b+a·s in the score gives
+F (x) = F (x+s).
+πs,e π,e
+Translation permutes every row, so this operation preserves each assignment’s maximum and
+A .
+4
+The remaining word j lifts by reversing every global complementary pair. Put
+c (a,b) = c (a,b+1), B(e) = X e .
+πR π cπ(a,b)
+a̸=0,b
+The sum B(e) counts token occurrences, including repeated occurrences of the same class.
+Since L (x) = 1−L (x),
+a,b+1 a,b
+F (x) = B(e)−F (x).
+πR,e π,e
+The two complementary affine tokens at each frequency sum to one, whence
+X L (x) = 15, F (x) = 15−F (x).
+a,b π,1−e π,e
+a̸=0,b
+It follows that
+maxF (x) = maxF (x)+B(e)−15.
+x
+πR,e
+x
+π,1−e
+6
+
+--- PAGE 7 ---
+Complementing all original class bits is a bijection of their fair cube. Each of the thirty token
+occurrences has bit expectation 1/2, even when its class occurs elsewhere; hence EB = 15.
+Taking expectations proves
+A (π ) = A (π). (1.9)
+4 R 4
+This is an expectation identity, not an equality of maxima for a fixed original bit assignment.
+No independence between repeated occurrences of a class was used. Both endpoint operations
+are token bijections, preserve class identities and separation, and introduce no empty classes.
+Combining an evaluation swap with reversal lifts every mask in (1.8). When the selected
+plane is H , write q = a·t+ε, and take s = (t ,t ,t ,0). Before applying a frequency map,
+0 a 1 2 3
+the global map is
+c′(a,b) = c (a,b+a·s+ε).
+π
+Its restriction realizes the exact mask. The effects on outside frequencies are permitted by
+Theorem 6.1, which fixes no outside pattern.
+1.4 Literal orbit transport, inverses, and class renaming
+The actions (M,q) in (1.7) form a group. Applying (M,q) and then (N,r) gives linear map
+NM and source mask u = q +r . Its frequency sum is
+a a Ma
+X u a = K(q)+M−1K(r) = 0.
+a
+a̸=0
+The inverse of (M,q) has linear map M−1 and mask q = q , with
+eu M−1u
+K(q) = MK(q) = 0.
+e
+Thus orbit membership provides a transformation from a given restriction to its literal seed,
+in the direction required below. Class renamings commute with token permutations and are
+invertible.
+Suppose an all-separated global partition π has an actual restriction to some P whose
+score exceeds five and differs from 81/16. Send P to H by an ambient linear map, obtaining
+0
+π′. By Section 1.2, the full score, local score, and local class equivalences are preserved.
+Theorem 5.1 places this restriction in the orbit of one of the nine nonsharp literal seeds, and
+rules out every other score above five. The literal ordered seeds, including the displayed
+noncanonical names in N , are the same seeds used in Theorem 6.1.
+7
+Choose (M,q) sending the current local restriction to its seed, followed by the required
+class renaming. Extend M to an invertible map T of V preserving H , and lift q as in
+0
+Section 1.3. Applying the mask first and the frequency map second gives exactly
+c (Ta,b) = c (a,b+a·s+ε).
+σ π′
+On H , this is c (Ma,b) = c (a,b+q ), the prescribed local action. Each ambient operation
+0 σ π′ a
+preserves the full score.
+A local name belongs to one actual full class whenever that class meets H . Rename
+0
+these full classes by the bijection from the local orbit equivalence, and give every remaining
+full class a distinct fresh name outside the seed names. This is a bijection of original full
+classes: it neither merges classes nor splits a class. Carry each original fair bit along this
+bijection, preserving its complete joint law and every token contribution. This also handles
+the displayed names of N .
+7
+The resulting all-separated σ has the literal seed as its induced equivalence relation and
+satisfies A (σ) = A (π). If the seed has r classes, every additional class contains at least one
+4 4
+of the sixteen outside tokens, so
+r ≤ C(σ) ≤ r+16.
+7
+
+--- PAGE 8 ---
+All outside identifications, including identifications with seed classes, are in the domain of
+Theorem 6.1. Therefore
+171
+A (π) = A (σ) ≤ . (1.10)
+4 4 16
+This argument does not require connectedness or any statement about the other fourteen
+scores after transport.
+1.5 The exhaustive finite case assembly
+Firstletπ beconnectedandall-separated. Itslooplessclassgraphhasfifteenedgeoccurrences
+and at least two vertices. A spanning tree has C(π)−1 edge occurrences, so
+2 ≤ C(π) ≤ 16.
+Parallel edges do not affect this count. Consider its fifteen actual local scores.
+1. If one score is 81/16, Theorem 5.1 identifies the restriction with an element of the
+literal sharp catalogue S . Every restriction is all-separated with between two and
+P
+fourteen nonempty classes, as required by that theorem. The catalogue has exactly
+the templates, masks, coordinates, and canonicalization used in Theorem 7.1. That
+theorem therefore gives A (π) ≤ 171/16. A single eligible plane suffices, irrespective of
+4
+how many other planes are sharp.
+2. Suppose none of the scores is 81/16, and all fifteen are at most five. Theorem 9.1
+applies to the connected class graph and to the actual local rows and bit laws verified
+in Section 1.2. Thus A (π) ≤ 171/16.
+4
+3. Suppose none of the scores is 81/16, and at least one is greater than five. The literal
+orbit transport of Section 1.4 applies to that high nonsharp restriction, and (1.10) gives
+A (π) ≤ 171/16.
+4
+These cases are disjoint and exhaustive. Equality with 81/16 is included in the first case and
+equality with five in the second. We classify the actual restrictions of the current partition,
+never independently selectable local partitions, and assert no independence among the fifteen
+restrictions.
+Now let π be any all-separated partition. By Theorem 3.1,
+m m 171 171
+A (π) = X λ A (π ) ≤ X λ = ,
+4 i 4 i i 16 16
+i=1 i=1
+where each leaf π is connected and all-separated, the rational weights are nonnegative and
+i
+sum to one, and all leaves retain the same thirty labelled tokens. Each leaf uses its own
+actual classes and local restrictions. A none-sharp original partition may yield a sharp leaf;
+such a leaf is covered by the first case above. No preservation of none-sharpness is required.
+If π is not all-separated, define
+s
+π
+= (cid:12) (cid:12){a ̸= 0 : c
+π
+(a,0) ̸= c
+π
+(a,1)} (cid:12) (cid:12).
+At least one of the fifteen pairs has equal endpoint classes, so s ≤ 14. Theorem 8.1 gives
+π
+the same upper bound. The two alternatives include every partition, including the one-class
+partition and every loop pattern. Thus
+171
+maxA (π) ≤ .
+4 16
+π∈P4
+8
+
+--- PAGE 9 ---
+The six-class witness of Theorem 4.1 belongs to P and has the matching score, proving
+4
+171
+maxA (π) = . (1.11)
+4 16
+π∈P4
+The attainment assertion requires no none-sharp hypothesis for its witness.
+1.6 The affine matrix and the measurable-game bound
+Index all sixteen rows by x ∈ V, equivalently by r(x) = 1+x +2x +4x +8x . Index all
+1 2 3 4
+thirty columns by (a,b) ∈ Ω , equivalently by
+4
+j(a,b) = 2(a−1)+b+1 ∈ {1,...,30},
+where a is its integer encoding. Both index maps are bijections. Set
+M = L (x) = (a·x+b (mod 2)).
+r(x),j(a,b) a,b
+This is a binary matrix with m = 16 and n = 30, and includes the zero row.
+For fixed (a,b), choose a coordinate i with a = 1 and let u be that coordinate vector.
+i
+Translation by u is a fixed-point-free involution on V, dividing the sixteen rows into eight
+pairs, and
+L (x+u) = 1−L (x).
+a,b a,b
+Exactly one row in each pair has value one. Every column therefore has exactly eight ones,
+equal to m/2.
+The labelled columns are pairwise distinct. Equality of the columns for (a,b) and (a′,b′)
+at zero gives b = b′; equality on all rows then implies
+(a+a′)·x = 0 (x ∈ V).
+Testing the coordinate vectors yields a = a′. Thus no row or column needs to be removed to
+meet the hypotheses of Theorem 2.1.
+The column index bijection induces a bijection between all partitions τ of {1,...,30} and
+all partitions π ∈ P , by
+4
+(a,b) ∼ (a′,b′) ⇐⇒ j(a,b) ∼ j(a′,b′).
+π τ
+Its inverse sends each token partition to a unique column partition. Nonempty actual classes
+correspond bijectively, with no splitting or merging, for every class count from one through
+thirty and without a separation assumption. Carrying the actual class bits along the bijection
+preserves the independent fair law and every shared occurrence. For each assignment and
+every row,
+30
+X M e = X X L (x)e .
+r(x),j cτ(j) a,b cπ(a,b)
+j=1 a̸=0b∈F 2
+Both maxima use the same sixteen rows and both expectations the same complete class-bit
+cube. Hence
+A (τ) = A (π), max A (τ) = maxA (π).
+M 4 M 4
+τ∈P30 π∈P4
+The measurable game in Theorem 2.1 is precisely (1.5): each player chooses a coordinate on
+their own stack using the other stack, and both chosen signs must be one. Applying that
+theorem with the verified values m = 16, n = 30, and then using (1.11), gives
+1 1 171 57
+V ≤ max A (τ) = maxA (π) = = = 0.35625.
+2 30 M 30 4 480 160
+τ∈P30 π∈P4
+This completes the proof of Theorem 1.1.
+9
+
+--- PAGE 10 ---
+2 A balanced-matrix bound for measurable strategies
+Theorem 2.1. Let m be a positive even integer, n a positive integer, and M ∈ {0,1}m×n a
+matrix whose labelled columns are pairwise distinct and each contain exactly m/2 ones. Rows
+are labelled by 1,...,m and may repeat. Let P be the set of all partitions of the labelled
+n
+column set {1,...,n} into nonempty classes. For τ ∈ P , assign one independent fair bit e
+n c
+to each actual class, and define
+n
+A (τ) = E max X M e .
+M e
+1≤r≤m
+rj cτ(j)
+j=1
+All occurrences of a class share its bit, and every row is included. Then the game value (1.5),
+over arbitrary measurable strategies, satisfies
+1
+V ≤ maxA (τ).
+2 M
+n τ∈Pn
+This includes strategies measurable for the completed fair product law and strategies specified
+only almost everywhere.
+There are finitely many partitions of the nonempty finite column set, so the displayed
+maximum exists and belongs to [0,n]. Every class count from one through n is allowed.
+Proof. Measurable versions. It suffices to consider everywhere-defined functions measurable
+for the product sigma algebra on S = {−1,1} N. Indeed, if h : S → N is measurable for the
+completion of ν, each fibre {h = k} differs from a product-measurable set B by a null set.
+k
+Outside the union of these countably many null sets, the B are exactly the fibres of h. Let
+k
+h (x) be the least k for which x ∈ B , or one if there is no such k. For k > 1, its fibre is
+0 k
+B \S B ; the fibre at one is B ∪(S\S B ). Thus h is product-measurable and equals h
+k i<k i 1 i i 0
+almost surely. A strategy specified only almost everywhere may first be extended arbitrarily
+on its null exceptional set in the completed space, and then treated this way.
+Replacing f,g by such versions changes success only on
+{f(Y) ̸= f (Y)}∪{g(X) ̸= g (X)},
+0 0
+which is null because the two marginal laws are ν. Fix any everywhere-defined product-
+measurable pair f,g. No finite approximation or bound on its chosen coordinates will be
+used.
+A coupling with the exact game law. Let R = (R k ) k∈N be independent uniform row indices
+in {1,...,m}, let J be an independent uniform column index in {1,...,n}, and let Y have
+law ν, independently of (R,J). These variables can be defined as coordinate functions on the
+product of their stated probability spaces. Put
+Z
+k
+j = 2M
+R k ,j
+−1, Zj = (Z
+k
+j) k∈N, X = ZJ.
+For a fixed j, balance implies
+1
+P(Zj = 1) = P(Zj = −1) = .
+k k 2
+Distinct coordinates depend on distinct independent row samples. Consequently, for distinct
+k ,...,k and any signs s ,...,s ,
+1 t 1 t
+P(Zj = s ,...,Zj = s ) = 2−t.
+k1 1 kt t
+10
+
+--- PAGE 11 ---
+These are precisely the finite-coordinate probabilities defining ν, so Zj has law ν. Conditional
+on any J = j, the same holds for X, because J is independent of R. Mixing over J gives law
+ν for X. Also, X is a measurable function of (R,J), which is independent of Y. Thus X,Y
+are independent with the exact game distribution. The success probability of the fixed pair
+(f,g) in this construction is its original success probability. The stacks Z1,...,Zn may be
+dependent on each other; no independence between them is asserted or used.
+The actual column partition and its conditional bits. Fix a row sequence R, and set
+k = g(Zj) ∈ N (1 ≤ j ≤ n), i ∼ j ⇐⇒ k = k .
+j τR i j
+Equality of integers defines a partition τ ∈ P . For each of its classes c, let k be the
+R n c
+common integer and define
+e (Y) = 1 .
+c {Y =1}
+kc
+Different classes have distinct integers k . Both the partition and these integers depend on R
+c
+only. Integration in the independent law of Y, for this fixed R, therefore gives
+P (cid:0) e (Y) = b for all c ∈ τ (cid:1) = 2−C(τR) (2.1)
+Y c c R
+foreachchoiceofthebits(b ). Thisistheproductlawonthefinitelymanydistinctcoordinates
+c
+k , exactly the independent fair-bit law in A (τ ). Columns of one class retain one shared
+c M R
+bit; repeated occurrences introduce no additional independent bits.
+The pointwise estimate. For fixed R,Y, the only remaining random choice is the indepen-
+dent uniform J. When J = j, success is indicated by 1 1 . Hence a version
+{Z
+f
+j
+(Y)
+=1} {Y g(Zj) =1}
+of the conditional success probability is
+1 n
+P(success | R,Y) = X 1 1
+n {Z
+f
+j
+(Y)
+=1} {Y g(Zj) =1}
+j=1
+1 n
+= X M e (Y)
+n R f(Y) ,j cτR (j)
+j=1
+1 n
+≤ max X M e (Y). (2.2)
+n 1≤r≤m rj cτR (j)
+j=1
+The second line uses precisely the definitions of Zj, k , and the original class bit. Since f(Y)
+j
+is a positive integer for every Y, R is one of the m row indices, even when f is unbounded
+f(Y)
+or depends on infinitely many coordinates. The maximum includes every row, whether or not
+that row appears in the sampled sequence. Dependence of f(Y) on selected bits does not
+affect this pointwise inequality.
+Integrating (2.2) in Y for fixed R, using (2.1), gives
+1 1
+P(success | R) ≤ A (τ ) ≤ maxA (τ).
+M R M
+n n τ∈Pn
+The final bound is independent of R. Integrating in R proves it for the fixed strategy
+pair; taking the supremum over every such pair proves the theorem. The one-class and
+singleton-class partitions, repeated rows, and coincidences among the selected coordinates
+are all included.
+Measurability and iterated integrals. Each Zj is measurable in R , so Zj is measurable
+k k
+into the product sigma algebra, and g(Zj) is measurable. For two columns, the event k = k
+i j
+is the countable union over positive integers q of {k = q,k = q}. A specified value of τ
+i j R
+is described by finitely many such equalities and their complements. Thus R 7→ τ is a
+R
+measurable map into a finite set, and A (τ ) is measurable.
+M R
+11
+
+--- PAGE 12 ---
+For each fixed column j, evaluation at a selected coordinate is measurable because
+{Y = 1} = [(cid:0) {g(Zj) = q}∩{Y = 1} (cid:1) .
+g(Zj) q
+q∈N
+Likewise, for each row r,
+{R = r} = [(cid:0) {f(Y) = q}∩{R = r} (cid:1) .
+f(Y) q
+q∈N
+Every class-bit expression in a column sum can also be written as 1 , so variable
+{Y g(Zj) =1}
+class names impose no additional measurability requirement. The success indicator, finite
+sums, and finite row maximum are measurable and bounded; the sums and maximum lie in
+[0,n]. Their integration on the explicit product space justifies all iterated integrals and the
+displayed versions of conditional expectations. The fixed-R integrations are product-space
+integrals and do not assign positive probability to a singleton row sequence.
+If completed-measure versions were changed on null sets, each Zj has law ν, so the change
+tog(Zj)occursonanulleventforeachj; theunionoverthefinitelymanycolumnsisstillnull.
+The change to f(Y) is also null. Thus choosing these versions neither restricts admissible
+strategies nor changes success probabilities in the coupling.
+Distinct columns. The estimate did not require recovering J from X. For completeness,
+the stated distinctness hypothesis gives the following collision property. If i ̸= j and d is
+ij
+the number of rows where their columns differ, then 1 ≤ d ≤ m. The signs agree on one
+ij
+sampled row with probability 1−d /m; independence of the samples gives probability
+ij
+(1−d /m)N
+ij
+of agreement on the first N coordinates. These agreement events decrease to {Zi = Zj}, and
+their probabilities tend to zero. Thus P(Zi = Zj) = 0. The finite union over pairs remains
+null; when n = 1, there are no pairs. This collision property is not an additional premise in
+the proof of the bound.
+3 Averaging over class-graph components
+Theorem 3.1. For every all-separated partition π of Ω , there are finitely many all-separated
+4
+partitions π ,...,π of the same thirty labelled tokens and nonnegative rational numbers
+1 m
+λ ,...,λ such that
+1 m
+m m
+X λ = 1, A (π) = X λ A (π ),
+i 4 i 4 i
+i=1 i=1
+and every π has connected class graph and at most sixteen nonempty classes. Each leaf score
+i
+uses independent fair bits on that leaf’s actual classes. Sharpness is neither assumed nor
+asserted to be preserved.
+Proof. The class graph is loopless, has fifteen edge occurrences, permits parallel edges, and
+has no isolated vertex, because every class is nonempty. Put
+χ (x) = (−1)a·x, n = |c|,
+a c
+q (x) = X(cid:0) 1 −1 (cid:1) χ (x).
+c {cπ(a,0)=c} {cπ(a,1)=c} a
+a̸=0
+With independent uniform signs ϵ = 2e −1, set F(x) = P ϵ q (x). Expanding L (x) =
+c c c c c a,b
+(1−(−1)bχ (x))/2 gives
+a
+15 1 1
+F (x) = + X n ϵ − F(x).
+π,e 2 4 c c 4
+c
+12
+
+--- PAGE 13 ---
+The middle term is row-independent and has expectation zero. Simultaneous sign reversal
+preserves the law and interchanges F and −F. Therefore
+15 1
+A (π) = + EmaxF(x). (3.1)
+4 2 4
+x∈V
+Suppose the graph has distinct components U,W, and choose u ∈ U, w ∈ W. Construct
+π by merging the classes u,w and changing nothing else. No edge has endpoints u,w, since
++
+they are in different components, so separation is preserved. To construct π , first exchange
+−
+the tokens (a,0),(a,1) on every edge in component W, and then merge u,w. This exchange
+permutes the thirty tokens, negates every q with c ∈ W, preserves the other q , and changes
+c c
+no unordered graph endpoint pair. It preserves separation both before and after the merge.
+Conditional on ϵ = ϵ , each assignment to the merged class and all remaining classes has
+u w
+exactly one preimage and conditional probability 2−(C(π)−1). Thus the conditional process F
+has the independent-sign law for π .
++
+Conditional on ϵ = −ϵ , change variables by
+u w
+(
+−ϵ , c ∈ W,
+ϵ′ = c
+c
+ϵ , c ∈/ W.
+c
+This is a bijection from the conditioned cube to the cube with ϵ′ = ϵ′ . The common sign and
+u w
+all other signs are independent and uniform on that cube. On W, the original term ϵ q equals
+c c
+ϵ′(−q ); elsewhere it equals ϵ′q . This is exactly the process for the endpoint-exchanged
+c c c c
+partition with u,w merged, namely π . Each conditioning event has probability 1/2, so (3.1)
+−
+gives the exact identity
+A (π )+A (π )
+A (π) = 4 + 4 − . (3.2)
+4 2
+Both resulting graphs have one fewer vertex and one fewer component; no component
+is split. Induction on the original number k of components yields a binary mixture with
+at most 2k−1 leaves, allowing multiplicity. Every leaf is connected and all-separated, and
+repeated use of (3.2) preserves the score with nonnegative rational weights summing to one.
+A connected loopless multigraph with C′ vertices contains a spanning tree with C′−1 distinct
+edge occurrences. Since the leaf still has just fifteen edge occurrences, C′ ≤ 16. All original
+token identities, the fair law on each leaf’s actual classes, and all sixteen rows have been
+retained.
+The construction can produce a sharp leaf from a none-sharp original partition. In the
+application in Section 1.5, those leaves are covered by Theorem 7.1.
+4 An exact six-class attainment partition
+Theorem 4.1. The ordered endpoint pairs (c (a,0),c (a,1)), for frequencies a = 1,...,15
+π∗ π∗
+in low-bit-first order, given by
+(2,0),(2,1),(1,0),(3,5),(5,3),(3,5),(5,3),
+(3,4),(4,3),(3,4),(4,3),(5,4),(4,5),(5,4),(4,5)
+define an all-separated partition of Ω into exactly the six nonempty classes 0,...,5, and
+4
+171
+A (π ) = .
+4 ∗ 16
+13
+
+--- PAGE 14 ---
+Proof. All endpoints of each displayed pair differ, all six labels occur, and the list assigns
+all thirty labelled tokens exactly once. Thus the partition has the required separation and
+nonempty classes.
+For independent fair signs ϵ = 2e −1, write
+c c
+χ (x) = (−1)a·x, q (x) = X(cid:0) 1 −1 (cid:1) χ (x), F(x) = X ϵ q (x).
+a c {cπ∗ (a,0)=c} {cπ∗ (a,1)=c} a c c
+a̸=0 c
+With n = |c|, expansion of L (x) = (1−(−1)bχ (x))/2 yields
+c a,b a
+15 1 1
+F (x) = + X n ϵ − F(x).
+π∗,e 2 4 c c 4
+c
+The middle term is row-independent with mean zero, and simultaneous sign reversal preserves
+the law and sends F to −F. Consequently
+15 1
+A (π ) = + EmaxF(x). (4.1)
+4 ∗ 2 4
+x∈V
+Write x = (u ,u ,v ,v ), with u,v ∈ F2. The contribution of frequencies 1,2,3, which
+1 2 1 2 2
+depend only on u, is
+P(u) = (ϵ −ϵ )χ (u)+(ϵ −ϵ )χ (u)+(ϵ −ϵ )χ (u). (4.2)
+2 0 1 2 1 2 1 0 3
+If ϵ ,ϵ ,ϵ are all equal, P is identically zero. Otherwise exactly two coefficients are nonzero,
+0 1 2
+each equal to 2 or −2. Their distinct nonzero frequencies in F2 are independent, so their
+2
+character signs can be selected freely by u. Hence max P(u) = 4 and |P(u)| ≤ 4. The latter
+u
+case has probability 6/8 = 3/4, giving
+EmaxP(u) = 3, EP(u ) = 0 for each fixed u .
+0 0
+u
+Take u = (1,0). On each outer coset t+{0,1,2,3}, t ∈ {4,8,12}, the displayed endpoint
+0
+order changes sign exactly when the lowest frequency bit is one. Thus
+X (−1)bit1(a)χ (x) = 41 χ (v), (4.3)
+a {u=u0} t
+a∈t+{0,1,2,3}
+where bit (a) denotes that lowest bit. Indeed, the four-term sum factors as
+1
+χ (v)(1+(−1)u1+1)(1+(−1)u2).
+t
+Here χ (v) denotes the character in the last two coordinates associated with the frequency t.
+t
+The contribution of frequencies 4,...,15 is therefore 41 H(v), where
+{u=u0}
+H(v) = (ϵ −ϵ )χ (v)+(ϵ −ϵ )χ (v)+(ϵ −ϵ )χ (v). (4.4)
+3 5 4 3 4 8 5 4 12
+The same two-frequency argument shows that max H(v) = 0 when ϵ ,ϵ ,ϵ are all equal,
+v 3 4 5
+and equals four otherwise. These cases have probabilities 1/4 and 3/4, and are independent
+of the signs used in P.
+The complete sixteen-row process is
+F(u,v) = P(u)+41 H(v). (4.5)
+{u=u0}
+When the last three signs are all equal, this reduces to P, whose conditional expected
+maximum is three. Otherwise the maximum over rows with u = u is P(u )+16, which is
+0 0
+14
+
+--- PAGE 15 ---
+at least twelve because |P| ≤ 4. On rows with u ̸= u , the value is P(u) ≤ 4. The global
+0
+maximum in this case is therefore exactly P(u )+16. Its conditional expectation is sixteen,
+0
+because the first three signs remain independent and EP(u ) = 0. This comparison accounts
+0
+for all rows, including zero and every row outside u = u .
+0
+It follows that
+1 3 51
+EmaxF(x) = ·3+ ·16 = .
+4 4 4
+x∈V
+Substitution in (4.1) gives
+15 51 171
+A (π ) = + = .
+4 ∗ 2 16 16
+This is an attainment witness for the unrestricted optimum. No claim that its fifteen
+restrictions are all nonsharp is needed.
+5 The complete rank-three catalogue above five
+This section gives the finite classification used in the rank-four argument. Its computations
+enumerate a finite domain whose coverage and score formulas are proved below. Complete
+sources and exact output files accompany the article in reproducibility/sources/local/
+and reproducibility/references/local/.
+5.1 Objects and the classification
+Write W = F3, with vectors encoded by the integers 0,...,7 in low-bit-first order. Thus
+2
+vector addition is bitwise exclusive-or and a·x is the parity of the bits of a&x. A partition
+ρ of the fourteen tokens (W \{0})×F has a class map c(a,b) onto C nonempty classes. For
+2
+one independent fair bit e per class, put
+v
+7 1
+f (x) = XX e (cid:0) a·x+b (mod 2)(cid:1) , A (ρ) = 2−C X maxf (x).
+e c(a,b) 3 e
+x∈W
+a=1b=0 e∈FC
+2
+The affine values in this sum are the integers zero and one. All eight rows, including zero,
+and all class-bit assignments are included. Separation means c(a,0) ̸= c(a,1) for every a, so
+2 ≤ C ≤ 14. No other identification is forbidden.
+An ordered pair uv denotes (c(a,0),c(a,1)) = (u,v); its order must be retained. Canon-
+icalization renames classes by their first appearance in (1,0),(1,1),...,(7,0),(7,1). Two
+canonical fourteen-entry tuples are equal precisely when their labelled token partitions differ
+only in class names.
+For a seven-bit mask q, let q be bit a−1, and define
+a
+ 
+H =  q : M a = 0  = {0,7,25,30,42,45,51,52,75,76,82,85,97,102,120,127}.
+ 
+a:qa=1
+The equivalences used here are class renaming and the full-partition actions
+c′(Ma,b) = c(a,b+q ), M ∈ GL(3,2), q ∈ H. (5.1)
+a
+Linear transport retains the constant b, apart from the displayed mask.
+15
+
+--- PAGE 16 ---
+Theorem 5.1 (Complete local catalogue). Every separated rank-three partition with A > 5
+3
+belongs to exactly one of the fourteen orbits in Tables 1 and 2 under (5.1). Those actions
+preserve A ; all displayed scores are attained; and the orbit sizes count distinct canonical
+3
+tuples at fixed frequency labels and constants. In particular, the nine seeds in Table 1 classify
+exactly 5 < A < 81/16, and no separated partition has A > 81/16. The sharp orbits equal
+3 3
+the literal template catalogue defined below.
+Seed Ordered endpoint pairs (C,k,β) A Orbit size
+3
+M (01,01,02,03,04,31,41) (5,1,3) 161/32 1344
+1
+M (01,01,02,03,13,43,23) (5,1,3) 161/32 2688
+2
+M (01,01,02,03,31,41,04) (5,1,3) 161/32 1344
+3
+M (01,01,23,02,12,13,42) (5,1,3) 161/32 2688
+4
+M (01,02,03,04,12,24,34) (5,1,3) 161/32 2688
+5
+M (01,02,12,03,13,24,04) (5,1,3) 161/32 2688
+6
+N (01,02,03,04,14,24,35) (6,1,2) 161/32 1344
+3
+N (01,02,35,04,14,24,03) (6,1,2) 161/32 1344
+7
+U (01,02,12,03,14,15,06) (7,1,1) 321/64 1344
+Table 1: The nine nonsharp orbits above five. Here k is the number of class-graph components
+and β = 7−C +k.
+Ordered representative (C,k,β) Score numerator/2C Orbit size
+(01,01,02,03,13,13,03) (4,1,4) 81/16 672
+(01,01,23,02,12,13,03) (4,1,4) 81/16 1344
+(01,01,23,04,14,14,04) (5,2,4) 162/32 112
+(01,02,03,04,14,24,34) (5,1,3) 162/32 448
+(01,02,03,04,14,24,54) (6,1,2) 324/64 1344
+Table 2: The five sharp orbits, each of score 81/16.
+The literal sharp catalogue S is constructed from
+W
+T = (01,01,23,02,12,13,03), T = (01,01,02,03,13,13,03),
+0 1
+T = (01,01,23,04,14,14,04), T = (01,02,03,04,14,24,34), (5.2)
+2 3
+T = (01,02,03,04,14,24,45).
+4
+For each template, reverse the endpoints indicated by every mask satisfying
+template allowed masks q
+T ,T ,T par(q&75) = par(q&51) = 0,
+0 1 2 (5.3)
+T par(q&75) = par(q&45) = par(q&30) = 0,
+3
+T par(q&75) = 1, par(q&45) = par(q&30) = 0.
+4
+Then apply every linear frequency transport and canonicalize classes. The five sets are
+disjoint and have sizes 1344,672,112,448,1344. The last pair of T is 45, whereas the last
+4
+representative in Table 2 ends in 54; the mask condition is part of the literal catalogue and is
+not to be dropped.
+5.2 An exhaustive graph domain
+The class graph of ρ has one vertex per class and the seven labelled edges a joining c(a,0) and
+c(a,1). Forgetting orientation gives a loopless multigraph without isolated vertices. Parallel
+16
+
+--- PAGE 17 ---
+edges and disconnected graphs are allowed. Conversely, such a graph with an orientation at
+each labelled edge gives a separated partition.
+If k is its component count, spanning trees contain C −k edges, so β = 7−C +k ≥ 0.
+Every component has at least two vertices, hence k ≤ C/2. When β ≥ 3, we have C −k ≤ 4,
+whence C ≤ 2(C−k) ≤ 8. Thus the branch β ≥ 3 may impose the eight-class cap; the branch
+β ≤ 2 retains the full fourteen-class domain. The two branches are disjoint and exhaustive.
+At depth m, name existing vertices 0,...,C −1. Edge m+1 is chosen as an unordered
+pair of distinct old vertices, an old vertex with the new vertex C, or the two new vertices
+C,C +1. This covers every edge-labelled graph after naming vertices by their first incident
+frequency. Only two vertices can be born at one edge. A singleton birth is forced; at a double
+birth only the exchange of the two newborn vertices is ambiguous. The double-birth pairs
+are disjoint.
+Every edge-label-preserving isomorphism preserves each vertex’s first incident frequency,
+and therefore can only exchange members of those birth pairs. Conversely every such
+exchange is a class renaming. Compare the complete seven-pair vector lexicographically under
+all subsets of these exchanges and keep its least value. This removes exactly the naming
+duplicates: the vector itself determines its recursive choices even when some exchanges fix it.
+All 2r exchanges are checked for the actual number r of birth pairs, at most four or seven
+in the two branches. No frequency permutation, degree sequence, or graph hash is used to
+decide equality. The cap is safe throughout the first recursion because its class count never
+decreases.
+Let g(m,C) count raw recursive leaves after m edges. The three choices give, with
+g(0,0) = 1 and impossible indices zero,
+!
+C
+g(m+1,C) = g(m,C)+(C −1)g(m,C −1)+g(m,C −2). (5.4)
+2
+At depth six, the counts for C = 2,...,12 are
+(1,242,4423,19248,32482,26196,11373,2800,395,30,1).
+At depth seven the counts are recorded in Table 3. Their sum is 2406417, or 2124855 through
+C = 8. These are exact acceptance checks on the recursion, additional to the coverage proof.
+The low-cycle program counts raw leaves before its cycle filter, including the C = 14 graph of
+seven disjoint edges.
+C 2 3 4 5 6 7 8
+Raw leaves 1 728 27265 210414 587893 764256 534298
+C 9 10 11 12 13 14
+Raw leaves 217980 54348 8400 791 42 1
+Table 3: All raw seven-edge leaves before cycle and naming filters.
+5.3 Score symmetries and complete orientation coverage
+Class renaming permutes fair assignments. Linear transport preserves each assignment’s
+maximum because (Ma)·x+b = a·(MTx)+b, and MT permutes all rows. More generally
+the row substitution x 7→ Nx+t sends the affine coefficients to (NTa,b+a·t), which makes
+explicit the constant change accompanying an affine row action.
+LetE(t) = a·t. ReversalatthemaskE(t)sendsf (x)tof (x+t), andsopreservesevery
+a e e
+maximum. These masks form a three-dimensional code E, generated by E(1) = 85,E(2) =
+102,E(4) = 120.
+17
+
+--- PAGE 18 ---
+There is also a graph-specific symmetry. On a component edge with ordered endpoints
+u,v, put L = a·x. The reversed contribution is e L+e (1−L), whereas complementing
+v u
+both endpoint bits in the old contribution gives (1−e )L+(1−e )(1−L). Their difference
+u v
+is e +e −1, independent of x. Sum over the component, take the maximum over rows, and
+u v
+average. Complementing all bits of that component is a bijection of the original fair cube
+and the summed difference has mean zero. Thus simultaneous reversal of every edge in a
+component preserves A , with other components unchanged. This argument keeps all shared
+3
+bits and does not fix a root bit in the original score.
+Let J = 127. Every nonzero E(t) has weight four and frequency exclusive-or zero: on its
+affine four-set each coordinate takes value one an even number of times. Also L7 a = 0.
+a=1
+The frequency exclusive-or map from F7 onto W has rank three, since 1,2,4 are a basis. Its
+2
+kernel has dimension four; it contains E, while the odd-weight J is outside the even-weight E.
+Therefore
+H = E +⟨J⟩, |H| = 16.
+Since component masks sum to J, every mask in H preserves the score. The programs
+construct this span and check its equality to the displayed frequency-kernel definition for all
+128 masks.
+For a fixed graph G, let K be generated by E(1),E(2),E(4) and its component-edge
+G
+masks. Every generator preserves the score, H ⊆ K , and 16 ≤ |K | ≤ 128. Its translation
+G G
+action partitions orientation masks into cosets. Test every q = 0,...,127, retaining it exactly
+when no q⊕g, g ∈ K , is smaller. Each coset then contributes its unique least representative,
+G
+so at most eight orientations per graph are scored. The recorded independent basis recovers
+the whole group: whenever a new generator is outside the current span, adjoin its disjoint
+translate of that span. This induction gives every group element once.
+A class isomorphism to the canonical unordered graph may reverse edge orders; that
+only changes the orientation mask already covered by this loop. Later tuple canonicalization
+removes any duplicates from automorphisms. The extra component symmetries are used in
+graph enumeration and expansion only; the final orbit assertion uses H.
+All invertible maps are generated by ordered images of a basis: there are 7·6·4 = 168
+choices. The programs check that they are distinct and permute 0,...,7. Linear maps
+normalize H, since the exclusive-or of transported labels is the linear image of the original
+exclusive-or. Consequently the 168·16 transformations in (5.1) constitute the full stated
+action, not a truncated list of words in generators.
+5.4 A safe score filter
+For a class subset S, let R(S) = max f (x)−min f (x). Exactly one affine token at each
+x S x S
+frequency equals one on each row, so f (x) = 7−f (x). Averaging the complementary
+Sc S
+assignments gives
+7 1
+A = + ER(S). (5.5)
+3 2 2
+Let δ(S) be the edge mask with exactly one endpoint in S. Edges with both endpoints
+selected contribute a row-independent one, and those with neither selected contribute zero.
+A crossing edge contributes a·x+b for the actual selected endpoint constant b. Define for
+every edge mask A, including the empty mask,
+(cid:26) (cid:27)
+r (A) = max maxwt((s⊕E(x))&A)− minwt((s⊕E(x))&A) . (5.6)
+0
+s⊆A x∈W x∈W
+Here s lists the selected constants. Thus R(S) ≤ r (δ(S)). Both programs construct this
+0
+definition by all 128 masks, all their submasks, and all eight rows, rather than importing a
+18
+
+--- PAGE 19 ---
+numericaltable. Thedescendingsubmaskloopincludeszeroandterminatesbeforesubtracting
+from zero.
+The linear cut map δ : FC → F7 has as kernel exactly the class indicators constant on
+2 2
+each connected component: equality propagates along edges, and constant component bits
+give zero cut. Its kernel has dimension k, so its image D has dimension d = C −k, and
+G
+every cut has 2k preimages. Fixing one vertex bit to zero in each component selects one
+representative of each kernel coset, by complementing the components whose root bit is one.
+This gauge is used only for the bound
+7 1
+A ≤ + X r (A). (5.7)
+3 2 2d+1 0
+A∈DG
+Hence a graph with P r (A) ≤ 3 · 2d has A ≤ 5 for every orientation and can be
+A∈DG 0 3
+discarded. This is the only numerical upper filter. It enlarges the choices of constants only in
+the upper-bound direction; neither independent edge constants nor root fixing is used when
+calculating the original score. The first branch has d ≤ 4, the second 5 ≤ d ≤ 7. All 2d cuts
+are formed using the non-root bits, including for disconnected graphs and parallel edges.
+5.5 Exact scores and finite inventories
+For each retained orientation, define
+w(v,x) = #{a : c(a,1⊕par(a&x)) = v}.
+The original score at S,x is P w(v,x). Starting with D(∅,x) = 0, compute
+v∈S
+D(S,x) = D(S \{v},x)+w(v,x) (v ∈ S).
+Induction on |S| proves this is the exact row score. The original numerator is N =
+P max D(S,x), with denominator 2C. The empty assignment contributes zero and every
+S x
+row is used. A record is emitted precisely when N > 5·2C. A separate literal-token loop,
+over every assignment, every row, and all fourteen tokens, checks each emitted numerator
+without using this weight recurrence.
+Each row score is between zero and seven, and N ≤ 7 · 214 = 114688. Integer score
+arithmetic therefore cannot overflow the implemented signed integers. Recursion counters are
+unsigned 64-bit integers; the inventories below are well within their range. Class masks have
+at most fourteen bits, frequency masks seven bits, and nonempty-subset operations are called
+only on nonempty subsets. The high-cycle arrays accommodate eight classes, 256 assignments,
+and eight rows; the low-cycle arrays accommodate fourteen classes, 16384 assignments, and
+eight rows. Their class-count arrays include index zero. Each token tuple has fourteen entries
+and recursion depth is at most seven. These bounds include the fourteen-class leaf.
+The high-cycle classifier gives the exact inventory in Table 4. Its 111616 canonical
+graphs leave 63,2499,511 survivors at C = 4,5,6, respectively, after (5.7); no other class
+count survives. It evaluates 22512 orientation representatives and emits 1001 records, each
+successfully checked by the literal-token calculation.
+The low-cycle branch receives 2100942 raw leaves and 513273 canonical graphs, with
+inventory Table 5; here k = C+β−7. Its filter retains 19432 graphs, with exact (C,k) counts
+(C,k) (6,1) (7,1) (7,2) (8,2) (8,3) (9,3) (10,4) (11,5)
+# 5544 7203 1302 4165 70 1015 126 7.
+No forest passes. The branch evaluates 127547 orientation representatives. It emits 84 records
+of score 81/16 and 168 of score 161/32 at (C,k,β) = (6,1,2), and 84 of score 321/64 at
+(7,1,1). All 336 emitted numerators pass the literal-token recheck.
+19
+
+--- PAGE 20 ---
+C k Graphs C k Graphs
+(C,k,β) 161/32 81/16
+2 1 1 5 2 2303
+3 1 364 6 2 22750 (4,1,4) 0 126
+4 1 11284 6 3 301 (5,1,3) 840 28
+4 2 63 7 3 3500 (5,2,4) 0 7
+5 1 70700 8 4 350
+Table 4: High-cycle canonical graphs and emitted score records.
+C β =0 β =1 β =2
+2–5 0 0 0
+6 0 0 147000
+7 0 118716 67242
+8 32768 71708 14385
+9 24843 20132 1820
+10 8701 3360 140
+11 1820 350 0
+12 245 21 0
+13 21 0 0
+14 1 0 0
+Total 68399 214287 230587
+Table 5: The complete low-cycle canonical inventory.
+To see why these outputs cover the required score interval, start from any separated
+partition. Its canonical unordered graph appears in exactly one cycle branch. If discarded,
+(5.7) proves score at most five. Otherwise its orientation is score-equivalent to one explicitly
+evaluated coset representative. Whenever its score exceeds five, that representative is emitted.
+Expanding the record’s entire K and canonicalizing class names recovers the original fixed-
+G
+frequency partition. Conversely every emitted tuple is separated and the expansion preserves
+its recorded score. Thus no graph, orientation, class count, or score above five remains outside
+the output universe.
+5.6 Orbit comparison and literal attainment
+The complete-orbit program first verifies that its inputs are exactly the two recorded witness
+payloads and contain 1001 and 336 records. For each record it checks fourteen tokens,
+separation, contiguous class names, 2 ≤ C ≤ 14, component count, β, the correct branch,
+denominator 2C, and score greater than five. It expands the recorded orientation basis,
+checks H ⊆ K , and for every low-cycle emitted record additionally checks connectedness
+G
+and K = H. The full groups, including disconnected high-cycle groups, are expanded.
+G
+The resulting high and low tuple sets have sizes 16016 and 5376. The program asserts
+disjointness and that different scores never label the same tuple. For each exact score s,
+call the union V . Choose its least remaining tuple, generate all 168·16 transforms, and
+s
+canonicalize. Assert that the least image is the chosen representative, and that the orbit
+lies in both V and its remaining subset; then delete that orbit. The identity guarantees
+s
+progress. The full group action guarantees that two orbits coincide or are disjoint, and the
+latter property is checked at each deletion. Equality is decided by complete tuples, not by
+an invariant or a digest. Every representative also receives a fresh literal original-numerator
+computation, asserted equal to s.
+Every original record identifier is assigned to exactly one orbit, and the identifier set is
+20
+
+--- PAGE 21 ---
+checked against all 1337 inputs. Every orbit member is retained with its canonical tuple,
+exact score, and orbit identifier; the sum of orbit sizes is checked against the full universe.
+The result is exactly the fourteen orbits of the theorem, with
+|V | = 3920, |V | = 16128, |V | = 1344.
+81/16 161/32 321/64
+Their total is 21392; the nine nonsharp orbits contain 17472 tuples. Their scores satisfy
+5 < 321/64 < 161/32 < 81/16.
+The six literal M-seeds and the two literal N-seeds are separately canonicalized and tested
+for full-tuple orbit membership. Each name occurs, at most one occurs per orbit, and N ,N
+3 7
+lie in distinct orbits. The M-numerators are 161 over 32, and the N-numerators are 322 over
+64. The least representative of the N -orbit is (01,02,12,03,13,45,05); its identification with
+7
+the named seed uses the complete tuple test.
+The remaining orbit has least representative (01,02,03,04,14,54,64), with literal numer-
+ator 642 over 128. Its saved member list contains the exact tuple
+(0,1,0,2,1,2,0,3,1,4,1,5,0,6),
+which is the displayed U-seed. This proves its score 642/128 = 321/64 by the proved action.
+In the saved member file it is the record at line 20074, labelled orbit 14; this particular seed
+is established by the member record rather than by the eight-name check.
+Finally, the orbit program independently constructs (5.2)–(5.3), keeping the mask before
+the linear transport. It checks the five set sizes, their pairwise disjointness, and exact equality
+of their union with V . No arbitrary allowed template mask is asserted to preserve the
+81/16
+score of an unswapped template: the literal set comparison proves the required assertion.
+Restrictions to all seven additive lines are saved directly from each tuple, at the ordered
+frequency triples
+(1,2,3),(1,4,5),(1,6,7),(2,4,6),(2,5,7),(3,4,7),(3,5,6).
+A class symbol shared by two restrictions stays the same class; overlaps are never renamed or
+reoriented independently. After any full transport, restriction takes the actual tokens at the
+transported frequencies.
+5.7 Finite certificate and conclusion
+The proof-critical classifier sources are W4_high_cycle_classifier_v1.cpp and W5_
+low_cycle_classifier_v1.cpp; their completed summaries and witnesses are re-
+spectively W4_high_cycle_summary_v2.json, W4_high_cycle_witnesses_v2.jsonl,
+W5_low_cycle_summary_v1.json, and W5_low_cycle_witnesses_v1.jsonl. The full com-
+parison is implemented in W5_complete_local_orbits_v1.py, with outputs W5_complete_
+local_orbit_summary_v1.json and W5_complete_local_orbit_members_v1.jsonl.
+These basenames are resolved in the local source and reference directories given at
+the start of this section.
+The classifier runners require successful compilation with assertions enabled, successful
+execution, completed summary status, and witness-record counts equal to the literal-recheck
+counts. The low-cycle runner also checks the full raw-leaf array and every record’s separation,
+class domain, cycle branch, and denominator. The programs check their raw-count and
+record assertions before reporting completion. Witness records preserve unordered edges,
+orientation, group basis, numerator, denominator, tokens, and all seven line restrictions. The
+orbit runner requires successful completion and the full orbit/member counts. All scores and
+set comparisons are exact; file integrity records in the supplement bind these sources to the
+21
+
+--- PAGE 22 ---
+retained inputs and outputs. Recorded historical limits were 120 seconds for compilation, 600
+seconds for each classifier, and 120 seconds for the orbit comparison. A failed or incomplete
+run is not an accepted certificate.
+The exhaustive graph and orientation coverage, the safe filter, the exact original scores,
+and the complete tuple comparisons therefore prove every assertion of Theorem 5.1. No
+rank-four compatibility assertion is a premise of this classification.
+6 Every extension of the nine nonsharp seeds
+Let V = F4, with vectors encoded in low-bit-first order by 0,...,15, and fix H = {a : a = 0}.
+2 4
+Its seven nonzero frequencies are 1,...,7. Restriction to H intersects global classes with its
+fourteen tokens and deletes empty intersections; it neither splits nor merges surviving classes.
+Theorem 6.1 (Nine fixed-seed extension inequalities). For each of the nine literal seeds in
+Table 1, every all-separated partition π of the thirty rank-four tokens whose restriction to H
+is that seed as an equivalence relation satisfies
+171
+A (π) ≤ .
+4 16
+The quantifier includes all final class counts r ≤ C ≤ r+16, where r = 5 for the six M-seeds,
+r = 6 for N ,N , and r = 7 for U. It places no restriction on other sharp hyperplane
+3 7
+restrictions.
+This theorem concerns the literal ordered seeds: the displayed class names for N need
+7
+not be in first-appearance order. The proof does not use the completeness assertion in
+Theorem 5.1; it checks all extensions of each of its nine fixed relations directly. Complete
+source and output records are in reproducibility/sources/nine/ and reproducibility/
+references/nine/.
+6.1 The exact loss and its monotonicity
+Foraseparatedfrequencya,letu = c(a,0),v = c(a,1),χ (x) = (−1)a·x,andI (e) = 1 .
+a a {eu̸=ev}
+Its two-token score is
+e +e e −e
+u v + v u χ (x).
+2 2 a
+If active, the signed term is maximized by the equation a·x = e . For a set S of completed
+u
+frequencies define the tail-demand loss
+δ (e) = minX I (e)1 . (6.1)
+S a {a·x̸=e }
+x∈V c(a,0)
+a∈S
+At a fixed assignment, the maximal signed sum is the number of active pairs minus twice
+δ . The two classes at each pair are distinct, so the activity probability is 1/2, without
+S
+independence between pairs. Averaging gives
+3|S| 45
+A = −Eδ , A = −Eδ . (6.2)
+S 4 S 4 4 full
+It suffices to prove Eδ ≥ 9/16.
+full
+A prefix fixes complete pairs and their equivalence relation. Each born class retains its
+original fair bit. In a legal descendant these classes never split or merge; genuinely new
+classes add independent coordinates. For every enlarged assignment and every row, the
+descendant’s mismatch count is the prefix count plus nonnegative penalties. Minimizing over
+22
+
+--- PAGE 23 ---
+the same sixteen rows and averaging the extra coordinates therefore gives Eδ ≥ Eδ for
+Q P
+each descendant Q of P. If a prefix has u classes and D(P) = P δ (e), the exact integer
+e∈Fu P
+predicate 2
+16D(P) ≥ 9·2u (6.3)
+certifies all its descendants, including equality. One row serves the whole prefix; there is no
+componentwise additivity assumption.
+6.2 Exact evaluation on the full assignment cube
+Pair every assignment with its global complement, selecting the representative with e = 0.
+0
+This reorders the full sum and does not equate the two losses. At a frequency, use ternary
+digit zero when inactive, one when active with tail demand zero, and two when active with
+tail demand one; unassigned frequencies also use zero. The code lies in [0,315).
+For each of the 315 words, let A be the active mask, R the demand-one mask, and k = |A|.
+At each literal row x, let B be the mask whose a-th bit is a·x. The cost is
+x
+c = wt(cid:0) A&(B ⊕R)(cid:1) .
+x x
+For the complemented assignment the cost at this same row is k−c . The exact paired-table
+x
+entry is consequently
+minc +k−maxc = δ (e)+δ (1−e). (6.4)
+x x P P
+x x
+All sixteen rows, including zero, are used. Summing the table over the 2u−1 representatives
+yields D(P) on the entire 2u cube. The table has 14348907 entries, its construction checks
+229582512 row cases, and the sum of its values is 59704376. The last number is an ancillary
+exact checksum, not a replacement for (6.4).
+Representative state encoding gives class zero bit zero and class c > 0 bit c−1 of the
+state index. When a class is born, duplicate the old pattern array into the second half for
+its new independent bit; the old prefix is independent of that bit. Two births give two such
+doublings. Adding a pair adds its ternary digit at a previously unused frequency, and undoing
+the pair subtracts the same digit. Induction along the recursion therefore proves that every
+array entry is its exact prefix code and retains all repeated uses of original classes.
+The maximum contracted class count is 23. The source allocates 222 representative
+patterns, corresponding to all 223 original assignments, class arrays of size 23, and count
+arrays with indices 0,...,23. No smaller class cap or prefix-rank assumption is used.
+6.3 Complete extension enumeration and terminal counts
+Fix a seed and rename its r classes by first token appearance. Its prescribed equalities and
+inequalities are permanent. The outside tokens are the sixteen endpoints at frequencies
+8,...,15. The only new conflicts are separation within each outside pair. Thus the extension
+conflict graph is exactly K ⊔ 8K : distinct seed blocks must stay distinct, but outside
+r 2
+endpoints may use seed classes or any new class, subject only to their own pair conflict.
+Process outside frequencies in increasing order, endpoint zero first. With u classes already
+present, the complete pair choices are
+new classes number of choices new class count
+0 u(u−1) u
+1 2u u+1
+2 1 u+2.
+23
+
+--- PAGE 24 ---
+In detail, the first endpoint can use any old class or the fresh label u. If old, the second uses
+another old class or u; if fresh, the second uses an old class or u+1. Fresh classes remain
+available to later tokens. Every final partition has a legal path by naming each nonseed
+class at its first appearance. This path is unique: at a first purported divergence the same
+partition forces the same old or fresh name for the next token. Conversely every full legal
+path is an all-separated extension. This is a bijection without a graph or symmetry quotient.
+Let F (u,C) count extensions through m remaining pairs ending at exactly C classes.
+m
+The child list proves
+F (u,C) = 1 ,
+0 {u=C} (6.5)
+F (u,C) = u(u−1)F (u,C)+2uF (u+1,C)+F (u+2,C).
+m m−1 m−1 m−1
+An independent expression follows from the labelled-color count (q) [q(q−1)]8 for K ⊔8K ,
+r r 2
+where (q) = q(q − 1)···(q − r + 1). Inclusion-exclusion for omitted colors, followed by
+r
+division by C!, gives
+F (r,C) = 1 X C (−1)C−q C ! (q) [q(q−1)]8. (6.6)
+8 C! q r
+q=0
+The traversal evaluates every unsafe prefix. If (6.3) holds after j outside pairs, it stops
+that branch and charges the full vector F (u,C). An unsafe full node would instead charge
+8−j
+one unsafe leaf and retain its literal relation. Every other node visits all legal children. The
+safe prefixes form an antichain, and each unique full path first meets one safe prefix or ends
+at an unsafe full leaf. These charged descendant sets are disjoint. Thus a complete traversal
+accounts for every F (r,C), for every seed and every final class count; an interrupted traversal
+8
+leaves pending descendants.
+The runner evaluates (6.6) with arbitrary-precision integers and a separate forward form
+of (6.5). It requires that both equal each source total and that, for every seed and C,
+safe+unsafe+pending = total.
+A completed seed requires pending zero. Acceptance of the full certificate requires all nine
+completed statuses, unsafe zero at every class count, the final end record at exact end of file,
+and no source error or fatal record.
+6.4 Completed finite certificate
+The exact full traversal uses W3_nine_seed_extension_v1.cpp and W3_nine_seed_runner_
+v1.py, with reference records output.jsonl, summary.json, and certificate.json in the
+nine-seed directories specified above. Its full mode imposes no minimum-class restriction and
+never prunes based on another sharp plane. All nine statuses are complete, every pending and
+unsafecountiszero,andtheendrecordhasninecompletedseedsandzeroerrors. Theaccepted
+runner verdict is NINE_FIXED_SEED_EXTENSION_CERTIFICATE_COMPLETE. Every seed has the
+residual marker no_residual_terminal.
+The terminal vectors in Table 7 are checked against both counting formulas. Each entry
+is safe equals total, with unsafe and pending both zero, separately for each applicable seed.
+The r = 5 column applies independently to each of the six M-seeds, the r = 6 column
+independently to N and N , and r = 7 to U.
+3 7
+Separately from the paired table, the source computes the fourteen-token seed score
+directly over every original assignment and all sixteen ambient rows. Its original-score and
+loss numerator pairs are (161,7) over 32 for the M-seeds, (322,14) over 64 for the N-seeds,
+and (642,30) over 128 for U. The original ordered tuples and their class renamings are
+24
+
+--- PAGE 25 ---
+Seed Evaluated prefixes Full leaves visited Maximum evaluated classes
+M 44165079 186932 14
+1
+M 60376825 241198 14
+2
+M 48113320 241978 14
+3
+M 55340949 241602 14
+4
+M 38740775 125912 14
+5
+M 44280493 151872 14
+6
+N 147356699 372036 15
+3
+N 176076818 402442 15
+7
+U 226560360 734896 15
+Table 6: The exact nine-seed prefix traversal. Larger final class counts are included by the
+descendant charges, not excluded by these evaluated prefix maxima.
+C r =5 r =6 r =7
+5 25600000000 0 0
+6 630500000000 656100000000 0
+7 4198025998208 9026551996416 9682651996416
+8 11602009264128 39004053790592 87034659577600
+9 16284666749632 76740676262656 269226082578560
+10 13060440951936 81586871509312 403088162299904
+11 6455416795968 51792941727744 340551580148032
+12 2068747053056 20936646167360 177412818731904
+13 444775734224 5626952926848 60325316655296
+14 65572941600 1034932208624 13906410595840
+15 6706476464 132637706240 2228671564784
+16 476622720 11949326384 252130970080
+17 23311176 756356832 20269251536
+18 765072 33257112 1155442176
+19 16008 989184 46116504
+20 192 18888 1253616
+21 1 208 22008
+22 0 1 224
+23 0 0 1
+Table 7: All terminal extensions, separated by final class count.
+25
+
+--- PAGE 26 ---
+retained. These are internal checks, rather than assumptions about a previously classified
+local score.
+The arithmetic domains are explicit. An actual parent has at most 21 classes and 463
+children, so the nine raw trees have fewer than 10·4638 < 276 nodes. Auxiliary recurrence
+states within class indices at most 23 have branching sum at most 506, and each eight-level
+recurrence count is below 272. Unsigned 128-bit counts suffice; the alternating formula uses
+unbounded integers. Ternary codes are below 315 < 224, class masks have at most 23 bits,
+row costs and table entries are at most 15, and original score and loss sums are bounded by
+15·223. Threshold products use 64-bit integers. No floating-point comparison decides a count
+or inequality.
+The recorded execution used three workers, each with one 222-entry 32-bit pattern array,
+sharing the table; the principal payload is below 65 MiB. Per-seed limits were one billion
+nodes, two trillion lookups, and eight trillion pattern updates, with an internal 1500-second
+limit, external 1560-second limit, and separate 120-second compilation limit. All completed
+without hitting a limit; a failure or limit hit cannot produce the accepted verdict. Full output
+records retain all per-seed class, depth, and threshold counts.
+Everysafechargeprovestherequiredinequalityforitswholedescendantsetby (6.2)–(6.3).
+Thecompletetraversal,reconciledindependentlyagainstbothtotalformulaswithnounsafeor
+pending terminal, covers every partition in the theorem’s domain. This proves Theorem 6.1.
+7 Extensions of a sharp hyperplane restriction
+For a three-dimensional linear subspace P ≤ V = F4, let S be the catalogue obtained
+2 P
+from (5.2)–(5.3) by a linear isomorphism F3 → P, retaining endpoint constants. Closure
+2
+under GL(3,2) makes this definition independent of the chosen isomorphism. It is the literal
+3920-member catalogue, not an additional classification assumption.
+Theorem 7.1 (One selected sharp restriction suffices). If an all-separated rank-four token
+partition π has π| ∈ S for at least one three-dimensional subspace P, then
+P P
+171
+A (π) ≤ .
+4 16
+This includes partitions with exactly one such restriction and those with several. Any one
+eligible subspace may be selected; no compatibility or independence assumption among several
+restrictions is imposed.
+The full finite proof is given here. Its source and reference records are distributed under
+reproducibility/sources/selected/ and reproducibility/references/selected/.
+7.1 The head-demand score-loss identity
+For every frequency let t = η , h = η , and p (x) = a·x. Its score is
+a c(a,0) a c(a,1) a
+t p (x)+h (1−p (x)).
+a a a a
+If t = h , it is constant t ; otherwise it is 1 . Write
+a a a {pa(x)̸=ha}
+q(η) = #{a : t = h = 1}, d(η) = #{a : t ̸= h },
+a a a a
+and define
+ℓ (x) = X 1 , ρ (η) = minℓ (x).
+η {a·x̸=ha} π
+x∈V
+η
+a:ta̸=ha
+26
+
+--- PAGE 27 ---
+All sixteen rows are included. The statewise score maximum is q(η)+max ℓ (x). Comple-
+x η
+mentingallclassbitspreservestheactivesetandchangesitscostatafixedrowtod(η)−ℓ (x),
+η
+so
+maxℓ (x) = d(η)−ρ (η).
+η¯ π
+x
+Complementation permutes the whole fair cube. Separation makes each individual pair’s
+bits independent even when classes are shared across different labels. Hence Eq = 15/4,
+Ed = 15/2, and
+45
+A (π) = −Eρ . (7.1)
+4 4 π
+This head-demand loss is defined separately from the tail-demand loss in (6.1); their averaged
+score identities are justified separately. We prove Eρ ≥ 9/16.
+π
+7.2 Literal catalogue construction and symmetry coverage
+The catalogue constructor enumerates all 168 ordered bases of F3, all 128 masks for each
+2
+template, and rejects exactly the masks failing (5.3). It transforms labels, canonicalizes
+classes by first endpoint occurrence, and inserts the resulting fourteen-entry relations into
+exact sets. The five sets are pairwise disjoint, have sizes 1344,672,112,448,1344, and have
+union size 3920. For every member it exhausts local class assignments and all sixteen ambient
+rows; these rows duplicate the eight intrinsic rows on the selected subspace. It obtains
+r 4 5 6
+catalogue members 2016 560 1344 (7.2)
+P ρ (η) 3 6 12.
+η∈Fr local
+2
+Every catalogue member thus has expected local loss 3/16.
+Every three-dimensional subspace of V is the kernel of one nonzero normal. The construc-
+tor generates all linear maps from ordered independent four-tuples, obtains 20160 maps, and
+verifies their transitivity on the 15 nonzero normals. The stabilizer of the fixed normal has
+1344 elements. It also applies the 32 endpoint reversals generated by
+(a,b) 7−→ (a,b+a·y) (y ∈ V), (a,b) 7−→ (a,b+1).
+The first kind preserves loss by the row translation x 7→ x+y. For simultaneous reversal,
+complementing every class bit is a fair-cube bijection restoring the active cost, so expected
+loss is also unchanged. Linear transport permutes the row domain and likewise preserves it.
+Under the fixed-normal action, the catalogue splits into five disjoint orbits with sorted
+sizes 112,448,672,1344,1344. An explicit union of their full image sets is checked equal to
+the entire catalogue. Thus every eligible selected restriction can be transported to one of five
+checked representatives without changing the claimed inequality. Normal transport and orbit
+representatives use deterministic lexicographic tie-breaking.
+7.3 The exact extension skeleton and its total count
+A representative with r local blocks must retain their pairwise inequalities in every global
+extension. These blocks form a permanent conflict clique K . Exactly eight frequencies lie
+r
+outside the selected plane, each with a conflict between its two endpoint tokens. Outside
+endpoints may join any local block or any subsequently created class, subject only to their
+own pair conflict. There are no additional constraints. The exact extension conflict graph is
+therefore
+K ⊔8K . (7.3)
+r 2
+27
+
+--- PAGE 28 ---
+The catalogue probe and outer checker reconstruct equality closures and forbidden pairs and
+check this graph literally. The five representatives have r = 4,4,5,5,6, with respectively
+14,14,18,18,23 conflict edges.
+Every proper set partition of (7.3) uniquely determines a global all-separated relation
+extending that representative, and the construction above is its inverse. Naming classes in
+first-appearance order removes class-name multiplicity. Symmetry reduction can overcover
+global relations only by the score-preserving actions just proved. Extra catalogue planes are
+retained and are not assumed independent.
+Process the sixteen outside tokens as eight ordered pairs. With u existing class names, a
+pair has u(u−1) choices with no new name, 2u with one new name, and one with two new
+names. The first count chooses two distinct old names; the second chooses which endpoint
+is new and the other endpoint’s old name; the last forces u,u+1 in that order. They are
+disjoint and exhaustive. Consequently the exact descendant count is
+F (u,C) = 1 ,
+0 {u=C} (7.4)
+F (u,C) = u(u−1)F (u,C)+2uF (u+1,C)+F (u+2,C).
+m m−1 m−1 m−1
+The labelled-color polynomial of (7.3) is (q) [q(q−1)]8. Surjective-color inclusion-exclusion
+r
+and division by C! give a second expression,
+F (r,C) = 1 X C (−1)C−q C ! (q) [q(q−1)]8. (7.5)
+8 C! q r
+q=0
+The outer checker evaluates both in exact signed and unsigned 128-bit arithmetic for every
+feasible (r,C), requiring equality. The feasible union is exactly 4 ≤ C ≤ 22.
+7.4 Exact partial-loss certificates
+At a boundary after p outside pairs, let u classes have appeared and let c (x,η) be the
+p
+head-demand cost on the seven selected labels and those p pairs. Define
+L (p) = X minc (x,η). (7.6)
+u p
+x∈V
+η∈Fu
+2
+In a terminal descendant with C classes, each remaining label adds a nonnegative summand
+for every row and every original assignment. The C −u dormant bits occur only in future
+edges. Thus
+ρ (η,ζ) ≥ minc (x,η), X ρ (η,ζ) ≥ 2C−uL (p).
+terminal p terminal u
+x
+η,ζ
+No cross-edge or cross-restriction independence is used. The exact safe predicate is
+16L (p) ≥ 9·2u, (7.7)
+u
+including equality; it proves the desired expected loss for every descendant.
+The decisive program computes (7.6) exactly. A ternary digit records inactive, active
+with head zero, or active with head one at each of the fifteen labels. For all 315 = 14348907
+words it evaluates the literal cost at all sixteen rows and stores its minimum. Swapping digits
+one and two is global bit complementation. Select one class bit to be zero and sum each
+minimum together with its swapped minimum; the 2u−1 complement pairs enumerate all 2u
+assignments.
+28
+
+--- PAGE 29 ---
+The outer checker independently reconstructs the table from active and head masks,
+checks all 229582512 row cases, checks the swap involution, and verifies the endpoint truth
+table. It obtains
+X ρ = 29852188, X(ρ+ρswap) = 59704376, max(ρ+ρswap) = 11. (7.8)
+Every dormant-bit factor and both sides of the threshold boundary are checked through
+C = 22.
+7.5 Exhaustion and independent reconciliation
+Define the visited set intrinsically as the least set containing the five roots and every legal
+pair-boundary child of every unsafe nonterminal member. Safe members and depth-eight
+members have no children. This defines its counts independently of evaluation order, caching,
+or batching. The decisive traversal realizes this set. At a safe node it charges the full vector
+(7.4); an unsafe depth-eight node would be recorded as a literal residual terminal. No such
+node occurs. The full depth census is Table 8.
+Outside-pair depth Visited Safe
+0 5 0
+1 147 0
+2 5347 18
+3 235803 8225
+4 12115186 6351273
+5 368678869 362657786
+6 344985849 344081015
+7 46334006 46157678
+8 8663856 8663856
+Total 781019068 767919851
+Table 8: The selected-sharp traversal. Exactly 3948255 safe nodes satisfy the threshold with
+equality.
+Each of the five skeletons records safe, unsafe, and accounted descendants for every C,
+and the certificate requires
+safe+unsafe = F (r,C) = accounted, unsafe = 0. (7.9)
+8
+The terminal counts aggregated across the five skeletons are in Table 9. The outer checker
+parses all five records and their two terminal lines to exact end of file, recomputes both (7.4)
+and(7.5),andrequires(7.9). Italsoreadstheaggregate,certificate,andresidualwitnesstoex-
+actendoffile. ItrequirestheaggregateverdictPROVED_TARGET_UNIFORM_SELECTED_ONE,zero
+unsafe totals, and the exact two-line no-residual witness with marker no_residual_terminal.
+The independent outer verdict is INDEPENDENT_SELECTED_ONE_RECONCILED.
+All decisive arithmetic is integer exact, every recorded work count lies below its
+execution limit, and a limit hit or malformed or missing record exits unsuccessfully
+before an accepted verdict. The decisive records are wave19_uniform_edge_cover_v3.out,
+wave19_uniform_edge_cover_v3.cert, wave19_uniform_edge_cover_v3.witness, and
+wave19_uniform_edge_cover_v3.per_skeleton.cert. Theindependentreconciliationuses
+wave19_independent_outer_check_v2.out and wave19_independent_outer_check_v2.
+cert; catalogue checks use wave19_catalog_probe_v1.out and wave19_catalog_probe_
+v1.cert. The supplement retains the exact producing sources and mechanical source filters,
+29
+
+--- PAGE 30 ---
+C Accounted terminals C Accounted terminals
+4 859963392 14 1173176073936
+5 101540036608 15 146624747424
+6 2522429981696 16 12934168256
+7 20019511331072 17 804135024
+8 67359850116352 18 34813992
+9 114793520902272 19 1021552
+10 111147315207104 20 19274
+11 66056814147968 21 210
+12 25422197183200 22 1
+13 6576670457376
+Table 9: Exact selected-sharp terminal totals. Every unsafe count is zero.
+and explains their replay order. Implementation-specific lookup and pattern-update counters
+are telemetry only: the proof uses the literal row table, the intrinsically defined prefix set,
+exact descendant counts, and absence of unsafe terminals.
+Everyproperextensionofeveryrepresentativeisaccountedfor,andeveryterminalisbelow
+a safe prefix certified by (7.7). Consequently Eρ ≥ 9/16 on the whole selected-catalogue
+π
+domain. Equation (7.1) gives A (π) ≤ 45/4−9/16 = 171/16, proving Theorem 7.1.
+4
+8 Partitions with a nonseparated complementary pair
+For a partition π of the thirty distinct affine tokens, define
+s = #{a ∈ F4\{0} : c (a,0) ̸= c (a,1)}.
+π 2 π π
+Complementary tokens remain distinct objects even when they lie in the same class.
+Theorem 8.1 (The nonseparated case). Every rank-four token partition π satisfying s ≤ 14
+π
+satisfies
+171
+A (π) ≤ .
+4 16
+This includes every number and arrangement of nonempty classes, all shared class-bit iden-
+tifications, loops and parallel class edges, all class-bit states, and all sixteen rows including
+zero.
+The proof separates the disjoint cases s ≤ 12, s = 13, and s = 14. The finite
+seven-edge lemma used for the last case is proved below with its own exhaustive certifi-
+cate. Its files are reproducibility/sources/nonseparated/universal_checker_v6.cpp,
+reproducibility/references/nonseparated/reference.out, and reproducibility/
+references/nonseparated/reference.log.
+8.1 The class-incidence identity, including loops
+Make an oriented multigraph with one vertex per class and edge a from t = c (a,0) to
+a π
+h = c (a,1). It is a loop exactly when its two tokens share a class. Give each class its
+a π
+original independent fair bit η . Let S be the set of nonloop labels, s = |S|, and put
+v
+K(η) = #{a ∈ S : η ̸= η },
+ta ha
+ρ(η) = min#{a ∈ S : η ̸= η , a·x ̸= η }. (8.1)
+x∈F4
+ta ha ha
+2
+30
+
+--- PAGE 31 ---
+The selected equation uses the head bit, whose class contains (a,1).
+Write χ (x) = (−1)a·x+b and
+a,b
+W (x) = X X η χ (x).
+η cπ(a,b) a,b
+a̸=0b∈F
+2
+Since L = (1−χ )/2, the maximal original score at a fixed state equals half its activated-
+a,b a,b
+token count minus 1 min W (x). The expected activated-token count is 15. Moreover
+2 x η
+P χ (x) = 0foreveryrow,soglobalclass-bitcomplementationsendsW to−W. Averaging
+a,b a,b
+on the full original cube gives
+15 1
+A (π) = + EmaxW (x). (8.2)
+4 2 2 x η
+Complementary characters have opposite signs, hence
+W (x) = X(η −η )(−1)a·x.
+η ta ha
+a̸=0
+Loops vanish. A crossing nonloop has η ta −η ha = (−1)η ha , so its summand is +1 exactly
+when its selected equation holds, and −1 otherwise. Thus max W (x) = K(η)−2ρ(η) state
+x η
+by state. Each nonloop crosses with marginal probability 1/2, without independence between
+edges. Therefore
+15 s
+A (π) = + −Eρ. (8.3)
+4 2 4
+The desired inequality for a fixed s is equivalent to Eρ ≥ (4s−51)/16.
+8.2 The cases with at most thirteen separated labels
+For s ≤ 12, nonnegativity of ρ gives
+15 168 171
+A (π) ≤ +3 = < .
+4 2 16 16
+Suppose now that s = 13, and let p,q be the two loop labels. Then r = p+q is a nonzero
+member of S. An additive line in S is a triple T = {a,b,a+b} ⊆ S. Consider the class-bit
+event
+η +η = 1 (a ∈ T), X η = 1, (8.4)
+ta ha ha
+a∈T
+where these equations are over F . All three edges then cross; their selected equations have
+2
+left-hand sum zero and right-hand sum one, so ρ ≥ 1.
+Call the three edge occurrences a class triangle if their unordered endpoint pairs are
+preciselythethreesidesonthreedistinctvertices. Iftheyarenotaclasstriangle,theirloopless
+three-edge multigraph is bipartite: an odd cycle with at most three edge occurrences could
+only be that triangle. Some coloring therefore makes all three edges cross. Complementing
+all its bits preserves crossing and flips the parity of its three head bits. One of these two
+colorings satisfies the last equation of (8.4). Thus this is a nonempty affine event cut out by
+at most four linear equations in the original fair class bits, and has probability at least 1/16.
+We show that a line which is not a class triangle must exist. Suppose instead that every
+additive line in S is a class triangle. Let the edge r have endpoints u,v. The involution
+b 7→ r+b pairs the other twelve labels of S into six pairs; it cannot hit p or q, because those
+two excluded labels are partners. For each pair, the assumed triangle {r,b,r+b} has exactly
+one of the other edges incident with u and the other with v. Select the former label from
+each pair, obtaining a six-element set U.
+31
+
+--- PAGE 32 ---
+For distinct b,d ∈ U, necessarily b+d ∈ {p,q}. Indeed, if b+d ∈ S, it is not r, since only
+one member of each partner pair was chosen. Edges b,d are both incident with u. If their
+other endpoints coincide, they are parallel and cannot be distinct sides of a triangle. If those
+endpoints differ, the third triangle side is incident with neither u nor v, since each of those
+endpoints is distinct from u,v. Yet every edge in S \{r} belongs to its triangle with r, and
+hence is incident with exactly one of u,v. Both possibilities contradict the assumed triangle
+on {b,d,b+d}.
+Choose distinct b,d,f ∈ U. The distinct sums b+d,b+f must be p,q in some order,
+giving d+f = p+q = r ∈ S, contrary to the same conclusion for d,f. Therefore the required
+nontriangle line exists. Its event proves Eρ ≥ 1/16, and
+15 13 1 171
+A (π) ≤ + − = . (8.5)
+4 2 4 16 16
+8.3 A universal seven-edge loss lemma
+Lemma 8.2. Let P ∼= F3 and let G be any oriented loopless class multigraph with seven
+2
+edges bijectively labelled by P \{0}. For independent fair vertex bits, define ρ as in (8.1),
+G
+with rows ranging over all linear functionals on P. Then Eρ ≥ 5/32.
+G
+Proof. Let C = {(a·x) : x ∈ P} be the length-seven simplex code. Given a vertex state,
+a̸=0
+set d = η −η ∈ {−1,0,1}, A = suppd, and put r = 1 on A exactly when d = −1. The
+a ta ha a a
+loss ρ(d) is the Hamming distance from r to the restricted simplex code. Complementing all
+vertex bits sends d to −d. Define
+ϕ(d) = ρ(d)+ρ(−d)
+and
+g(A) = (|A|−4) + +1 {|A|=3, L a=0} +1 {|A|=4, L a̸=0} . (8.6)
+a∈A a∈A
+For every ternary vector d,
+ϕ(d) ≥ g(A). (8.7)
+For the first term, compare the two complementary targets by triangle inequality. The
+difference of two simplex codewords has total weight zero or four, so their restricted difference
+can agree with the complementary target difference on at most four positions; the sum of the
+two distances is at least (|A|−4) . On an additive three-line every restricted linear word
++
+has even parity, whereas the two complementary targets have opposite parity. Their distance
+sum is at least one. On a four-set with nonzero exclusive-or, that exclusive-or belongs to the
+set and deleting it leaves an additive line, giving the same parity obstruction. These nonzero
+contributions occur at disjoint support sizes, proving (8.7).
+Let D ≤ F7 be the graph cutspace, of rank r = |V(G)|−c(G) after isolated vertices are
+2
+omitted. Every cut has the same number of vertex-state preimages, and global complementa-
+tion pairs them. Averaging (8.7) therefore gives
+1
+Eρ ≥ X g(suppδ). (8.8)
+G 2r+1
+δ∈D
+Every coordinate of D is nonzero because every edge is a nonloop.
+For ranks 5,6,7, the finite checker enumerates every full-support subspace of F7. A
+2
+rank-five subspace is the common kernel of a unique two-dimensional dual subspace, encoded
+32
+
+--- PAGE 33 ---
+by its sorted three nonzero masks. Ranks six and seven use respectively one or zero parity
+checks. The complete results are
+r full-support subspaces min P g(δ)
+D δ∈D
+5 2247 12
+(8.9)
+6 120 30
+7 1 73.
+Their substitutions in (8.8), namely 12/64,30/128,73/256, are all strictly greater than 5/32.
+For ranks at most four, enumerate all fourteen ordered endpoint tokens by restricted-
+growth strings (q ,...,q ). Start with q = 0; each later entry is an old class or the next
+0 13 0
+unused class; and the two entries at each edge must differ. Every oriented, loopless, edge-
+labelled endpoint equivalence relation has one such string, obtained by first appearance of its
+classes, and every string defines such a relation. Inclusion-exclusion over the seven forbidden
+complementary identifications independently gives the exact leaf total
+7 7!
+X(−1)j B = 65766991, (8.10)
+14−j
+j
+j=0
+where B is the number of partitions of an n-element set. The number of generated leaves
+n
+equals this value.
+At each leaf the checker constructs the cutspace from vertex-incidence rows. If (8.8)
+proves the desired bound, no exact loss evaluation is needed at that leaf. Otherwise it takes
+one state from each global-complement pair, computes both distances to all eight simplex
+words, and cross-multiplies their exact sum against 5/32. It also checks (8.7) separately on
+all 37 = 2187 ternary vectors. The complete low-rank counts are
+r endpoint graphs support-certified exact cases minimum in exact cases
+1 64 64 0 –
+2 48608 48608 0 – (8.11)
+3 1596560 1591184 5376 3/16
+4 10790640 10786608 4032 8/32.
+The remaining generated endpoint graphs have ranks five through seven and are all covered by
+(8.9). No exact case reaches or falls below 5/32. The domains include arbitrary orientations,
+parallel edges, disconnected graphs, and every shared vertex-bit identification.
+Theself-containedintegercheckerdistributedwiththisarticleenforcesa900-secondalarm,
+asserts all independent domain counts and thresholds, and the reference run completed with
+status PROVED. Its full exact output is retained, together with the run plan and log; source
+and output integrity records and the replay command are in the reproducibility supplement.
+A failed, interrupted, or incomplete execution does not establish the lemma. The analytic
+reductions and exhaustive completed finite checks prove the stated universal seven-edge
+inequality.
+8.4 The case of fourteen separated labels
+Let p be the unique loop label and S = (F4 \{0})\{p}. Exactly eight three-dimensional
+2
+subspaces omit p: writing them as kernels of nonzero normals u, omission is the equation
+u·p = 1, which has eight solutions. A fixed a ∈ S lies in exactly four of them, because
+u·p = 1, u·a = 0
+are two independent affine conditions on u ∈ F4.
+2
+33
+
+--- PAGE 34 ---
+Restrict the class graph to the seven labels in P \{0}. It remains oriented and loopless.
+Restriction intersects each original class with the retained tokens and removes empty intersec-
+tions, preserving all other class equalities and inequalities. Ambient dot products realize every
+linear functional on P: extend a basis of P to a basis of F4, extend the desired functional to
+2
+that basis, and use the nondegenerate ambient dot product to represent it. Thus Lemma 8.2
+applies to the exact local row domain.
+For a fixed original class-bit assignment, choose a global row attaining ρ. Each restricted
+optimum is at most the number of its equations violated by that same row. Summing over
+the eight subspaces counts each global violated edge exactly four times, so
+X ρ ≤ 4ρ.
+G[P]
+P̸∋p
+Takingexpectationsusestheoriginalsharedclassbitsandtheircorrectmarginaldistributions,
+not independence between restrictions. Consequently
+1 5 5
+Eρ ≥ ·8· = .
+4 32 16
+Equation (8.3) yields
+15 14 5 171
+A (π) ≤ + − = .
+4 2 4 16 16
+Together with (8.5) and the case s ≤ 12, this proves Theorem 8.1 over its entire stated
+domain.
+9 The connected case with all local scores at most five
+Theorem 9.1. Every all-separated partition of Ω with connected class multigraph and all
+4
+fifteen actual local scores at most 5 satisfies A (π) ≤ 171/16.
+4
+9.1 Original objects and hypotheses
+Let V = F4 and Ω = (V \{0})×F . Partition these thirty labelled tokens into nonempty
+2 2
+original classes B, and write c(a,b) for the class of (a,b). Assume that c(a,0) ̸= c(a,1) for
+every nonzero frequency a, and that the graph joining these two classes for every frequency
+is connected.
+Assign independent uniform bits e ∈ F to the original classes. The integer-valued global
+i 2
+score and its expectation are
+f (x) = X X e (cid:0) a·x+b mod 2(cid:1) , A (π) = E maxf (x). (9.1)
+e c(a,b) 4 e e
+x∈V
+a∈V\{0}b∈F
+2
+Binary values in parentheses are interpreted as integers zero or one. All original assign-
+ments and all sixteen rows, including zero, are used.
+For each nonzero z ∈ V, put H = {a : a · z = 0}. Restrict the original classes by
+z
+intersection with the tokens whose frequencies lie in H \{0}, deleting empty intersections
+z
+without splitting or merging surviving classes. Let A(H ) denote the actual local score:
+z
+independently and uniformly bit the surviving classes, take the maximum over all eight binary
+linear functionals on H , and then take the expectation. Assume
+z
+A(H ) ≤ 5 (z ̸= 0). (9.2)
+z
+We prove that every partition satisfying these hypotheses obeys
+34
+
+--- PAGE 35 ---
+171
+A (π) ≤ . (9.3)
+4 16
+Write C = |B|. Its original class graph G is finite, connected, and loopless. It has exactly
+fifteen edges, bijectively labelled by V \{0}. Parallel edges retain distinct labels. No vertex is
+isolated, since each original class contains a token and hence is an edge endpoint. Separation
+implies C ≥ 2. A connected graph on C vertices has at least C −1 edges: starting from
+one vertex, repeatedly use connectivity to add an edge to a new vertex until every vertex is
+reached. Thus C ≤ 16. This range is derived, not imposed as an additional hypothesis.
+Let m be the number of distinct unordered endpoint pairs. For the edge at a, with
+endpoints i = c(a,0), j = c(a,1), define
+a a
+D(e) = {a ∈ V \{0} : e ̸= e }, Q = {a ∈ V : a·z = 1} (z ̸= 0).
+ia ja z
+Let B be the event that D(e) is contained in none of the Q , and set p = Pr(B). The
+z
+empty support is good. All probabilities below use the same original independent class bits.
+9.2 A uniform support bound
+We show that
+3
+p ≥ . (9.4)
+8
+If m ≤ 13 or C ≤ 6, apply Theorem 10.1. The original class graph is connected and
+loopless, has fifteen distinct frequency-labelled edges, and has exactly the vertex count and
+endpoint-pair count appearing in its alternative hypothesis. Its independent vertex bits are
+precisely the original class bits. Its crossing support is exactly D(e). Restricting the definition
+of Q to nonzero frequencies does not change that set, because zero never has dot product
+z
+one. The empty-support convention also agrees. Thus Theorem 10.1 gives (9.4) on this entire
+domain, including all multiplicities there.
+Suppose next that m = 14. Theorem 11.1 applies to the same original finite connected
+loopless graph: it has exactly fifteen edges, exactly fourteen distinct unordered endpoint pairs,
+the required bijective nonzero frequency labelling, and the required original independent
+uniform vertex bits. Its event is exactly B, with the same empty-support convention. Its
+exact conclusion therefore gives (9.4), without a restriction on C or any score or orientation
+assumption.
+The remaining graphs have m = 15 and C ≥ 7. Since there are fifteen edges, m = 15
+means each unordered endpoint pair occurs once, so the graph is simple.
+For C ∈ {7,8,9}, define K as the number of four-element subsets of the original vertex
+set whose six pairs are edges. The finite connected simple undirected graph with fifteen
+edges satisfies every hypothesis of Theorem 14.1. Its subset count is exactly this K, without
+counting vertex orderings. The same graph, its original bijective frequency labelling, and its
+original independent class bits satisfy every hypothesis of Theorem 15.1. Its clique count is
+exactly the same K, and its support probability is exactly p. That statement requires no
+additional bound on K. Combining these two exact statements gives
+41−K 41−9 1 3
+C = 7 : K ≤ 9, p ≥ ≥ = ≥ ,
+64 64 2 8
+59−K 59−6 53 48 3
+C = 8 : K ≤ 6, p ≥ ≥ = ≥ = ,
+128 128 128 128 8
+120−2K 120−2·5 110 96 3
+C = 9 : K ≤ 5, p ≥ ≥ = ≥ = .
+256 256 256 256 8
+35
+
+--- PAGE 36 ---
+For C = 10, Theorem 13.1 applies. The graph is connected and loopless, has ten vertices
+and fifteen edges, and has at least fourteen distinct endpoint pairs, since it is currently simple.
+Its labelling and bit law are the required original ones. Therefore
+201 192 3
+p ≥ ≥ = .
+512 512 8
+For C ≥ 11, Theorem 12.1 applies. The original graph is loopless, has no isolated vertices,
+fifteen edges, and at least fourteen endpoint pairs. It has one connected component, so the
+expression required in that contract is C −1 ≥ 10. The frequency labelling and vertex-bit
+law again coincide exactly. Consequently
+13 3
+p ≥ ≥ .
+32 8
+Thesecasesexhausteveryoriginalclassgraph. Thus(9.4)holds. Nolocal-scorehypothesis
+has been transferred to a modified graph or partition.
+9.3 Complementation and expected score ranges
+For a fixed original assignment, define its global range by
+R(e) = maxf (x)−minf (x).
+e e
+x∈V x∈V
+Let e¯ replace every original bit by its opposite. The two token functions at a fixed
+frequency sum to one at every row. Hence
+f (x) = 15−f (x) (x ∈ V).
+e¯ e
+Complementation is a bijection preserving the uniform original assignment law. Taking
+maxima, minima, and expectations gives
+Emaxf (x) = 15−Eminf (x), ER(e) = 2A (π)−15. (9.5)
+e e 4
+x x
+For a frequency hyperplane H, define on the same original assignment
+f (x) = X X e (cid:0) a·x+b mod 2(cid:1) , r (e) = maxf (x)−minf (x).
+H,e c(a,b) H H,e H,e
+x∈V x∈V
+a∈H\{0}b∈F
+2
+Every linear functional on H extends to one on V: extend a basis of H to a basis of V,
+and choose the value on the added vector. Every functional on V is dot product with one
+vector x, by evaluating it on the standard basis. Thus maximizing or minimizing f over
+H,e
+all sixteen ambient rows gives exactly its extrema over every local functional, including zero.
+The surviving original class bits have precisely the independent uniform joint marginal
+required by the definition of A(H). Deleting unused bits does not change that marginal, and
+no class has been split or merged. Therefore
+Emaxf (x) = A(H).
+H,e
+x
+Each hyperplane contains seven nonzero frequencies, so f = 7 − f . The same
+H,e¯ H,e
+complementation calculation as above gives, using (9.2),
+Er (e) = 2A(H)−7 ≤ 3. (9.6)
+H
+36
+
+--- PAGE 37 ---
+There are fifteen distinct frequency hyperplanes. Over the binary field each nonzero
+normal determines a different one: if two nonzero linear functionals have the same kernel,
+they agree on that kernel and have value one on its complement, hence are equal. There
+are fifteen nonzero normals. Summing (9.6) by linearity of expectation, without asserting
+independence between different restrictions, yields
+EX r (e) ≤ 45. (9.7)
+H
+H
+9.4 The pointwise incidence loss
+For every original assignment we prove
+X r (e) ≥ 7R(e)+1 (e). (9.8)
+H B
+H
+Choose a maximizing row x and a minimizing row x that are distinct. If R(e) > 0,
++ −
+any such maximizing and minimizing rows differ. If R(e) = 0, every row is both maximizing
+and minimizing, and two distinct rows can still be chosen. Put
+z = x +x ̸= 0, ∆ = f (x )−f (x ).
++ − H H,e + H,e −
+Each r (e) is at least ∆ , including when the latter is negative. Every nonzero frequency
+H H
+lies in exactly seven of the hyperplanes: the equation a·z = 0 for fixed nonzero a has eight
+normal solutions, since one coordinate is determined by the other three; deleting the zero
+normal leaves seven. Thus every token contribution is counted seven times and
+X∆ = 7(cid:0) f (x )−f (x )(cid:1) = 7R(e). (9.9)
+H e + e −
+H
+For H , the two rows induce the same local functional, because a·(x +x ) = 0 for every
+z + −
+a ∈ H . Hence
+z
+∆ = 0. (9.10)
+Hz
+If e ∈ B, its support is not contained in Q , so some nonzero frequency a belongs to
+z 0
+D(e)∩H . We prove that this makes the local score nonconstant. For a ∈ H \{0} and
+z z
+λ ∈ H∗, put χ (λ) = (−1)λ(a). The local score is exactly
+z a
+1 1
+X (cid:0) e +e (cid:1)+ X (cid:0) e −e (cid:1) χ (λ). (9.11)
+2 c(a,0) c(a,1) 2 c(a,1) c(a,0) a
+a∈Hz\{0} a∈Hz\{0}
+For every nonzero a, choose a functional taking value one on a by extending a to a basis.
+Translation by that functional pairs opposite character values, so the uniform average of χ
+a
+is zero. Moreover χ χ = χ . The average product is therefore zero for distinct a,b, and
+a b a+b
+one for a = b. Multiplying a constant function by χ and averaging gives zero. Multiplying
+a0
+(9.11) by χ and averaging instead gives
+a0
+1
+(cid:0) e −e (cid:1) ̸= 0,
+2 c(a0,1) c(a0,0)
+sincea crosses. Thisprovesnonconstancy. Thelocalscoreisinteger-valued,sor (e) ≥ 1.
+0 Hz
+By (9.9),
+X r (e)−7R(e) = X(cid:0) r (e)−∆ (cid:1) .
+H H H
+H H
+37
+
+--- PAGE 38 ---
+Every summand is nonnegative. On B, the H summand is at least one by (9.10) and the
+z
+preceding nonconstancy argument. This proves (9.8). Empty supports remain good and have
+zero indicator in (9.8); no case is discarded when the global range vanishes.
+9.5 Conclusion
+Taking expectations in (9.8), then using (9.7) and the support bound (9.4), gives
+3
+45 ≥ 7ER(e)+p ≥ 7ER(e)+ .
+8
+All terms use the same original assignment law. Therefore
+45−3/8 51
+ER(e) ≤ = .
+7 8
+By (9.5),
+15 1 15 51 171
+A (π) = + ER(e) ≤ + = .
+4 2 2 2 16 16
+This proves the full connected all-separated, all-actual-local-scores-at-most-five theorem.
+The proof retains every original bit assignment and row, every local functional, zero ranges,
+absent local classes, arbitrary original class counts and multiplicities, and arbitrary frequency
+placementsandendpointorientations. Distinctlocalrestrictionsarenotassumedindependent.
+10 Dense graphs and graphs on at most six vertices
+Theorem 10.1 (Dense or low-vertex support bound). Let V = F4. Let G be any finite
+2
+connected loopless multigraph with exactly fifteen edges, and let its edges be bijectively labelled
+by V \{0}. Distinct parallel edges receive distinct labels. Write U for its vertex set, C = |U|
+for its vertex count, and m for the number of distinct unordered endpoint pairs represented
+by its edges. Assign independent uniform bits e ∈ F to all original vertices i ∈ U. For each
+i 2
+edge label a, let i ̸= j be its endpoints and define
+a a
+u (e) = e +e ,
+a ia ja
+D = {a ∈ V \{0} : u (e) = 1},
+e a
+Q = {a ∈ V \{0} : a·z = 1} (z ∈ V \{0}).
+z
+The sum defining u and the dot product are in F . Call D good if D ⊆ Q for at least
+a 2 e e z
+one nonzero z, and bad otherwise. The empty support is good. If m ≤ 13 or C ≤ 6, then
+3
+p := Pr(cid:0) ∀z ∈ V \{0}, D ⊈ Q (cid:1) ≥ . (10.1)
+e e z 8
+The probability is always that of the independent bits on the original graph. No token-score
+or local-score assumption is present.
+Proof. 10.1 Original probability space and elementary obstructions
+LetX = FU. Its2C assignmentshaveequalprobability. Eachu isanonzerolinearfunctional
+2 a
+on X, since its endpoints are distinct. Its coefficients in the vertex coordinate basis are one
+at exactly those two endpoints. Therefore u = u holds precisely when the two edges have
+a b
+the same unordered endpoint pair. In particular, m is exactly the number of distinct forms
+among the u .
+a
+The cut map is the linear map
+38
+
+--- PAGE 39 ---
+δ : X −→ FV\{0} , δ(e) = (u (e)) .
+2 a a̸=0
+If δ(e) = 0, endpoint bits agree along every edge. Connectedness then makes all vertex
+bits equal: along a path from one vertex to any other, equality propagates across every edge.
+Conversely, each constant assignment has zero cut. Thus the kernel is exactly {0,1}, where
+1 has all coordinates one. There are 2C−1 cut words, each with exactly the two original
+preimages e and e+1. Consequently the cut words are uniform, each having probability
+21−C. Equivalently, cuts represented by subsets T ⊆ U are identified precisely with their
+complements. This derives the cut law from the original bits; no new randomization is
+introduced.
+For completeness, if W ⊆ X∗ is the span of the edge forms, the evaluation map X → W∗
+has the same kernel as δ, since vanishing on all edge forms is equivalent to vanishing on
+their span. The rank of the cut map is C −1, which is also the dimension of the span of its
+coordinate forms, so dimW = C−1. The evaluation map onto W∗ is therefore surjective and
+every evaluation state has two original preimages. This also gives the uniform dual evaluation
+law.
+Every nonzero linear form on X takes each binary value on half of X: translation by a
+vector on which it is one interchanges its two level sets. Distinct nonzero binary forms u,v
+are linearly independent, because a nontrivial relation over F between them would force one
+2
+to vanish or force them to be equal. Their joint map to F2 is surjective, with all four fibers
+2
+having the same size. Hence
+1 1
+Pr(u = 1) = , Pr(u = v = 1) = when u ̸= v. (10.2)
+2 4
+A frequency triangle is a set {a,b,a+b} with distinct nonzero a,b. Its three labels are
+distinct and nonzero, and their sum is zero. If all three lie in D , that support is bad: if some
+e
+z evaluated to one on all of them, summing the three equations in F would give 0 = 1. We
+2
+will also use the same argument for any odd number of distinct labels whose sum is zero.
+For every nonzero z, the functional a 7→ a·z on V is nonzero and has eight ones among
+the sixteen vectors. The zero vector has value zero, so |Q | = 8. It follows that every support
+z
+of size at least nine is bad. Because labels are bijective, support size equals the number of
+crossing edges, with distinct parallel edges counted separately.
+10.2 Multiplicities: the case of at most thirteen endpoint pairs
+Suppose distinct labels a,b have the same edge form r. The third label a+b exists, and its
+edge form s = u is nonzero. If s = r, then r = 1 makes all three labels crossing and gives
+a+b
+a bad event of probability 1/2. If s ̸= r, the affine event
+E = {e ∈ X : r(e) = s(e) = 1} (10.3)
+r,s
+is bad and has probability 1/4 by (10.2).
+We next justify the union bound used for these affine events. Each event in (10.3), with
+distinct nonzero forms, is an affine subspace of codimension two. The intersection of two
+such events is either empty or an affine subspace. If they are distinct and their intersection is
+nonempty, the intersection has codimension at least three: a codimension-two intersection
+would have the same cardinality as both containing events, forcing the two events to coincide.
+Thus distinct such events have intersection probability at most 1/8, and their union has
+probability at least
+1 1 1 3
++ − = . (10.4)
+4 4 8 8
+39
+
+--- PAGE 40 ---
+We prove m ≤ 13 ⇒ p ≥ 3/8 by the contrapositive. Assume p < 3/8. If no form repeats,
+then m = 15. Otherwise choose a parallel pair. Its third-label form cannot equal the pair’s
+repeated form, since that would give p ≥ 1/2. Its bad event is therefore of the form E for
+u,v
+distinct nonzero forms u,v. Every parallel pair must likewise yield a codimension-two event,
+and all these events must be the same event
+E = E . (10.5)
+u,v
+Indeed, two different events would give p ≥ 3/8 by (10.4).
+The only linear forms on X that are constantly one on E are u and v. Here is a direct
+justification of that statement. Fix e ∈ E, and put L = keru∩kerv, so E = e +L. If a
+0 0
+form r is constant on E, then for every h ∈ L,
+r(h) = r(e +h)+r(e ) = 0.
+0 0
+It therefore vanishes on L. The quotient X/L has dimension two, and u,v form a basis of
+its dual, so r ∈ span{u,v}. The four forms in this span are 0,u,v,u+v. On E, their values
+are respectively 0,1,1,0, proving the assertion.
+Now take any parallel pair. Its repeated form and its third-label form are distinct, and
+both are constantly one on its event, which is E. Thus those two forms are exactly u and v,
+in one order. Consequently every repeated edge form is one of u,v, and the sum of any two
+labels with form u has form v, while the sum of any two labels with form v has form u.
+Neither form can have at least three copies. For if distinct labels a,b,c all have form u,
+then a+b,a+c,b+c are three distinct nonzero labels, all of form v. Their sum is zero.
+Hence v = 1 makes a frequency triangle all crossing, giving p ≥ 1/2, a contradiction. The
+identical reasoning with the names u and v interchanged excludes three copies of v.
+Both forms also cannot have exactly two copies. If the labels with form u are a,b, and
+those with form v are c,d, the two label pairs are disjoint, since an edge has only one form
+and u ̸= v. The preceding sum rule gives
+a+b ∈ {c,d}, c+d ∈ {a,b}. (10.6)
+After exchanging c,d if necessary, set c = a+b. If c+d = a, this forces d = b; if c+d = b,
+this forces d = a. Both contradict the disjointness. This excludes two doubled forms.
+Thus p < 3/8 allows at most one repeated form, that form has exactly two copies, and
+all other forms occur once. Since there are fifteen edges in total, m ≥ 14. This proves the
+contrapositive, and hence
+3
+m ≤ 13 =⇒ p ≥ . (10.7)
+8
+All larger multiplicities and all vertex counts allowed by the theorem were included in
+this argument.
+10.3 Reduction for at most six vertices
+If C ≤ 5, looplessness gives m ≤ (cid:0)C(cid:1) ≤ 10, so (10.7) applies. Suppose henceforth that C = 6.
+2
+If m ≤ 13, (10.7) again applies. The only remaining values are m = 14 or m = 15, since there
+are fifteen edges and (cid:0)6(cid:1) = 15 possible unordered vertex pairs.
+2
+If m = 15, every possible pair occurs exactly once, so G = K . If m = 14, exactly one
+6
+possible pair is absent. The other fourteen pairs each occur at least once, and their fifteen
+edge multiplicities sum to fifteen; thus exactly one represented pair occurs twice and every
+other represented pair occurs once. The graph is therefore K with one pair missing and a
+6
+different pair doubled. These conclusions allow every multiplicity permitted when C = 6.
+40
+
+--- PAGE 41 ---
+By the cut law above, in both remaining graph forms all 26−1 = 32 cuts are uniform.
+They can be represented without duplication by the empty subset, the six singletons, the
+fifteen two-element subsets, and ten three-element subsets up to complementation. The last
+count is (cid:0)6(cid:1) /2 = 10. We call these last cuts balanced. A cut of K represented by T has
+3 6
+|T|(6−|T|) edges, because each of its |T| vertices joins each vertex on the other side exactly
+once. Thus singleton, pair, and balanced cuts have respectively five, eight, and nine edges.
+10.4 The complete graph on six vertices
+For G = K , all ten balanced cuts are bad by their size. A pair cut has eight labels and is
+6
+good if and only if its support is exactly one of the Q , since every such set also has size
+z
+eight.
+In the fifteen edge coordinates indexed by their distinct frequency labels, define the binary
+linear space
+S = {(a·z) : z ∈ V}. (10.8)
+a̸=0
+The displayed linear map from V is injective. If its output is zero, z pairs to zero with
+all nonzero frequencies, in particular the four coordinate basis vectors, and hence z = 0.
+Therefore dimS = 4. Its fifteen nonzero words are precisely the indicator words of the Q .
+z
+LetX ⊆ F6 consistofeven-cardinalityassignments, equivalentlyassignmentssatisfying
+even 2
+P e = 0 in F . This is the kernel of a nonzero linear form, so its dimension is five. Both
+i i 2
+constant assignments lie in it, since six is even. Its cut-map kernel is consequently the same
+one-dimensional space {0,1} as before, and its image
+B = δ(X ) (10.9)
+even
+has dimension four. The possible even assignment weights are zero, two, four, and six.
+Weights zero and six give the zero cut; the weight-four assignments are complements of
+weight-two assignments. Distinct two-element subsets give distinct cuts, by the earlier kernel
+calculation. Thus the fifteen nonzero words of B are exactly the fifteen pair-cut words.
+If dim(B∩S) ≤ 3, there are at most 23−1 = 7 nonzero words in the intersection. Those
+words are exactly the good pair cuts. Hence at least eight pair cuts are bad; combined with
+the ten balanced cuts, this yields p ≥ 18/32.
+Otherwise dim(B∩S) = 4. Since both spaces have dimension four, this gives B = S. Fix
+a vertex i, and let a be the frequency label of its edge to j. Define
+ij
+σ = X a ∈ V.
+i ij
+j̸=i
+For every z ∈ V, its word in S belongs to B, so there is an even assignment e whose cut
+word has coordinates a ·z = e +e . Summing these five coordinates in F gives
+ij i j 2
+6
+σ ·z = X(e +e ) = 4e +X e = 0. (10.10)
+i i j i j
+j̸=i j=1
+The last equality uses that 4 = 0 in F and that e has even parity. Since (10.10) holds
+2
+for every z, pairing with each coordinate basis vector shows that σ = 0. The five distinct
+i
+incident labels at i have sum zero. The singleton cut at i is therefore bad by the odd-sum
+obstruction. This applies to all six vertices. Together with the ten balanced cuts it gives
+p ≥ 16/32 = 1/2.
+Thetwoalternativesexhaustthepossibleintersectiondimensions, andbothimplyp ≥ 1/2,
+in particular (10.1), for every bijective frequency labelling of K .
+6
+41
+
+--- PAGE 42 ---
+10.5 One missing pair and one doubled pair on six vertices
+Let u be the endpoint-sum form of the doubled pair, and let w be the endpoint-sum form of
+the missing pair. The latter form is defined on the same original vertex bits, even though
+there is no graph edge at that pair. At a subset T, interpret the values u(T),w(T) as the
+integers zero or one when counting edges. Relative to the complete graph, doubling the first
+pair adds u(T) crossing edges and removing the second subtracts w(T). Therefore
+|D | = |T|(6−|T|)+u(T)−w(T). (10.11)
+1T
+The doubled and missing pairs are different. They either are disjoint or share exactly one
+vertex. Relabelling the six graph vertices permits the names below without changing the
+frequency labels, original-bit law, or desired probability.
+10.5.1 Disjoint pairs
+Name the doubled pair {1,2} and the missing pair {3,4}. For each of the four pair represen-
+tatives
+{1,5}, {1,6}, {2,5}, {2,6}, (10.12)
+exactly one of vertices one and two lies in the subset, and neither vertex three nor vertex
+four does. Thus u = 1,w = 0, and (10.11) gives nine crossing edges. All four cuts are bad.
+A balanced cut has fewer than nine edges precisely when u = 0,w = 1. In such a cut,
+vertices one and two agree. Choose the unique representative putting both on the zero side.
+Since vertices three and four disagree, exactly one of them is on the zero side. This already
+supplies all three vertices of the zero side. Hence vertices five and six are both on the one side.
+There are exactly two such balanced cuts, according to which of vertices three and four lies on
+the zero side. The other eight balanced cuts have at least nine edges and are bad. The four
+pair cuts in (10.12) are distinct and cannot equal balanced cuts even after complementation,
+because their representative sizes are two rather than three. We have found twelve different
+bad cut states, giving p ≥ 12/32 = 3/8.
+10.5.2 Pairs sharing a vertex
+Name the doubled pair {1,2} and the missing pair {1,3}. The four pair representatives
+{1,3}, {2,4}, {2,5}, {2,6} (10.13)
+all have u = 1,w = 0: in the first subset vertices one and three both lie inside and vertex
+two lies outside; in the other three subsets vertex two lies inside and vertices one and three
+lie outside. Thus (10.11) gives nine crossing edges and all four cuts are bad.
+For balanced cuts, again the only way to have fewer than nine edges is u = 0,w = 1.
+Choose the unique representative with e = e = 0. Then e = 1, and exactly two of vertices
+1 2 3
+four, five, and six must also be on the one side. There are exactly (cid:0)3(cid:1) = 3 such balanced cuts.
+2
+The other seven balanced cuts are bad by size. With (10.13), this accounts for eleven distinct
+bad cut states.
+Let a,b be the two different labels on the doubled pair. Their sum a+b is another nonzero
+frequency label. Let t = u be its edge form; it is nonzero because the graph is loopless.
+a+b
+The event u = t = 1 is bad, since the frequency triangle {a,b,a+b} is then all crossing.
+Consider these six further cut representatives:
+{1}, {2}, {1,4}, {1,5}, {1,6}, {2,3}. (10.14)
+42
+
+--- PAGE 43 ---
+They all have u = 1. The first two are singleton cuts. The last four are pair cuts with
+u = w = 1, so they have eight crossing edges by (10.11). Thus none is one of the eleven states
+already counted: those consisted of the four pair cuts with u = 1,w = 0 in (10.13) and seven
+balanced cuts. All six cuts in (10.14) are distinct, including after complementation, because
+two different subsets of size at most two on six vertices cannot be complements.
+Let h ,...,h be the six coordinate basis vectors of F6. The indicator vectors of (10.14)
+1 6 2
+are
+h , h , h +h , h +h , h +h , h +h . (10.15)
+1 2 1 4 1 5 1 6 2 3
+They span F6: the first two supply h ,h ; adding h to each of the next three supplies
+2 1 2 1
+h ,h ,h ; adding h to the last supplies h . A nonzero linear form cannot vanish on every
+4 5 6 2 3
+vector in a spanning set, because linearity would then make it vanish on the entire space.
+Therefore t = 1 on at least one assignment in (10.15). Its cut has u = t = 1 and is bad.
+This gives at least one bad state in addition to the eleven previously counted, and hence
+p ≥ 12/32 = 3/8.
+The two pair configurations exhaust the one-missing, one-doubled graph form. Together
+with the complete-graph case and the multiplicity argument, they prove (10.1) whenever
+m ≤ 13 or C ≤ 6. All arguments concern the original graph and its original independent fair
+vertex bits.
+11 Graphs with a single doubled endpoint pair
+Theorem 11.1 (Singledoubled-pairsupportbound). Let V = F4. Let G be a finite connected
+2
+loopless multigraph with vertex set B, fifteen edges, and exactly fourteen distinct unordered
+endpoint pairs. Give its edges a bijective labelling by V \{0}. Assign independent uniform
+bits e ∈ F to the original vertices. For an edge labelled x with endpoints i ,j , define
+i 2 x x
+D(e) = {x ∈ V \{0} : e +e = 1},
+ix jx
+Q = {x ∈ V : x·z = 1} (z ̸= 0).
+z
+All additions and dot products in these definitions are binary. Let B be the event that
+D(e) is contained in none of the Q , and put p = Pr(B). Then
+z
+3
+p ≥ . (11.1)
+8
+The empty support is good, because it is contained in every Q .
+z
+Proof. 11.1 The original linear probability space
+Let the positive multiplicities of the fourteen distinct endpoint pairs be k ,...,k . Since
+1 14
+there are fifteen edges,
+14
+X(k −1) = 1.
+j
+j=1
+The summands are nonnegative integers, so exactly one pair occurs twice and every other
+pair occurs once. Let a,b be the two distinct frequency labels of the doubled pair.
+Put C = |B|, and let W be the binary vector space with basis (t ) . Associate to the
+i i∈B
+edge at label x the vector
+w = t +t .
+x ix jx
+43
+
+--- PAGE 44 ---
+It is nonzero because there are no loops. Two edge vectors are equal exactly when their
+unordered endpoint pairs are equal, since their coordinates indicate those two vertices. Thus
+u = w = w ̸= 0, and these are its only two labelled occurrences.
+a b
+Each original assignment defines a functional φ ∈ W∗ by φ (t ) = e . A functional is
+e e i i
+uniquely determined by its values on a basis, and any choice of these values extends linearly,
+so this gives a bijection from the 2C original assignments to W∗. Consequently φ is uniform
+e
+on the entire dual space, and
+x ∈ D(e) ⇐⇒ φ (w ) = 1. (11.2)
+e x
+In particular Pr(φ (u) = 1) = 1/2: extend the nonzero vector u to a basis of W, prescribe
+e
+its value to be one, and choose the remaining C−1 values freely. All subsequent probabilities
+are counts in this same full original space; no cut-space normalization is substituted for it.
+11.2 Exactly four frequency normals can cover the selected branch
+Suppose φ (u) = 1. Then both a,b belong to D(e). If the support is good and D(e) ⊆ Q ,
+e z
+necessarily
+a·z = b·z = 1. (11.3)
+There are exactly four solutions z ∈ V to (11.3), and all are nonzero. To count them
+explicitly, the distinct nonzero binary vectors a,b are linearly independent: a dependence
+with binary coefficients would say one is zero or that they are equal. Extend them to a basis
+of the four-dimensional frequency space. A linear functional taking value one on a and b can
+be chosen freely on the two remaining basis vectors, giving four choices. Every functional on
+V has the form x 7→ x·z for a unique z, by taking z’s coordinates to be its values on the
+standard basis. This proves the count. The zero vector satisfies neither equation in (11.3).
+Fix one of these four normals. Put H = {x : x·z = 0}. This hyperplane has eight
+z
+elements: choose a coordinate where z is one, choose the other three coordinates of x freely,
+and the remaining coordinate is then uniquely determined. Removing zero leaves seven
+frequency labels. Neither a nor b is among them by (11.3).
+It follows that the seven graph edges labelled by H \{0} have distinct unordered endpoint
+z
+pairs. They form a simple subgraph, retaining all original vertices, including any isolated
+ones. Define
+S = span{w : x ∈ H \{0}} ⊆ W, h = dimS .
+z x z z z
+We next prove the rank bound needed for this precise subgraph.
+11.3 The seven-edge simple subgraph has edge-vector rank at least four
+Consider any connected component of this subgraph with n vertices, including the possibility
+n = 1. Choose a root vertex i . For any other vertex i, a path from i to i exists in the
+0 0
+component. Summing its edge vectors cancels every internal vertex twice in the binary field
+and yields t +t . Thus these n−1 vectors belong to the component’s edge-vector span.
+i i0
+They are linearly independent, because the coordinate at a nonroot vertex i occurs in exactly
+its own displayed vector.
+Every edge vector has even coordinate sum within the component. The space of such
+even vectors has dimension n − 1: choose the coordinates at all nonroot vertices freely,
+and the root coordinate is determined by the zero-sum condition. Hence the component’s
+edge-vector span has dimension exactly n−1. For an isolated vertex this states that the
+span is zero-dimensional, as required.
+44
+
+--- PAGE 45 ---
+Let the component vertex counts be n ,...,n and set r = n −1. Different components
+1 k j j
+have disjoint coordinate supports, so their edge-vector spans form a direct sum. Therefore
+k
+h = X r . (11.4)
+z j
+j=1
+Since the subgraph is simple, component j has at most (cid:0)rj+1(cid:1) edges. Moreover,
+2
+h z +1! − X k r j +1! = X r r ≥ 0.
+2 2 i j
+j=1 i<j
+If h ≤ 3, its total number of edges would consequently be at most
+z
+X k r j +1! ≤ h z +1! ≤ 6,
+2 2
+j=1
+contrary to the seven edges present. Thus
+h ≥ 4 (11.5)
+z
+for each of the four normals in (11.3). Isolated vertices and disconnected local subgraphs
+were included throughout this proof.
+11.4 Count the covering assignments in the original dual space
+For the fixed normal z, the condition D(e) ⊆ Q says precisely that no edge whose label lies
+z
+in H \{0} is crossing. By (11.2) and linearity, it is equivalent to
+z
+φ | = 0. (11.6)
+e Sz
+A functional satisfying (11.6) descends uniquely to W/S : assign to a coset the value
+z
+of any representative, which is well defined because differences lie in S . Conversely every
+z
+functional on this quotient lifts to a unique functional satisfying (11.6).
+If u ∈ S , (11.6) forces φ (u) = 0, so there are no assignments with both φ (u) = 1 and
+z e e
+D(e) ⊆ Q . If u ∈/ S , its quotient coset is nonzero. Choose a basis of S , append u, and
+z z z
+extend to a basis of W. Conditions (11.6) prescribe zero on the first h vectors, and φ (u) = 1
+z e
+prescribes one on the next. The remaining C −h −1 values are free. This produces exactly
+z
+2C−hz−1
+functionals satisfying both conditions. The exponent is nonnegative in this case because
+the chosen independent list has h + 1 vectors in W. Equivalently, this is the count of
+z
+functionals on the quotient with a prescribed value on its nonzero coset u+S .
+z
+There are 2C original assignments, each giving one of the full dual functionals. Therefore,
+in both cases,
+1
+Pr(cid:0) φ (u) = 1, D(e) ⊆ Q (cid:1) ≤ 2−(hz+1) ≤ (11.7)
+e z 32
+by (11.5). This is a joint probability in the original vertex-bit law. It does not replace a
+conditional law by independent new edge bits.
+45
+
+--- PAGE 46 ---
+11.5 Finish the support bound
+Every good assignment with φ (u) = 1 is covered by at least one of the four normals in (11.3).
+e
+Applying the union bound to their four events in (11.7), without asserting independence or
+disjointness, gives
+1
+Pr(cid:0) φ (u) = 1, e ∈/ B (cid:1) ≤ 4· .
+e 32
+Since the entire branch φ (u) = 1 has probability 1/2,
+e
+p ≥ Pr(cid:0) φ (u) = 1, e ∈ B (cid:1)
+e
+= Pr(φ (u) = 1)−Pr(cid:0) φ (u) = 1, e ∈/ B (cid:1)
+e e
+1 4 3
+≥ − = .
+2 32 8
+This proves (11.1) for every graph and labelling in the theorem. The empty support
+cannot occur on the selected branch, and remains good in the full probability space. No
+endpoint orientation, token score, local score, or additional graph assumption was used.
+12 Sparse graphs and short even edge sets
+Theorem 12.1 (Sparse support bound). Let G = (W,E) be a finite loopless multigraph with
+no isolated vertices, exactly fifteen edges, and at least fourteen distinct unordered endpoint
+pairs. Let κ be its number of connected components, assume q = |W|−κ ≥ 10, and let
+λ : E → F4\{0} be an arbitrary bijection. The bits (e ) are independent and uniform
+2 w w∈W
+in F . Define
+2
+D(e) = {λ(uv) : uv ∈ E, e ̸= e },
+u v
+Q = {a ∈ F4 : a·z = 1} (z ̸= 0).
+z 2
+Then
+13
+Pr(for every z ̸= 0, D(e) ̸⊆ Q ) ≥ .
+z 32
+All arithmetic within F is modulo two.
+2
+Proof. 12.1 Cycle-space dimension
+For any finite loopless multigraph K, its binary cycle space C(K) ⊆ FE(K) consists of the edge
+2
+indicators that have even degree at every vertex. Addition is symmetric difference of edge
+sets. This definition permits isolated vertices in auxiliary graphs. If m ,n ,k denote its
+K K K
+edge, vertex, and connected-component counts, with isolated vertices counted as components,
+then
+dimC(K) = m −n +k .
+K K K
+To prove this identity, take a spanning tree in every nontrivial connected component and
+combine them into a spanning forest, having n −k edges. For each edge outside the forest,
+K K
+its union with the unique forest path between its endpoints is an even edge set. This also
+applies to an edge parallel to a forest edge. Each resulting vector contains its own nonforest
+edge and no other nonforest edge, so these vectors are linearly independent. Subtracting
+suitable such vectors from any even edge set removes all nonforest edges. The remaining even
+edge set is supported on a forest and must be empty, because a nonempty forest has a vertex
+of degree one in one of its nontrivial components. Thus the constructed vectors form a basis,
+proving the identity.
+46
+
+--- PAGE 47 ---
+For the given graph G, put
+c = dimC(G) = 15−q.
+Dimension is nonnegative, and q ≥ 10, so 0 ≤ c ≤ 5.
+12.2 Even edge sets with at most three edges
+For a simple graph K with cycle-space dimension s, let T(K) be its number of triangles. We
+first prove
+s(s+1)
+T(K) ≤ .
+2
+For any fixed edge uv, the triangles containing that edge correspond to the distinct common
+neighbors w of its endpoints. Their edge indicators are linearly independent in C(K): the
+edge uw in the triangle corresponding to w occurs in no other triangle in this collection.
+Consequently any one edge is contained in at most s triangles.
+Induct on s. If s = 0, no triangle can occur, since its indicator would be a nonzero
+cycle-space vector. If s ≥ 1 and K has no triangle, the asserted bound holds. Otherwise
+remove an edge of a triangle and retain all vertices. The other two edges of the triangle still
+connect its endpoints, so removing the edge does not increase the number of components.
+The dimension formula shows that the remaining graph has cycle-space dimension s−1. At
+most s triangles were removed. Therefore induction gives
+(s−1)s s(s+1)
+T(K) ≤ +s = .
+2 2
+The proof covers disconnected simple graphs and isolated vertices.
+Let B(G) be the number of nonzero vectors of C(G) supported on at most three edges. A
+loopless graph has no even one-edge set. An even two-edge set consists exactly of two parallel
+edges: if their endpoints were not the same unordered pair, some endpoint would have odd
+degree. An even three-edge set is a triangle on three distinct vertices, with one edge chosen
+from each endpoint pair. Indeed its total degree is six, each participating vertex has positive
+even degree, and no vertex can have degree greater than three because there are only three
+edges and no loops. Thus every participating vertex has degree two and exactly three vertices
+participate. If their edge multiplicities between pairs are x,y,z, their degree equations are
+x+y = x+z = y+z = 2, whence x = y = z = 1.
+Since G has fifteen edges and at least fourteen endpoint pairs, it is either simple or has
+exactly one pair represented twice and all other pairs represented once. If it is simple, its
+nonzero even sets of size at most three are precisely its triangles. The preceding bound gives
+c(c+1)
+B(G) ≤ .
+2
+If one pair is doubled, delete one of its two edges to obtain a simple graph K. Neither
+the vertex count nor the number of components changes, so K has cycle-space dimension
+s = c−1, and c ≥ 1. Let t be the number of triangles in K containing the edge on that
+pair. The independence argument for triangles through an edge gives t ≤ s. There is exactly
+one even two-edge set in G. Every triangle of K avoiding the specified edge gives one even
+three-edge set in G; every triangle of K using it gives two, one for each choice of the parallel
+edge. Thus
+s(s+1) c(c+1)
+B(G) = 1+T(K)+t ≤ 1+ +s = .
+2 2
+The same bound therefore holds in both allowed graph cases.
+47
+
+--- PAGE 48 ---
+12.3 Incidence with hyperplanes
+For z ∈ F4\{0}, define
+2
+H = {a ∈ F4 : a·z = 0},
+z 2
+E = {f ∈ E : λ(f) ∈ H }, G = (W,E ).
+z z z z
+All original vertices are retained in G , including those that become isolated. The linear
+z
+functional a 7→ a·z is nonzero, so its kernel has dimension three and contains seven nonzero
+vectors. Bijectivity of λ therefore gives |E | = 7. Write k for the number of connected
+z z
+components of G , including isolated vertices, and c = dimC(G ).
+z z z
+The event D(e) ⊆ Q occurs exactly when every edge of E has equal endpoint bits.
+z z
+These equalities hold exactly when the bits are constant on each connected component of
+G
+z
+. There are 2kz such assignments among the 2|W| equally likely assignments of the original
+vertex bits. Applying the dimension formula to G gives
+z
+c = 7−|W|+k , Pr(cid:0) D(e) ⊆ Q (cid:1) = 2kz−|W| = 2−7+cz.
+z z z
+For y ∈ C(G), let r(y) be the dimension of the span of the labels of the edges in its
+support, and set r(0) = 0. The number of nonzero z such that every support label lies in H
+z
+is
+24−r(y)−1.
+In fact those z are the nonzero elements of the orthogonal complement of that label span.
+The usual dot product on F4 is nondegenerate, so the orthogonal complement has dimension
+2
+4−r(y).
+Extending indicators by zero identifies C(G ) with the vectors in C(G) whose support
+z
+labels all belong to H . Counting the pairs (z,y) with this property in two orders therefore
+z
+yields
+X2cz = X (cid:0)24−r(y)−1(cid:1) .
+z̸=0 y∈C(G)
+The zero vector contributes fifteen to the right side. Every nonzero even edge set has at least
+two edges. Their labels are distinct nonzero vectors, and any two distinct nonzero vectors
+over F are linearly independent. Hence r(y) ≥ 2 whenever y ̸= 0. If r(y) = 2, the support
+2
+has at most three edges, because a two-dimensional binary subspace contains only three
+nonzero vectors and labels do not repeat. If r(y) ≥ 3, then 24−r(y)−1 ≤ 1. It follows that
+every nonzero y satisfies
+24−r(y)−1 ≤ 1+21 .
+{|supp(y)|≤3}
+There are exactly 2c−1 nonzero vectors in C(G). Using the established bound on B(G) gives
+X2cz ≤ 15+(2c−1)+2B(G) ≤ 14+2c+c(c+1) ≤ 14+32+30 = 76,
+z̸=0
+where the last inequality follows from 0 ≤ c ≤ 5.
+12.4 Conclusion
+The union bound, requiring no independence between different hyperplane events, gives
+76
+Pr(there exists z ̸= 0 such that D(e) ⊆ Q ) ≤ X2−7+cz ≤ .
+z 128
+z̸=0
+48
+
+--- PAGE 49 ---
+Taking complements proves
+76 13
+Pr(for every z ̸= 0, D(e) ̸⊆ Q ) ≥ 1− = .
+z 128 32
+All graph components use the original independent vertex bits; no independent resampling
+is performed for hyperplane restrictions. Retaining every original vertex accounts for absent
+local edges and local isolated vertices. Both the simple case and the unique doubled-pair
+case have been included. Vertex degrees, connected-component counts, and the labeling
+were arbitrary throughout. Empty cut supports are counted in each applicable subset
+event; overlaps between events are permitted by the union bound. The proof uses neither
+an orientation nor a score or sharpness condition, and makes no claim that equality is
+attained.
+13 A spanning-tree bound for ten vertices
+Theorem 13.1. Let W = F4. Let G = (X,E) be a connected loopless multigraph with exactly
+2
+ten vertices and fifteen edges, and assume that at least fourteen distinct unordered vertex
+pairs occur as endpoints of its edges. Let λ : E → W \{0} be a bijection. For independent
+uniform bits ε ∈ FX, define
+2
+D = {λ(uv) : uv ∈ E, ε +ε = 1}, Q = {a ∈ W : a·z = 1} (z ∈ W \{0}).
+ε u v z
+Then
+201
+Pr(cid:0)
+D is contained in no Q
+(cid:1)
+≥ .
+ε z 512
+All arithmetic in the frequency coordinates and vertex bits is over F , and the dot product is
+2
+the standard binary dot product. Distinct parallel edges are separate edges and have distinct
+labels. The empty set is contained in every Q .
+z
+13.1 Compatible subsets of nine frequency labels
+Call a subset R ⊆ W \{0} compatible if R ⊆ Q for at least one nonzero z. In particular, the
+z
+empty set is compatible.
+Lemma 13.2. If S ⊆ W \{0} has nine elements and contains no complete Q , then at most
+z
+311 subsets of S are compatible.
+Proof. Each Q has eight points. Distinct nonzero vectors z,w are linearly independent, so
+z
+the equations a·z = a·w = 1 have exactly four solutions. Thus
+|Q ∩Q | = 4 (z ̸= w).
+z w
+Let l be the number of three-element subsets of S whose elements sum to zero, and let n be
+j
+the number of nonzero vectors z such that |S∩Q | = j. The hypothesis gives n = 0, and no
+z 8
+intersection has size greater than eight.
+Every subset of size zero, one, or two is compatible. This is vacuous for the empty set.
+One or two distinct nonzero vectors give a consistent system of one or two independent linear
+equations with right-hand sides all equal to one.
+A three-element subset is incompatible exactly when its elements sum to zero. If the sum
+is not zero, the three vectors are independent, so their equations with right-hand sides one
+haveasolution. Ifthesumiszero, addingthethreeproposedequationsgivesthecontradiction
+0 = 1.
+49
+
+--- PAGE 50 ---
+A four-element subset is compatible exactly when it contains no three-element zero-sum
+subset. Necessity follows from the preceding paragraph. For sufficiency, four distinct nonzero
+vectors have rank at least three, since a two-dimensional binary vector space has only three
+nonzero vectors. At rank four the equations are independent and solvable. At rank three
+there is exactly one nonzero linear dependency. In the absence of a three-element zero-sum
+subset, this dependency must involve all four vectors. Its four right-hand sides sum to zero,
+so it is consistent: solve the equations on an independent triple and use the four-vector
+dependency for the fourth equation.
+A four-element subset cannot contain two distinct three-element zero-sum subsets. Indeed,
+two such triples have at most one common element, because two elements determine the
+third, and hence their union has at least five elements. Each of the l triples has exactly six
+extensions to a four-element subset of S. It follows that the number of compatible subsets of
+size at most four is
+9! 9! ! 9! !
+1+9+ + −l + −6l = 256−7l.
+2 3 4
+Every compatible subset with at least five points spans W. To see this, suppose its span
+has dimension at most three. A nonzero linear functional restricted to that span takes the
+value one at at most four points; an identically zero restriction takes the value one at no
+points. Neither possibility permits five points in a single Q . A spanning compatible subset
+z
+determines z uniquely, since the values of a linear functional on a spanning set determine
+that functional. Consequently, the compatible subsets of size at least five are counted exactly
+once by their containing halfspace. Their number is
+X
+|S
+X
+∩Qz|
+|S ∩Q z |
+!
+= n +7n +29n ,
+5 6 7
+k
+z̸=0 k=5
+where (cid:0)6(cid:1)+(cid:0)6(cid:1) = 7 and (cid:0)7(cid:1)+(cid:0)7(cid:1)+(cid:0)7(cid:1) = 29. Thus the total number N(S) of compatible
+5 6 5 6 7
+subsets satisfies the exact identity
+N(S) = 256−7l+n +7n +29n . (13.1)
+5 6 7
+There is at most one seven-point intersection: two seven-element subsets of the nine-
+element set S intersect in at least five points, whereas distinct halfspaces intersect in only
+four. We consider the two possible values of n .
+7
+Suppose first that n = 1, and write Q = Q for the halfspace with seven points in S.
+7 z
+Write
+S ∩Q = Q\{p}, S \Q = {a,b}.
+The vectors a,b are distinct nonzero vectors in the kernel of x 7→ x·z, while p is outside that
+kernel. Therefore a,b,p are linearly independent. If Q ̸= Q has six points in S, then its
+w
+four-point intersection with Q and both points a,b are required. Necessarily,
+a·w = b·w = 1, p·w = 0.
+These three independent linear equations have exactly two solutions w ∈ W, neither of which
+is zero. Hence n ≤ 2. Since there are fifteen nonzero normal vectors, n ≤ 14−n . Dropping
+6 5 6
+the nonpositive term −7l in (13.1) gives
+N(S) ≤ 256+(14−n )+7n +29 = 299+6n ≤ 311.
+6 6 6
+50
+
+--- PAGE 51 ---
+Now suppose n = 0. Every pair of distinct nonzero frequencies is contained in exactly
+7
+four halfspaces, because its prescribed values give two independent linear equations on the
+normal vector. Double counting pairs yields
+X n j
+!
+= 4
+9!
+= 144.
+j 2 2
+j
+Each six-point intersection contributes fifteen, so n ≤ 9. Also n ≤ 15−n .
+6 5 6
+For each a ∈ S, the fourteen vectors in W \{0,a} are partitioned into seven unordered
+pairs {b,b+a}. The other eight elements of S lie among these fourteen vectors, so at least
+one of the seven pairs lies entirely in S \{a}. This gives a zero-sum triple in S containing a.
+Every point of S therefore belongs to at least one such triple. Counting incidences of points
+and triples gives 3l ≥ 9, and hence l ≥ 3. It follows that
+N(S) ≤ 256−21+(15−n )+7n = 250+6n ≤ 304 ≤ 311.
+6 6 6
+Both cases establish the lemma.
+13.2 A spanning tree containing no complete halfspace
+Lemma 13.3. Under the hypotheses of Theorem 13.1, there is a spanning tree T whose nine
+labels λ(T) contain no complete Q .
+z
+Proof. A nine-element frequency set contains at most one complete Q , because two distinct
+z
+halfspaces have union of size 8+8−4 = 12.
+We first prove exchange connectivity of spanning trees. Given distinct spanning trees
+T,T′, choose e ∈ T′\T. Adding e to T creates one cycle. That cycle contains an edge f ∈/ T′,
+since otherwise T′ would contain the cycle. Removing f gives another spanning tree and
+increases its number of edges in common with T′. Repetition transforms T into T′ by changes
+of one edge. This also holds in a multigraph, where two parallel edges can form a cycle of
+length two.
+Suppose, for a contradiction, that every spanning tree contains a complete halfspace in
+its frequency set. Assign each spanning tree its unique such halfspace. Two spanning trees
+differing by one edge have a union of ten edges. If their assigned halfspaces were different,
+their union would contain the twelve distinct labels in the union of those halfspaces, which is
+impossible. Thus the assigned halfspaces agree across each exchange. Exchange connectivity
+implies that one fixed halfspace Q is contained in the frequency set of every spanning tree.
+Each of the eight edges labelled by Q occurs in every spanning tree and is therefore a
+bridge. Indeed, if deleting such an edge preserved connectedness, the deletion graph would
+have a spanning tree avoiding the edge, a contradiction. A finite connected graph has a
+spanning tree because one may successively delete cycle edges until no cycle remains.
+Remove these eight bridges. Removing a bridge increases the number of connected
+components by one. Each remaining selected bridge stays a bridge in its component, since
+deleting edges cannot create an alternative path between its endpoints. The resulting graph
+therefore has nine components on ten vertices. Exactly one component has two vertices,
+and the other eight are singletons. Seven edges remain. Because loops are forbidden, every
+remaining edge lies on the unordered pair of vertices in the two-vertex component. The
+original graph consequently has at most nine distinct unordered endpoint pairs: at most eight
+from the deleted edges and one from the remaining edges. This contradicts the hypothesis of
+at least fourteen distinct pairs.
+51
+
+--- PAGE 52 ---
+13.3 Application to the random cut
+Proof of Theorem 13.1. For uv ∈ E, write δ(uv) = ε +ε for its cut bit. The complete
+u v
+vector δ is a binary graph cut. For z ̸= 0, set
+H = {a ∈ W : a·z = 0}.
+z
+Containment D ⊆ Q is equivalent to the vanishing of δ on the subgraph formed by the
+ε z
+edges whose labels lie in H \{0}.
+z
+Choose the spanning tree T from Lemma 13.3, and put S = λ(T). Its nine cut bits are
+jointly uniform on F9. Indeed, root the tree at any vertex. Given any assignment of the
+2
+nine edge bits and either value of the root bit, the bits at successive children are determined
+uniquelybytheiredgeequations. Everyassignmentoftreeedgebitshasexactlytwovertex-bit
+preimages among the 210 equally likely assignments.
+It follows that
+R = D ∩S
+ε ε
+is uniform among the 29 = 512 subsets of S. If D is contained in a halfspace, then so is R .
+ε ε
+Lemma 13.2 gives
+311
+Pr(∃z ̸= 0 : D ⊆ Q ) ≤ Pr(R is compatible) ≤ .
+ε z ε 512
+Taking complementary events proves
+201
+Pr(cid:0) D is contained in no Q (cid:1) ≥ .
+ε z 512
+The count includes the empty compatible set, so its complement has exactly the stated
+empty-set convention. The argument applies to every allowed graph and label bijection,
+without any condition on endpoint orientations or local hat scores.
+14 Four-clique bounds with fifteen edges
+For a finite simple undirected graph F, write k (F) for the number of four-element vertex
+4
+subsets whose six pairs are all edges, and t(F) for the number of three-element vertex subsets
+whose three pairs are all edges. Thus cliques are counted by their vertex subsets, not by
+vertex orderings. Here simplicity means that edges are unordered pairs of distinct vertices
+with no repetitions.
+Theorem 14.1. Let G = (B,E) be a finite connected simple undirected graph with |E| = 15
+and C = |B| ∈ {7,8,9}. Then
+C = 7 =⇒ k (G) ≤ 9,
+4
+C = 8 =⇒ k (G) ≤ 6,
+4
+C = 9 =⇒ k (G) ≤ 5.
+4
+14.1 Neighbor transfers
+For a graph F, let N (x) denote the open neighborhood of x. A vertex is universal if it is
+F
+adjacent to every other vertex. Fix a vertex u of a finite connected simple graph F, and let v
+be a neighbor of u. Define
+W = N (v)\ (cid:0) N (u)∪{u} (cid:1) .
+F F
+Form F′ on the same vertex set by removing every edge vw for w ∈ W, adding every edge
+uw for w ∈ W, and leaving all other edges unchanged.
+52
+
+--- PAGE 53 ---
+Lemma 14.2. The graph F′ is connected and simple, has the same number of edges as F,
+and satisfies k (F′) ≥ k (F). Every old edge incident to u is retained; if W ≠ ∅, then the
+4 4
+degree of u strictly increases.
+Proof. For each w ∈ W, the vertices u,v,w are distinct: the definition excludes u, and the
+open neighborhood N (v) excludes v. The edge uw was absent in F, whereas vw was present.
+F
+Distinct choices of w give distinct removed edges and distinct added edges. No added edge
+equals a removed edge because w ̸= u,v. Thus F′ is simple and preserves the edge count. In
+particular, uv and every old edge incident to u are retained. The degree of u increases by
+|W|.
+To prove connectedness, start with an F-path between any two vertices. Each edge
+not removed remains usable in F′. Replace a removed edge with endpoints v,w by the
+two-edge walk v,u,w, both of whose edges belong to F′; reverse traversals use the reverse
+walk. Replacing all removed edges gives a walk with the same endpoints in F′. Deleting
+closed subwalks successively gives a path. Hence every pair of vertices remains connected.
+Call a four-element set destroyed if it is a clique of F but not of F′. Every destroyed
+set contains a removed edge vw with w ∈ W, and hence contains v. It cannot contain u,
+because uw was absent in F. Write it as {v}∪T, where |T| = 3. All three edges within T
+remain present, since none is incident to v. Each x ∈ T is a neighbor of v different from u. If
+x ∈ N (u), the edge ux is retained; otherwise x ∈ W, and the edge ux is added. Therefore
+F
+{u}∪T is a four-clique in F′.
+The set T contains the vertex w ∈ W of the removed edge, so {u}∪T was not a clique of
+F. The replacement maps destroyed cliques to newly created cliques. It is injective: delete
+u and adjoin the fixed vertex v to recover the destroyed set. Every original clique either
+survives or is destroyed, while every clique in F′ either survives from F or is newly created.
+The injection proves k (F′) ≥ k (F).
+4 4
+Suppose the fixed vertex u is not universal in the current connected graph F. Choose a
+vertex not adjacent to u, and a shortest path from u to it. The path has at least two edges;
+write its first three vertices as u,v,w. The edges uv,vw are present, but uw is absent, since
+otherwise the path could be shortened. Thus w ∈ W for the transfer at u,v, so this transfer
+strictly increases the degree of u.
+Starting from G, keep u fixed and perform such a nonempty transfer whenever u is not
+universal. By Lemma 14.2, every step preserves connectedness, simplicity, and the edge count,
+and does not decrease k . The degree of u strictly increases and is bounded above by C −1.
+4
+The process therefore terminates after finitely many steps. Its final graph G∗ has u universal,
+because otherwise the shortest-path construction would give another nonempty transfer. We
+have
+|E(G∗)| = 15, |V(G∗)| = C, k (G) ≤ k (G∗).
+4 4
+Let R be the simple graph obtained from G∗ by deleting u and its incident edges. The
+graph R may be disconnected and may have isolated vertices. Its edge count is
+|E(R)| = 15−(C −1) = 16−C.
+Afour-cliqueofG∗ containinguisuniquelytheunionof{u}andatriangleofR. Afour-clique
+avoiding u is exactly a four-clique of R. These disjoint possibilities give
+k (G∗) = t(R)+k (R). (14.1)
+4 4
+53
+
+--- PAGE 54 ---
+14.2 Triangle estimates through nine edges
+Lemma 14.3. For every finite simple graph F with |E(F)| = m ≤ 9, without any restriction
+on its number of vertices or connectedness, t(F) ≤ T , where
+m
+m 0 1 2 3 4 5 6 7 8 9
+T 0 0 0 1 1 2 4 4 5 7
+m
+Proof. We induct on m. For m = 0,1,2, there is no triangle, because a triangle requires three
+distinct edges.
+Let 3 ≤ m ≤ 9, and assume the claim for every smaller edge count. Delete all isolated
+vertices, changing neither the edge count nor the triangle count. At least one vertex remains,
+and all remaining degrees are positive.
+If m ≤ 5, some remaining vertex has degree at most two. Otherwise all degrees would be
+at least three, simplicity would require at least four vertices, and summing degrees would
+give 2m ≥ 3·4 = 12, contrary to m ≤ 5. If m ≤ 9, some remaining vertex has degree at most
+three. Otherwise all degrees would be at least four, simplicity would require at least five
+vertices, and 2m ≥ 4·5 = 20, contrary to m ≤ 9. The degree sum is twice the edge count
+because each edge is counted at its two endpoints.
+Choose a vertex of such a degree d. The possible positive degrees are d ∈ {1,2} for
+3 ≤ m ≤ 5 and d ∈ {1,2,3} for 6 ≤ m ≤ 9. A triangle containing the vertex determines a
+distinct unordered pair of its neighbors, so there are at most (cid:0)d(cid:1) such triangles, regardless of
+2
+whether all those pairs are adjacent. Deleting the vertex removes exactly d edges and retains
+all triangles not containing it. Induction therefore gives
+!
+d
+t(F) ≤ T + .
+m−d 2
+Every possible recurrence value is shown below. The third column lists the values in the
+order of the degrees in the second column.
+m possible d (cid:0) T +(cid:0)d(cid:1)(cid:1) T
+m−d 2 d m
+3 (1,2) (0,1) 1
+4 (1,2) (1,1) 1
+5 (1,2) (1,2) 2
+6 (1,2,3) (2,2,4) 4
+7 (1,2,3) (4,3,4) 4
+8 (1,2,3) (4,5,5) 5
+9 (1,2,3) (5,5,7) 7
+Everydisplayedvalueisatmostitsrow’sT . Thisestablishestheinductionineveryallowable
+m
+degree case.
+14.3 Four-clique estimates through nine edges
+Lemma 14.4. For any finite simple graph F,
+|E(F)| ∈ {7,8} =⇒ k (F) ≤ 1,
+4
+|E(F)| = 9 =⇒ k (F) ≤ 2.
+4
+Proof. Two distinct copies of K have at most three common vertices. Their edge-set
+4
+intersection consists exactly of the pairs of their common vertices, so they share at most
+(cid:0)3(cid:1) = 3 edges. Each clique has six edges, and their union therefore has at least 6+6−3 = 9
+2
+edges. A graph with seven or eight edges thus has at most one four-clique.
+54
+
+--- PAGE 55 ---
+Suppose |E(F)| = 9. If there are zero or one four-cliques the bound holds. Otherwise,
+choose two distinct four-cliques. Their union requires at least nine edges, so it uses all edges
+of F. The cliques have exactly three common vertices: if they had at most two, they would
+share at most one edge and their union would require at least eleven edges. Write T for their
+common three-vertex set and a,b for their respective remaining vertices. All possible edges
+on T ∪{a,b} except ab occur. The edge ab is absent, since the other nine edges exhaust the
+edge count. All vertices outside this five-vertex set are isolated and belong to no four-clique.
+A four-element subset of T ∪{a,b} is a clique exactly when it does not contain both a,b.
+The only such subsets are T ∪{a} and T ∪{b}, since omitting a vertex of T retains both a,b.
+These are precisely the original two cliques, proving the bound for nine edges.
+Proof of Theorem 14.1. Apply Lemmas 14.3 and 14.4 to the residual graph R in (14.1). Its
+edge count is nine, eight, or seven as C is seven, eight, or nine. Consequently,
+C = 7 : k (G) ≤ k (G∗) = t(R)+k (R) ≤ 7+2 = 9,
+4 4 4
+C = 8 : k (G) ≤ k (G∗) = t(R)+k (R) ≤ 5+1 = 6,
+4 4 4
+C = 9 : k (G) ≤ k (G∗) = t(R)+k (R) ≤ 4+1 = 5.
+4 4 4
+These are all three required inequalities.
+15 Cut probabilities from hyperplane components
+Theorem 15.1. Let V = F4, and let G = (B,E) be a finite connected simple graph with
+2
+fifteen edges and C = |B| ∈ {7,8,9}. Let ℓ : E → V \{0} be any bijection. Let K be the
+number of four-element subsets of B whose six pairs are edges of G. Assign independent
+uniform bits ε ∈ F to all vertices, and define
+v 2
+D = {ℓ(uv) : uv ∈ E, ε ̸= ε }, Q = {a ∈ V : a·z = 1} (z ∈ V \{0}),
+ε u v z
+using the standard nondegenerate binary dot product. Set
+p(G,ℓ) = Pr(cid:0)∄z ∈ V \{0} : D ⊆ Q (cid:1) .
+ε z
+Then
+41−K
+C = 7 =⇒ p(G,ℓ) ≥ ,
+64
+59−K
+C = 8 =⇒ p(G,ℓ) ≥ ,
+128
+120−2K
+C = 9 =⇒ p(G,ℓ) ≥ .
+256
+The probability uses all original vertex-bit assignments, including both constant assignments.
+The empty support is contained in every Q . There is no additional hypothesis on K, and the
+z
+inequalities retain their meaning when a right-hand side is nonpositive.
+15.1 Cut multiplicities under the original vertex bits
+For S ⊆ B, let δ (S) be the set of edges with exactly one endpoint in S. If S = {v ∈ B :
+G
+ε = 1}, then the edges contributing to D are exactly δ (S). For any two subsets S,T, the
+v ε G
+indicator of an edge in δ (S△T) is the sum modulo two of its indicators in δ (S) and δ (T).
+G G G
+Thus
+δ (S) = δ (T) ⇐⇒ δ (S △T) = ∅.
+G G G
+55
+
+--- PAGE 56 ---
+In a connected graph, a subset with empty boundary is either empty or all of B: other-
+wise a path from the subset to its nonempty complement would contain a boundary edge.
+Consequently,
+δ (S) = δ (T) ⇐⇒ T = S or T = B\S.
+G G
+There are exactly 2C−1 distinct edge cuts, and each comes from exactly two of the 2C original
+bit assignments. Their label supports are distinct because ℓ is injective.
+Call a cut good if its label support is contained in at least one Q , and let U count the
+z
+good cuts. The empty cut is good. The preceding multiplicity calculation gives
+U
+p(G,ℓ) = 1− . (15.1)
+2C−1
+15.2 Hyperplane components and overlap charging
+For each nonzero z ∈ V, define
+H = {a ∈ V : a·z = 0}, G = (B,{e ∈ E : ℓ(e) ∈ H }).
+z z z
+The functional with coefficient vector z is nonzero, so its kernel H has dimension three
+z
+and contains exactly seven nonzero vectors. By bijectivity of ℓ, the graph G has exactly
+z
+seven edges. It retains all the original vertices, including those now isolated. Write c ,i ,j
+z z z
+for its numbers of connected components, isolated vertices, and components of order two,
+respectively.
+Let U be the family of edge cuts whose label supports are contained in Q . Such a cut
+z z
+contains no edge of G , so its corresponding vertex subset is a union of connected components
+z
+of G
+z
+. Conversely, every such union defines a cut in U
+z
+. There are 2cz component unions.
+Complementary unions give the same cut, and connectedness of the original graph, as used
+above, excludes all other repetitions. Therefore
+(cid:12) (cid:12)
+(cid:12) (cid:12)
+|U z | = 2cz−1, U = (cid:12) (cid:12) [ U z (cid:12) (cid:12). (15.2)
+(cid:12) (cid:12)
+(cid:12)z̸=0 (cid:12)
+These are families of cuts of the same graph under the same original vertex bits; no indepen-
+dence between the families is assumed.
+A singleton cut δ ({v}) belongs to U exactly when v is isolated in G . A two-vertex cut
+G z z
+δ ({v,w}) belongs to U exactly when {v,w} is a union of components of G . This occurs
+G z z
+precisely when both vertices are isolated or the pair forms a component of order two. Hence
+U contains exactly i singleton cuts and exactly
+z z
+!
+i
+z +j
+2 z
+two-vertex cuts. Distinct nonempty subsets of size at most two are neither equal nor
+complementary because C ≥ 7. Their cuts are therefore pairwise distinct, and each differs
+from the empty cut.
+Let L consist of the empty cut and all singleton cuts of G. It has cardinality 1+C, and
+1
+|L ∩U | = 1+i . Counting L once and applying a union bound to the remaining cuts gives
+1 z z 1
+U ≤ 1+C
++X(cid:16)
+2cz−1−1−i
+(cid:17)
+. (15.3)
+z
+z̸=0
+Explicitly, the required set containment is
+[ U ⊆ L ∪ [(U \L ).
+z 1 z 1
+z̸=0 z̸=0
+56
+
+--- PAGE 57 ---
+It remains an upper bound if some members of L are not good, or if a remaining cut belongs
+1
+to several families.
+Likewise, let L consist of the empty cut and all singleton and two-vertex cuts of G. Its
+2
+cardinality is 1+C +(cid:0)C(cid:1), and its intersection with U has cardinality 1+i +(cid:0)iz (cid:1)+j . The
+2 z z 2 z
+same containment and union bound yield
+! ! !
+U ≤ 1+C + C +X 2cz−1−1−i − i z −j . (15.4)
+2 z 2 z
+z̸=0
+The subtractions remove exactly the cuts already counted globally. There is no assumption
+about how the component partitions for different hyperplanes interact.
+15.3 Seven-edge component types and four-cliques
+Consider any simple graph with seven edges, retaining its isolated vertices. Write n ,...,n
+1 k
+for the orders of its nontrivial connected components, and put
+k
+r = n −1, r = X r .
+i i i
+i=1
+Each r is positive. The number of vertices minus the number of components is r, because a
+i
+component of order n contributes n −1, while an isolated vertex contributes zero. Simplicity
+i i
+gives
+7 ≤ X k r i +1! ≤ r+1! .
+2 2
+i=1
+The final inequality follows because the difference of its right-hand and left-hand sides is
+P r r ≥ 0. If r ≤ 3, the last capacity is at most six. Therefore r ≥ 4.
+i<j i j
+For r = 4, the partitions into positive component ranks are
+(4), (3,1), (2,2), (2,1,1), (1,1,1,1).
+Their edge capacities are ten, seven, six, five, and four, respectively. The last three cannot
+accommodatesevenedges. Thefirstgivesoneconnectedcomponentonfiveverticescontaining
+all seven edges. The second gives components of orders four and two; their capacities sum to
+seven, so every possible edge of both components is present. Thus the possibilities at r = 4
+are precisely:
+• Type A: a connected component on five vertices with seven edges, with all remaining
+vertices isolated;
+• Type B: one component K , one component K , and all remaining vertices isolated.
+4 2
+For G , the rank inequality is C −c ≥ 4, so
+z z
+c ≤ C −4. (15.5)
+z
+Let b = 1 if G has Type B and b = 0 otherwise, and put b = P b .
+z z z z̸=0 z
+Each Type B graph G specifies its unique complete component on four vertices, which is
+z
+a four-clique of G. Its six edges have distinct nonzero labels in H . A binary vector space of
+z
+dimension at most two has at most three nonzero vectors, so these six labels span a space of
+dimension at least three. Their span lies in the three-dimensional space H , and is therefore
+z
+all of H .
+z
+If two Type B indices specified the same four-clique, its six fixed labels would span both
+hyperplanes, so the hyperplanes would be equal. Nonzero binary linear functionals with the
+57
+
+--- PAGE 58 ---
+same kernel are equal: they are both zero on the kernel and one outside it. Nondegeneracy of
+the standard dot product then implies that their coefficient vectors are equal. Thus the two
+indices coincide. The assignment from Type B indices to four-cliques of the original graph is
+injective, proving
+b ≤ K. (15.6)
+This uses the number of four-cliques in the original graph, without altering that graph or
+imposing an extremal bound on K.
+15.4 The three vertex counts
+Proof of Theorem 15.1. We consider all three allowed values of C.
+Seven vertices. Suppose C = 7. By (15.5), c ≤ 3. For c ≤ 2,
+z z
+2cz−1−1−i ≤ 1.
+z
+If c = 3, its component rank is four, so it has Type A or Type B. Type A has two isolated
+z
+vertices and contributes 4 − 1 − 2 = 1; Type B has one isolated vertex and contributes
+4−1−1 = 2. Therefore every nonzero z satisfies
+2cz−1−1−i ≤ 1+b .
+z z
+There are fifteen nonzero vectors z. Equations (15.3) and (15.6) give
+U ≤ 1+7+15+b = 23+b ≤ 23+K.
+The denominator in (15.1) is 27−1 = 64, so
+23+K 41−K
+p(G,ℓ) ≥ 1− = .
+64 64
+Eight vertices. Suppose C = 8. Now c ≤ 4. For c ≤ 3,
+z z
+2cz−1−1−i ≤ 3 ≤ 4.
+z
+If c = 4, the component rank is four. Type A has three isolated vertices and contributes
+z
+8−1−3 = 4; Type B has two isolated vertices and contributes 8−1−2 = 5. Thus every
+nonzero z satisfies
+2cz−1−1−i ≤ 4+b .
+z z
+Equations (15.3) and (15.6) imply
+U ≤ 1+8+15·4+b = 69+b ≤ 69+K.
+With denominator 28−1 = 128 in (15.1), this gives
+69+K 59−K
+p(G,ℓ) ≥ 1− = .
+128 128
+58
+
+--- PAGE 59 ---
+Nine vertices. Suppose C = 9, and put
+!
+i
+R = 2cz−1−1−i − z −j .
+z z 2 z
+We show R ≤ 6+2b in every case. If c ≤ 3, discard the subtracted nonnegative terms to
+z z z
+obtain R ≤ 3 ≤ 6.
+z
+If c = 4 and there were no isolated vertex, all four component orders would be at least
+z
+two and sum to nine. They would have to be three, two, two, and two. Simplicity would
+then bound the number of edges by 3+1+1+1 = 6, contradicting the seven edges of G .
+z
+Hence i ≥ 1, and
+z
+R ≤ 8−1−i ≤ 6.
+z z
+By (15.5), the only remaining case is c = 5, when the component rank is four. Type A
+z
+has i = 4 and j = 0, giving
+z z
+4!
+R = 16−1−4− = 16−1−4−6 = 5 ≤ 6.
+z 2
+Type B has i = 3 and j = 1, giving
+z z
+3!
+R = 16−1−3− −1 = 16−1−3−3−1 = 8 = 6+2.
+z 2
+This proves R ≤ 6+2b for every nonzero z. Equations (15.4) and (15.6) now give
+z z
+9!
+U ≤ 1+9+ +15·6+2b
+2
+= 1+9+36+90+2b
+= 136+2b ≤ 136+2K.
+Finally, the denominator in (15.1) is 29−1 = 256, and therefore
+136+2K 120−2K
+p(G,ℓ) ≥ 1− = .
+256 256
+All three values of C have been covered under the stated hypotheses. Throughout, the cuts
+and their probabilities belong to the original graph and the original independent vertex bits,
+with all isolated vertices of each G retained.
+z
+16 Computational supplement and reproduction
+The finite computations used in this proof are distributed in the accompanying
+reproducibility/ directory. They certify explicitly finite statements; their exhaus-
+tive coverage and the mathematical meaning of their outputs are proved in the corresponding
+sections of this manuscript. No simulated annealing run or exploratory candidate is a
+premise.
+The supplement has four stages:
+1. Local catalogue. The two class-graph classifiers and the orbit program establish the
+complete rank-three classification in Theorem 5.1. Both sides of the graph-rank split
+are included. The exact arithmetic compares the full high-score set with the stated
+literal orbits and sharp templates.
+59
+
+--- PAGE 60 ---
+2. Nine nonsharp seeds. The complete extension traversal proves Theorem 6.1. Its
+certificate accounts for every seed and every final class count, including descendants
+certified by monotone pruning. Completion requires zero unresolved and zero violating
+leaves.
+3. Selected sharp plane. The catalogue, decisive cover and independent outer check
+establish Theorem 7.1. The supplement includes the complete active source/include
+chain and the two original source-generating Perl filters, together with all eleven decisive
+reference records.
+4. Nonseparated case. The exact finite checker provides the local lemma used in
+Theorem 8.1; its output and log are compared with the authoritative reference records.
+Every original mathematical source and reference payload is retained byte for byte. The
+supplement’s inventory records the source path and SHA256 digest of each file, including the
+exact archive member for extracted files. Platform executables, obsolete variants, research
+transcripts and unused approaches are omitted. Compilation uses the retained source.
+Run python3reproducibility/replay.pyverify from the package root to check the
+complete supplement inventory without executing a mathematical program. To reproduce all
+four stages, run
+python3 reproducibility/replay.py run --stage all \
+--scratch /absolute/path/to/a/new/replay-directory --cxx c++
+The scratch directory must not already exist and must be outside the supplement. The
+program preserves generated source, logs, binaries, outputs and its final reconciliation record
+there. The supplied references are never overwritten. The four stages can also be run
+separately; details and time limits are in reproducibility/README.md.
+The new replay entry point adapts compiler selection around the original classifier and
+nine-seed runners; it retains their mathematical flags, arguments and acceptance checks. The
+selected-plane filters are applied unchanged. Reproducibility requires Python 3.10 or later
+with assertions enabled, a POSIX environment, Perl, and a C++ compiler supporting C++20
+and 128-bit integer extensions. No external scientific Python package is used.
+In the original successful runs, the local classifiers took approximately 0.52 and 1.82
+seconds and orbit decomposition took 0.46 seconds. The nine-seed mathematical subprocess
+took approximately 41.75 seconds. These are recorded runtimes, not machine-independent
+promises. The complete reference certificates and the new reproduction report identify which
+executions support the distributed package.
+The LaTeX sources can be built using python3build.py. This uses three bounded
+pdflatex passes, with intermediate files outside the package. The manuscript and the
+computation supplement are self-contained: no earlier campaign directory is required.
+60

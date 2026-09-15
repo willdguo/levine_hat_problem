@@ -1,0 +1,294 @@
+\section{Every extension of the nine nonsharp seeds}
+\label{seeds:section}
+
+Let \(V=\F_2^4\), with vectors encoded in low-bit-first order by
+\(0,\ldots,15\), and fix \(H=\{a:a_4=0\}\).  Its seven nonzero
+frequencies are \(1,\ldots,7\).  Restriction to \(H\) intersects global
+classes with its fourteen tokens and deletes empty intersections; it neither
+splits nor merges surviving classes.
+
+\begin{theorem}[Nine fixed-seed extension inequalities]\label{core:seeds}
+For each of the nine literal seeds in Table~\ref{catalogue:nonsharp-table},
+every all-separated partition \(\pi\) of the thirty rank-four tokens whose
+restriction to \(H\) is that seed as an equivalence relation satisfies
+\[
+ A_4(\pi)\le\frac{171}{16}.
+\]
+The quantifier includes all final class counts \(r\le C\le r+16\),
+where \(r=5\) for the six \(M\)-seeds, \(r=6\) for \(N_3,N_7\),
+and \(r=7\) for \(U\).  It places no restriction on other sharp
+hyperplane restrictions.
+\end{theorem}
+
+This theorem concerns the literal ordered seeds: the displayed class names
+for \(N_7\) need not be in first-appearance order.  The proof does not use
+the completeness assertion in Theorem~\ref{core:catalogue}; it checks all
+extensions of each of its nine fixed relations directly.  Complete source
+and output records are in \path{reproducibility/sources/nine/} and
+\path{reproducibility/references/nine/}.
+
+\subsection{The exact loss and its monotonicity}
+
+For a separated frequency \(a\), let \(u=c(a,0)\), \(v=c(a,1)\),
+\(\chi_a(x)=(-1)^{a\cdot x}\), and
+\(I_a(e)=\mathbf1_{\{e_u\ne e_v\}}\).  Its two-token score is
+\[
+ \frac{e_u+e_v}{2}+\frac{e_v-e_u}{2}\chi_a(x).
+\]
+If active, the signed term is maximized by the equation \(a\cdot x=e_u\).
+For a set \(S\) of completed frequencies define the tail-demand loss
+\begin{equation}
+ \delta_S(e)=\min_{x\in V}\sum_{a\in S}I_a(e)
+       \mathbf1_{\{a\cdot x\ne e_{c(a,0)}\}}.
+ \label{seeds:loss}
+\end{equation}
+At a fixed assignment, the maximal signed sum is the number of active pairs
+minus twice \(\delta_S\).  The two classes at each pair are distinct, so
+the activity probability is \(1/2\), without independence between pairs.
+Averaging gives
+\begin{equation}
+ A_S=\frac{3|S|}{4}-\E\delta_S,\qquad
+ A_4=\frac{45}{4}-\E\delta_{\rm full}.
+ \label{seeds:identity}
+\end{equation}
+It suffices to prove \(\E\delta_{\rm full}\ge9/16\).
+
+A prefix fixes complete pairs and their equivalence relation.  Each born
+class retains its original fair bit.  In a legal descendant these classes
+never split or merge; genuinely new classes add independent coordinates.
+For every enlarged assignment and every row, the descendant's mismatch count
+is the prefix count plus nonnegative penalties.  Minimizing over the same
+sixteen rows and averaging the extra coordinates therefore gives
+\(\E\delta_Q\ge\E\delta_P\) for each descendant \(Q\) of \(P\).
+If a prefix has \(u\) classes and
+\(D(P)=\sum_{e\in\F_2^u}\delta_P(e)\), the exact integer predicate
+\begin{equation}
+ 16D(P)\ge9\cdot2^u
+ \label{seeds:safe}
+\end{equation}
+certifies all its descendants, including equality.  One row serves the
+whole prefix; there is no componentwise additivity assumption.
+
+\subsection{Exact evaluation on the full assignment cube}
+
+Pair every assignment with its global complement, selecting the
+representative with \(e_0=0\).  This reorders the full sum and does not
+equate the two losses.  At a frequency, use ternary digit zero when inactive,
+one when active with tail demand zero, and two when active with tail demand
+one; unassigned frequencies also use zero.  The code lies in
+\([0,3^{15})\).
+
+For each of the \(3^{15}\) words, let \(A\) be the active mask, \(R\)
+the demand-one mask, and \(k=|A|\).  At each literal row \(x\), let
+\(B_x\) be the mask whose \(a\)-th bit is \(a\cdot x\).  The cost is
+\[
+ c_x=\operatorname{wt}\bigl(A\mathbin{\&}(B_x\oplus R)\bigr).
+\]
+For the complemented assignment the cost at this same row is \(k-c_x\).
+The exact paired-table entry is consequently
+\begin{equation}
+ \min_xc_x+k-\max_xc_x
+ =\delta_P(e)+\delta_P(1-e).
+ \label{seeds:table-law}
+\end{equation}
+All sixteen rows, including zero, are used.  Summing the table over the
+\(2^{u-1}\) representatives yields \(D(P)\) on the entire
+\(2^u\) cube.  The table has \(14348907\) entries, its construction
+checks \(229582512\) row cases, and the sum of its values is
+\(59704376\).  The last number is an ancillary exact checksum, not a
+replacement for \eqref{seeds:table-law}.
+
+Representative state encoding gives class zero bit zero and class \(c>0\)
+bit \(c-1\) of the state index.  When a class is born, duplicate the
+old pattern array into the second half for its new independent bit; the old
+prefix is independent of that bit.  Two births give two such doublings.
+Adding a pair adds its ternary digit at a previously unused frequency,
+and undoing the pair subtracts the same digit.  Induction along the recursion
+therefore proves that every array entry is its exact prefix code and retains
+all repeated uses of original classes.
+
+The maximum contracted class count is \(23\).  The source allocates
+\(2^{22}\) representative patterns, corresponding to all \(2^{23}\)
+original assignments, class arrays of size \(23\), and count arrays with
+indices \(0,\ldots,23\).  No smaller class cap or prefix-rank assumption
+is used.
+
+\subsection{Complete extension enumeration and terminal counts}
+
+Fix a seed and rename its \(r\) classes by first token appearance.  Its
+prescribed equalities and inequalities are permanent.  The outside tokens
+are the sixteen endpoints at frequencies \(8,\ldots,15\).  The only
+new conflicts are separation within each outside pair.  Thus the extension
+conflict graph is exactly \(K_r\sqcup8K_2\): distinct seed blocks must
+stay distinct, but outside endpoints may use seed classes or any new class,
+subject only to their own pair conflict.
+
+Process outside frequencies in increasing order, endpoint zero first.  With
+\(u\) classes already present, the complete pair choices are
+\[
+\begin{array}{c|c|c}
+\text{new classes}&\text{number of choices}&\text{new class count}\\\hline
+0&u(u-1)&u\\
+1&2u&u+1\\
+2&1&u+2.
+\end{array}
+\]
+In detail, the first endpoint can use any old class or the fresh label
+\(u\).  If old, the second uses another old class or \(u\); if fresh,
+the second uses an old class or \(u+1\).  Fresh classes remain available
+to later tokens.  Every final partition has a legal path by naming each
+nonseed class at its first appearance.  This path is unique: at a first
+purported divergence the same partition forces the same old or fresh name
+for the next token.  Conversely every full legal path is an all-separated
+extension.  This is a bijection without a graph or symmetry quotient.
+
+Let \(F_m(u,C)\) count extensions through \(m\) remaining pairs ending
+at exactly \(C\) classes.  The child list proves
+\begin{equation}
+\begin{aligned}
+ F_0(u,C)&=\mathbf1_{\{u=C\}},\\
+ F_m(u,C)&=u(u-1)F_{m-1}(u,C)+2uF_{m-1}(u+1,C)
+                 +F_{m-1}(u+2,C).
+\end{aligned}
+\label{seeds:count-recurrence}
+\end{equation}
+An independent expression follows from the labelled-color count
+\((q)_r[q(q-1)]^8\) for \(K_r\sqcup8K_2\), where
+\((q)_r=q(q-1)\cdots(q-r+1)\).  Inclusion-exclusion for omitted colors,
+followed by division by \(C!\), gives
+\begin{equation}
+ F_8(r,C)=\frac1{C!}\sum_{q=0}^{C}(-1)^{C-q}\binom Cq
+                         (q)_r[q(q-1)]^8.
+ \label{seeds:count-inclusion}
+\end{equation}
+
+The traversal evaluates every unsafe prefix.  If
+\eqref{seeds:safe} holds after \(j\) outside pairs, it stops that branch
+and charges the full vector \(F_{8-j}(u,C)\).  An unsafe full node would
+instead charge one unsafe leaf and retain its literal relation.  Every other
+node visits all legal children.  The safe prefixes form an antichain, and
+each unique full path first meets one safe prefix or ends at an unsafe full
+leaf.  These charged descendant sets are disjoint.  Thus a complete traversal
+accounts for every \(F_8(r,C)\), for every seed and every final class count;
+an interrupted traversal leaves pending descendants.
+
+The runner evaluates \eqref{seeds:count-inclusion} with arbitrary-precision
+integers and a separate forward form of
+\eqref{seeds:count-recurrence}.  It requires that both equal each source
+total and that, for every seed and \(C\),
+\[
+ \text{safe}+\text{unsafe}+\text{pending}=\text{total}.
+\]
+A completed seed requires pending zero.  Acceptance of the full certificate
+requires all nine completed statuses, unsafe zero at every class count,
+the final end record at exact end of file, and no source error or fatal record.
+
+\subsection{Completed finite certificate}
+
+The exact full traversal uses
+\path{W3_nine_seed_extension_v1.cpp} and
+\path{W3_nine_seed_runner_v1.py}, with reference records
+\path{output.jsonl}, \path{summary.json}, and \path{certificate.json}
+in the nine-seed directories specified above.  Its full mode imposes no
+minimum-class restriction and never prunes based on another sharp plane.
+All nine statuses are complete, every pending and unsafe count is zero,
+and the end record has nine completed seeds and zero errors.  The accepted
+runner verdict is
+\texttt{NINE\_FIXED\_SEED\_EXTENSION\_CERTIFICATE\_COMPLETE}.
+Every seed has the residual marker \texttt{no\_residual\_terminal}.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Seed&Evaluated prefixes&Full leaves visited&Maximum evaluated classes\\
+\midrule
+\(M_1\)&44165079&186932&14\\
+\(M_2\)&60376825&241198&14\\
+\(M_3\)&48113320&241978&14\\
+\(M_4\)&55340949&241602&14\\
+\(M_5\)&38740775&125912&14\\
+\(M_6\)&44280493&151872&14\\
+\(N_3\)&147356699&372036&15\\
+\(N_7\)&176076818&402442&15\\
+\(U\)&226560360&734896&15\\
+\bottomrule
+\end{tabular}
+\caption{The exact nine-seed prefix traversal.  Larger final class counts
+are included by the descendant charges, not excluded by these evaluated
+prefix maxima.}
+\label{seeds:traversal}
+\end{table}
+
+The terminal vectors in Table~\ref{seeds:terminal-counts} are checked
+against both counting formulas.  Each entry is safe equals total, with
+unsafe and pending both zero, separately for each applicable seed.
+The \(r=5\) column applies independently to each of the six \(M\)-seeds,
+the \(r=6\) column independently to \(N_3\) and \(N_7\), and
+\(r=7\) to \(U\).
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(C\)&\(r=5\)&\(r=6\)&\(r=7\)\\
+\midrule
+5&25600000000&0&0\\
+6&630500000000&656100000000&0\\
+7&4198025998208&9026551996416&9682651996416\\
+8&11602009264128&39004053790592&87034659577600\\
+9&16284666749632&76740676262656&269226082578560\\
+10&13060440951936&81586871509312&403088162299904\\
+11&6455416795968&51792941727744&340551580148032\\
+12&2068747053056&20936646167360&177412818731904\\
+13&444775734224&5626952926848&60325316655296\\
+14&65572941600&1034932208624&13906410595840\\
+15&6706476464&132637706240&2228671564784\\
+16&476622720&11949326384&252130970080\\
+17&23311176&756356832&20269251536\\
+18&765072&33257112&1155442176\\
+19&16008&989184&46116504\\
+20&192&18888&1253616\\
+21&1&208&22008\\
+22&0&1&224\\
+23&0&0&1\\
+\bottomrule
+\end{tabular}
+\caption{All terminal extensions, separated by final class count.}
+\label{seeds:terminal-counts}
+\end{table}
+
+Separately from the paired table, the source computes the fourteen-token
+seed score directly over every original assignment and all sixteen ambient
+rows.  Its original-score and loss numerator pairs are \((161,7)\) over
+\(32\) for the \(M\)-seeds, \((322,14)\) over \(64\) for the
+\(N\)-seeds, and \((642,30)\) over \(128\) for \(U\).  The original
+ordered tuples and their class renamings are retained.  These are internal
+checks, rather than assumptions about a previously classified local score.
+
+The arithmetic domains are explicit.  An actual parent has at most
+\(21\) classes and \(463\) children, so the nine raw trees have fewer
+than \(10\cdot463^8<2^{76}\) nodes.  Auxiliary recurrence states
+within class indices at most \(23\) have branching sum at most \(506\),
+and each eight-level recurrence count is below \(2^{72}\).
+Unsigned 128-bit counts suffice; the alternating formula uses unbounded
+integers.  Ternary codes are below \(3^{15}<2^{24}\), class masks have
+at most \(23\) bits, row costs and table entries are at most \(15\),
+and original score and loss sums are bounded by \(15\cdot2^{23}\).
+Threshold products use 64-bit integers.  No floating-point comparison decides
+a count or inequality.
+
+The recorded execution used three workers, each with one \(2^{22}\)-entry
+32-bit pattern array, sharing the table; the principal payload is below
+\(65\) MiB.  Per-seed limits were one billion nodes, two trillion lookups,
+and eight trillion pattern updates, with an internal \(1500\)-second limit,
+external \(1560\)-second limit, and separate \(120\)-second compilation
+limit.  All completed without hitting a limit; a failure or limit hit cannot
+produce the accepted verdict.  Full output records retain all per-seed
+class, depth, and threshold counts.
+
+Every safe charge proves the required inequality for its whole descendant
+set by \eqref{seeds:identity}--\eqref{seeds:safe}.  The complete traversal,
+reconciled independently against both total formulas with no unsafe or
+pending terminal, covers every partition in the theorem's domain.  This
+proves Theorem~\ref{core:seeds}.

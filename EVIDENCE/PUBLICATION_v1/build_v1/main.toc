@@ -1,0 +1,76 @@
+\contentsline {section}{\numberline {1}The rank-four bound and its assembly}{4}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Partitions, local scores, and the game}{4}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Linear coordinates and actual local class-bit laws}{5}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Ambient lifts of the complete local mask group}{6}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Literal orbit transport, inverses, and class renaming}{7}{subsection.1.4}%
+\contentsline {subsection}{\numberline {1.5}The exhaustive finite case assembly}{8}{subsection.1.5}%
+\contentsline {subsection}{\numberline {1.6}The affine matrix and the measurable-game bound}{9}{subsection.1.6}%
+\contentsline {section}{\numberline {2}A balanced-matrix bound for measurable strategies}{10}{section.2}%
+\contentsline {section}{\numberline {3}Averaging over class-graph components}{12}{section.3}%
+\contentsline {section}{\numberline {4}An exact six-class attainment partition}{13}{section.4}%
+\contentsline {section}{\numberline {5}The complete rank-three catalogue above five}{15}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Objects and the classification}{15}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}An exhaustive graph domain}{16}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Score symmetries and complete orientation coverage}{17}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}A safe score filter}{18}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Exact scores and finite inventories}{19}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}Orbit comparison and literal attainment}{20}{subsection.5.6}%
+\contentsline {subsection}{\numberline {5.7}Finite certificate and conclusion}{21}{subsection.5.7}%
+\contentsline {section}{\numberline {6}Every extension of the nine nonsharp seeds}{22}{section.6}%
+\contentsline {subsection}{\numberline {6.1}The exact loss and its monotonicity}{22}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Exact evaluation on the full assignment cube}{23}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Complete extension enumeration and terminal counts}{23}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Completed finite certificate}{24}{subsection.6.4}%
+\contentsline {section}{\numberline {7}Extensions of a sharp hyperplane restriction}{26}{section.7}%
+\contentsline {subsection}{\numberline {7.1}The head-demand score-loss identity}{26}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Literal catalogue construction and symmetry coverage}{27}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}The exact extension skeleton and its total count}{27}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Exact partial-loss certificates}{28}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}Exhaustion and independent reconciliation}{29}{subsection.7.5}%
+\contentsline {section}{\numberline {8}Partitions with a nonseparated complementary pair}{30}{section.8}%
+\contentsline {subsection}{\numberline {8.1}The class-incidence identity, including loops}{30}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}The cases with at most thirteen separated labels}{31}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}A universal seven-edge loss lemma}{32}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}The case of fourteen separated labels}{33}{subsection.8.4}%
+\contentsline {section}{\numberline {9}The connected case with all local scores at most five}{34}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Original objects and hypotheses}{34}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}A uniform support bound}{35}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Complementation and expected score ranges}{36}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}The pointwise incidence loss}{37}{subsection.9.4}%
+\contentsline {subsection}{\numberline {9.5}Conclusion}{38}{subsection.9.5}%
+\contentsline {section}{\numberline {10}Dense graphs and graphs on at most six vertices}{38}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Original probability space and elementary obstructions}{38}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Multiplicities: the case of at most thirteen endpoint pairs}{39}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.3}Reduction for at most six vertices}{40}{subsection.10.3}%
+\contentsline {subsection}{\numberline {10.4}The complete graph on six vertices}{41}{subsection.10.4}%
+\contentsline {subsection}{\numberline {10.5}One missing pair and one doubled pair on six vertices}{42}{subsection.10.5}%
+\contentsline {subsubsection}{\numberline {10.5.1}Disjoint pairs}{42}{subsubsection.10.5.1}%
+\contentsline {subsubsection}{\numberline {10.5.2}Pairs sharing a vertex}{42}{subsubsection.10.5.2}%
+\contentsline {section}{\numberline {11}Graphs with a single doubled endpoint pair}{43}{section.11}%
+\contentsline {subsection}{\numberline {11.1}The original linear probability space}{43}{subsection.11.1}%
+\contentsline {subsection}{\numberline {11.2}Exactly four frequency normals can cover the selected branch}{44}{subsection.11.2}%
+\contentsline {subsection}{\numberline {11.3}The seven-edge simple subgraph has edge-vector rank at least four}{44}{subsection.11.3}%
+\contentsline {subsection}{\numberline {11.4}Count the covering assignments in the original dual space}{45}{subsection.11.4}%
+\contentsline {subsection}{\numberline {11.5}Finish the support bound}{46}{subsection.11.5}%
+\contentsline {section}{\numberline {12}Sparse graphs and short even edge sets}{46}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Cycle-space dimension}{46}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}Even edge sets with at most three edges}{47}{subsection.12.2}%
+\contentsline {subsection}{\numberline {12.3}Incidence with hyperplanes}{48}{subsection.12.3}%
+\contentsline {subsection}{\numberline {12.4}Conclusion}{48}{subsection.12.4}%
+\contentsline {section}{\numberline {13}A spanning-tree bound for ten vertices}{49}{section.13}%
+\contentsline {subsection}{\numberline {13.1}Compatible subsets of nine frequency labels}{49}{subsection.13.1}%
+\contentsline {subsection}{\numberline {13.2}A spanning tree containing no complete halfspace}{51}{subsection.13.2}%
+\contentsline {subsection}{\numberline {13.3}Application to the random cut}{52}{subsection.13.3}%
+\contentsline {section}{\numberline {14}Four-clique bounds with fifteen edges}{52}{section.14}%
+\contentsline {subsection}{\numberline {14.1}Neighbor transfers}{52}{subsection.14.1}%
+\contentsline {subsection}{\numberline {14.2}Triangle estimates through nine edges}{54}{subsection.14.2}%
+\contentsline {subsection}{\numberline {14.3}Four-clique estimates through nine edges}{54}{subsection.14.3}%
+\contentsline {section}{\numberline {15}Cut probabilities from hyperplane components}{55}{section.15}%
+\contentsline {subsection}{\numberline {15.1}Cut multiplicities under the original vertex bits}{55}{subsection.15.1}%
+\contentsline {subsection}{\numberline {15.2}Hyperplane components and overlap charging}{56}{subsection.15.2}%
+\contentsline {subsection}{\numberline {15.3}Seven-edge component types and four-cliques}{57}{subsection.15.3}%
+\contentsline {subsection}{\numberline {15.4}The three vertex counts}{58}{subsection.15.4}%
+\contentsline {paragraph}{Seven vertices.}{58}{section*.13}%
+\contentsline {paragraph}{Eight vertices.}{58}{section*.14}%
+\contentsline {paragraph}{Nine vertices.}{59}{section*.15}%
+\contentsline {section}{\numberline {16}Computational supplement and reproduction}{59}{section.16}%

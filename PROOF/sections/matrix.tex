@@ -1,0 +1,196 @@
+\section{A balanced-matrix bound for measurable strategies}
+\label{matrix:section}
+
+\begin{theorem}\label{core:matrix}
+Let \(m\) be a positive even integer, \(n\) a positive integer, and
+\(M\in\{0,1\}^{m\times n}\) a matrix whose labelled columns are pairwise
+distinct and each contain exactly \(m/2\) ones. Rows are labelled by
+\(1,\ldots,m\) and may repeat. Let \(\mathcal P_n\) be the set of all
+partitions of the labelled column set \(\{1,\ldots,n\}\) into nonempty
+classes. For \(\tau\in\mathcal P_n\), assign one independent fair bit
+\(e_c\) to each actual class, and define
+\[
+A_M(\tau)=\E_e\max_{1\le r\le m}
+                  \sum_{j=1}^nM_{rj}e_{c_\tau(j)}.
+\]
+All occurrences of a class share its bit, and every row is included.
+Then the game value \eqref{global:game}, over arbitrary measurable
+strategies, satisfies
+\[
+V_2\le\frac1n\max_{\tau\in\mathcal P_n}A_M(\tau).
+\]
+This includes strategies measurable for the completed fair product law
+and strategies specified only almost everywhere.
+\end{theorem}
+
+There are finitely many partitions of the nonempty finite column set,
+so the displayed maximum exists and belongs to \([0,n]\). Every class
+count from one through \(n\) is allowed.
+
+\begin{proof}
+\emph{Measurable versions.}
+It suffices to consider everywhere-defined functions measurable for the
+product sigma algebra on \(S=\{-1,1\}^{\mathbb N}\). Indeed, if
+\(h:S\to\mathbb N\) is measurable for the completion of \(\nu\), each
+fibre \(\{h=k\}\) differs from a product-measurable set \(B_k\) by a
+null set. Outside the union of these countably many null sets, the
+\(B_k\) are exactly the fibres of \(h\). Let \(h_0(x)\) be the least
+\(k\) for which \(x\in B_k\), or one if there is no such \(k\).
+For \(k>1\), its fibre is
+\(B_k\setminus\bigcup_{i<k}B_i\); the fibre at one is
+\(B_1\cup(S\setminus\bigcup_iB_i)\). Thus \(h_0\) is
+product-measurable and equals \(h\) almost surely. A strategy specified
+only almost everywhere may first be extended arbitrarily on its null
+exceptional set in the completed space, and then treated this way.
+
+Replacing \(f,g\) by such versions changes success only on
+\[
+\{f(Y)\ne f_0(Y)\}\cup\{g(X)\ne g_0(X)\},
+\]
+which is null because the two marginal laws are \(\nu\). Fix any
+everywhere-defined product-measurable pair \(f,g\). No finite
+approximation or bound on its chosen coordinates will be used.
+
+\emph{A coupling with the exact game law.}
+Let \(R=(R_k)_{k\in\mathbb N}\) be independent uniform row indices in
+\(\{1,\ldots,m\}\), let \(J\) be an independent uniform column index
+in \(\{1,\ldots,n\}\), and let \(Y\) have law \(\nu\), independently
+of \((R,J)\). These variables can be defined as coordinate functions on
+the product of their stated probability spaces. Put
+\[
+Z_k^j=2M_{R_k,j}-1,\qquad
+Z^j=(Z_k^j)_{k\in\mathbb N},\qquad X=Z^J.
+\]
+For a fixed \(j\), balance implies
+\[
+\P(Z_k^j=1)=\P(Z_k^j=-1)=\frac12.
+\]
+Distinct coordinates depend on distinct independent row samples.
+Consequently, for distinct \(k_1,\ldots,k_t\) and any signs
+\(s_1,\ldots,s_t\),
+\[
+\P(Z_{k_1}^j=s_1,\ldots,Z_{k_t}^j=s_t)=2^{-t}.
+\]
+These are precisely the finite-coordinate probabilities defining
+\(\nu\), so \(Z^j\) has law \(\nu\). Conditional on any \(J=j\),
+the same holds for \(X\), because \(J\) is independent of \(R\).
+Mixing over \(J\) gives law \(\nu\) for \(X\). Also, \(X\) is a
+measurable function of \((R,J)\), which is independent of \(Y\).
+Thus \(X,Y\) are independent with the exact game distribution. The
+success probability of the fixed pair \((f,g)\) in this construction is
+its original success probability. The stacks \(Z^1,\ldots,Z^n\) may be
+dependent on each other; no independence between them is asserted or used.
+
+\emph{The actual column partition and its conditional bits.}
+Fix a row sequence \(R\), and set
+\[
+k_j=g(Z^j)\in\mathbb N\qquad(1\le j\le n),
+\qquad
+i\sim_{\tau_R}j\quad\Longleftrightarrow\quad k_i=k_j.
+\]
+Equality of integers defines a partition \(\tau_R\in\mathcal P_n\).
+For each of its classes \(c\), let \(k_c\) be the common integer and
+define
+\[
+e_c(Y)=\mathbf1_{\{Y_{k_c}=1\}}.
+\]
+Different classes have distinct integers \(k_c\). Both the partition
+and these integers depend on \(R\) only. Integration in the independent
+law of \(Y\), for this fixed \(R\), therefore gives
+\begin{equation}
+\P_Y\bigl(e_c(Y)=b_c\text{ for all }c\in\tau_R\bigr)
+=2^{-C(\tau_R)}
+\label{matrix:bits}
+\end{equation}
+for each choice of the bits \((b_c)\). This is the product law on the
+finitely many distinct coordinates \(k_c\), exactly the independent
+fair-bit law in \(A_M(\tau_R)\). Columns of one class retain one shared
+bit; repeated occurrences introduce no additional independent bits.
+
+\emph{The pointwise estimate.}
+For fixed \(R,Y\), the only remaining random choice is the independent
+uniform \(J\). When \(J=j\), success is indicated by
+\(\mathbf1_{\{Z^j_{f(Y)}=1\}}\mathbf1_{\{Y_{g(Z^j)}=1\}}\).
+Hence a version of the conditional success probability is
+\begin{align}
+\P(\mathrm{success}\mid R,Y)
+ &=\frac1n\sum_{j=1}^n
+   \mathbf1_{\{Z^j_{f(Y)}=1\}}\mathbf1_{\{Y_{g(Z^j)}=1\}}\notag\\
+ &=\frac1n\sum_{j=1}^n
+   M_{R_{f(Y)},j}e_{c_{\tau_R}(j)}(Y)\notag\\
+ &\le\frac1n\max_{1\le r\le m}
+   \sum_{j=1}^nM_{rj}e_{c_{\tau_R}(j)}(Y).
+ \label{matrix:pointwise}
+\end{align}
+The second line uses precisely the definitions of \(Z^j\), \(k_j\),
+and the original class bit. Since \(f(Y)\) is a positive integer for
+every \(Y\), \(R_{f(Y)}\) is one of the \(m\) row indices, even when
+\(f\) is unbounded or depends on infinitely many coordinates. The
+maximum includes every row, whether or not that row appears in the
+sampled sequence. Dependence of \(f(Y)\) on selected bits does not
+affect this pointwise inequality.
+
+Integrating \eqref{matrix:pointwise} in \(Y\) for fixed \(R\), using
+\eqref{matrix:bits}, gives
+\[
+\P(\mathrm{success}\mid R)
+\le\frac1n A_M(\tau_R)
+\le\frac1n\max_{\tau\in\mathcal P_n}A_M(\tau).
+\]
+The final bound is independent of \(R\). Integrating in \(R\) proves
+it for the fixed strategy pair; taking the supremum over every such pair
+proves the theorem. The one-class and singleton-class partitions, repeated
+rows, and coincidences among the selected coordinates are all included.
+
+\emph{Measurability and iterated integrals.}
+Each \(Z_k^j\) is measurable in \(R_k\), so \(Z^j\) is measurable
+into the product sigma algebra, and \(g(Z^j)\) is measurable. For two
+columns, the event \(k_i=k_j\) is the countable union over positive
+integers \(q\) of \(\{k_i=q,k_j=q\}\). A specified value of
+\(\tau_R\) is described by finitely many such equalities and their
+complements. Thus \(R\mapsto\tau_R\) is a measurable map into a finite
+set, and \(A_M(\tau_R)\) is measurable.
+
+For each fixed column \(j\), evaluation at a selected coordinate is
+measurable because
+\[
+\{Y_{g(Z^j)}=1\}
+=\bigcup_{q\in\mathbb N}\bigl(\{g(Z^j)=q\}\cap\{Y_q=1\}\bigr).
+\]
+Likewise, for each row \(r\),
+\[
+\{R_{f(Y)}=r\}
+=\bigcup_{q\in\mathbb N}\bigl(\{f(Y)=q\}\cap\{R_q=r\}\bigr).
+\]
+Every class-bit expression in a column sum can also be written as
+\(\mathbf1_{\{Y_{g(Z^j)}=1\}}\), so variable class names impose no
+additional measurability requirement. The success indicator, finite sums,
+and finite row maximum are measurable and bounded; the sums and maximum
+lie in \([0,n]\). Their integration on the explicit product space
+justifies all iterated integrals and the displayed versions of conditional
+expectations. The fixed-\(R\) integrations are product-space integrals
+and do not assign positive probability to a singleton row sequence.
+
+If completed-measure versions were changed on null sets, each \(Z^j\)
+has law \(\nu\), so the change to \(g(Z^j)\) occurs on a null event
+for each \(j\); the union over the finitely many columns is still null.
+The change to \(f(Y)\) is also null. Thus choosing these versions neither
+restricts admissible strategies nor changes success probabilities in the
+coupling.
+
+\emph{Distinct columns.}
+The estimate did not require recovering \(J\) from \(X\). For
+completeness, the stated distinctness hypothesis gives the following
+collision property. If \(i\ne j\) and \(d_{ij}\) is the number of rows
+where their columns differ, then \(1\le d_{ij}\le m\). The signs agree
+on one sampled row with probability \(1-d_{ij}/m\); independence of
+the samples gives probability
+\[
+(1-d_{ij}/m)^N
+\]
+of agreement on the first \(N\) coordinates. These agreement events
+decrease to \(\{Z^i=Z^j\}\), and their probabilities tend to zero.
+Thus \(\P(Z^i=Z^j)=0\). The finite union over pairs remains null;
+when \(n=1\), there are no pairs. This collision property is not an
+additional premise in the proof of the bound.
+\end{proof}

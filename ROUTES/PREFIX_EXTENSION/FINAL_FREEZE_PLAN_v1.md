@@ -1,0 +1,21 @@
+# Final package freeze plan — version 1
+
+This is an operational preparation record for the root, not a mathematical claim, a final claim contract, a reconstruction brief or a verification verdict. It is not an authorized input to an isolated reconstruction role.
+
+1. Obtain the exact newly promoted connected-all-low contract and its promotion binding. Confirm its immutable path, byte hash and current status from the actual promotion record. Do not infer promotion from a completed agent, a candidate header, an older contract or an expected version name. No forthcoming path or hash is supplied by this plan.
+
+2. Compare the promoted theorem's actual quantified scope with the required `D-LOW` statement in `FINAL_ASSEMBLY_DRAFT_v5.md`: every all-separated partition of the original thirty tokens with a connected original class multigraph, \(2\le C\le16\), all fifteen actual hyperplane scores at most five, all original class identifications and fair class bits, and every row must be included, with conclusion \(A_4\le171/16\). Resolve any missing hypothesis, mismatched object or weaker range before freezing. Do not silently enlarge the promoted theorem or treat a theorem-strength missing implication as a dependency.
+
+3. Create a new immutable dependency-statement bundle from `FINAL_DEPENDENCY_STATEMENTS_DRAFT_v2.md`, preserving the seven exact existing theorem statements and adding a scope-preserving statement of the newly promoted connected-all-low theorem. Include its exact original class, bit, row, graph and restriction conventions and every relevant quantifier. Record all eight actual source-contract identities and current statuses. Keep extraction history in a separate author manifest.
+
+4. Create a new immutable complete final proof from `FINAL_ASSEMBLY_DRAFT_v5.md`. Bind `D-LOW` to that exact promoted statement, replace the pending-premise notices and conditional applications consistently, and retain the complete mathematical arguments. Preserve the existing source versions for all seven other dependencies. Give the full assembled proof status candidate until its own cadence passes. Place author exposure, status chronology and prior drafts outside the reader-facing proof.
+
+5. Freeze a new theorem-only claim contract for exactly \(\mathrm{S1}\): the universal rank-four bound, the matching finite optimum, and the measurable two-player consequence. State the complete object identity, hypotheses, quantifier ranges, row and bit conventions, required conclusions and exact promoted dependencies. Required outputs must not insert a proof roadmap or hidden auxiliary claim. The contract must not assert that the final assembled theorem is already promoted.
+
+6. Freeze a pre-audit reconstruction brief containing the same claim contract and no strategy hints. It must expose no unpromoted intermediate claim, case split, calculation, witness value or paraphrase of the candidate proof. A witness already present in an exact promoted dependency remains part of that dependency's authorized theorem statement, not an added brief hint.
+
+7. Freeze package and input manifests identifying the exact final proof, contract, no-hint brief and eight-theorem dependency statements, with their observed hashes, plus the named fixed statement and checklist revision. Read back the serialized files, check every literal LaTeX transport formula and dependency identity, and preserve every preceding draft. Do not create a final package before the unresolved premise is actually bound.
+
+8. Run the final version's required leakage check, hostile audit, proof-blind reconstruction and exact comparison with the prescribed isolated input bundles. Reconcile any checklist additions before promotion. Every substantive repair creates a new immutable candidate version and its required cadence. Do not substitute author preparation or dependency audits for this final cadence.
+
+9. Promote only the exact final version whose checks pass and record its exact dependencies and evidence. Handle outside-family or human review and disclosure under the campaign's status rules. Mark the campaign complete only after the exact full \(\mathrm{S1}\) result reaches the required promoted status. Before that point, retain the honest candidate status and continue the authorized finalization.

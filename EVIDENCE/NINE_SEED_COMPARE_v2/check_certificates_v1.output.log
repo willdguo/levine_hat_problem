@@ -1,0 +1,12 @@
+HASH_BINDING_PASS assigned_files=38
+PAIR_COVERAGE_PASS M1 r=5 final_classes=5..21 objects=54842962680385
+PAIR_COVERAGE_PASS M2 r=5 final_classes=5..21 objects=54842962680385
+PAIR_COVERAGE_PASS M3 r=5 final_classes=5..21 objects=54842962680385
+PAIR_COVERAGE_PASS M4 r=5 final_classes=5..21 objects=54842962680385
+PAIR_COVERAGE_PASS M5 r=5 final_classes=5..21 objects=54842962680385
+PAIR_COVERAGE_PASS M6 r=5 final_classes=5..21 objects=54842962680385
+PAIR_COVERAGE_PASS N3 r=6 final_classes=6..22 objects=286551104244401
+PAIR_COVERAGE_PASS N7 r=6 final_classes=6..22 objects=286551104244401
+PAIR_COVERAGE_PASS U r=7 final_classes=7..23 objects=1363729957204481
+EXECUTION_RECORD_BINDING_PASS exact_allowed_inputs_only=1 historical_binaries_not_read=1
+COMPARISON_FINITE_CHECK_PASS seed_domains=9 paired_final_class_entries=153

@@ -1,0 +1,191 @@
+{
+  "record": "EXTERNAL_HUMAN_P0018_v1",
+  "authority": "user's direct statement during publication-package request",
+  "statement": "You may assume I have manually checked all the promoted results awaiting human/external audits.",
+  "scope": "Every exact result already promoted in the P-0018 ledger; no future or substantively changed proof is covered.",
+  "ledger_revision": "P-0018",
+  "ledger_sha256": "73697e714514ded85050f630a8af28972bf7fb6a61ca78fa8dcc17ec5f6b3e48",
+  "publication_subset": [
+    {
+      "theorem": "FINAL_ASSEMBLY_v1",
+      "status": "independently audited",
+      "proof": {
+        "source_identifier": "CANDIDATES/FINAL_ASSEMBLY_v1/CANDIDATE_PROOF_v1.md",
+        "sha256": "beba89e10579a1a1bf81417d1f64f22b24cfff5734f3710e43d06114fcc11c5f"
+      },
+      "contract": {
+        "source_identifier": "CANDIDATES/FINAL_ASSEMBLY_v1/CLAIM_CONTRACT_v1.md",
+        "sha256": "a92b32f97f1c24fdbf37b7312387a216572647f782e93d76a4be300eca200aaf"
+      }
+    },
+    {
+      "theorem": "ALL_LOW_CONNECTED_v4",
+      "status": "independently audited",
+      "proof": {
+        "source_identifier": "CANDIDATES/ALL_LOW_CONNECTED_v4/CANDIDATE_PROOF_v4.md",
+        "sha256": "25502d50a68e872745844647bec830ba08ebe950ead0f06830108865d9627a33"
+      },
+      "contract": {
+        "source_identifier": "CANDIDATES/ALL_LOW_CONNECTED_v4/CLAIM_CONTRACT_v4.md",
+        "sha256": "3eb97fd9d65e898da60d6193bb429edd2b76cdbf548852d98b52b8c0e7923f45"
+      }
+    },
+    {
+      "theorem": "INC_SINGLE_DOUBLE_v1",
+      "status": "independently audited",
+      "proof": {
+        "source_identifier": "CANDIDATES/INC_SINGLE_DOUBLE_v1/CANDIDATE_PROOF_v1.md",
+        "sha256": "945e880c50b54dd0282c3fd4ccd495684d4f760c110153528bf1f9befc5a0d0c"
+      },
+      "contract": {
+        "source_identifier": "CANDIDATES/INC_SINGLE_DOUBLE_v1/CLAIM_CONTRACT_v1.md",
+        "sha256": "db8b812b82ed0ef3aaa729de83ab932e9cdfae1abb70af40335f32c6d771b178"
+      }
+    },
+    {
+      "theorem": "INC_DENSE_SUPPORT_v1",
+      "status": "independently audited",
+      "proof": {
+        "source_identifier": "CANDIDATES/INC_DENSE_SUPPORT_v1/CANDIDATE_PROOF_v1.md",
+        "sha256": "4b7f88426b99c7dc0806f2f6f9d9a67185fade10ac2f41891a26509595bc948c"
+      },
+      "contract": {
+        "source_identifier": "CANDIDATES/INC_DENSE_SUPPORT_v1/CLAIM_CONTRACT_v1.md",
+        "sha256": "3aaae8476c988fd4566c7b914bf20392f8d024e5bbbe49bc680996dc40bdea90"
+      }
+    },
+    {
+      "theorem": "INC_SPARSE_SHORT_CYCLES_v1",
+      "status": "independently audited",
+      "proof": {
+        "source_identifier": "CANDIDATES/INC_SPARSE_SHORT_CYCLES_v1/CANDIDATE_PROOF_v1.md",
+        "sha256": "2dc592192e409f861e8b710cb9a1efe156912b4a3a2b5632b916703bbd917869"
+      },
+      "contract": {
+        "source_identifier": "CANDIDATES/INC_SPARSE_SHORT_CYCLES_v1/CLAIM_CONTRACT_v1.md",
+        "sha256": "9a9f85084125db86167d205fbb7dd27941bd531fa7e8c3b618cb8353e5d9bc43"
+      }
+    },
+    {
+      "theorem": "INC_RANK_NINE_TREE_v1",
+      "status": "independently audited",
+      "proof": {
+        "source_identifier": "CANDIDATES/INC_RANK_NINE_TREE_v1/CANDIDATE_PROOF_v1.md",
+        "sha256": "10421ea89200c83585e2493cc1718730f865dfec97e0088f2ec6ba57187cf163"
+      },
+      "contract": {
+        "source_identifier": "CANDIDATES/INC_RANK_NINE_TREE_v1/CLAIM_CONTRACT_v1.md",
+        "sha256": "9c636a07afed58f9c7baf6fd785c5d593a4a119f98a4c9452cabc16d6997acbe"
+      }
+    },
+    {
+      "theorem": "INC_CLIQUE_BOUND_v1",
+      "status": "independently audited",
+      "proof": {
+        "source_identifier": "CANDIDATES/INC_CLIQUE_BOUND_v1/CANDIDATE_PROOF_v1.md",
+        "sha256": "443547080c7a59ad6e9e827b7dcbd5d0ff3db6e80e373e338e8aaaffbc7b35e4"
+      },
+      "contract": {
+        "source_identifier": "CANDIDATES/INC_CLIQUE_BOUND_v1/CLAIM_CONTRACT_v1.md",
+        "sha256": "44b4606f6b77bf33ffcdcff8d94e8d7938d95651386173a2b262ab18c350484a"
+      }
+    },
+    {
+      "theorem": "INC_CLIQUE_PROBABILITY_v1",
+      "status": "independently audited",
+      "proof": {
+        "source_identifier": "CANDIDATES/INC_CLIQUE_PROBABILITY_v1/CANDIDATE_PROOF_v1.md",
+        "sha256": "012f7a44d8402201d55f7d22b7b27ceccf04f104313437ffcb8aece16ed1cb06"
+      },
+      "contract": {
+        "source_identifier": "CANDIDATES/INC_CLIQUE_PROBABILITY_v1/CLAIM_CONTRACT_v1.md",
+        "sha256": "d8e13c0d5316e4ac96a85ee460c2631b77d647aff134787ae35ce29a503cc49f"
+      }
+    },
+    {
+      "theorem": "COMPONENT_AVERAGING_v1",
+      "status": "independently audited",
+      "proof": {
+        "source_identifier": "CANDIDATES/COMPONENT_AVERAGING_v1/CANDIDATE_PROOF_v1.md",
+        "sha256": "0fe57e33a462501f7ddbeb0a91f2f8d7405d05133c1cabe3b8b0fb97b5a3d9bb"
+      },
+      "contract": {
+        "source_identifier": "CANDIDATES/COMPONENT_AVERAGING_v1/CLAIM_CONTRACT_v1.md",
+        "sha256": "5289efdb4eed18034caebb7b64b253dff59b06107905be06e9bede28095576c8"
+      }
+    },
+    {
+      "theorem": "LOCAL_HIGH_CATALOGUE_v2",
+      "status": "independently audited",
+      "proof": {
+        "source_identifier": "CANDIDATES/LOCAL_HIGH_CATALOGUE_v2/CANDIDATE_PROOF_v2.md",
+        "sha256": "22d1ae4df759c3b3bb7737e48cda0d9b5638e5b079a53525586a7e2d590194a6"
+      },
+      "contract": {
+        "source_identifier": "CANDIDATES/LOCAL_HIGH_CATALOGUE_v2/CLAIM_CONTRACT_v2.md",
+        "sha256": "1558f7385cdbc4ad7ffb22f9d45f7aee27b554150805d20664ee9e576095333a"
+      }
+    },
+    {
+      "theorem": "NINE_SEED_EXTENSION_v1",
+      "status": "independently audited",
+      "proof": {
+        "source_identifier": "CANDIDATES/NINE_SEED_EXTENSION_v1/CANDIDATE_PROOF_v1.md",
+        "sha256": "0a9dcdf1415d17d8ec2c263279bb16c0d0ecdd98ed8c4539cc7885b6870cafff"
+      },
+      "contract": {
+        "source_identifier": "CANDIDATES/NINE_SEED_EXTENSION_v1/CLAIM_CONTRACT_v1.md",
+        "sha256": "e9f999fca7449aacb816b2e50bab31769cdb69bec8df3eb631764075c3b9554c"
+      }
+    },
+    {
+      "theorem": "P_SELECTED_ONE_001_v2",
+      "status": "independently audited",
+      "proof": {
+        "source_identifier": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/CANDIDATE_PROOF_v2.md",
+        "sha256": "b156cc8c6f636d5317abab10b192195da3676d290ae6976d8824bd8e6a8dbb84"
+      },
+      "contract": {
+        "source_identifier": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/CLAIM_CONTRACT_v2.md",
+        "sha256": "204c995ab0846d23a963f394ea5bf810592f2fd1e651944b29f3fd4ad5b6e191"
+      }
+    },
+    {
+      "theorem": "P_SLE14_001_v1",
+      "status": "independently audited",
+      "proof": {
+        "source_identifier": "PROOF_WEAK/propositions/P-SLE14-001/CANDIDATE_PROOF_v1.md",
+        "sha256": "b08a81ec5d0c1a13cb853856ab3d65b86457ecef98410d9e183f0e0cdee97402"
+      },
+      "contract": {
+        "source_identifier": "PROOF_WEAK/propositions/P-SLE14-001/CLAIM_CONTRACT_v1.md",
+        "sha256": "fa89b80d718cf9c0a4401e5c0b031740e8a2838459ecd3a1b13d6d75cb9ee0fd"
+      }
+    },
+    {
+      "theorem": "ATTAINMENT_v1",
+      "status": "independently audited",
+      "proof": {
+        "source_identifier": "CANDIDATES/ATTAINMENT_v1/CANDIDATE_PROOF_v1.md",
+        "sha256": "c011e4822d8603b9132b59cb5a584e1c257a2ab3751648daded0545dc724e7df"
+      },
+      "contract": {
+        "source_identifier": "CANDIDATES/ATTAINMENT_v1/CLAIM_CONTRACT_v1.md",
+        "sha256": "50d253cd7784156dd3dd011574faeedca964a39c52eb341ac753562954ad88a7"
+      }
+    },
+    {
+      "theorem": "BALANCED_MATRIX_BOUND_v1",
+      "status": "independently audited",
+      "proof": {
+        "source_identifier": "CANDIDATES/BALANCED_MATRIX_BOUND_v1/CANDIDATE_PROOF_v1.md",
+        "sha256": "1286f20fb7d0f183080229a88fc30c868534487c40083820dd828f5d73aa3677"
+      },
+      "contract": {
+        "source_identifier": "CANDIDATES/BALANCED_MATRIX_BOUND_v1/CLAIM_CONTRACT_v1.md",
+        "sha256": "818977f64bd09c722ca4ce90f3f3ff2bbe87cd08d4ff1960d711d012a906cd8a"
+      }
+    }
+  ],
+  "publication_note": "The source identifiers name immutable campaign versions, not paths required by this publication. Their complete mathematical arguments are typeset in the supplied LaTeX sections. Fidelity checks of the editorial translation are separate from the user's audit. This attestation reports the user's check; it is not a machine formalization."
+}

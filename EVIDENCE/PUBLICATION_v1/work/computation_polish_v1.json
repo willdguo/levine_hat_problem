@@ -1,0 +1,15 @@
+{
+  "scope": "Typography only; no mathematical changes",
+  "before_sha256": "c47d6ce1a6f812b09cd9c87d4a0689b2366a2578a60ab6cdf561fd8f335a6176",
+  "after_sha256": "bfa865fd06000c5cc5b2b51fd0f545b8f5b41eac3f30235b7d39ec9e4afbd42e",
+  "replacements": [
+    [
+      "\\path{python3 reproducibility/replay.py verify}",
+      "\\texttt{python3 reproducibility/replay.py verify}"
+    ],
+    [
+      "\\path{python3 build.py}",
+      "\\texttt{python3 build.py}"
+    ]
+  ]
+}

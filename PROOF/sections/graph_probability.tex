@@ -1,0 +1,307 @@
+\section{Cut probabilities from hyperplane components}
+\label{probability:section}
+
+\begin{theorem}\label{probability:bound}
+Let \(V=\mathbb F_2^4\), and let \(G=(B,E)\) be a finite connected
+simple graph with fifteen edges and \(C=|B|\in\{7,8,9\}\). Let
+\(\ell:E\to V\setminus\{0\}\) be any bijection. Let \(K\) be the
+number of four-element subsets of \(B\) whose six pairs are edges of
+\(G\). Assign independent uniform bits \(\varepsilon_v\in\mathbb F_2\)
+to all vertices, and define
+\[
+D_\varepsilon
+ =\{\ell(uv):uv\in E,\ \varepsilon_u\ne\varepsilon_v\},
+\qquad
+Q_z=\{a\in V:a\cdot z=1\}\quad(z\in V\setminus\{0\}),
+\]
+using the standard nondegenerate binary dot product. Set
+\[
+p(G,\ell)
+ =\Pr\bigl(\nexists z\in V\setminus\{0\}:D_\varepsilon\subseteq Q_z\bigr).
+\]
+Then
+\[
+\begin{aligned}
+C=7&\implies p(G,\ell)\ge\frac{41-K}{64},\\
+C=8&\implies p(G,\ell)\ge\frac{59-K}{128},\\
+C=9&\implies p(G,\ell)\ge\frac{120-2K}{256}.
+\end{aligned}
+\]
+The probability uses all original vertex-bit assignments, including
+both constant assignments. The empty support is contained in every
+\(Q_z\). There is no additional hypothesis on \(K\), and the
+inequalities retain their meaning when a right-hand side is
+nonpositive.
+\end{theorem}
+
+\subsection{Cut multiplicities under the original vertex bits}
+
+For \(S\subseteq B\), let \(\delta_G(S)\) be the set of edges with
+exactly one endpoint in \(S\). If
+\(S=\{v\in B:\varepsilon_v=1\}\), then the edges contributing to
+\(D_\varepsilon\) are exactly \(\delta_G(S)\). For any two subsets
+\(S,T\), the indicator of an edge in
+\(\delta_G(S\mathbin\triangle T)\) is the sum modulo two of its
+indicators in \(\delta_G(S)\) and \(\delta_G(T)\). Thus
+\[
+\delta_G(S)=\delta_G(T)
+ \quad\Longleftrightarrow\quad
+\delta_G(S\mathbin\triangle T)=\varnothing.
+\]
+In a connected graph, a subset with empty boundary is either empty or
+all of \(B\): otherwise a path from the subset to its nonempty
+complement would contain a boundary edge. Consequently,
+\[
+\delta_G(S)=\delta_G(T)
+ \quad\Longleftrightarrow\quad
+T=S\ \text{or}\ T=B\setminus S.
+\]
+There are exactly \(2^{C-1}\) distinct edge cuts, and each comes from
+exactly two of the \(2^C\) original bit assignments. Their label
+supports are distinct because \(\ell\) is injective.
+
+Call a cut \emph{good} if its label support is contained in at least
+one \(Q_z\), and let \(U\) count the good cuts. The empty cut is good.
+The preceding multiplicity calculation gives
+\begin{equation}\label{probability:cut-count}
+p(G,\ell)=1-\frac{U}{2^{C-1}}.
+\end{equation}
+
+\subsection{Hyperplane components and overlap charging}
+
+For each nonzero \(z\in V\), define
+\[
+H_z=\{a\in V:a\cdot z=0\},
+\qquad
+G_z=(B,\{e\in E:\ell(e)\in H_z\}).
+\]
+The functional with coefficient vector \(z\) is nonzero, so its
+kernel \(H_z\) has dimension three and contains exactly seven
+nonzero vectors. By bijectivity of \(\ell\), the graph \(G_z\) has
+exactly seven edges. It retains all the original vertices, including
+those now isolated. Write \(c_z,i_z,j_z\) for its numbers of
+connected components, isolated vertices, and components of order two,
+respectively.
+
+Let \(\mathcal U_z\) be the family of edge cuts whose label supports
+are contained in \(Q_z\). Such a cut contains no edge of \(G_z\), so
+its corresponding vertex subset is a union of connected components
+of \(G_z\). Conversely, every such union defines a cut in
+\(\mathcal U_z\). There are \(2^{c_z}\) component unions.
+Complementary unions give the same cut, and connectedness of the
+original graph, as used above, excludes all other repetitions.
+Therefore
+\begin{equation}\label{probability:families}
+|\mathcal U_z|=2^{c_z-1},
+\qquad
+U=\left|\bigcup_{z\ne0}\mathcal U_z\right|.
+\end{equation}
+These are families of cuts of the same graph under the same original
+vertex bits; no independence between the families is assumed.
+
+A singleton cut \(\delta_G(\{v\})\) belongs to \(\mathcal U_z\)
+exactly when \(v\) is isolated in \(G_z\). A two-vertex cut
+\(\delta_G(\{v,w\})\) belongs to \(\mathcal U_z\) exactly when
+\(\{v,w\}\) is a union of components of \(G_z\). This occurs
+precisely when both vertices are isolated or the pair forms a
+component of order two. Hence \(\mathcal U_z\) contains exactly
+\(i_z\) singleton cuts and exactly
+\[
+\binom{i_z}{2}+j_z
+\]
+two-vertex cuts. Distinct nonempty subsets of size at most two are
+neither equal nor complementary because \(C\ge7\). Their cuts are
+therefore pairwise distinct, and each differs from the empty cut.
+
+Let \(\mathcal L_1\) consist of the empty cut and all singleton cuts
+of \(G\). It has cardinality \(1+C\), and
+\(|\mathcal L_1\cap\mathcal U_z|=1+i_z\). Counting \(\mathcal L_1\)
+once and applying a union bound to the remaining cuts gives
+\begin{equation}\label{probability:singletons}
+U\le1+C+\sum_{z\ne0}\left(2^{c_z-1}-1-i_z\right).
+\end{equation}
+Explicitly, the required set containment is
+\[
+\bigcup_{z\ne0}\mathcal U_z
+ \ \subseteq\ \mathcal L_1\ \cup
+ \bigcup_{z\ne0}(\mathcal U_z\setminus\mathcal L_1).
+\]
+It remains an upper bound if some members of \(\mathcal L_1\) are not
+good, or if a remaining cut belongs to several families.
+
+Likewise, let \(\mathcal L_2\) consist of the empty cut and all
+singleton and two-vertex cuts of \(G\). Its cardinality is
+\(1+C+\binom C2\), and its intersection with \(\mathcal U_z\) has
+cardinality \(1+i_z+\binom{i_z}{2}+j_z\). The same containment and
+union bound yield
+\begin{equation}\label{probability:pairs}
+U\le1+C+\binom C2+
+ \sum_{z\ne0}\left(2^{c_z-1}-1-i_z-\binom{i_z}{2}-j_z\right).
+\end{equation}
+The subtractions remove exactly the cuts already counted globally.
+There is no assumption about how the component partitions for
+different hyperplanes interact.
+
+\subsection{Seven-edge component types and four-cliques}
+
+Consider any simple graph with seven edges, retaining its isolated
+vertices. Write \(n_1,\ldots,n_k\) for the orders of its nontrivial
+connected components, and put
+\[
+r_i=n_i-1,\qquad r=\sum_{i=1}^k r_i.
+\]
+Each \(r_i\) is positive. The number of vertices minus the number of
+components is \(r\), because a component of order \(n_i\) contributes
+\(n_i-1\), while an isolated vertex contributes zero. Simplicity gives
+\[
+7\le\sum_{i=1}^k\binom{r_i+1}{2}\le\binom{r+1}{2}.
+\]
+The final inequality follows because the difference of its
+right-hand and left-hand sides is \(\sum_{i<j}r_ir_j\ge0\).
+If \(r\le3\), the last capacity is at most six. Therefore \(r\ge4\).
+
+For \(r=4\), the partitions into positive component ranks are
+\[
+(4),\quad(3,1),\quad(2,2),\quad(2,1,1),\quad(1,1,1,1).
+\]
+Their edge capacities are ten, seven, six, five, and four,
+respectively. The last three cannot accommodate seven edges. The
+first gives one connected component on five vertices containing all
+seven edges. The second gives components of orders four and two;
+their capacities sum to seven, so every possible edge of both
+components is present. Thus the possibilities at \(r=4\) are precisely:
+\begin{itemize}
+\item Type A: a connected component on five vertices with seven
+  edges, with all remaining vertices isolated;
+\item Type B: one component \(K_4\), one component \(K_2\), and all
+  remaining vertices isolated.
+\end{itemize}
+
+For \(G_z\), the rank inequality is \(C-c_z\ge4\), so
+\begin{equation}\label{probability:component-bound}
+c_z\le C-4.
+\end{equation}
+Let \(b_z=1\) if \(G_z\) has Type B and \(b_z=0\) otherwise, and
+put \(b=\sum_{z\ne0}b_z\).
+
+Each Type B graph \(G_z\) specifies its unique complete component
+on four vertices, which is a four-clique of \(G\). Its six edges
+have distinct nonzero labels in \(H_z\). A binary vector space of
+dimension at most two has at most three nonzero vectors, so these
+six labels span a space of dimension at least three. Their span lies
+in the three-dimensional space \(H_z\), and is therefore all of
+\(H_z\).
+
+If two Type B indices specified the same four-clique, its six fixed
+labels would span both hyperplanes, so the hyperplanes would be
+equal. Nonzero binary linear functionals with the same kernel are
+equal: they are both zero on the kernel and one outside it.
+Nondegeneracy of the standard dot product then implies that their
+coefficient vectors are equal. Thus the two indices coincide.
+The assignment from Type B indices to four-cliques of the original
+graph is injective, proving
+\begin{equation}\label{probability:clique-injection}
+b\le K.
+\end{equation}
+This uses the number of four-cliques in the original graph, without
+altering that graph or imposing an extremal bound on \(K\).
+
+\subsection{The three vertex counts}
+
+\begin{proof}[Proof of Theorem~\ref{probability:bound}]
+We consider all three allowed values of \(C\).
+
+\paragraph{Seven vertices.}
+Suppose \(C=7\). By \eqref{probability:component-bound}, \(c_z\le3\).
+For \(c_z\le2\),
+\[
+2^{c_z-1}-1-i_z\le1.
+\]
+If \(c_z=3\), its component rank is four, so it has Type A or
+Type B. Type A has two isolated vertices and contributes
+\(4-1-2=1\); Type B has one isolated vertex and contributes
+\(4-1-1=2\). Therefore every nonzero \(z\) satisfies
+\[
+2^{c_z-1}-1-i_z\le1+b_z.
+\]
+There are fifteen nonzero vectors \(z\). Equations
+\eqref{probability:singletons} and \eqref{probability:clique-injection}
+give
+\[
+U\le1+7+15+b=23+b\le23+K.
+\]
+The denominator in \eqref{probability:cut-count} is \(2^{7-1}=64\),
+so
+\[
+p(G,\ell)\ge1-\frac{23+K}{64}=\frac{41-K}{64}.
+\]
+
+\paragraph{Eight vertices.}
+Suppose \(C=8\). Now \(c_z\le4\). For \(c_z\le3\),
+\[
+2^{c_z-1}-1-i_z\le3\le4.
+\]
+If \(c_z=4\), the component rank is four. Type A has three isolated
+vertices and contributes \(8-1-3=4\); Type B has two isolated vertices
+and contributes \(8-1-2=5\). Thus every nonzero \(z\) satisfies
+\[
+2^{c_z-1}-1-i_z\le4+b_z.
+\]
+Equations \eqref{probability:singletons} and
+\eqref{probability:clique-injection} imply
+\[
+U\le1+8+15\cdot4+b=69+b\le69+K.
+\]
+With denominator \(2^{8-1}=128\) in
+\eqref{probability:cut-count}, this gives
+\[
+p(G,\ell)\ge1-\frac{69+K}{128}=\frac{59-K}{128}.
+\]
+
+\paragraph{Nine vertices.}
+Suppose \(C=9\), and put
+\[
+R_z=2^{c_z-1}-1-i_z-\binom{i_z}{2}-j_z.
+\]
+We show \(R_z\le6+2b_z\) in every case. If \(c_z\le3\), discard
+the subtracted nonnegative terms to obtain \(R_z\le3\le6\).
+
+If \(c_z=4\) and there were no isolated vertex, all four component
+orders would be at least two and sum to nine. They would have to be
+three, two, two, and two. Simplicity would then bound the number of
+edges by \(3+1+1+1=6\), contradicting the seven edges of \(G_z\).
+Hence \(i_z\ge1\), and
+\[
+R_z\le8-1-i_z\le6.
+\]
+
+By \eqref{probability:component-bound}, the only remaining case is
+\(c_z=5\), when the component rank is four. Type A has \(i_z=4\)
+and \(j_z=0\), giving
+\[
+R_z=16-1-4-\binom42=16-1-4-6=5\le6.
+\]
+Type B has \(i_z=3\) and \(j_z=1\), giving
+\[
+R_z=16-1-3-\binom32-1=16-1-3-3-1=8=6+2.
+\]
+This proves \(R_z\le6+2b_z\) for every nonzero \(z\).
+Equations \eqref{probability:pairs} and
+\eqref{probability:clique-injection} now give
+\[
+\begin{aligned}
+U&\le1+9+\binom92+15\cdot6+2b\\
+ &=1+9+36+90+2b\\
+ &=136+2b\le136+2K.
+\end{aligned}
+\]
+Finally, the denominator in \eqref{probability:cut-count} is
+\(2^{9-1}=256\), and therefore
+\[
+p(G,\ell)\ge1-\frac{136+2K}{256}=\frac{120-2K}{256}.
+\]
+All three values of \(C\) have been covered under the stated
+hypotheses. Throughout, the cuts and their probabilities belong to
+the original graph and the original independent vertex bits, with
+all isolated vertices of each \(G_z\) retained.
+\end{proof}

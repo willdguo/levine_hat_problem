@@ -1,0 +1,11 @@
+# BASE reader collection — administrative copy plan version 1
+
+Status: **candidate** administrative preparation only. Source and plan are frozen before the copy begins. No mathematical program, compiler, filter, checker, computation, independent reconstruction, audit or promotion is authorized by this operation.
+
+The exact source list is embedded in `EVIDENCE/FINAL_READER/build_base_v1.py`. It contains `75` existing files totalling `7434282` bytes. The list is drawn only from the previously completed reader manifest and the root's exact expanded proof/contract allowlist. Copies preserve repository-relative paths and bytes. The selected-plane package is the complete unchanged package, including its frozen archive; archive extraction is not part of copying.
+
+The build performs linear administrative input hashing, scratch copying, scratch readback, exclusive final copying and final readback, plus small UTF-8 guide/manifest/receipt serialization. The source payload is below `8 MiB`; the conservative I/O budget is below `80 MiB` including repeated reads and both scratch/final writes. It copies no more than `75` original files and produces `4` base metadata/guide files. Expected copy/hash time is under `10` seconds on local storage; a `60`-second wall-clock guard is checked between each file operation. Metadata/source freezing is separate from the bounded copy run.
+
+All staged bytes are read back before exclusive final creation. The final destination `EVIDENCE/FINAL_READER/BASE_v1` must not exist. Every final file is opened exclusively; any collision, missing input, byte/hash mismatch, path escape or elapsed guard fails closed. Existing campaign files are never edited. An interrupted partial destination is an incomplete administrative build, never a theorem or completed proof package; do not silently overwrite it.
+
+The complete base digest list excludes only its own file, avoiding self-reference. Its own digest and the administrative source/plan hashes are recorded in the exclusive outer administrative result. Root receives those exact bindings for the eventual final assembly. The reader guide is clean new text separate from immutable source copies; it prominently states that all-low/final proofs are absent and all six incidence lemmas have root-supplied promoted status.
