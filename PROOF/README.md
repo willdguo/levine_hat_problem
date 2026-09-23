@@ -1,47 +1,32 @@
 # A rank-four bound for Levine's two-player hat problem
 
-This self-contained publication package proves
+The manuscript proves the remaining all-separated, none-sharp estimate
+\(A_4(\pi)\le171/16\).  Together with the nonseparated and sharp-restriction
+cases, matching construction, and balanced-matrix reduction established in
+the supplied source, this yields
 \[
-\max_{\pi\in\mathcal P_4}A_4(\pi)=\frac{171}{16},
-\qquad
-V_2\leq\frac{57}{160}=0.35625.
+\max_\pi A_4(\pi)=171/16,\qquad V_2\le57/160.
 \]
-The factor relating these constants is \(30\): \(171/16\) is the finite partition optimum, not the probability bound.
 
-## Read the proof
+`main.tex` and the files it includes form the complete editable manuscript.
+The source uses ordinary 11pt A4 journal formatting with 28mm margins and
+compiles to 32 pages.  This is two pages above the requested target; no font,
+margin, or spacing compression is used.  The remaining length is the detailed
+proof of the graph estimates needed for the all-low case.
 
-- **main.pdf** is the complete typeset manuscript.
-- **main.tex** and **sections/** contain its complete editable LaTeX source.
-- **reproducibility/** contains only the search/checker code, source-generating filters, exact reference outputs, certificates, and instructions used by the proof.
-- **provenance/** records exact theorem-source identities, the supplied human audit, and the publication validation record.
-- **SHA256SUMS.txt** binds every delivered file except itself.
-
-The manuscript includes all fifteen operative proofs, including the measurable-game reduction, both earlier cases, the entire all-separated case, the six graph estimates, and the matching attainment partition. It requires no mathematical source outside this folder.
-
-## Build and reproduce
-
-Install Python 3.10 or later and a LaTeX distribution such as TeX Live or MacTeX with the standard packages named in main.tex. From this directory:
+Build with:
 
     python3 build.py
 
-The script creates main.pdf using three bounded pdflatex passes. It keeps intermediate files and build logs in a separate temporary directory, reported on completion. To select that directory explicitly, use a new path:
+or choose a fresh build directory explicitly:
 
-    python3 build.py --build-dir /tmp/levine-latex-build-001
+    python3 build.py --build-dir /tmp/levine-latex-build
 
-Check the mathematical supplement's integrity:
+The `reproducibility/` directory contains the source, exact reference outputs,
+and replay interface for the two finite classifications used in the
+manuscript.  Verify it with:
 
     python3 reproducibility/replay.py verify
 
-Reproduce all finite computations, with a new scratch directory outside the supplement:
-
-    python3 reproducibility/replay.py run --stage all --scratch /tmp/levine-replay-001
-
-The replay additionally requires a POSIX environment, Perl, and a C++ compiler with C++20 and 128-bit integer support. Compiler selection, individual stages, runtime budgets, and exact acceptance conditions are documented in reproducibility/README.md. Every failure or incomplete computation is reported as such. Supplied references are never overwritten.
-
-## Verification and scope
-
-The exact underlying theorem versions are **independently audited** under the user's explicit confirmation that all promoted results awaiting external/human audits have been manually checked. The statement and exact source hashes are recorded in provenance/HUMAN_AUDIT.json and provenance/SOURCE_MAP.json. The LaTeX edition preserves those arguments; its transcription, compilation, visual checks, and fresh computational reproduction are recorded separately in provenance/PUBLICATION_VALIDATION.json.
-
-This is a computer-assisted mathematical proof with source code and exact finite certificates. It is not a Lean/Isabelle formalization or a claim of journal acceptance. Authorship and affiliation are left off the manuscript rather than inferred.
-
-Only material used in the final proof is included. Exploratory annealing runs, failed approaches, superseded proof candidates, unrelated audit transcripts, platform binaries, and intermediate build files are excluded.
+and reproduce the computations as described in
+`reproducibility/README.md`.

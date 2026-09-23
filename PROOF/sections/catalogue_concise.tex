@@ -1,0 +1,78 @@
+\section{The rank-three classification above five}
+Let $W=\F_2^3$, with nonzero vectors encoded $1,\ldots,7$.  For a separated
+partition $\rho$ of the fourteen tokens, orient edge $a$ from $c(a,0)$ to
+$c(a,1)$ and define $A_3$ as in Section~1.  Canonical names are assigned by
+first appearance.  Put
+\[
+ \mathcal H=\{q\in\F_2^7:\textstyle\sum_{a=1}^7q_a a=0\}.
+\]
+The equivalences are class renaming and
+$c'(Ma,b)=c(a,b+q_a)$, where $M\in GL(3,2)$ and $q\in\mathcal H$.
+They preserve $A_3$ by row permutation and the complementation calculation of
+Section~1.
+
+\begin{theorem}[Complete local catalogue]\label{core:catalogue}
+Every separated rank-three partition with $A_3>5$ is in exactly one of the
+fourteen orbits below.  The first nine are nonsharp; the last five have score
+$81/16$.  No separated partition has larger score.
+\end{theorem}
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}clcr@{}}\toprule
+&ordered endpoint pairs&score&orbit size\\\midrule
+$M_1$&$01,01,02,03,04,31,41$&$161/32$&1344\\
+$M_2$&$01,01,02,03,13,43,23$&$161/32$&2688\\
+$M_3$&$01,01,02,03,31,41,04$&$161/32$&1344\\
+$M_4$&$01,01,23,02,12,13,42$&$161/32$&2688\\
+$M_5$&$01,02,03,04,12,24,34$&$161/32$&2688\\
+$M_6$&$01,02,12,03,13,24,04$&$161/32$&2688\\
+$N_3$&$01,02,03,04,14,24,35$&$161/32$&1344\\
+$N_7$&$01,02,35,04,14,24,03$&$161/32$&1344\\
+$U$&$01,02,12,03,14,15,06$&$321/64$&1344\\\bottomrule
+\end{tabular}
+\caption{The nine nonsharp orbits above five.}\label{catalogue:nonsharp-table}
+\end{table}
+The sharp representatives, followed by orbit size, are
+\[
+\begin{array}{c|r}
+(01,01,02,03,13,13,03)&672\\(01,01,23,02,12,13,03)&1344\\
+(01,01,23,04,14,14,04)&112\\(01,02,03,04,14,24,34)&448\\
+(01,02,03,04,14,24,54)&1344.
+\end{array}
+\]
+
+\begin{proof}
+Forget orientations.  Generate every loopless seven-edge labelled multigraph
+without isolated vertices by naming vertices at first incidence.  At each
+edge choose two old vertices, one old and the next new vertex, or the next two
+new vertices.  Every graph has such a naming.  The only ambiguity exchanges
+two vertices born together; lexicographic minimization under all such exchanges
+removes exactly these duplicates.
+
+For $C$ vertices, $k$ components, put $\beta=7-C+k$.  If $\beta\ge3$,
+then $C-k\le4$, while every component has at least two vertices, so $C\le8$.
+Thus a traversal capped at eight vertices covers $\beta\ge3$, and an
+uncapped traversal covers $\beta\le2$.  Before canonicalization the recursion
+satisfies
+\[
+ g(m+1,C)=\binom C2g(m,C)+(C-1)g(m,C-1)+g(m,C-2),\quad g(0,0)=1,
+\]
+and gives $2{,}406{,}417$ depth-seven leaves, an independent coverage check.
+
+For every retained graph the classifier examines all $2^7$ orientations;
+fixing the first orientation is harmless because simultaneous reversal is
+score-preserving.  For each orientation it enumerates all $2^C$ independent
+vertex-bit states and all eight rows, summing the row maximum.  The result is
+exactly the integer numerator $2^CA_3$.  On the $\beta\le2$ branch an
+exhaustively evaluated submask rank bound safely rejects graphs that cannot
+exceed five; every survivor is scored exactly.  The output comprises $21,392$
+canonical partitions: $17,472$ nonsharp and $3,920$ sharp.
+
+Independently, the orbit checker applies all $168$ elements of $GL(3,2)$ and
+all $16$ masks in $\mathcal H$ to the displayed representatives.  The fourteen
+orbits are disjoint, have the displayed sizes, and their union, compared as
+literal canonical tuples, equals the classifier output.  Recomputed exact
+scores are $161/32$, $321/64$, and $81/16$ with the allocation above.  This
+proves completeness and the asserted upper bound.  Sources and immutable
+outputs are in \path{reproducibility/sources/local/} and
+\path{reproducibility/references/local/}.
+\end{proof}
