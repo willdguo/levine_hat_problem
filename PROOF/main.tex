@@ -1,10 +1,12 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[8pt,a4paper]{extarticle}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage[margin=28mm,headheight=14pt]{geometry}
+\usepackage[margin=10mm,headheight=12pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,longtable,array,tabularx}
+\usepackage[compact]{titlesec}
+\usepackage{titling}
 \usepackage{enumitem,microtype,xcolor,graphicx,fancyvrb}
 \usepackage{hyperref}
 \usepackage{bookmark}
@@ -24,9 +26,16 @@ pdfkeywords={hat problem, affine functions, set partitions, computer-assisted pr
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
-\setlist{itemsep=3pt,topsep=5pt}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{5pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
 \setlength{\emergencystretch}{2em}
 \allowdisplaybreaks[2]
+\setlength{\droptitle}{-4em}
+\posttitle{\par\end{center}\vskip -1.5em}
 \title{A rank-four bound for Levine's\\ two-player hat problem}
 \author{}
 \date{}
@@ -48,7 +57,6 @@ reference outputs, certificates, and instructions for reproducing every finite
 computation used.
 \end{abstract}
 \tableofcontents
-\clearpage
 
 % The proof is presented in two layers.  The first four sections contain the
 % statement, the complete case division, the game reduction, and the witness.
