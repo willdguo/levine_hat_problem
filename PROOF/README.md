@@ -24,7 +24,7 @@ Install Python 3.10 or later and a LaTeX distribution such as TeX Live or MacTeX
 
     python3 build.py
 
-The script creates main.pdf using three bounded pdflatex passes. It keeps intermediate files and build logs in a separate temporary directory, reported on completion. To select that directory explicitly, use a new path:
+The script creates the 30-page main.pdf using three bounded pdflatex passes. It keeps intermediate files and build logs in a separate temporary directory, reported on completion. To select that directory explicitly, use a new path:
 
     python3 build.py --build-dir /tmp/levine-latex-build-001
 
