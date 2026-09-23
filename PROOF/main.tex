@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{enumitem,microtype,xcolor,graphicx,fancyvrb}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black,
+pdftitle={A rank-four bound for Levine's two-player hat problem},
+pdfsubject={A complete computer-assisted proof of V2 at most 57/160},
+pdfkeywords={hat problem, affine functions, set partitions, computer-assisted proof}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlist{itemsep=3pt,topsep=5pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\title{A rank-four bound for Levine's\\ two-player hat problem}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+In Levine's two-player hat problem, each player sees an independent infinite
+stack of fair binary hats on the other player and chooses a position in their
+own stack. Both selected hats must have the prescribed colour. We prove the
+upper bound \(V_2\leq57/160=0.35625\) for arbitrary measurable strategies.
+The finite result underlying the bound is \(\max_\pi A_4(\pi)=171/16\),
+where \(\pi\) ranges over every partition of the thirty nonconstant affine
+binary functions on \(\mathbb F_2^4\). The proof combines exact finite
+classifications and extension certificates with an analytic incidence estimate
+for the remaining all-separated case. A six-class partition attains the finite
+optimum. All mathematical arguments, including the measurable-game reduction,
+are given here; the accompanying supplement contains the source code,
+reference outputs, certificates, and instructions for reproducing every finite
+computation used.
+\end{abstract}
+\tableofcontents
+\clearpage
+\input{sections/global}
+\input{sections/matrix}
+\input{sections/components}
+\input{sections/attainment}
+\input{sections/catalogue}
+\input{sections/seeds}
+\input{sections/sharp}
+\input{sections/nonseparated}
+\input{sections/alllow}
+\input{sections/graph_dense}
+\input{sections/graph_double}
+\input{sections/graph_sparse}
+\input{sections/graph_ranknine}
+\input{sections/graph_cliques}
+\input{sections/graph_probability}
+\input{sections/computation}
+\end{document}

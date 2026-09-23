@@ -1,0 +1,13 @@
+{
+  "goal": {
+    "threadId": "01a084d4-e150-7c03-a9a3-4a5b5d1ecaec",
+    "objective": "Prove or refute the exact fixed statement in STATEMENT.md: for every none-sharp all separated Levine four-sample projection pi, A_4(pi) <= 171/16, resolving A_4(Pi)=171/16 and hence V_2<=57/160 as specified by the user. Completion condition: a complete proof or refutation of the exact statement has reached promoted status after the full verification cadence. Persist until completion unless the user explicitly stops, pauses, or cancels.",
+    "status": "complete",
+    "tokensUsed": 14993328,
+    "timeUsedSeconds": 73410,
+    "createdAt": 1788934967,
+    "updatedAt": 1789426619
+  },
+  "remainingTokens": null,
+  "completionBudgetReport": "Goal achieved. Report final usage from this tool result's structured goal fields. If `goal.tokenBudget` is present, include token usage from `goal.tokensUsed` and `goal.tokenBudget`. If `goal.timeUsedSeconds` is greater than 0, summarize elapsed time in a concise, human-friendly form appropriate to the response language."
+}

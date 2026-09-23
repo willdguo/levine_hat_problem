@@ -1,0 +1,49 @@
+{
+  "schema": "root-final-reader-binding-v1",
+  "root_authorized_final_build": true,
+  "root_confirms_prerequisites_remain_established": true,
+  "final_id": "FINAL_ASSEMBLY_v1",
+  "output_directory": "EVIDENCE/FINAL_READER/FINAL_v1",
+  "current_status": "promoted",
+  "proof": {
+    "path": "CANDIDATES/FINAL_ASSEMBLY_v1/CANDIDATE_PROOF_v1.md",
+    "bytes": 28954,
+    "sha256": "beba89e10579a1a1bf81417d1f64f22b24cfff5734f3710e43d06114fcc11c5f"
+  },
+  "contract": {
+    "path": "CANDIDATES/FINAL_ASSEMBLY_v1/CLAIM_CONTRACT_v1.md",
+    "bytes": 4854,
+    "sha256": "a92b32f97f1c24fdbf37b7312387a216572647f782e93d76a4be300eca200aaf"
+  },
+  "dependency_statements": {
+    "path": "CANDIDATES/FINAL_ASSEMBLY_v1/PROMOTED_DEPENDENCIES_v1.md",
+    "bytes": 18419,
+    "sha256": "a24ba0b58c1ce539b3149f635d07289ad87c3ab11237d4884de722adae1d582d"
+  },
+  "promotion_record": {
+    "path": "AUDITS/FINAL_ASSEMBLY_v1/PROMOTION_RECORD_v1.md",
+    "bytes": 9012,
+    "sha256": "2dee15d5f93d9611e41e84f5d5bdc2fd424cf8d1a8ac0d9983b95dee9bb2d720"
+  },
+  "ledger_snapshot": {
+    "path": "EVIDENCE/FINAL_READER/FINAL_LEDGER_P0018_v1.md",
+    "bytes": 27844,
+    "sha256": "73697e714514ded85050f630a8af28972bf7fb6a61ca78fa8dcc17ec5f6b3e48",
+    "revision": "P-0018"
+  },
+  "direct_dependencies": [
+    {"local_name": "D-CATALOG", "premise_id": "LOCAL_HIGH_CATALOGUE_v2"},
+    {"local_name": "D-SEEDS", "premise_id": "NINE_SEED_EXTENSION_v1"},
+    {"local_name": "D-COMP", "premise_id": "COMPONENT_AVERAGING_v1"},
+    {"local_name": "D-ATTAIN", "premise_id": "ATTAINMENT_v1"},
+    {"local_name": "D-SHARP", "premise_id": "P_SELECTED_ONE_001_v2"},
+    {"local_name": "D-NONSEP", "premise_id": "P_SLE14_001_v1"},
+    {"local_name": "D-MATRIX", "premise_id": "BALANCED_MATRIX_BOUND_v1"},
+    {"local_name": "D-LOW", "premise_id": "ALL_LOW_CONNECTED_v4"}
+  ],
+  "external_audit": {
+    "has_run_for_exact_version": false,
+    "record": null,
+    "disclosure": "**Cross-family/external review has not run for this final version or its newer dependencies.** Only the earlier exact results identified in the included human attestation are independently audited. No different-family automated reviewer is available; this final result has promoted status."
+  }
+}

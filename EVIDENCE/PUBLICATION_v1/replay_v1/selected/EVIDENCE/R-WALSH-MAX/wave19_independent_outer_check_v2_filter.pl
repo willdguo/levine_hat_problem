@@ -1,0 +1,10 @@
+use strict;
+use warnings;
+local $/;
+my $source=<STDIN>;
+defined $source or die "missing source\n";
+my $io=($source=~s/if \(!in\.eof\(\)\) std::exit\(19308\);/if (in.bad()) std::exit(19308);/g);
+$io==1 or die "I/O replacement count=$io\n";
+my $names=($source=~s/wave19_independent_outer_check_v1/wave19_independent_outer_check_v2/g);
+$names>=4 or die "basename replacement count=$names\n";
+print $source;

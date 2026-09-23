@@ -1,0 +1,1145 @@
+{
+  "packet_id": "PREREQUISITE_STATUS_PACKET_v2",
+  "artifact_status": "candidate",
+  "artifact_role": "administrative author-side status/index packet, not independent verification",
+  "root_directory": "/Users/williamguo/Documents/codex/Levine Hat Problem",
+  "status_authority": {
+    "original_ledger_path": "PROVED.md",
+    "snapshot_path": "EVIDENCE/FINAL_READER/PREREQUISITE_STATUS_LEDGER_P0017_v1.md",
+    "revision": "P-0017",
+    "bytes": 25951,
+    "sha256": "c21ebc5761c0c7dc5dac39127f8faa3889df7968ecacf29f59d9da8fa5d699ee"
+  },
+  "base_source_manifest": {
+    "path": "EVIDENCE/FINAL_READER/BASE_v1/ORIGINAL_SOURCE_MANIFEST_v1.sha256",
+    "sha256": "ad3178b80ca8edc1f1260bbf0d4568b0591ca281bb699d9c272754bd57fbe92a"
+  },
+  "base_complete_manifest": {
+    "path": "EVIDENCE/FINAL_READER/BASE_v1/SHA256SUMS_v2.txt",
+    "sha256": "603d8625bc72bc77dda8144c931a5e00fa58896e8349cb14a99cd130238df304"
+  },
+  "established_operative_premise_count": 14,
+  "graph_module_count": 6,
+  "other_premise_count": 7,
+  "finite_explicit_proof_contract_selection": {
+    "count": 28,
+    "total_bytes": 208317,
+    "files": [
+      {
+        "path": "CANDIDATES/INC_SINGLE_DOUBLE_v1/CANDIDATE_PROOF_v1.md",
+        "bytes": 8474,
+        "sha256": "945e880c50b54dd0282c3fd4ccd495684d4f760c110153528bf1f9befc5a0d0c"
+      },
+      {
+        "path": "CANDIDATES/INC_SINGLE_DOUBLE_v1/CLAIM_CONTRACT_v1.md",
+        "bytes": 1255,
+        "sha256": "db8b812b82ed0ef3aaa729de83ab932e9cdfae1abb70af40335f32c6d771b178"
+      },
+      {
+        "path": "CANDIDATES/INC_DENSE_SUPPORT_v1/CANDIDATE_PROOF_v1.md",
+        "bytes": 17361,
+        "sha256": "4b7f88426b99c7dc0806f2f6f9d9a67185fade10ac2f41891a26509595bc948c"
+      },
+      {
+        "path": "CANDIDATES/INC_DENSE_SUPPORT_v1/CLAIM_CONTRACT_v1.md",
+        "bytes": 1420,
+        "sha256": "3aaae8476c988fd4566c7b914bf20392f8d024e5bbbe49bc680996dc40bdea90"
+      },
+      {
+        "path": "CANDIDATES/INC_SPARSE_SHORT_CYCLES_v1/CANDIDATE_PROOF_v1.md",
+        "bytes": 9113,
+        "sha256": "2dc592192e409f861e8b710cb9a1efe156912b4a3a2b5632b916703bbd917869"
+      },
+      {
+        "path": "CANDIDATES/INC_SPARSE_SHORT_CYCLES_v1/CLAIM_CONTRACT_v1.md",
+        "bytes": 1393,
+        "sha256": "9a9f85084125db86167d205fbb7dd27941bd531fa7e8c3b618cb8353e5d9bc43"
+      },
+      {
+        "path": "CANDIDATES/INC_RANK_NINE_TREE_v1/CANDIDATE_PROOF_v1.md",
+        "bytes": 11472,
+        "sha256": "10421ea89200c83585e2493cc1718730f865dfec97e0088f2ec6ba57187cf163"
+      },
+      {
+        "path": "CANDIDATES/INC_RANK_NINE_TREE_v1/CLAIM_CONTRACT_v1.md",
+        "bytes": 1285,
+        "sha256": "9c636a07afed58f9c7baf6fd785c5d593a4a119f98a4c9452cabc16d6997acbe"
+      },
+      {
+        "path": "CANDIDATES/INC_CLIQUE_BOUND_v1/CANDIDATE_PROOF_v1.md",
+        "bytes": 10113,
+        "sha256": "443547080c7a59ad6e9e827b7dcbd5d0ff3db6e80e373e338e8aaaffbc7b35e4"
+      },
+      {
+        "path": "CANDIDATES/INC_CLIQUE_BOUND_v1/CLAIM_CONTRACT_v1.md",
+        "bytes": 857,
+        "sha256": "44b4606f6b77bf33ffcdcff8d94e8d7938d95651386173a2b262ab18c350484a"
+      },
+      {
+        "path": "CANDIDATES/INC_CLIQUE_PROBABILITY_v1/CANDIDATE_PROOF_v1.md",
+        "bytes": 12050,
+        "sha256": "012f7a44d8402201d55f7d22b7b27ceccf04f104313437ffcb8aece16ed1cb06"
+      },
+      {
+        "path": "CANDIDATES/INC_CLIQUE_PROBABILITY_v1/CLAIM_CONTRACT_v1.md",
+        "bytes": 1333,
+        "sha256": "d8e13c0d5316e4ac96a85ee460c2631b77d647aff134787ae35ce29a503cc49f"
+      },
+      {
+        "path": "CANDIDATES/COMPONENT_AVERAGING_v1/CANDIDATE_PROOF_v1.md",
+        "bytes": 4108,
+        "sha256": "0fe57e33a462501f7ddbeb0a91f2f8d7405d05133c1cabe3b8b0fb97b5a3d9bb"
+      },
+      {
+        "path": "CANDIDATES/COMPONENT_AVERAGING_v1/CLAIM_CONTRACT_v1.md",
+        "bytes": 1429,
+        "sha256": "5289efdb4eed18034caebb7b64b253dff59b06107905be06e9bede28095576c8"
+      },
+      {
+        "path": "CANDIDATES/LOCAL_HIGH_CATALOGUE_v2/CANDIDATE_PROOF_v2.md",
+        "bytes": 33959,
+        "sha256": "22d1ae4df759c3b3bb7737e48cda0d9b5638e5b079a53525586a7e2d590194a6"
+      },
+      {
+        "path": "CANDIDATES/LOCAL_HIGH_CATALOGUE_v2/CLAIM_CONTRACT_v2.md",
+        "bytes": 5347,
+        "sha256": "1558f7385cdbc4ad7ffb22f9d45f7aee27b554150805d20664ee9e576095333a"
+      },
+      {
+        "path": "CANDIDATES/NINE_SEED_EXTENSION_v1/CANDIDATE_PROOF_v1.md",
+        "bytes": 14549,
+        "sha256": "0a9dcdf1415d17d8ec2c263279bb16c0d0ecdd98ed8c4539cc7885b6870cafff"
+      },
+      {
+        "path": "CANDIDATES/NINE_SEED_EXTENSION_v1/CLAIM_CONTRACT_v1.md",
+        "bytes": 3415,
+        "sha256": "e9f999fca7449aacb816b2e50bab31769cdb69bec8df3eb631764075c3b9554c"
+      },
+      {
+        "path": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/CANDIDATE_PROOF_v2.md",
+        "bytes": 12426,
+        "sha256": "b156cc8c6f636d5317abab10b192195da3676d290ae6976d8824bd8e6a8dbb84"
+      },
+      {
+        "path": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/CLAIM_CONTRACT_v2.md",
+        "bytes": 8405,
+        "sha256": "204c995ab0846d23a963f394ea5bf810592f2fd1e651944b29f3fd4ad5b6e191"
+      },
+      {
+        "path": "PROOF_WEAK/propositions/P-SLE14-001/CANDIDATE_PROOF_v1.md",
+        "bytes": 12485,
+        "sha256": "b08a81ec5d0c1a13cb853856ab3d65b86457ecef98410d9e183f0e0cdee97402"
+      },
+      {
+        "path": "PROOF_WEAK/propositions/P-SLE14-001/CLAIM_CONTRACT_v1.md",
+        "bytes": 2175,
+        "sha256": "fa89b80d718cf9c0a4401e5c0b031740e8a2838459ecd3a1b13d6d75cb9ee0fd"
+      },
+      {
+        "path": "CANDIDATES/ATTAINMENT_v1/CANDIDATE_PROOF_v1.md",
+        "bytes": 3801,
+        "sha256": "c011e4822d8603b9132b59cb5a584e1c257a2ab3751648daded0545dc724e7df"
+      },
+      {
+        "path": "CANDIDATES/ATTAINMENT_v1/CLAIM_CONTRACT_v1.md",
+        "bytes": 1113,
+        "sha256": "50d253cd7784156dd3dd011574faeedca964a39c52eb341ac753562954ad88a7"
+      },
+      {
+        "path": "CANDIDATES/BALANCED_MATRIX_BOUND_v1/CANDIDATE_PROOF_v1.md",
+        "bytes": 11017,
+        "sha256": "1286f20fb7d0f183080229a88fc30c868534487c40083820dd828f5d73aa3677"
+      },
+      {
+        "path": "CANDIDATES/BALANCED_MATRIX_BOUND_v1/CLAIM_CONTRACT_v1.md",
+        "bytes": 2416,
+        "sha256": "818977f64bd09c722ca4ce90f3f3ff2bbe87cd08d4ff1960d711d012a906cd8a"
+      },
+      {
+        "path": "CANDIDATES/ALL_LOW_CONNECTED_v4/CANDIDATE_PROOF_v4.md",
+        "bytes": 11901,
+        "sha256": "25502d50a68e872745844647bec830ba08ebe950ead0f06830108865d9627a33"
+      },
+      {
+        "path": "CANDIDATES/ALL_LOW_CONNECTED_v4/CLAIM_CONTRACT_v4.md",
+        "bytes": 3645,
+        "sha256": "3eb97fd9d65e898da60d6193bb429edd2b76cdbf548852d98b52b8c0e7923f45"
+      }
+    ]
+  },
+  "premises": [
+    {
+      "premise_id": "INC_SINGLE_DOUBLE_v1",
+      "operative_group": "graph",
+      "proof": {
+        "original_repository_relative_path": "CANDIDATES/INC_SINGLE_DOUBLE_v1/CANDIDATE_PROOF_v1.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/INC_SINGLE_DOUBLE_v1/CANDIDATE_PROOF_v1.md",
+        "bytes": 8474,
+        "sha256": "945e880c50b54dd0282c3fd4ccd495684d4f760c110153528bf1f9befc5a0d0c",
+        "existing_byte_exact_base_copy": null,
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "contract": {
+        "original_repository_relative_path": "CANDIDATES/INC_SINGLE_DOUBLE_v1/CLAIM_CONTRACT_v1.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/INC_SINGLE_DOUBLE_v1/CLAIM_CONTRACT_v1.md",
+        "bytes": 1255,
+        "sha256": "db8b812b82ed0ef3aaa729de83ab932e9cdfae1abb70af40335f32c6d771b178",
+        "existing_byte_exact_base_copy": null,
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "current_status": "promoted",
+      "declared_promoted_dependencies": [],
+      "dependency_declaration_authority": "exact previously authorized proof/contract, plus pinned ledger where expressly stated; source propositions also have previously authorized empty-dependency declarations",
+      "computational_evidence_part_of_proof": null,
+      "status_authority": {
+        "original_ledger_path": "PROVED.md",
+        "snapshot_path": "EVIDENCE/FINAL_READER/PREREQUISITE_STATUS_LEDGER_P0017_v1.md",
+        "revision": "P-0017",
+        "sha256": "c21ebc5761c0c7dc5dac39127f8faa3889df7968ecacf29f59d9da8fa5d699ee",
+        "section_heading": "`INC_SINGLE_DOUBLE_v1`"
+      },
+      "promotion_record_binding": {
+        "repository_relative_path": "AUDITS/INC_SINGLE_DOUBLE_v1/PROMOTION_RECORD_v1.md",
+        "sha256": "69569c8f66198dcd95b97604a65920707d6615eda757481dc77687a8a98b0a92",
+        "digest_provenance": "observed authorized file-byte SHA256; no audit prose read in this hash step",
+        "record_text_read_this_assignment": false,
+        "exact_digest_available": true,
+        "previous_digest_provenance": "observed bytes of the newly authorized promotion record",
+        "bytes": 4981,
+        "byte_copy_authorized_for_final_collection": true
+      },
+      "external_audit": {
+        "has_run_for_exact_version": false,
+        "authority": "pinned PROVED.md P-0017",
+        "record_repository_relative_path": null,
+        "record_sha256": null,
+        "record_not_opened": true
+      },
+      "immutable_mathematical_bodies_modified": false
+    },
+    {
+      "premise_id": "INC_DENSE_SUPPORT_v1",
+      "operative_group": "graph",
+      "proof": {
+        "original_repository_relative_path": "CANDIDATES/INC_DENSE_SUPPORT_v1/CANDIDATE_PROOF_v1.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/INC_DENSE_SUPPORT_v1/CANDIDATE_PROOF_v1.md",
+        "bytes": 17361,
+        "sha256": "4b7f88426b99c7dc0806f2f6f9d9a67185fade10ac2f41891a26509595bc948c",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/CANDIDATES/INC_DENSE_SUPPORT_v1/CANDIDATE_PROOF_v1.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "contract": {
+        "original_repository_relative_path": "CANDIDATES/INC_DENSE_SUPPORT_v1/CLAIM_CONTRACT_v1.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/INC_DENSE_SUPPORT_v1/CLAIM_CONTRACT_v1.md",
+        "bytes": 1420,
+        "sha256": "3aaae8476c988fd4566c7b914bf20392f8d024e5bbbe49bc680996dc40bdea90",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/CANDIDATES/INC_DENSE_SUPPORT_v1/CLAIM_CONTRACT_v1.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "current_status": "promoted",
+      "declared_promoted_dependencies": [],
+      "dependency_declaration_authority": "exact previously authorized proof/contract, plus pinned ledger where expressly stated; source propositions also have previously authorized empty-dependency declarations",
+      "computational_evidence_part_of_proof": null,
+      "status_authority": {
+        "original_ledger_path": "PROVED.md",
+        "snapshot_path": "EVIDENCE/FINAL_READER/PREREQUISITE_STATUS_LEDGER_P0017_v1.md",
+        "revision": "P-0017",
+        "sha256": "c21ebc5761c0c7dc5dac39127f8faa3889df7968ecacf29f59d9da8fa5d699ee",
+        "section_heading": "`INC_DENSE_SUPPORT_v1`"
+      },
+      "promotion_record_binding": {
+        "repository_relative_path": "AUDITS/INC_DENSE_SUPPORT_v1/PROMOTION_RECORD_v1.md",
+        "sha256": "d85329d96ca7c4573e6e21ee0ffde678a54b408b76fb96ae0dc1d5d5a087d52e",
+        "digest_provenance": "observed authorized file-byte SHA256; no audit prose read in this hash step",
+        "record_text_read_this_assignment": false,
+        "exact_digest_available": true,
+        "previous_digest_provenance": "record path only in pinned ledger; record not opened",
+        "bytes": 4135,
+        "byte_copy_authorized_for_final_collection": true
+      },
+      "external_audit": {
+        "has_run_for_exact_version": false,
+        "authority": "pinned PROVED.md P-0017",
+        "record_repository_relative_path": null,
+        "record_sha256": null,
+        "record_not_opened": true
+      },
+      "immutable_mathematical_bodies_modified": false
+    },
+    {
+      "premise_id": "INC_SPARSE_SHORT_CYCLES_v1",
+      "operative_group": "graph",
+      "proof": {
+        "original_repository_relative_path": "CANDIDATES/INC_SPARSE_SHORT_CYCLES_v1/CANDIDATE_PROOF_v1.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/INC_SPARSE_SHORT_CYCLES_v1/CANDIDATE_PROOF_v1.md",
+        "bytes": 9113,
+        "sha256": "2dc592192e409f861e8b710cb9a1efe156912b4a3a2b5632b916703bbd917869",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/CANDIDATES/INC_SPARSE_SHORT_CYCLES_v1/CANDIDATE_PROOF_v1.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "contract": {
+        "original_repository_relative_path": "CANDIDATES/INC_SPARSE_SHORT_CYCLES_v1/CLAIM_CONTRACT_v1.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/INC_SPARSE_SHORT_CYCLES_v1/CLAIM_CONTRACT_v1.md",
+        "bytes": 1393,
+        "sha256": "9a9f85084125db86167d205fbb7dd27941bd531fa7e8c3b618cb8353e5d9bc43",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/CANDIDATES/INC_SPARSE_SHORT_CYCLES_v1/CLAIM_CONTRACT_v1.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "current_status": "promoted",
+      "declared_promoted_dependencies": [],
+      "dependency_declaration_authority": "exact previously authorized proof/contract, plus pinned ledger where expressly stated; source propositions also have previously authorized empty-dependency declarations",
+      "computational_evidence_part_of_proof": null,
+      "status_authority": {
+        "original_ledger_path": "PROVED.md",
+        "snapshot_path": "EVIDENCE/FINAL_READER/PREREQUISITE_STATUS_LEDGER_P0017_v1.md",
+        "revision": "P-0017",
+        "sha256": "c21ebc5761c0c7dc5dac39127f8faa3889df7968ecacf29f59d9da8fa5d699ee",
+        "section_heading": "`INC-SPARSE-SHORT-CYCLES-001` version 1"
+      },
+      "promotion_record_binding": {
+        "repository_relative_path": "AUDITS/INC_SPARSE_SHORT_CYCLES_v1/PROMOTION_RECORD_v1.md",
+        "sha256": "14cf356a840c5c380e89375d0443d325778981698da4b172ad15e61523c720f4",
+        "digest_provenance": "observed authorized file-byte SHA256; no audit prose read in this hash step",
+        "record_text_read_this_assignment": false,
+        "exact_digest_available": true,
+        "previous_digest_provenance": "digest quoted in pinned ledger; record not opened",
+        "bytes": 4015,
+        "byte_copy_authorized_for_final_collection": true
+      },
+      "external_audit": {
+        "has_run_for_exact_version": false,
+        "authority": "pinned PROVED.md P-0017",
+        "record_repository_relative_path": null,
+        "record_sha256": null,
+        "record_not_opened": true
+      },
+      "immutable_mathematical_bodies_modified": false
+    },
+    {
+      "premise_id": "INC_RANK_NINE_TREE_v1",
+      "operative_group": "graph",
+      "proof": {
+        "original_repository_relative_path": "CANDIDATES/INC_RANK_NINE_TREE_v1/CANDIDATE_PROOF_v1.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/INC_RANK_NINE_TREE_v1/CANDIDATE_PROOF_v1.md",
+        "bytes": 11472,
+        "sha256": "10421ea89200c83585e2493cc1718730f865dfec97e0088f2ec6ba57187cf163",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/CANDIDATES/INC_RANK_NINE_TREE_v1/CANDIDATE_PROOF_v1.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "contract": {
+        "original_repository_relative_path": "CANDIDATES/INC_RANK_NINE_TREE_v1/CLAIM_CONTRACT_v1.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/INC_RANK_NINE_TREE_v1/CLAIM_CONTRACT_v1.md",
+        "bytes": 1285,
+        "sha256": "9c636a07afed58f9c7baf6fd785c5d593a4a119f98a4c9452cabc16d6997acbe",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/CANDIDATES/INC_RANK_NINE_TREE_v1/CLAIM_CONTRACT_v1.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "current_status": "promoted",
+      "declared_promoted_dependencies": [],
+      "dependency_declaration_authority": "exact previously authorized proof/contract, plus pinned ledger where expressly stated; source propositions also have previously authorized empty-dependency declarations",
+      "computational_evidence_part_of_proof": null,
+      "status_authority": {
+        "original_ledger_path": "PROVED.md",
+        "snapshot_path": "EVIDENCE/FINAL_READER/PREREQUISITE_STATUS_LEDGER_P0017_v1.md",
+        "revision": "P-0017",
+        "sha256": "c21ebc5761c0c7dc5dac39127f8faa3889df7968ecacf29f59d9da8fa5d699ee",
+        "section_heading": "`INC_RANK_NINE_TREE_v1`"
+      },
+      "promotion_record_binding": {
+        "repository_relative_path": "AUDITS/INC_RANK_NINE_TREE_v1/PROMOTION_RECORD_v1.md",
+        "sha256": "9210e77b460bc4d715bf7e74bb26362863850225e68b5c3441a65829850f6f56",
+        "digest_provenance": "observed authorized file-byte SHA256; no audit prose read in this hash step",
+        "record_text_read_this_assignment": false,
+        "exact_digest_available": true,
+        "previous_digest_provenance": "digest quoted in pinned ledger; record not opened",
+        "bytes": 4026,
+        "byte_copy_authorized_for_final_collection": true
+      },
+      "external_audit": {
+        "has_run_for_exact_version": false,
+        "authority": "pinned PROVED.md P-0017",
+        "record_repository_relative_path": null,
+        "record_sha256": null,
+        "record_not_opened": true
+      },
+      "immutable_mathematical_bodies_modified": false
+    },
+    {
+      "premise_id": "INC_CLIQUE_BOUND_v1",
+      "operative_group": "graph",
+      "proof": {
+        "original_repository_relative_path": "CANDIDATES/INC_CLIQUE_BOUND_v1/CANDIDATE_PROOF_v1.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/INC_CLIQUE_BOUND_v1/CANDIDATE_PROOF_v1.md",
+        "bytes": 10113,
+        "sha256": "443547080c7a59ad6e9e827b7dcbd5d0ff3db6e80e373e338e8aaaffbc7b35e4",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/CANDIDATES/INC_CLIQUE_BOUND_v1/CANDIDATE_PROOF_v1.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "contract": {
+        "original_repository_relative_path": "CANDIDATES/INC_CLIQUE_BOUND_v1/CLAIM_CONTRACT_v1.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/INC_CLIQUE_BOUND_v1/CLAIM_CONTRACT_v1.md",
+        "bytes": 857,
+        "sha256": "44b4606f6b77bf33ffcdcff8d94e8d7938d95651386173a2b262ab18c350484a",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/CANDIDATES/INC_CLIQUE_BOUND_v1/CLAIM_CONTRACT_v1.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "current_status": "promoted",
+      "declared_promoted_dependencies": [],
+      "dependency_declaration_authority": "exact previously authorized proof/contract, plus pinned ledger where expressly stated; source propositions also have previously authorized empty-dependency declarations",
+      "computational_evidence_part_of_proof": null,
+      "status_authority": {
+        "original_ledger_path": "PROVED.md",
+        "snapshot_path": "EVIDENCE/FINAL_READER/PREREQUISITE_STATUS_LEDGER_P0017_v1.md",
+        "revision": "P-0017",
+        "sha256": "c21ebc5761c0c7dc5dac39127f8faa3889df7968ecacf29f59d9da8fa5d699ee",
+        "section_heading": "`INC_CLIQUE_BOUND_v1`"
+      },
+      "promotion_record_binding": {
+        "repository_relative_path": "AUDITS/INC_CLIQUE_BOUND_v1/PROMOTION_RECORD_v1.md",
+        "sha256": "2210e8b7487395e82f8719a1b4edbf80fc1f80c10199e6c14ae33157e599abe8",
+        "digest_provenance": "observed authorized file-byte SHA256; no audit prose read in this hash step",
+        "record_text_read_this_assignment": false,
+        "exact_digest_available": true,
+        "previous_digest_provenance": "record path only in pinned ledger; record not opened",
+        "bytes": 3783,
+        "byte_copy_authorized_for_final_collection": true
+      },
+      "external_audit": {
+        "has_run_for_exact_version": false,
+        "authority": "pinned PROVED.md P-0017",
+        "record_repository_relative_path": null,
+        "record_sha256": null,
+        "record_not_opened": true
+      },
+      "immutable_mathematical_bodies_modified": false
+    },
+    {
+      "premise_id": "INC_CLIQUE_PROBABILITY_v1",
+      "operative_group": "graph",
+      "proof": {
+        "original_repository_relative_path": "CANDIDATES/INC_CLIQUE_PROBABILITY_v1/CANDIDATE_PROOF_v1.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/INC_CLIQUE_PROBABILITY_v1/CANDIDATE_PROOF_v1.md",
+        "bytes": 12050,
+        "sha256": "012f7a44d8402201d55f7d22b7b27ceccf04f104313437ffcb8aece16ed1cb06",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/CANDIDATES/INC_CLIQUE_PROBABILITY_v1/CANDIDATE_PROOF_v1.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "contract": {
+        "original_repository_relative_path": "CANDIDATES/INC_CLIQUE_PROBABILITY_v1/CLAIM_CONTRACT_v1.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/INC_CLIQUE_PROBABILITY_v1/CLAIM_CONTRACT_v1.md",
+        "bytes": 1333,
+        "sha256": "d8e13c0d5316e4ac96a85ee460c2631b77d647aff134787ae35ce29a503cc49f",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/CANDIDATES/INC_CLIQUE_PROBABILITY_v1/CLAIM_CONTRACT_v1.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "current_status": "promoted",
+      "declared_promoted_dependencies": [],
+      "dependency_declaration_authority": "exact previously authorized proof/contract, plus pinned ledger where expressly stated; source propositions also have previously authorized empty-dependency declarations",
+      "computational_evidence_part_of_proof": null,
+      "status_authority": {
+        "original_ledger_path": "PROVED.md",
+        "snapshot_path": "EVIDENCE/FINAL_READER/PREREQUISITE_STATUS_LEDGER_P0017_v1.md",
+        "revision": "P-0017",
+        "sha256": "c21ebc5761c0c7dc5dac39127f8faa3889df7968ecacf29f59d9da8fa5d699ee",
+        "section_heading": "`INC_CLIQUE_PROBABILITY_v1`"
+      },
+      "promotion_record_binding": {
+        "repository_relative_path": "AUDITS/INC_CLIQUE_PROBABILITY_v1/PROMOTION_RECORD_v1.md",
+        "sha256": "37cd969df16d4d78849f645ebdfe5bb99aeb24aadd22b13c6b4a42476bc89fea",
+        "digest_provenance": "observed authorized file-byte SHA256; no audit prose read in this hash step",
+        "record_text_read_this_assignment": false,
+        "exact_digest_available": true,
+        "previous_digest_provenance": "prior root-supplied digest preserved in exact base guide; record not opened",
+        "bytes": 4341,
+        "byte_copy_authorized_for_final_collection": true
+      },
+      "external_audit": {
+        "has_run_for_exact_version": false,
+        "authority": "pinned PROVED.md P-0017",
+        "record_repository_relative_path": null,
+        "record_sha256": null,
+        "record_not_opened": true
+      },
+      "immutable_mathematical_bodies_modified": false
+    },
+    {
+      "premise_id": "COMPONENT_AVERAGING_v1",
+      "operative_group": "other",
+      "proof": {
+        "original_repository_relative_path": "CANDIDATES/COMPONENT_AVERAGING_v1/CANDIDATE_PROOF_v1.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/COMPONENT_AVERAGING_v1/CANDIDATE_PROOF_v1.md",
+        "bytes": 4108,
+        "sha256": "0fe57e33a462501f7ddbeb0a91f2f8d7405d05133c1cabe3b8b0fb97b5a3d9bb",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/CANDIDATES/COMPONENT_AVERAGING_v1/CANDIDATE_PROOF_v1.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "contract": {
+        "original_repository_relative_path": "CANDIDATES/COMPONENT_AVERAGING_v1/CLAIM_CONTRACT_v1.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/COMPONENT_AVERAGING_v1/CLAIM_CONTRACT_v1.md",
+        "bytes": 1429,
+        "sha256": "5289efdb4eed18034caebb7b64b253dff59b06107905be06e9bede28095576c8",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/CANDIDATES/COMPONENT_AVERAGING_v1/CLAIM_CONTRACT_v1.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "current_status": "independently audited",
+      "declared_promoted_dependencies": [],
+      "dependency_declaration_authority": "exact previously authorized proof/contract, plus pinned ledger where expressly stated; source propositions also have previously authorized empty-dependency declarations",
+      "computational_evidence_part_of_proof": null,
+      "status_authority": {
+        "original_ledger_path": "PROVED.md",
+        "snapshot_path": "EVIDENCE/FINAL_READER/PREREQUISITE_STATUS_LEDGER_P0017_v1.md",
+        "revision": "P-0017",
+        "sha256": "c21ebc5761c0c7dc5dac39127f8faa3889df7968ecacf29f59d9da8fa5d699ee",
+        "section_heading": "COMPONENT-AVERAGING-001 v1"
+      },
+      "promotion_record_binding": {
+        "repository_relative_path": "AUDITS/COMPONENT_AVERAGING_v1/PROMOTION_RECORD_v2.md",
+        "sha256": "7225838080eeef3c0cd3be5d549e321bc4dbf10882372f2aa2db4b6abcfe5ee3",
+        "digest_provenance": "observed authorized file-byte SHA256; no audit prose read in this hash step",
+        "record_text_read_this_assignment": false,
+        "exact_digest_available": true,
+        "previous_digest_provenance": "ledger names v2 as corrected immutable binding; record not opened",
+        "bytes": 881,
+        "byte_copy_authorized_for_final_collection": true
+      },
+      "external_audit": {
+        "has_run_for_exact_version": true,
+        "authority": "pinned PROVED.md P-0017",
+        "record_repository_relative_path": "AUDITS/EXTERNAL_HUMAN_P0004_v1.md",
+        "record_sha256": "5b8de936071b3675275c4adf0c03715b097d6a7b11bd478ed091148bc2a74c87",
+        "record_not_opened": true,
+        "record_bytes": 2100,
+        "digest_provenance": "observed authorized file-byte SHA256; attestation prose not read",
+        "byte_copy_authorized_for_final_collection": true
+      },
+      "immutable_mathematical_bodies_modified": false
+    },
+    {
+      "premise_id": "LOCAL_HIGH_CATALOGUE_v2",
+      "operative_group": "other",
+      "proof": {
+        "original_repository_relative_path": "CANDIDATES/LOCAL_HIGH_CATALOGUE_v2/CANDIDATE_PROOF_v2.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/LOCAL_HIGH_CATALOGUE_v2/CANDIDATE_PROOF_v2.md",
+        "bytes": 33959,
+        "sha256": "22d1ae4df759c3b3bb7737e48cda0d9b5638e5b079a53525586a7e2d590194a6",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/CANDIDATES/LOCAL_HIGH_CATALOGUE_v2/CANDIDATE_PROOF_v2.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "contract": {
+        "original_repository_relative_path": "CANDIDATES/LOCAL_HIGH_CATALOGUE_v2/CLAIM_CONTRACT_v2.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/LOCAL_HIGH_CATALOGUE_v2/CLAIM_CONTRACT_v2.md",
+        "bytes": 5347,
+        "sha256": "1558f7385cdbc4ad7ffb22f9d45f7aee27b554150805d20664ee9e576095333a",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/CANDIDATES/LOCAL_HIGH_CATALOGUE_v2/CLAIM_CONTRACT_v2.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "current_status": "promoted",
+      "declared_promoted_dependencies": [],
+      "dependency_declaration_authority": "exact previously authorized proof/contract, plus pinned ledger where expressly stated; source propositions also have previously authorized empty-dependency declarations",
+      "computational_evidence_part_of_proof": {
+        "kind": "complete computational proof evidence",
+        "repository_relative_root": "EVIDENCE/LOCAL_STRUCTURE",
+        "exact_bindings_manifest": "EVIDENCE/FINAL_READER/BASE_v1/ORIGINAL_SOURCE_MANIFEST_v1.sha256"
+      },
+      "status_authority": {
+        "original_ledger_path": "PROVED.md",
+        "snapshot_path": "EVIDENCE/FINAL_READER/PREREQUISITE_STATUS_LEDGER_P0017_v1.md",
+        "revision": "P-0017",
+        "sha256": "c21ebc5761c0c7dc5dac39127f8faa3889df7968ecacf29f59d9da8fa5d699ee",
+        "section_heading": "`LOCAL_HIGH_CATALOGUE_v2`"
+      },
+      "promotion_record_binding": {
+        "repository_relative_path": "AUDITS/LOCAL_HIGH_CATALOGUE_v2/PROMOTION_RECORD_v1.md",
+        "sha256": "f9d6672e720cc198037904fd1e17ecc7787816524af16382c6ecfc7a83262bf4",
+        "digest_provenance": "observed authorized file-byte SHA256; no audit prose read in this hash step",
+        "record_text_read_this_assignment": false,
+        "exact_digest_available": true,
+        "previous_digest_provenance": "record path only in pinned ledger; record not opened",
+        "bytes": 1342,
+        "byte_copy_authorized_for_final_collection": true
+      },
+      "external_audit": {
+        "has_run_for_exact_version": false,
+        "authority": "pinned PROVED.md P-0017",
+        "record_repository_relative_path": null,
+        "record_sha256": null,
+        "record_not_opened": true
+      },
+      "immutable_mathematical_bodies_modified": false
+    },
+    {
+      "premise_id": "NINE_SEED_EXTENSION_v1",
+      "operative_group": "other",
+      "proof": {
+        "original_repository_relative_path": "CANDIDATES/NINE_SEED_EXTENSION_v1/CANDIDATE_PROOF_v1.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/NINE_SEED_EXTENSION_v1/CANDIDATE_PROOF_v1.md",
+        "bytes": 14549,
+        "sha256": "0a9dcdf1415d17d8ec2c263279bb16c0d0ecdd98ed8c4539cc7885b6870cafff",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/CANDIDATES/NINE_SEED_EXTENSION_v1/CANDIDATE_PROOF_v1.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "contract": {
+        "original_repository_relative_path": "CANDIDATES/NINE_SEED_EXTENSION_v1/CLAIM_CONTRACT_v1.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/NINE_SEED_EXTENSION_v1/CLAIM_CONTRACT_v1.md",
+        "bytes": 3415,
+        "sha256": "e9f999fca7449aacb816b2e50bab31769cdb69bec8df3eb631764075c3b9554c",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/CANDIDATES/NINE_SEED_EXTENSION_v1/CLAIM_CONTRACT_v1.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "current_status": "promoted",
+      "declared_promoted_dependencies": [],
+      "dependency_declaration_authority": "exact previously authorized proof/contract, plus pinned ledger where expressly stated; source propositions also have previously authorized empty-dependency declarations",
+      "computational_evidence_part_of_proof": {
+        "kind": "complete computational proof evidence",
+        "source": "EVIDENCE/PREFIX_EXTENSION/W3_nine_seed_extension_v1.cpp",
+        "runner": "EVIDENCE/PREFIX_EXTENSION/W3_nine_seed_runner_v1.py",
+        "full_run_directory": "EVIDENCE/PREFIX_EXTENSION/W3_nine_seed_full_v1",
+        "exact_bindings_manifest": "EVIDENCE/FINAL_READER/BASE_v1/ORIGINAL_SOURCE_MANIFEST_v1.sha256"
+      },
+      "status_authority": {
+        "original_ledger_path": "PROVED.md",
+        "snapshot_path": "EVIDENCE/FINAL_READER/PREREQUISITE_STATUS_LEDGER_P0017_v1.md",
+        "revision": "P-0017",
+        "sha256": "c21ebc5761c0c7dc5dac39127f8faa3889df7968ecacf29f59d9da8fa5d699ee",
+        "section_heading": "`NINE-SEED-EXTENSION-001` v1"
+      },
+      "promotion_record_binding": {
+        "repository_relative_path": "AUDITS/NINE_SEED_EXTENSION_v1/PROMOTION_RECORD_v2.md",
+        "sha256": "1706b0535553e7e57bcb11139ae8f9b2cef5964513e84bd026a2bed218e14746",
+        "digest_provenance": "observed authorized file-byte SHA256; no audit prose read in this hash step",
+        "record_text_read_this_assignment": false,
+        "exact_digest_available": true,
+        "previous_digest_provenance": "digest quoted in pinned ledger for corrected binding; record not opened",
+        "bytes": 4272,
+        "byte_copy_authorized_for_final_collection": true
+      },
+      "external_audit": {
+        "has_run_for_exact_version": false,
+        "authority": "pinned PROVED.md P-0017",
+        "record_repository_relative_path": null,
+        "record_sha256": null,
+        "record_not_opened": true
+      },
+      "immutable_mathematical_bodies_modified": false
+    },
+    {
+      "premise_id": "P_SELECTED_ONE_001_v2",
+      "operative_group": "other",
+      "proof": {
+        "original_repository_relative_path": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/CANDIDATE_PROOF_v2.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/PROOF_WEAK/propositions/P-SELECTED-ONE-001/CANDIDATE_PROOF_v2.md",
+        "bytes": 12426,
+        "sha256": "b156cc8c6f636d5317abab10b192195da3676d290ae6976d8824bd8e6a8dbb84",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/CANDIDATE_PROOF_v2.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "contract": {
+        "original_repository_relative_path": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/CLAIM_CONTRACT_v2.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/PROOF_WEAK/propositions/P-SELECTED-ONE-001/CLAIM_CONTRACT_v2.md",
+        "bytes": 8405,
+        "sha256": "204c995ab0846d23a963f394ea5bf810592f2fd1e651944b29f3fd4ad5b6e191",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/CLAIM_CONTRACT_v2.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "current_status": "independently audited",
+      "declared_promoted_dependencies": [],
+      "dependency_declaration_authority": "exact previously authorized proof/contract, plus pinned ledger where expressly stated; source propositions also have previously authorized empty-dependency declarations",
+      "computational_evidence_part_of_proof": {
+        "kind": "complete unchanged selected-plane package",
+        "repository_relative_root": "PROOF_WEAK/propositions/P-SELECTED-ONE-001",
+        "archive": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+        "member_manifest": "PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_CONTENTS_v2.sha256",
+        "exact_bindings_manifest": "EVIDENCE/FINAL_READER/BASE_v1/ORIGINAL_SOURCE_MANIFEST_v1.sha256"
+      },
+      "status_authority": {
+        "original_ledger_path": "PROVED.md",
+        "snapshot_path": "EVIDENCE/FINAL_READER/PREREQUISITE_STATUS_LEDGER_P0017_v1.md",
+        "revision": "P-0017",
+        "sha256": "c21ebc5761c0c7dc5dac39127f8faa3889df7968ecacf29f59d9da8fa5d699ee",
+        "section_heading": "Admitted supplied-source dependencies",
+        "source_bullet_id": "SRC-SELECTED"
+      },
+      "promotion_record_binding": {
+        "repository_relative_path": "PROOF_WEAK/PROMOTION_RECORDS.md",
+        "sha256": "b5b1c28ee61f1f093531c28d3ff850bbfa6743452f3d164158ee0e88c811696a",
+        "digest_provenance": "observed authorized file-byte SHA256; no audit prose read in this hash step",
+        "record_text_read_this_assignment": false,
+        "exact_digest_available": true,
+        "previous_digest_provenance": "source promotion collection reference only; not opened",
+        "bytes": 3027,
+        "byte_copy_authorized_for_final_collection": true
+      },
+      "external_audit": {
+        "has_run_for_exact_version": true,
+        "authority": "pinned PROVED.md P-0017",
+        "record_repository_relative_path": "AUDITS/EXTERNAL_HUMAN_P0004_v1.md",
+        "record_sha256": "5b8de936071b3675275c4adf0c03715b097d6a7b11bd478ed091148bc2a74c87",
+        "record_not_opened": true,
+        "record_bytes": 2100,
+        "digest_provenance": "observed authorized file-byte SHA256; attestation prose not read",
+        "byte_copy_authorized_for_final_collection": true
+      },
+      "immutable_mathematical_bodies_modified": false
+    },
+    {
+      "premise_id": "P_SLE14_001_v1",
+      "operative_group": "other",
+      "proof": {
+        "original_repository_relative_path": "PROOF_WEAK/propositions/P-SLE14-001/CANDIDATE_PROOF_v1.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/PROOF_WEAK/propositions/P-SLE14-001/CANDIDATE_PROOF_v1.md",
+        "bytes": 12485,
+        "sha256": "b08a81ec5d0c1a13cb853856ab3d65b86457ecef98410d9e183f0e0cdee97402",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/PROOF_WEAK/propositions/P-SLE14-001/CANDIDATE_PROOF_v1.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "contract": {
+        "original_repository_relative_path": "PROOF_WEAK/propositions/P-SLE14-001/CLAIM_CONTRACT_v1.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/PROOF_WEAK/propositions/P-SLE14-001/CLAIM_CONTRACT_v1.md",
+        "bytes": 2175,
+        "sha256": "fa89b80d718cf9c0a4401e5c0b031740e8a2838459ecd3a1b13d6d75cb9ee0fd",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/PROOF_WEAK/propositions/P-SLE14-001/CLAIM_CONTRACT_v1.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "current_status": "independently audited",
+      "declared_promoted_dependencies": [],
+      "dependency_declaration_authority": "exact previously authorized proof/contract, plus pinned ledger where expressly stated; source propositions also have previously authorized empty-dependency declarations",
+      "computational_evidence_part_of_proof": {
+        "kind": "authoritative candidate C++ evidence surface",
+        "repository_relative_root": "PROOF_WEAK/propositions/P-SLE14-001/evidence",
+        "required_erratum": "PROOF_WEAK/propositions/P-SLE14-001/ERRATA_AND_PATH_MAP.md",
+        "alternate_reconstruction_selected": false,
+        "exact_bindings_manifest": "EVIDENCE/FINAL_READER/BASE_v1/ORIGINAL_SOURCE_MANIFEST_v1.sha256"
+      },
+      "status_authority": {
+        "original_ledger_path": "PROVED.md",
+        "snapshot_path": "EVIDENCE/FINAL_READER/PREREQUISITE_STATUS_LEDGER_P0017_v1.md",
+        "revision": "P-0017",
+        "sha256": "c21ebc5761c0c7dc5dac39127f8faa3889df7968ecacf29f59d9da8fa5d699ee",
+        "section_heading": "Admitted supplied-source dependencies",
+        "source_bullet_id": "SRC-SLE14"
+      },
+      "promotion_record_binding": {
+        "repository_relative_path": "PROOF_WEAK/PROMOTION_RECORDS.md",
+        "sha256": "b5b1c28ee61f1f093531c28d3ff850bbfa6743452f3d164158ee0e88c811696a",
+        "digest_provenance": "observed authorized file-byte SHA256; no audit prose read in this hash step",
+        "record_text_read_this_assignment": false,
+        "exact_digest_available": true,
+        "previous_digest_provenance": "source promotion collection reference only; not opened",
+        "bytes": 3027,
+        "byte_copy_authorized_for_final_collection": true
+      },
+      "external_audit": {
+        "has_run_for_exact_version": true,
+        "authority": "pinned PROVED.md P-0017",
+        "record_repository_relative_path": "AUDITS/EXTERNAL_HUMAN_P0004_v1.md",
+        "record_sha256": "5b8de936071b3675275c4adf0c03715b097d6a7b11bd478ed091148bc2a74c87",
+        "record_not_opened": true,
+        "record_bytes": 2100,
+        "digest_provenance": "observed authorized file-byte SHA256; attestation prose not read",
+        "byte_copy_authorized_for_final_collection": true
+      },
+      "immutable_mathematical_bodies_modified": false
+    },
+    {
+      "premise_id": "ATTAINMENT_v1",
+      "operative_group": "other",
+      "proof": {
+        "original_repository_relative_path": "CANDIDATES/ATTAINMENT_v1/CANDIDATE_PROOF_v1.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/ATTAINMENT_v1/CANDIDATE_PROOF_v1.md",
+        "bytes": 3801,
+        "sha256": "c011e4822d8603b9132b59cb5a584e1c257a2ab3751648daded0545dc724e7df",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/CANDIDATES/ATTAINMENT_v1/CANDIDATE_PROOF_v1.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "contract": {
+        "original_repository_relative_path": "CANDIDATES/ATTAINMENT_v1/CLAIM_CONTRACT_v1.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/ATTAINMENT_v1/CLAIM_CONTRACT_v1.md",
+        "bytes": 1113,
+        "sha256": "50d253cd7784156dd3dd011574faeedca964a39c52eb341ac753562954ad88a7",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/CANDIDATES/ATTAINMENT_v1/CLAIM_CONTRACT_v1.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "current_status": "independently audited",
+      "declared_promoted_dependencies": [],
+      "dependency_declaration_authority": "exact previously authorized proof/contract, plus pinned ledger where expressly stated; source propositions also have previously authorized empty-dependency declarations",
+      "computational_evidence_part_of_proof": null,
+      "status_authority": {
+        "original_ledger_path": "PROVED.md",
+        "snapshot_path": "EVIDENCE/FINAL_READER/PREREQUISITE_STATUS_LEDGER_P0017_v1.md",
+        "revision": "P-0017",
+        "sha256": "c21ebc5761c0c7dc5dac39127f8faa3889df7968ecacf29f59d9da8fa5d699ee",
+        "section_heading": "ATTAINMENT-001 v1"
+      },
+      "promotion_record_binding": {
+        "repository_relative_path": "AUDITS/ATTAINMENT_v1/PROMOTION_RECORD_v1.md",
+        "sha256": "0090f2778f6c4cc204c1c613f75cd3830157ecbf454eed2a271411de4399b575",
+        "digest_provenance": "observed authorized file-byte SHA256; no audit prose read in this hash step",
+        "record_text_read_this_assignment": false,
+        "exact_digest_available": true,
+        "previous_digest_provenance": "record path only in pinned ledger; record not opened",
+        "bytes": 2827,
+        "byte_copy_authorized_for_final_collection": true
+      },
+      "external_audit": {
+        "has_run_for_exact_version": true,
+        "authority": "pinned PROVED.md P-0017",
+        "record_repository_relative_path": "AUDITS/EXTERNAL_HUMAN_P0004_v1.md",
+        "record_sha256": "5b8de936071b3675275c4adf0c03715b097d6a7b11bd478ed091148bc2a74c87",
+        "record_not_opened": true,
+        "record_bytes": 2100,
+        "digest_provenance": "observed authorized file-byte SHA256; attestation prose not read",
+        "byte_copy_authorized_for_final_collection": true
+      },
+      "immutable_mathematical_bodies_modified": false
+    },
+    {
+      "premise_id": "BALANCED_MATRIX_BOUND_v1",
+      "operative_group": "other",
+      "proof": {
+        "original_repository_relative_path": "CANDIDATES/BALANCED_MATRIX_BOUND_v1/CANDIDATE_PROOF_v1.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/BALANCED_MATRIX_BOUND_v1/CANDIDATE_PROOF_v1.md",
+        "bytes": 11017,
+        "sha256": "1286f20fb7d0f183080229a88fc30c868534487c40083820dd828f5d73aa3677",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/CANDIDATES/BALANCED_MATRIX_BOUND_v1/CANDIDATE_PROOF_v1.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "contract": {
+        "original_repository_relative_path": "CANDIDATES/BALANCED_MATRIX_BOUND_v1/CLAIM_CONTRACT_v1.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/BALANCED_MATRIX_BOUND_v1/CLAIM_CONTRACT_v1.md",
+        "bytes": 2416,
+        "sha256": "818977f64bd09c722ca4ce90f3f3ff2bbe87cd08d4ff1960d711d012a906cd8a",
+        "existing_byte_exact_base_copy": "EVIDENCE/FINAL_READER/BASE_v1/CANDIDATES/BALANCED_MATRIX_BOUND_v1/CLAIM_CONTRACT_v1.md",
+        "access_this_assignment": "metadata and digest only; unchanged from packet v1"
+      },
+      "current_status": "promoted",
+      "declared_promoted_dependencies": [],
+      "dependency_declaration_authority": "exact previously authorized proof/contract, plus pinned ledger where expressly stated; source propositions also have previously authorized empty-dependency declarations",
+      "computational_evidence_part_of_proof": null,
+      "status_authority": {
+        "original_ledger_path": "PROVED.md",
+        "snapshot_path": "EVIDENCE/FINAL_READER/PREREQUISITE_STATUS_LEDGER_P0017_v1.md",
+        "revision": "P-0017",
+        "sha256": "c21ebc5761c0c7dc5dac39127f8faa3889df7968ecacf29f59d9da8fa5d699ee",
+        "section_heading": "`BALANCED_MATRIX_BOUND_v1`"
+      },
+      "promotion_record_binding": {
+        "repository_relative_path": "AUDITS/BALANCED_MATRIX_BOUND_v1/PROMOTION_RECORD_v1.md",
+        "sha256": "cdcfd2c0eb600ef3a6a5e70abc2ceeff88a1c1433c1bf6ecf702fdfe7d161535",
+        "digest_provenance": "observed authorized file-byte SHA256; no audit prose read in this hash step",
+        "record_text_read_this_assignment": false,
+        "exact_digest_available": true,
+        "previous_digest_provenance": "digest quoted in pinned ledger; record not opened",
+        "bytes": 4065,
+        "byte_copy_authorized_for_final_collection": true
+      },
+      "external_audit": {
+        "has_run_for_exact_version": false,
+        "authority": "pinned PROVED.md P-0017",
+        "record_repository_relative_path": null,
+        "record_sha256": null,
+        "record_not_opened": true
+      },
+      "immutable_mathematical_bodies_modified": false
+    },
+    {
+      "premise_id": "ALL_LOW_CONNECTED_v4",
+      "operative_group": "score_assembly",
+      "proof": {
+        "original_repository_relative_path": "CANDIDATES/ALL_LOW_CONNECTED_v4/CANDIDATE_PROOF_v4.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/ALL_LOW_CONNECTED_v4/CANDIDATE_PROOF_v4.md",
+        "bytes": 11901,
+        "sha256": "25502d50a68e872745844647bec830ba08ebe950ead0f06830108865d9627a33",
+        "existing_byte_exact_base_copy": null,
+        "access_this_assignment": "full authorized text and byte digest",
+        "byte_copy_authorized_for_final_collection": true
+      },
+      "contract": {
+        "original_repository_relative_path": "CANDIDATES/ALL_LOW_CONNECTED_v4/CLAIM_CONTRACT_v4.md",
+        "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/ALL_LOW_CONNECTED_v4/CLAIM_CONTRACT_v4.md",
+        "bytes": 3645,
+        "sha256": "3eb97fd9d65e898da60d6193bb429edd2b76cdbf548852d98b52b8c0e7923f45",
+        "existing_byte_exact_base_copy": null,
+        "access_this_assignment": "full authorized text and byte digest",
+        "byte_copy_authorized_for_final_collection": true
+      },
+      "current_status": "promoted",
+      "declared_promoted_dependencies": [
+        {
+          "local_name": "D1",
+          "premise_id": "INC_SINGLE_DOUBLE_v1",
+          "required_status": "promoted",
+          "source_contract_path": "CANDIDATES/INC_SINGLE_DOUBLE_v1/CLAIM_CONTRACT_v1.md",
+          "source_contract_bytes": 1255,
+          "source_contract_sha256": "db8b812b82ed0ef3aaa729de83ab932e9cdfae1abb70af40335f32c6d771b178",
+          "source_proof_path": "CANDIDATES/INC_SINGLE_DOUBLE_v1/CANDIDATE_PROOF_v1.md",
+          "source_proof_sha256": "945e880c50b54dd0282c3fd4ccd495684d4f760c110153528bf1f9befc5a0d0c",
+          "promotion_record_path": "AUDITS/INC_SINGLE_DOUBLE_v1/PROMOTION_RECORD_v1.md",
+          "promotion_record_sha256": "69569c8f66198dcd95b97604a65920707d6615eda757481dc77687a8a98b0a92"
+        },
+        {
+          "local_name": "D2",
+          "premise_id": "INC_CLIQUE_BOUND_v1",
+          "required_status": "promoted",
+          "source_contract_path": "CANDIDATES/INC_CLIQUE_BOUND_v1/CLAIM_CONTRACT_v1.md",
+          "source_contract_bytes": 857,
+          "source_contract_sha256": "44b4606f6b77bf33ffcdcff8d94e8d7938d95651386173a2b262ab18c350484a",
+          "source_proof_path": "CANDIDATES/INC_CLIQUE_BOUND_v1/CANDIDATE_PROOF_v1.md",
+          "source_proof_sha256": "443547080c7a59ad6e9e827b7dcbd5d0ff3db6e80e373e338e8aaaffbc7b35e4",
+          "promotion_record_path": "AUDITS/INC_CLIQUE_BOUND_v1/PROMOTION_RECORD_v1.md",
+          "promotion_record_sha256": "2210e8b7487395e82f8719a1b4edbf80fc1f80c10199e6c14ae33157e599abe8"
+        },
+        {
+          "local_name": "D3",
+          "premise_id": "INC_RANK_NINE_TREE_v1",
+          "required_status": "promoted",
+          "source_contract_path": "CANDIDATES/INC_RANK_NINE_TREE_v1/CLAIM_CONTRACT_v1.md",
+          "source_contract_bytes": 1285,
+          "source_contract_sha256": "9c636a07afed58f9c7baf6fd785c5d593a4a119f98a4c9452cabc16d6997acbe",
+          "source_proof_path": "CANDIDATES/INC_RANK_NINE_TREE_v1/CANDIDATE_PROOF_v1.md",
+          "source_proof_sha256": "10421ea89200c83585e2493cc1718730f865dfec97e0088f2ec6ba57187cf163",
+          "promotion_record_path": "AUDITS/INC_RANK_NINE_TREE_v1/PROMOTION_RECORD_v1.md",
+          "promotion_record_sha256": "9210e77b460bc4d715bf7e74bb26362863850225e68b5c3441a65829850f6f56"
+        },
+        {
+          "local_name": "D4",
+          "premise_id": "INC_SPARSE_SHORT_CYCLES_v1",
+          "required_status": "promoted",
+          "source_contract_path": "CANDIDATES/INC_SPARSE_SHORT_CYCLES_v1/CLAIM_CONTRACT_v1.md",
+          "source_contract_bytes": 1393,
+          "source_contract_sha256": "9a9f85084125db86167d205fbb7dd27941bd531fa7e8c3b618cb8353e5d9bc43",
+          "source_proof_path": "CANDIDATES/INC_SPARSE_SHORT_CYCLES_v1/CANDIDATE_PROOF_v1.md",
+          "source_proof_sha256": "2dc592192e409f861e8b710cb9a1efe156912b4a3a2b5632b916703bbd917869",
+          "promotion_record_path": "AUDITS/INC_SPARSE_SHORT_CYCLES_v1/PROMOTION_RECORD_v1.md",
+          "promotion_record_sha256": "14cf356a840c5c380e89375d0443d325778981698da4b172ad15e61523c720f4"
+        },
+        {
+          "local_name": "D5",
+          "premise_id": "INC_DENSE_SUPPORT_v1",
+          "required_status": "promoted",
+          "source_contract_path": "CANDIDATES/INC_DENSE_SUPPORT_v1/CLAIM_CONTRACT_v1.md",
+          "source_contract_bytes": 1420,
+          "source_contract_sha256": "3aaae8476c988fd4566c7b914bf20392f8d024e5bbbe49bc680996dc40bdea90",
+          "source_proof_path": "CANDIDATES/INC_DENSE_SUPPORT_v1/CANDIDATE_PROOF_v1.md",
+          "source_proof_sha256": "4b7f88426b99c7dc0806f2f6f9d9a67185fade10ac2f41891a26509595bc948c",
+          "promotion_record_path": "AUDITS/INC_DENSE_SUPPORT_v1/PROMOTION_RECORD_v1.md",
+          "promotion_record_sha256": "d85329d96ca7c4573e6e21ee0ffde678a54b408b76fb96ae0dc1d5d5a087d52e"
+        },
+        {
+          "local_name": "D6",
+          "premise_id": "INC_CLIQUE_PROBABILITY_v1",
+          "required_status": "promoted",
+          "source_contract_path": "CANDIDATES/INC_CLIQUE_PROBABILITY_v1/CLAIM_CONTRACT_v1.md",
+          "source_contract_bytes": 1333,
+          "source_contract_sha256": "d8e13c0d5316e4ac96a85ee460c2631b77d647aff134787ae35ce29a503cc49f",
+          "source_proof_path": "CANDIDATES/INC_CLIQUE_PROBABILITY_v1/CANDIDATE_PROOF_v1.md",
+          "source_proof_sha256": "012f7a44d8402201d55f7d22b7b27ceccf04f104313437ffcb8aece16ed1cb06",
+          "promotion_record_path": "AUDITS/INC_CLIQUE_PROBABILITY_v1/PROMOTION_RECORD_v1.md",
+          "promotion_record_sha256": "37cd969df16d4d78849f645ebdfe5bb99aeb24aadd22b13c6b4a42476bc89fea"
+        }
+      ],
+      "dependency_declaration_authority": {
+        "exact_contract": "CANDIDATES/ALL_LOW_CONNECTED_v4/CLAIM_CONTRACT_v4.md",
+        "contract_sha256": "3eb97fd9d65e898da60d6193bb429edd2b76cdbf548852d98b52b8c0e7923f45",
+        "complete_dependency_statement_bundle": {
+          "original_repository_relative_path": "CANDIDATES/ALL_LOW_CONNECTED_v4/PROMOTED_DEPENDENCIES_v4.md",
+          "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/ALL_LOW_CONNECTED_v4/PROMOTED_DEPENDENCIES_v4.md",
+          "bytes": 8444,
+          "sha256": "c283ecfcadc02b1543f58fcf9a4f5ab5d5cfe8c3b8f15ce186cc5b506249810a",
+          "existing_byte_exact_base_copy": null,
+          "access_this_assignment": "full authorized text and byte digest",
+          "byte_copy_authorized_for_final_collection": true
+        },
+        "no_other_external_mathematical_dependencies_declared": true
+      },
+      "computational_evidence_part_of_proof": null,
+      "status_authority": {
+        "original_ledger_path": "PROVED.md",
+        "snapshot_path": "EVIDENCE/FINAL_READER/PREREQUISITE_STATUS_LEDGER_P0017_v1.md",
+        "revision": "P-0017",
+        "sha256": "c21ebc5761c0c7dc5dac39127f8faa3889df7968ecacf29f59d9da8fa5d699ee",
+        "section_heading": "`ALL_LOW_CONNECTED_v4`"
+      },
+      "promotion_record_binding": {
+        "repository_relative_path": "AUDITS/ALL_LOW_CONNECTED_v4/PROMOTION_RECORD_v1.md",
+        "bytes": 6956,
+        "sha256": "7f6fa3b1cc4c96704d6f0a50c5b5c800be4d556dcccf2e0b70c640795d1cedd3",
+        "digest_provenance": "observed bytes of the exact authorized promotion record",
+        "record_text_read_this_assignment": true,
+        "exact_digest_available": true,
+        "byte_copy_authorized_for_final_collection": true
+      },
+      "external_audit": {
+        "has_run_for_exact_version": false,
+        "authority": "pinned PROVED.md P-0017 and exact all-low v4 promotion record",
+        "record_repository_relative_path": null,
+        "record_sha256": null,
+        "record_not_opened": true
+      },
+      "immutable_mathematical_bodies_modified": false,
+      "excluded_predecessors": "All earlier all-low versions, including v3 NONVALIDATING, and punctured-triangle module are not dependencies."
+    }
+  ],
+  "missing_metadata": [],
+  "pending_bindings": [
+    {
+      "binding_id": "final_target_assembly",
+      "root_reported_version": null,
+      "current_status": null,
+      "state": "exact candidate not frozen",
+      "proof_path": null,
+      "proof_sha256": null,
+      "contract_path": null,
+      "contract_sha256": null,
+      "promotion_record_path": null,
+      "promotion_record_sha256": null,
+      "required_before_established_inclusion": "Root-supplied exact frozen final proof and contract, exact final dependency statement bundle, complete final promotion/dependency binding, and authorization to execute the final build at EVIDENCE/FINAL_READER/FINAL_v1."
+    }
+  ],
+  "excluded_prior_module": "INC_PUNCTURED_TRIANGLE_UNION_v1 remains in unchanged BASE_v1 but is not an operative selection.",
+  "ready_for_final_build": false,
+  "final_book_built": false,
+  "mathematical_programs_executed": [],
+  "mathematical_status_advanced_by_this_packet": false,
+  "original_mathematical_artifacts_modified": false,
+  "missing_hash_policy": "Every expressly selected promotion/attestation file now has an observed SHA256. Null external-audit record fields for versions without external audit mean no such record was asserted, not missing established metadata.",
+  "supersedes_packet": {
+    "path": "EVIDENCE/FINAL_READER/PREREQUISITE_STATUS_PACKET_v1.json",
+    "sha256": "b83a8d884240674e7d08db103dae2286c2256ca512c613abaadcd9415cd2ea77",
+    "preserved_unchanged": true
+  },
+  "score_assembly_premise_count": 1,
+  "finite_status_provenance_selection": {
+    "count": 14,
+    "total_bytes": 50751,
+    "files": [
+      {
+        "path": "AUDITS/ALL_LOW_CONNECTED_v4/PROMOTION_RECORD_v1.md",
+        "bytes": 6956,
+        "sha256": "7f6fa3b1cc4c96704d6f0a50c5b5c800be4d556dcccf2e0b70c640795d1cedd3",
+        "access": "full newly authorized promotion text and digest",
+        "byte_copy_authorized_for_final_collection": true
+      },
+      {
+        "path": "AUDITS/ATTAINMENT_v1/PROMOTION_RECORD_v1.md",
+        "bytes": 2827,
+        "sha256": "0090f2778f6c4cc204c1c613f75cd3830157ecbf454eed2a271411de4399b575",
+        "access": "digest only; no prose read in this step",
+        "byte_copy_authorized_for_final_collection": true
+      },
+      {
+        "path": "AUDITS/BALANCED_MATRIX_BOUND_v1/PROMOTION_RECORD_v1.md",
+        "bytes": 4065,
+        "sha256": "cdcfd2c0eb600ef3a6a5e70abc2ceeff88a1c1433c1bf6ecf702fdfe7d161535",
+        "access": "digest only; no prose read in this step",
+        "byte_copy_authorized_for_final_collection": true
+      },
+      {
+        "path": "AUDITS/COMPONENT_AVERAGING_v1/PROMOTION_RECORD_v2.md",
+        "bytes": 881,
+        "sha256": "7225838080eeef3c0cd3be5d549e321bc4dbf10882372f2aa2db4b6abcfe5ee3",
+        "access": "digest only; no prose read in this step",
+        "byte_copy_authorized_for_final_collection": true
+      },
+      {
+        "path": "AUDITS/EXTERNAL_HUMAN_P0004_v1.md",
+        "bytes": 2100,
+        "sha256": "5b8de936071b3675275c4adf0c03715b097d6a7b11bd478ed091148bc2a74c87",
+        "access": "digest only; no prose read in this step",
+        "byte_copy_authorized_for_final_collection": true
+      },
+      {
+        "path": "AUDITS/INC_CLIQUE_BOUND_v1/PROMOTION_RECORD_v1.md",
+        "bytes": 3783,
+        "sha256": "2210e8b7487395e82f8719a1b4edbf80fc1f80c10199e6c14ae33157e599abe8",
+        "access": "digest only; no prose read in this step",
+        "byte_copy_authorized_for_final_collection": true
+      },
+      {
+        "path": "AUDITS/INC_CLIQUE_PROBABILITY_v1/PROMOTION_RECORD_v1.md",
+        "bytes": 4341,
+        "sha256": "37cd969df16d4d78849f645ebdfe5bb99aeb24aadd22b13c6b4a42476bc89fea",
+        "access": "digest only; no prose read in this step",
+        "byte_copy_authorized_for_final_collection": true
+      },
+      {
+        "path": "AUDITS/INC_DENSE_SUPPORT_v1/PROMOTION_RECORD_v1.md",
+        "bytes": 4135,
+        "sha256": "d85329d96ca7c4573e6e21ee0ffde678a54b408b76fb96ae0dc1d5d5a087d52e",
+        "access": "digest only; no prose read in this step",
+        "byte_copy_authorized_for_final_collection": true
+      },
+      {
+        "path": "AUDITS/INC_RANK_NINE_TREE_v1/PROMOTION_RECORD_v1.md",
+        "bytes": 4026,
+        "sha256": "9210e77b460bc4d715bf7e74bb26362863850225e68b5c3441a65829850f6f56",
+        "access": "digest only; no prose read in this step",
+        "byte_copy_authorized_for_final_collection": true
+      },
+      {
+        "path": "AUDITS/INC_SINGLE_DOUBLE_v1/PROMOTION_RECORD_v1.md",
+        "bytes": 4981,
+        "sha256": "69569c8f66198dcd95b97604a65920707d6615eda757481dc77687a8a98b0a92",
+        "access": "digest only; no prose read in this step",
+        "byte_copy_authorized_for_final_collection": true
+      },
+      {
+        "path": "AUDITS/INC_SPARSE_SHORT_CYCLES_v1/PROMOTION_RECORD_v1.md",
+        "bytes": 4015,
+        "sha256": "14cf356a840c5c380e89375d0443d325778981698da4b172ad15e61523c720f4",
+        "access": "digest only; no prose read in this step",
+        "byte_copy_authorized_for_final_collection": true
+      },
+      {
+        "path": "AUDITS/LOCAL_HIGH_CATALOGUE_v2/PROMOTION_RECORD_v1.md",
+        "bytes": 1342,
+        "sha256": "f9d6672e720cc198037904fd1e17ecc7787816524af16382c6ecfc7a83262bf4",
+        "access": "digest only; no prose read in this step",
+        "byte_copy_authorized_for_final_collection": true
+      },
+      {
+        "path": "AUDITS/NINE_SEED_EXTENSION_v1/PROMOTION_RECORD_v2.md",
+        "bytes": 4272,
+        "sha256": "1706b0535553e7e57bcb11139ae8f9b2cef5964513e84bd026a2bed218e14746",
+        "access": "digest only; no prose read in this step",
+        "byte_copy_authorized_for_final_collection": true
+      },
+      {
+        "path": "PROOF_WEAK/PROMOTION_RECORDS.md",
+        "bytes": 3027,
+        "sha256": "b5b1c28ee61f1f093531c28d3ff850bbfa6743452f3d164158ee0e88c811696a",
+        "access": "digest only; no prose read in this step",
+        "byte_copy_authorized_for_final_collection": true
+      }
+    ],
+    "supporting_leakage_hostile_reconstruction_comparison_records_selected": false,
+    "disclosure": "These promotion/attestation records are status provenance. Their supporting audit references were not followed; complete supporting audit sets are not included by this selection."
+  },
+  "additional_reader_statement_files": [
+    {
+      "original_repository_relative_path": "CANDIDATES/ALL_LOW_CONNECTED_v4/PROMOTED_DEPENDENCIES_v4.md",
+      "original_absolute_path": "/Users/williamguo/Documents/codex/Levine Hat Problem/CANDIDATES/ALL_LOW_CONNECTED_v4/PROMOTED_DEPENDENCIES_v4.md",
+      "bytes": 8444,
+      "sha256": "c283ecfcadc02b1543f58fcf9a4f5ab5d5cfe8c3b8f15ce186cc5b506249810a",
+      "existing_byte_exact_base_copy": null,
+      "access_this_assignment": "full authorized text and byte digest",
+      "byte_copy_authorized_for_final_collection": true
+    }
+  ],
+  "conditional_final_output_authorization": {
+    "repository_relative_path": "EVIDENCE/FINAL_READER/FINAL_v1",
+    "authorized_after": "Root supplies the exact final proof, contract, final dependency bundle and actual final promotion binding.",
+    "may_execute_final_build_now": false,
+    "all_mathematical_bodies_must_remain_byte_exact": true
+  },
+  "all_established_promotion_and_attestation_reference_hashes_now_observed": true,
+  "newly_read_status_prose": [
+    {
+      "path": "EVIDENCE/FINAL_READER/PREREQUISITE_STATUS_LEDGER_P0017_v1.md",
+      "sha256": "c21ebc5761c0c7dc5dac39127f8faa3889df7968ecacf29f59d9da8fa5d699ee"
+    },
+    {
+      "path": "AUDITS/ALL_LOW_CONNECTED_v4/PROMOTION_RECORD_v1.md",
+      "sha256": "7f6fa3b1cc4c96704d6f0a50c5b5c800be4d556dcccf2e0b70c640795d1cedd3"
+    }
+  ]
+}

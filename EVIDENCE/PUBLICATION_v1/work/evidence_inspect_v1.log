@@ -1,0 +1,154 @@
+
+FILE wave19_catalog_probe_v3.cpp
+2 #include "wave7_four_sharp_skeleton_v1.cpp"
+66     alarm(300);
+87     std::ofstream out("EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v1.out");
+88     std::ofstream log("EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v1.log");
+89     std::ofstream cert("EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v1.cert");
+90     if (!out||!log||!cert) return 19037;
+110     out << "result=COMPLETE_FIXED_NORMAL_ONE_PLANE_ORBIT_AND_LOCAL_LOSS_CENSUS\n";
+111     log << "source=wave19_catalog_probe_v3.cpp\nstatus=complete\n"
+115     cert << "GL42_expected=20160\nGL42_observed=" << maps.size() << "\n"
+123     alarm(0);
+
+FILE wave19_uniform_edge_cover_v2.cpp
+2 #include "wave7_four_sharp_skeleton_v1.cpp"
+5 #include <atomic>
+6 #include <thread>
+280     alarm(900);
+294     std::ofstream per("EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v2.per_skeleton.cert");
+318     std::ofstream out("EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v2.out");
+319     std::ofstream log("EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v2.log");
+320     std::ofstream cert("EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v2.cert");
+321     std::ofstream witness("EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v2.witness");
+322     if (!out||!log||!cert||!witness) return 19215;
+341     out << "result=" << (unsafe_sum?"EXACT_RESIDUAL_TERMINALS_RETAINED":
+343     log << "source=wave19_uniform_edge_cover_v2.cpp\nstatus=complete\n"
+350     cert << "GL42_expected=20160\nGL42_observed=" << maps.size()
+363     if (budget.have_residual) witness << "residual_terminal\norbit=" << budget.residual_orbit
+367     else witness << "no_residual_terminal\ncomplete=1\n";
+368     alarm(0);
+
+FILE wave19_independent_outer_check_v1.cpp
+2 #include "wave7_four_sharp_skeleton_v1.cpp"
+5 #include <limits>
+137     std::ifstream in(path,std::ios::binary);
+145     alarm(600);
+190     std::ifstream per("EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v3.per_skeleton.cert");
+283     const std::string certificate=read_allo("EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v3.cert");
+284     const std::string witness=read_allo("EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v3.witness");
+285     if (aggregate.find("result=PROVED_TARGET_UNIFORM_SELECTED_ONE\n")==std::string::npos||
+287         certificate.find("unsafe_total=0\nunsafe_exact_one_total=0\nunsafe_extra_sharp_total=0\ncomplete=1\n")==std::string::npos||
+288         witness!="no_residual_terminal\ncomplete=1\n") return 19337;
+290     std::ofstream out("EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_v1.out");
+291     std::ofstream log("EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_v1.log");
+292     std::ofstream cert("EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_v1.cert");
+293     if (!out||!log||!cert) return 19338;
+305         << "\nresult=INDEPENDENT_SELECTED_ONE_RECONCILED\n";
+306     log << "source=wave19_independent_outer_check_v1.cpp\nstatus=complete\n"
+311     cert << "input_per_skeleton_read_to_exact_eof=1\naggregate_read_to_exact_eof=1\n"
+312         << "aggregate_certificate_read_to_exact_eof=1\nwitness_read_to_exact_eof=1\n"
+322     alarm(0);
+
+FILE wave7_four_sharp_skeleton_v1.cpp
+3 #include "wave6_five_sharp_skeleton_v1.cpp"
+7 #include <unordered_set>
+231     alarm(1200);
+265     const std::string base = "EVIDENCE/R-WALSH-MAX/";
+266     std::ofstream out(base + "wave7_four_sharp_skeleton_v1.out");
+267     std::ofstream log(base + "wave7_four_sharp_skeleton_v1.log");
+268     std::ofstream cert(base + "wave7_four_sharp_skeleton_v1.cert");
+269     if (!out || !log || !cert) return 711;
+304         << " result=COMPLETE_LOGICAL_STATE_QUOTIENTED_MINIMAL_GLUING_CENSUS\n";
+306         << "status=complete\ntimeout_seconds=1200\nclosed_stdin=1\n"
+312     cert << "GL42_expected=20160\nGL42_observed=" << global_maps.size() << "\n"
+
+FILE wave6_five_sharp_skeleton_v1.cpp
+3 #include "wave6_six_sharp_skeleton_v1.cpp"
+185     alarm(900);
+205     const std::string base = "EVIDENCE/R-WALSH-MAX/";
+206     std::ofstream out(base + "wave6_five_sharp_skeleton_v1.out");
+207     std::ofstream log(base + "wave6_five_sharp_skeleton_v1.log");
+208     std::ofstream cert(base + "wave6_five_sharp_skeleton_v1.cert");
+209     if (!out || !log || !cert) return 411;
+237         << " result=COMPLETE_SYMMETRY_REDUCED_MINIMAL_GLUING_CENSUS\n";
+240         << "status=complete\ntimeout_seconds=900\nclosed_stdin=1\n"
+245     cert << "GL42_expected=20160\nGL42_observed=" << global_maps.size() << "\n"
+
+FILE wave6_six_sharp_skeleton_v1.cpp
+3 #include "wave5_seven_sharp_skeleton_v2.cpp"
+188     alarm(900);
+212     const std::string base = "EVIDENCE/R-WALSH-MAX/";
+213     std::ofstream out(base + "wave6_six_sharp_skeleton_v1.out");
+214     std::ofstream log(base + "wave6_six_sharp_skeleton_v1.log");
+215     std::ofstream cert(base + "wave6_six_sharp_skeleton_v1.cert");
+216     if (!out || !log || !cert) return 111;
+244         << " result=COMPLETE_SYMMETRY_REDUCED_MINIMAL_GLUING_CENSUS\n";
+247         << "status=complete\ntimeout_seconds=900\nclosed_stdin=1\n"
+252     cert << "GL42_expected=20160\nGL42_observed=" << global_maps.size() << "\n"
+
+FILE wave5_seven_sharp_skeleton_v2.cpp
+2 #include "wave5_seven_sharp_skeleton_v1.cpp"
+260     alarm(900);
+288     const std::string base = "EVIDENCE/R-WALSH-MAX/";
+289     std::ofstream out(base + "wave5_seven_sharp_skeleton_v2.out");
+290     std::ofstream log(base + "wave5_seven_sharp_skeleton_v2.log");
+291     std::ofstream cert(base + "wave5_seven_sharp_skeleton_v2.cert");
+292     if (!out || !log || !cert) return 31;
+320         << " result=COMPLETE_SYMMETRY_REDUCED_MINIMAL_GLUING_CENSUS\n";
+322         << "encoder_dependency=wave5_seven_sharp_skeleton_v1.cpp\nstatus=complete\n"
+327     cert << "GL42_expected=20160\nGL42_observed=" << global_maps.size() << "\n"
+
+FILE wave5_seven_sharp_skeleton_v1.cpp
+1 #include <algorithm>
+2 #include <array>
+3 #include <cstdint>
+4 #include <fstream>
+5 #include <iostream>
+6 #include <map>
+7 #include <set>
+8 #include <sstream>
+9 #include <string>
+10 #include <unordered_map>
+11 #include <utility>
+12 #include <unistd.h>
+13 #include <vector>
+436     alarm(900);
+453     const std::string base = "EVIDENCE/R-WALSH-MAX/";
+454     std::ofstream out(base + "wave5_seven_sharp_skeleton_v1.out");
+455     std::ofstream log(base + "wave5_seven_sharp_skeleton_v1.log");
+456     std::ofstream cert(base + "wave5_seven_sharp_skeleton_v1.cert");
+457     if (!out || !log || !cert) return 13;
+478     out << "total_skeletons=" << total_leaves << " result=COMPLETE_MINIMAL_GLUING_CENSUS\n";
+479     log << "source=wave5_seven_sharp_skeleton_v1.cpp\nstatus=complete\n"
+483     cert << "local_orbit_sizes=1344,672,112,448,1344\n"
+
+FILE wave19_uniform_edge_cover_v3_filter.pl
+1 use strict;
+2 use warnings;
+3 local $/;
+4 my $source=<STDIN>;
+5 defined $source or die "missing source\n";
+6 my $old='        const auto bn=budget.nodes,bsn=budget.safe_nodes,bs=budget.safe,bu=budget.unsafe;';
+7 my $new=join("\n",
+8     '        const auto bn=budget.nodes;',
+9     '        const auto bsn=budget.safe_nodes;',
+10     '        const auto bs=budget.safe;',
+11     '        const auto bu=budget.unsafe;');
+12 my $count=($source=~s/\Q$old\E/$new/g);
+13 $count==1 or die "declaration replacement count=$count\n";
+14 my $names=($source=~s/wave19_uniform_edge_cover_v2/wave19_uniform_edge_cover_v3/g);
+15 $names>=6 or die "basename replacement count=$names\n";
+16 print $source;
+
+FILE wave19_independent_outer_check_v2_filter.pl
+1 use strict;
+2 use warnings;
+3 local $/;
+4 my $source=<STDIN>;
+5 defined $source or die "missing source\n";
+6 my $io=($source=~s/if \(!in\.eof\(\)\) std::exit\(19308\);/if (in.bad()) std::exit(19308);/g);
+7 $io==1 or die "I/O replacement count=$io\n";
+8 my $names=($source=~s/wave19_independent_outer_check_v1/wave19_independent_outer_check_v2/g);
+9 $names>=4 or die "basename replacement count=$names\n";
+10 print $source;

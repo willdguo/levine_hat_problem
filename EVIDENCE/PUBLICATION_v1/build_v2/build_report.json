@@ -1,0 +1,31 @@
+{
+  "operation": "LaTeX compilation",
+  "source": "main.tex",
+  "build_directory": "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/PUBLICATION_v1/build_v2",
+  "passes": [
+    {
+      "number": 1,
+      "returncode": 0,
+      "elapsed_seconds": 0.8946148750837892,
+      "log": "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/PUBLICATION_v1/build_v2/pass-1.txt"
+    },
+    {
+      "number": 2,
+      "returncode": 0,
+      "elapsed_seconds": 1.2269841248635203,
+      "log": "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/PUBLICATION_v1/build_v2/pass-2.txt"
+    },
+    {
+      "number": 3,
+      "returncode": 0,
+      "elapsed_seconds": 0.9382709998171777,
+      "log": "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/PUBLICATION_v1/build_v2/pass-3.txt"
+    }
+  ],
+  "status": "COMPILED",
+  "pdf": "/Users/williamguo/Documents/codex/Levine Hat Problem/PROOF/main.pdf",
+  "pdf_sha256": "f17571aed8715e0ca7f6da255b8b40561ad170fffd92f993c130a038773fb547",
+  "pdf_bytes": 637912,
+  "overfull_boxes": [],
+  "elapsed_seconds": 3.0628857500851154
+}

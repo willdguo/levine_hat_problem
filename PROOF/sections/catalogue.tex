@@ -1,0 +1,526 @@
+\section{The complete rank-three catalogue above five}
+\label{catalogue:section}
+
+This section gives the finite classification used in the rank-four argument.
+Its computations enumerate a finite domain whose coverage and score formulas
+are proved below.  Complete sources and exact output files accompany the article
+in \path{reproducibility/sources/local/} and
+\path{reproducibility/references/local/}.
+
+\subsection{Objects and the classification}
+
+Write \(W=\F_2^3\), with vectors encoded by the integers \(0,\ldots,7\)
+in low-bit-first order.  Thus vector addition is bitwise exclusive-or and
+\(a\cdot x\) is the parity of the bits of \(a\mathbin{\&}x\).
+A partition \(\rho\) of the fourteen tokens
+\((W\setminus\{0\})\times\F_2\) has a class map \(c(a,b)\) onto
+\(C\) nonempty classes.  For one independent fair bit \(e_v\) per class, put
+\[
+ f_e(x)=\sum_{a=1}^7\sum_{b=0}^1
+ e_{c(a,b)}\bigl(a\cdot x+b\pmod2\bigr),\qquad
+ A_3(\rho)=2^{-C}\sum_{e\in\F_2^C}\max_{x\in W}f_e(x).
+\]
+The affine values in this sum are the integers zero and one.  All eight rows,
+including zero, and all class-bit assignments are included.  Separation means
+\(c(a,0)\ne c(a,1)\) for every \(a\), so \(2\le C\le14\).
+No other identification is forbidden.
+
+An ordered pair \(uv\) denotes \((c(a,0),c(a,1))=(u,v)\); its order must
+be retained.  Canonicalization renames classes by their first appearance in
+\((1,0),(1,1),\ldots,(7,0),(7,1)\).  Two canonical fourteen-entry tuples
+are equal precisely when their labelled token partitions differ only in class
+names.
+
+For a seven-bit mask \(q\), let \(q_a\) be bit \(a-1\), and define
+\[
+ \mathcal H=\left\{q:\bigoplus_{a:q_a=1}a=0\right\}
+ =\{0,7,25,30,42,45,51,52,75,76,82,85,97,102,120,127\}.
+\]
+The equivalences used here are class renaming and the full-partition actions
+\begin{equation}
+ c'(Ma,b)=c(a,b+q_a),\qquad M\in\operatorname{GL}(3,2),\quad
+ q\in\mathcal H.
+ \label{catalogue:action}
+\end{equation}
+Linear transport retains the constant \(b\), apart from the displayed mask.
+
+\begin{theorem}[Complete local catalogue]\label{core:catalogue}
+Every separated rank-three partition with \(A_3>5\) belongs to exactly one
+of the fourteen orbits in Tables~\ref{catalogue:nonsharp-table} and
+\ref{catalogue:sharp-table} under \eqref{catalogue:action}.
+Those actions preserve \(A_3\); all displayed scores are attained; and
+the orbit sizes count distinct canonical tuples at fixed frequency labels and
+constants.  In particular, the nine seeds in
+Table~\ref{catalogue:nonsharp-table} classify exactly
+\(5<A_3<81/16\), and no separated partition has \(A_3>81/16\).
+The sharp orbits equal the literal template catalogue defined below.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}clccr@{}}
+\toprule
+Seed&Ordered endpoint pairs&\((C,k,\beta)\)&\(A_3\)&Orbit size\\
+\midrule
+\(M_1\)&\((01,01,02,03,04,31,41)\)&\((5,1,3)\)&\(161/32\)&1344\\
+\(M_2\)&\((01,01,02,03,13,43,23)\)&\((5,1,3)\)&\(161/32\)&2688\\
+\(M_3\)&\((01,01,02,03,31,41,04)\)&\((5,1,3)\)&\(161/32\)&1344\\
+\(M_4\)&\((01,01,23,02,12,13,42)\)&\((5,1,3)\)&\(161/32\)&2688\\
+\(M_5\)&\((01,02,03,04,12,24,34)\)&\((5,1,3)\)&\(161/32\)&2688\\
+\(M_6\)&\((01,02,12,03,13,24,04)\)&\((5,1,3)\)&\(161/32\)&2688\\
+\(N_3\)&\((01,02,03,04,14,24,35)\)&\((6,1,2)\)&\(161/32\)&1344\\
+\(N_7\)&\((01,02,35,04,14,24,03)\)&\((6,1,2)\)&\(161/32\)&1344\\
+\(U\)&\((01,02,12,03,14,15,06)\)&\((7,1,1)\)&\(321/64\)&1344\\
+\bottomrule
+\end{tabular}
+\caption{The nine nonsharp orbits above five.  Here \(k\) is the number of
+class-graph components and \(\beta=7-C+k\).}
+\label{catalogue:nonsharp-table}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lccr@{}}
+\toprule
+Ordered representative&\((C,k,\beta)\)&Score numerator\(/2^C\)&Orbit size\\
+\midrule
+\((01,01,02,03,13,13,03)\)&\((4,1,4)\)&\(81/16\)&672\\
+\((01,01,23,02,12,13,03)\)&\((4,1,4)\)&\(81/16\)&1344\\
+\((01,01,23,04,14,14,04)\)&\((5,2,4)\)&\(162/32\)&112\\
+\((01,02,03,04,14,24,34)\)&\((5,1,3)\)&\(162/32\)&448\\
+\((01,02,03,04,14,24,54)\)&\((6,1,2)\)&\(324/64\)&1344\\
+\bottomrule
+\end{tabular}
+\caption{The five sharp orbits, each of score \(81/16\).}
+\label{catalogue:sharp-table}
+\end{table}
+
+The literal sharp catalogue \(\mathcal S_W\) is constructed from
+\begin{equation}
+\begin{aligned}
+ T_0&=(01,01,23,02,12,13,03),&
+ T_1&=(01,01,02,03,13,13,03),\\
+ T_2&=(01,01,23,04,14,14,04),&
+ T_3&=(01,02,03,04,14,24,34),\\
+ T_4&=(01,02,03,04,14,24,45).
+\end{aligned}
+\label{catalogue:templates}
+\end{equation}
+For each template, reverse the endpoints indicated by every mask satisfying
+\begin{equation}
+\begin{array}{c|l}
+\text{template}&\text{allowed masks }q\\ \hline
+T_0,T_1,T_2&\operatorname{par}(q\mathbin{\&}75)
+ =\operatorname{par}(q\mathbin{\&}51)=0,\\
+T_3&\operatorname{par}(q\mathbin{\&}75)
+ =\operatorname{par}(q\mathbin{\&}45)
+ =\operatorname{par}(q\mathbin{\&}30)=0,\\
+T_4&\operatorname{par}(q\mathbin{\&}75)=1,\quad
+ \operatorname{par}(q\mathbin{\&}45)
+ =\operatorname{par}(q\mathbin{\&}30)=0.
+\end{array}
+\label{catalogue:template-masks}
+\end{equation}
+Then apply every linear frequency transport and canonicalize classes.
+The five sets are disjoint and have sizes \(1344,672,112,448,1344\).
+The last pair of \(T_4\) is \(45\), whereas the last representative in
+Table~\ref{catalogue:sharp-table} ends in \(54\); the mask condition is
+part of the literal catalogue and is not to be dropped.
+
+\subsection{An exhaustive graph domain}
+
+The class graph of \(\rho\) has one vertex per class and the seven labelled
+edges \(a\) joining \(c(a,0)\) and \(c(a,1)\).  Forgetting orientation
+gives a loopless multigraph without isolated vertices.  Parallel edges and
+disconnected graphs are allowed.  Conversely, such a graph with an orientation
+at each labelled edge gives a separated partition.
+
+If \(k\) is its component count, spanning trees contain \(C-k\) edges,
+so \(\beta=7-C+k\ge0\).  Every component has at least two vertices, hence
+\(k\le C/2\).  When \(\beta\ge3\), we have \(C-k\le4\), whence
+\(C\le2(C-k)\le8\).  Thus the branch \(\beta\ge3\) may impose the
+eight-class cap; the branch \(\beta\le2\) retains the full fourteen-class
+domain.  The two branches are disjoint and exhaustive.
+
+At depth \(m\), name existing vertices \(0,\ldots,C-1\).  Edge \(m+1\)
+is chosen as an unordered pair of distinct old vertices, an old vertex with
+the new vertex \(C\), or the two new vertices \(C,C+1\).  This covers every
+edge-labelled graph after naming vertices by their first incident frequency.
+Only two vertices can be born at one edge.  A singleton birth is forced;
+at a double birth only the exchange of the two newborn vertices is ambiguous.
+The double-birth pairs are disjoint.
+
+Every edge-label-preserving isomorphism preserves each vertex's first incident
+frequency, and therefore can only exchange members of those birth pairs.
+Conversely every such exchange is a class renaming.  Compare the complete
+seven-pair vector lexicographically under all subsets of these exchanges and
+keep its least value.  This removes exactly the naming duplicates: the vector
+itself determines its recursive choices even when some exchanges fix it.
+All \(2^r\) exchanges are checked for the actual number \(r\) of birth pairs,
+at most four or seven in the two branches.  No frequency permutation, degree
+sequence, or graph hash is used to decide equality.  The cap is safe throughout
+the first recursion because its class count never decreases.
+
+Let \(g(m,C)\) count raw recursive leaves after \(m\) edges.  The three
+choices give, with \(g(0,0)=1\) and impossible indices zero,
+\begin{equation}
+ g(m+1,C)=\binom C2g(m,C)+(C-1)g(m,C-1)+g(m,C-2).
+ \label{catalogue:raw-recurrence}
+\end{equation}
+At depth six, the counts for \(C=2,\ldots,12\) are
+\[
+ (1,242,4423,19248,32482,26196,11373,2800,395,30,1).
+\]
+At depth seven the counts are recorded in
+Table~\ref{catalogue:raw-counts}.  Their sum is \(2406417\), or
+\(2124855\) through \(C=8\).  These are exact acceptance checks on the
+recursion, additional to the coverage proof.  The low-cycle program counts
+raw leaves before its cycle filter, including the \(C=14\) graph of seven
+disjoint edges.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+\(C\)&2&3&4&5&6&7&8\\
+Raw leaves&1&728&27265&210414&587893&764256&534298\\
+\midrule
+\(C\)&9&10&11&12&13&14&\\
+Raw leaves&217980&54348&8400&791&42&1&\\
+\bottomrule
+\end{tabular}
+\caption{All raw seven-edge leaves before cycle and naming filters.}
+\label{catalogue:raw-counts}
+\end{table}
+
+\subsection{Score symmetries and complete orientation coverage}
+
+Class renaming permutes fair assignments.  Linear transport preserves each
+assignment's maximum because
+\((Ma)\cdot x+b=a\cdot(M^Tx)+b\), and \(M^T\) permutes all rows.
+More generally the row substitution \(x\mapsto Nx+t\) sends the affine
+coefficients to \((N^Ta,b+a\cdot t)\), which makes explicit the constant
+change accompanying an affine row action.
+
+Let \(E(t)_a=a\cdot t\).  Reversal at the mask \(E(t)\) sends
+\(f_e(x)\) to \(f_e(x+t)\), and so preserves every maximum.  These masks
+form a three-dimensional code \(\mathcal E\), generated by
+\(E(1)=85,E(2)=102,E(4)=120\).
+
+There is also a graph-specific symmetry.  On a component edge with ordered
+endpoints \(u,v\), put \(L=a\cdot x\).  The reversed contribution is
+\(e_vL+e_u(1-L)\), whereas complementing both endpoint bits in the old
+contribution gives \((1-e_u)L+(1-e_v)(1-L)\).  Their difference is
+\(e_u+e_v-1\), independent of \(x\).  Sum over the component, take the
+maximum over rows, and average.  Complementing all bits of that component
+is a bijection of the original fair cube and the summed difference has mean
+zero.  Thus simultaneous reversal of every edge in a component preserves
+\(A_3\), with other components unchanged.  This argument keeps all shared
+bits and does not fix a root bit in the original score.
+
+Let \(J=127\).  Every nonzero \(E(t)\) has weight four and frequency
+exclusive-or zero: on its affine four-set each coordinate takes value one
+an even number of times.  Also \(\bigoplus_{a=1}^7a=0\).  The frequency
+exclusive-or map from \(\F_2^7\) onto \(W\) has rank three, since
+\(1,2,4\) are a basis.  Its kernel has dimension four; it contains
+\(\mathcal E\), while the odd-weight \(J\) is outside the even-weight
+\(\mathcal E\).  Therefore
+\[
+ \mathcal H=\mathcal E+\langle J\rangle,\qquad |\mathcal H|=16.
+\]
+Since component masks sum to \(J\), every mask in \(\mathcal H\)
+preserves the score.  The programs construct this span and check its equality
+to the displayed frequency-kernel definition for all \(128\) masks.
+
+For a fixed graph \(G\), let \(K_G\) be generated by
+\(E(1),E(2),E(4)\) and its component-edge masks.  Every generator preserves
+the score, \(\mathcal H\subseteq K_G\), and \(16\le|K_G|\le128\).
+Its translation action partitions orientation masks into cosets.  Test every
+\(q=0,\ldots,127\), retaining it exactly when no \(q\oplus g\),
+\(g\in K_G\), is smaller.  Each coset then contributes its unique least
+representative, so at most eight orientations per graph are scored.
+The recorded independent basis recovers the whole group: whenever a new
+generator is outside the current span, adjoin its disjoint translate of that
+span.  This induction gives every group element once.
+
+A class isomorphism to the canonical unordered graph may reverse edge orders;
+that only changes the orientation mask already covered by this loop.  Later
+tuple canonicalization removes any duplicates from automorphisms.  The extra
+component symmetries are used in graph enumeration and expansion only; the
+final orbit assertion uses \(\mathcal H\).
+
+All invertible maps are generated by ordered images of a basis: there are
+\(7\cdot6\cdot4=168\) choices.  The programs check that they are distinct
+and permute \(0,\ldots,7\).  Linear maps normalize \(\mathcal H\), since
+the exclusive-or of transported labels is the linear image of the original
+exclusive-or.  Consequently the \(168\cdot16\) transformations in
+\eqref{catalogue:action} constitute the full stated action, not a truncated
+list of words in generators.
+
+\subsection{A safe score filter}
+
+For a class subset \(S\), let \(R(S)=\max_xf_S(x)-\min_xf_S(x)\).
+Exactly one affine token at each frequency equals one on each row, so
+\(f_{S^c}(x)=7-f_S(x)\).  Averaging the complementary assignments gives
+\begin{equation}
+ A_3=\frac72+\frac12\E R(S).
+ \label{catalogue:range-identity}
+\end{equation}
+Let \(\delta(S)\) be the edge mask with exactly one endpoint in \(S\).
+Edges with both endpoints selected contribute a row-independent one, and
+those with neither selected contribute zero.  A crossing edge contributes
+\(a\cdot x+b\) for the actual selected endpoint constant \(b\).  Define
+for every edge mask \(A\), including the empty mask,
+\begin{equation}
+ r_0(A)=\max_{s\subseteq A}
+ \left\{\max_{x\in W}\operatorname{wt}((s\oplus E(x))\mathbin{\&}A)
+       -\min_{x\in W}\operatorname{wt}((s\oplus E(x))\mathbin{\&}A)\right\}.
+ \label{catalogue:r0}
+\end{equation}
+Here \(s\) lists the selected constants.  Thus
+\(R(S)\le r_0(\delta(S))\).  Both programs construct this definition by
+all \(128\) masks, all their submasks, and all eight rows, rather than
+importing a numerical table.  The descending submask loop includes zero and
+terminates before subtracting from zero.
+
+The linear cut map \(\delta:\F_2^C\to\F_2^7\) has as kernel exactly the
+class indicators constant on each connected component: equality propagates
+along edges, and constant component bits give zero cut.  Its kernel has
+dimension \(k\), so its image \(D_G\) has dimension \(d=C-k\), and every
+cut has \(2^k\) preimages.  Fixing one vertex bit to zero in each component
+selects one representative of each kernel coset, by complementing the
+components whose root bit is one.  This gauge is used only for the bound
+\begin{equation}
+ A_3\le\frac72+\frac{1}{2^{d+1}}\sum_{A\in D_G}r_0(A).
+ \label{catalogue:filter}
+\end{equation}
+Hence a graph with \(\sum_{A\in D_G}r_0(A)\le3\cdot2^d\) has
+\(A_3\le5\) for every orientation and can be discarded.  This is the
+only numerical upper filter.  It enlarges the choices of constants only in
+the upper-bound direction; neither independent edge constants nor root fixing
+is used when calculating the original score.  The first branch has
+\(d\le4\), the second \(5\le d\le7\).  All \(2^d\) cuts are formed
+using the non-root bits, including for disconnected graphs and parallel edges.
+
+\subsection{Exact scores and finite inventories}
+
+For each retained orientation, define
+\[
+ w(v,x)=\#\{a:c(a,1\oplus\operatorname{par}(a\mathbin{\&}x))=v\}.
+\]
+The original score at \(S,x\) is \(\sum_{v\in S}w(v,x)\).  Starting
+with \(D(\varnothing,x)=0\), compute
+\[
+ D(S,x)=D(S\setminus\{v\},x)+w(v,x)\quad(v\in S).
+\]
+Induction on \(|S|\) proves this is the exact row score.  The original
+numerator is \(N=\sum_S\max_xD(S,x)\), with denominator \(2^C\).
+The empty assignment contributes zero and every row is used.  A record is
+emitted precisely when \(N>5\cdot2^C\).  A separate literal-token loop,
+over every assignment, every row, and all fourteen tokens, checks each
+emitted numerator without using this weight recurrence.
+
+Each row score is between zero and seven, and
+\(N\le7\cdot2^{14}=114688\).  Integer score arithmetic therefore cannot
+overflow the implemented signed integers.  Recursion counters are unsigned
+64-bit integers; the inventories below are well within their range.
+Class masks have at most fourteen bits, frequency masks seven bits, and
+nonempty-subset operations are called only on nonempty subsets.
+The high-cycle arrays accommodate eight classes, \(256\) assignments, and
+eight rows; the low-cycle arrays accommodate fourteen classes,
+\(16384\) assignments, and eight rows.  Their class-count arrays include
+index zero.  Each token tuple has fourteen entries and recursion depth is
+at most seven.  These bounds include the fourteen-class leaf.
+
+The high-cycle classifier gives the exact inventory in
+Table~\ref{catalogue:high-inventory}.  Its \(111616\) canonical graphs
+leave \(63,2499,511\) survivors at \(C=4,5,6\), respectively, after
+\eqref{catalogue:filter}; no other class count survives.  It evaluates
+\(22512\) orientation representatives and emits \(1001\) records,
+each successfully checked by the literal-token calculation.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}rrr@{\qquad}rrr@{}}
+\toprule
+\(C\)&\(k\)&Graphs&\(C\)&\(k\)&Graphs\\
+\midrule
+2&1&1&5&2&2303\\
+3&1&364&6&2&22750\\
+4&1&11284&6&3&301\\
+4&2&63&7&3&3500\\
+5&1&70700&8&4&350\\
+\bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}{@{}crr@{}}
+\toprule
+\((C,k,\beta)\)&\(161/32\)&\(81/16\)\\
+\midrule
+\((4,1,4)\)&0&126\\
+\((5,1,3)\)&840&28\\
+\((5,2,4)\)&0&7\\
+\bottomrule
+\end{tabular}
+\caption{High-cycle canonical graphs and emitted score records.}
+\label{catalogue:high-inventory}
+\end{table}
+
+The low-cycle branch receives \(2100942\) raw leaves and
+\(513273\) canonical graphs, with inventory
+Table~\ref{catalogue:low-inventory}; here \(k=C+\beta-7\).
+Its filter retains \(19432\) graphs, with exact \((C,k)\) counts
+\[
+\begin{array}{c|rrrrrrrr}
+(C,k)&(6,1)&(7,1)&(7,2)&(8,2)&(8,3)&(9,3)&(10,4)&(11,5)\\
+\#&5544&7203&1302&4165&70&1015&126&7.
+\end{array}
+\]
+No forest passes.  The branch evaluates \(127547\) orientation
+representatives.  It emits \(84\) records of score \(81/16\) and
+\(168\) of score \(161/32\) at \((C,k,\beta)=(6,1,2)\), and
+\(84\) of score \(321/64\) at \((7,1,1)\).  All \(336\) emitted
+numerators pass the literal-token recheck.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(C\)&\(\beta=0\)&\(\beta=1\)&\(\beta=2\)\\
+\midrule
+2--5&0&0&0\\
+6&0&0&147000\\
+7&0&118716&67242\\
+8&32768&71708&14385\\
+9&24843&20132&1820\\
+10&8701&3360&140\\
+11&1820&350&0\\
+12&245&21&0\\
+13&21&0&0\\
+14&1&0&0\\
+\midrule
+Total&68399&214287&230587\\
+\bottomrule
+\end{tabular}
+\caption{The complete low-cycle canonical inventory.}
+\label{catalogue:low-inventory}
+\end{table}
+
+To see why these outputs cover the required score interval, start from any
+separated partition.  Its canonical unordered graph appears in exactly one
+cycle branch.  If discarded, \eqref{catalogue:filter} proves score at most
+five.  Otherwise its orientation is score-equivalent to one explicitly
+evaluated coset representative.  Whenever its score exceeds five, that
+representative is emitted.  Expanding the record's entire \(K_G\) and
+canonicalizing class names recovers the original fixed-frequency partition.
+Conversely every emitted tuple is separated and the expansion preserves its
+recorded score.  Thus no graph, orientation, class count, or score above five
+remains outside the output universe.
+
+\subsection{Orbit comparison and literal attainment}
+
+The complete-orbit program first verifies that its inputs are exactly the
+two recorded witness payloads and contain \(1001\) and \(336\) records.
+For each record it checks fourteen tokens, separation, contiguous class
+names, \(2\le C\le14\), component count, \(\beta\), the correct branch,
+denominator \(2^C\), and score greater than five.  It expands the recorded
+orientation basis, checks \(\mathcal H\subseteq K_G\), and for every
+low-cycle emitted record additionally checks connectedness and
+\(K_G=\mathcal H\).  The full groups, including disconnected high-cycle
+groups, are expanded.
+
+The resulting high and low tuple sets have sizes \(16016\) and \(5376\).
+The program asserts disjointness and that different scores never label the
+same tuple.  For each exact score \(s\), call the union \(V_s\).
+Choose its least remaining tuple, generate all \(168\cdot16\) transforms,
+and canonicalize.  Assert that the least image is the chosen representative,
+and that the orbit lies in both \(V_s\) and its remaining subset; then
+delete that orbit.  The identity guarantees progress.  The full group action
+guarantees that two orbits coincide or are disjoint, and the latter property
+is checked at each deletion.  Equality is decided by complete tuples, not by
+an invariant or a digest.  Every representative also receives a fresh literal
+original-numerator computation, asserted equal to \(s\).
+
+Every original record identifier is assigned to exactly one orbit, and the
+identifier set is checked against all \(1337\) inputs.  Every orbit member
+is retained with its canonical tuple, exact score, and orbit identifier;
+the sum of orbit sizes is checked against the full universe.  The result is
+exactly the fourteen orbits of the theorem, with
+\[
+ |V_{81/16}|=3920,\qquad |V_{161/32}|=16128,\qquad
+ |V_{321/64}|=1344.
+\]
+Their total is \(21392\); the nine nonsharp orbits contain \(17472\)
+tuples.  Their scores satisfy \(5<321/64<161/32<81/16\).
+
+The six literal \(M\)-seeds and the two literal \(N\)-seeds are separately
+canonicalized and tested for full-tuple orbit membership.  Each name occurs,
+at most one occurs per orbit, and \(N_3,N_7\) lie in distinct orbits.
+The \(M\)-numerators are \(161\) over \(32\), and the \(N\)-numerators
+are \(322\) over \(64\).  The least representative of the \(N_7\)-orbit
+is \((01,02,12,03,13,45,05)\); its identification with the named seed
+uses the complete tuple test.
+
+The remaining orbit has least representative
+\((01,02,03,04,14,54,64)\), with literal numerator \(642\) over
+\(128\).  Its saved member list contains the exact tuple
+\[
+ (0,1,0,2,1,2,0,3,1,4,1,5,0,6),
+\]
+which is the displayed \(U\)-seed.  This proves its score
+\(642/128=321/64\) by the proved action.  In the saved member file it is
+the record at line \(20074\), labelled orbit \(14\); this particular
+seed is established by the member record rather than by the eight-name check.
+
+Finally, the orbit program independently constructs
+\eqref{catalogue:templates}--\eqref{catalogue:template-masks}, keeping the
+mask before the linear transport.  It checks the five set sizes, their
+pairwise disjointness, and exact equality of their union with \(V_{81/16}\).
+No arbitrary allowed template mask is asserted to preserve the score of an
+unswapped template: the literal set comparison proves the required assertion.
+
+Restrictions to all seven additive lines are saved directly from each tuple,
+at the ordered frequency triples
+\[
+ (1,2,3),(1,4,5),(1,6,7),(2,4,6),(2,5,7),(3,4,7),(3,5,6).
+\]
+A class symbol shared by two restrictions stays the same class; overlaps
+are never renamed or reoriented independently.  After any full transport,
+restriction takes the actual tokens at the transported frequencies.
+
+\subsection{Finite certificate and conclusion}
+
+The proof-critical classifier sources are
+\path{W4_high_cycle_classifier_v1.cpp} and
+\path{W5_low_cycle_classifier_v1.cpp}; their completed summaries and
+witnesses are respectively
+\path{W4_high_cycle_summary_v2.json},
+\path{W4_high_cycle_witnesses_v2.jsonl},
+\path{W5_low_cycle_summary_v1.json}, and
+\path{W5_low_cycle_witnesses_v1.jsonl}.
+The full comparison is implemented in
+\path{W5_complete_local_orbits_v1.py}, with outputs
+\path{W5_complete_local_orbit_summary_v1.json} and
+\path{W5_complete_local_orbit_members_v1.jsonl}.
+These basenames are resolved in the local source and reference directories
+given at the start of this section.
+
+The classifier runners require successful compilation with assertions enabled,
+successful execution, completed summary status, and witness-record counts
+equal to the literal-recheck counts.  The low-cycle runner also checks the
+full raw-leaf array and every record's separation, class domain, cycle branch,
+and denominator.  The programs check their raw-count and record assertions
+before reporting completion.  Witness records preserve unordered edges,
+orientation, group basis, numerator, denominator, tokens, and all seven line
+restrictions.  The orbit runner requires successful completion and the full
+orbit/member counts.  All scores and set comparisons are exact; file
+integrity records in the supplement bind these sources to the retained
+inputs and outputs.  Recorded historical limits were \(120\) seconds for
+compilation, \(600\) seconds for each classifier, and \(120\) seconds for
+the orbit comparison.  A failed or incomplete run is not an accepted
+certificate.
+
+The exhaustive graph and orientation coverage, the safe filter, the exact
+original scores, and the complete tuple comparisons therefore prove every
+assertion of Theorem~\ref{core:catalogue}.  No rank-four compatibility
+assertion is a premise of this classification.

@@ -1,0 +1,582 @@
+{
+  "administrative_files": [
+    {
+      "path": "replay.py",
+      "role": "portable compiler/path administration and exact payload comparison",
+      "stage": "all"
+    },
+    {
+      "path": "README.md",
+      "role": "replay instructions and coverage boundaries",
+      "stage": "all"
+    },
+    {
+      "path": "provenance/INVENTORY.json",
+      "role": "this inventory; self-hash supplied by SHA256SUMS.txt",
+      "stage": "all"
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "role": "all files except this manifest itself",
+      "stage": "all"
+    }
+  ],
+  "archive_provenance": {
+    "full_archive_included": false,
+    "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+    "original_member_manifest_sha256": "ac5785c6d2d17a306a012c579b84ca16bf65fa41f72df6060924875e14ea219c",
+    "selected_regular_members": 21,
+    "selection_basis": "The three active translation units, their complete quoted include chain, both source-generating filters, and precisely the eleven deterministic outputs checked by original REPLAY_v2.sh.",
+    "sha256": "b7eb5521ddf3df2949d354c156a6f4234e886237d25d5d1e06e8c061d3971487"
+  },
+  "files": [
+    {
+      "byte_preserved": true,
+      "bytes": 2551,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/REPLAY_v2.sh",
+      "path": "provenance/original_selected_REPLAY_v2.sh",
+      "role": "original acceptance protocol; use replay.py instead",
+      "sha256": "37a20d7ab31a39bbaf31fa9a7ae8fa089d677805ae876e5469dfb1a692bd14c8",
+      "stage": "selected"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 1424,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/LOCAL_STRUCTURE/W4_high_cycle_certificate_v2.json",
+      "path": "references/local/W4_high_cycle_certificate_v2.json",
+      "role": "original completed output or certificate",
+      "sha256": "20dc65a254561947f7ddb023d866d851345132d1a7379213293b3151a5fd4325",
+      "stage": "local"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 38,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/LOCAL_STRUCTURE/W4_high_cycle_run_v2.log",
+      "path": "references/local/W4_high_cycle_run_v2.log",
+      "role": "original completed output or certificate",
+      "sha256": "90c413c62f5ef5a5e74684ddbfd45b49c65d8552b2401033c5bd30ecb7172a4a",
+      "stage": "local"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 864,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/LOCAL_STRUCTURE/W4_high_cycle_summary_v2.json",
+      "path": "references/local/W4_high_cycle_summary_v2.json",
+      "role": "original completed output or certificate",
+      "sha256": "e3f810a82a60c333f4ed10125768a6116e687f8c2976d6dc4097a9c38a112ee7",
+      "stage": "local"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 561487,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/LOCAL_STRUCTURE/W4_high_cycle_witnesses_v2.jsonl",
+      "path": "references/local/W4_high_cycle_witnesses_v2.jsonl",
+      "role": "original completed output or certificate",
+      "sha256": "ca7efbfc2de8938b57a7b2aa474456f4ff35402b445f5b468966e6e3c3aeff94",
+      "stage": "local"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 1460144,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/LOCAL_STRUCTURE/W5_complete_local_orbit_members_v1.jsonl",
+      "path": "references/local/W5_complete_local_orbit_members_v1.jsonl",
+      "role": "original completed output or certificate",
+      "sha256": "58afa559539bd12474763ed55289f9ae37c42b7daf0fbba6dde0b25e63a84fde",
+      "stage": "local"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 60317,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/LOCAL_STRUCTURE/W5_complete_local_orbit_summary_v1.json",
+      "path": "references/local/W5_complete_local_orbit_summary_v1.json",
+      "role": "original completed output or certificate",
+      "sha256": "7f46139a1c9900dab38d5eed0242393530fdaaf715f4c0d46966bde194610478",
+      "stage": "local"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 880,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/LOCAL_STRUCTURE/W5_complete_local_orbits_certificate_v1.json",
+      "path": "references/local/W5_complete_local_orbits_certificate_v1.json",
+      "role": "original completed output or certificate",
+      "sha256": "d27926cea9fe9d1fb03f72b27b8728b78e70445654c98fc9ba5ba05b9e172089",
+      "stage": "local"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 2648,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/LOCAL_STRUCTURE/W5_complete_local_orbits_run_v1.log",
+      "path": "references/local/W5_complete_local_orbits_run_v1.log",
+      "role": "original completed output or certificate",
+      "sha256": "7a59d135c5625ff5c7a660a22b76c543cd72224b83ab8957efdf04e457b219f6",
+      "stage": "local"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 1664,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/LOCAL_STRUCTURE/W5_low_cycle_certificate_v1.json",
+      "path": "references/local/W5_low_cycle_certificate_v1.json",
+      "role": "original completed output or certificate",
+      "sha256": "d3316f5212c7709f17cc6e67badb9d0d74e9d18cd16b02c88672e63e32b98b0d",
+      "stage": "local"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 38,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/LOCAL_STRUCTURE/W5_low_cycle_run_v1.log",
+      "path": "references/local/W5_low_cycle_run_v1.log",
+      "role": "original completed output or certificate",
+      "sha256": "e4ee90b618d0a9cabb3ce1784db28d0047fda7ea0a609227c76514ae12c7be9d",
+      "stage": "local"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 1286,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/LOCAL_STRUCTURE/W5_low_cycle_summary_v1.json",
+      "path": "references/local/W5_low_cycle_summary_v1.json",
+      "role": "original completed output or certificate",
+      "sha256": "ae0edbf88b1bc733b409ad853e238550951acb0a8f0bd315eba62de314d63de2",
+      "stage": "local"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 188536,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/LOCAL_STRUCTURE/W5_low_cycle_witnesses_v1.jsonl",
+      "path": "references/local/W5_low_cycle_witnesses_v1.jsonl",
+      "role": "original completed output or certificate",
+      "sha256": "c750d0b006da0c6dcb2290337d2875f6b7d1b96e2f43708cae0d0d6c33947e42",
+      "stage": "local"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 1898,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/PREFIX_EXTENSION/W3_nine_seed_full_v1/certificate.json",
+      "path": "references/nine/certificate.json",
+      "role": "original completed output or certificate",
+      "sha256": "215a6a454150cbfa24b5f05d1789eea8ac9011161170c7704bdfc3bac4375806",
+      "stage": "nine"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 0,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/PREFIX_EXTENSION/W3_nine_seed_full_v1/compile.log",
+      "path": "references/nine/compile.log",
+      "role": "original completed output or certificate",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": "nine"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 0,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/PREFIX_EXTENSION/W3_nine_seed_full_v1/math.log",
+      "path": "references/nine/math.log",
+      "role": "original completed output or certificate",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stage": "nine"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 13741,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/PREFIX_EXTENSION/W3_nine_seed_full_v1/output.jsonl",
+      "path": "references/nine/output.jsonl",
+      "role": "original completed output or certificate",
+      "sha256": "277f58bca69ce57d02ed61ce4828d31f437df366ff070241e26e1761460ed4f9",
+      "stage": "nine"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 30262,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/PREFIX_EXTENSION/W3_nine_seed_full_v1/summary.json",
+      "path": "references/nine/summary.json",
+      "role": "original completed output or certificate",
+      "sha256": "a6f4da1007ab3fdfdf61eec352105a2e79bca923b452b943b9e4e726e03907a7",
+      "stage": "nine"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 146,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SLE14-001/evidence/reference.log",
+      "path": "references/nonseparated/reference.log",
+      "role": "original completed output or certificate",
+      "sha256": "99cd6c48d6d80dfa1e00c16f5ea127de967a374071203ed846215ef381af29c7",
+      "stage": "nonseparated"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 829,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SLE14-001/evidence/reference.out",
+      "path": "references/nonseparated/reference.out",
+      "role": "original completed output or certificate",
+      "sha256": "0235ce987bbbc72e67e1cc53d91649ee91e80110be396ad11303c8239ae0474f",
+      "stage": "nonseparated"
+    },
+    {
+      "archive_member": "EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v1.cert",
+      "byte_preserved": true,
+      "bytes": 458,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+      "original_member_sha256": "04d60db300eca6282e1ee9700075dcd1303fb21b9ae9f3fe731b1774069a2958",
+      "path": "references/selected/wave19_catalog_probe_v1.cert",
+      "role": "decisive deterministic output or certificate",
+      "sha256": "04d60db300eca6282e1ee9700075dcd1303fb21b9ae9f3fe731b1774069a2958",
+      "stage": "selected"
+    },
+    {
+      "archive_member": "EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v1.log",
+      "byte_preserved": true,
+      "bytes": 230,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+      "original_member_sha256": "0340e949d0891a7beebec98d2ca8dcb8ca1ab50861c897e72ff0ffbaeeddb5d8",
+      "path": "references/selected/wave19_catalog_probe_v1.log",
+      "role": "decisive deterministic output or certificate",
+      "sha256": "0340e949d0891a7beebec98d2ca8dcb8ca1ab50861c897e72ff0ffbaeeddb5d8",
+      "stage": "selected"
+    },
+    {
+      "archive_member": "EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v1.out",
+      "byte_preserved": true,
+      "bytes": 1028,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+      "original_member_sha256": "2c14a5c55a827f872e4fb905624f9b26b82e53c91403af7745452ba3cfa99428",
+      "path": "references/selected/wave19_catalog_probe_v1.out",
+      "role": "decisive deterministic output or certificate",
+      "sha256": "2c14a5c55a827f872e4fb905624f9b26b82e53c91403af7745452ba3cfa99428",
+      "stage": "selected"
+    },
+    {
+      "archive_member": "EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_v2.cert",
+      "byte_preserved": true,
+      "bytes": 774,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+      "original_member_sha256": "d3d7afb0a918dc14ad35c87e643541a3ab33ab57c1685de81ffa41001c6e514a",
+      "path": "references/selected/wave19_independent_outer_check_v2.cert",
+      "role": "decisive deterministic output or certificate",
+      "sha256": "d3d7afb0a918dc14ad35c87e643541a3ab33ab57c1685de81ffa41001c6e514a",
+      "stage": "selected"
+    },
+    {
+      "archive_member": "EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_v2.log",
+      "byte_preserved": true,
+      "bytes": 352,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+      "original_member_sha256": "b194593e28be886a8b195d4f1e599464d50c3f55b95da99599c83e0859107601",
+      "path": "references/selected/wave19_independent_outer_check_v2.log",
+      "role": "decisive deterministic output or certificate",
+      "sha256": "b194593e28be886a8b195d4f1e599464d50c3f55b95da99599c83e0859107601",
+      "stage": "selected"
+    },
+    {
+      "archive_member": "EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_v2.out",
+      "byte_preserved": true,
+      "bytes": 558,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+      "original_member_sha256": "e5cda75bcd208350d2b721e092161499f488a2ebe706aa2a70b68011e01f3697",
+      "path": "references/selected/wave19_independent_outer_check_v2.out",
+      "role": "decisive deterministic output or certificate",
+      "sha256": "e5cda75bcd208350d2b721e092161499f488a2ebe706aa2a70b68011e01f3697",
+      "stage": "selected"
+    },
+    {
+      "archive_member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v3.cert",
+      "byte_preserved": true,
+      "bytes": 715,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+      "original_member_sha256": "112ce5302a223de33068496062c6f268e25fee8617111756c196f01c854138b4",
+      "path": "references/selected/wave19_uniform_edge_cover_v3.cert",
+      "role": "decisive deterministic output or certificate",
+      "sha256": "112ce5302a223de33068496062c6f268e25fee8617111756c196f01c854138b4",
+      "stage": "selected"
+    },
+    {
+      "archive_member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v3.log",
+      "byte_preserved": true,
+      "bytes": 377,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+      "original_member_sha256": "f824504e3fb7ce1eaa765335ba4d685c4197e5f473a87d5a300687b1ce422641",
+      "path": "references/selected/wave19_uniform_edge_cover_v3.log",
+      "role": "decisive deterministic output or certificate",
+      "sha256": "f824504e3fb7ce1eaa765335ba4d685c4197e5f473a87d5a300687b1ce422641",
+      "stage": "selected"
+    },
+    {
+      "archive_member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v3.out",
+      "byte_preserved": true,
+      "bytes": 2458,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+      "original_member_sha256": "64e0687768926722a680730be412c6e5a77bc9e4a45e6009a3caa86ba980dfa6",
+      "path": "references/selected/wave19_uniform_edge_cover_v3.out",
+      "role": "decisive deterministic output or certificate",
+      "sha256": "64e0687768926722a680730be412c6e5a77bc9e4a45e6009a3caa86ba980dfa6",
+      "stage": "selected"
+    },
+    {
+      "archive_member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v3.per_skeleton.cert",
+      "byte_preserved": true,
+      "bytes": 2824,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+      "original_member_sha256": "0449fda6ac865227a4390b1feec02b2e44a9e5af9ad149a0189fa0bee2769074",
+      "path": "references/selected/wave19_uniform_edge_cover_v3.per_skeleton.cert",
+      "role": "decisive deterministic output or certificate",
+      "sha256": "0449fda6ac865227a4390b1feec02b2e44a9e5af9ad149a0189fa0bee2769074",
+      "stage": "selected"
+    },
+    {
+      "archive_member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v3.witness",
+      "byte_preserved": true,
+      "bytes": 32,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+      "original_member_sha256": "da715e2ac5a35a25fe98e0c2f7d7579f901b9fb576054986be18c2e2d87254ed",
+      "path": "references/selected/wave19_uniform_edge_cover_v3.witness",
+      "role": "decisive deterministic output or certificate",
+      "sha256": "da715e2ac5a35a25fe98e0c2f7d7579f901b9fb576054986be18c2e2d87254ed",
+      "stage": "selected"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 8861,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/LOCAL_STRUCTURE/W4_high_cycle_classifier_v1.cpp",
+      "path": "sources/local/W4_high_cycle_classifier_v1.cpp",
+      "role": "original executable source or runner",
+      "sha256": "ab88589041007126163ca9c3f524c8acd7a8880525939d24410fa71ff2bc90ea",
+      "stage": "local"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 6534,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/LOCAL_STRUCTURE/W4_high_cycle_execution_plan_v1.md",
+      "path": "sources/local/W4_high_cycle_execution_plan_v1.md",
+      "role": "original run plan",
+      "sha256": "10cddd54b1997a0d66dfaecfcdabdc524734cd35755a47b0651ec419daa970e1",
+      "stage": "local"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 1351,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/LOCAL_STRUCTURE/W4_high_cycle_execution_plan_v2.md",
+      "path": "sources/local/W4_high_cycle_execution_plan_v2.md",
+      "role": "original run plan",
+      "sha256": "c4f8411862a7f5b6df1ae0081091c1fbfe6437af0c43566131f502d05a792e37",
+      "stage": "local"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 2757,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/LOCAL_STRUCTURE/W4_high_cycle_runner_v2.py",
+      "path": "sources/local/W4_high_cycle_runner_v2.py",
+      "role": "original executable source or runner",
+      "sha256": "0da542ef63002286fcccda44873c49727e0e36b8233c30ca9188d9e91cc1cf41",
+      "stage": "local"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 4650,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/LOCAL_STRUCTURE/W5_complete_local_orbits_plan_v1.md",
+      "path": "sources/local/W5_complete_local_orbits_plan_v1.md",
+      "role": "original run plan",
+      "sha256": "79def5b39d46042f8d309b8ce4c0a7f454353dcf68eb47db5ba6c8246cdeb318",
+      "stage": "local"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 1659,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/LOCAL_STRUCTURE/W5_complete_local_orbits_runner_v1.py",
+      "path": "sources/local/W5_complete_local_orbits_runner_v1.py",
+      "role": "original executable source or runner",
+      "sha256": "320dc915710742b27c02d530d4a4e426d28726b924e505f551c69a86d742ad40",
+      "stage": "local"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 9645,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/LOCAL_STRUCTURE/W5_complete_local_orbits_v1.py",
+      "path": "sources/local/W5_complete_local_orbits_v1.py",
+      "role": "original executable source or runner",
+      "sha256": "76ed7efd7f32544739af96eda506cb9f4e7a2ec79ba6472bb9c4776496869882",
+      "stage": "local"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 9221,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/LOCAL_STRUCTURE/W5_low_cycle_classifier_v1.cpp",
+      "path": "sources/local/W5_low_cycle_classifier_v1.cpp",
+      "role": "original executable source or runner",
+      "sha256": "307e17d7570dfa6f1953b2d6bcc6109ed8e23ba0a3a65f4ef50bd894d144f48a",
+      "stage": "local"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 5822,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/LOCAL_STRUCTURE/W5_low_cycle_execution_plan_v1.md",
+      "path": "sources/local/W5_low_cycle_execution_plan_v1.md",
+      "role": "original run plan",
+      "sha256": "b868826689963b4feb06fd89f96be0252e8a5310219dead6168bd0b2a99a7c76",
+      "stage": "local"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 3442,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/LOCAL_STRUCTURE/W5_low_cycle_runner_v1.py",
+      "path": "sources/local/W5_low_cycle_runner_v1.py",
+      "role": "original executable source or runner",
+      "sha256": "52960e294d18f38c8ea83f6c67776a95be5a36a3210f198db61317ea14ae49b1",
+      "stage": "local"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 11517,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/PREFIX_EXTENSION/W3_nine_seed_execution_plan_v1.md",
+      "path": "sources/nine/W3_nine_seed_execution_plan_v1.md",
+      "role": "original run plan",
+      "sha256": "e32fd64471946978804f3cf738e655966d0939f536071c9005daacc351a65531",
+      "stage": "nine"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 15553,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/PREFIX_EXTENSION/W3_nine_seed_extension_v1.cpp",
+      "path": "sources/nine/W3_nine_seed_extension_v1.cpp",
+      "role": "original executable source or runner",
+      "sha256": "5cb3905dec6f8e00df0e4debd82eaf93f4be28600c5859acb063351c23a3d6d8",
+      "stage": "nine"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 11152,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/EVIDENCE/PREFIX_EXTENSION/W3_nine_seed_runner_v1.py",
+      "path": "sources/nine/W3_nine_seed_runner_v1.py",
+      "role": "original executable source or runner",
+      "sha256": "f435876ee66d3e920f9c680c13c00bb45ffa8730b298485593396e9d2b087dbc",
+      "stage": "nine"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 2056,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SLE14-001/evidence/RUN_PLAN_v6.md",
+      "path": "sources/nonseparated/RUN_PLAN_v6.md",
+      "role": "original run plan",
+      "sha256": "584227188d3ce134119ca999925ecc4cfdf24fabe0aecad248426497abe21823",
+      "stage": "nonseparated"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 10155,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SLE14-001/evidence/universal_checker_v6.cpp",
+      "path": "sources/nonseparated/universal_checker_v6.cpp",
+      "role": "original executable source or runner",
+      "sha256": "7e0bf65727ab68a11982be93ad6ee1e9691d73247000e158ff2572a0a687697b",
+      "stage": "nonseparated"
+    },
+    {
+      "archive_member": "EVIDENCE/R-WALSH-MAX/wave19_catalog_probe_v3.cpp",
+      "byte_preserved": true,
+      "bytes": 5950,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+      "original_member_sha256": "c3242211b1bdfb6b2310443f9f4ca3a4ed6a20e41863ef2c3ddbabfb69851fdf",
+      "path": "sources/selected/wave19_catalog_probe_v3.cpp",
+      "role": "active source/include/filter",
+      "sha256": "c3242211b1bdfb6b2310443f9f4ca3a4ed6a20e41863ef2c3ddbabfb69851fdf",
+      "stage": "selected"
+    },
+    {
+      "archive_member": "EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_v1.cpp",
+      "byte_preserved": true,
+      "bytes": 14582,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+      "original_member_sha256": "e9895c3ead7a8e077fdfb5cefe1e5440bccd95e8604fb1df3e2f7d049815663d",
+      "path": "sources/selected/wave19_independent_outer_check_v1.cpp",
+      "role": "active source/include/filter",
+      "sha256": "e9895c3ead7a8e077fdfb5cefe1e5440bccd95e8604fb1df3e2f7d049815663d",
+      "stage": "selected"
+    },
+    {
+      "archive_member": "EVIDENCE/R-WALSH-MAX/wave19_independent_outer_check_v2_filter.pl",
+      "byte_preserved": true,
+      "bytes": 404,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+      "original_member_sha256": "d8831c6ec4040be990c96a57f01b70108d0dbb01fb68f8a26b43693c35aa674a",
+      "path": "sources/selected/wave19_independent_outer_check_v2_filter.pl",
+      "role": "active source/include/filter",
+      "sha256": "d8831c6ec4040be990c96a57f01b70108d0dbb01fb68f8a26b43693c35aa674a",
+      "stage": "selected"
+    },
+    {
+      "archive_member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v2.cpp",
+      "byte_preserved": true,
+      "bytes": 16501,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+      "original_member_sha256": "678b56292c8eb62ca4ce5eedd7528eff6b8efe14e74105f3af83cc98985dda86",
+      "path": "sources/selected/wave19_uniform_edge_cover_v2.cpp",
+      "role": "active source/include/filter",
+      "sha256": "678b56292c8eb62ca4ce5eedd7528eff6b8efe14e74105f3af83cc98985dda86",
+      "stage": "selected"
+    },
+    {
+      "archive_member": "EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v3_filter.pl",
+      "byte_preserved": true,
+      "bytes": 652,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+      "original_member_sha256": "2d0129a3c84222ad7d925942e818fdf92bf9d4bba9e433fe7dd3f6521310d886",
+      "path": "sources/selected/wave19_uniform_edge_cover_v3_filter.pl",
+      "role": "active source/include/filter",
+      "sha256": "2d0129a3c84222ad7d925942e818fdf92bf9d4bba9e433fe7dd3f6521310d886",
+      "stage": "selected"
+    },
+    {
+      "archive_member": "EVIDENCE/R-WALSH-MAX/wave5_seven_sharp_skeleton_v1.cpp",
+      "byte_preserved": true,
+      "bytes": 17870,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+      "original_member_sha256": "7232304f95144bc74a2c4a67715ba08eb74699e52a340adefc74ae3e0feea7da",
+      "path": "sources/selected/wave5_seven_sharp_skeleton_v1.cpp",
+      "role": "active source/include/filter",
+      "sha256": "7232304f95144bc74a2c4a67715ba08eb74699e52a340adefc74ae3e0feea7da",
+      "stage": "selected"
+    },
+    {
+      "archive_member": "EVIDENCE/R-WALSH-MAX/wave5_seven_sharp_skeleton_v2.cpp",
+      "byte_preserved": true,
+      "bytes": 14354,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+      "original_member_sha256": "ab379a1a719d496b840210e411e357642cce915fcf8035fde852e5891cd02e12",
+      "path": "sources/selected/wave5_seven_sharp_skeleton_v2.cpp",
+      "role": "active source/include/filter",
+      "sha256": "ab379a1a719d496b840210e411e357642cce915fcf8035fde852e5891cd02e12",
+      "stage": "selected"
+    },
+    {
+      "archive_member": "EVIDENCE/R-WALSH-MAX/wave6_five_sharp_skeleton_v1.cpp",
+      "byte_preserved": true,
+      "bytes": 11047,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+      "original_member_sha256": "68ec89b0363a9886a26ab281e01455cc61e630dfd588b5038369d9a62a412629",
+      "path": "sources/selected/wave6_five_sharp_skeleton_v1.cpp",
+      "role": "active source/include/filter",
+      "sha256": "68ec89b0363a9886a26ab281e01455cc61e630dfd588b5038369d9a62a412629",
+      "stage": "selected"
+    },
+    {
+      "archive_member": "EVIDENCE/R-WALSH-MAX/wave6_six_sharp_skeleton_v1.cpp",
+      "byte_preserved": true,
+      "bytes": 11081,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+      "original_member_sha256": "bc7f4b718e5657c26b3a87b08d7896696a1ad8d4eff0d1725db350d264500f97",
+      "path": "sources/selected/wave6_six_sharp_skeleton_v1.cpp",
+      "role": "active source/include/filter",
+      "sha256": "bc7f4b718e5657c26b3a87b08d7896696a1ad8d4eff0d1725db350d264500f97",
+      "stage": "selected"
+    },
+    {
+      "archive_member": "EVIDENCE/R-WALSH-MAX/wave7_four_sharp_skeleton_v1.cpp",
+      "byte_preserved": true,
+      "bytes": 14260,
+      "origin": "EVIDENCE/FINAL_READER/FINAL_v1/PROOF_WEAK/propositions/P-SELECTED-ONE-001/EVIDENCE_ARCHIVE_v2.tar",
+      "original_member_sha256": "614d647db002ef8558b4f0ad91a7f3f67bde02483bc2732898f01ba94664fec1",
+      "path": "sources/selected/wave7_four_sharp_skeleton_v1.cpp",
+      "role": "active source/include/filter",
+      "sha256": "614d647db002ef8558b4f0ad91a7f3f67bde02483bc2732898f01ba94664fec1",
+      "stage": "selected"
+    }
+  ],
+  "original_preservation": "Original source, runner, plan, output, and certificate bytes are unchanged. Historical absolute paths and status words remain as provenance, not new portability or audit claims.",
+  "purpose": "Minimal byte-preserved computational closure of the final manuscript; packaging does not advance mathematical status."
+}

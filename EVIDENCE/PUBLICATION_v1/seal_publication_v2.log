@@ -1,0 +1,11 @@
+{
+  "status": "PUBLICATION_PACKAGE_SEALED",
+  "package": "PROOF",
+  "file_count": 85,
+  "total_bytes": 3484808,
+  "manifest_sha256": "4e341e5e9f5e4f325761467db63b836e05b54d75ebdc6a50b04e0e001c137e65",
+  "pdf_sha256": "f17571aed8715e0ca7f6da255b8b40561ad170fffd92f993c130a038773fb547",
+  "pages": 60,
+  "validation_sha256": "47d3302a44672f3ddbaff76cbda3d823a6c8e8301c5bb607cd4a5e9885766ba9",
+  "elapsed_seconds": 0.07449633302167058
+}

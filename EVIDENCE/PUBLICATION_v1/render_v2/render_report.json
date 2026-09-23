@@ -1,0 +1,436 @@
+{
+  "pdf": "/Users/williamguo/Documents/codex/Levine Hat Problem/PROOF/main.pdf",
+  "pdf_sha256": "f17571aed8715e0ca7f6da255b8b40561ad170fffd92f993c130a038773fb547",
+  "pages": [
+    {
+      "page": 1,
+      "characters": 2010,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 2,
+      "characters": 2344,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 3,
+      "characters": 550,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 4,
+      "characters": 2411,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 5,
+      "characters": 2481,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 6,
+      "characters": 1493,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 7,
+      "characters": 2525,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 8,
+      "characters": 2102,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 9,
+      "characters": 1912,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 10,
+      "characters": 2059,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 11,
+      "characters": 2323,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 12,
+      "characters": 2167,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 13,
+      "characters": 2187,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 14,
+      "characters": 1773,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 15,
+      "characters": 1839,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 16,
+      "characters": 2006,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 17,
+      "characters": 2505,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 18,
+      "characters": 2837,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 19,
+      "characters": 2714,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 20,
+      "characters": 2130,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 21,
+      "characters": 2923,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 22,
+      "characters": 2195,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 23,
+      "characters": 2425,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 24,
+      "characters": 2766,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 25,
+      "characters": 993,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 26,
+      "characters": 2385,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 27,
+      "characters": 2497,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 28,
+      "characters": 2208,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 29,
+      "characters": 2218,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 30,
+      "characters": 1863,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 31,
+      "characters": 2125,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 32,
+      "characters": 2285,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 33,
+      "characters": 2317,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 34,
+      "characters": 2073,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 35,
+      "characters": 2455,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 36,
+      "characters": 1798,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 37,
+      "characters": 1813,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 38,
+      "characters": 1958,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 39,
+      "characters": 2666,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 40,
+      "characters": 2554,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 41,
+      "characters": 2492,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 42,
+      "characters": 2515,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 43,
+      "characters": 2058,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 44,
+      "characters": 2679,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 45,
+      "characters": 1658,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 46,
+      "characters": 1986,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 47,
+      "characters": 2397,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 48,
+      "characters": 1897,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 49,
+      "characters": 2140,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 50,
+      "characters": 2336,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 51,
+      "characters": 2711,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 52,
+      "characters": 1811,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 53,
+      "characters": 2663,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 54,
+      "characters": 1933,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 55,
+      "characters": 2002,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 56,
+      "characters": 2051,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 57,
+      "characters": 2091,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 58,
+      "characters": 1174,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 59,
+      "characters": 1555,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    },
+    {
+      "page": 60,
+      "characters": 2401,
+      "width": 595.276,
+      "height": 841.89,
+      "outside_page_chars": []
+    }
+  ],
+  "contact_sheets": [
+    "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/PUBLICATION_v1/render_v2/contact-01.png",
+    "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/PUBLICATION_v1/render_v2/contact-02.png",
+    "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/PUBLICATION_v1/render_v2/contact-03.png",
+    "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/PUBLICATION_v1/render_v2/contact-04.png",
+    "/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/PUBLICATION_v1/render_v2/contact-05.png"
+  ],
+  "rendered_pages": 60,
+  "elapsed_seconds": 12.889293208019808,
+  "visual_review": "Pending root inspection; rendering alone is not visual acceptance"
+}
