@@ -1,0 +1,446 @@
+[
+  {
+    "referenced_path": "AUDITS/ALL_DIMENSION_QUANTIZED_BOUND_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/ALL_LOW_QUANTIZED_GAP_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/ALL_RADIUS_HALL_OBSTRUCTION_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/ARBITRARY_REPRESENTATIVE_OBSTRUCTION_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/BENT_RANGE_OBSTRUCTION_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/BIASED_ENVELOPE_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/BOUNDARY_RESPONSE_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/CAPPED_SECOND_MOMENT_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/CLASS_STABILIZATION_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/COHERENT_ENVELOPE_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/COMPLEMENT_COMPONENTS_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/CONDITIONAL_DOUBLE_PAIR_v2/PROMOTION_v1.md",
+    "recovered_exact_path": true,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Path availability only; recovered version may be a prior snapshot."
+  },
+  {
+    "referenced_path": "AUDITS/COUPLED_SIZE_AVOIDANCE_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/DIRECT_COUNT_UNIVERSAL_BOUND_v2/PROMOTION_v1.md",
+    "recovered_exact_path": true,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Path availability only; recovered version may be a prior snapshot."
+  },
+  {
+    "referenced_path": "AUDITS/ENERGY_OBSTRUCTION_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/FANO_EDGE_OBSTRUCTION_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/FOUR_VERTEX_SIGNED_COMPATIBILITY_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/FULL_CYCLE_OBSTRUCTION_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/GENERAL_MOMENT_COUNT_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PROMOTION_v1.md",
+    "recovered_exact_path": true,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Path availability only; recovered version may be a prior snapshot."
+  },
+  {
+    "referenced_path": "AUDITS/HEAVY_CORE_CONCENTRATION_v1/PROMOTION_v1.md",
+    "recovered_exact_path": true,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Path availability only; recovered version may be a prior snapshot."
+  },
+  {
+    "referenced_path": "AUDITS/HYPERPLANE_RANGE_DEFECT_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/INTEGER_SUPPORT_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/LOWER_BOUND_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/LOWER_ONLY_MASS_OBSTRUCTION_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/MARKED_AFFINE_CORE_STRUCTURE_v1/PROMOTION_v1.md",
+    "recovered_exact_path": true,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Path availability only; recovered version may be a prior snapshot."
+  },
+  {
+    "referenced_path": "AUDITS/MULTISCALE_UNIVERSAL_BOUND_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/ODD_SUBSPACE_INCIDENCE_v1/PROMOTION_v1.md",
+    "recovered_exact_path": true,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Path availability only; recovered version may be a prior snapshot."
+  },
+  {
+    "referenced_path": "AUDITS/ORIENTED_UNIVERSAL_BOUND_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/PARAMETERIZED_MULTISCALE_TRANSFER_v1/PROMOTION_v1.md",
+    "recovered_exact_path": true,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Path availability only; recovered version may be a prior snapshot."
+  },
+  {
+    "referenced_path": "AUDITS/QUADRANT_MODULUS_OBSTRUCTION_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/QUANTIZED_JOINT_DEFECT_v1/PROMOTION_v1.md",
+    "recovered_exact_path": true,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Path availability only; recovered version may be a prior snapshot."
+  },
+  {
+    "referenced_path": "AUDITS/QUANTIZED_UNIVERSAL_BOUND_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/RANK_FIVE_MODULAR_BOUND_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/RANK_FOUR_SOURCE_COMBINATION_v1/PROMOTION_v1.md",
+    "recovered_exact_path": true,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Path availability only; recovered version may be a prior snapshot."
+  },
+  {
+    "referenced_path": "AUDITS/RANK_THREE_SHARP_DELETION_v1/PROMOTION_v1.md",
+    "recovered_exact_path": true,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Path availability only; recovered version may be a prior snapshot."
+  },
+  {
+    "referenced_path": "AUDITS/RESIDUAL_OBSTRUCTION_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/SATURATION_DENSITY_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PROMOTION_v1.md",
+    "recovered_exact_path": true,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Path availability only; recovered version may be a prior snapshot."
+  },
+  {
+    "referenced_path": "AUDITS/SUBSPACE_DELETION_AVERAGING_v1/PROMOTION_v1.md",
+    "recovered_exact_path": true,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Path availability only; recovered version may be a prior snapshot."
+  },
+  {
+    "referenced_path": "AUDITS/THREE_RULE_ENVELOPE_v4/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/TRIANGLE_INTERSECTION_v1/PROMOTION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "AUDITS/WEIGHTED_RANGE_AMPLIFICATION_v1/PROMOTION_v1.md",
+    "recovered_exact_path": true,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Path availability only; recovered version may be a prior snapshot."
+  },
+  {
+    "referenced_path": "CANDIDATES/ARBITRARY_REPRESENTATIVE_OBSTRUCTION_v1/CONTRACT_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "CANDIDATES/BIASED_ENVELOPE_v1/CONTRACT_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "CANDIDATES/BOUNDARY_RESPONSE_v1/CONTRACT_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "CANDIDATES/BOUNDARY_RESPONSE_v1/PROOF_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "CANDIDATES/CAPPED_SECOND_MOMENT_v1/CONTRACT_v2.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "CANDIDATES/CLASS_STABILIZATION_v1/CONTRACT_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "CANDIDATES/COHERENT_ENVELOPE_v1/CONTRACT_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "CANDIDATES/ENERGY_OBSTRUCTION_v1/CONTRACT_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "CANDIDATES/FULL_CYCLE_OBSTRUCTION_v1/CONTRACT_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "CANDIDATES/LOWER_BOUND_v1/CONTRACT_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "CANDIDATES/LOWER_BOUND_v1/PROOF_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "CANDIDATES/MULTISCALE_UNIVERSAL_BOUND_v1/CONTRACT_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "CANDIDATES/QUADRANT_MODULUS_OBSTRUCTION_v1/CONTRACT_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "CANDIDATES/RESIDUAL_OBSTRUCTION_v1/CONTRACT_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "CANDIDATES/RESIDUAL_OBSTRUCTION_v1/PROOF_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "CANDIDATES/SATURATION_DENSITY_v1/CONTRACT_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "EVIDENCE/FINITE_LOOKBACK_STOPPING/W2_REACHABLE/ANALYTIC_CERTIFICATE_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "EVIDENCE/GRAPH_SOURCE_ADMISSION/ADMISSION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "EVIDENCE/POSITIVE_FOURIER_METRIC_ENVELOPE/W2_CANONICAL_DISCOVERY/ROOT_RUN_RECONCILIATION_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "EVIDENCE/ROOT/PAUSE_HANDOFF_20261008_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "EVIDENCE/ROOT/REGISTRY_HISTORY_through_R0355.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "EVIDENCE/ROOT/RUN_STATE_HISTORY_through_RS0137.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "EVIDENCE/UPPER_BOUND_AUDIT/ADMITTED_E4_STATEMENT_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "ROUTES/EXTREMAL/SEARCH_DELIVERABLE_W2_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "ROUTES/MULTISCALE_RANGE_AMPLIFICATION/SEARCH_DELIVERABLE_W10_UNIVERSAL_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "ROUTES/OPERATOR/SEARCH_DELIVERABLE_W1_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "ROUTES/ORBITS/SEARCH_DELIVERABLE_W2R2_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "ROUTES/ORIENTED_CHARACTER_STABILITY/GROUPING_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "ROUTES/PARITY_CARRY_REGENERATION/SEARCH_DELIVERABLE_W4_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "ROUTES/PARTITION_REALIZABILITY_GAP/SEARCH_DELIVERABLE_W15_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  },
+  {
+    "referenced_path": "ROUTES/RETAINED_ANCHOR_GATES/SEARCH_DELIVERABLE_W4_v1.md",
+    "recovered_exact_path": false,
+    "source": "Levine_pause_handoff_20261008_v1.md",
+    "note": "Referenced in handoff; body not recovered from packet extraction."
+  }
+]

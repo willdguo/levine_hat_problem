@@ -1,0 +1,19 @@
+# HRP001 v2 promotion
+2026-10-07 23:23 UTC. Status: promoted. Root fully read proof, contract, brief, author manifest, exact premise statements, all four gates and all input manifests. Rehashed current bytes and current r6 checklist; all match. Checklist4210b558e7c438a1414db321ad4ef7f1e0359836bff6a74e99cfa9a2d50b42dd unchanged since hostile review, no supplement required.
+
+Exact SHA256 bindings:
+Proof61396440aa10ca3c2a3448c67d992f6ed2e79dead86e6beefdc1ee6ba4e63268
+Contractcd666012bb60c95dafffc490079219e9731e91bd34d0d509dd6b0b6997d958e8
+Briefacdc805d99f7de65ba2612c4f307fd0c61609e961d5f594cddf4490ec79c2b4c
+Authorf2f92570b70e3fa969a194b3aed10f1220338de8fd0eca8a0f8e83492c1521d3
+R4C001premise6dbf17fc9f2b87f2deda8f5df2c456c0523b98513fc7fca928b336c468900334(P0030)
+CDP001premise79f5dd3ae943bab9054028d27d912c70bad24a23d4ee2dca303b6e2e3e9d0f58(P0036)
+Leakage PASS20a7fc8f6ea2eaefb06c359f769ea8eff80406bc07619142e1f328be9362c4fe
+Hostile PASS19d576b6aeff732a2cc5d3e077f49e834471dc7d5411f23c649c01ec17ccc957
+Hostile manifest47a575728fdd85ed4173dee071df88c015f158ca1eda63eb1534d8614e77226d
+Reconstructionb1a85e710f5dac3fc3ecd7650801baf3bb5c50b307094f121af3266ff3dee3fe
+Reconstruction manifest38746124c3bb5a748e9f39e4f1b7a2b38dca542cf3e0c273a6dc01c22692e868
+Comparison PASSb7565548e53143cc308b922b5efeb94a7ab0c0f376fda94f664930bbec3e1007
+Comparison manifeste3b0f2361d24efe6786f1b149d9651760620be0941d6772a47befd04bc6a7f43
+
+Exact version is verifier-backed and recorded P0038 as promoted. The comparator explicitly reconciles pair-difference versus linear-span inactivity graphs: both prove the same rank-two conditional obstruction and handle the same odd-bundle exception, without asserting those edge sets equal. All graph cases, actual conditioning and fullsubspace transfer, everyd>=5 and actualsharpness checked. No priorv1 gate inherited, its incomplete blind reconstruction remains. R4C001's six inherited sources andCDP001'sMAC001 scope remain attached; no underlying source replay or outside-family/human audit. No mathematical execution in this cadence. This is a sharp graph-probability theorem only, not a numerical game theorem or S0001completion. Future applications require own version-bound cadence.

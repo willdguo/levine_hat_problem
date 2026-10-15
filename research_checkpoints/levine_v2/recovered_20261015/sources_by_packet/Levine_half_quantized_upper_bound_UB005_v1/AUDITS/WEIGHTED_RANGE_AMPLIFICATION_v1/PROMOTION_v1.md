@@ -1,0 +1,20 @@
+# WRA001 v1 promotion
+2026-10-07 21:10UTC. Status: promoted after verifier-backed determination. Root fully read candidate, contract, brief, author manifest and all four gates/manifests, then rehashed exactbytes below. No imported mathematical premises.
+Exactclaim is CONTRACT_v1: arbitrary d>=2, real coefficients includingzeros/empty support, fullrowranges, R_d>=2sqrt(min_(t!=0) sum_(a·t=0)c_a²). The proof's common-extremizer nonnegative deficits and reconstruction's paired-translation deficits were explicitly proved equivalent by fresh comparator under user amendment. Every scalar variance and incidence step internal. All gates passed; hostile states exact theorem proved/no repair. Currentr6 matches hostile, no supplementalitems.
+No different-family/human audit available, none claimed. No mathematical execution. Removes the generic range-amplification dependency of a new multiscale numeric proof; no S0001 resolution. Recorded P0023. Exact proofbytes and all earlier records immutable.
+
+Exact SHA256 bindings:
+f3e191197964e23bf32a59d0d20f01d71f5692796cc6e6f40a347ce41b8e77e5  levine_campaign/STATEMENT.md
+4210b558e7c438a1414db321ad4ef7f1e0359836bff6a74e99cfa9a2d50b42dd  levine_campaign/AUDIT_CHECKLIST.md
+bdc20a8d0c1ea5112d1f1ec3e86ddc2ced2281f13ef4724925a5a1523c59a441  levine_campaign/PROTOCOL_AMENDMENT_EQUIVALENCE_v1.md
+6c313c27dd13b6706f8abba6d7ae0ae6d8d2064f39c4774de1600afa7e45ebee  levine_campaign/CANDIDATES/WEIGHTED_RANGE_AMPLIFICATION_v1/PROOF_v1.md
+f91000d33889ad5b994961a81e721be25bb5493ad0261335ebf7ac46fc1c94fc  levine_campaign/CANDIDATES/WEIGHTED_RANGE_AMPLIFICATION_v1/CONTRACT_v1.md
+f91000d33889ad5b994961a81e721be25bb5493ad0261335ebf7ac46fc1c94fc  levine_campaign/CANDIDATES/WEIGHTED_RANGE_AMPLIFICATION_v1/BRIEF_v1.md
+650512b041326e49e00f52529bc487830d262f9938b2e94f1df4402873a650f1  levine_campaign/CANDIDATES/WEIGHTED_RANGE_AMPLIFICATION_v1/AUTHOR_INPUT_MANIFEST_v1.md
+d130da38ead1db0cb0dbfb1836a00e021219ffa7445a6f7a10e23514ed3d4d2f  levine_campaign/AUDITS/WEIGHTED_RANGE_AMPLIFICATION_v1/LEAKAGE_v1.md
+a3378fdd0955a7c091d482bf813ee1902199ca1504c586736f85b9d1827f9d2d  levine_campaign/AUDITS/WEIGHTED_RANGE_AMPLIFICATION_v1/HOSTILE_v1.md
+83afaa96d5dcb7a52915f5c2c5cd7d132c72b2c99c0fcc78f4395efebc649085  levine_campaign/AUDITS/WEIGHTED_RANGE_AMPLIFICATION_v1/HOSTILE_INPUT_MANIFEST_v1.md
+9a8a1f9c340ffe1fbefc6c0f36164c91e02db18bcb6c2895319e928fc9477117  levine_campaign/AUDITS/WEIGHTED_RANGE_AMPLIFICATION_v1/RECONSTRUCTION_v1.md
+aa346e0de7f2d598e3b5c24ac317d4aea98df003a1745b90982a8c1efb5aee53  levine_campaign/AUDITS/WEIGHTED_RANGE_AMPLIFICATION_v1/RECONSTRUCTION_INPUT_MANIFEST_v1.md
+bf053899a1581afccbcca7cdbf42f1205964e2e7f8689b5a1ad0fd048899a14f  levine_campaign/AUDITS/WEIGHTED_RANGE_AMPLIFICATION_v1/COMPARISON_v1.md
+b7861bdb41340599526408fb562cb2622050b2fd37fefc34e2905e9cbf0afc95  levine_campaign/AUDITS/WEIGHTED_RANGE_AMPLIFICATION_v1/COMPARISON_INPUT_MANIFEST_v1.md

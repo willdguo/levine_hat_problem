@@ -1,0 +1,413 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\Afour}{A_4}
+\newcommand{\Athree}{A_3}
+
+\title{Toward the Optimal Rank-4 Upper Bound for Levine's Hat Problem}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Objective}
+
+We seek to improve the current upper bound for Levine's hat problem at
+rank $4$. The affine-hint-matrix method reduces the problem to bounding
+the quantity $\Afour(\pi)$ over partitions of the $30$ nonconstant affine
+characters on $\Ftwo^4$.
+
+The current bound relevant here is
+\[
+    \Afour(\pi)\le \frac{2427}{224},
+\]
+while extensive computation suggests the sharp value
+\[
+    \boxed{\max_\pi \Afour(\pi)=\frac{171}{16}=10.6875}.
+\]
+The goal is to prove this inequality structurally, without enumerating
+all partitions of the $30$ affine characters.
+
+\section{Affine formulation}
+
+For $a\in\Ftwo^4\setminus\{0\}$ and $b\in\Ftwo$, define the affine
+character
+\[
+    M_{a,b}(x)=\langle a,x\rangle+b \pmod 2,
+    \qquad x\in\Ftwo^4.
+\]
+There are $15\cdot2=30$ such functions. A partition $\pi$ of these
+characters into $C$ classes induces independent fair bits
+$e_1,\ldots,e_C$.
+
+Define
+\[
+\Afour(\pi)
+=
+2^{-C}
+\sum_{e\in\{0,1\}^C}
+\max_{x\in\Ftwo^4}
+\sum_{c=1}^C e_c
+\sum_{(a,b)\in\pi^{-1}(c)}
+M_{a,b}(x).
+\]
+The balanced-matrix hint argument gives
+\[
+    V_2
+    \le
+    \frac1{30}\max_\pi \Afour(\pi).
+\]
+Thus it suffices to prove
+\[
+    \Afour(\pi)\le \frac{171}{16}
+    \qquad\text{for every partition }\pi.
+\]
+
+\section{Graph formulation}
+
+For each $a\in\Ftwo^4\setminus\{0\}$, consider the two characters
+$(a,0)$ and $(a,1)$. If they belong to distinct classes of $\pi$, regard
+$a$ as an edge between those classes; if they belong to the same class,
+regard it as a loop. Thus every partition induces a $15$-edge multigraph
+whose vertices are the partition classes.
+
+All numerically extremal examples found so far have no loops, so the
+relevant objects appear to be ordinary multigraphs. The graph records
+which affine pairs are separated, while the assignment of the two
+orientations $(a,0),(a,1)$ to the endpoints retains additional information.
+
+\section{Codimension-2 restrictions}
+
+Fix a $2$-dimensional subspace
+\[
+    W\le \Ftwo^4.
+\]
+There are exactly $35$ such subspaces. The $12$ nonzero vectors outside
+$W$ project to the three nonzero elements of
+\[
+    \Ftwo^4/W\cong\Ftwo^2.
+\]
+Hence the restriction of the partition to $\Ftwo^4\setminus W$ gives a
+quotient multigraph on three principal quotient classes.
+
+\begin{definition}[Triangle core]
+A codimension-2 restriction is a \emph{triangle core} if, after identifying
+the three quotient classes with $0,1,2$, its twelve edges are exactly
+\[
+    4(01)+4(02)+4(12).
+\]
+The orientations of these twelve frequencies remain free.
+\end{definition}
+
+For a triangle core, write $s_a\in\{\pm1\}$ for the orientation of the
+frequency $a$. The $32$ character orientations
+\[
+    s_a=\pm(-1)^{\langle a,t\rangle},
+    \qquad t\in\Ftwo^4,
+\]
+are invariant up to row permutation and therefore all have the same
+core value.
+
+A complete enumeration of the $2^{12}$ orientations gives
+\[
+\begin{array}{c|c}
+A_{\rm core} & \#\text{ orientations}\\ \hline
+9 & 32\\
+17/2 & 384\\
+8 & 2976\\
+15/2 & 704.
+\end{array}
+\]
+Thus the character orientations are exactly the orientations attaining
+the universal core value $9$.
+
+\section{Established rank-4 core result}
+
+The following is established by exact analysis/computation.
+
+\begin{proposition}[Core completion]
+If a triangle core has one of its $32$ character orientations, then
+\[
+    \Afour(\pi)\le \frac{171}{16}.
+\]
+Equality is attainable.
+
+Moreover, changing a single core pair away from the extremal core
+structure gives
+\[
+    \Afour(\pi)\le \frac{169}{16}.
+\]
+\end{proposition}
+
+Consequently, the remaining difficulty is to control partitions which
+do not contain an extremal triangle core.
+
+\section{The original stability conjecture}
+
+The initial conjecture was:
+
+\begin{conjecture}[Triangle-core stability]
+If
+\[
+    \Afour(\pi)>\frac{169}{16},
+\]
+then there exists a $2$-dimensional subspace $W$ for which the restriction
+of $\pi$ to $\Ftwo^4\setminus W$ is a triangle core.
+\end{conjecture}
+
+Equivalently, one may define a core score $C_W(\pi)$, normalized so that
+an extremal triangle core has score $9$, and set
+\[
+    C(\pi)=\max_W C_W(\pi).
+\]
+The proposed quantitative form was
+\[
+    C(\pi)<9
+    \quad\Longrightarrow\quad
+    \Afour(\pi)\le\frac{169}{16}.
+\]
+
+This conjecture is now false.
+
+\section{Counterexamples and computational evidence}
+
+Simulated annealing has found triangle-core-less partitions with values
+strictly above $169/16$, including
+\[
+    \frac{170.5}{16},\qquad
+    \frac{170.3125}{16},\qquad
+    \frac{169.875}{16},\qquad
+    \frac{169.75}{16}.
+\]
+In particular, three independently found triangle-core-less partitions
+attain
+\[
+    \boxed{\Afour(\pi)=\frac{170.5}{16}=\frac{341}{32}}.
+\]
+
+For comparison, the largest values currently observed are
+\[
+    \frac{171}{16},
+    \qquad
+    \frac{170.75}{16},
+    \qquad
+    \frac{170.5}{16}.
+\]
+The $170.75/16$ example does contain a triangle core; the $170.5/16$
+examples do not.
+
+The relevant partitions are:
+
+\[
+\begin{aligned}
+\frac{170.5}{16}:&
+\ [0,1,0,2,2,1,1,0,3,4,1,2,2,0,2,3,0,2,0,3,1,3,3,0,3,2,3,1,3,0],\\
+\frac{170.5}{16}:&
+\ [0,3,4,3,0,4,1,0,3,1,3,0,4,1,3,1,1,0,4,1,1,0,0,3,3,2,0,4,4,3],\\
+\frac{170.5}{16}:&
+\ [1,5,3,5,1,3,5,4,1,4,3,4,1,4,1,4,5,4,1,4,3,4,1,5,2,0,1,3,3,5].
+\end{aligned}
+\]
+
+Here the entries are the class labels of
+\[
+(a,0),(a,1),\qquad a=1,\ldots,15,
+\]
+in that order.
+
+A separate triangle-core example attaining $170.75/16$ is
+\[
+[0,1,1,2,0,2,0,3,1,0,2,1,2,0,4,2,1,0,2,1,
+ 2,0,5,0,0,1,1,2,0,2].
+\]
+
+These observations suggest that the precise triangle-core stability
+mechanism is false, but that the desired global bound may still hold.
+
+\section{A new conjectural bottleneck}
+
+The triangle-core-less value
+\[
+    \frac{341}{32}
+\]
+is currently the largest value observed among all triangle-core-less
+partitions.
+
+This motivates the following conjecture.
+
+\begin{conjecture}[Non-core bottleneck]
+If $\pi$ contains no triangle core, then
+\[
+    \boxed{\Afour(\pi)\le\frac{341}{32}}.
+\]
+\end{conjecture}
+
+If true, this gives a clean dichotomy:
+\[
+\begin{cases}
+\pi\text{ has no triangle core}
+    &\Longrightarrow \Afour(\pi)\le341/32,\\[2mm]
+\pi\text{ has a triangle core}
+    &\Longrightarrow \Afour(\pi)\le171/16.
+\end{cases}
+\]
+Since $341/32<171/16$, the desired global bound follows.
+
+The numerical evidence suggests that $341/32$ may therefore be the
+absolute bottleneck for the non-core regime, while $171/16$ is attained
+only in the rigid triangle-core regime.
+
+\section{Why the graph formulation remains promising}
+
+For each $W$, the twelve frequencies outside $W$ form a quotient
+multigraph. The original strategy attempted to show that a large value
+of $\Afour(\pi)$ forces this multigraph to be the triangle
+\[
+    4(01)+4(02)+4(12).
+\]
+The counterexamples show that this is too rigid: near-extremal
+triangle-core-less restrictions can instead concentrate their twelve
+edges on four quotient vertices.
+
+Thus a more flexible structural statement is needed. The promising
+objects are small-support quotient multigraphs rather than triangle
+cores themselves.
+
+In particular, the observed $341/32$ examples have a codimension-2
+restriction supported on four classes, suggesting that one should first
+classify the possible four-vertex quotient multigraphs and then bound
+the corresponding affine orientations.
+
+The number of unlabeled loopless multigraphs on four vertices with
+twelve edges and all four vertices present is finite (and small enough
+for exhaustive classification). This replaces the original search over
+all partitions of $30$ affine characters by a finite collection of
+quotient topologies together with their orientation/completion problems.
+
+\section{Rank-3 restriction strategy}
+
+For each $W$, the quotient restriction is a rank-3 affine-hint instance
+on $14$ affine characters. The exact rank-3 optimum is
+\[
+    \Athree(\pi)\le\frac{81}{16}.
+\]
+There are exactly $3920$ labelled equality partitions, forming eight
+orbits under $\operatorname{AGL}(3,2)$, and every non-extremal rank-3
+partition satisfies
+\[
+    \Athree(\pi)\le
+    \frac{161}{32}
+    =
+    \frac{81}{16}-\frac1{32}.
+\]
+
+This gives a potentially useful finite-state formulation. Rather than
+enumerating the $30$-column rank-4 partitions, one can regard each of
+the $35$ codimension-2 restrictions as a rank-3 state. Two restrictions
+overlap in six affine characters, so their rank-3 states must satisfy
+explicit compatibility constraints.
+
+A possible exact search is therefore:
+
+\begin{enumerate}[nosep]
+    \item choose a small collection of $2$-spaces $W$;
+    \item assign one of the $3920$ rank-3 extremal states to each
+          selected restriction;
+    \item enforce compatibility on their six-column intersections;
+    \item derive conditional upper bounds for the remaining
+          restrictions;
+    \item prune whenever the resulting global bound is at most
+          $171/16$.
+\end{enumerate}
+
+The key computational object is consequently the \emph{conditional
+rank-3 optimum under overlap constraints}, rather than the space of all
+rank-4 partitions.
+
+\section{Candidate proof architecture}
+
+A successful proof could take the following form.
+
+\begin{enumerate}[label=\textbf{Lemma \Alph*.},nosep]
+    \item \textbf{Rank-3 stability.}
+    Quantify the loss in $\Athree$ when a restriction is sufficiently far
+    from the $3920$ rank-3 extremizers.
+
+    \item \textbf{Overlap rigidity.}
+    Show that sufficiently many near-extremal rank-3 restrictions of a
+    rank-4 partition must be mutually compatible.
+
+    \item \textbf{Quotient classification.}
+    Classify the resulting compatible quotient multigraphs. The
+    triangle
+    \[
+        4(01)+4(02)+4(12)
+    \]
+    should form one extremal topology, while the remaining topologies
+    should incur a quantitative loss.
+
+    \item \textbf{Triangle-core orientation rigidity.}
+    Use the exact characterization
+    \[
+        s_a=\pm(-1)^{\langle a,t\rangle}
+    \]
+    of the $32$ extremal orientations.
+
+    \item \textbf{Core completion.}
+    For an extremal triangle core, prove
+    \[
+        \Afour(\pi)\le\frac{171}{16},
+    \]
+    with equality attainable.
+
+    \item \textbf{Non-core defect bound.}
+    Prove the stronger non-core statement
+    \[
+        \Afour(\pi)\le\frac{341}{32}
+    \]
+    whenever no triangle core exists.
+\end{enumerate}
+
+Lemmas \textbf{D}--\textbf{E} are essentially established. The main
+open problem is therefore to replace the false triangle-core stability
+conjecture by a quantitative structural statement strong enough to
+separate the non-core regime from the $171/16$ extremizers.
+
+\section{Immediate research target}
+
+The most concrete target is:
+
+\[
+\boxed{
+\text{Classify the codimension-2 quotient multigraphs capable of }
+\Afour(\pi)>\frac{341}{32}.
+}
+\]
+
+If every such graph is forced to be the triangle core, then the desired
+bound follows from the established core theorem. If four-vertex
+topologies survive, determine their exact maximum. The current
+computational evidence strongly suggests that the largest non-triangle
+value is
+\[
+    \frac{341}{32},
+\]
+so proving this value as the exact non-core maximum would isolate the
+remaining difficulty sharply.
+
+\end{document}

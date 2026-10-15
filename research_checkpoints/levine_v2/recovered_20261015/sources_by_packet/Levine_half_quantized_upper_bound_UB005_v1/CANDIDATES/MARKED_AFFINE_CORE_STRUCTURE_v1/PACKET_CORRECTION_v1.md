@@ -1,0 +1,3 @@
+# Reconstruction packet correction
+
+2026-10-07 22:44 UTC. Status: candidate. Leakagev1 FAILc6f870c65fae1cca9b2101d7ed8a745d8e091eb4881e52c6292d2d0ffba42807 is preserved. Root fully read it. CONTRACT_v2 removes only the derived numerical kernel-edge count sentence from CONTRACT_v1, and changes its heading version. BRIEF_v2 points to the corrected contract and changes its heading. No hypothesis, required conclusion, model definition or mathematical proof was changed. The exact proof75dd8344bc24885ab2a28154a1315fdb683b2ac1ed813f4107c3276c94bd58f3 remains untouched. New reconstruction packet requires a fresh leakage check before further gates. No old failure is erased or unchanged packet resubmitted.

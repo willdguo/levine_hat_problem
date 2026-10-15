@@ -1,0 +1,9 @@
+# R3S001 v1 promotion
+
+2026-10-07 22:00 UTC. Status: promoted. Exact contract5c97bb5a9dd0219ee1d3f6d1133f1b0486685415358ed8a5ab3aeb2691b3b84d, proofd02772fa6234435cebe44037a0e3486bc65d41da452779c0f9e14c4d14bf3e5f, brief9d722da9cb49ac1a42b00490b0382443ab7b58787f64de99f8d952833f7a81fb. No imported mathematical premises.
+
+Full unchanged-version gates: leakagePASSb875e417da565d60451c5a9044715980d5651dcf7b7326037791bcaabf18b241; hostilePASS4f5d646abd5586b197d0205c62b86bdfc147d5c676cb9e4664f5fb147593d01e andmanifest636a0baca97d08391aacd014a34f9fa5f11dfe5dc00f8a406fe82564a57242e0; completeblindreconstructionb07fbb14e340943f987b4792463cd18d6d82db043b0637af412da10dcbc7bd41 andmanifest17d8722b5b3a61bdf3c9b9c1b792f82978c91ead5b9b695877a8f5b1a4586a7e; comparisonPASS7d4ceccd93c41a631b2506d7e6d4ae68605ef865226ec13396e98f7f44ef6c7a andmanifest922f372836d26db51ca4f1177f3229f033342d6cfff7f82087ac28f7e4a397b8. Author provenancef81f5d64b46d153dd65364b85cf4bd91e197e7a3d0212482e4c217c7ba135368.
+
+Root fully read candidate, contract, brief, author manifest and all four gates/manifests, rehashed exact bytes. Current checklist r6 hash4210b558e7c438a1414db321ad4ef7f1e0359836bff6a74e99cfa9a2d50b42dd equals hostile input, no supplemental items. Comparison explicitly proves central forest-event certificate equivalence under user amendment; different local proofs remain recorded. Attached-leaf and disjoint-edge witnesses induce exactly the same entire labelled active-set law, not merely matching final expectations.
+
+The exact version is verifier-backed and recorded in PROVED.md as P0027. Every permitted graph has P(odd active relation)>=3/16 and expected minimum deletion>=3/16; one actual graph attains both. No classification/minimality/infinite-game conclusion is promoted. No mathematical execution, outside-family model or human audit has run. Highest status promoted, not independently audited.

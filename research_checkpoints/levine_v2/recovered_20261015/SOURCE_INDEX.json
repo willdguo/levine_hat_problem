@@ -1,0 +1,2042 @@
+[
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/CONTRACT_v1.md",
+    "source_bytes": 2770,
+    "sha256": "bc7cef246e9a2946ae1312b7445d8c430555b6ce30723b1d166d13d1ec6ff669",
+    "offset": 138224,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PROOF_v1.md",
+    "source_bytes": 11932,
+    "sha256": "263ef23e4d3e9fdea5760c4e7a2b72f5eea23921f76026260eca12fa40858b39",
+    "offset": 141209,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/BRIEF_v1.md",
+    "source_bytes": 1151,
+    "sha256": "0797bf02fda1794f2195d0fab4b2cac25352712e554b4640f8fe2f9c4148f68b",
+    "offset": 153355,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/BRIEF_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/AUTHOR_INPUT_MANIFEST_v1.md",
+    "source_bytes": 6164,
+    "sha256": "0fcac75a9f03a9696dab2ca92f5290125edab0d3da8e406e5ec63d0425c9f329",
+    "offset": 154736,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/AUTHOR_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/E4_STATEMENT_v1.md",
+    "source_bytes": 3407,
+    "sha256": "7d14b335a213458f37319fa3305ed4f7a2ce9ea67ff74997723d96597a3682dc",
+    "offset": 161130,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/E4_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/PMT_STATEMENT_v1.md",
+    "source_bytes": 4579,
+    "sha256": "0ba9324a64d68ced98bea68cfd755b3410eb5f038a555761e798853cc8da18c2",
+    "offset": 164768,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/PMT_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/QJD_STATEMENT_v1.md",
+    "source_bytes": 2341,
+    "sha256": "7d74389882bb0a4cee113777514d37651b09fbbe72d1a8dbc9126ec3295ff2bd",
+    "offset": 169578,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/QJD_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/R3S_STATEMENT_v1.md",
+    "source_bytes": 999,
+    "sha256": "5c97bb5a9dd0219ee1d3f6d1133f1b0486685415358ed8a5ab3aeb2691b3b84d",
+    "offset": 172149,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/R3S_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/SDA_STATEMENT_v1.md",
+    "source_bytes": 1104,
+    "sha256": "69c88927a05bb84043a5bba1fd7afb117ab9e71c892718d8e7c567d26a119b83",
+    "offset": 173379,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/SDA_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/HRP_STATEMENT_v2.md",
+    "source_bytes": 1812,
+    "sha256": "cd666012bb60c95dafffc490079219e9731e91bd34d0d509dd6b0b6997d958e8",
+    "offset": 174716,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/HRP_STATEMENT_v2.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PROMOTION_v1.md",
+    "source_bytes": 3364,
+    "sha256": "71021b09def48f3f5411f41ab9d9aef75afbbd99e949763e691816076c979508",
+    "offset": 176745,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/LEAKAGE_v1.md",
+    "source_bytes": 7200,
+    "sha256": "e8b49b1f07e8e1c8e8574296571bac7a964f6319c9b08e7ae872885fccc08eb0",
+    "offset": 180324,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/LEAKAGE_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/HOSTILE_v1.md",
+    "source_bytes": 20388,
+    "sha256": "0bb5818e1f4c0432bc759091e3daabd47fd4f44cf5ae5833dce066983670d25a",
+    "offset": 187740,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/HOSTILE_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/HOSTILE_INPUT_MANIFEST_v1.md",
+    "source_bytes": 6178,
+    "sha256": "20a767d376669d58dc7abba589b8a72b894bf47ad7a05a512d95d890d34045f2",
+    "offset": 208358,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/HOSTILE_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/RECONSTRUCTION_v1.md",
+    "source_bytes": 13008,
+    "sha256": "1ed9c1e3c6efd4072a8dc492103502df064de813ba4c38659d2ca251302080f0",
+    "offset": 214759,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/RECONSTRUCTION_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/RECONSTRUCTION_INPUT_MANIFEST_v1.md",
+    "source_bytes": 4687,
+    "sha256": "d28fb8c1834d37b07137f55e603e8ee97f60ca11da614694328a05d0f07c472e",
+    "offset": 228004,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/RECONSTRUCTION_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/COMPARISON_v1.md",
+    "source_bytes": 16459,
+    "sha256": "1d18fba2c852eed6a0a0e2d325d581eaad1d8b58216a633adaf62b44671a2667",
+    "offset": 232910,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/COMPARISON_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/COMPARISON_INPUT_MANIFEST_v1.md",
+    "source_bytes": 6094,
+    "sha256": "21f48acad6f7671d1e6941481976af11aeae5221b925569f4b649af435474248",
+    "offset": 249602,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/COMPARISON_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/PROOF_v1.md",
+    "source_bytes": 15530,
+    "sha256": "8786164e33d6eb0cceb4ec8ffbec10b5db58f74e0146d7b12f308a3b4e7f0f6d",
+    "offset": 255917,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/CONTRACT_v1.md",
+    "source_bytes": 4579,
+    "sha256": "0ba9324a64d68ced98bea68cfd755b3410eb5f038a555761e798853cc8da18c2",
+    "offset": 271670,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 4579,
+    "sha256": "0ba9324a64d68ced98bea68cfd755b3410eb5f038a555761e798853cc8da18c2",
+    "offset": 276482,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/SDA001_STATEMENT_v1.md",
+    "source_bytes": 1104,
+    "sha256": "69c88927a05bb84043a5bba1fd7afb117ab9e71c892718d8e7c567d26a119b83",
+    "offset": 281292,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/SDA001_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/WRA001_STATEMENT_v1.md",
+    "source_bytes": 794,
+    "sha256": "f91000d33889ad5b994961a81e721be25bb5493ad0261335ebf7ac46fc1c94fc",
+    "offset": 282626,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/WRA001_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "AUDITS/PARAMETERIZED_MULTISCALE_TRANSFER_v1/PROMOTION_v1.md",
+    "source_bytes": 2010,
+    "sha256": "8ff2b424cefbbf1ac5566341aab0ca2e0fe5d6386ae5dea88471901fc50513bc",
+    "offset": 283640,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/AUDITS/PARAMETERIZED_MULTISCALE_TRANSFER_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/PROOF_v1.md",
+    "source_bytes": 14716,
+    "sha256": "5e4c9632b409b136bdd2c646cd00d47545e005ac52e10a8dda05a4703a1c31fe",
+    "offset": 285860,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/CONTRACT_v1.md",
+    "source_bytes": 2341,
+    "sha256": "7d74389882bb0a4cee113777514d37651b09fbbe72d1a8dbc9126ec3295ff2bd",
+    "offset": 300788,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/RANK_FOUR_SOURCE_COMBINATION_PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 2091,
+    "sha256": "6dbf17fc9f2b87f2deda8f5df2c456c0523b98513fc7fca928b336c468900334",
+    "offset": 303393,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/RANK_FOUR_SOURCE_COMBINATION_PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/RANK_THREE_SHARP_DELETION_PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 999,
+    "sha256": "5c97bb5a9dd0219ee1d3f6d1133f1b0486685415358ed8a5ab3aeb2691b3b84d",
+    "offset": 305744,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/RANK_THREE_SHARP_DELETION_PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/SUBSPACE_DELETION_AVERAGING_PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 1104,
+    "sha256": "69c88927a05bb84043a5bba1fd7afb117ab9e71c892718d8e7c567d26a119b83",
+    "offset": 307006,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/SUBSPACE_DELETION_AVERAGING_PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/WEIGHTED_RANGE_AMPLIFICATION_PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 794,
+    "sha256": "f91000d33889ad5b994961a81e721be25bb5493ad0261335ebf7ac46fc1c94fc",
+    "offset": 308373,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/WEIGHTED_RANGE_AMPLIFICATION_PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 2341,
+    "sha256": "7d74389882bb0a4cee113777514d37651b09fbbe72d1a8dbc9126ec3295ff2bd",
+    "offset": 309389,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "AUDITS/QUANTIZED_JOINT_DEFECT_v1/PROMOTION_v1.md",
+    "source_bytes": 1904,
+    "sha256": "308c68b5616bc7ff208d1912424f9f2887f87f6e9a4e0983a146bd34d2e8b2ab",
+    "offset": 311939,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/AUDITS/QUANTIZED_JOINT_DEFECT_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/RANK_THREE_SHARP_DELETION_v1/PROOF_v1.md",
+    "source_bytes": 11979,
+    "sha256": "d02772fa6234435cebe44037a0e3486bc65d41da452779c0f9e14c4d14bf3e5f",
+    "offset": 314056,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/RANK_THREE_SHARP_DELETION_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/RANK_THREE_SHARP_DELETION_v1/CONTRACT_v1.md",
+    "source_bytes": 999,
+    "sha256": "5c97bb5a9dd0219ee1d3f6d1133f1b0486685415358ed8a5ab3aeb2691b3b84d",
+    "offset": 326249,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/RANK_THREE_SHARP_DELETION_v1/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/RANK_THREE_SHARP_DELETION_v1/PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 999,
+    "sha256": "5c97bb5a9dd0219ee1d3f6d1133f1b0486685415358ed8a5ab3aeb2691b3b84d",
+    "offset": 327472,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/RANK_THREE_SHARP_DELETION_v1/PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "AUDITS/RANK_THREE_SHARP_DELETION_v1/PROMOTION_v1.md",
+    "source_bytes": 1899,
+    "sha256": "8685fbc32f9464dd0c44a42f2c63927023e169e7581790b39cfd6b136b01cf53",
+    "offset": 328683,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/AUDITS/RANK_THREE_SHARP_DELETION_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/SUBSPACE_DELETION_AVERAGING_v1/PROOF_v1.md",
+    "source_bytes": 5806,
+    "sha256": "377adfd6c3d042bf1d4c54995b7667547c8839a064c64ea815b34b9be89ad2b5",
+    "offset": 330796,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/SUBSPACE_DELETION_AVERAGING_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/SUBSPACE_DELETION_AVERAGING_v1/CONTRACT_v1.md",
+    "source_bytes": 1104,
+    "sha256": "69c88927a05bb84043a5bba1fd7afb117ab9e71c892718d8e7c567d26a119b83",
+    "offset": 336819,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/SUBSPACE_DELETION_AVERAGING_v1/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/SUBSPACE_DELETION_AVERAGING_v1/PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 1104,
+    "sha256": "69c88927a05bb84043a5bba1fd7afb117ab9e71c892718d8e7c567d26a119b83",
+    "offset": 338150,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/SUBSPACE_DELETION_AVERAGING_v1/PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "AUDITS/SUBSPACE_DELETION_AVERAGING_v1/PROMOTION_v1.md",
+    "source_bytes": 2910,
+    "sha256": "a7e80ab929b50cba8b90ebfbfc41551ab2ab886600d28c08a63f05c0f6f7f62f",
+    "offset": 339468,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/AUDITS/SUBSPACE_DELETION_AVERAGING_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/WEIGHTED_RANGE_AMPLIFICATION_v1/PROOF_v1.md",
+    "source_bytes": 5263,
+    "sha256": "6c313c27dd13b6706f8abba6d7ae0ae6d8d2064f39c4774de1600afa7e45ebee",
+    "offset": 342593,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/WEIGHTED_RANGE_AMPLIFICATION_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/WEIGHTED_RANGE_AMPLIFICATION_v1/CONTRACT_v1.md",
+    "source_bytes": 794,
+    "sha256": "f91000d33889ad5b994961a81e721be25bb5493ad0261335ebf7ac46fc1c94fc",
+    "offset": 348073,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/WEIGHTED_RANGE_AMPLIFICATION_v1/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/WEIGHTED_RANGE_AMPLIFICATION_v1/PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 794,
+    "sha256": "f91000d33889ad5b994961a81e721be25bb5493ad0261335ebf7ac46fc1c94fc",
+    "offset": 349094,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/WEIGHTED_RANGE_AMPLIFICATION_v1/PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "AUDITS/WEIGHTED_RANGE_AMPLIFICATION_v1/PROMOTION_v1.md",
+    "source_bytes": 2918,
+    "sha256": "8447fb59be84ed52c37df9ef39a9087a1eadd5b84ea9612ef464d6327bbfc1df",
+    "offset": 350103,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/AUDITS/WEIGHTED_RANGE_AMPLIFICATION_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/PROOF_v1.md",
+    "source_bytes": 10509,
+    "sha256": "e8c928a1c9ad1a5f0de04d45f41af1f1c766ddf1fa7be59d4f136a1eda8aa635",
+    "offset": 353237,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/CONTRACT_v1.md",
+    "source_bytes": 2091,
+    "sha256": "6dbf17fc9f2b87f2deda8f5df2c456c0523b98513fc7fca928b336c468900334",
+    "offset": 363964,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_CLIQUE_BOUND_v1/CLAIM_CONTRACT_v1.md",
+    "source_bytes": 857,
+    "sha256": "44b4606f6b77bf33ffcdcff8d94e8d7938d95651386173a2b262ab18c350484a",
+    "offset": 366311,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_CLIQUE_BOUND_v1/CLAIM_CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_CLIQUE_PROBABILITY_v1/CLAIM_CONTRACT_v1.md",
+    "source_bytes": 1333,
+    "sha256": "d8e13c0d5316e4ac96a85ee460c2631b77d647aff134787ae35ce29a503cc49f",
+    "offset": 367431,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_CLIQUE_PROBABILITY_v1/CLAIM_CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_DENSE_SUPPORT_v1/CLAIM_CONTRACT_v1.md",
+    "source_bytes": 1420,
+    "sha256": "3aaae8476c988fd4566c7b914bf20392f8d024e5bbbe49bc680996dc40bdea90",
+    "offset": 369022,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_DENSE_SUPPORT_v1/CLAIM_CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_RANK_NINE_TREE_v1/CLAIM_CONTRACT_v1.md",
+    "source_bytes": 1285,
+    "sha256": "9c636a07afed58f9c7baf6fd785c5d593a4a119f98a4c9452cabc16d6997acbe",
+    "offset": 370701,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_RANK_NINE_TREE_v1/CLAIM_CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_SINGLE_DOUBLE_v1/CLAIM_CONTRACT_v1.md",
+    "source_bytes": 1255,
+    "sha256": "db8b812b82ed0ef3aaa729de83ab932e9cdfae1abb70af40335f32c6d771b178",
+    "offset": 372244,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_SINGLE_DOUBLE_v1/CLAIM_CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_SPARSE_SHORT_CYCLES_v1/CLAIM_CONTRACT_v1.md",
+    "source_bytes": 1393,
+    "sha256": "9a9f85084125db86167d205fbb7dd27941bd531fa7e8c3b618cb8353e5d9bc43",
+    "offset": 373763,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_SPARSE_SHORT_CYCLES_v1/CLAIM_CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 2091,
+    "sha256": "6dbf17fc9f2b87f2deda8f5df2c456c0523b98513fc7fca928b336c468900334",
+    "offset": 375384,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "AUDITS/RANK_FOUR_SOURCE_COMBINATION_v1/PROMOTION_v1.md",
+    "source_bytes": 2104,
+    "sha256": "fe0a0c321c2043a741b370eb61b0463c5520007e775074f994085418cc649ffa",
+    "offset": 377690,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/AUDITS/RANK_FOUR_SOURCE_COMBINATION_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PROOF_v1.md",
+    "source_bytes": 13468,
+    "sha256": "61396440aa10ca3c2a3448c67d992f6ed2e79dead86e6beefdc1ee6ba4e63268",
+    "offset": 380013,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/CONTRACT_v1.md",
+    "source_bytes": 1812,
+    "sha256": "cd666012bb60c95dafffc490079219e9731e91bd34d0d509dd6b0b6997d958e8",
+    "offset": 393702,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PREMISES/CDP001_STATEMENT_v2.md",
+    "source_bytes": 1458,
+    "sha256": "79f5dd3ae943bab9054028d27d912c70bad24a23d4ee2dca303b6e2e3e9d0f58",
+    "offset": 395752,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PREMISES/CDP001_STATEMENT_v2.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PREMISES/R4C001_STATEMENT_v1.md",
+    "source_bytes": 2091,
+    "sha256": "6dbf17fc9f2b87f2deda8f5df2c456c0523b98513fc7fca928b336c468900334",
+    "offset": 397448,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PREMISES/R4C001_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "AUDITS/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PROMOTION_v1.md",
+    "source_bytes": 2213,
+    "sha256": "65c41930f91c59d797a31933bcb72dd9486d864523be2cdffddbe0975ca19ec9",
+    "offset": 399757,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/AUDITS/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/PROOF_v1.md",
+    "source_bytes": 10804,
+    "sha256": "7cc5cf368713c0dced35803c83f86af8c36bdd67a71844b5abf029d48b363fcf",
+    "offset": 402181,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/CONTRACT_v1.md",
+    "source_bytes": 1458,
+    "sha256": "79f5dd3ae943bab9054028d27d912c70bad24a23d4ee2dca303b6e2e3e9d0f58",
+    "offset": 413198,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/PREMISES/MAC001_STATEMENT_v1.md",
+    "source_bytes": 1246,
+    "sha256": "44147ca4a80ebb83730d070f77c3ca617b2906478a3af745a6ab0d8f41a22c33",
+    "offset": 414886,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/PREMISES/MAC001_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "AUDITS/CONDITIONAL_DOUBLE_PAIR_v2/PROMOTION_v1.md",
+    "source_bytes": 2427,
+    "sha256": "7f489a902ad769b5ca94b88080208d3f222f3a62e3620352d39e6ec93d6139e9",
+    "offset": 416342,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/AUDITS/CONDITIONAL_DOUBLE_PAIR_v2/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/MARKED_AFFINE_CORE_STRUCTURE_v1/PROOF_v1.md",
+    "source_bytes": 9000,
+    "sha256": "75dd8344bc24885ab2a28154a1315fdb683b2ac1ed813f4107c3276c94bd58f3",
+    "offset": 418984,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/MARKED_AFFINE_CORE_STRUCTURE_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/MARKED_AFFINE_CORE_STRUCTURE_v1/CONTRACT_v2.md",
+    "source_bytes": 1246,
+    "sha256": "44147ca4a80ebb83730d070f77c3ca617b2906478a3af745a6ab0d8f41a22c33",
+    "offset": 428202,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/MARKED_AFFINE_CORE_STRUCTURE_v1/CONTRACT_v2.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "AUDITS/MARKED_AFFINE_CORE_STRUCTURE_v1/PROMOTION_v1.md",
+    "source_bytes": 2336,
+    "sha256": "469ee49242fdbcf0177c52415cc95b5b28b3247d69e285240c6eff56a02a3ca7",
+    "offset": 429663,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/AUDITS/MARKED_AFFINE_CORE_STRUCTURE_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/PREMISE_PLACEMENT_ADDENDUM_v1.md",
+    "source_bytes": 728,
+    "sha256": "07d089034bc3c79ea77a1cc0f8d1c125a5ff119c26656e5b5b1648bc7d68166e",
+    "offset": 432229,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/PREMISE_PLACEMENT_ADDENDUM_v1.md"
+  },
+  {
+    "packet": "Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_path": "CANDIDATES/MARKED_AFFINE_CORE_STRUCTURE_v1/PACKET_CORRECTION_v1.md",
+    "source_bytes": 706,
+    "sha256": "6abca2a3912f3543b7240664531473bfb06919b6dece0a353779d99146e7f93f",
+    "offset": 433183,
+    "archive_path": "sources_by_packet/Levine_all_dimension_upper_bound_UB006_v1/CANDIDATES/MARKED_AFFINE_CORE_STRUCTURE_v1/PACKET_CORRECTION_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "STATEMENT.md",
+    "source_bytes": 3338,
+    "sha256": "f3e191197964e23bf32a59d0d20f01d71f5692796cc6e6f40a347ce41b8e77e5",
+    "offset": 16803,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/STATEMENT.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDIT_CHECKLIST.md",
+    "source_bytes": 9408,
+    "sha256": "5972d4e93e04422f572c2f01647cc088f5e93c1d4d8169b38927dfd2f07008a4",
+    "offset": 20331,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDIT_CHECKLIST.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "PROTOCOL_AMENDMENT_EQUIVALENCE_v1.md",
+    "source_bytes": 2510,
+    "sha256": "bdc20a8d0c1ea5112d1f1ec3e86ddc2ced2281f13ef4724925a5a1523c59a441",
+    "offset": 29947,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/PROTOCOL_AMENDMENT_EQUIVALENCE_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/CONTRACT_v2.md",
+    "source_bytes": 5801,
+    "sha256": "956f6fb7d84dd7ad11231420039173caaf8e57a623d7b48f0bff4648f46180cd",
+    "offset": 32686,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/CONTRACT_v2.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/PROOF_v1.md",
+    "source_bytes": 22335,
+    "sha256": "4b8b330ecd891ddb4d3cd7c9e1511868e11b1049efec5aeb571fb9ad3381aa64",
+    "offset": 38714,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/BRIEF_v2.md",
+    "source_bytes": 760,
+    "sha256": "ec4af10b0d475240434b3b3d0107fbaa9637e64a4a5c1975c413b229093c6de8",
+    "offset": 61274,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/BRIEF_v2.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/AUTHOR_INPUT_MANIFEST_v1.md",
+    "source_bytes": 7343,
+    "sha256": "7e12e7c1735d0cbb76d8d7aa4e591264510c8e669dbcab92701fe9096b2ef029",
+    "offset": 62276,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/AUTHOR_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/CONTRACT_DOMAIN_ADDENDUM_v2.md",
+    "source_bytes": 4665,
+    "sha256": "211d8c1528303d4c49b5918aeed14bfc39062a3a78d26646a1a06204f2d9190a",
+    "offset": 69864,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/CONTRACT_DOMAIN_ADDENDUM_v2.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/CONTRACT_v1.md",
+    "source_bytes": 5770,
+    "sha256": "e31b29d36c6b2e352e682a8cb702a56007aa19992548c170bfb8fb2ce6415ef4",
+    "offset": 74758,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/BRIEF_v1.md",
+    "source_bytes": 760,
+    "sha256": "6386748011a2bd107b04eece75730955962bf26edb9867612c90940ce6e76044",
+    "offset": 80755,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/BRIEF_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/PREMISES/ODI001_STATEMENT_v1.md",
+    "source_bytes": 2294,
+    "sha256": "4e052dfea33a54e4cda677fa7f815e26c099c39c723f826df2c5214034465f25",
+    "offset": 81764,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/PREMISES/ODI001_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/PREMISES/UB006_STATEMENT_v1.md",
+    "source_bytes": 3780,
+    "sha256": "408614b71fc72eacc0c66f8fa2823341a9d4acf95109b1da07206c8f01cae088",
+    "offset": 84306,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/PREMISES/UB006_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/PREMISES/PMT_STATEMENT_v1.md",
+    "source_bytes": 4579,
+    "sha256": "0ba9324a64d68ced98bea68cfd755b3410eb5f038a555761e798853cc8da18c2",
+    "offset": 88332,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/PREMISES/PMT_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/PREMISES/QJD_STATEMENT_v1.md",
+    "source_bytes": 2341,
+    "sha256": "7d74389882bb0a4cee113777514d37651b09fbbe72d1a8dbc9126ec3295ff2bd",
+    "offset": 93157,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/PREMISES/QJD_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/PREMISES/R3S_STATEMENT_v1.md",
+    "source_bytes": 999,
+    "sha256": "5c97bb5a9dd0219ee1d3f6d1133f1b0486685415358ed8a5ab3aeb2691b3b84d",
+    "offset": 95743,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/PREMISES/R3S_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/PREMISES/HRP_STATEMENT_v2.md",
+    "source_bytes": 1812,
+    "sha256": "cd666012bb60c95dafffc490079219e9731e91bd34d0d509dd6b0b6997d958e8",
+    "offset": 96988,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/DIRECT_COUNT_UNIVERSAL_BOUND_v2/PREMISES/HRP_STATEMENT_v2.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/DIRECT_COUNT_UNIVERSAL_BOUND_v2/PROMOTION_v1.md",
+    "source_bytes": 4949,
+    "sha256": "116bed670c55b04e58890a7d73253350b2fdffa6f0e7d933bfc7fb1488cbd849",
+    "offset": 99029,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/DIRECT_COUNT_UNIVERSAL_BOUND_v2/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/DIRECT_COUNT_UNIVERSAL_BOUND_v2/LEAKAGE_v1.md",
+    "source_bytes": 9414,
+    "sha256": "f5081d709601605232569874c14469e3c72cd5603be5be8bc2a420b23b3c2019",
+    "offset": 104205,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/DIRECT_COUNT_UNIVERSAL_BOUND_v2/LEAKAGE_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/DIRECT_COUNT_UNIVERSAL_BOUND_v2/HOSTILE_v1.md",
+    "source_bytes": 23117,
+    "sha256": "1ff663b386462c8f898e9f6d78924a2068c6ffd2a57309cbb28829ca1c5f676e",
+    "offset": 113847,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/DIRECT_COUNT_UNIVERSAL_BOUND_v2/HOSTILE_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/DIRECT_COUNT_UNIVERSAL_BOUND_v2/HOSTILE_INPUT_MANIFEST_v1.md",
+    "source_bytes": 7216,
+    "sha256": "127f56425c815166c4a757a9034483e79b88797e502de5c9cc9fc8f82cf2271f",
+    "offset": 137206,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/DIRECT_COUNT_UNIVERSAL_BOUND_v2/HOSTILE_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/DIRECT_COUNT_UNIVERSAL_BOUND_v2/RECONSTRUCTION_v1.md",
+    "source_bytes": 15996,
+    "sha256": "4038a98c9c36f4fe3a8a3a7e774f22266f55a97e156a15126d85e05dd1413ebc",
+    "offset": 144657,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/DIRECT_COUNT_UNIVERSAL_BOUND_v2/RECONSTRUCTION_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/DIRECT_COUNT_UNIVERSAL_BOUND_v2/RECONSTRUCTION_INPUT_MANIFEST_v1.md",
+    "source_bytes": 6136,
+    "sha256": "8e89318260fb906569c962ad654276ac575c22d4d2637ce448532daddb36ddb5",
+    "offset": 160902,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/DIRECT_COUNT_UNIVERSAL_BOUND_v2/RECONSTRUCTION_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/DIRECT_COUNT_UNIVERSAL_BOUND_v2/COMPARISON_v1.md",
+    "source_bytes": 18682,
+    "sha256": "22d1a6be6a57cdc2b082574995ac597c9aab48dd3f518591bab54f7b238c6fc8",
+    "offset": 167269,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/DIRECT_COUNT_UNIVERSAL_BOUND_v2/COMPARISON_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/DIRECT_COUNT_UNIVERSAL_BOUND_v2/COMPARISON_INPUT_MANIFEST_v1.md",
+    "source_bytes": 8257,
+    "sha256": "00d99e2f8ece3a4ee02286776ef07373456ffdb3c7eb4f111fd0833a609feaa0",
+    "offset": 186196,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/DIRECT_COUNT_UNIVERSAL_BOUND_v2/COMPARISON_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/ODD_SUBSPACE_INCIDENCE_v1/CONTRACT_v1.md",
+    "source_bytes": 2294,
+    "sha256": "4e052dfea33a54e4cda677fa7f815e26c099c39c723f826df2c5214034465f25",
+    "offset": 194679,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/ODD_SUBSPACE_INCIDENCE_v1/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/ODD_SUBSPACE_INCIDENCE_v1/PROOF_v1.md",
+    "source_bytes": 15618,
+    "sha256": "acfc4a71c37a6a4921b579add582e49b58fd0a25b08f66cdbb580a25dc359811",
+    "offset": 197197,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/ODD_SUBSPACE_INCIDENCE_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/ODD_SUBSPACE_INCIDENCE_v1/BRIEF_v1.md",
+    "source_bytes": 1265,
+    "sha256": "7254c8b9f3c8c4f560fecb8a85cdea6556023456d004c06de8084aea2cc7f2f0",
+    "offset": 213038,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/ODD_SUBSPACE_INCIDENCE_v1/BRIEF_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/ODD_SUBSPACE_INCIDENCE_v1/AUTHOR_INPUT_MANIFEST_v1.md",
+    "source_bytes": 5885,
+    "sha256": "fb0590ca2b7e4e996a2d5e7fc25b4c8a2feee6fd8987f106046e69cde72fd26c",
+    "offset": 214542,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/ODD_SUBSPACE_INCIDENCE_v1/AUTHOR_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/ODD_SUBSPACE_INCIDENCE_v1/PROMOTION_v1.md",
+    "source_bytes": 3326,
+    "sha256": "322f04deadfc9446f2c064bda8f0ea71028f36c7f6954a483afd9aef3abecd6c",
+    "offset": 220650,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/ODD_SUBSPACE_INCIDENCE_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/ODD_SUBSPACE_INCIDENCE_v1/LEAKAGE_v1.md",
+    "source_bytes": 7349,
+    "sha256": "a5f4916f942f84a24866115aab10215f68da890a2680889b57246bcbb6643111",
+    "offset": 224197,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/ODD_SUBSPACE_INCIDENCE_v1/LEAKAGE_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/ODD_SUBSPACE_INCIDENCE_v1/HOSTILE_v1.md",
+    "source_bytes": 16366,
+    "sha256": "480b51a55d8014bfc233ee78c2d8efe24abfc2c3cd2c74eb91c8ac448b4a3a77",
+    "offset": 231768,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/ODD_SUBSPACE_INCIDENCE_v1/HOSTILE_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/ODD_SUBSPACE_INCIDENCE_v1/HOSTILE_INPUT_MANIFEST_v1.md",
+    "source_bytes": 4271,
+    "sha256": "d3df44a79dbe1a1f7c95a64169eaf1ff435b9b3a29e68b2ffbeaf163a9731ce7",
+    "offset": 248370,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/ODD_SUBSPACE_INCIDENCE_v1/HOSTILE_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/ODD_SUBSPACE_INCIDENCE_v1/RECONSTRUCTION_v1.md",
+    "source_bytes": 11957,
+    "sha256": "4f1acb258c26e163647936cf880c8f13e1d35795afb1ce67c49088ae2aa9f3bb",
+    "offset": 252870,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/ODD_SUBSPACE_INCIDENCE_v1/RECONSTRUCTION_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/ODD_SUBSPACE_INCIDENCE_v1/RECONSTRUCTION_INPUT_MANIFEST_v1.md",
+    "source_bytes": 3626,
+    "sha256": "b24d9d5f0e83c8f6cf432987657a043f0005809cc7dc860d8ac2d72ea2f9f2c4",
+    "offset": 265070,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/ODD_SUBSPACE_INCIDENCE_v1/RECONSTRUCTION_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/ODD_SUBSPACE_INCIDENCE_v1/COMPARISON_v1.md",
+    "source_bytes": 14355,
+    "sha256": "3a70e4f645b42093f5e768d92ddd779ef40b7aee15a0780be4adf48c3dfc4089",
+    "offset": 268921,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/ODD_SUBSPACE_INCIDENCE_v1/COMPARISON_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/ODD_SUBSPACE_INCIDENCE_v1/COMPARISON_INPUT_MANIFEST_v1.md",
+    "source_bytes": 5197,
+    "sha256": "a3d2727b313149d0abdfe8829a7da143c1df8a94a5cf24c522dfac0dbf1493d3",
+    "offset": 283515,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/ODD_SUBSPACE_INCIDENCE_v1/COMPARISON_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/HEAVY_CORE_CONCENTRATION_v1/CONTRACT_v1.md",
+    "source_bytes": 3296,
+    "sha256": "90f805b615e2b26036fac28a562738fae4e536be6afe36d35d73d08f346b8fc7",
+    "offset": 288940,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/HEAVY_CORE_CONCENTRATION_v1/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/HEAVY_CORE_CONCENTRATION_v1/PROOF_v1.md",
+    "source_bytes": 17016,
+    "sha256": "50147aef9a1ea446d66a7517cb0d33481aa2829874d358cbf9e8bf7dbb5e5823",
+    "offset": 292462,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/HEAVY_CORE_CONCENTRATION_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/HEAVY_CORE_CONCENTRATION_v1/BRIEF_v1.md",
+    "source_bytes": 792,
+    "sha256": "f44dc6b9b5cf27087102f8fc791e2a8852c29593fde2e427054b8443371c2d46",
+    "offset": 309702,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/HEAVY_CORE_CONCENTRATION_v1/BRIEF_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/HEAVY_CORE_CONCENTRATION_v1/AUTHOR_INPUT_MANIFEST_v1.md",
+    "source_bytes": 5765,
+    "sha256": "222afd687e2e79fb9bb6a928cc25601d81504ad9f961842570dbda50796632eb",
+    "offset": 310735,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/HEAVY_CORE_CONCENTRATION_v1/AUTHOR_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/HEAVY_CORE_CONCENTRATION_v1/PROMOTION_v1.md",
+    "source_bytes": 3525,
+    "sha256": "80aa6acbc2c2a4b3301727defb7775468dae85b432162010fb91754ffe0a584c",
+    "offset": 316725,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/HEAVY_CORE_CONCENTRATION_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/HEAVY_CORE_CONCENTRATION_v1/LEAKAGE_v1.md",
+    "source_bytes": 5316,
+    "sha256": "b315c7abc17b843b387611acf73043fba5bccb1fec27fb6c6401b177e8837cdf",
+    "offset": 320473,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/HEAVY_CORE_CONCENTRATION_v1/LEAKAGE_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/HEAVY_CORE_CONCENTRATION_v1/HOSTILE_v1.md",
+    "source_bytes": 21288,
+    "sha256": "7b7600f2562b33e6686a79ee24e75ef72605e67f25ba12d7d21f2ceb0be9313a",
+    "offset": 326013,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/HEAVY_CORE_CONCENTRATION_v1/HOSTILE_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/HEAVY_CORE_CONCENTRATION_v1/HOSTILE_INPUT_MANIFEST_v1.md",
+    "source_bytes": 4908,
+    "sha256": "2c576797b5728e0e13d41d13072126fb65240c5dce55f5c72f8e3e86fbb420bb",
+    "offset": 347539,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/HEAVY_CORE_CONCENTRATION_v1/HOSTILE_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/HEAVY_CORE_CONCENTRATION_v1/RECONSTRUCTION_v1.md",
+    "source_bytes": 12699,
+    "sha256": "79c1b238c8754baf6799d39878fb6888a373451d0311106297d16a7febdca609",
+    "offset": 352678,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/HEAVY_CORE_CONCENTRATION_v1/RECONSTRUCTION_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/HEAVY_CORE_CONCENTRATION_v1/RECONSTRUCTION_INPUT_MANIFEST_v1.md",
+    "source_bytes": 5559,
+    "sha256": "b9882d7d91b1651ecdf6015628825375a5526171d7aba62f1fc24fc92f8032ca",
+    "offset": 365622,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/HEAVY_CORE_CONCENTRATION_v1/RECONSTRUCTION_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/HEAVY_CORE_CONCENTRATION_v1/COMPARISON_v1.md",
+    "source_bytes": 24070,
+    "sha256": "f04de72a1a5a37a469a613556f1d839f0d60fa3beb62349a434f91c0dc4b1033",
+    "offset": 371408,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/HEAVY_CORE_CONCENTRATION_v1/COMPARISON_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/HEAVY_CORE_CONCENTRATION_v1/COMPARISON_INPUT_MANIFEST_v1.md",
+    "source_bytes": 10320,
+    "sha256": "e5e105c09a6a2aa9e0b8f2aa7e3002ee492177b8a6541d8ae0a8ca59266fc4a9",
+    "offset": 395720,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/HEAVY_CORE_CONCENTRATION_v1/COMPARISON_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "EVIDENCE/DELIVERY/Levine_all_dimension_upper_bound_UB006_v1.md",
+    "source_bytes": 466011,
+    "sha256": "84dc93aa24d99c20801fe5ea9e2a2df9c3416c857389aced9879e60d8e83412a",
+    "offset": 406279,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/EVIDENCE/DELIVERY/Levine_all_dimension_upper_bound_UB006_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/CONTRACT_v1.md",
+    "source_bytes": 2770,
+    "sha256": "bc7cef246e9a2946ae1312b7445d8c430555b6ce30723b1d166d13d1ec6ff669",
+    "offset": 544503,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PROOF_v1.md",
+    "source_bytes": 11932,
+    "sha256": "263ef23e4d3e9fdea5760c4e7a2b72f5eea23921f76026260eca12fa40858b39",
+    "offset": 547488,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/BRIEF_v1.md",
+    "source_bytes": 1151,
+    "sha256": "0797bf02fda1794f2195d0fab4b2cac25352712e554b4640f8fe2f9c4148f68b",
+    "offset": 559634,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/BRIEF_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/AUTHOR_INPUT_MANIFEST_v1.md",
+    "source_bytes": 6164,
+    "sha256": "0fcac75a9f03a9696dab2ca92f5290125edab0d3da8e406e5ec63d0425c9f329",
+    "offset": 561015,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/AUTHOR_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/E4_STATEMENT_v1.md",
+    "source_bytes": 3407,
+    "sha256": "7d14b335a213458f37319fa3305ed4f7a2ce9ea67ff74997723d96597a3682dc",
+    "offset": 567409,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/E4_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/PMT_STATEMENT_v1.md",
+    "source_bytes": 4579,
+    "sha256": "0ba9324a64d68ced98bea68cfd755b3410eb5f038a555761e798853cc8da18c2",
+    "offset": 571047,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/PMT_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/QJD_STATEMENT_v1.md",
+    "source_bytes": 2341,
+    "sha256": "7d74389882bb0a4cee113777514d37651b09fbbe72d1a8dbc9126ec3295ff2bd",
+    "offset": 575857,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/QJD_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/R3S_STATEMENT_v1.md",
+    "source_bytes": 999,
+    "sha256": "5c97bb5a9dd0219ee1d3f6d1133f1b0486685415358ed8a5ab3aeb2691b3b84d",
+    "offset": 578428,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/R3S_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/SDA_STATEMENT_v1.md",
+    "source_bytes": 1104,
+    "sha256": "69c88927a05bb84043a5bba1fd7afb117ab9e71c892718d8e7c567d26a119b83",
+    "offset": 579658,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/SDA_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/HRP_STATEMENT_v2.md",
+    "source_bytes": 1812,
+    "sha256": "cd666012bb60c95dafffc490079219e9731e91bd34d0d509dd6b0b6997d958e8",
+    "offset": 580995,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/HRP_STATEMENT_v2.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PROMOTION_v1.md",
+    "source_bytes": 3364,
+    "sha256": "71021b09def48f3f5411f41ab9d9aef75afbbd99e949763e691816076c979508",
+    "offset": 583024,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/LEAKAGE_v1.md",
+    "source_bytes": 7200,
+    "sha256": "e8b49b1f07e8e1c8e8574296571bac7a964f6319c9b08e7ae872885fccc08eb0",
+    "offset": 586603,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/LEAKAGE_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/HOSTILE_v1.md",
+    "source_bytes": 20388,
+    "sha256": "0bb5818e1f4c0432bc759091e3daabd47fd4f44cf5ae5833dce066983670d25a",
+    "offset": 594019,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/HOSTILE_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/HOSTILE_INPUT_MANIFEST_v1.md",
+    "source_bytes": 6178,
+    "sha256": "20a767d376669d58dc7abba589b8a72b894bf47ad7a05a512d95d890d34045f2",
+    "offset": 614637,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/HOSTILE_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/RECONSTRUCTION_v1.md",
+    "source_bytes": 13008,
+    "sha256": "1ed9c1e3c6efd4072a8dc492103502df064de813ba4c38659d2ca251302080f0",
+    "offset": 621038,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/RECONSTRUCTION_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/RECONSTRUCTION_INPUT_MANIFEST_v1.md",
+    "source_bytes": 4687,
+    "sha256": "d28fb8c1834d37b07137f55e603e8ee97f60ca11da614694328a05d0f07c472e",
+    "offset": 634283,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/RECONSTRUCTION_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/COMPARISON_v1.md",
+    "source_bytes": 16459,
+    "sha256": "1d18fba2c852eed6a0a0e2d325d581eaad1d8b58216a633adaf62b44671a2667",
+    "offset": 639189,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/COMPARISON_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/COMPARISON_INPUT_MANIFEST_v1.md",
+    "source_bytes": 6094,
+    "sha256": "21f48acad6f7671d1e6941481976af11aeae5221b925569f4b649af435474248",
+    "offset": 655881,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/COMPARISON_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/PROOF_v1.md",
+    "source_bytes": 15530,
+    "sha256": "8786164e33d6eb0cceb4ec8ffbec10b5db58f74e0146d7b12f308a3b4e7f0f6d",
+    "offset": 662196,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/CONTRACT_v1.md",
+    "source_bytes": 4579,
+    "sha256": "0ba9324a64d68ced98bea68cfd755b3410eb5f038a555761e798853cc8da18c2",
+    "offset": 677949,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 4579,
+    "sha256": "0ba9324a64d68ced98bea68cfd755b3410eb5f038a555761e798853cc8da18c2",
+    "offset": 682761,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/SDA001_STATEMENT_v1.md",
+    "source_bytes": 1104,
+    "sha256": "69c88927a05bb84043a5bba1fd7afb117ab9e71c892718d8e7c567d26a119b83",
+    "offset": 687571,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/SDA001_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/WRA001_STATEMENT_v1.md",
+    "source_bytes": 794,
+    "sha256": "f91000d33889ad5b994961a81e721be25bb5493ad0261335ebf7ac46fc1c94fc",
+    "offset": 688905,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/WRA001_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/PARAMETERIZED_MULTISCALE_TRANSFER_v1/PROMOTION_v1.md",
+    "source_bytes": 2010,
+    "sha256": "8ff2b424cefbbf1ac5566341aab0ca2e0fe5d6386ae5dea88471901fc50513bc",
+    "offset": 689919,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/PARAMETERIZED_MULTISCALE_TRANSFER_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/PROOF_v1.md",
+    "source_bytes": 14716,
+    "sha256": "5e4c9632b409b136bdd2c646cd00d47545e005ac52e10a8dda05a4703a1c31fe",
+    "offset": 692139,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/CONTRACT_v1.md",
+    "source_bytes": 2341,
+    "sha256": "7d74389882bb0a4cee113777514d37651b09fbbe72d1a8dbc9126ec3295ff2bd",
+    "offset": 707067,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/RANK_FOUR_SOURCE_COMBINATION_PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 2091,
+    "sha256": "6dbf17fc9f2b87f2deda8f5df2c456c0523b98513fc7fca928b336c468900334",
+    "offset": 709672,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/RANK_FOUR_SOURCE_COMBINATION_PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/RANK_THREE_SHARP_DELETION_PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 999,
+    "sha256": "5c97bb5a9dd0219ee1d3f6d1133f1b0486685415358ed8a5ab3aeb2691b3b84d",
+    "offset": 712023,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/RANK_THREE_SHARP_DELETION_PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/SUBSPACE_DELETION_AVERAGING_PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 1104,
+    "sha256": "69c88927a05bb84043a5bba1fd7afb117ab9e71c892718d8e7c567d26a119b83",
+    "offset": 713285,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/SUBSPACE_DELETION_AVERAGING_PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/WEIGHTED_RANGE_AMPLIFICATION_PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 794,
+    "sha256": "f91000d33889ad5b994961a81e721be25bb5493ad0261335ebf7ac46fc1c94fc",
+    "offset": 714652,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/WEIGHTED_RANGE_AMPLIFICATION_PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 2341,
+    "sha256": "7d74389882bb0a4cee113777514d37651b09fbbe72d1a8dbc9126ec3295ff2bd",
+    "offset": 715668,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/QUANTIZED_JOINT_DEFECT_v1/PROMOTION_v1.md",
+    "source_bytes": 1904,
+    "sha256": "308c68b5616bc7ff208d1912424f9f2887f87f6e9a4e0983a146bd34d2e8b2ab",
+    "offset": 718218,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/QUANTIZED_JOINT_DEFECT_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/RANK_THREE_SHARP_DELETION_v1/PROOF_v1.md",
+    "source_bytes": 11979,
+    "sha256": "d02772fa6234435cebe44037a0e3486bc65d41da452779c0f9e14c4d14bf3e5f",
+    "offset": 720335,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/RANK_THREE_SHARP_DELETION_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/RANK_THREE_SHARP_DELETION_v1/CONTRACT_v1.md",
+    "source_bytes": 999,
+    "sha256": "5c97bb5a9dd0219ee1d3f6d1133f1b0486685415358ed8a5ab3aeb2691b3b84d",
+    "offset": 732528,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/RANK_THREE_SHARP_DELETION_v1/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/RANK_THREE_SHARP_DELETION_v1/PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 999,
+    "sha256": "5c97bb5a9dd0219ee1d3f6d1133f1b0486685415358ed8a5ab3aeb2691b3b84d",
+    "offset": 733751,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/RANK_THREE_SHARP_DELETION_v1/PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/RANK_THREE_SHARP_DELETION_v1/PROMOTION_v1.md",
+    "source_bytes": 1899,
+    "sha256": "8685fbc32f9464dd0c44a42f2c63927023e169e7581790b39cfd6b136b01cf53",
+    "offset": 734962,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/RANK_THREE_SHARP_DELETION_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/SUBSPACE_DELETION_AVERAGING_v1/PROOF_v1.md",
+    "source_bytes": 5806,
+    "sha256": "377adfd6c3d042bf1d4c54995b7667547c8839a064c64ea815b34b9be89ad2b5",
+    "offset": 737075,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/SUBSPACE_DELETION_AVERAGING_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/SUBSPACE_DELETION_AVERAGING_v1/CONTRACT_v1.md",
+    "source_bytes": 1104,
+    "sha256": "69c88927a05bb84043a5bba1fd7afb117ab9e71c892718d8e7c567d26a119b83",
+    "offset": 743098,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/SUBSPACE_DELETION_AVERAGING_v1/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/SUBSPACE_DELETION_AVERAGING_v1/PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 1104,
+    "sha256": "69c88927a05bb84043a5bba1fd7afb117ab9e71c892718d8e7c567d26a119b83",
+    "offset": 744429,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/SUBSPACE_DELETION_AVERAGING_v1/PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/SUBSPACE_DELETION_AVERAGING_v1/PROMOTION_v1.md",
+    "source_bytes": 2910,
+    "sha256": "a7e80ab929b50cba8b90ebfbfc41551ab2ab886600d28c08a63f05c0f6f7f62f",
+    "offset": 745747,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/SUBSPACE_DELETION_AVERAGING_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/WEIGHTED_RANGE_AMPLIFICATION_v1/PROOF_v1.md",
+    "source_bytes": 5263,
+    "sha256": "6c313c27dd13b6706f8abba6d7ae0ae6d8d2064f39c4774de1600afa7e45ebee",
+    "offset": 748872,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/WEIGHTED_RANGE_AMPLIFICATION_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/WEIGHTED_RANGE_AMPLIFICATION_v1/CONTRACT_v1.md",
+    "source_bytes": 794,
+    "sha256": "f91000d33889ad5b994961a81e721be25bb5493ad0261335ebf7ac46fc1c94fc",
+    "offset": 754352,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/WEIGHTED_RANGE_AMPLIFICATION_v1/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/WEIGHTED_RANGE_AMPLIFICATION_v1/PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 794,
+    "sha256": "f91000d33889ad5b994961a81e721be25bb5493ad0261335ebf7ac46fc1c94fc",
+    "offset": 755373,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/WEIGHTED_RANGE_AMPLIFICATION_v1/PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/WEIGHTED_RANGE_AMPLIFICATION_v1/PROMOTION_v1.md",
+    "source_bytes": 2918,
+    "sha256": "8447fb59be84ed52c37df9ef39a9087a1eadd5b84ea9612ef464d6327bbfc1df",
+    "offset": 756382,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/WEIGHTED_RANGE_AMPLIFICATION_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/PROOF_v1.md",
+    "source_bytes": 10509,
+    "sha256": "e8c928a1c9ad1a5f0de04d45f41af1f1c766ddf1fa7be59d4f136a1eda8aa635",
+    "offset": 759516,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/CONTRACT_v1.md",
+    "source_bytes": 2091,
+    "sha256": "6dbf17fc9f2b87f2deda8f5df2c456c0523b98513fc7fca928b336c468900334",
+    "offset": 770243,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_CLIQUE_BOUND_v1/CLAIM_CONTRACT_v1.md",
+    "source_bytes": 857,
+    "sha256": "44b4606f6b77bf33ffcdcff8d94e8d7938d95651386173a2b262ab18c350484a",
+    "offset": 772590,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_CLIQUE_BOUND_v1/CLAIM_CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_CLIQUE_PROBABILITY_v1/CLAIM_CONTRACT_v1.md",
+    "source_bytes": 1333,
+    "sha256": "d8e13c0d5316e4ac96a85ee460c2631b77d647aff134787ae35ce29a503cc49f",
+    "offset": 773710,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_CLIQUE_PROBABILITY_v1/CLAIM_CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_DENSE_SUPPORT_v1/CLAIM_CONTRACT_v1.md",
+    "source_bytes": 1420,
+    "sha256": "3aaae8476c988fd4566c7b914bf20392f8d024e5bbbe49bc680996dc40bdea90",
+    "offset": 775301,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_DENSE_SUPPORT_v1/CLAIM_CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_RANK_NINE_TREE_v1/CLAIM_CONTRACT_v1.md",
+    "source_bytes": 1285,
+    "sha256": "9c636a07afed58f9c7baf6fd785c5d593a4a119f98a4c9452cabc16d6997acbe",
+    "offset": 776980,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_RANK_NINE_TREE_v1/CLAIM_CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_SINGLE_DOUBLE_v1/CLAIM_CONTRACT_v1.md",
+    "source_bytes": 1255,
+    "sha256": "db8b812b82ed0ef3aaa729de83ab932e9cdfae1abb70af40335f32c6d771b178",
+    "offset": 778523,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_SINGLE_DOUBLE_v1/CLAIM_CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_SPARSE_SHORT_CYCLES_v1/CLAIM_CONTRACT_v1.md",
+    "source_bytes": 1393,
+    "sha256": "9a9f85084125db86167d205fbb7dd27941bd531fa7e8c3b618cb8353e5d9bc43",
+    "offset": 780042,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_SPARSE_SHORT_CYCLES_v1/CLAIM_CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 2091,
+    "sha256": "6dbf17fc9f2b87f2deda8f5df2c456c0523b98513fc7fca928b336c468900334",
+    "offset": 781663,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/RANK_FOUR_SOURCE_COMBINATION_v1/PROMOTION_v1.md",
+    "source_bytes": 2104,
+    "sha256": "fe0a0c321c2043a741b370eb61b0463c5520007e775074f994085418cc649ffa",
+    "offset": 783969,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/RANK_FOUR_SOURCE_COMBINATION_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PROOF_v1.md",
+    "source_bytes": 13468,
+    "sha256": "61396440aa10ca3c2a3448c67d992f6ed2e79dead86e6beefdc1ee6ba4e63268",
+    "offset": 786292,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/CONTRACT_v1.md",
+    "source_bytes": 1812,
+    "sha256": "cd666012bb60c95dafffc490079219e9731e91bd34d0d509dd6b0b6997d958e8",
+    "offset": 799981,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PREMISES/CDP001_STATEMENT_v2.md",
+    "source_bytes": 1458,
+    "sha256": "79f5dd3ae943bab9054028d27d912c70bad24a23d4ee2dca303b6e2e3e9d0f58",
+    "offset": 802031,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PREMISES/CDP001_STATEMENT_v2.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PREMISES/R4C001_STATEMENT_v1.md",
+    "source_bytes": 2091,
+    "sha256": "6dbf17fc9f2b87f2deda8f5df2c456c0523b98513fc7fca928b336c468900334",
+    "offset": 803727,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PREMISES/R4C001_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PROMOTION_v1.md",
+    "source_bytes": 2213,
+    "sha256": "65c41930f91c59d797a31933bcb72dd9486d864523be2cdffddbe0975ca19ec9",
+    "offset": 806036,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/PROOF_v1.md",
+    "source_bytes": 10804,
+    "sha256": "7cc5cf368713c0dced35803c83f86af8c36bdd67a71844b5abf029d48b363fcf",
+    "offset": 808460,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/CONTRACT_v1.md",
+    "source_bytes": 1458,
+    "sha256": "79f5dd3ae943bab9054028d27d912c70bad24a23d4ee2dca303b6e2e3e9d0f58",
+    "offset": 819477,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/PREMISES/MAC001_STATEMENT_v1.md",
+    "source_bytes": 1246,
+    "sha256": "44147ca4a80ebb83730d070f77c3ca617b2906478a3af745a6ab0d8f41a22c33",
+    "offset": 821165,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/PREMISES/MAC001_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/CONDITIONAL_DOUBLE_PAIR_v2/PROMOTION_v1.md",
+    "source_bytes": 2427,
+    "sha256": "7f489a902ad769b5ca94b88080208d3f222f3a62e3620352d39e6ec93d6139e9",
+    "offset": 822621,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/CONDITIONAL_DOUBLE_PAIR_v2/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/MARKED_AFFINE_CORE_STRUCTURE_v1/PROOF_v1.md",
+    "source_bytes": 9000,
+    "sha256": "75dd8344bc24885ab2a28154a1315fdb683b2ac1ed813f4107c3276c94bd58f3",
+    "offset": 825263,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/MARKED_AFFINE_CORE_STRUCTURE_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/MARKED_AFFINE_CORE_STRUCTURE_v1/CONTRACT_v2.md",
+    "source_bytes": 1246,
+    "sha256": "44147ca4a80ebb83730d070f77c3ca617b2906478a3af745a6ab0d8f41a22c33",
+    "offset": 834481,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/MARKED_AFFINE_CORE_STRUCTURE_v1/CONTRACT_v2.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "AUDITS/MARKED_AFFINE_CORE_STRUCTURE_v1/PROMOTION_v1.md",
+    "source_bytes": 2336,
+    "sha256": "469ee49242fdbcf0177c52415cc95b5b28b3247d69e285240c6eff56a02a3ca7",
+    "offset": 835942,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/AUDITS/MARKED_AFFINE_CORE_STRUCTURE_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/PREMISE_PLACEMENT_ADDENDUM_v1.md",
+    "source_bytes": 728,
+    "sha256": "07d089034bc3c79ea77a1cc0f8d1c125a5ff119c26656e5b5b1648bc7d68166e",
+    "offset": 838508,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/PREMISE_PLACEMENT_ADDENDUM_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "CANDIDATES/MARKED_AFFINE_CORE_STRUCTURE_v1/PACKET_CORRECTION_v1.md",
+    "source_bytes": 706,
+    "sha256": "6abca2a3912f3543b7240664531473bfb06919b6dece0a353779d99146e7f93f",
+    "offset": 839462,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/CANDIDATES/MARKED_AFFINE_CORE_STRUCTURE_v1/PACKET_CORRECTION_v1.md"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "EVIDENCE/DELIVERY/Levine_all_dimension_upper_bound_UB006_MANIFEST_v1.json",
+    "source_bytes": 32641,
+    "sha256": "8c524922f66fe9b1dfc9dfb29394f14e4202870f765f7333a18cd4429175558f",
+    "offset": 872539,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/EVIDENCE/DELIVERY/Levine_all_dimension_upper_bound_UB006_MANIFEST_v1.json"
+  },
+  {
+    "packet": "Levine_direct_count_upper_bound_UB007_v1.md",
+    "source_path": "EVIDENCE/DELIVERY/Levine_all_dimension_upper_bound_UB006_CHECKLIST_SUPPLEMENT_v1.json",
+    "source_bytes": 10544,
+    "sha256": "483d032283d6793b12fc41b5ccee5b5c2dea50d8a21048d44b4fb5caa703bd3b",
+    "offset": 905441,
+    "archive_path": "sources_by_packet/Levine_direct_count_upper_bound_UB007_v1/EVIDENCE/DELIVERY/Levine_all_dimension_upper_bound_UB006_CHECKLIST_SUPPLEMENT_v1.json"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/CONTRACT_v1.md",
+    "source_bytes": 2770,
+    "sha256": "bc7cef246e9a2946ae1312b7445d8c430555b6ce30723b1d166d13d1ec6ff669",
+    "offset": 10227,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PROOF_v1.md",
+    "source_bytes": 11932,
+    "sha256": "263ef23e4d3e9fdea5760c4e7a2b72f5eea23921f76026260eca12fa40858b39",
+    "offset": 13212,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/BRIEF_v1.md",
+    "source_bytes": 1151,
+    "sha256": "0797bf02fda1794f2195d0fab4b2cac25352712e554b4640f8fe2f9c4148f68b",
+    "offset": 25358,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/BRIEF_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/AUTHOR_INPUT_MANIFEST_v1.md",
+    "source_bytes": 6164,
+    "sha256": "0fcac75a9f03a9696dab2ca92f5290125edab0d3da8e406e5ec63d0425c9f329",
+    "offset": 26739,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/AUTHOR_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/E4_STATEMENT_v1.md",
+    "source_bytes": 3407,
+    "sha256": "7d14b335a213458f37319fa3305ed4f7a2ce9ea67ff74997723d96597a3682dc",
+    "offset": 33133,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/E4_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/PMT_STATEMENT_v1.md",
+    "source_bytes": 4579,
+    "sha256": "0ba9324a64d68ced98bea68cfd755b3410eb5f038a555761e798853cc8da18c2",
+    "offset": 36771,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/PMT_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/QJD_STATEMENT_v1.md",
+    "source_bytes": 2341,
+    "sha256": "7d74389882bb0a4cee113777514d37651b09fbbe72d1a8dbc9126ec3295ff2bd",
+    "offset": 41581,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/QJD_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/R3S_STATEMENT_v1.md",
+    "source_bytes": 999,
+    "sha256": "5c97bb5a9dd0219ee1d3f6d1133f1b0486685415358ed8a5ab3aeb2691b3b84d",
+    "offset": 44152,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/R3S_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/SDA_STATEMENT_v1.md",
+    "source_bytes": 1104,
+    "sha256": "69c88927a05bb84043a5bba1fd7afb117ab9e71c892718d8e7c567d26a119b83",
+    "offset": 45382,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/SDA_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/HRP_STATEMENT_v2.md",
+    "source_bytes": 1812,
+    "sha256": "cd666012bb60c95dafffc490079219e9731e91bd34d0d509dd6b0b6997d958e8",
+    "offset": 46719,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PREMISES/HRP_STATEMENT_v2.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PROMOTION_v1.md",
+    "source_bytes": 3364,
+    "sha256": "71021b09def48f3f5411f41ab9d9aef75afbbd99e949763e691816076c979508",
+    "offset": 48748,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/LEAKAGE_v1.md",
+    "source_bytes": 7200,
+    "sha256": "e8b49b1f07e8e1c8e8574296571bac7a964f6319c9b08e7ae872885fccc08eb0",
+    "offset": 52327,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/LEAKAGE_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/HOSTILE_v1.md",
+    "source_bytes": 20388,
+    "sha256": "0bb5818e1f4c0432bc759091e3daabd47fd4f44cf5ae5833dce066983670d25a",
+    "offset": 59743,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/HOSTILE_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/HOSTILE_INPUT_MANIFEST_v1.md",
+    "source_bytes": 6178,
+    "sha256": "20a767d376669d58dc7abba589b8a72b894bf47ad7a05a512d95d890d34045f2",
+    "offset": 80361,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/HOSTILE_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/RECONSTRUCTION_v1.md",
+    "source_bytes": 13008,
+    "sha256": "1ed9c1e3c6efd4072a8dc492103502df064de813ba4c38659d2ca251302080f0",
+    "offset": 86762,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/RECONSTRUCTION_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/RECONSTRUCTION_INPUT_MANIFEST_v1.md",
+    "source_bytes": 4687,
+    "sha256": "d28fb8c1834d37b07137f55e603e8ee97f60ca11da614694328a05d0f07c472e",
+    "offset": 100007,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/RECONSTRUCTION_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/COMPARISON_v1.md",
+    "source_bytes": 16459,
+    "sha256": "1d18fba2c852eed6a0a0e2d325d581eaad1d8b58216a633adaf62b44671a2667",
+    "offset": 104913,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/COMPARISON_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/COMPARISON_INPUT_MANIFEST_v1.md",
+    "source_bytes": 6094,
+    "sha256": "21f48acad6f7671d1e6941481976af11aeae5221b925569f4b649af435474248",
+    "offset": 121605,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/AUDITS/HALF_QUANTIZED_UNIVERSAL_BOUND_v1/COMPARISON_INPUT_MANIFEST_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/PROOF_v1.md",
+    "source_bytes": 15530,
+    "sha256": "8786164e33d6eb0cceb4ec8ffbec10b5db58f74e0146d7b12f308a3b4e7f0f6d",
+    "offset": 127920,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/CONTRACT_v1.md",
+    "source_bytes": 4579,
+    "sha256": "0ba9324a64d68ced98bea68cfd755b3410eb5f038a555761e798853cc8da18c2",
+    "offset": 143673,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 4579,
+    "sha256": "0ba9324a64d68ced98bea68cfd755b3410eb5f038a555761e798853cc8da18c2",
+    "offset": 148485,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/SDA001_STATEMENT_v1.md",
+    "source_bytes": 1104,
+    "sha256": "69c88927a05bb84043a5bba1fd7afb117ab9e71c892718d8e7c567d26a119b83",
+    "offset": 153295,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/SDA001_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/WRA001_STATEMENT_v1.md",
+    "source_bytes": 794,
+    "sha256": "f91000d33889ad5b994961a81e721be25bb5493ad0261335ebf7ac46fc1c94fc",
+    "offset": 154629,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/PARAMETERIZED_MULTISCALE_TRANSFER_v1/WRA001_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "AUDITS/PARAMETERIZED_MULTISCALE_TRANSFER_v1/PROMOTION_v1.md",
+    "source_bytes": 2010,
+    "sha256": "8ff2b424cefbbf1ac5566341aab0ca2e0fe5d6386ae5dea88471901fc50513bc",
+    "offset": 155643,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/AUDITS/PARAMETERIZED_MULTISCALE_TRANSFER_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/PROOF_v1.md",
+    "source_bytes": 14716,
+    "sha256": "5e4c9632b409b136bdd2c646cd00d47545e005ac52e10a8dda05a4703a1c31fe",
+    "offset": 157863,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/CONTRACT_v1.md",
+    "source_bytes": 2341,
+    "sha256": "7d74389882bb0a4cee113777514d37651b09fbbe72d1a8dbc9126ec3295ff2bd",
+    "offset": 172791,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/RANK_FOUR_SOURCE_COMBINATION_PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 2091,
+    "sha256": "6dbf17fc9f2b87f2deda8f5df2c456c0523b98513fc7fca928b336c468900334",
+    "offset": 175396,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/RANK_FOUR_SOURCE_COMBINATION_PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/RANK_THREE_SHARP_DELETION_PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 999,
+    "sha256": "5c97bb5a9dd0219ee1d3f6d1133f1b0486685415358ed8a5ab3aeb2691b3b84d",
+    "offset": 177747,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/RANK_THREE_SHARP_DELETION_PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/SUBSPACE_DELETION_AVERAGING_PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 1104,
+    "sha256": "69c88927a05bb84043a5bba1fd7afb117ab9e71c892718d8e7c567d26a119b83",
+    "offset": 179009,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/SUBSPACE_DELETION_AVERAGING_PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/WEIGHTED_RANGE_AMPLIFICATION_PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 794,
+    "sha256": "f91000d33889ad5b994961a81e721be25bb5493ad0261335ebf7ac46fc1c94fc",
+    "offset": 180376,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/DEPENDENCIES/WEIGHTED_RANGE_AMPLIFICATION_PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 2341,
+    "sha256": "7d74389882bb0a4cee113777514d37651b09fbbe72d1a8dbc9126ec3295ff2bd",
+    "offset": 181392,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/QUANTIZED_JOINT_DEFECT_v1/PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "AUDITS/QUANTIZED_JOINT_DEFECT_v1/PROMOTION_v1.md",
+    "source_bytes": 1904,
+    "sha256": "308c68b5616bc7ff208d1912424f9f2887f87f6e9a4e0983a146bd34d2e8b2ab",
+    "offset": 183942,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/AUDITS/QUANTIZED_JOINT_DEFECT_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/RANK_THREE_SHARP_DELETION_v1/PROOF_v1.md",
+    "source_bytes": 11979,
+    "sha256": "d02772fa6234435cebe44037a0e3486bc65d41da452779c0f9e14c4d14bf3e5f",
+    "offset": 186059,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/RANK_THREE_SHARP_DELETION_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/RANK_THREE_SHARP_DELETION_v1/CONTRACT_v1.md",
+    "source_bytes": 999,
+    "sha256": "5c97bb5a9dd0219ee1d3f6d1133f1b0486685415358ed8a5ab3aeb2691b3b84d",
+    "offset": 198252,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/RANK_THREE_SHARP_DELETION_v1/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/RANK_THREE_SHARP_DELETION_v1/PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 999,
+    "sha256": "5c97bb5a9dd0219ee1d3f6d1133f1b0486685415358ed8a5ab3aeb2691b3b84d",
+    "offset": 199475,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/RANK_THREE_SHARP_DELETION_v1/PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "AUDITS/RANK_THREE_SHARP_DELETION_v1/PROMOTION_v1.md",
+    "source_bytes": 1899,
+    "sha256": "8685fbc32f9464dd0c44a42f2c63927023e169e7581790b39cfd6b136b01cf53",
+    "offset": 200686,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/AUDITS/RANK_THREE_SHARP_DELETION_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/SUBSPACE_DELETION_AVERAGING_v1/PROOF_v1.md",
+    "source_bytes": 5806,
+    "sha256": "377adfd6c3d042bf1d4c54995b7667547c8839a064c64ea815b34b9be89ad2b5",
+    "offset": 202799,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/SUBSPACE_DELETION_AVERAGING_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/SUBSPACE_DELETION_AVERAGING_v1/CONTRACT_v1.md",
+    "source_bytes": 1104,
+    "sha256": "69c88927a05bb84043a5bba1fd7afb117ab9e71c892718d8e7c567d26a119b83",
+    "offset": 208822,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/SUBSPACE_DELETION_AVERAGING_v1/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/SUBSPACE_DELETION_AVERAGING_v1/PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 1104,
+    "sha256": "69c88927a05bb84043a5bba1fd7afb117ab9e71c892718d8e7c567d26a119b83",
+    "offset": 210153,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/SUBSPACE_DELETION_AVERAGING_v1/PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "AUDITS/SUBSPACE_DELETION_AVERAGING_v1/PROMOTION_v1.md",
+    "source_bytes": 2910,
+    "sha256": "a7e80ab929b50cba8b90ebfbfc41551ab2ab886600d28c08a63f05c0f6f7f62f",
+    "offset": 211471,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/AUDITS/SUBSPACE_DELETION_AVERAGING_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/WEIGHTED_RANGE_AMPLIFICATION_v1/PROOF_v1.md",
+    "source_bytes": 5263,
+    "sha256": "6c313c27dd13b6706f8abba6d7ae0ae6d8d2064f39c4774de1600afa7e45ebee",
+    "offset": 214596,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/WEIGHTED_RANGE_AMPLIFICATION_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/WEIGHTED_RANGE_AMPLIFICATION_v1/CONTRACT_v1.md",
+    "source_bytes": 794,
+    "sha256": "f91000d33889ad5b994961a81e721be25bb5493ad0261335ebf7ac46fc1c94fc",
+    "offset": 220076,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/WEIGHTED_RANGE_AMPLIFICATION_v1/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/WEIGHTED_RANGE_AMPLIFICATION_v1/PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 794,
+    "sha256": "f91000d33889ad5b994961a81e721be25bb5493ad0261335ebf7ac46fc1c94fc",
+    "offset": 221097,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/WEIGHTED_RANGE_AMPLIFICATION_v1/PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "AUDITS/WEIGHTED_RANGE_AMPLIFICATION_v1/PROMOTION_v1.md",
+    "source_bytes": 2918,
+    "sha256": "8447fb59be84ed52c37df9ef39a9087a1eadd5b84ea9612ef464d6327bbfc1df",
+    "offset": 222106,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/AUDITS/WEIGHTED_RANGE_AMPLIFICATION_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/PROOF_v1.md",
+    "source_bytes": 10509,
+    "sha256": "e8c928a1c9ad1a5f0de04d45f41af1f1c766ddf1fa7be59d4f136a1eda8aa635",
+    "offset": 225240,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/CONTRACT_v1.md",
+    "source_bytes": 2091,
+    "sha256": "6dbf17fc9f2b87f2deda8f5df2c456c0523b98513fc7fca928b336c468900334",
+    "offset": 235967,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_CLIQUE_BOUND_v1/CLAIM_CONTRACT_v1.md",
+    "source_bytes": 857,
+    "sha256": "44b4606f6b77bf33ffcdcff8d94e8d7938d95651386173a2b262ab18c350484a",
+    "offset": 238314,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_CLIQUE_BOUND_v1/CLAIM_CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_CLIQUE_PROBABILITY_v1/CLAIM_CONTRACT_v1.md",
+    "source_bytes": 1333,
+    "sha256": "d8e13c0d5316e4ac96a85ee460c2631b77d647aff134787ae35ce29a503cc49f",
+    "offset": 239434,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_CLIQUE_PROBABILITY_v1/CLAIM_CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_DENSE_SUPPORT_v1/CLAIM_CONTRACT_v1.md",
+    "source_bytes": 1420,
+    "sha256": "3aaae8476c988fd4566c7b914bf20392f8d024e5bbbe49bc680996dc40bdea90",
+    "offset": 241025,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_DENSE_SUPPORT_v1/CLAIM_CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_RANK_NINE_TREE_v1/CLAIM_CONTRACT_v1.md",
+    "source_bytes": 1285,
+    "sha256": "9c636a07afed58f9c7baf6fd785c5d593a4a119f98a4c9452cabc16d6997acbe",
+    "offset": 242704,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_RANK_NINE_TREE_v1/CLAIM_CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_SINGLE_DOUBLE_v1/CLAIM_CONTRACT_v1.md",
+    "source_bytes": 1255,
+    "sha256": "db8b812b82ed0ef3aaa729de83ab932e9cdfae1abb70af40335f32c6d771b178",
+    "offset": 244247,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_SINGLE_DOUBLE_v1/CLAIM_CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_SPARSE_SHORT_CYCLES_v1/CLAIM_CONTRACT_v1.md",
+    "source_bytes": 1393,
+    "sha256": "9a9f85084125db86167d205fbb7dd27941bd531fa7e8c3b618cb8353e5d9bc43",
+    "offset": 245766,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/DEPENDENCIES/INC_SPARSE_SHORT_CYCLES_v1/CLAIM_CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/PROMOTED_STATEMENT_v1.md",
+    "source_bytes": 2091,
+    "sha256": "6dbf17fc9f2b87f2deda8f5df2c456c0523b98513fc7fca928b336c468900334",
+    "offset": 247387,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/RANK_FOUR_SOURCE_COMBINATION_v1/PROMOTED_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "AUDITS/RANK_FOUR_SOURCE_COMBINATION_v1/PROMOTION_v1.md",
+    "source_bytes": 2104,
+    "sha256": "fe0a0c321c2043a741b370eb61b0463c5520007e775074f994085418cc649ffa",
+    "offset": 249693,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/AUDITS/RANK_FOUR_SOURCE_COMBINATION_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PROOF_v1.md",
+    "source_bytes": 13468,
+    "sha256": "61396440aa10ca3c2a3448c67d992f6ed2e79dead86e6beefdc1ee6ba4e63268",
+    "offset": 252016,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/CONTRACT_v1.md",
+    "source_bytes": 1812,
+    "sha256": "cd666012bb60c95dafffc490079219e9731e91bd34d0d509dd6b0b6997d958e8",
+    "offset": 265705,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PREMISES/CDP001_STATEMENT_v2.md",
+    "source_bytes": 1458,
+    "sha256": "79f5dd3ae943bab9054028d27d912c70bad24a23d4ee2dca303b6e2e3e9d0f58",
+    "offset": 267755,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PREMISES/CDP001_STATEMENT_v2.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PREMISES/R4C001_STATEMENT_v1.md",
+    "source_bytes": 2091,
+    "sha256": "6dbf17fc9f2b87f2deda8f5df2c456c0523b98513fc7fca928b336c468900334",
+    "offset": 269451,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PREMISES/R4C001_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "AUDITS/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PROMOTION_v1.md",
+    "source_bytes": 2213,
+    "sha256": "65c41930f91c59d797a31933bcb72dd9486d864523be2cdffddbe0975ca19ec9",
+    "offset": 271760,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/AUDITS/SHARP_HIGH_RANK_ODD_PROBABILITY_v2/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/PROOF_v1.md",
+    "source_bytes": 10804,
+    "sha256": "7cc5cf368713c0dced35803c83f86af8c36bdd67a71844b5abf029d48b363fcf",
+    "offset": 274184,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/CONTRACT_v1.md",
+    "source_bytes": 1458,
+    "sha256": "79f5dd3ae943bab9054028d27d912c70bad24a23d4ee2dca303b6e2e3e9d0f58",
+    "offset": 285201,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/CONTRACT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/PREMISES/MAC001_STATEMENT_v1.md",
+    "source_bytes": 1246,
+    "sha256": "44147ca4a80ebb83730d070f77c3ca617b2906478a3af745a6ab0d8f41a22c33",
+    "offset": 286889,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/PREMISES/MAC001_STATEMENT_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "AUDITS/CONDITIONAL_DOUBLE_PAIR_v2/PROMOTION_v1.md",
+    "source_bytes": 2427,
+    "sha256": "7f489a902ad769b5ca94b88080208d3f222f3a62e3620352d39e6ec93d6139e9",
+    "offset": 288345,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/AUDITS/CONDITIONAL_DOUBLE_PAIR_v2/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/MARKED_AFFINE_CORE_STRUCTURE_v1/PROOF_v1.md",
+    "source_bytes": 9000,
+    "sha256": "75dd8344bc24885ab2a28154a1315fdb683b2ac1ed813f4107c3276c94bd58f3",
+    "offset": 290987,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/MARKED_AFFINE_CORE_STRUCTURE_v1/PROOF_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/MARKED_AFFINE_CORE_STRUCTURE_v1/CONTRACT_v2.md",
+    "source_bytes": 1246,
+    "sha256": "44147ca4a80ebb83730d070f77c3ca617b2906478a3af745a6ab0d8f41a22c33",
+    "offset": 300205,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/MARKED_AFFINE_CORE_STRUCTURE_v1/CONTRACT_v2.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "AUDITS/MARKED_AFFINE_CORE_STRUCTURE_v1/PROMOTION_v1.md",
+    "source_bytes": 2336,
+    "sha256": "469ee49242fdbcf0177c52415cc95b5b28b3247d69e285240c6eff56a02a3ca7",
+    "offset": 301666,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/AUDITS/MARKED_AFFINE_CORE_STRUCTURE_v1/PROMOTION_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/PREMISE_PLACEMENT_ADDENDUM_v1.md",
+    "source_bytes": 728,
+    "sha256": "07d089034bc3c79ea77a1cc0f8d1c125a5ff119c26656e5b5b1648bc7d68166e",
+    "offset": 304232,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/CONDITIONAL_DOUBLE_PAIR_v2/PREMISE_PLACEMENT_ADDENDUM_v1.md"
+  },
+  {
+    "packet": "Levine_half_quantized_upper_bound_UB005_v1.md",
+    "source_path": "CANDIDATES/MARKED_AFFINE_CORE_STRUCTURE_v1/PACKET_CORRECTION_v1.md",
+    "source_bytes": 706,
+    "sha256": "6abca2a3912f3543b7240664531473bfb06919b6dece0a353779d99146e7f93f",
+    "offset": 305186,
+    "archive_path": "sources_by_packet/Levine_half_quantized_upper_bound_UB005_v1/CANDIDATES/MARKED_AFFINE_CORE_STRUCTURE_v1/PACKET_CORRECTION_v1.md"
+  }
+]

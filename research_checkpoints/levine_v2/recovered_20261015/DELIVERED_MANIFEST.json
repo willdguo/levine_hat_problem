@@ -1,0 +1,68 @@
+[
+  {
+    "path": "delivered/Levine_pause_handoff_20261008_v1.md",
+    "bytes": 148944,
+    "sha256": "dd410ac34917ce351c94217518b8b596aea9289209800d909ae61322635f7a12",
+    "original_name": "Levine_pause_handoff_20261008_v1.md"
+  },
+  {
+    "path": "delivered/Levine_direct_count_upper_bound_UB007_v1.md",
+    "bytes": 916015,
+    "sha256": "6eca3d28d7d8a91e73036857c5b4f8c1cbc13b54c97f68623de601085f85d8f0",
+    "original_name": "Levine_direct_count_upper_bound_UB007_v1.md"
+  },
+  {
+    "path": "delivered/Levine_all_dimension_upper_bound_UB006_v1.md",
+    "bytes": 466011,
+    "sha256": "84dc93aa24d99c20801fe5ea9e2a2df9c3416c857389aced9879e60d8e83412a",
+    "original_name": "Levine_all_dimension_upper_bound_UB006_v1.md"
+  },
+  {
+    "path": "delivered/Levine_half_quantized_upper_bound_UB005_v1.md",
+    "bytes": 305916,
+    "sha256": "27cd54f8b9b98decdcd908034ec6c1970f08c7b8503bb6dc7d4a9de19821026f",
+    "original_name": "Levine_half_quantized_upper_bound_UB005_v1.md"
+  },
+  {
+    "path": "delivered/Levine_quantized_upper_bound_UB004_v1.md",
+    "bytes": 204022,
+    "sha256": "7592f82bb8559e7f382125c8cd3439c9d6e2b053760488c2c844871f0fd451d1",
+    "original_name": "Levine_quantized_upper_bound_UB004_v1.md"
+  },
+  {
+    "path": "delivered/Levine_multiscale_upper_bound_UB003_v1.md",
+    "bytes": 145297,
+    "sha256": "d2090d04355bd973deb3e4b8a2d04332cadcc0d8c3c7063848063065f2e411bd",
+    "original_name": "Levine_multiscale_upper_bound_UB003_v1.md"
+  },
+  {
+    "path": "delivered/Levine_upper_bound_265_over_744_UB002_v1.md",
+    "bytes": 46418,
+    "sha256": "d97c76857fa91fddf579d4e91fd668b9ad199231200ee6d88566d3fbd03e6d26",
+    "original_name": "Levine_upper_bound_265_over_744_UB002_v1.md"
+  },
+  {
+    "path": "delivered/Levine_strict_upper_bound_UB001_v1.md",
+    "bytes": 44245,
+    "sha256": "a55d93388b48b8105f30845148b17e8e33ce7404a3eaa1bbd142207b9ff44cac",
+    "original_name": "Levine_strict_upper_bound_UB001_v1.md"
+  },
+  {
+    "path": "delivered/levine_rank4.tex",
+    "bytes": 11705,
+    "sha256": "c8da518d7f28d7f6d30693b1fd056fb3e644b7732764bc97eb0a9202da1ebd04",
+    "original_name": "levine_rank4.tex"
+  },
+  {
+    "path": "delivered/levine_bound.pdf",
+    "bytes": 211451,
+    "sha256": "2cf296fc0385c2ffcabfae95a995c516aa9ce46f407618635477aed0047a82e0",
+    "original_name": "levine_bound.pdf"
+  },
+  {
+    "path": "delivered/levine_hat_improved_upper.pdf",
+    "bytes": 252745,
+    "sha256": "392d088130026a24f9024153c56832f0f343c6472861191dbd7b24c53b7f18b1",
+    "original_name": "levine_hat_improved_upper.pdf"
+  }
+]
