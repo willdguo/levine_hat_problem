@@ -1,0 +1,66 @@
+\begin{lemma}\label{lem:r25-clebsch}
+Let $E$ be sum-free in a finite binary vector space $B$. Suppose
+$w=|E|/|B|>1/4$ and $E$ lies in no affine hyperplane missing zero.
+For $f=1_E$ write $\mathcal E(f)=\sum_s\widehat f(s)^4$, with
+normalized Fourier coefficients. Then
+\[
+ \mathcal E(f)\le65/4096.
+\]
+If $w>19/64$, there is a surjection $\pi:B\to\mathbb F_2^4$
+and a set $A$ of five vectors, any four independent and all five
+summing to zero, such that $E\subseteq\pi^{-1}A$. In this case
+$\mathcal E(f)\ge (208/125)w^4$.
+\end{lemma}
+\begin{proof}
+By the sumset argument in Section~\ref{sec:strict-parity}, absence
+of a five-term zero sum would put $E$ in an affine hyperplane:
+the Kneser argument there needs only $w>1/4$ after the exclusion
+of five-term sums. Choose such a five-set $A\subset E$ and write
+$L=\langle A\rangle$. Sum-freeness makes any four of its elements
+independent. Model $L$ as the even subsets of a five-set, with $A$
+the five four-subsets. Choose a complementary space $U$, and write
+$S_u=\{v\in L:u+v\in E\}$ for $u\in U$.
+
+No two points of $S_u$ differ by an element of $A$. Translate a
+nonempty $S_u$ to contain the origin. Its other elements are then
+pairwise intersecting two-subsets. Four such two-subsets must all
+have a common vertex: if three form a triangle, no other two-subset
+meets all three. Hence $|S_u|\le5$, with all size-five sets equal
+to translates of $A$. Indeed the four-subset missing vertex $i$,
+added to $A$, gives zero and the four two-subsets containing $i$.
+This translating vector is unique, since an odd-cardinality set
+has trivial translation stabilizer.
+
+In $L$, the unnormalized number of ordered additive quadruples
+from $A$ is $65$. The zero difference occurs five times, and each
+of the ten nonzero differences occurs twice. A fibre of size at
+most four has at most $4^3=64$ ordered quadruples. For any four
+fibres, their normalized count of solutions to $x_1+x_2+x_3+x_4=0$
+is a sum of products of their four Fourier coefficients on $L$.
+H\"older's inequality bounds it above by the geometric mean of the
+four individual energies, hence by $65/4096$. Average over $u_1,u_2,u_3$
+with $u_4=u_1+u_2+u_3$.
+
+For $w>19/64$ the set $F=\{u:|S_u|=5\}$ has density greater
+than $3/4$ in $U$, since $16w\le4+\Pr(F)$. For $u\in F$ write
+$S_u=t(u)+A$. As $A+A=L\setminus A$, sum-freeness implies
+$t(u+v)=t(u)+t(v)$ whenever $u,v,u+v\in F$. For any $q\in U$
+take $x,y\in F$ with $q=x+y$. The sum $t(x)+t(y)$ depends only
+on $q$. Indeed for another representation $q=x'+y'$ choose $z$
+with $z,z+x,z+x',z+q$ all in $F$, using the strict density.
+Computing $t(z+q)$ along both paths proves the assertion. Denote
+the resulting function by $T$. To see that $T$ is additive, choose
+$z,z+q,z+q+r\in F$ and use the three representations of
+$q,r,q+r$ furnished by those points. Finally
+$S_q\subseteq L\setminus(S_x+S_y)=T(q)+A$. Thus
+$\pi(u+v)=T(u)+v$ is the required surjection.
+
+The conditional mean of $f$ on each $\pi$-fibre defines a function
+on $L$, supported on $A$ and of mean $w$. Its energy, using only
+the frequencies that factor through $\pi$, is at most
+$\mathcal E(f)$. Every permutation of the five elements of $A$
+extends linearly to $L$. The energy is convex as a sum of fourth
+powers. Averaging the conditional mean over these permutations
+therefore bounds its energy below by that of $(16w/5)1_A$. This
+gives $(16w/5)^4(65/4096)=(208/125)w^4$.
+\end{proof}

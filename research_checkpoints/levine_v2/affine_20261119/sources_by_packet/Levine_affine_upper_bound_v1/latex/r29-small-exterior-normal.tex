@@ -1,0 +1,206 @@
+\begin{lemma}\label{lem:r29-small-exterior-normal}
+Let the highs have relative density $p\ge1/2$ in an exterior affine
+hyperplane $C$ of physical normal $n$. Write $a$ and $e$ for the
+maximizing anchor and its edge, $\delta=(1-M)/2$, and $a_C$ for the
+high signed deficit on $C$. If $n$ has weight different from two and
+four, then
+\[
+          pM-a_C\le\tfrac12-(1-p)\delta,
+          \qquad S\le1-(M+p)/4.
+\]
+Suppose instead that $n$ has weight four and the anchor bits on its
+support split two against two. Let $c$ be an upper bound on the largest
+mass in $C$ of highs choosing the same third hat, with $0<c\le1/2$.
+Let $Z$ be a sum of independent fair signs with nonnegative weights
+consisting of as many copies of $2c$ as fit into one and the remaining
+mass, if positive. For an independent copy $Z'$ set
+\[
+              \Phi(c)=\tfrac38\mathbb E(|Z|+|Z'|-1)_+ .
+\]
+Then
+\[
+          pM-a_C\le\tfrac12-(1-p)\delta+\Phi(c),\qquad
+          S\le1-(M+p)/4+\Phi(c)/2.
+\]
+One may take $\Phi(1/4)=3/32$ for any smaller maximum class mass.
+On $1/4\le c\le3/8$ one has $\Phi(c)=3(8c-1)/32$.
+\end{lemma}
+\begin{proof}
+Group the second player's inputs into pairs $y,y+e$, as in
+Lemma~\ref{lem:r27-four-hat-normal}. The high edge crosses the cut $e$
+on every full lift of a high. On an orbit where the two inputs are
+in $G$ their average contribution, normalized over $C$, is at most
+$1/2$ unless $r(y)+r(y+e)=n$. Indeed the two signs cancel unless
+$x\cdot(r(y)+r(y+e))=1$. If the difference of the row edges differs
+from $n$, its cut has conditional mass at most $1/2$ on $C$. An
+orbit with only one member in $G$ contributes at most $p/2$, and
+one with neither member in $G$ contributes zero. Relative to the
+baseline $1/2$, these reduce the mean by at least $(1-p)\delta$:
+a single error reduces its orbit by $(1-p)/2$, and two errors reduce
+it by $1/2\ge1-p$. The difference of two physical edges has weight
+zero, two or four, proving the first bound. For the signed-score
+conclusion use $2S\le d+(1-p)d+pM-a_C$.
+
+For the mixed four-hat normal, an exceptional row pair partitions
+the four support hats into two physical edges. Classify $x\in C$
+by the unique minority hat $i$ among these four signs. The four
+classes have mass $1/4$ each. Translation by $a$ swaps the two
+classes in each anchor-bit group $g=0,1$. It preserves the high
+condition and the third label and switches the chosen endpoint of
+$e$. For a representative minority class in group $g$, let $A_{gl}$
+be the relative mass of highs of third label $l$. Let $B_{gl}$ be
+their signed mass when the first endpoint choice of $e$ has positive
+sign and the second choice has negative sign. Thus $|B_{gl}|\le A_{gl}$,
+$\sum_l A_{gl}\le1$, and $A_{0l}+A_{1l}\le2c$.
+
+If the endpoints of $e$ in $y$ have equal signs, an exceptional row
+edge belonging to $G$ uses the two hats of one anchor-bit group.
+The signs of its cut are constant within each such group and opposite
+between the groups. Hence its contribution is at most
+$X_0=|\sum_l(A_{0l}-A_{1l})Y_l|/2$. If the endpoints of $e$ have
+opposite signs, the row edge uses one hat from each group. The cut
+and the high-edge endpoint sign both reverse on taking the second
+minority class in its group. The upper bound is
+$X_1=(|\sum_l B_{0l}Y_l|+|\sum_l B_{1l}Y_l|)/2$.
+Here the $Y_l$ are independent fair third-hat signs after normalization
+by the reference endpoint. Both endpoint parities have mass one
+half. The excess over baseline is therefore at most
+$\tfrac12\sum_{j=0}^1\mathbb E(X_j-1/2)_+$.
+
+By convexity take $B_{gl}=\pm A_{gl}$, then fix these signs. Adding
+new colors used by just one group permits both row sums to reach
+one. Independent fair signs on the additions can only increase the
+objective by Jensen's inequality. Fix the resulting finite palette.
+The objective is convex in $A$, so one can maximize it at a vertex
+of the nonnegative transport polytope with both row sums one and
+column capacities $2c$. At most one column is shared between the two
+rows: two such columns would admit the usual alternating perturbation
+on their four positive entries. Split the single shared column, if
+present, into independent colors for the two groups. This leaves the
+joint law of the two absolute sums in $X_1$ unchanged, since
+conditional on the shared sign their absolute values have independent
+laws invariant under its sign. For $X_0$ the magnitude of the
+single shared coefficient is $|A_{0l}-A_{1l}|$; replacing its sign
+by independent opposite terms of magnitudes $A_{0l},A_{1l}$ can only
+increase the expectation of an even convex function after averaging
+over the other symmetric terms. With disjoint palettes, convexity on
+each capped simplex permits filling to $2c$ successively, followed
+by the remainder. The resulting two sums are independent with law $Z$.
+
+Conditional on their absolute values, the absolute difference of
+these two sums equals the sum of their absolute values with
+probability one half, and otherwise is at most one. This gives
+$\Phi(c)$ after adding the contributions from $X_0$ and $X_1$.
+For $1/4\le c\le3/8$, the two possible absolute values are $1$
+and $4c-1$ in equal proportions, giving the stated formula.
+\end{proof}
+
+For a physical normal of weight two there is a different bound.
+Let $c$ again bound the relative mass of every individual high third
+color, and put
+\[
+ K(c)=\min\{1/2,\,27(3c-2c^2)/32\},\qquad 0<c\le1/2.
+\]
+In this case
+\[
+ pM-a_C\le\tfrac12-(1-p)\delta+
+       \tfrac12 K(c)\min\{p,\sqrt3\sum_l b_l^{3/2}\},
+ \qquad b_l=\Pr_C(E,\ L=l).
+\]
+Indeed on $C$ the two normal hats have opposite signs. Normalize every
+other hat by the first one, to obtain independent fair signs $X_h$.
+For an exceptional row pair, the two selected edges join the two
+normal endpoints to the same third hat $h$. Split the third hats
+into the pools $P_0,P_1$ according as their anchor bit is equal to
+or different from the anchor bit at the reference endpoint. When the
+endpoint parity of $y$ is $j$ and $y\in G$, the third hat $h$ lies
+in $P_j$. Let $T(x)$ be the primary high endpoint bit, and set
+\[
+ t^{(0)}_{hl}=\mathbb E_C 1_{E_l} X_h\quad(h\in P_0),
+ \qquad
+ t^{(1)}_{hl}=\mathbb E_C 1_{E_l}(-1)^{T(x)}X_h\quad(h\in P_1).
+\]
+On the exceptional row the absolute high contribution is at most
+$\max_h|\sum_l t^{(j)}_{hl}Y_l|$. Its excess over $1/2$ is bounded
+by the sum of the positive parts over $h$. For any row of
+coefficients $(t_l)$ one has $|t_l|\le b_l$ and $\sum_l|t_l|\le1$.
+For $s=\sum_l t_l^2\le c$, use
+\[
+ (|z|-1/2)_+\le\min\{z^2/2,\,27z^4/32\},\qquad
+ \mathbb E\big(\sum_l t_lY_l\big)^4=3s^2-2\sum_l t_l^4
+                       \le3s^2-2s^3 .
+\]
+The last inequality follows by interpolation of the first and fourth
+absolute moments with respect to counting measure. Thus the expected
+excess on this row is at most $K(c)s$.
+
+For a fixed $l$ test the concatenated vector of coefficients over both
+pools against any unit vector, decomposed into the two independent
+linear forms $U,V$ on the respective pools. The scalar product is
+at most $\mathbb E_C1_{E_l}(U+|V|)$. The second moment of $U+|V|$
+equals one. Its fourth moment is at most three: symmetry and
+independence give the same even moments as for $U+V$. Thus the
+squared norm is at most $\min(b_l,\sqrt3 b_l^{3/2})$ by
+Cauchy--Schwarz and H\"older. Sum over the colors, average over the
+two endpoint parities, and use the same orbit baseline as above.
+\begin{lemma}\label{lem:r35-orbit-spectrum}
+Suppose the high pairs lie in an exterior $C$ of relative density
+$p>1/2$ and physical normal $n$. Let $B$ be their raw integral
+over $C$ with its normalized measure. Pair $y$ with $y+e$ using
+the anchor edge $e$. Let $\theta$ be the probability that both
+configurations agree with the anchor and that
+$r(y)+r(y+e)=n$. Then
+\[
+ 2B\le p+\max\{\theta,M/4+\theta/2\}.
+\]
+In particular, if the normal has weight different from two and four,
+\[
+ S\le 1-\frac{7M}{16}-\frac{p(1-M)}4
+   \le\frac78-\frac{5M}{16}.
+\]
+Thus for $M\ge4/5$ and $S>5/8$ the normal has weight two or four.
+\end{lemma}
+\begin{proof}
+Write $\rho$ for the probability of an orbit with two rejections.
+The two-agreement orbits have mass $b=M+\rho$, and the mixed orbits
+have mass $1-b-\rho$. On the two-agreement orbits let $w_v$ be the
+mass with row difference $v$. It annihilates the anchor, since
+$e\cdot(y+e)=e\cdot y$. Thus the function
+$F(x)=\sum_v w_v(-1)^{v\cdot x}$ is defined on the pair quotient.
+Every high pair is genuinely matched, so its raw score is an integral
+on agreeing rows alone. Its column at either lift crosses $e$.
+On an orbit with two agreements the two terms cancel when
+$v\cdot x=0$ and have mean at most one otherwise. A mixed orbit
+contributes at most one half. Hence on each high pair
+\[
+                 Q_x\le (1-\rho-F(x))/2.
+\]
+Since $Q_x>d\ge1/2$, the function $F$ is negative on more than
+half of $C$.
+
+Identify $C$ with a translate of its kernel. In its Walsh expansion
+$F$ has constant term $c=w_0-\theta$ and coefficient absolute sum
+at most $b$. A nonconstant coefficient of magnitude greater than
+$b/2$ would determine the sign everywhere, making its negative
+set have density one half. A constant of magnitude greater than
+$b/2$ must therefore be negative if it occurs, and then
+$\mathbb E_C(-F)_+=-c$. In the remaining case
+$\mathbb E_C|F|\le b/2$. Indeed the vectors of coefficient magnitudes
+with total at most $b$ and maximum at most $b/2$ form a polytope whose
+vertices have at most two nonzero entries, each equal to $b/2$.
+For two distinct Walsh characters the absolute mean of their signed
+sum with these weights is $b/2$, by orthogonality. Convexity gives
+the assertion, including the zero and single-character vertices.
+It follows in both cases that
+\[
+ \mathbb E_C(-F)_+\le
+       \max\{\theta,\ b/4+\theta/2\}.
+\]
+Integrating the pointwise inequality on the high set and using
+$b=M+\rho$ and $p>1/2$ gives the first claim. The sum of two
+physical edges has weight zero, two or four. For any other nonzero
+normal $\theta=0$, so the signed kernel mean and the exterior lows,
+each bounded by $d=1-M/2$, give
+$2S\le (2-p)d+p/2+M/8$. Simplifying proves both upper bounds.
+\end{proof}
+

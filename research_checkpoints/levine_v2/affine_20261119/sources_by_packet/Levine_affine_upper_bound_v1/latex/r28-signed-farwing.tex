@@ -1,0 +1,79 @@
+\begin{lemma}\label{lem:r28-signed-farwing}
+Suppose all high pairs lie in an affine hyperplane missing the origin.
+For $118/125\le M\le1$ the signed mean satisfies
+\[
+   S\le \frac58+\frac{1-M}{16}.
+\]
+In particular $S\le1257/2000$ throughout this range at every
+exterior density.
+\end{lemma}
+\begin{proof}
+Write $d=1-M/2$ and $u=1/2+M/4$. Let $K$ be the three-point
+kernel mean, $T$ the four-point exterior mean, and $L$ the sum
+of the exterior low deficits on a local extension. On every such
+extension the quarter-price inequality is
+\[
+ K+\tfrac12\min(T-L/4,u)-d/2\le5/8.
+\]
+For zero and one high use $K\le d$ and
+$(K+T)/2\le d+(M-d)/8\le5/8$. With two and three highs,
+every syndrome omitted from the ordinary list has signed sum on
+the fifteen positions at most $19/2$. This gives
+$(K+T)/2\le(19/2+2-2M)/16\le5/8$.
+For the five marked exceptions the signed orientation supports
+give $(K+T)/2\le 5/8$. The sixth signed comparison gives
+$(K+T-L/6)/2\le119/192$. These imply the displayed inequality
+using $K\le d$ and $L\ge0$.
+
+The remaining two- and three-high comparisons use the rational
+supports of Lemma~\ref{lem:r27-quarter-refund} and $201$ additional
+supports. Their affine upper lines for the quarter-price inequality
+are each checked at $118/125$ and $1$. The full catalogue before
+the signed comparisons has $2230$ two-high and $497$ three-high
+flags. In the $896$ complementary four-high flags the clipped
+unpriced cap remains $5/8$ over this interval. The two signed
+orbits in this class are among the five marked comparisons above.
+In the six structural flags the one-sixth tilt gives
+$K/2+T/3+u/6\le c_4=2/3-M/24$.
+The displayed left side is therefore at most
+$3c_4/2-(d+u)/4=5/8$ there as well.
+The complete endpoint and physical-orientation replay is
+\path{experiments/r28_signed_farwing.py}.
+
+If $S>5/8$, the high-only ceiling gives
+$\mu_s+\mathbb E L/4\le u$. Choose an inner plane maximizing $K$,
+so $K\ge\nu_s$. Its average exterior score is $\mu_s$, and the
+conditional expected low deficit equals the same $\mathbb E L$.
+Some extension has $T-L/4\ge\mu_s-\mathbb E L/4$, and $u$ also
+exceeds this lower bound. Applying the local comparison and adding
+half the high-only ceiling yields
+$2S\le K+\mu_s\le5/8+(d+u)/2$.
+Since $d+u=3/2-M/4$, the claimed estimate follows.
+\end{proof}
+
+\begin{corollary}\label{cor:r28-upper-coefficient-wing}
+If $M\ge114/125$ then $S\le1257/2000$ for every finite strategy.
+\end{corollary}
+\begin{proof}
+Suppose $S>1257/2000$. Lemma~\ref{lem:r28-crossed-planes} gives
+sum-freeness. Lemma~\ref{lem:r28-sparse-upper-wing} excludes both
+$w\le1/4$ and the case where the highs lie in no exterior affine
+hyperplane. The remaining case has all highs in one such hyperplane
+and relative density $p=2w>1/2$. Lemma~\ref{lem:r28-signed-farwing}
+handles $M\ge118/125$.
+
+For $114/125\le M\le118/125$, use the kernel-conditioned dense
+comparison under the assumption $S>1257/2000$.
+The file \path{experiments/r28_signed_dense_wing.json.gz} contains
+$276$ rational duals covering $[114/125,118/125]\times[1/2,1]$.
+Of these, $226$ use the two kernel groups of comparison mode $25$,
+and $50$ use the physical component and failed-square charges of
+comparison mode $36$. The original rectangular cover and integer
+dual checkers give the largest upper bound
+\[
+ \frac{44226702803401}{70368744177664}<\frac{1257}{2000}.
+\]
+The command \texttt{python3 experiments/r28\_signed\_farwing.py --all}
+reconstructs the ordinary and signed supports, dense cover, and sparse
+comparison from their source catalogues.
+\end{proof}

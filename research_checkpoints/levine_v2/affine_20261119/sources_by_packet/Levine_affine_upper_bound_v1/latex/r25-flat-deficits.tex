@@ -1,0 +1,76 @@
+\begin{lemma}\label{lem:r25-marked-deficits}
+Suppose $E$ is sum-free and $177/250\le M\le227/250$.
+If $w\le1/4$, or $E$ is contained in no affine hyperplane missing
+zero, then $S\le81/125$.
+\end{lemma}
+\begin{proof}
+In the second case $w\le5/16$. Write $s_b$ for the signed mean on
+the two lifts of $b$, so $s_b\le Q_b$ and $\mathbb E_b s_b=S$.
+Define $h_b=1_E(b)(M-s_b)$ and $l_b=1_{E^c}(b)(d-s_b)$.
+These are nonnegative. Use the usual random linear map from the
+seven nonzero positions of $\mathbb F_2^3$ to the quotient by the
+anchor. Let $k$ denote the number of high positions. Define
+\[
+ P_i=\Pr(k=i),\quad
+ H_i=\mathbb E\left[1_{k=i}\sum_b h_b\right],\quad
+ L_i=\mathbb E\left[1_{k=i}\sum_b l_b\right],
+ \qquad 0\le i\le4,
+\]
+where the sums run over the seven sampled positions, with multiplicity.
+Here $H_0=0$. Put $H=\sum_i H_i$, $L=\sum_i L_i$. Then
+\[
+ S=d+w(M-d)-(H+L)/7,\qquad
+ H_i+L_i\ge P_i\max\{0,iM+(7-i)d-7B_i(M)\}.
+\]
+The second inequality uses the signed local upper bound $B_i(M)$.
+The bounds from \path{experiments/r25_flat_sparse_verify.py} extend
+to $177/250\le M\le91/100$ with two additional duals, both for
+syndrome basis $(3,9,21)$ and two high pairs. The anchor is $8$ or
+$11$ and in either case the new local bound is $(8+M)/14$.
+For $M<71/100$ use the singleton cap $159/250$ to cover the raw
+leader bound for omitted syndromes. The extended checks on all
+$1741$ multiple-high and $1110$ singleton flags are in
+\path{experiments/r25_flat_sparse_refined.py}.
+
+Distinguish any one of the seven positions. Each of the other six
+has uniform image independently of its image. Thus
+\[
+ \sum_i(i-1)H_i=6wH,\qquad \sum_i iL_i=6wL.
+\]
+Of the fifteen pairs among the six other positions, twelve give
+three independent images together with the distinguished position.
+The remaining three pairs have sum equal to that position. If it is
+high, sum-freeness forbids both members of any of those pairs from
+being high. If it is low, the conditional probability of two highs
+on any such pair is at most $w$. It follows that
+\[
+ \sum_i\binom{i-1}{2}H_i=12w^2H,\qquad
+ 12w^2L\le\sum_i\binom{i}{2}L_i\le(12w^2+3w)L,
+\]
+where the first sum begins at $i=1$.
+The factorial moments of $P_i$ through order three are
+$1,7w,21w^2,28w^3$. The fourth term $P_4$ equals seven times the
+normalized additive energy, hence
+\[
+ \frac{7w^4}{1-w}\le P_4\le 7w^3 .
+\]
+In the non-hyperplane case the Clebsch bounds further give
+$P_4\le455/4096$ when $w>1/4$ and
+$P_4\ge(1456/125)w^4$ when $w>19/64$.
+
+Here are details of the rational calculation. Subdivide the affine
+pieces of all $B_i(M)$ into $202$ closed intervals of length at
+most $1/1000$. On each interval replace $iM+(7-i)d-7B_i(M)$
+by its smaller endpoint value. Subdivide the three $w$ intervals with
+endpoints $0,1/4,19/64,5/16$ by bisection. All bounding functions
+of $w$ in the moment constraints are monotone, so replacing the
+right side of each inequality by the appropriate endpoint value
+is valid. The elementary term $d+w(M-d)$ is increasing in $w$ and
+decreasing in $M$ since $w<1/3$ and $M>2/3$.
+Whenever its upper bound exceeds $81/125$, a nonnegative rational
+linear combination of the resulting inequalities bounds $H+L$ from
+below by at least seven times the excess. The check uses $P_i\le1$
+and $0\le H_i,L_i\le70$ to absorb any residual coefficient with the
+opposite sign. All $1089$ rational combinations are replayed in
+\path{experiments/r25_flat_deficit_verify.py}.
+\end{proof}

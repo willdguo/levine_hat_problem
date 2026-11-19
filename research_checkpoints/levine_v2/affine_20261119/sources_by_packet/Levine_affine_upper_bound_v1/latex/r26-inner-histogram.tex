@@ -1,0 +1,73 @@
+\begin{lemma}\label{lem:r26-inner-histogram}
+For a type-$3855$ kernel restriction, the conditional count support
+on $3/4\le M\le39/50$ may be averaged at fixed values of the
+genuine triangle mean and the following second statistic. Write
+$A_v=(-1)^{r(y)\cdot v+y\cdot\gamma(v)}$ for the agreement sign,
+using the auxiliary edge at the anchor $a$. For the three genuine
+triangle lifts $v_1,v_2,v_3$ put
+\[
+    Z_i=A_a A_{v_i} A_{v_i+a},\qquad
+    b=\#\{i:Z_i=-1\},\qquad e=\#\{i:A_{v_i}=-1\}.
+\]
+Then one may use
+\[
+   \xi=\Pr(A_a=1,b=2,e=0)+2\Pr(A_a=1,b=0,e=2),
+                  \qquad 0\le\xi\le5/8 .
+\]
+\end{lemma}
+\begin{proof}
+All seven physical labels, the distinguished anchor, and the
+three triangle lifts are fixed before the exterior generator is sampled.
+The physical and formal additivity on the genuine triangle gives
+$A_{v_1}A_{v_2}A_{v_3}=1$, so $e\in\{0,2\}$. The $Z_i$
+are the three independent mismatch characters on this kernel type.
+Consequently $\Pr(b=2)=3/8$ and $\Pr(b=0)=1/8$. The formula and
+its bound are invariant under permutation of the three lifts. In
+each exterior extension the marginal law of these seven signs is
+the same, including when formal images repeat.
+
+Here are the rational comparisons in
+\path{experiments/r26_inner_histogram.py}. Put
+$\lambda=1/4$. As in the triangle support calculation, write $K$
+for the signed kernel mean, $T$ for the signed exterior mean, $L$
+for the sum of the low exterior pair deficits, and $k$ for the
+number of exterior highs. Denote by $K_q,T_q$ the corresponding
+raw means and by $l_q$ the sum of the raw low exterior pair means.
+The exposed quantity $Z=K+T-\lambda L$ satisfies
+\[
+ Z+\lambda(4-k)d\le K+T_q+\lambda l_q.
+\]
+On a flag with signed comparison $K+T\le2c$, the same left side
+is at most $2c+\lambda l_q$. Take a convex combination of these
+bounds, retaining the first one alone on an ordinary flag.
+
+Subtract nonnegative rational multiples of the marked pair and
+anchor comparisons and of $-K_q\le-K$. The genuine triangle mean
+and $\xi$ are equalities and may receive arbitrary rational
+multipliers. For each syndrome and each of its sixteen Walsh
+translations, compute the fifteen signs and the integer indicator
+$1_{\{A_a=1,b=2,e=0\}}+2\,1_{\{A_a=1,b=0,e=2\}}$.
+Maximizing this remaining linear form on each syndrome and averaging
+gives an affine upper support in $M,K$, the triangle mean, and
+$\xi$. Apply these comparisons in addition to the previous
+ordinary and signed flag comparisons. The same catalogue complement
+retains its bound $M+6K+8T\le19/2$ and $L\ge0$.
+
+The verifier bounds these supports on closed bins for the two
+inner statistics. In each bin the count $k$ has conditional mean
+$4p$ at every fixed kernel restriction. Linear programming with
+this one mean constraint allows two-point count laws, as in the
+triangle comparison. Taking the largest resulting envelope over
+the bins is valid because the actual kernel has a fixed value of
+each statistic. The comparison is available as level $13$ of
+\path{experiments/r26_refined_dense.py}. For the additional
+level $16$, subdivide each type-$3855$ kernel score bin with upper
+endpoint at least $57/100$ at $\xi=4/25,41/200$ and use the
+singleton comparisons as well. Every subdivided class is determined
+before drawing the exterior generator. Thus its conditional high
+count, total signed exterior score, and summed exterior high and low
+deficits have the same expectations as for an individual fixed
+kernel plane. All existing fixed-kernel comparisons remain valid
+on each subdivision. The global incidence and moment comparisons
+sum the same quantities over this finer partition.
+\end{proof}

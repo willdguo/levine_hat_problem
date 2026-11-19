@@ -1,0 +1,42 @@
+\begin{lemma}\label{lem:r26-five-deficit}
+Suppose the high set $E$ is sum-free, has density $w>1/4$, and lies
+in no affine hyperplane missing zero. Set $T=M-d$,
+$D=(7M-5)_+/2$, and $h=\mathbb E_b1_E(b)(M-s_b)$. Then
+\[
+ 16h\ge(16w-4)D.
+\]
+If $w>9/32$, also $16h\ge D-(5-16w)T$.
+\end{lemma}
+\begin{proof}
+Write $u_b=M-Q_b$ on $E$, so $0\le u_b\le T$ and
+$M-s_b\ge u_b$. By Lemma~\ref{lem:r25-clebsch} there is a
+five-element circuit in $E$. Choose one, $A=\{a_1,\ldots,a_5\}$,
+minimizing $\sum_i u_{a_i}$. The error estimate for a high
+five-circuit in Lemma~\ref{lem:r25-sparse-tilt} gives
+$\sum_i u_{a_i}\ge D$: the mismatch on the anchor agreement set
+costs unsigned pair score before any sign penalties are taken.
+
+Every fibre modulo $\langle A\rangle$ has at most five elements
+of $E$, and every full fibre is some translate $z+A$, by the
+Clebsch fibre count. If $z+a_i,z+a_j$ are in $E$, replace
+$a_i,a_j$ by $z+a_i,z+a_j$. The resulting quintuple sums to zero.
+Its elements are distinct, since cancelling a repeated pair would
+leave a zero-sum triple in $E$. Minimality gives
+\[
+              u_{z+a_i}+u_{z+a_j}\ge u_{a_i}+u_{a_j}.
+\]
+Summing over every pair of indices in a subset $I$ of size at least
+two shows that the total deficit on $z+\{a_i:i\in I\}$ is at
+least $\sum_{i\in I}u_{a_i}$, whenever this translate lies in $E$.
+In particular each full fibre contributes at least $D$. Full fibres
+form a fraction at least $16w-4$ of the fibres, giving the first
+claim.
+
+For $w>9/32$ more than half the fibres are full. Each quotient
+point is therefore the sum of two full-fibre indices. Since
+$A+A=\langle A\rangle\setminus A$, sum-freeness places each
+fibre in some translate of $A$. A fibre of size $k\ge2$ thus
+costs at least $D-(5-k)T$. This bound holds for sizes zero and
+one as well, since $D\le2T$ whenever $E$ is nonempty and
+$M\le1$. The mean size is $16w$, which gives the second claim.
+\end{proof}

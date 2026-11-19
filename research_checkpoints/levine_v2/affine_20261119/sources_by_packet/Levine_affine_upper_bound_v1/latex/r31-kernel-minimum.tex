@@ -1,0 +1,193 @@
+\paragraph{Sampling a direction of minimum kernel deficit.}
+Fix a maximum anchor with $3/4\le M\le177/200$ and a containing
+exterior affine hyperplane $C$ with relative high density $p>1/2$.
+Use $H=C+C$, $d=1-M/2$, $T=M-d$ and $u=(M+d)/2$.
+Let $s$ denote the signed pair scores and let $S$ be their overall
+mean. Define $D_x=M-s_x$ on the exterior highs $E$ and $L_x=d-s_x$
+on the remaining points. Minimize $L_h$ over $h\in H$, writing its
+value as $\lambda$. Among all exterior pairs $b,b+h\in E$ minimize
+$D_b+D_{b+h}=U$. The total inside three-point deficit is $A=U+\lambda$.
+Put $h_C=\mathbb E_C1_ED$ and $d_H=\mathbb E_H L$. There is a pair for
+every $h$ because $p>1/2$. Its minimum is at most $2h_C/(2p-1)$.
+Moreover $\lambda\le d_H$ and, under $S>t\ge5/8$,
+\[
+ h_C+d_H\le2(d+pT/2-S),\qquad
+ h_C\ge(p-1/2)T,\qquad
+ \lambda<d+u-2t,\qquad
+ A<\frac{4(d+pT/2-t)}{2p-1}.
+\]
+The second comparison is Lemma~\ref{lem:r26-high-only} applied to the
+true raw scores, which dominate the signed scores. Thus $A<M-1/2$
+whenever $(1-p)(1-M)\le4t-5/2$. More generally the type $17$ analysis
+below applies whenever the actual selected line has this type. To
+check that the distinguished triple represents three different
+nonzero points in the stated range, the pair over $0$ has signed mean
+at most $M/2$, whereas $\lambda<d+u-5/4=(1-M)/4<1-M$. Thus a minimizing
+$h$ is nonzero. Under $A<M-1/2$ the genuine-triangle test and the
+seven-edge weight count from the weighted-line argument give type $17$.
+
+In a uniform translate of the inside four-point quotient, write $j$ for
+the number of exterior highs and $H',L'$ for the outside high and low
+deficit sums. Two of the four positions are in $H$, so $L'\ge 2\lambda$.
+With $j=2$ the two highs differ by $h$ and therefore $H'\ge U$. In
+particular $\mathbb EH'\ge(2p-1)U$ since $\Pr(j=2)\ge 2p-1$.
+These comparisons allow the reoptimization of each physical marked
+chart using its two true inner equalities
+\[
+ s_b+s_{b+h}=2M-U,\qquad s_h=d-\lambda.
+\]
+Each low lying in $H$ has $s_z\le d-\lambda$. The ordinary deficit of
+every two-high line is at least $\lambda$ because its low lies in $H$.
+In the zero-high case, if the physical normal for the four-point chart
+is unspecified, the sum of the outside deficits is still at least
+$2\lambda$. In the one-high case the normal is fixed by three affine
+independent marked highs. Both low positions in $H$ can then be capped
+individually. If multiple normals formally occur, the implementation
+uses only their common kernel positions.
+
+The rational supports of \path{experiments/r31_kernel_minimum.py}
+lower-bound $t'H'+L'+c\mathcal P^*$ at each count, where $t',c\ge0$
+and the four-lift charge is that of Lemma~\ref{lem:r29-marked-line-excess}.
+That lemma's global charge estimate uses only the four true high lifts,
+so the new choice gives $\mathbb E\mathcal P^*\le4T$ as well.
+For an omitted chart its total signed score on the anchor and fourteen
+lifts is at most $47/5$. Subtracting the inside signed score lower bound
+$M+2(2M+d-A)$ gives $H'+L'\ge 3/10+jT-A$ on the outside. This proof uses
+the actual $A$ and requires no unweighted maximizing-line hypothesis.
+Historical four-lift comparisons can also be used on the new choice:
+apply the outside-high repair of the weighted-line argument with
+$k=0$, keeping the inside fixed. Its fee is at most $t'U$ at either
+positive count. For an independent verification, write the usual
+true raw Walsh constraints, use downward signed scores in $[-4,1]$,
+and include the fixed marked signed-hyperplane caps. The stored dual
+multipliers are nonnegative integers divided by $2^{21}$; a multiplier
+on a raw hinge lies in $[0,c]$. Maximizing the remaining raw linear
+form separately over each sixteen-word syndrome and the remaining signed
+linear form over the seven coordinate intervals gives the four affine
+coefficients in $1,M,U,\lambda$, rounded downward on a $2^{-23}$ grid.
+
+Let $z_j$ be any of the resulting three lower bounds at one common
+$(t',c)$. Since the count has mean $2p$, its mean cost is at least
+\[
+ \min\{(1-p)z_0+pz_2,\,2(1-p)z_1+(2p-1)z_2\}.
+\]
+By contrast, put $K=4(d+pT/2-t)$ and $H_0=(2p-1)\max(T,U)$. The
+score premise gives $\mathbb E(H'+L')<K$, $\mathbb EH'\ge H_0$ and
+$\mathbb EL'\ge2\lambda$. The mean charged cost is therefore less
+than $K-(1-t')H_0+4cT$ if $t'\le1$, or than
+$t'K-2(t'-1)\lambda+4cT$ if $t'>1$. Comparing these limits gives a
+rational rectangle test. All affine density chords are minimized at
+an endpoint, and the score ceiling is maximized over both coefficient
+endpoints at the largest density. The independent $U,\lambda$ ranges
+are bisected until the indicated comparisons cover their full rectangle.
+
+The same count $\alpha=\Pr(j=2)$ gives the stronger integrated bound
+$\mathbb E[H'1_{j=2}]\ge\alpha U$. Prices for the two positive counts
+can be selected independently, provided their hinge charge $c$ is common.
+If $0\le t_2\le t_1$, put $b=z_2+(t_1-t_2)U$. Then
+\[
+ (1-2p+\alpha)z_0+(2p-2\alpha)z_1+\alpha b
+ \le t_1\mathbb EH'+\mathbb EL'+4cT.
+\]
+When $t_1\le1$, use any $\theta\in[0,1]$ in
+$\mathbb EH'\ge (1-\theta)H_0+\theta\alpha U$.
+One may choose $\theta$ by clipping
+$(2z_1-z_0-b)/((1-t_1)U)$ to $[0,1]$ when the denominator is positive.
+The resulting expression is affine in $\alpha$, whose endpoints are
+$2p-1,p$. When $t_1>1$ use $t_1K-(t_1-1)2\lambda$ as above.
+
+\begin{lemma}\label{lem:r32-centered-kernel}
+Suppose every pair of distinct exterior highs $x,y$ satisfies
+$L_{x+y}+\beta(D_x+D_y)\ge\Gamma$, where $1/2\le\beta\le1$.
+Replace $\Gamma$ by $\min(\Gamma,1-M)$ so this includes coincident
+pairs. For every difference $h$ and its overlap $\alpha$, one has
+\[
+ D_H+\beta\mathbb E[H'1_{j=1}]
+ \ge \lambda+(p-\alpha)(\Gamma-\lambda),
+ \qquad D_H=\mathbb E_H L.
+\]
+In particular, if $S>t$ and $H_C=(p-1/2)T+Z$, then
+\[
+ (1-p+\alpha)\lambda+(p-\alpha)\Gamma+\beta\alpha U
+ < B_0+\beta(2p-1)T+(2\beta-1)Z,
+ \qquad B_0=3/2-M/4-2t.
+\]
+\end{lemma}
+\begin{proof}
+Let $I=\{x\in E:x+h\notin E\}$, with relative exterior measure
+$i=p-\alpha$, and $d_I=\mathbb E_C1_ID$. The one-high samples give
+$\mathbb E[H'1_{j=1}]=2d_I$. For $x,y\in I$,
+$L_{x+y}-\lambda\ge\Gamma-\lambda-\beta(D_x+D_y)$.
+For equal points use $L_0\ge1-M$. On integrating over independent
+$x,y$ with the indicators of $I$, the left side is at most
+$i(D_H-\lambda)$ because $L-\lambda\ge0$ everywhere on $H$ and
+the relative overlap of $I$ with any translate is at most $i$.
+The right side integrates to $i^2(\Gamma-\lambda)-2\beta i d_I$.
+If $i=0$ the first assertion follows directly from $D_H\ge\lambda$.
+Otherwise divide by $i$. Finally
+$2d_I\le 2H_C-\alpha U$, and the score budget gives $D_H<B_0-Z$.
+\end{proof}
+Without an independent upper bound on $Z$, one may use
+$Z<B_0-\lambda$. Over a closed parameter rectangle the two possible
+extrema of $\alpha$ are $2p-1$ and $p$. Substituting either makes the
+comparison affine in each of $p$ and $M$, apart from the intersection
+of any independent upper bound on $Z$ and $B_0-\lambda$.
+
+\begin{corollary}\label{cor:r32-centered-dyadic}
+For every dyadic $\sigma=2^{-k}<i=p-\alpha$ the singleton-sample
+bound also gives
+\[
+ D_H\ge \lambda+2\sigma\left(\Gamma-\lambda-
+             {2\beta d_I\over i-\sigma}\right)_+ .
+\]
+\end{corollary}
+\begin{proof}
+For $v>d_I/(i-\sigma)$, Markov's inequality shows that the subset
+$A=\{x\in I:D_x\le v\}$ has density greater than $\sigma$.
+Its sumset has density at least $2\sigma$. To see this directly,
+identify the space with binary words ordered as integers and translate
+the exterior into its underlying vector space. Given a nonzero direction
+$w$, move every singleton fibre of $A$ to the point whose bit at the
+highest nonzero position of $w$ vanishes. Quotient fibres occupied
+by $A+A$ stay the same. Any pair of occupied fibres with a full member
+gives the full sum fibre both before and after the move. In the other
+sum fibres the compressed singleton sums all belong to the linear
+section where the chosen bit vanishes. Thus compression cannot increase
+the size of $A+A$. Whenever an absent word precedes a present word,
+compressing their difference strictly decreases the sum of integer
+labels in $A$. Iteration ends at the initial segment. The smallest
+coordinate subspace containing that segment has density at least
+$2\sigma$, and more than half its points belong to the segment, so
+its sumset is the entire subspace. On the true sumset one has
+$L_g\ge\Gamma-2\beta v$, while all $L_g\ge\lambda$. Let $v$ decrease
+to the indicated ratio.
+\end{proof}
+The fixed count-$j$ samples have two kernel lows. In both positive
+counts each outside high pairs with both marked highs. Summing the
+weighted line inequalities on these mixed lines gives
+\[
+ R'_j+{2\beta\over j}H'_j\ge (2\Gamma-\beta U)P_j,
+\]
+where the primed quantities here are the respective unconditional
+count contributions. The two-high samples additionally satisfy
+$\beta H'_2\ge(\Gamma-\lambda)P_2$. These comparisons, separate
+nonnegative kernel and toll masses at each count, and the rooted
+Fano rows applied to the transformed deficits $\beta D$ and
+$L-\lambda1_H$ give the joint rational master in
+\path{experiments/r32_kernel_centered.py}.
+
+Averaging all deficit thresholds sharpens the last bound. Suppose
+$\sigma<i\le2\sigma$ and put $s=\sigma/(i-\sigma)$. For every subset of
+$I$ of density $b$, its sumset density is at least $\sigma+s(b-\sigma)$.
+Indeed when $b\le\sigma$ this does not exceed $b$, and when $b>\sigma$
+it does not exceed $2\sigma$. Put $A_v=\{x\in I:D_x<v\}$ and
+$w=(\Gamma-\lambda)/(2\beta)>0$. The sumset $A_v+A_v$ lies in the
+superlevel set $L>\Gamma-2\beta v$. Integrate for $0<v<w$.
+Since $\int_0^w\mu(A_v)\,dv\ge iw-d_I$, the result is
+\[
+      D_H-\lambda\ge2\sigma(\Gamma-\lambda)-2\beta s d_I.
+\]
+For $i\ge2\sigma$ the same inequality with $s=1$ follows from
+Lemma~\ref{lem:r32-centered-kernel}. For $\Gamma\le\lambda$ it follows
+from nonnegativity. Thus an interval lower bound $i\ge i_0>\sigma$
+permits the common price $s=\max(1,\sigma/(i_0-\sigma))$.

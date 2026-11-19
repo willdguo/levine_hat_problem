@@ -1,0 +1,105 @@
+\begin{lemma}\label{lem:r29-fixed-difference}
+Suppose $E\subset C$, where $C$ is the exterior coset of a hyperplane
+$H$, and $p=2w\ge1/2$. Under $S>5/8$ and $2M^2\ge1$, choose
+a maximizing two-high line with high points $b,c$ and put $h=b+c$.
+Draw $z$ uniformly from $H$. Outside this line the four positions are
+$z,z+h\in H$ and $b+z,c+z\in C$. Write $j$ for their high count,
+$H_j,L_j$ for their unnormalized signed deficits on high and low
+positions, and $P_j$ for their mass. If $\gamma\ge1$ and $t\ge0$,
+let $B_j$ be a lower bound for the total deficit charging $t$ per
+unit on the high positions, $\gamma$ on the two outside positions
+in $H$, and $1$ on the remaining positions. Let
+$D_7=7(d+w(M-d)-S)$ and $u=(M+d)/2$. Then
+\[
+ \sum_{j=0}^2(B_jP_j-tH_j-L_j)
+ \le 2(\gamma-1)(d+u-2S)
+ =2(\gamma-1)(M-d)(1/2-2w)+4(\gamma-1)D_7/7.
+\]
+\end{lemma}
+\begin{proof}
+The new law on the unordered four positions agrees with the old
+uniform-translate law used in the maximal-line comparisons. Indeed,
+the other coset of $H$ is $b+H$, and translating the four-position
+set by $b$ permutes it. The two indicated kernel positions therefore
+have total expected deficit $2(d-\mathbb E_Hs)$. By
+Lemma~\ref{lem:r27-high-ceiling}, applied with zero extra charge,
+the high deficit on $C$ is at least $(p-1/2)(M-d)$, so
+$\mu=\mathbb E_Cs\le d+p(M-d)-(p-1/2)(M-d)=u$.
+Since $\mathbb E_Hs=2S-\mu$, the claimed inequalities follow.
+
+To compute $B_j$, keep the rank-four flags of type $17$ from
+Lemma~\ref{lem:r28-unique-line}. A possible exterior choice is a
+formal nonzero normal perpendicular to the anchor and nonorthogonal
+to every high pair. This holds even when the sampled generators
+are linearly dependent, since the pullback of $C$ assigns value
+one to both distinguished highs. Each such normal selects exactly
+two kernel positions outside the marked line. In the original
+physical signed-score inequalities weight these two terms by
+$\gamma$. Every multiplier remains nonnegative. Maximize the lower
+bounds from their affine planes in $M,A,U$ and the original
+$tH+L$ deficit bound. The latter holds also with the two increased
+weights, because kernel deficits are nonnegative. Taking the minimum
+over the admissible normal assignments, the corresponding flags, and
+the original bound for all omitted flags gives $B_j$. The exact
+physical replay is \path{experiments/r29_flat_fixed_difference.py}.
+\end{proof}
+
+More generally, write $\theta=\Pr_{x\in C}(x,x+h\in E)$. The masses
+$P_0,P_1,P_2$ of the same sample are $1-2p+\theta,2p-2\theta,\theta$.
+For any fixed $z\in H$, a fresh uniform $y\in C$ gives a square
+$y,y+h,y+z,y+z+h$ with some high count $k$. Each of its two
+$h$-pairs has probability $\theta$ of being all high, so
+\[
+ \mathbb E[(k-2)_+\mid z]\le2\theta
+ \le\mathbb E[\lfloor k/2\rfloor\mid z].
+\]
+These inequalities use only uniform translations. The bounds count
+formal positions and remain valid when some images coincide.
+
+\begin{lemma}\label{lem:r29-near-anchor-triple}
+Let $m$ be the coefficient of any prescribed physical anchor, and let
+$M\le5/6$ be the maximum coefficient. If its high set, at threshold
+$d_m=1-m/2$, contains a line, then
+\[
+                      S\le J\le5/8+(M-m)/4.
+\]
+\end{lemma}
+\begin{proof}
+Repeat the maximal-excess-line argument of
+Lemma~\ref{lem:r25-weak-highs} at the prescribed anchor. The
+three-character inequality implies $m>3/4$. The two-point and
+four-point estimates there involve only the errors of the matched
+highs on the same anchor. Together with maximality of the chosen
+high line these estimates give outside mean at most $5/8$ whenever
+the number of outside highs is $0,2,3,4$. The estimate for one
+outside high is replaced by the following bivariate calculation.
+
+Use the same $1{,}376$ flagged syndrome orbits. For total leader
+at most $9$, the anchor and the six inner positions contribute at
+least $6-2m\ge4$, so the outside sum is at most $5$. The eleven
+nonphysical flags remain excluded. For each of the remaining $477$
+flags let $q_i$ be its raw score and number the anchor $1$. The
+flag gives four matched high pairs on the marked positions, and
+the usual seven high and low comparisons use the actual value
+$q_1=m$. Each $q_i\le M$. On this polytope, for $3/4\le M\le5/6$,
+\[
+             \sum_{i=8}^{15}q_i+2q_1-2M\le5 .
+\]
+The $477$ rational multipliers in
+\path{experiments/r29_flat_arbitrary_triples.json.gz} certify this
+inequality by the same Walsh support computation; the remaining
+coefficient of $M$ takes its maximum at an endpoint.
+The source is \path{experiments/r29_flat_arbitrary_triples.py}.
+Averaging over the outside cosets gives the stated bound.
+\end{proof}
+
+In particular, let $U$ be the two marked high deficits at an original
+maximal line. Every one of its four high lifts has raw coefficient
+at least $M-2U$. If $S>t\ge5/8$ and $U\le2(t-5/8)$, then the
+high set at every such secondary anchor is sum-free. For a secondary high-triple test, assign the original auxiliary
+anchor its maximizing physical edge if necessary. This reassignment
+only increases the raw mean and the pair scores used in that test.
+If $3M-2U>2$, the enlarged secondary high set then contains the
+direction of the original anchor. Thus no exterior four-face parallel
+to a secondary and the original anchor can contain two high secondary
+pairs for the actual assigned edges.

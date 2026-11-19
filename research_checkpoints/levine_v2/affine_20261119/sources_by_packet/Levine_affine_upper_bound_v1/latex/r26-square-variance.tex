@@ -1,0 +1,42 @@
+\begin{lemma}\label{lem:r26-square-variance}
+Let $r=1-p$ be the density of low points in $C$, and let $P_0$
+be the probability that all four exterior points are low. Conditional
+on the two kernel generators $v,w$, put
+\[
+ D(v,w)=\frac16\mathbb E_b\binom{4-k}{2}.
+\]
+Then $\mathbb E D=r^2$ and
+\[
+             \operatorname{Var}(D)=(P_0-r^4)/3 .
+\]
+\end{lemma}
+\begin{proof}
+Put $f=1_{C\setminus E}$ on $C$ and
+$c(h)=\mathbb E_{b\in C}f(b)f(b+h)$ for $h\in H$.
+The six pairs of the formal square have differences
+$v,w,v+w$, each twice. Thus
+$D=(c(v)+c(w)+c(v+w))/3$.
+Any two of these three directions are independent and uniform.
+Furthermore $\mathbb E_h c(h)=r^2$ and
+$\mathbb E_h c(h)^2=P_0$, by sampling two independent base points
+with the same difference. This gives the formula, including samples
+with repeated images.
+\end{proof}
+
+Here is the rational inequality used on each density interval.
+Suppose $a\le r\le b$ and let $z=(a^2+b^2)/2$,
+$e=(b^2-a^2)/2$. If $G_i$ is any partition by kernel data and
+$m_i=\Pr(G_i)$, set $U_i=m_i(\mathbb E[D\mid G_i]-z)^2$,
+with zero assigned when $m_i=0$. Conditional Jensen gives
+\[
+       \sum_i U_i\le P_0/3-a^4/3+e^2.
+\]
+For every real $t$ one also has
+\[
+ U_i\ge 2t\sum_k
+       \left(\tfrac16\binom{4-k}{2}-z\right)P_{i,k}
+       -t^2m_i .
+\]
+The verifier uses seventeen rational values between $-z$ and
+$b-z$. The bounds $0\le U_i\le m_i$ control the residual
+coefficients in the final integer check.

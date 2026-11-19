@@ -1,0 +1,66 @@
+\begin{lemma}\label{lem:r29-marked-hyperplanes}
+Suppose $S>t\ge5/8$, $M\ge3/4$, and $E$ lies in an exterior
+affine hyperplane $C$ of relative density $p>1/2$. Fix the line of
+Lemma~\ref{lem:r28-unique-line}. Its deficit $A$ satisfies
+\[
+ A\le\min\{2+M-4t,\ 3M-2+(2-M-2t)/w\},\qquad w=p/2 .
+\]
+On a translate with $j$ outside highs, write $H',L'$ for the
+summed outside high and low deficits. Suppose a marked hyperplane
+in the four-generator chart contains all $j+2$ high pairs in its
+exterior, and has the signed bound $(K+T)/2\le B$. Then
+\[
+ \tfrac34 H'+L'\ \ge
+ 6(d-B)+\tfrac34(j+2)(M-d)-A+\tfrac14 U .
+\]
+\end{lemma}
+\begin{proof}
+Every outside point of a uniformly translated quotient line has the
+original score distribution. Thus $wA\le2h+l\le2(h+l)
+=2(d+w(M-d)-S)$, which gives the second upper bound for $A$.
+The first follows from $d-S<0$ and $w\le1/2$.
+
+Multiply the signed hyperplane comparison by $24$. A kernel pair
+now has coefficient four and an exterior pair has coefficient three.
+Putting every pair at its low baseline $d$ or high baseline $M$
+would give $24d+3(j+2)(M-d)$. The fixed line uses $4(A-U)+3U$
+of this weighted deficit, since its high difference is in the
+kernel. The remaining weighted deficit is at most $3H'+4L'$.
+Subtract the fixed contribution and divide by four.
+\end{proof}
+
+For every price $q$ between $1/2$ and $1$, interpolate the original
+half and full prices on each individual flag. For a flag in the lemma,
+multiply its last inequality by $\min(1,4q/3)$. When $j=2$ and
+$q>3/4$, also use $H'\ge U$ for the remaining price. This gives
+a lower bound for $qH'+L'$. The verifier uses the five prices in
+eighths from $1/2$ to $1$, plus the independent quarter and
+three-eighths prices at $j=2$. It enumerates the stabilizer images
+of the signed flags of \path{experiments/r26_dense_signed_marks.py}
+and checks that their three kernel pairs are low. The original
+signed comparisons at these marks are valid for every exterior
+declaration.
+
+Two further rows relate the unrestricted Fano sampler to the fixed
+line. Write $D_H=\mathbb E_H(d-s)$, with $H=C+C$, and write $L_k$
+for the unnormalized sum of low deficits on Fano samples with $k$
+highs. With probability $1/8$ the affine functional vanishes on
+all three random generators. Conditional on this event each of
+their seven nonzero formal combinations is uniform on $H$, giving
+$L_0\ge7D_H/8$. Otherwise the formal Fano plane has three points
+in $H$. Conditional on its nonzero functional, each of these
+three images is uniform on $H$. At four highs all lows are in
+$H$, whence $L_4\le(7/8)3D_H\le3L_0$. The complement of the
+fixed line has two positions in $H$ on each translate. At two
+outside highs both low deficits come from these positions. Their
+unnormalized sum $L'_2$ therefore satisfies
+$7L'_2\le14D_H\le16L_0$.
+
+The calculation in \path{experiments/r29_maximum_line_hyperplanes.py}
+starts at the full admissible $A$ interval. For each $A$ interval
+it starts the $U$ comparison at the lower bound from the maximal
+total line and ends at the upper endpoint for $A$. Every split
+retains both closed halves. The verifier computes all flag bounds
+with rational or integer arithmetic, prices the global linear
+inequalities with nonnegative rational multipliers, and charges
+every residual coefficient by its proved variable bound.

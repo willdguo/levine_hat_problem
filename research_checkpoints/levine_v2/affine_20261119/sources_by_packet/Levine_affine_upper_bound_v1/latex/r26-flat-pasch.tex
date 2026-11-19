@@ -1,0 +1,94 @@
+\begin{lemma}\label{lem:r26-flat-pasch}
+Put $\Gamma(M)=\min(43/72,23/36-M/18)$. The probability of a kernel
+plane of type $3855$ with
+\[
+               K>\max\bigl( d-(\delta-1/16)/3,\Gamma(M)\bigr)
+\]
+is at most $33/70$. When $M\le31/40$ the first threshold suffices.
+\end{lemma}
+\begin{proof}
+Call such a plane marked. If there are any marked planes, the common
+slice argument in Lemma~\ref{lem:r26-flat-rainbow} puts their three
+mismatches among four common frequencies. These four frequencies form
+an affine plane of rank-three span; the binary vectors $1,2,4,7$ in
+three bits represent them after choosing three as a basis. Every marked
+line in a quotient Fano sample uses three different colors from this
+set.
+
+We first show that four marked lines cannot cover all seven formal
+points in a quotient Fano sample. The $28$ choices of four lines
+covering the seven points form one orbit under the linear group of
+the three-space. On its first line assign colors $1,2,4$. All color
+assignments for the remaining four points, retaining only rainbow
+marked lines, form two orbits under the line-set stabilizer and
+renaming of the four colors. Both claims are checked by direct
+permutation in \path{experiments/r26_flat_pasch.py}.
+
+Use formal anchor $1$ and representatives $2h$, $1\le h\le7$.
+Each quotient mismatch is the physical sum of the labels at
+$1,2h,2h+1$. When a subset of its colors has zero sum, the corresponding
+sum of mismatch words is therefore an even-parity constraint on the
+physical cut syndrome. On each marked line its type $3855$ also supplies
+one physical triangle relation on three unanchored lifts of formal
+sum zero, as in Lemma~\ref{lem:r26-kernel-frequency}. There are four
+choices for that triangle. Thus two color patterns and $4^4$ triangle
+patterns suffice. For each of these $512$ patterns, testing the
+$2048$ elements of the cut-word quotient by the Walsh code leaves
+exactly eight obeying all the indicated relations. Their span contains
+the actual syndrome space. The actual space has dimension at least
+three by independence of the three mismatches on the first marked
+plane. Consequently all eight syndromes occur uniformly.
+
+For each pattern, denote by $q$ the vector of fifteen unsigned scores.
+The anchor has $q_1=M$, each other $q_v-q_1\le0$, and each unmarked
+or marked kernel pair satisfies $q_{2h}+q_{2h+1}+q_1\le2$ because
+its mean is at most $d$. The minimum of the four marked signed line
+scores is bounded by any convex combination of the four unsigned line
+means. For each claimed slope $s=0,-1/18$, the certificate provides
+four convex weights and nonnegative multipliers for the $21$ inequalities
+just listed. Subtract their left sides and $s q_1$ from the weighted
+line score, maximize the remaining linear form over the sixteen Walsh
+translations of each syndrome, average over the eight syndromes, and
+restore the multipliers' right sides. The rational checks give $43/72$
+and $23/36$, respectively. This proves the asserted full-cover
+obstruction, including when formal images coincide.
+
+A Fano sample with four marked lines must have the four lines avoiding a
+point. Five marked lines are impossible, since their $15$ incidences
+force some point to lie on three of them. Those three already cover all
+seven points, so adjoining a fourth contradicts the finite bound.
+
+Draw four independent direction images in $H$. On the $15$ nonzero
+formal four-vectors, color their images by the distinguished mismatch
+when present, arbitrarily otherwise. Let $R$ count the marked lines
+among the $35$, and let $G_4=\sum k(4-k)$ where $k$ counts the marks
+in each of the $15$ Fano subspaces. Then $G_4\ge R(R-16)/2$.
+For $R\le16$ this is immediate. The remaining finite check only
+uses colorings with at least $17$ rainbow lines. There are $4{,}459{,}700$
+such partitions of the $15$ points into at most four colors, or $344$
+orbits under the linear group. In each orbit enumerate the subsets of
+at least $17$ rainbow lines in order of deleted line index. Discard
+any subset containing more than four marks in a Fano plane or four
+marks covering all seven points. The largest surviving $R$ is $18$.
+At $R=17,18$ the minima of $G_4$ are $9,18$ respectively. This is
+replayed by \path{experiments/r26_flat_rainbow_five.cpp} with
+\texttt{--pasch}.
+
+Let $p_*$ be the mark probability and $a_h$ its conditional value
+given the image $h$ of a specified point. Two intersecting formal
+lines have joint marking probability $w=\mathbb E_h a_h^2$ by
+conditional independence of their two complementary directions.
+Two disjoint formal lines in four-space have independent images.
+There are $315$ unordered intersecting pairs and $280$ disjoint pairs.
+Thus
+\[
+ \mathbb E R=35p_*,\qquad
+ \mathbb E R(R-1)=630w+560p_*^2,\qquad
+ \mathbb E G_4=315p_*-630w.
+\]
+The last formula sums $k(4-k)=3k-k(k-1)$ across the $15$ Fano planes.
+The finite inequality yields $945w+280p_*^2\le1155p_*/2$. Since
+$w\ge p_*^2$, we get $p_*\le33/70$.
+Finally $\Gamma(M)\le d-(\delta-1/16)/3$ for $M\le31/40$ by
+substituting $d=1-M/2$ and $\delta=(1-M)/2$.
+\end{proof}

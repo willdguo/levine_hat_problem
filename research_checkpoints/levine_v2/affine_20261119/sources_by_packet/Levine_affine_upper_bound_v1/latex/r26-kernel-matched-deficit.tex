@@ -1,0 +1,58 @@
+\begin{lemma}
+Let $a_C=\mathbb E_C1_E(M-s_b)$, where $s$ is the signed pair
+score. If the two actual edges at a kernel direction $h$ form a
+matched pair, then
+\[
+ (2p-1)(d-s_h)+2a_C\ \ge\ (2p-1)(M-1/2).
+\]
+The four high deficits on a plane belonging to the six flags of
+Lemma~\ref{lem:r26-six-overlap} have total at least
+$2M-1-6(d-K)$.
+\end{lemma}
+\begin{proof}
+Use a linear choice of representatives for the pair-index space.
+For two exterior highs at $b,c=b+h$, write $t=\gamma_b+\gamma_c$,
+$t_0=\gamma_h$ and $t_1=\gamma_{h+a_0}+e$. On the anchor agreement
+set $G$, the sign $X=\sigma_h\chi_t$ is negative on mass at most
+$\epsilon_b+\epsilon_c$, where $2\epsilon_b=1-\delta-Q_b$.
+Write $Z_i=\chi_{t+t_i}$. The kernel mean on $G$ is the integral
+of $X(Z_0+Z_1)/2$, and on $G^c$ it is at most the mass on which
+$Z_0\ne Z_1$. If $t$ differs from both $t_i$, both characters
+have full mean zero. At any point of $G^c$ the number
+$-(Z_0+Z_1)/2+1_{Z_0\ne Z_1}$ is at most one. Consequently
+\[
+ Q_h\le \delta+2(\epsilon_b+\epsilon_c)
+       =2-\delta-Q_b-Q_c .
+\]
+Thus $(M-s_b)+(M-s_c)+(d-s_h)\ge M-1/2$ on every such pair.
+
+In a matched kernel pair both physical edges meet the anchor edge
+at one endpoint. Both $t_i$ therefore have odd dot product with $e$.
+Each exterior high edge likewise has odd dot product with $e$,
+so $t$ has even dot product and differs from both candidates.
+The mass of high pairs at distance $h$ is at least $2p-1$.
+If $M-1/2-(d-s_h)>0$, integration on those pairs costs at most
+$2a_C$ in the two exterior deficits and proves the first assertion.
+Otherwise the assertion follows from $a_C\ge0$.
+
+On a six-flag plane each high base has just one other point
+for which neither of the two triangle relations holds, by the
+enumeration in Lemma~\ref{lem:r26-six-overlap}. This gives two
+disjoint pairs with the same difference $h$. Adding their deficit
+inequalities and using $d-s_h\le3(d-K)$ proves the second assertion.
+\end{proof}
+
+For a kernel group with at least $c$ matched directions, the separate
+conditional mean of the exterior high deficit is always $4a_C$.
+The first inequality therefore bounds the sum of its three kernel
+deficits using only variables already in the program.
+For the second inequality, the proof of
+Lemma~\ref{lem:r26-six-overlap} bounds the probability of a
+six-flag plane conditional on a specified high base by $3p^2/4$.
+Multiplying this bound by the deficit of the base and summing over
+the four choices shows that these planes carry at most
+$(3p^2/4)\mathbb E A$ of exterior high deficit. Each of the three
+structural tilts gives another lower bound for $A$ on these planes
+by substituting $T=M-A/4$. The conditional program takes the
+largest of these bounds and the one just proved, on each $K$ bin.
+The calculation is in \path{experiments/r26_kernel_partition.py}.

@@ -1,0 +1,112 @@
+\begin{lemma}\label{lem:r28-crossed-planes}
+At every maximum physical anchor, $J>5/8$ implies that
+$E=\{b:Q_b>1-M/2\}$ is sum-free.
+\end{lemma}
+\begin{proof}
+Suppose that $J>5/8$ and $E$ contains a high line, that is,
+three points $v,w,v+w$ of $E$. Keep the row map fixed and choose
+an edge maximizing $q_x$ at every input $x$, retaining the chosen
+anchor edge. This preserves $M$, can only increase $J$, and preserves
+each strict high inequality on this line. Hence every score used
+below can be taken at an actual assigned edge.
+
+Choose a high line of largest total excess over $d=1-M/2$ and
+let $I$ be the preimage of its span in the full input space.
+$I$ has eight points. By the proof of Lemma~\ref{lem:r25-weak-highs},
+any translate of $I$ with mean above $5/8$ has exactly one
+high pair. There is such a translate since the average of its mean
+over translations is $J$. Together $I$ and this translate form
+a four-generator chart $U$. Number its positions by four-bit
+integers, with addition given by bitwise exclusive-or. We take
+the anchor at $1$, $I=\{0,\ldots,7\}$ and the outer high pair
+at $8,9$. The same lemma's catalogue, up to its stabilizer of
+order $48$, leaves only the syndrome basis
+\[
+                  K_0=(32,128,524,1024).
+\]
+Its certificate on $M\le5/6$ bounds the outside mean by $5/8$.
+Four further comparisons on $K_0$ give the same bound under
+each of the hypotheses
+\[
+ M\ge7/8,\qquad q_8+q_j+q_{8+j}\le2
+                  \quad\text{for some }j\in\{3,5,6\}.
+\]
+Thus $5/6<M<7/8$. Relative to its own actual anchor at $8$, the
+second subspace $I'=\langle8,3,5\rangle$ has three high pairs
+off its anchor pair. The restriction of the Walsh-plus-cut space of
+$K_0$ to its seven nonzero positions has $16$ words.
+
+Take a translate of $U$ whose sixteen scores have mean above $5/8$.
+In its partition by $I$, choose one half with mean above $5/8$.
+Do the same in its partition by $I'$. With their respective inner
+spaces the two chosen halves form charts $V_1,V_2$. The first
+chart again has syndrome $K_0$ up to the original flag stabilizer.
+For the second, write $m=q_8$ and $\delta'=(1-m)/2$. The
+three inner high pairs imply $1/2-4\delta'>0$, by the
+three-character inequality in Lemma~\ref{lem:r25-weak-highs}.
+Its two-point and four-point excess estimates require only the
+three inner differences to be high. Thus if the outside has
+$0,2,4$ highs, respectively, its mean is at most
+$1-m/2$, $5/8$, $5/8-\delta'$, respectively. This leaves just
+the counts $1,3$ for $V_2$. Place the unique high or the unique
+low of its exterior at its local pair $8,9$.
+
+We describe the finite comparison and the equalities used across
+the three charts. On a chart of syndrome space $K$ and length-$15$
+Walsh code $D$, the score vector satisfies, for every rational $w$,
+\[
+       w\cdot q\le |K|^{-1}\sum_{s\in K}
+                   \max_{d_0\in D}\langle w,(-1)^{s+d_0}\rangle .
+\]
+Here syndrome representatives are lifted to binary words as in
+\eqref{eq:rank-four-weight}. The physical cuts give uniform
+syndromes, and the Walsh maximum bounds every row choice.
+At anchor $a$ a high pair $x,x+a$ satisfies
+$q_x+q_{x+a}+q_a\ge2$, and a low pair satisfies the reverse
+inequality. Every point score is at most the global $M$.
+A chart of total leader bound at most $9$ has outside sum at most
+$5$, since its anchor and three high inner pairs contribute at least
+$m+3(2-m)\ge4$.
+
+For one exterior high, use the $1{,}376$ orbits of the first catalogue.
+Exactly $309$ pass the leader test, physical incidence test, and
+the requirement of $16$ restricted words on the inner positions.
+Imposing $q_i\le7/8$, $q_a\ge3/4$ and the seven pair comparisons
+leaves six possible orbits with outside mean above $5/8$.
+For three exterior highs the six matched pairs leave five syndrome
+bits. Among their $374$ subspaces there are $92$ marked orbits.
+The leader test removes $37$, the inner restriction removes $20$
+more, and the physical incidence test removes a further $24$.
+For each of the surviving orbits and each of the $24$ ordered bases
+of $I'$ fixing $8$, identify the seven common scores of $U,V_2$.
+Bounding the smaller of their outside means leaves $24$ cases
+among the $6\cdot24$ one-high choices and none among the
+$11\cdot24$ three-high choices.
+
+Use five formal generators for the final comparison, with $U$ at
+positions $0,\ldots,15$. Choose $16$ as the outside high
+representative of $V_1$. The inner basis of $V_1$ has $24$ choices
+fixing $1$. The outside high representative of $V_2$ is $16+z$
+for some $z\in U$, with addition here in the formal vector space.
+On the common seven positions of two charts their Walsh-plus-cut
+spaces must restrict to the same space. Indeed each restricts to
+the span of the same physical stars and all linear functions on that
+intersection. Of the $24\cdot24\cdot16$ remaining choices, this
+condition leaves $144$. Identify every common score of the three
+charts. For each such choice the rational comparison gives
+\[
+ \min_{W\in\{U,V_1,V_2\}}
+       \frac18\sum_{x\text{ outside in }W}q_x
+          \ \le\ \frac{559}{896}\ <\ \frac58 .
+\]
+The enumeration and duals are verified by
+\path{experiments/r28_crossed_planes.py}. For a minimum of outside
+sums the verifier uses nonnegative weights on those sums totaling
+one. It subtracts the priced linear inequalities and evaluates the
+residual Walsh support separately on each chart. This is valid
+for any joint distribution of the rows. All choices above can be
+pulled back to formal generators even if the new translate is $U$
+itself. Coincident images have the same actual score and edge, and
+the argument only uses necessary equalities on the formal overlaps.
+All three outside means were chosen above $5/8$, a contradiction.
+\end{proof}

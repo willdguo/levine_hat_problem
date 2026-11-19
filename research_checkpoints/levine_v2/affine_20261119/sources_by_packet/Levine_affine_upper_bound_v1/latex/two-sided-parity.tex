@@ -1,0 +1,241 @@
+\section{A two-sided edge bound}
+\label{sec:two-sided-parity}
+
+\begin{theorem}
+\label{thm:two-sided-parity}
+Let \(A,Y\) be finite binary coordinate spaces with independent uniform
+inputs. Suppose \(r:Y\to A^*\) and \(\gamma:A\to Y^*\) both take values
+of Hamming weight two. Then
+\[
+ J=\E_{a,y}(-1)^{a\cdot r(y)+y\cdot\gamma(a)}\le\frac23.
+\]
+Consequently the unrestricted two-player Levine value satisfies
+\[
+ \V\le\frac{17}{48}=0.3541666666\ldots .
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose \(J>2/3\). With \(r\) fixed, choose \(\gamma(a)\) to maximize
+\(q_a=\E_y\sigma_a(y)\chi_{\gamma(a)}(y)\) among the edges for each
+\(a\), where \(\sigma_a(y)=(-1)^{a\cdot r(y)}\). This preserves the
+strict inequality.
+
+Every linear subspace of a coordinate space has weight-two density at
+most \(3/4\). Indeed its edges form disjoint cliques, since the sum of
+two incident edges is the third edge of a triangle. In dimension \(h\)
+there are at most \(\binom{h+1}{2}\) edges, since a clique of size \(k\)
+uses \(k-1\) dimensions and the ranks of distinct components add.
+Dividing by \(2^h\) gives the stated bound in every rank.
+Thus the edge-valued map \(r\) disagrees with every homogeneous linear
+map on at least \(1/4\) of \(Y\). Lemma~\ref{lem:dual-hyperplane}
+shows that every affine hyperplane missing zero has mean \(q\) at most
+\(3/4\).
+
+Choose \(a_0\) with \(M=q_{a_0}=\max_a q_a=1-2\delta\).
+Since \(q_0=0\), this is a nonzero position.
+Lemma~\ref{lem:uniform-coefficient-cap} gives \(M\le7/2-4J\).
+Together with \(M\ge J>2/3\), this gives
+\begin{equation}
+  \frac1{12}<\delta<\frac16 .
+  \label{eq:two-sided-delta}
+\end{equation}
+Use the pair notation of Section~\ref{sec:uniform-chart}, with
+\(A=B\oplus\langle a_0\rangle\), \(e=\gamma(a_0)\),
+\(G=\{\sigma_{a_0}=\chi_e\}\), and \(Q_b=(q_b+q_{b+a_0})/2\).
+Unmatched pairs have \(Q_b\le d=1/2+\delta\). On matched pairs,
+\(\gamma(b+a_0)=\gamma(b)+e\) and
+\(Q_b=\E_y1_G\sigma_b\chi_{\gamma(b)}\).
+In particular \(M>d\). Write \(E=\{b:Q_b>d\}\).
+Since \(J=\E_b Q_b\), its density in \(B\) is at least
+\[
+ \frac{J-d}{M-d}>
+ \frac{1/6-\delta}{1/2-3\delta}=\frac13 .
+\]
+
+\paragraph{The high pairs lie in one affine hyperplane.}
+In the notation of \eqref{eq:uniform-pair}, \(D(b)\) is the character
+transform of a probability law, \(c>0\), and
+\(Q_b\le\beta-cD(b)\) on \(E\). Set \(\lambda=d-\beta\ge0\).
+If \(k\in E\), then \(cD(k)<-\lambda\).
+For any \(u\), the two characters at \(u,u+k\) cancel off the
+kernel of \(k\) in the space carrying the law. Hence
+\(-D(u)-D(u+k)\le1+D(k)\).
+When \(u,u+k\in E\), their combined excess over \(d\) is therefore
+less than \(c-3\lambda\). The formulas
+\(c=(1-\delta)/2-h/4\), \(\beta=(1-\delta)/2+h/4\) and
+\(h\le2\delta\) give
+\[
+ c-3\lambda=c+3\beta-3d\le 1/2-4\delta .
+\]
+
+If \(E\) contained \(v,w,v+w\), these would be three distinct
+nonzero points since \(D(0)=1\) excludes zero. In every coset of
+their four-element span, two distinct high points have a difference
+in \(E\), so the preceding pair bound applies.
+A coset with at most one high point has mean at most
+\(d+(M-d)/4=5/8+\delta/4<2/3\). If it has \(n\ge2\) high points,
+the pair bound must be positive. Summing over their pairs and
+dividing by \(n-1\) bounds the total positive excess by
+\(n(1/2-4\delta)/2\le 1-8\delta\). The coset mean is then at most
+\(d+(1-8\delta)/4=3/4-\delta<2/3\).
+Averaging contradicts \(J>2/3\). Thus \(E\) is sum-free.
+
+For completeness, any sum-free set of density \(w>1/3\) in a binary
+space lies in an affine hyperplane missing zero. For \(f=1_E\), use
+normalized Fourier coefficients. The absence of triples yields
+\(0=\E_{u,v}f(u)f(v)f(u+v)=\sum_s\widehat f(s)^3\), and Parseval
+gives \(\sum_{s\ne0}\widehat f(s)^2=w-w^2\).
+Some \(s\ne0\) has \(\widehat f(s)\le-w^2/(1-w)\).
+The density on \(C=\{b:b\cdot s=1\}\) is then at least
+\(w/(1-w)>1/2\). Every point in \(H=\ker s\) is a sum of two
+points of \(E\cap C\), so none belongs to \(E\).
+
+\paragraph{The assigned edges on the high pairs extend linearly.}
+Put \(p'=\Prob_{b\mid C}(E)>2/3\) and \(\mu=\E_{b\mid C}Q_b\).
+The complementary hyperplane has mean at most \(d\), so
+\[
+ \mu\ge2J-d,\qquad
+ \ell:=1-\delta-\mu<1/6,\qquad 2\mu>M+d .
+\]
+The last inequality follows from \(4J-3d-M>1/6-\delta>0\).
+Measure distances of sign words on \(G\) using the full-cube measure.
+Distinct homogeneous characters have distance at least
+\(\Delta=1/2-\delta>1/3\) there. For \(b\in E\), let \(t_b=\gamma(b)\).
+Its character has error
+\[
+ \epsilon_b=(1-\delta-Q_b)/2=\delta/2+(M-Q_b)/2
+          <1/4-\delta
+\]
+against \(\sigma_b\) on \(G\).
+
+For each \(v\in H\) there is a character at distance at most \(\ell\)
+from \(\sigma_v\) on \(G\). To see this, average the errors of the
+pair \(b,b+v\) over \(E\cap(E+v)\), of relative measure at least
+\(2p'-1\) in \(C\). From \(Q_b\le d\) off \(E\) we have
+\(\E_{b\mid C}1_E(M-Q_b)\le p'(M-d)-(\mu-d)\).
+The minimum sum of the two errors is at most
+\[
+ \delta+\frac{p'(M-d)-(\mu-d)}{2p'-1}
+ \le \delta+M-\mu=\ell .
+\]
+The fraction is increasing in \(p'\) because \(2\mu>M+d\).
+The product of the characters at the chosen pair approximates
+\(\sigma_v\). Since \(2\ell<\Delta\), the nearest character
+\(K_v\) is unique.
+
+We claim that \(K_vK_w=K_{v+w}\) on \(H\). A failure would require
+independent \(v,w\), since \(K_0=1\). In each coset of
+\(\langle v,w\rangle\) in \(C\), call a pair of high positions
+\(b,b'\) defective if \(\chi_{t_b}\chi_{t_{b'}}\ne K_{b+b'}\).
+Each defective pair costs \(\epsilon_b+\epsilon_{b'}\ge\Delta-\ell\).
+Every triangle of high positions has a defective pair, since its three
+differences are \(v,w,v+w\).
+
+With at most two high positions the coset mean is at most
+\((M+d)/2<\mu\). With three, their total error is at least
+\(\Delta-\ell+\delta/2\), giving a coset mean at most
+\[
+ [3(1-\delta)+d-2(\Delta-\ell+\delta/2)]/4
+ =5/8-\delta/4+\ell/2<\mu .
+\]
+Here \(\ell+\delta/2<1/4\) by \eqref{eq:two-sided-delta}.
+With four high positions, two disjoint defective pairs cost more
+than \(\Delta\) in total. In their absence, the defective pairs
+form a triangle, since they are pairwise intersecting and meet every
+triangle. The other vertex is joined to all three by nondefective
+pairs. Multiplying their three identities shows that the product of
+the four prescribed characters is the nonidentity character
+\(K_vK_wK_{v+w}\). The four words \(\sigma_b\) have product one, so
+their errors again sum to at least \(\Delta\). The coset mean is
+at most \(1-\delta-\Delta/2=3/4-\delta/2<\mu\).
+Every coset thus has mean less than \(\mu\), a contradiction.
+
+The nearest characters now give a linear frequency map on \(H\).
+Choose \(b_0\in E\) with \(Q_{b_0}\ge\mu\), so
+\(\epsilon_{b_0}\le\ell/2\). Extend the frequency map to \(B\)
+by mapping \(b_0\) to \(t_{b_0}\). For any \(b\in E\), the
+character assigned by this extension and \(\chi_{t_b}\) have distance
+at most \(\epsilon_b+\epsilon_{b_0}+\ell<1/4-\delta+1/4=\Delta\)
+on \(G\). They agree. Finally extend the map to \(R:A\to Y^*\)
+by setting \(Ra_0=e\). Both labels on every pair in \(E\) now
+agree with \(R\).
+
+\paragraph{The image and the disagreement of the extension.}
+Put \(\alpha=\Prob_y[r(y)\ne R^{\mathsf T}y]\).
+On \(G\), a disagreement vanishes on \(a_0\) and restricts to
+a nonzero functional on \(B\). It is nonzero on at least half
+of \(C\), hence on a relative measure at least \(p'-1/2\) of
+\(E\) within \(C\). Integrating the errors on \(E\) gives
+\[
+ \alpha\le\delta+
+ \frac{p'(1-\delta-d)-(\mu-d)}{2p'-1}\le3\delta .
+\]
+For the last inequality, \(\mu-d>1/3-2\delta\) and
+\(p'(1/2-6\delta)\le(2/3)(1/2-6\delta)=1/3-4\delta\), using
+\(\delta>1/12\). Also \(\alpha\ge1/4\) by the weight-two restriction.
+
+Let \(h_R=\operatorname{rank} R\) and \(k\) be the size of the
+clique containing \(e=\{i,j\}\) in the graph of edges of
+\(\operatorname{im}R\). Both \(Ra\) and \(Ra+e\) are edges on a
+fraction greater than \(1/3\) of \(A\), because this holds for
+both positions of each pair indexed by \(E\). There are exactly
+\(2(k-2)\) such vectors in the image, the edges from \(i\) or \(j\)
+to a third vertex of the clique. Thus
+\[
+ 2(k-2)/2^{h_R}>1/3,\qquad k\le h_R+1 .
+\]
+For \(h_R\ge5\) the fraction is at most
+\(2(h_R-1)/2^{h_R}\le1/4\). In the remaining ranks the only
+possibilities are \((h_R,k)=(2,3),(3,4),(4,5)\).
+In each case the clique spans the entire image.
+
+\paragraph{Excluding the three cliques.}
+Let \(P=\{a:Ra\text{ is an edge}\}\), \(p=\Prob(P)\) and
+\(m=\min_{z\ne0}\Prob_a[a\in P,\,a\cdot z=1]\).
+A functional nonzero on \(\ker R\) cuts half of each included fiber.
+Any other nonzero functional gives a nontrivial cut of the clique
+and cuts at least \(k-1\) edges. Hence
+\[
+ p=\binom{k}{2}/2^{k-1},\qquad
+ m\ge \min(p/2,(k-1)/2^{k-1}) .
+\]
+Write \(\eta_a=\Prob_y[\sigma_a(y)\ne\chi_{Ra}(y)]\).
+Then \(\eta_a\le\alpha\), \(\E_a\eta_a=\alpha/2\), and
+\(\E_a1_P\eta_a\ge m\alpha\) by conditioning on the row disagreement.
+Every coefficient away from \(Ra\) has magnitude at most \(2\eta_a\).
+Using \(q_a\le M\) on \(P\) gives
+\[
+ J\le pM+(1-2m)\alpha.
+\]
+For \(k=5\) this is at most
+\((5/8)(1-2\delta)+(1/2)(3\delta)=5/8+\delta/4<2/3\).
+For \(k=3,4\) we have \(p=3/4,\ m\ge3/8\). The same inequality
+gives \(J\le3/4-3\delta/4\le2/3\) whenever \(\delta\ge1/9\).
+
+It remains to consider \(k=3,4\) and \(\delta<1/9\).
+On \(P\), the optimal edge choice gives \(M\ge q_a\ge1-2\eta_a\),
+so \(\eta_a\ge\delta\). Also \(q_a\le2\eta_a+(1-4\eta_a)_+\).
+On the interval \([\delta,\alpha]\) the convex positive part is
+bounded by the chord \((1-4\delta)(\alpha-\eta_a)/(\alpha-\delta)\),
+since \(\alpha\ge1/4\). Off \(P\) the bound \(2\eta_a\) suffices.
+Consequently
+\[
+ J\le \alpha+(p-m)\frac{\alpha(1-4\delta)}{\alpha-\delta}
+ \le \alpha+\frac38\frac{\alpha(1-4\delta)}{\alpha-\delta}.
+\]
+The last expression is convex in \(\alpha>\delta\) as
+\(\alpha/(\alpha-\delta)=1+\delta/(\alpha-\delta)\).
+On \([1/4,3\delta]\) its endpoint values are \(5/8\) and
+\(9/16+3\delta/4\le31/48<2/3\). This last contradiction proves
+the two-sided parity estimate.
+
+For the hat game, collision elimination and the parity identity in
+Section~\ref{sec:absolute-chart} give win probability at most
+\((5+T)/16\). The two rows in \(T\) are the pairs
+\(\{f(Y),f(-Y)\}\) and \(\{g(X),g(-X)\}\) in the physical coordinate
+spaces. Thus \(T\le2/3\) and \((5+2/3)/16=17/48\).
+The finite-cylinder approximation at the end of
+Section~\ref{sec:uniform-chart} gives the same bound for all
+measurable infinite-stack strategies.
+\end{proof}

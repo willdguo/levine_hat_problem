@@ -1,0 +1,109 @@
+\begin{lemma}\label{lem:r30-single-third-cancellation}
+Let the physical exterior be $C=\{x:n\cdot x=1\}$, with kernel $H$.
+Suppose $a\cdot n=0$, $M>1/2$, and all pairs in $H$ have score at most
+$d=1-M/2$. Assume first-player row edges are nonzero. In $C$ let
+$D$ be any $a$-invariant collection of pairs using matched edges
+$\{i,k\},\{j,k\}$ for the same $k$, where $e=\{i,j\}$ is the
+anchor edge. Write $c=\Pr_C(D)\ge1/2$, $\epsilon=1-c$ and
+$r=\mathbb E_C1_{C\setminus D}s_x$. Then
+\[
+ S\le
+ \begin{cases}
+ 5/8+[r-(M-1/2)\epsilon]/2,& |n|=2,\\
+ 1/2+[r+(1-M)\epsilon]/2,& |n|\ne2 .
+ \end{cases}
+\]
+Consequently $S\le1257/2000$ if $c\ge493/500$ in the first case
+or $c\ge743/1000$ in the second. At $c=1$ the respective bounds
+are $5/8$ and $1/2$.
+\end{lemma}
+\begin{proof}
+Write $u=\mathbb E_C s_x$ and $K=\mathbb E_H s_x$, so
+$u=2S-K\ge2S-d$. Use the distribution $\rho_R$ of the first
+player's row edge modulo $\langle n\rangle$. At $x\in H$ the
+probability over $Y$ of a first-player cut is
+$(1-F(x))/2$, where $F(x)=\sum_R\rho_R\chi_R(x)$. At most half of
+$Y$ cuts the second player's chosen edge at $x$. Hence
+$\mathbb E_Y AB\le(1-F(x)_+)/2$. The signed-score formula gives
+\[
+ K\le1+\mathbb E_H F-2\mathbb E_H F_+
+      =1-\mathbb E_H |F|\le1-\rho_R
+\]
+for every $R$, by orthogonality.
+
+On $D$ upper bound the signed contribution by its raw counterpart.
+At $Y_i=Y_j$ the target cut sign is $Y_iY_k$ independently of the
+choice between the two matched physical edges. For every
+nonconstant character on $C$, its integral over $D$ has absolute
+value at most $\epsilon$, by cancellation against the complement.
+For $|n|\ne2$ every physical row edge is nonconstant on $C$.
+The contribution from $Y_i=Y_j$ is therefore at most
+$h=\epsilon/2$. For $|n|=2$ the sole possible constant row edge is
+$n$, with character value $-1$ on $C$. It favors the target only
+when $Y_i=Y_j\ne Y_k$, a set of mass $1/4$. On that set the
+integral is at most $c$, and on the equal-sign complementary
+quarter it is at most $\epsilon$. Take $h=1/4$ in this case.
+
+At $Y_i\ne Y_j$ the target cut sign equals $Y_iY_k T(x)$, where
+$T(x)=1$ if the chosen edge is $\{i,k\}$ and $T(x)=-1$ otherwise.
+It changes sign under translation by $a$. Thus characters constant
+under this translation have zero integral against $1_D T$.
+For each of the remaining classes $R$ let
+$\mu_R=\Pr(Y_i\ne Y_j,\ r(Y)\bmod n=R)$ and
+$\beta=\max_R\mu_R$, taking zero for an empty collection.
+The phase of a row character on $C$ may reverse between the two
+representatives of $R$. Absorb this phase and $Y_iY_k$ into a
+signed coefficient of magnitude at most $\mu_R$. The
+opposite-sign contribution is at most the largest integral
+$\mathbb E_C1_D|\sum_R t_R\chi_R|$ for $|t_R|\le\mu_R$.
+
+The classes are orthogonal on $C$ and $\sum_R\mu_R\le1/2$.
+If $\beta\le1/4$, upper bound the integral by its full-space
+value on $C$ and maximize the resulting convex function of the
+coefficient magnitudes on the capped simplex. At a vertex there
+are at most two coefficients of magnitude $1/4$. The expected
+absolute sum is at most $1/4$ by orthogonality. If $\beta\ge1/4$,
+convexity on the coefficient box allows every magnitude to equal
+$\mu_R$. The largest term of magnitude $\beta$ dominates the
+others pointwise. The expected absolute sum on $C$ is then exactly
+$\beta$, again by orthogonality. On $C\setminus D$ its magnitude
+is at least $2\beta-1/2$. Therefore
+\[
+ u\le r+h+
+ \begin{cases}
+ 1/4,&\beta\le1/4,\\
+ (1-2\epsilon)\beta+\epsilon/2,&\beta\ge1/4.
+ \end{cases}
+\]
+In the second case $K\le1-\beta$ since $\rho_R\ge\mu_R$.
+Substitute $\beta\le1+u-2S$ and $u\ge2S-d$ in the bound on $u$
+to get $2S\le1+h+r+(1/2-M)\epsilon$. In the first case use
+$2S\le d+r+h+1/4$ and
+$d-3/4=-(M-1/2)/2\le-(M-1/2)\epsilon$. The two choices of
+$h$ now yield the claims. Finally $r\le M\epsilon$ gives the
+stated thresholds.
+\end{proof}
+
+There is also exact rounding on the high members of $D$. Let
+$B=\mathbb E_C1_DQ_x$ be the raw contribution of the matched
+third, where $Q_x$ is the mean over the two $a$-lifts. If
+$B>h+1/4$ with $h$ as in the proof, there is one class $R$ modulo
+$n$ such that the endpoint selector $T(x)$ equals a fixed sign times
+$\chi_R(x)$ on every high in $D$. The class has two physical
+representatives differing by $n$. For a weight-two normal these
+are the edges from its two endpoints to a single third physical hat;
+for a weight-four normal they are a partition of its four hats.
+
+Indeed retain the actual signed coefficients $t_R$ from the
+opposite-endpoint calculation. Some $|t_R|>1/4$, since the
+capped-simplex estimate otherwise bounds $B$ by $h+1/4$.
+As $\sum_R|t_R|\le1/2$, this coefficient strictly dominates all
+others combined. On a matched point,
+$Q_x=P(x)+T(x)\sum_Rt_R\chi_R(x)$, where $P$ comes from the
+equal-endpoint half and satisfies $P(x)\le1/2$. The average over
+the two lifts has discarded the off-agreement rows in both terms.
+A high $Q_x>d\ge1/2$ selects the positive sign of the last sum,
+which is the sign of its dominating term. If $R$ has only one
+physical representative, its phase on $C$ is fixed. Within
+$Y_i\ne Y_j$ each sign of $Y_iY_k$ occurs on mass $1/4$,
+so in that case $|t_R|\le1/4$.

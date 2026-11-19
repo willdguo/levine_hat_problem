@@ -1,0 +1,26 @@
+\begin{corollary}\label{cor:r31-middle-upper-coefficient}
+If $M\ge21/25$ then every finite strategy satisfies
+$S\le1257/2000$.
+\end{corollary}
+\begin{proof}
+Corollary~\ref{cor:r31-upper-coefficient-wing} covers $M\ge173/200$.
+For $21/25\le M\le173/200$ suppose $S>1257/2000$. The
+crossed-plane estimate forces the high set to be sum-free. If it
+has density at most $1/4$ or lies in no exterior affine hyperplane,
+the unrestricted sparse comparison in
+\path{experiments/r28_flat_sparse_six.py} gives $S\le313/500$.
+In the remaining case choose a containing hyperplane, of relative
+high density $1/2\le p\le1$.
+
+The archive \path{experiments/r31_signed_middle_upper.json.gz}
+contains $1536$ distinct certificates whose closed rectangles cover
+$[21/25,173/200]\times[1/2,1]$. Each uses the native conditional
+inequalities of Section~\ref{sec:r26-unrestricted} with premise
+$S>1257/2000$. The verifier
+\path{experiments/r31_signed_middle_upper.py} checks the archive
+digest, its rectangular union, the dual multipliers and the
+residual on each original rectangle. The largest rational upper bound is
+\[
+   \frac{44226744265021}{70368744177664}<\frac{1257}{2000}.
+\]
+\end{proof}

@@ -1,0 +1,83 @@
+\begin{lemma}\label{lem:r31-homogeneous-four-hats}
+In the homogeneous four-hat case of
+Lemma~\ref{lem:r27-four-hat-normal}, put $B=\mathbb E_C1_EQ$.
+For $1/2\le p\le1$ one has
+\[
+              B\le \min\{9/16,\ 3/8+p/4\}.
+\]
+At every high density the equal-endpoint half of the inputs contributes
+at most $5/16$.
+\end{lemma}
+\begin{proof}
+Let $z_j=\sum_l A_{jl}Y_l$ be the signed mass of high third hats
+in minority class $j$, measured relative to that class. Write $t_0$
+for the all-positive sign pattern on four coordinates and choose
+$t_1,t_2,t_3$ representing the three balanced patterns up to sign.
+Put $Z_i=\sum_j t_{ij}z_j/4$ and
+$H_i=\mathbb E(|Z_i|-1/2)_+$. Distinct rows satisfy
+$|Z_i|+|Z_h|\le1$, since they agree on two positions and disagree
+on two positions, with all $|z_j|\le1$. Thus at most one hinge is
+positive. On the equal-endpoint half the ordinary bound on a
+$y,y+e$ orbit is $1/2$, and the three exceptional possibilities
+have absolute responses $|Z_1|,|Z_2|,|Z_3|$. When $|Z_0|>1/2$,
+all the exceptional responses are at most $1-|Z_0|$.
+Any row outside the four normal hats bisects each minority class
+and thus has absolute response at most
+$1-\sum_j|z_j|/4\le1-|Z_0|$. A core row on agreement has one of
+the balanced responses. This bounds the conditional mean by
+$1/2+H_1+H_2+H_3-H_0$. Since the coefficients of $Z_0$ dominate
+the magnitudes of those of every $Z_i$, Rademacher contraction
+gives $H_0\ge\max_{i>0}H_i$. In particular the net hinge is
+at most the sum of any two of the three balanced hinges.
+
+One may increase each individual $H_i$ by filling each class to
+mass one using its own fresh fair sign, by Jensen's inequality.
+Independently in each of the four classes draw one label $L_j$
+according to the resulting distribution. By Jensen, each $H_i$
+is bounded above by averaging the corresponding hinge for the pure
+four-label samples. Write $t_{ab}=\Pr(L_a=L_b)$, and let the excluded
+balanced pattern correspond to a matching $(ab\mid cd)$ maximizing
+$t_{ab}t_{cd}$. It suffices to bound the sum of the two remaining pure
+hinges averaged over the samples.
+
+For four distinct labels each pure hinge is $1/16$. For one pair
+and two distinct singletons, only the pattern grouping that pair
+has a positive balanced hinge, equal to $1/8$. For two disjoint
+pairs the matching grouping them has hinge $1/4$, and the other
+two have zero. With a triple or four equal labels the three balanced
+hinges are all zero. These values follow by averaging the independent
+label signs in each case. Let $U$ be the event
+$L_a=L_b$ or $L_c=L_d$. Throughout $U$ the sum of the two chosen
+hinges is zero. The only event on which their sum exceeds $1/8$
+consists of the two-pair patterns belonging to either other matching,
+where it is $1/4$. This event is disjoint from $U$, so its probability
+is at most $\Pr(U)$ whenever $\Pr(U)\ge1/2$. Otherwise
+$t_{ab},t_{cd}<1/2$, and by maximality of the chosen product its
+probability is at most
+\[
+       2t_{ab}t_{cd}\le t_{ab}+t_{cd}-t_{ab}t_{cd}=\Pr(U).
+\]
+This proves the required $1/8$ bound in every case.
+The odd-endpoint half has no exceptional row on agreement, giving
+the bound $B\le1/2+(1/2)(1/8)=9/16$.
+
+For $1/2\le p\le3/4$, the pure-class convexity calculation in
+Lemma~\ref{lem:r27-four-hat-normal} proves
+$H_1+H_2+H_3\le3(p-1/2)/4$. The net hinge after subtracting
+$H_0$ is at most two thirds of this sum. This gives
+$B\le1/2+(p-1/2)/4=3/8+p/4$.
+\end{proof}
+
+One can retain the full rejection loss from
+Lemma~\ref{lem:r27-four-hat-normal} in this bound. Give each rejected
+$y\notin G$ an auxiliary score $1-p$. On an orbit with only one
+agreement, the new average is at most $(p+1-p)/2=1/2$, and two
+rejections give at most $1/2$. On the equal-endpoint event
+$|Z_0|>1/2$ every agreeing row is bounded individually by
+$1-|Z_0|$, and the rejection score obeys the same bound since
+$|Z_0|\le p$. The new scores therefore preserve every estimate
+in the proof. Subtracting their total payment gives
+\[
+  B\le\min\{9/16,3/8+p/4\}-(1-p)\delta,\qquad
+  \mathbb E_C\max(Q,d)\le\min\{9/16,3/8+p/4\}+(1-p)/2 .
+\]

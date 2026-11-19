@@ -1,0 +1,57 @@
+\begin{lemma}\label{lem:rounded-dense-pairs}
+Use the hypotheses and notation of Lemma~\ref{lem:decoded-kernel}, with
+$M>2/3$. If $\mu>3/4-\delta/2$, then $J\le31/48$.
+\end{lemma}
+
+\begin{proof}
+The rounding argument in Lemma~\ref{lem:decoded-kernel} gives a
+linear frequency map $K$ on $H=C+C$. Its projection $L$ away from
+the two anchor endpoints has rank at most two. Write $g=1-\delta$
+and $\ell=g-\mu$. On $G$ the character at $K_v$ has error at most
+$\ell$ for every $v\in H$. The deficit estimate in that lemma gives
+\[
+ 2J\le \mu+d-\tfrac12\min\{\delta,\,1/4-g+\mu\}.
+\]
+
+If $\operatorname{rank}L\le1$, every conditional character average
+contributing to $\mathbb E_H A_v$ in that proof is nonnegative.
+The constant character gives $2^{1-\operatorname{rank}L}-1\ge0$,
+and the others give zero or $2^{1-\operatorname{rank}L}$.
+The same chord bound therefore yields
+$\mathbb E_H(d-Q)\ge\min\{\delta,1/4-\ell\}$.
+If the minimum is $\delta$, then $2J\le\mu+d-\delta\le5/4$.
+If it is $1/4-\ell$, then $2J\le\mu+d-1/4+\ell=5/4$.
+
+Suppose $\operatorname{rank}L=2$. As $\mu>3/4-\delta/2>d$,
+choose $b_0\in C$ with $Q_{b_0}=s=\max_C Q$. This is a high point.
+Let $t_0$ be its assigned edge at lift $b_0$ and let $e$ be the anchor
+edge. For $b\in C$ consider the two predicted frequencies
+\[
+                 t_b^*=t_0+K_{b+b_0},\qquad t_b^*+e .
+\]
+The error of $\chi_{t_0}$ against $\sigma_{b_0}$ on $G$ is
+$(g-s)/2$. Multiplying with the prediction at $b+b_0$ gives error
+at most $(g-s)/2+\ell$ for $\chi_{t_b^*}$ against $\sigma_b$ on
+$G$. The mean of the two full coefficients at the predicted frequencies
+is exactly $\mathbb E[1_G\sigma_b\chi_{t_b^*}]\ge s-2\ell$.
+
+Both predictions have the same projection away from the anchor.
+The projection of $t_0$ is a unit vector, since $b_0$ is matched.
+Every value of $L$ has even weight, so the four distinct projected
+values have odd weight, occur equally often on $C$, and sum to zero.
+Four distinct unit vectors cannot sum to zero. Thus there is a quarter
+of $C$ on which both predictions have projected weight at least three.
+Neither is a physical edge there. At each of the two lifts the
+assigned and predicted coefficients sum to at most one, since their
+characters are distinct. Hence $Q_b\le1-s+2\ell$ on this quarter.
+On the other three quarters $Q_b\le s$. We obtain
+\[
+ 4\mu\le3s+1-s+2(g-\mu),\qquad
+           6\mu\le2s+2+M\le2+3M .
+\]
+If $M\ge5/6$, Lemma~\ref{lem:decoded-kernel} gives
+$J\le3/4-M/8\le31/48$. Otherwise the right side of the first
+display of this proof is increasing in $\mu$. At its upper bound
+$1/3+M/2$, the second entry of the minimum is $1/12\le\delta$.
+Substitution yields $2J\le1/3+M/2+d-1/24=31/24$.
+\end{proof}

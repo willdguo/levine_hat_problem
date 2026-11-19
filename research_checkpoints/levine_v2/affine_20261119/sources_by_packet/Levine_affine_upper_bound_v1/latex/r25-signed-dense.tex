@@ -1,0 +1,145 @@
+\section{Using the orientations of the four high pairs}
+\label{sec:r25-signed-dense}
+
+We continue to use $S=J-8N$ and the identity $(5+S)/16$ for the
+probability of winning. The maximum over physical edge coefficients
+is $M$. All the restrictions below allow repeated images of their
+formal generators.
+
+\input{r25_signed_entry.tex}
+\input{r25-flat-trade.tex}
+
+\subsection{The two exceptional four-high configurations}
+
+Let $u=1/2+M/4$. For the sampler with three positions in $H$ and
+four in $C$, let $Z_t=A_H/2+(1/2-t)A_C+tu$ as in
+Section~\ref{sec:r25-global}. The following inequalities concern
+the score on one sample. They apply whether or not the true mean
+on $C$ is bounded by $u$.
+
+\begin{lemma}\label{lem:r25-four-actual}
+If all four positions in $C$ are high, then $Z_t\le641/1000$ on the
+following intervals:
+\[
+\begin{array}{c|ccccc}
+t & 1/4 & 9/32 & 5/16 & 11/32 & 3/8 \\
+1000M & [775,796] & [794,807] & [805,827] & [825,854] & [852,865].
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+Of the $129$ ordinary four-high flags in the four-generator catalogue,
+two require the orientations of the chosen hats. Their respective
+syndrome bases are $(3,5,88)$ and $(1,2,92)$, with anchor $2$,
+kernel normal $8$, and high-pair indices $3,4,5,6$ in the zero-based
+ordering of Section~\ref{sec:anchored-four-space}.
+For the other flags, \path{experiments/r25_dense_four_ordinary.py}
+checks the anchored support inequality across each whole interval.
+The raw leader estimate for the catalogue complement, and the omitted
+signed bounds for the two older exceptions, apply as in
+Section~\ref{sec:r25-global}.
+
+For either of the two new flags enumerate its physical graphs by
+the vertex incidence covers of Section~\ref{sec:anchored-four-space}.
+There are $1237$ and $1271$ covers, respectively. The linear
+permutations preserving the flagged syndrome space, anchor and kernel
+reduce these to $145$ and $420$ graph representatives. Fix one graph
+and an orientation of each edge. At a cut of its vertices the
+second player's supported coordinates and signs are known. The first
+player's signed row must be one of the $241$ differences
+$(\chi_c-\chi_{c'})/2$ of Walsh rows, including zero. Its absolute
+value specifies one of the sixteen linear crossing patterns.
+
+In $48 Z_t$, the parity coefficients on the six kernel lifts away
+from the anchor are $4$. On the eight other lifts they are $3-6t$.
+Each negative product on these lifts incurs eight times its
+corresponding coefficient as a penalty. The auxiliary anchor has
+coefficient $12t$ with no penalty, and the constant is $24t$.
+For every absolute crossing pattern and every oriented cut, minimize
+the weighted penalty over the compatible signed Walsh differences.
+Subtract a nonnegative combination of the anchored parity
+constraints from the objective. Maximizing the resulting parity
+score minus the minimum penalty over the sixteen possible crossing
+patterns bounds the contribution from that cut. Average over
+the independent fair vertex signs and add back the weighted
+constraint bounds.
+
+Reversing all vertex signs interchanges the two endpoints of the
+first player's oriented choice. Multiplying all position orientations
+by one signed Walsh row likewise permutes the available differences.
+This leaves $1024$ orientation classes for each graph.
+The integer replay in \path{experiments/r25_signed_dense.py} verifies
+the bound $641/1000$ on the two exceptional flags over the entire
+interval $775/1000\le M\le865/1000$, at both $t=1/4$ and $t=3/8$.
+For each cut, orientation and choice of hats the original score is
+affine in $t$, so the same cap holds at every intermediate tilt.
+Together the comparisons cover all physical configurations.
+\end{proof}
+
+\subsection{Combining the two counts of low points}
+
+For a fixed choice of the three formal quotient generators, the
+seven quotient positions also form an instance of the sparse local
+calculation in Lemma~\ref{lem:r25-sparse-four-tilts}.
+This application uses its local inequalities for each flag.
+The requirement on the density $w$ was used only when averaging
+those inequalities in that lemma. All three positions in $H$ are low.
+If $k$ of the four positions in $C$ are high, the sum of all low
+deficits is the sum on $H$ plus the sum on the low points of $C$.
+Consequently the same constants $D_{kt}$ of that lemma give
+\[
+       R_k+L_k+t A_k\ \ge\ D_{kt}P_k
+       \qquad(t=1/4,1/2,3/4,1;\ 1\le k\le4).
+\]
+The marked-point identities in Section~\ref{sec:r25-strong}
+continue to hold for the three terms separately.
+
+Assume $\mu\le u$ throughout this comparison.
+Use all the constraints in Section~\ref{sec:r25-strong} and insert
+the preceding sixteen inequalities and Lemma~\ref{lem:r25-four-actual}.
+For every available tilt, the cap for $k=4$ may also be substituted
+directly into $S\le\mathbb E Z_t$, leaving the exact deficit identity
+for the other counts. The program
+\path{experiments/r25_dense_signed_moments.py} verifies these
+inequalities on $736/1000\le M\le865/1000$, $1/2\le p\le1$.
+On each closed parameter rectangle it checks the nonnegative
+rational multipliers against the outward bounds on all coefficients
+and uses the variable bounds from Section~\ref{sec:r25-strong}.
+The bisection in the verifier covers the entire closed domain.
+The $1544$ rectangle certificates give
+\[
+ S\le5385476413/8388608000<321/500
+\]
+in this case.
+
+\subsection{The decoded kernel and the unrestricted bound}
+\input{r25-flat-rounded-kernel.tex}
+
+\begin{theorem}\label{thm:r25-signed-dense}
+For arbitrary measurable strategies on two independent fair stacks,
+\[
+                 V_2\le\frac{2821}{8000}=0.352625 .
+\]
+\end{theorem}
+\begin{proof}
+If $S>321/500$, then the maximal-plane estimate of
+Lemma~\ref{lem:r25-maximal-plane-entry} and the physical cap
+$M\le7/2-4J$ imply
+\[
+        92/125<\tfrac{12}5(321/500-1/3)< M
+        <7/2-4(321/500)<47/50 .
+\]
+Lemma~\ref{lem:r25-weak-highs} excludes a high additive triple.
+Lemma~\ref{lem:r25-sparse-four-tilts} now places the high set inside
+an affine hyperplane missing zero with relative density $p>1/2$.
+The physical hyperplane estimate gives $\mu\le3/4$.
+If $\mu>1/2+M/4$, Lemma~\ref{lem:r25-rounded-kernel} contradicts
+the assumed score. Otherwise the kernel pairs are low, so
+$S\le3/4-M/8$ and $M<108/125$. The unrounded
+calculation above covers this entire remaining interval and
+again gives $S\le321/500$.
+
+Thus the probability of winning is at most $(5+321/500)/16$
+in every finite dimension. Finite-cylinder approximation on the two
+independent stacks gives the same bound for all measurable strategies.
+\end{proof}

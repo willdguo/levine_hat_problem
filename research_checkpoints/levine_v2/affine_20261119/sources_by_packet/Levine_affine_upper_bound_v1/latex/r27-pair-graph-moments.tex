@@ -1,0 +1,168 @@
+\begin{lemma}\label{lem:r27-pair-graph-moments}
+In the dense affine sampler let $7/10<M$, $M^2\ge1/2$ and $S>t\ge5/8$.
+For exterior high points put $X_b=M-Q_b$ and for kernel directions put
+$D_h=d-s_h$. Join two exterior highs if some lifts of the two points and their
+sum form a physical additive triangle. Every missing high pair $b,c$ satisfies
+\[
+      X_b+X_c+D_{b+c}\ge M-1/2,\qquad 0\le X_b\le M-d .
+\]
+The graph counts and tagged deficits in \path{experiments/r27_pair_graph_moments.py}
+give valid rows on every closed parameter rectangle contained in
+$893/1250\le M\le19/20$ and $1/2\le p\le1$.
+Mode $29$ allows all seventeen graph shapes and uses just the universal
+four-cycle containment, the failed-pair packings, and the moment and
+tagged-deficit comparisons. It holds on the full wide coefficient domain
+$707/1000\le M\le19/20$ with $2M^2\ge1$.
+\end{lemma}
+\begin{proof}
+For a missing high pair both triangle tests in the kernel matched-deficit lemma
+fail. Its unsigned comparison gives $Q_b+Q_c+Q_{b+c}\le2-\delta$.
+Since $s_{b+c}\le Q_{b+c}$ and $2M+d-2+\delta=M-1/2$, the displayed
+inequality follows. The high cutoff and the maximizing anchor give the two
+bounds on $X$. All tests use the actual labels at the two chosen lifts and
+at their sum, so they apply when images of formal positions coincide.
+
+Let $e,j,w,c$ denote respectively the numbers of edges, disjoint edge pairs,
+unordered wedges and triangles in the graph on the $k$ formal high vertices
+of an affine square. A wedge has two incident edges and a specified center.
+Write $b_h$ for the probability that at difference $h$ the two exterior
+points are high and adjacent, and $a_h$ for their probability of being high.
+Here the base is uniform on the exterior coset. With $a=\mathbb E_h b_h$,
+independence of opposite pairs given their common direction gives
+\[
+ \mathbb E e/6=a,\qquad \mathbb E j/3=\mathbb E_h b_h^2,
+ \qquad \mathbb E[e1_{k=4}]/6=\mathbb E_h(a_hb_h),
+ \qquad \Pr(k=4)=\mathbb E_h a_h^2 .
+\]
+In particular $2p-1\le a_h\le p$, $\mathbb E_h a_h=p^2$, and the program
+uses $\mathbb E_h(b_h-sa_h-z)^2\ge0$ at its listed rational prices.
+For two formal positions, each of the other two is uniform conditional
+on both, so $\mathbb E[e(k-2)]=2pa\cdot6$.
+Three formal positions are independent. For the graph on the normalized
+high set the edge and triangle densities are $a/p^2$ and
+$\mathbb E c/(4p^3)$. Lemma~\ref{lem:r27-structural-paths} therefore gives
+$4pa-3\mathbb E c/4\le2p^3$. If $f(x)$ is the probability that a uniform
+neighbor forms a high edge from $x$, including $f=0$ on the lows, then
+$\mathbb E w/12=\mathbb E f^2$ and $\mathbb E f=a$. Completing the square
+on the high set gives $2za-\mathbb E w/12\le pz^2$.
+
+There are $2,4,11$ simple graph shapes for $k=2,3,4$. Retain their
+individual masses on each kernel bin, summing to $P_k$. In a square,
+nonedges with the same direction are opposite. Place nonnegative
+quarter-integral weights on nonedges, with total at most one at each
+high vertex and at most $r$ in each direction. If their sum is $v$,
+then $A_k+rR_k\ge v(M-1/2)$ pointwise before averaging, with $A_k$
+here denoting the total signed high deficit at this count. Taking
+$r=4z/3$ also bounds $T-\lambda L+zK$ by its elementary load minus
+$v(M-1/2)/4$.
+
+For the additional score upper bound at each shape, the raw complement
+of the two- and three-high catalogue obeys $8T+6K\le19/2-M$, including
+the old signed exceptions. On listed ordinary charts with
+$K>2B-u$, $B=\max(5/8,23/32-M/8)$, the declared-low comparison gives
+$K+T-L/4\le2B$. The threshold equality belongs to the lower kernel bin.
+On the three-high extra chart the bound is
+$K+T-\lambda L\le3/2-M/4-\lambda/8$ for $\lambda=1/4$. On the listed
+signed two- and three-high charts the uniform cap
+$(K+T)/2\le\max(121/192,23/32-M/8)$ includes the signed three-high cap
+$5/8$ and both anchor-priced exceptions. The six structural spaces have
+the three tilts in the declared-low comparison for either high count.
+For two and three highs, \path{experiments/r26_lower_declare.py}
+certifies the ordinary and extra comparisons on $893/1250\le M\le19/20$.
+Its signed replay verifies the two-high cap $121/192$, the three-high
+cap $5/8$ and both anchor-priced comparisons on this interval.
+The raw complement estimate includes the two old signed spaces since
+$14(9/16)\le19/2-M$. For four highs the wide four-high comparison
+gives the ordinary clipped cap outside
+the six structural flags and their three actual tilts on those flags.
+The four-cycle is the only structural graph shape. The check in
+\path{experiments/r27_pair_graph_catalogue.py} tests the four lifted
+triangles for each pair against the physical incidence span. It visits
+all $2230$ two-high and $497$ three-high marks, and tests the physical
+two-cover condition on all $902$ four-high spaces. Exactly $819$ pass.
+On inner type $3855$ every four-cycle belongs to a structural space.
+
+Write $n$ for the number of missing high pairs on a square and put
+\[
+ U=\sum_{bc\text{ missing}}(X_b+X_c),\qquad
+ W=\sum_{bc\text{ missing}}D_{b+c},\qquad X=\sum_{b\text{ high}}X_b.
+\]
+These local quantities are stored at count $k$ divided by $60,30,2$,
+respectively. Each divided quantity is at most one on the claimed
+coefficient interval. We have $U+W\ge n(M-1/2)$. For nonnegative
+weights $v_i\le L$ and integer degrees $r_i$, the sum $\sum r_i v_i$
+lies between $j\sum v_i-L\sum(j-r_i)_+$ and
+$j\sum v_i+L\sum(r_i-j)_+$. Apply this to $U$ with the missing-edge
+degrees and $L=M-d$, and to $W$ with the three missing-direction
+multiplicities and $L=5$. Lemma~\ref{lem:r26-high-only} and $S>t$
+give, conditional on every fixed inner plane,
+\[
+ 4(p-1/2)(M-d)\le\mathbb E X
+    \le4\bigl(2d+p(M-d)-2t\bigr).
+\]
+The upper bound follows by replacing the unsigned high deficit by its
+signed counterpart and using $K_*\le d$.
+
+The thirteen final cross-group inequalities are as follows. The first
+four bound $\mathbb E[(k-2)U]=2p\mathbb E U$ and the same identity
+for $W$ on both sides using the two density endpoints. Each tagged
+quantity is a sum of marks depending just on a high pair, which proves
+these equalities. For the next four, let $N=n/6$,
+$B=\mathbb E N$, $D=\mathbb E_H D_h$ and $b'_h=a_h-b_h$. Then
+\[
+ \mathbb E W/6=\mathbb E_h b'_hD_h
+   =3\mathbb E[N(d-K)]-2BD .
+\]
+Indeed, conditional on the three formal kernel directions,
+$\mathbb E[N\mid v,w]=(b'_v+b'_w+b'_{v+w})/3$. Expand the product
+with $d-K=(D_v+D_w+D_{v+w})/3$ and use pairwise independence of
+these three directions. Across the rectangle, write $D_0=3/2-m/4-2t$
+and $B_0=q^2$ for upper bounds on $D,B$. The four rows use the lower
+bounds $0,D_0B+B_0D-D_0B_0$ and the upper bounds $D_0B,B_0D$ for
+$BD$. This is the origin of the single positive right side $2D_0B_0$,
+in the sixth of the thirteen rows. In each kernel bin, use its lower
+or upper bound on $d-K$ according to sign. The ninth row follows from
+$\mathbb E U/6\le2p\mathbb E_C[1_E X_b]\le p\mathbb E A/2$.
+The last four bound
+\[
+ \mathbb E[(k-1)X]=3p\mathbb E X,\qquad
+ \mathbb E[(k-1)(k-2)X]=6p^2\mathbb E X
+\]
+from both sides. Given one tagged high vertex, any two of the other
+three square vertices are independent and uniform. This also proves
+the two identities with repeated sampled images.
+\end{proof}
+
+\begin{lemma}\label{lem:r27-unsigned-square-loss}
+On a four-high square whose representative physical frequencies have nonzero
+binary sum, the sum of its four unsigned high deficits is at least $2(M-d)$.
+Modes $30$ and $31$ add this comparison on the respective domains of modes
+$28$ and $29$.
+\end{lemma}
+\begin{proof}
+On the anchor agreement set $G$ let $U_i$ be the agreement sign of high
+representative $i$. Its error on $G$ has mass $(X_i+\delta)/2$.
+The four inputs sum to zero, so $\prod_i U_i$ is the character at the
+physical frequency sum $\Gamma$. When $\Gamma\ne0$, this character is
+negative on half the full space. On $G$ it is therefore negative on
+mass at least $1/2-\delta$. At least one of the four agreement signs is
+negative there, giving $\sum_i X_i\ge1-6\delta=2(M-d)$.
+
+If $\Gamma=0$, the physical frequency sums for two opposite pairs coincide.
+These pairs have the same difference $h$, so their tests against the two
+kernel candidates also coincide. Every direction then has either two graph
+edges or none. Hence a four-high shape with $e\ne2j$ forces $\Gamma\ne0$.
+All six structural flags have $\Gamma=0$. In the normalized chart the
+incidence vector of the four representative positions $8,10,12,14$ is
+orthogonal to every row of each of their $96$ marked spaces. This is checked
+in \path{experiments/r27_pair_graph_moments.py}. Changing representatives
+in a linear section adds the anchor edge an even number of times and
+preserves $\Gamma$.
+
+Each kernel group has one further mass $F$ for four-high samples with
+$\Gamma\ne0$. It dominates the masses of the shapes with $e\ne2j$ and
+satisfies $F\le P_4$ and $F+P_{\rm structural}\le P_4$. The preceding
+inequality charges $2(M-d)F$ to the unsigned four-high deficit. The sum
+of $F$ over groups obeys the two global lower bounds of
+Lemmas~\ref{lem:r26-flat-erasure} and~\ref{lem:r26-flat-erasure-two}.
+\end{proof}

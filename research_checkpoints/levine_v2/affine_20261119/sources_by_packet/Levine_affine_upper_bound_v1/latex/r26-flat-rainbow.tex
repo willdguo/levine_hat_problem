@@ -1,0 +1,86 @@
+\begin{lemma}\label{lem:r26-flat-rainbow}
+In the dense sampler let $P$ be the probability that the kernel plane
+has type $3855$, let $D_*=\mathbb E[1_{3855}(d-K)]$, and put
+$\alpha=495/868$, $c=(2\delta-1/8)_+$. Then
+\[
+ D_*\ge c\min\bigl(2(P-\alpha)_+/3,P/6\bigr).
+\]
+If $\delta>1/16$, the probability of type $3855$ and
+$K>d-(\delta-1/16)/3$ is at most $\alpha$.
+\end{lemma}
+\begin{proof}
+For any four-coloring of $H$, draw independently the images of the
+five generators of $\mathbb F_2^5$. On the $31$ formal nonzero vectors,
+let $R$ count rainbow triples $u,v,u+v$ among the $155$ unordered lines,
+and let $C_2$ count same-color pairs among the $465$ unordered distinct
+pairs. The finite certificate is $7R+C_2\le735$. Every distinct formal
+pair has independent uniform images, so if the four color masses are
+$a_j$ then $\mathbb EC_2=465\sum_j a_j^2\ge465/4$. Hence
+$\Pr(\text{a uniform plane is rainbow})=\mathbb E R/155\le\alpha$.
+This holds also for randomized colorings chosen before the linear sample.
+
+For the finite certificate, each line and each pair lies in exactly
+seven of the $31$ linear hyperplanes. If every hyperplane has weighted
+score at most $162$, their sum gives $7R+C_2\le31\cdot162/7<735$.
+The $15$-point hyperplanes have $44{,}747{,}435$ partitions into at
+most four colors, after naming colors in order of first appearance.
+Exactly $120{,}680$ have score at least $163$. They form $26$ orbits
+under the $20{,}160$ invertible linear maps of the four-space.
+For each of these colorings, let $d_i$ count the inner points of color
+$i$ and partition the $16$ exterior points into color classes $S_i$.
+Let $e_i(S_i)$ count pairs in $S_i$ whose difference has inner color
+$i$. The contribution to $7R+C_2$ beyond the hyperplane's score is
+\[
+   840+\sum_i\left[14 e_i(S_i)-6\binom{|S_i|}{2}-6d_i|S_i|\right].
+\]
+Indeed, every exterior pair determines an inner difference. Pairs
+of a common exterior color already fail the rainbow test. Among pairs
+of different colors the failures with an endpoint of the difference
+color $i$ number $|S_i|d_i-2e_i(S_i)$.
+The verifier calculates each color's contribution on every subset.
+For each of the color pairs $(1,2),(3,4)$ it maximizes their total over
+all divisions of each subset; combining complementary subsets gives
+the exact four-class maximum. All $26$ resulting scores are at most
+$735$. This calculation is reproduced by
+\path{experiments/r26_flat_rainbow_five.cpp}. The shorter four-space
+check in \path{experiments/r26_flat_rainbow.cpp} gives $\alpha=17/28$.
+
+On type $3855$, the three physical mismatches $m_h$ in
+Lemma~\ref{lem:r26-kernel-frequency} are independent. At each such
+point $d-Q_h\ge 2\Pr(G^c,\chi_{m_h}=+1)$. The affine slice $F$
+where all three characters equal $-1$ has mass $1/8$, and
+$\Pr(G^c\setminus F)\le 3(d-K)/2$ by the union bound. Any two
+distinct resulting slices meet on mass at most $1/16$. Thus all
+planes in the stated strict tail give the same $F$. Exactly four
+characters are identically $-1$ on $F$. Color each point whose
+mismatch is among these four by that character, and give the other
+points arbitrary colors. A sample in the tail is rainbow, proving
+the tail estimate.
+
+For the first claim assume $P>\alpha$ and $c>0$, since otherwise the
+claim follows from nonnegativity. Choose a type $3855$ plane with the
+least signed deficit $l=d-K$. Write $F$ for its slice and $t_F$ for
+$\Pr(G^c\setminus F)\le3l/2$. Every nonzero mismatch outside the
+four distinguished characters has a kernel deficit at least
+$c'= (c-3l)_+$. For a character nonconstant on $F$, its integral
+on $F$ is zero. Its integral over $G^c$ is at least
+$-(1/8-\delta+t_F)-t_F$, by removing $F\setminus G^c$ and
+adding $G^c\setminus F$. Thus $d-Q_h\ge2\delta-1/8-2t_F$.
+A character identically positive on $F$ gives the stronger
+$d-Q_h\ge2\delta-2t_F$.
+
+Give all points outside the four distinguished colors independent
+uniform colors, and retain the others' distinguished colors. For
+a type $3855$ plane let $j$ be its number of outside points. At
+$j=0$ it is always rainbow, and at $j=1$ it is rainbow on half the
+colorings. Therefore $\mathbb E[j1_{3855}]\ge2(P-\alpha)$.
+On this type the deficit satisfies
+\[
+ d-K\ge\max(l,jc'/3)\ge l+j(c'/3-l)_+.
+\]
+It follows that $D_*\ge lP+(2/3)(c-6l)_+(P-\alpha)$. As a function
+of $l\ge0$, the right side is linear on $[0,c/6]$ and increasing above
+$c/6$. Its two endpoint values give the claim. Collisions among the
+images of the formal points do not affect the count, and on type $3855$
+independence of the three actual mismatches precludes their coincidence.
+\end{proof}

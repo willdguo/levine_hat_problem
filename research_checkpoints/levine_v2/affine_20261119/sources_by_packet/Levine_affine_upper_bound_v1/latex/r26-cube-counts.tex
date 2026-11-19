@@ -1,0 +1,102 @@
+\begin{lemma}
+Fix a set of kernel lines whose marks satisfy the Pasch conclusion of
+Lemma~\ref{lem:r26-flat-pasch}. A deterministic subset of these marks,
+for instance a union of score bins contained in the strict tail,
+also satisfies that conclusion. Let $T_k$ denote the probability of a
+marked line and $k$ exterior highs, and $P_k$ the probability of $k$
+highs. The joint inequalities in \texttt{r26\_cube\_tail.py} and the
+deficit-weighted inequalities in \texttt{r26\_cube\_deficit.py} hold
+for every dense sampler, including repeated images of formal points.
+\end{lemma}
+\begin{proof}
+Take three independent uniform kernel generators and an independent
+uniform exterior base. Write $w$ for the eight high indicators on the
+formal affine cube and $r=|w|$. Index the seven directions of affine
+planes by their nonzero normals $h\in\mathbb F_2^3$. The marked kernel
+lines form a set $T$ of at most three of these normals or one of the
+seven Pasch sets. This gives $71$ choices for $T$. Let $N_k$ be the
+number of the fourteen exterior faces containing $k$ highs and $B_k$
+its count on the marked directions. Enumerating $71\cdot256$ pairs
+$(T,w)$ gives $96$ distinct records consisting of the linear orbit of
+$T$, $r$, and the two count vectors. In particular
+$\mathbb E N_k=14P_k$ and $\mathbb E B_k=14T_k$.
+
+Given all three kernel generators, each exterior point is uniform.
+Thus $\mathbb E[r\mid T]=8p$. Through degree three the unconditional
+factorial moments are $\mathbb E\binom ri=\binom8i p^i$. The
+$70$ four-subsets comprise $14$ planes and $56$ affine bases.
+Each of the $56$ five-subsets comprises a unique plane and an
+independent fifth point. Consequently
+\[
+ \mathbb E\binom r4=14P_4+56p^4,
+ \qquad \mathbb E\binom r5=56pP_4.
+\]
+For a uniform kernel direction $h$, set
+$c_h=\Pr(x,x+h\text{ both high}\mid h)$. Then
+$\mathbb E c_h=p^2$ and $\mathbb E c_h^2=P_4$.
+Any six-subset is a union of three parallel pairs, in the direction of
+its omitted pair. Conditional on this direction, the three starting
+points are independent as their images in the affine quotient are
+affinely independent. Hence $\mathbb E\binom r6=28\mathbb E c_h^3$.
+The cubic bounds follow by averaging $(c_h-l)(c_h-z)^2\ge0$ and
+$(u-c_h)(c_h-z)^2\ge0$ with $l\le c_h\le u$.
+For the kernel mark rate $a_h$ conditional on one uniform direction,
+$\mathbb E\binom{|T|}2=21\mathbb E a_h^2$ as in the Pasch lemma.
+
+Fix one of the seven kernel lines $I$. The two parallel exterior
+faces have independent uniform bases conditional on its two generators:
+one is the original base and their difference is the independent
+third generator. The exterior high counts $k,k'$ on these faces are
+therefore independent and identically distributed given $I$, and
+each has conditional mean $4p$. In particular
+\[
+ \mathbb E[B_k(r-k-4p)]=
+ \mathbb E[(N_k-B_k)(r-k-4p)]=0.
+\]
+For any function $f$ of the count, the conditional expectation of
+$f(k)f(k')$ is a square, giving the additional inequalities separately
+on either mark status. The pair covariance inequality follows by
+selecting two different positions of one face. Their difference $h$
+is uniform and, conditional on $h$, the remaining line generator and
+the first exterior base are independent. Thus, with $\tau=\sum T_k$,
+\[
+ \kappa=\sum_{k=0}^4\binom{k}{2}T_k/6=\mathbb E a_h c_h,
+ \qquad |\kappa-\tau p^2|^2\le
+ \tau(1/2-\tau)(P_4-p^4),
+\]
+using $\mathbb E a_h^2\le\tau/2$ from the Pasch count.
+
+For a low or high deficit $g$ at the exterior base $b$, put $W=4\mathbb
+E g$ and weight the pointed cube by $4g(b)$. Its through-base face
+histograms, marked and total, have expectations equal to seven times
+the corresponding mean sums of deficits for one face. The opposite
+histograms have expectations $7WT_k$ and $7WP_k$, since the base of the
+opposite face is independent of the charged point conditional on its
+kernel line, and $\mathbb E[g(b)\mid I]=W/4$. If the base is low set
+$s=0$ and if high set $s=1$. Given $b$, the seven other high indicators
+are pairwise independent. Among triples of these seven points, $28$
+are independently uniform; the other seven complete a plane through
+$b$. Among their four-subsets, $28$ consist of such a triple with one
+independent point and the other seven are opposite faces. Equivalently,
+write $D_j$ for the number of through-base faces with $j$ highs and
+$D'_4$ for the number of opposite faces with four highs. Under the
+normalized deficit-weighted law when $W>0$,
+\[
+ \mathbb E\binom{r-s}{3}=28p^3+\mathbb E D_{3+s},
+ \qquad
+ \mathbb E\binom{r-s}{4}=4p\mathbb E D_{3+s}+\mathbb E D'_4.
+\]
+The opposite-face first-moment equations persist after this weighting.
+The mark set $T$ is independent of the charged point, so its Pasch
+moment inequalities persist as well. The two through-base count
+vectors, mark orbit and $r$ have $142$ distinct records for each base
+status.
+
+The replay uses the exact identities above as pairs of linear
+inequalities, with outward bounds across intervals of $p$ and $W$.
+It multiplies the inequalities by stored nonnegative integers and
+minimizes the resulting cube coefficient over all enumerated records.
+The reference cube law has total mass one in the first calculation and
+mass $W$ in the pointed calculation. This gives each projected row
+without solving a linear program.
+\end{proof}
