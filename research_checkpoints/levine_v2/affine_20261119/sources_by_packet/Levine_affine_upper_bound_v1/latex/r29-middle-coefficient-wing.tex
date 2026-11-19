@@ -1,0 +1,21 @@
+\begin{corollary}\label{cor:r29-middle-coefficient-wing}
+If $M\ge89/100$ then $S\le1257/2000$ for every finite strategy.
+\end{corollary}
+\begin{proof}
+Suppose $S>1257/2000$. The coefficient range $M\ge114/125$ is
+covered by Corollary~\ref{cor:r28-upper-coefficient-wing}.
+Lemma~\ref{lem:r28-crossed-planes} forces the high set to be
+sum-free. The unrestricted sparse bound $S\le313/500$ applies
+when the global high density is at most $1/4$ or no exterior
+hyperplane contains the high set. Its exact comparison is in
+\path{experiments/r28_flat_sparse_six.py}.
+In the remaining case a containing exterior hyperplane has
+relative high density $p>1/2$. The $182$ rational certificates
+in \path{experiments/r29_signed_middle_wing.json.gz} cover
+$[89/100,114/125]\times[1/2,1]$. They use the dense conditioned
+comparisons of Section~\ref{sec:r26-unrestricted}, with the premise
+$S>1257/2000$. The original integer verifier gives maximum
+upper bound $88453414080555/140737488355328<1257/2000$ and checks
+the full rectangle union. The exact replay is
+\path{experiments/r29_signed_middle_wing.py}.
+\end{proof}

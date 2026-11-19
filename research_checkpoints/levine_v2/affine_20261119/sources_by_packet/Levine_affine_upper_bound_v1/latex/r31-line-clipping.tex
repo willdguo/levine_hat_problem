@@ -1,0 +1,117 @@
+\paragraph{Clipped scores on the chosen line.}
+Retain the notation of the weighted line and let $p=2w$.
+Set $H_C=\mathbb E_C 1_E D_x$ and, for
+$0<\epsilon\le\min\{T/2,1/4-M/8,M^2-1/2\}$, set
+\[
+ Z_C=\mathbb E_C1_E(\epsilon-D_x)_+.
+\]
+If $S>t\ge5/8$, Lemma~\ref{lem:r27-high-ceiling} gives
+\begin{equation}\label{eq:r31-tail}
+ H_C+Z_C\ge (p-1/2)T+
+                   \min\{(1-p)\epsilon,\ 2(t-5/8)\}.
+\end{equation}
+Indeed the clipped high-only comparison at $\epsilon$ gives
+the first increment. Its alternative gives $Z_C\ge2(t-5/8)$,
+and the zero-clip comparison gives $H_C\ge(p-1/2)T$.
+
+On an outside four-position sample write $Z'=\sum_{z\in E}
+(\epsilon-D_z)_+$, restricted to its outside positions. Then
+$\mathbb E Z'=2Z_C$. Write $c=2B-kU$ and take a count-specific
+price $v\ge0$ and a common slope $\lambda\ge0$. A lower bound
+$b_j(v)$ on $vH'+L'$ supplies a corresponding lower bound on
+$vH'+L'-\lambda Z'$ as follows. When $j=0$ there is no loss.
+When $j=1$ and the high has deficit $D<\epsilon$,
+the two mixed lines give $L'\ge c-2kD$, hence
+\[
+ vH'+L'-\lambda Z'\ge c-\max(\lambda,2k-v)\epsilon .
+\]
+Take the minimum of this and $b_1(v)$.
+When $j=2$ and exactly one high has deficit $D<\epsilon$, the
+same mixed lines give $L'\ge c-2kD$, and $H'\ge U$. This yields
+\[
+ vH'+L'-\lambda Z'\ge c+vU-\max(\lambda,2k)\epsilon .
+\]
+Again include the unpriced bound from the case $Z'=0$.
+If $2\epsilon>U$, there is one further case where both highs have
+deficits below $\epsilon$. Now $H'\in[U,2\epsilon]$ and the price
+is $(v+\lambda)H'+L'-2\lambda\epsilon$. Lower-bound it using
+each available $b_2(v')$, and independently using
+$L'\ge c-kH'$. The maximum of the resulting bounds applies.
+Take the minimum over the possible cases. If $2\epsilon\le U$,
+two positive hinge terms are impossible.
+All these estimates remain valid on degenerate formal samples.
+
+Write $b'_j$ for the three resulting lower bounds, with arbitrary
+prices $v_1,v_2$ on one and two highs. Averaging and using
+\eqref{eq:r31-tail} gives the single comparison
+\[
+ \sum_j b'_j P'_j -v_1 H'_1-v_2 H'_2-\sum_j L'_j-2\lambda H_C
+ \le-2\lambda\bigl((p-1/2)T+
+                   \min\{(1-p)\epsilon,\ 2(t-5/8)\}\bigr).
+\]
+In the common Fano coordinates $H_C=(2/7)\sum H_j$.
+The exact rectangle rows are implemented in
+\path{experiments/r31_line_clipping.py}. They apply also at $\eta=0$
+to the unweighted maximizing line.
+
+If $a=(1-p)\epsilon>z=2(t-5/8)$, one may also use the sharper
+comparison
+\[
+ Z_C+(z/a)\{H_C-(p-1/2)T\}\ge z .
+\]
+Indeed, if the clipped score gives $Z_C\ge z$ use
+$H_C\ge(p-1/2)T$. Otherwise $Z_C+H_C-(p-1/2)T\ge a$ and
+$Z_C\ge0$. This comparison retains the variation of the high
+deficit when the clipped global objective is the active alternative.
+
+On a density rectangle $p_0\le p\le p_1$, the exact relation
+$2p=P'_1+2P'_2$ keeps $p$ in the objective and in the high-only
+comparisons. In particular the lower chord of the concave function
+$\min((1-p)\epsilon,2(t-5/8))$ may be substituted in the clipped
+row. If the coefficient interval has midpoint $\bar M$ and radius
+$\rho$, one has
+\[
+ S\le 1-\frac{\bar M}{2}
+       +\frac{3\bar M/2-1}{4}(P'_1+2P'_2)
+       -\frac17\sum_{k=0}^4(H_k+L_k)
+       +\rho\max_{p_i\in\{p_0,p_1\}}|3p_i/4-1/2| ,
+\]
+taking $H_0=0$. In the unrooted Fano law the binomial moments of
+orders one, two and three are $7p/2$, $21p^2/4$ and $7p^3/2$.
+Use the exact first identity, the endpoint secant upper bounds,
+and tangents below the last two convex polynomials.
+\path{experiments/r31_line_density.py} checks the resulting
+objective and all rational combinations directly.
+
+The scalar implementation eliminates the outside histogram entirely.
+For any common price $0\le v\le1$ use $\lambda=1-v$.
+Since $\mathbb E H'=2H_C$, the price and \eqref{eq:r31-tail} give
+\[
+ \begin{aligned}
+ 4(d+pT/2-S)\ \ge{}&
+ \min\{(1-p)b'_0+pb'_2,\ 2(1-p)b'_1+(2p-1)b'_2\}\\
+ &+2(1-v)\bigl((p-1/2)T+\min\{(1-p)\epsilon,2(t-5/8)\}\bigr).
+\end{aligned}
+\]
+The two linear expressions in $p$ are the extreme distributions on
+$\{0,1,2\}$ with mean $2p\ge1$. The independent common four-lift
+prices also give this bound with $\epsilon=0$: first subtract from
+each of their three conditional costs the global bound on its common
+kernel and four-lift toll. For the uncharged comparisons use all
+previous nonnegative combinations of the two-high and mixed-line
+comparisons. Concretely, if the high deficit on the sample is at
+least $q$ and costs $t_i H'+L'\ge u_i$ are known, the convex
+combinations of points $(t_i,u_i-t_iq)$ with $(0,0)$ give valid
+supports on the excess $H'-q\ge0$. The upper concave hull followed
+by its horizontal continuation takes the best such comparison
+at every required slope. For $j=2$ take $q=U$ and also include the
+variable repair fee from the weighted-line paragraph, rewriting its
+inequality with unit coefficient on $L'$.
+
+At fixed prices the upper bound on $S$ is the maximum of at most
+eight affine functions of $p$, allowing also for the two endpoints
+of the coefficient interval. Its sublevel set is given by their
+intersection. Intervals from different prices may overlap.
+\path{experiments/r31_scalar_line.py} tests the resulting closed
+density intervals with rational arithmetic and bisects $A,U$ to
+cover their full allowed range.

@@ -1,0 +1,143 @@
+\begin{lemma}\label{lem:r27-highwing-price}
+In the affine case, throughout $19/20\le M\le239/250$ one has
+$S\le1513/2400<1261/2000$ in every finite dimension.
+\end{lemma}
+\begin{proof}
+Let $K$ and $T$ be the signed kernel and exterior means in the
+four-generator sampler, and let $L$ be the sum of the low exterior
+deficits. Put $\lambda=1/16$. Every local sample satisfies
+\[
+            \frac{K+\min(T-\lambda L,u)}2\le \frac{121}{192}.
+\]
+For zero or one high the elementary bound is
+$d+(M-d)/8$ at most. For four highs $L=0$, and the $902$-orbit
+replay on this coefficient interval gives the clipped bound $63/100$.
+The same ten signed marked chart comparisons as in
+Section~\ref{sec:r26-unrestricted} hold across this interval
+with bound $121/192$, including both additional four-high marks.
+Their multipliers use only the inner high/low inequalities.
+\path{experiments/r27_dense_highwing.py} replays both endpoint
+extensions.
+
+For two and three highs use the ordinary catalogue from the
+conditional sampler. The complement has fifteen-lift raw sum at
+most $19/2$, including the two older signed omitted-anchor estimates
+after adding the auxiliary anchor. From $M+6K+8T\le19/2$ and
+$K\le d$ one obtains $(K+T)/2\le(19/2+2-2M)/16$.
+There are $2230$ ordinary-catalogue flags with two highs and $497$
+with three before the marked comparisons. After retaining the signed
+and elementary bounds, $2658$ ordinary flags use a rational dual.
+For a fixed flag and $0\le z\le1/2$, the clipped score is bounded
+by $K/2+(1/2-z)(T-\lambda L)+zu$. Use the unsigned scores
+in this upper comparison, keeping the constant
+$-\lambda(4-k)d$ when expanding the low sum. Subtract the stored
+nonnegative multiples of the anchor, pointwise cap, and marked-pair
+inequalities, maximize the remaining linear form over the sixteen
+Walsh choices for each syndrome, and average. The resulting line
+in $M$ is checked at both endpoints. The integer--rational replay
+in \path{experiments/r27_highwing_price.py} bounds all of these
+ordinary scores by $403/640$.
+
+Choose the inner plane maximizing $K$. Conditional on it, the
+mean of $T-\lambda L$ is $\mu_s-\lambda\mathbb E L$,
+since translation by each of its four directions preserves the
+uniform exterior distribution. Both $u$ and some extension's
+$T-\lambda L$ dominate this quantity, using
+Lemma~\ref{lem:r26-high-only} under $S>5/8$.
+Consequently $S-\mathbb E L/32\le121/192$.
+The same high-only lemma gives $\mu_s+\mathbb E L/4\le u$,
+so $S+\mathbb E L/8\le(d+u)/2\le101/160$.
+Averaging these last two inequalities with weights $4/5,1/5$
+gives $S\le1513/2400$. The remaining case $S\le5/8$ already
+satisfies the conclusion.
+\end{proof}
+
+\begin{lemma}\label{lem:r27-lower-highwing}
+The all-density bound $S\le1261/2000$ extends across
+$139/150\le M\le 19/20$ in the affine case.
+\end{lemma}
+\begin{proof}
+Use the preceding proof with the parameters in the following table,
+where $c$ is the required local clipped score.
+\[
+\begin{array}{c|c|c}
+\text{coefficient interval}&\lambda&c\\\hline
+{[139/150,187/200]}&1/6&2261/3600\\
+{[187/200,19/20]}&1/8&10067/16000
+\end{array}
+\]
+For each lower coefficient endpoint $m$ these constants satisfy
+$c=1261/2000-4\lambda(3/4-m/8-1261/2000)$.
+The four-high catalogue passes both clipped bounds. Use the previous
+flag multipliers with the displayed local prices when they suffice;
+otherwise $276$ and $199$ supplemental rational vectors certify the
+two- and three-high charts on the two intervals respectively.
+Three signed marks can additionally use the $5/8$ cap from the
+physical orientation replay.
+
+In the first interval the two-high marked choice
+$((1,2,92),2,5,\{4,5\})$ uses its own signed score.
+Bound $(K+T-\lambda L)/2$ by evaluating three dual supports.
+They are the direct signed objective at prices zero and $1/6$,
+and the objective at $1/6$ with nonnegative multipliers on the
+anchor and marked pair constraints. At every graph and orientation
+one may take the smallest of these three upper bounds, since $L\ge0$.
+Maximizing over the $1271$ physical graph covers and $1024$
+orientation classes gives $119/192$, as checked by
+\path{experiments/r27_highwing_marked_two.py}. Thus the local score
+is at most the stated $c$ in every case. The same weighted sum of
+the priced and high-only comparisons as above proves
+$S\le(c+4\lambda(3/4-m/8))/(1+4\lambda)=1261/2000$.
+The full replay is \path{experiments/r27_highwing_extension.py}.
+\end{proof}
+
+\begin{lemma}\label{lem:r27-quarter-refund}
+On $114/125\le M\le139/150$ in the affine case one has
+\[
+                  S\le 5/8+(1-M)/16\le1261/2000 .
+\]
+\end{lemma}
+\begin{proof}
+Write $\delta=(1-M)/2$, $d=1/2+\delta$ and $u=3/4-\delta/2$.
+For every rank-four extension the local bound is
+\begin{equation}\label{eq:r27-quarter-local}
+      K+\tfrac12\min(T-L/4,u)-d/2\le5/8.
+\end{equation}
+The left-hand side is at most $(K+T)/2$, since $K\le d$.
+This proves the inequality for zero and one high by the elementary
+pair bound and disposes of the usual catalogue complement for two
+and three highs. The same five signed marks whose raw score is at
+most $5/8$ keep that bound on this interval. The two-high mark of
+Lemma~\ref{lem:r27-lower-highwing} still has
+$(K+T-L/6)/2\le119/192$, using the same three supports and the
+new coefficient endpoints. For the remaining two- and three-high
+flags the objective in \eqref{eq:r27-quarter-local} doubles the
+kernel weight in the preceding local replay, uses exterior price
+$1/4$, and subtracts $d/2$. Each support is affine in $M$ and is
+checked at both endpoints. The catalogue has $2230$ and $497$
+marks of these sizes, with $1562$ supplemental rational supports.
+
+For four highs, $L=0$. In the $896$ complementary flags the signed
+clipped mean $(K+\min(T,u))/2$ is at most $5/8$, as checked in
+\path{experiments/r26_signed_anchor_four.py} and the signed replay
+for its two marked exceptions. The six structural flags obey the
+one-sixth tilt
+\[
+       K/2+T/3+u/6\le c_4,
+       \qquad c_4=2/3-M/24=5/8+\delta/12 .
+\]
+Consequently the left side of \eqref{eq:r27-quarter-local} is at
+most $3c_4/2+K/4-d/2-u/4\le3c_4/2-(d+u)/4=5/8$ there too.
+
+Assume $S>5/8$ and select an inner plane maximizing $K$. The
+conditional exterior means satisfy $\mathbb E T=\mu_s$ and
+$\mu_s+\mathbb E L/4\le u$. Thus some extension has
+$\min(T-L/4,u)\ge\mu_s-\mathbb E L/4$. Apply
+\eqref{eq:r27-quarter-local} to that extension and add half the
+high-only inequality. This gives
+\[
+  2S\le K+\mu_s\le 5/8+(d+u)/2=5/4+\delta/4.
+\]
+The signed and ordinary computations are replayed together in
+\path{experiments/r27_highwing_refund.py}.
+\end{proof}

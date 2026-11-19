@@ -1,0 +1,40 @@
+For every pair of high points $b,c$, test whether any of the four
+lifted additive triangles over $b,c,b+c$ is a genuine physical
+triangle. If none is genuine, put $h=b+c$ and $t=\gamma_b+\gamma_c$
+using a linear section. The two matches tested in the proof of the
+kernel matched-deficit comparison both fail. Its pointwise inequality
+therefore gives
+\[
+        (M-s_b)+(M-s_c)+(d-s_h)\ge M-\tfrac12 .
+\]
+Indeed, on $G$ write $X=\sigma_h\chi_t$ and
+$Z_0=\chi_{t+\gamma_h}$, $Z_1=\chi_{t+e+\gamma_{h+a_0}}$.
+Both $Z_i$ have full mean zero. The error mass for $X$ on $G$ is at
+most the sum of the two exterior agreement error masses. On $G^c$,
+$-(Z_0+Z_1)/2+1_{Z_0\ne Z_1}\le1$. Integrating gives
+$Q_h\le2-\delta-Q_b-Q_c$, which yields the displayed signed bound.
+This argument uses the high cutoff and does not require $E$ to lie
+in an affine hyperplane.
+
+In the maximal-line sampler all two-high lines have deficit at least
+$A$, and the distinguished line has deficit exactly $A$. If
+$A<M-1/2$, discard any mark failing the genuine-triangle test on
+the distinguished line. For any other failed line improve its
+deficit constraint from $A$ to $\max(A,M-1/2)$ in every old
+multiplier. The test is finite: for every lift $b',c'$ of the pair
+ask whether the word on $b',c',b'+c'$ is orthogonal to all physical
+syndrome generators. Its Walsh part vanishes because its formal
+indices sum to zero.
+
+One may also combine the line constraints directly. Give each
+nondistinguished two-high line nonnegative weight, so that the total
+weight at an outside high is at most the price $t$ and that at an
+outside low is at most one. Write $\alpha$ for the weight on failed
+lines, $\eta$ for the weight on the other lines and $\rho$ for the
+greatest weight at an inside point. The outside deficit is then at
+least $\alpha(M-1/2)+(\eta-\rho)A$, since the three inside
+deficits are nonnegative and sum to $A$. The replay
+\path{experiments/r27_maximal_matches.py} enumerates all such
+quarter-integral weights, together with the strengthened original
+rational multipliers, on each graphic type. The catalogue complement
+retains its original unconditional leader comparison.

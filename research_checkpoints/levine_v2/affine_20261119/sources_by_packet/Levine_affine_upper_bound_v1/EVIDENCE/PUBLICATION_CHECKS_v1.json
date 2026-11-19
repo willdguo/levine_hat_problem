@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-19",
+  "status": "self-audited",
+  "signed_upper": "1257/2000",
+  "unrestricted_probability_upper": "11257/32000",
+  "recursive_five_hat_probability": "7/20",
+  "nonmonochromatic_winning_block_pairs": 327,
+  "central_rectangles_by_comparison": {
+    "cut": 1,
+    "hinge": 3,
+    "joint": 198,
+    "line": 473,
+    "minimum": 627,
+    "native": 37,
+    "scalar": 97,
+    "typed": 3
+  },
+  "central_rectangles": 1439,
+  "consolidated_upper_coefficient_files_compared_to_original_replay_inputs": {
+    "r31_signed_middle_upper.json.gz": {
+      "distinct_rectangles": 1536,
+      "largest_recorded_upper": "44226744265021/70368744177664"
+    },
+    "r31_signed_upper_wing.json.gz": {
+      "distinct_rectangles": 590,
+      "largest_recorded_upper": "88453499478771/140737488355328"
+    }
+  },
+  "delivered_pdf_sha256": "502159ea0b6e3dc6f554d5028821f2bd0cb5e9b69eec6ae79910adb2a92db6ce",
+  "pdf_pages": 143,
+  "delivered_and_rebuilt_pdftotext_layout_sha256": "7c1a820a4027ccf13756d05d8399f3d594512c58ba36ea3a8d680463d1c9528d",
+  "central_certificate_sha256": "d43f6c8514a1d15930d43c772607189efb30f969f2391620e49a76ea036a1b3f"
+}

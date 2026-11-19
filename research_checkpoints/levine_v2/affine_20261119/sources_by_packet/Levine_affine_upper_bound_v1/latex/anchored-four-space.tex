@@ -1,0 +1,268 @@
+\section{Four generators and the signed hat choices}
+\label{sec:anchored-four-space}
+
+\begin{theorem}\label{thm:anchored-four-space}
+For every measurable strategy in the two-player hat game,
+\[
+                   V_2\le \frac{181}{512}=0.353515625 .
+\]
+\end{theorem}
+
+It suffices to consider finite stacks. Use the collision elimination
+in Section~\ref{sec:absolute-chart}, and let $A(x,y)$ and $B(x,y)$
+denote the two oriented half-differences of the selected hat signs.
+Explicitly, with $X_i=(-1)^{x_i}$ and $Y_j=(-1)^{y_j}$, these are
+\[
+ A=(X_{f(Y)}-X_{f(-Y)})/2,\qquad B=(Y_{g(X)}-Y_{g(-X)})/2.
+\]
+Write $r(y)$ and $\gamma(x)$ for the unordered physical edges
+underlying $A$ and $B$. Their crossing indicators are $|A|,|B|$.
+Both have mean $1/2$, since each edge is chosen from the other
+player's stack. Define
+\[
+ q_x=\E_y(-1)^{x\cdot r(y)+y\cdot\gamma(x)},\quad
+ n_x=\Prob_y(AB=-1),\quad
+ J=\E_x q_x,\quad N=\E_x n_x,\quad S=J-8N.
+\]
+The probability that both edges cross is $(1+J)/4$. Hence
+$\E AB=(1+J)/4-2N$. By averaging over the two independent
+stack negations, the selected signs have product of mean $\E AB$.
+Each selected sign is fair, so the win probability is
+$(1+\E AB)/4=(5+S)/16$.
+We prove $S\le21/32$.
+
+Fix $r$ and let $M$ be the largest coefficient of
+$\sigma_x(y)=(-1)^{x\cdot r(y)}$ at any physical edge, over all
+$x$ and all such edges. The actual labels satisfy $q_x\le M$.
+The physical row map cannot agree with a homogeneous linear map
+on more than $3/4$ of the cube, by the weight-two subspace count
+in Section~\ref{sec:two-sided-parity}. Consequently every affine
+hyperplane missing zero has mean assigned score at most $3/4$
+by Lemma~\ref{lem:dual-hyperplane}. This holds for any assignment
+of labels. Applying Lemma~\ref{lem:uniform-coefficient-cap} to
+pointwise optimal labels gives $M\le7/2-4J$, since optimization
+can only increase $J$. The scores $q_x,n_x$ below always refer
+to the actual strategy.
+
+\subsection{The finite calculation on fifteen positions}
+
+Write $P=\mathbb F_2^4\setminus\{0\}$ and let $D$ be the space
+of the sixteen length-fifteen words $(v\cdot c)_{v\in P}$.
+Given a linear restriction $T:\mathbb F_2^4\to A_0$, where $A_0$
+is the full first input space, assign an edge $e_v$ to every position.
+The graph cut word $(y\cdot e_v)_{v\in P}$ maps uniformly onto
+a subspace $K$ of $\mathbb F_2^{15}/D$. Subtracting the true word
+$(Tv\cdot r(y))_v\in D$ preserves this syndrome. Thus, conditional
+on any syndrome $s$, the error word lies in its coset $s+D$.
+In particular, for any real weights $c_v$,
+\begin{equation}\label{eq:rank-four-weight}
+ \sum_v c_v q_v\le
+ \frac1{|K|}\sum_{s\in K}\max_{w\in s+D}\sum_v c_v(-1)^{w_v},
+\end{equation}
+where $q_v$ here uses $e_v$ at $Tv$. No hypothesis of injectivity
+on $T$ is necessary.
+
+We state two consequences of the finite calculation, with its
+exhaustiveness and exact checks described below.
+\begin{enumerate}
+\item If $M\le37/50$, then
+\begin{equation}\label{eq:rank-four-flat-signed}
+ S\le\max(16/25,1/3+4M/9).
+\end{equation}
+Here the images of the four generators are sampled independently
+and uniformly, with replacement.
+Every nonzero position has uniform image, so the expected local
+mean of $q_v-8n_v$ is $S$.
+\item Designate a position $a\in P$ with coefficient $M$ at an
+assigned anchor edge $e$. At the other fourteen positions use the
+actual oriented choices. Group these positions into seven pairs
+$\{b,b+a\}$ with mean scores $Q$. Let $d=1-M/2$ and call a pair
+high if $Q>d$. Suppose that the high positions in the three-dimensional
+quotient form a sum-free set, and let $k$ be their number. The mean
+of $q_v-8n_v$ on the fourteen positions is at most $B_k$, where
+\[
+ B_0=1-M/2,\quad B_1=(6-2M)/7,\quad B_2=9/14,\quad
+ B_4=M/2+2/7.
+\]
+The values of $B_3$ are $37/56$, $133/200$, $84/125$ on the
+respective closed intervals
+\[
+ [93/128,3/4],\quad [3/4,4/5],\quad [4/5,7/8].
+\]
+Either applicable row of the certificate can be used at a shared
+endpoint. The bounds for $k=0,1$ follow directly from the pair
+caps $d$ and $M$.
+\end{enumerate}
+
+For completeness we give the finite certificate specification.
+For a syndrome $s$ let $m(s)$ be its least Hamming weight. A mean
+of $m(s)$ greater than $27/10$ on $K$ bounds the fifteen-position
+mean parity score by $16/25$. After omission of an anchor with
+score $M$ the bound is $(15\cdot16/25-M)/14$, which is below each
+of the stated bounds for $k\ge2$. Rank zero is impossible for
+physical labels: every nonempty vertex incidence word would be a
+nonzero word of $D$, of weight eight, while the total incidence
+count is thirty.
+
+To enumerate the other subspaces, choose the unique coset
+representative zero at the four basis positions $1,2,4,8$, using
+binary integer indices $1,\ldots,15$. Read its other eleven bits
+in increasing position order. Every nonzero subspace with mean
+$m\le27/10$ has a hyperplane with this property, since a uniform
+hyperplane contains zero and samples all nonzero vectors equally
+with probability less than one half. Start with the zero space and
+extend each retained representative by every nonzero coset. Reduce
+by linear permutations of the four generators. The resulting counts
+of subspace orbits at ranks one through six are $10,59,93,43,7,0$.
+For a physical realization, the nonempty incidence words of vertices
+belong to the preimage $D+K$ (using the indicated lifts), cover each
+position exactly twice, and have syndromes spanning $K$. Exhaustive
+search through these covers allows distinct vertices with identical
+incidence words.
+
+For \eqref{eq:rank-four-flat-signed}, apply
+\eqref{eq:rank-four-weight} with weights $1-z_v$, then add
+$M\sum_v z_v$ for nonnegative rational $z_v$. The stored multipliers
+give the linear bound $1/3+4M/9$ at both $M=69/100$ and $37/50$
+for 206 orbits. This covers the interval between the endpoints.
+For smaller $M$ use the first endpoint, giving $16/25$. Four other
+orbits have no physical cover. The remaining two require the signed
+calculation below. The enumeration and rational multipliers are
+replayed by \path{experiments/r24_flat_verify.py}.
+
+In the anchored calculation, a high pair must have edge sum $e$ by
+the pair identity in Section~\ref{sec:uniform-chart}. Equivalently
+its three positions with $a$ have zero sum on every cut word. This
+can be read directly from $K$, since a linear word has zero sum on
+the three positions. For every realizable syndrome orbit, designate
+the anchor and each possible sum-free subset of its matched pairs.
+Equivalent designations under the stabilizer of $K$ may be identified.
+For the ordinary parity calculation impose the following rational
+linear inequalities on the fifteen local coefficients:
+\[
+ q_i\le q_a,\qquad m_{\rm lo}\le q_a\le m_{\rm hi},\qquad
+ q_b+q_{b+a}+q_a
+ \begin{cases}
+ \ge2&\text{on designated high pairs},\\
+ \le2&\text{on all other pairs}.
+ \end{cases}
+\]
+Here $q_a=M$. Replacing the strict lower bound on high pairs by a
+weak one only enlarges the feasible set. Writing these constraints
+as $Lq\le u$, any nonnegative rational vector $z$ proves
+\[
+ c\cdot q\le z\cdot u+
+ \frac1{|K|}\sum_{s\in K}\max_{w\in s+D}
+                \sum_i (c-L^{\mathsf T}z)_i(-1)^{w_i}.
+\]
+Take $c\cdot q=\sum_{i\ne a}q_i$, subtracting $7q_a$ for the
+bound on $B_4$. The verifier treats 5,223 designations and parameter
+intervals. It uses the minimum-weight bound directly when sufficient.
+For the remaining 4,045 comparisons a linear solver supplied candidate
+multipliers. The verifier reads the stored rational multipliers and
+checks the displayed inequality exactly in each case. This replay
+requires only integer and rational arithmetic.
+See \path{experiments/r24_anchor_verify.py}.
+
+The two exceptional syndrome spaces have bases $(93)$ and $(1,92)$
+in the eleven-bit encoding above. They respectively have one and 37
+vertex covers up to vertex relabeling. On a fixed cut of a cover,
+the fourteen or fifteen true signed half-differences on the first
+side are restrictions of a vector
+$(\chi_c(v)-\chi_{c'}(v))_{v\in P}/2$. There are 241 distinct
+vectors including zero. On the second side the vector consists of
+the oriented half-differences of the cut signs at the assigned
+endpoints. For each cut one can maximize the signed score over all
+241 possibilities as an upper bound. All edge orientations are
+included: multiplication by a signed Walsh word preserves the
+possible responses, leaving $2^{10}$ orientations to check.
+The full fifteen-position means of $q_v-2n_v$ are bounded by
+$47/80$ and $37/60$, respectively. With any one position omitted,
+the fourteen-position means of $q_v-8n_v$ are bounded by $51/112$
+and $9/16$. Both omitted bounds suffice for $k\ge2$. The omitted
+anchor may have an arbitrary auxiliary label and orientation.
+The integer enumeration is \path{experiments/r24_signed_rank4.py}.
+This finishes the two finite estimates.
+
+\subsection{Distribution of the high pairs}
+
+Suppose $S>21/32$, so also $J>21/32$. The first finite estimate
+forces $M>93/128$, and the hyperplane coefficient cap gives $M<7/8$.
+Choose an anchor $a_0$ and an edge $e$ realizing $M$. The edge at
+this one distinguished formal position will be $e$. In the original
+score keep every assigned label, including at $a_0$. Use the pair
+notation of Section~\ref{sec:affine-pair-cost}, with
+$A_0=B\oplus\langle a_0\rangle$, $G=\{\sigma_{a_0}=\chi_e\}$,
+$\delta=(1-M)/2$, $d=1/2+\delta$, and $E=\{b: Q_b>d\}$.
+In particular $1/16<\delta<1/6$.
+
+We verify that $E$ is sum-free at this threshold. Zero is outside
+$E$ since $q_0=0$ and $Q_0\le M/2$. If $v,w,v+w\in E$, then
+on a coset of their four-element span any two high positions have
+combined excess over $d$ at most $1/2-4\delta$, by the derivative
+bound in Section~\ref{sec:two-sided-parity}. Thus $\delta\ge1/8$
+already precludes the triple. If $\delta<1/8$, a coset with at
+most one high position has mean at most $5/8+\delta/4<21/32$.
+With two or three it has mean at most
+$11/16-\delta/2<21/32$, since $\delta>1/16$. Four high positions
+are impossible by the four-term derivative bound
+$1/2-8\delta<0$ in Section~\ref{sec:strict-parity}. Averaging
+contradicts $J>21/32$. The pairing and derivative arguments use the
+auxiliary edge only in defining $G$ and matching.
+
+Let $w=\Prob_B(E)$. Sum-freeness gives $w\le1/2$, since a translate
+by any element of $E$ is disjoint from $E$. If $M\ge3/4$ then
+$w\le5/16$. Indeed the sum-free set theorem proved in
+Section~\ref{sec:strict-parity} places a set of greater density in
+an affine hyperplane missing zero. Its relative density there would
+exceed $5/8$, and Lemma~\ref{lem:decoded-kernel} would give
+$J\le3/4-M/8\le21/32$.
+
+Keep the formal anchor fixed at $a_0$ and choose the other three
+generator images independently uniformly in $B$. Each of the seven
+nonzero quotient positions has uniform image in $B$. Thus the
+expected mean signed score of the fourteen terms is $S$, by averaging
+the two actual lifts at every such position. This remains true if
+some images coincide. In that event only the distinguished formal
+anchor uses the auxiliary label. The preimage of $E$ on the seven
+positions remains sum-free. Its cardinality $k$ has the moments
+\[
+  \E k=7w,\qquad \E\binom{k}{2}=21w^2,\qquad
+  \E\binom{k}{3}=28w^3 .
+\]
+Two distinct nonzero positions are independent. Of the 35 triples,
+the seven lines contribute zero by sum-freeness; each of the other
+28 has three independent uniform images. Sum-freeness also gives
+$0\le k\le4$ in this space of eight points.
+
+For clarity, let $b_i(w)$ be the five polynomials
+\[
+ \left(1-7w+21w^2-28w^3,\ 
+       7w-42w^2+84w^3,\ 
+       21w^2-84w^3,\ 
+       28w^3,\ 0\right).
+\]
+Inverting these three moments with total probability one gives
+$\Prob(k=i)=b_i(w)+d_i t$, where
+$(d_0,\ldots,d_4)=(1,-4,6,-4,1)$ and $t=\Prob(k=4)$.
+The inequalities $b_i+d_it\ge0$ bound the one free parameter.
+For every $i$ with $d_i\sum_k d_k B_k\le0$, substitution yields
+\[
+ \E B_k\le \sum_j B_j b_j(w)
+           -\frac{b_i(w)}{d_i}\sum_j B_j d_j .
+\]
+For fixed $w$ and any admissible probability law, the expected
+bound is affine in $M$ on each indicated parameter interval. It
+therefore suffices to check their endpoints. On $0\le w\le1/2$
+in the first interval and $0\le w\le5/16$ in the other two,
+\path{experiments/r24_cap_moments.py} verifies these cubics by
+converting them to Bernstein coefficients on 32 equal closed
+subintervals. On each subinterval the largest Bernstein coefficient
+bounds its cubic above; take the smallest of the applicable bounds.
+All six endpoint upper bounds are at most $21/32$. Thus
+$S\le\E B_k\le21/32$, a contradiction.
+
+We conclude that the win probability is at most
+$(5+21/32)/16=181/512$. Finite-cylinder approximation as in
+Theorem~\ref{thm:uniform-chart} proves the same bound for all
+measurable infinite-stack strategies.

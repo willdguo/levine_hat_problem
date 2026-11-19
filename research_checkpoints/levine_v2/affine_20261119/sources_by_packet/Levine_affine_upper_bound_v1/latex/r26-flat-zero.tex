@@ -1,0 +1,79 @@
+\begin{lemma}\label{lem:r26-zero-high}
+When $179/250\le M\le37/50$, the mean signed score on the fourteen
+nonanchor lifts of a four-generator chart with zero high pairs is at
+most $157/250$.
+\end{lemma}
+\begin{proof}
+Use the catalogue at mean leader cutoff $14/5$ from
+Lemma~\ref{lem:r25-maximal-plane-entry}. The omitted total raw bound
+$47/5$ gives the assertion after subtracting $M$ and dividing by
+fourteen. The two signed exceptions have bound $9/16$. In an
+ordinary space and for each inequivalent anchor $a$, impose
+$q_i\le q_a$, the stated bounds on $q_a$, and
+$q_u+q_{u+a}+q_a\le2$ on each pair. The verifier
+\path{experiments/r26_flat_zero_verify.py} bounds the sum of the
+fourteen coefficients by $14(157/250)$ using the raw leader score
+when it suffices and otherwise using $1298$ exact nonnegative
+dual vectors. It excludes four additional spaces by the
+vertex-incidence cover test.
+\end{proof}
+
+In the smaller $27/10$ catalogue one can sharpen the omitted total
+raw score to $19/2$. Indeed the mean leader, if larger than $27/10$,
+is at least $11/4$. At ranks two through five the sum of all
+leaders is even: leader parity is a linear function on the binary
+syndrome space because the Walsh words have even weight. If this
+function is nonzero, half the leaders are odd. Rank one is direct.
+For each of the seven retained rank-five representatives, the least
+leader sum of a rank-six extension is, in some order,
+$176,176,176,176,186,186,188$. These integer comparisons are the
+ones in \path{experiments/r25_signed_five.py}. A hyperplane in any
+syndrome space has mean leader no larger than that of its space, by
+averaging over hyperplanes and using the zero leader at zero. This
+excludes intermediate means in every higher rank.
+
+To apply the zero-high cap to a uniformly sampled quotient Fano
+configuration, let $k$ denote its number of high points. Its zero
+probability is at least
+\[
+ p_0(w)=1-7w+21w^2-28w^3+7w^4/(1-w)
+\]
+by the first three factorial moments and the additive energy lower
+bound. Its expected total low deficit on $k=0$ is at least
+$7(d-157/250)_+p_0(w)$ within the indicated range of $M$.
+Distinguish a low point; conditional on its image the mean of $k$
+is $6w$ and the second factorial moment is at most $12w^2+3w$.
+Since $1_{k=0}\le (k-2)(k-3)/6$ for $k=0,\ldots,4$,
+its conditional zero probability is at most $1-3w+4w^2$.
+Multiply by the deficit of that point and sum over the seven
+positions to obtain
+\[
+ l\ge (d-157/250)_+p_0(w)/(1-3w+4w^2).
+\]
+For the maximal two-high line of Lemma~\ref{lem:r26-two-high-line},
+this lower bound $l_0$ gives both $h+l\ge h_0+l_0$ and
+$h+l\ge(wA+l_0)/2$. The same lemma's local comparisons apply with
+the sharper raw score $19/2$ and the additional rational
+multipliers in \path{experiments/r26_flat_line_tight.json.gz}.
+
+
+\begin{lemma}\label{lem:r26-sparse-634}
+If $E$ is sum-free and $w\le1/4$, or if $E$ is sum-free and lies
+in no affine hyperplane missing zero, then $S\le317/500$.
+\end{lemma}
+\begin{proof}
+Under the contrary assumption the maximal-plane entry bound gives
+$M>451/625$. Use the preceding comparisons on the uniform mesh of
+width $1/128$ in $w$, inserting the Clebsch breakpoints. The cubic
+$1-7w+21w^2-28w^3$ and $1-3w+4w^2$ decrease throughout the range;
+$w^4/(1-w)$ increases. These give outward constant bounds for
+$l_0$ on each mesh interval. Bound each affine function in the
+local deficit calculations outward in $(M,A)$ as in
+Lemma~\ref{lem:r26-two-high-line}, and intersect the resulting
+half-lines in $w$. For $A\ge1$, the global comparison
+$h+l\ge(wA+l_0)/2$ and $h+l\ge h_0+l_0$ suffice; $A\le30$
+follows from $y\ge-9$. If $w=0$, then $S\le d$ above $M=37/50$,
+and Lemma~\ref{lem:r26-zero-high} directly bounds $S$ below it.
+The exact replay in \path{experiments/r26_flat_near_verify.py}
+checks $14981$ local duals and $241$ parameter rectangles.
+\end{proof}

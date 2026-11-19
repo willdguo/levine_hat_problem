@@ -1,0 +1,170 @@
+\paragraph{A weighted choice of the two-high line.}
+Let $E\subset C$ be the declared high set, of density $w$ in the
+quotient group, where $C$ is an affine hyperplane missing zero.
+Write $D_x=M-s_x$ on $E$ and $L_x=d-s_x$ elsewhere, where
+$d=1-M/2$, $T=M-d$. Write $h=\mathbb E 1_E D$ and
+$l=\mathbb E 1_{E^c}L$, so $S=d+wT-h-l$.
+For $0\le\eta\le1/2$ put $k=1-\eta$. Among all $u,v\in E$,
+choose a pair minimizing
+\[
+ B=k(D_u+D_v)+L_{u+v}.
+\]
+Write $U=D_u+D_v$, $A=U+L_{u+v}$, and let $A_0$ be the independent
+minimum of the unweighted deficit over all such pairs. Repeated
+points are allowed in both minima. Then
+\[
+   k A\le B=A-\eta U\le A_0\le A .
+\]
+Every weighted two-high line has deficit at least $B$. Averaging this
+over independent uniform highs, and using the point-mass bound
+$1/|E|$ for their sum, gives $wB\le2kh+l$.
+Since $k\ge1/2$, under $S>t\ge5/8$ and $S>d$ we have
+\[
+ A\le 2(h+l)/w=2T+2(d-S)/w\le 2+M-4S < M-1/2.
+\]
+The last inequality uses $w\le1/2$. Thus the genuine-triangle test on
+the distinguished line applies with its actual $A$.
+Both low lifts cannot be genuine. Indeed, in any such genuine
+triangle, the physical high labels over each marked point are the two
+edges joining its third hat to the endpoints of the anchor edge. The
+sum of any high lift's two edge labels is the anchor edge. The two
+possible predicted low labels therefore differ by that edge. If the
+predictions at both low lifts were physical edge labels, they too
+would join a common third hat to the two anchor endpoints. In that
+case the three pair sums around the inner Fano quotient all equal the
+anchor edge and any one genuine lifted triangle forces all four
+lifted triangles above that quotient line to be genuine. The physical
+edge labels would then define a linear map on the inner
+three-dimensional binary space. All seven nonzero inputs would have
+weight two. Each used output bit is a nonzero character and contributes
+four ones, whereas the total weight is fourteen, a contradiction.
+This also shows the inner marked type is the same type $17$ used by
+the unweighted sampler.
+
+In a four-position translate of this line, write $j$ for the number
+of highs, $H'$ and $L'$ for the high and low deficit sums, and
+$P'_j,H'_j,L'_j$ for the corresponding probabilities and
+unconditional first moments at that count. Comparing each outside
+high with both inside highs gives
+\[
+ 2kH'+L'\ge 2B-kU\quad(j=1),\qquad
+ kH'+L'\ge 2B-kU,\quad H'\ge U\quad(j=2).
+\]
+The final inequality uses the common low point for the two inside
+and the two outside highs. In particular, all purely additive
+maximal-line comparisons on the common Fano and four-position
+deficits carry over by using $B$ and replacing high deficits by
+$kD_x$. The conditional comparison with factor
+$(2-4w)/(4w-1)$ follows from $P'_1\le2-4w$ and
+$H'_2\ge UP'_2\ge U(4w-1)$.
+
+Here is an alternative way to retain the earlier physical signed
+four-space comparisons. These comparisons bound a nonnegative
+linear form in the signed pair scores, via the actual raw chart,
+pointwise upper bounds by the raw pair scores and the signed
+hyperplane bounds. Keep the three distinguished scores fixed.
+Decrease each outside score by $(A-A_0)/2$, stopping at $-4$.
+A nondistinguished two-high line contains two outside positions,
+so it now has unweighted deficit at least $A$. If one of those
+positions reaches $-4$, the sum of its three signed scores is at
+most $-2$, below $2M+d-A$. All raw declarations, raw hinge prices
+and the inner phase are unchanged. Every upper comparison with
+nonnegative signed weights continues to hold. Thus a local
+unweighted certificate for $t'H'+L'+(\gamma-1)L'_{\rm ker}$
+may be used on the true scores after subtracting the fee
+\[
+ \frac{A-A_0}{2}\{4-j+jt'+2(\gamma-1)\}.
+\]
+The same argument applies when an absolute raw hinge or a fixed
+inner phase is also priced. All positions in this argument are
+formal positions, so repeated images cause no change in the proof.
+
+A second repair changes only outside highs. On each outside high
+$z$ decrease the score by
+\[
+ r_z=\min\{A-A_0,\,\eta(\max(D_u,D_v)-D_z)_+\}.
+\]
+A mixed two-high line containing $z$ and $u$ has unweighted deficit
+at least both $A_0$ and
+$B+\eta(D_u+D_z)=A-\eta(D_v-D_z)$, and likewise with $v$.
+The two-outside-high line already has deficit at least $A$.
+A positive repair keeps the score at least $M-U>1/2$. In the
+one-high case this repairs at cost at most
+$t'\min(A-A_0,\eta U)$. With two outside highs $z,z'$ put
+\[
+ x=|D_u-D_v|,\qquad y=|D_z-D_{z'}|.
+\]
+Writing $H'=D_z+D_{z'}\ge U$ gives
+\[
+ (\max(D_u,D_v)-D_z)_+
+ +(\max(D_u,D_v)-D_{z'})_+ \le \min\{\max(x,y),U\}.
+\]
+More explicitly, after replacing $H'$ by its lower bound $U$
+the first upper bound is $(x+y)/2+(x-y)_+/2\le\max(x,y)$.
+The second estimate on the sum follows directly: if both summands
+are positive their sum is at most $x\le U$, and otherwise the single
+summand is at most $\max(D_u,D_v)\le U$.
+For each outside low take the stronger of its two mixed-line
+comparisons. On adding these two bounds one obtains
+\[
+ kH'+L'-(2B-kU)\ge k\max(x,y).
+\]
+Indeed their two absolute-value terms add to
+$(|D_u-D_v+D_z-D_{z'}|+|D_u-D_v-D_z+D_{z'}|)/2=\max(x,y)$.
+Consequently the two-high fee may be taken as the minimum of
+$t'\eta U$, $2t'(A-A_0)$, and
+\[
+ \frac{t'\eta}{k}\{kH'+L'-(2B-kU)\}.
+\]
+When a separate lower bound on $A_0$ is known, the ordinary
+mixed-line comparisons give the further valid fee
+$t'\eta\{H'+L'-(2A_0-U)\}$. These fees can be applied to
+each count before the pointwise or averaged comparison is made.
+The implications use only nonnegative signed weights and the
+local inequalities of the original chart. No global strategy with
+the modified scores is needed.
+
+The rational implementation is
+\path{experiments/r31_weighted_line.py}. Its sample certificate
+uses $\eta=1/10$ and $t=1259/2000$ on the closed rectangle
+$7999/10000\le M\le4/5$, $8399/10000\le 2w\le21/25$.
+It covers the entire triangle $0\le U\le A$ allowed by the
+weighted deficit bound, with $121$ rational comparisons.
+
+\paragraph{Selectors throughout the full unit interval.}
+Let $p=2w>1/2$, $h_C=\mathbb E_C1_E D$ and
+$d_H=\mathbb E_H L$. For every difference $z\in H$, the set
+$E\cap(E+z)$ has relative density at least $2p-1$. Consequently
+its minimum pair deficit $U_z=\min(D_x+D_{x+z})$ is at most
+$2h_C/(2p-1)$. For any $0\le k\le1$ minimize $kU_z+L_z$ over
+$z$, and choose an inside pair realizing $U_z$ even at $k=0$.
+Comparison with a difference of minimum $L_z$ gives
+\[
+ B\le k\frac{2h_C}{2p-1}+d_H,\qquad
+ A=B+(1-k)U_z\le\frac{2h_C}{2p-1}+d_H
+ \le\frac{4(d+pT/2-S)}{2p-1}.
+\]
+The last inequality follows from
+$h_C+d_H\le2(d+pT/2-S)$. Thus the same physical marked type $17$
+applies to every $k\in[0,1]$ if
+\[
+                  (1-p)(1-M) < 4t-5/2,\qquad S>t.
+\]
+At equality in the first comparison the strict score hypothesis
+still gives $A<M-1/2$. At $k=0$ the distinguished low deficit
+$A-U$ is the global minimum on $H$. The mixed-line inequalities
+and the outside-high repair of cost $t'\min(2(A-A_0),\eta U)$
+continue to apply; $H'\ge U$ at $j=2$ follows from the specified
+choice at fixed difference when $k=0$.
+
+If $D_*=\min_{x\in E}D_x$, then every weighted minimum also forces
+\[
+      d_H+k h_C\ge p(B-kD_*),\qquad
+      2D_*\le\min_i U_i
+\]
+for any collection of selected lines. Indeed, fix a high $x$ with
+$D_x=D_*$. For every $y\in E$, the comparison
+$L_{x+y}+kD_y\ge B-kD_*$ holds. Its integral on $E$ is bounded by
+$d_H+k h_C$ because $y\mapsto x+y$ is injective into $H$ and all
+low deficits are nonnegative. Each selected high pair consists of
+two points of deficit at least $D_*$.

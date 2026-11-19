@@ -1,0 +1,56 @@
+\begin{lemma}\label{lem:r29-marked-line-phase}
+Use the maximizing line and exterior-density hypotheses of
+Lemma~\ref{lem:r29-fixed-difference}. In a line of type $17$,
+let $a$ be the anchor and $h$ the unique physical low lift
+predicted by the two high pairs. For the signed row responses $Z$ put
+\[
+            \xi=\Pr_y[Z_a(y)=-1,\ Z_h(y)=1].
+\]
+On a given outside translate let $j\in\{0,1,2\}$ be its exterior
+high count, and let $H,L$ be the sums of signed high and low
+deficits there. Given local comparisons
+\[
+              t_j H+L+s_j\xi\ge b_j,
+              \qquad s_0,s_1>0,\ s_2<0 ,
+\]
+one has, for $p$ the exterior density,
+\[
+       \sum_{j=0}^2{2p-j\over s_j}
+           (b_jP_j-t_jH_j-L_j)\le0 .
+\]
+Here $P_j$ is the probability of the count and $H_j,L_j$ are its
+unnormalized expected deficits.
+\end{lemma}
+\begin{proof}
+The fixed physical response $Z_v(y)=(-1)^{v\cdot r(y)+\gamma_v\cdot y}$
+depends on $y$ and the fixed lift $v$. The translate, and hence its
+high count, depends only on the independently sampled generator.
+Consequently the inner probability $\xi$ is the same on every
+translate. It lies between $0$ and $(1-M)/2$ by the mean of $Z_a$.
+All coefficients $(2p-j)/s_j$ are nonnegative because $1/2\le p\le1$.
+Multiply each comparison by the corresponding coefficient and
+average. The contribution from $\xi$ is $(2p-\mathbb Ej)\xi=0$,
+since both outside exterior positions are uniform on their coset.
+This also covers dependent sampled generators.
+\end{proof}
+
+The verifier \path{experiments/r29_flat_line_phase.py} resolves $h$
+in every priced physical flag by testing the identities
+$Z_xZ_y=Z_{x+y}$ over all syndrome rows and all Walsh shifts,
+with $x,y$ ranging over the two fixed high pairs. In type $17$ all
+genuine products predict the same low lift. The local calculation
+prices the indicator of $Z_a=-1,Z_h=1$ on each row and shift.
+It may also use the flag's half-price and full-price lower bounds
+$B_{1/2},B_1$, including the signed marks of
+\path{experiments/r29_maximum_line_hyperplanes.py}.
+For multipliers $\alpha,\beta\ge0$ it bounds the cost after
+subtracting $\alpha(H/2+L)+\beta(H+L)$ by the ordinary rational
+Walsh support, and then adds $\alpha B_{1/2}+\beta B_1$.
+Both residual high and low coefficients can have either sign;
+the signed variables retain their original two-sided bounds.
+The Walsh maximization includes the row indicator with coefficient
+$-s_j$. For every omitted flag use $0\le\xi\le(1-M)/2$ and
+$H,L\ge0$. At $j=0$ use $H=0$. In all other cases
+$tH+L\ge\max(2tB_{1/2},tB_1)$ for $0<t\le1/2$.
+All rectangle coefficients are rounded down, including the
+coefficients of the nonnegative global deficit variables.

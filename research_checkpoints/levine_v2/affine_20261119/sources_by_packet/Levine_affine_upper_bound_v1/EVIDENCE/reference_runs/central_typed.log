@@ -1,0 +1,17 @@
+Verified [7084, 7350, '1257/2000', 32, 64, 1] in 2295 rational leaves.
+Verified [7140, 7500, '1257/2000', 0, 40, 0] in 1095 rational leaves.
+Verified [7500, 8000, '1257/2000', 0, 40, 0] in 1188 rational leaves.
+Verified [8000, 9120, '1257/2000', 0, 40, 0] in 1944 rational leaves.
+Verified [7350, 7500, '63/100', 32, 48, 1] in 222 rational leaves.
+Verified [7350, 7500, '63/100', 48, 56, 1] in 802 rational leaves.
+Verified [7350, 7500, '63/100', 56, 63, 1] in 5082 rational leaves.
+Verified [7350, 7480, '63/100', 63, 64, 1] in 450 rational leaves.
+Verified [7480, 7490, '63/100', 63, 64, 1] in 651 rational leaves.
+Verified [7500, 8000, '63/100', 32, 45, 1] in 5655 rational leaves.
+Verified [8000, 8500, '63/100', 32, 38, 1] in 5511 rational leaves.
+Verified [8500, 9120, '63/100', 32, 35, 1] in 832 rational leaves.
+Verified dense price rectangle [7490, 7500, '63/100', 63, 64, 1] in 328 leaves.
+Verified dense price rectangle [7350, 7500, '1257/2000', 32, 52, 1] in 1562 leaves.
+Verified dense price rectangle [7350, 7500, '1257/2000', 52, 54, 1] in 1973 leaves.
+Verified dense price rectangle [7500, 7800, '63/100', 44, 47, 1] in 1431 leaves.
+Verified {'typed': 3, 'cut': 1} on shard 1 of 1

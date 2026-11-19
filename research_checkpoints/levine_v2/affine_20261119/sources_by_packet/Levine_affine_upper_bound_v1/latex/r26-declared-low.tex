@@ -1,0 +1,164 @@
+\begin{lemma}
+Suppose $77/100\le M\le22/25$ and $\mu_*\le u$ in the dense affine sampler.
+Write $k$ for the number of exterior high pairs, $L$ for the sum of the
+exterior low deficits, $H$ for the mean on the six off-anchor kernel
+positions and $C$ for the mean on the eight exterior positions. Put $a=5/8$.
+On every chart with $k=2$ or $3$, at least one of the following holds.
+\begin{enumerate}
+\item Its marked syndrome is one of the six in Lemma~\ref{lem:r26-six-overlap}.
+The inequality $H/2+(1/2-t)C+tu\le B$ holds at each of the three prices
+\[
+ (t,B)\in\{(0,1/2+M/6),\ (2/15,19/30),\ (1/6,2/3-M/24)\}.
+\]
+\item One has $(H+\min(C-L/4,u))/2\le a$.
+\item $k=2$ and $(H+C)/2\le121/192$.
+\item $k=3$, its kernel type is $3855$, and for all $1/4\le\lambda\le1/2$,
+\[
+ (H+C-\lambda L)/2\le3/4-M/8-\lambda/16.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The rational replay in \texttt{r26\_dense\_declare\_low.py} enumerates the
+physically realizable rank-four syndromes of the leader catalogue,
+then enumerates marked orbits of a distinguished anchor and a
+triangle-free set of $k$ matched pairs. It tests all kernel normals
+with the anchor in the kernel and the selected pairs in its complement.
+For $k=2$ this gives $2230$ charts, of which $14$ have one of the six
+marked syndromes and $12$ use a physical signed bound. For $k=3$ it
+gives $497$ charts, of which $6$ have one of the six marked syndromes,
+$6$ use a physical signed bound, and exactly one uses the fourth
+inequality. This last chart has syndrome $(3,9,17,2016)$, anchor $1$,
+kernel normal $8$, and exterior low pair $(8,9)$. At each of the six
+marked syndromes the three duals in the first alternative have
+zero multipliers on all exterior pair constraints. They give the same
+bounds for every exterior high classification.
+
+For the remaining ordinary charts the replay uses the exact support
+of every signed parity row of the zero coset and its translates, with
+nonnegative rational multipliers and a rational mixing parameter for
+the clipped exterior functional. Each support thus obtained is affine
+in $M$. The intervals on which these affine upper bounds are at most $a$
+cover the indicated range. For the fourth alternative both endpoint
+multipliers have mixing parameter zero. Interpolation proves its
+unclipped inequality. The two older signed orbits have off-anchor
+score sum at most $14\cdot9/16$, and the sum over all fifteen positions
+on every orbit outside the catalogue is at most $19/2$. Both give the
+second alternative since $M\ge77/100$.
+\end{proof}
+
+For the global comparison allow every numerical high classification
+in the event that the structural marked syndrome belongs to the six.
+The proof of Lemma~\ref{lem:r26-six-overlap} without the high tests
+gives structural probability $c\le3/4$. Let $\rho$ be the failure
+probability of the four-point test on the completed exterior representative
+map. Then also $c\le6/7-3\rho/4$. Indeed a cube with $F$ failed planes
+has at most $12-3F/4$ exceptional planes. For $F=0$ this follows from
+the rank-five overlap bound, and for $F\ge8$ it follows from $14-F$.
+Every nonaffine binary function on the cube fails at least seven planes,
+and each support of seven failures consists of the planes through one
+vertex $w$, as verified on the $256$ binary words. Thus in the case
+$F=7$ the completed vector map is affine away from $w$, by applying
+this description to each binary component. If all seven planes avoiding
+$w$ were exceptional, every representative away from $w$ would be matched
+with its anchor lift. On this punctured cube the two physical sum tests
+in the proof of Lemma~\ref{lem:r26-six-overlap} then depend only on
+the direction: the first derivative is the linear part of the affine
+map and the second additionally uses the fixed anchor label. Consequently,
+on each of the seven quotient direction lines exactly two of its three
+directions would be marked. Counting their incidences gives $14$,
+whereas every direction lies on three lines. Hence at most six planes
+are exceptional if $F=7$. Averaging the cube bound proves the claim.
+Let $\omega$ be a lower bound for the failed four-high mass. For fixed
+direction $h$ let $P_h(z)$ be the joint probability that $x,x+h$ are high
+and their vector derivative equals $z$, with $p_h=\sum_z P_h(z)\le p$.
+Given any fixed low base $b$, put $z_b=\phi_b+\phi_{b+h}$ and
+$e=\mathbb E_h[p_h-P_h(z_b)]$. Independence of the two opposite edges
+conditional on their direction gives
+\[
+ \omega\le\mathbb E_h\big[p_h^2-\sum_z P_h(z)^2\big]\le 2pe-e^2.
+\]
+Thus the conditional probability of failure with two specified other
+points high satisfies $e\ge p-\sqrt{p^2-\omega}$. Summing over the
+four possible bases and three pairs of other points gives
+\[
+ 3\Pr(k=3,\mathrm{fail})+2\Pr(k=2,\mathrm{fail})
+ \ge12(1-p)(p-\sqrt{p^2-\omega}).
+\]
+In particular the bound on $c$ may use
+$\rho\ge\omega+4(1-p)(p-\sqrt{p^2-\omega})$.
+
+Finally fix the two kernel generators $I$ and write $J=(H+\mu_s)/2$ and
+$j=(H+C)/2$. When $J>a$, the inequality $H+u>2a$ turns the second
+alternative into $j\le a+L/8$. On the structural event the common
+tilts give $j\le B+2t(j-J)$. Put
+$c_I=\Pr(\text{structural and }k\ge2\mid I)$. Averaging on the
+entire conditional sample and then
+applying concavity in $c_I$ yields
+\[
+ S\le a+\frac{(B-a)c}{1-2t+2tc}+\mathbb E[\mathrm{cost}].
+\]
+A chart with $k=0,1$ costs at most its positive raw excess over $a$.
+For $k=2$ one may use $L/8+1/192$, and for $k=3$ one may use either
+$\max(1/8,1-M)L$ or $L/8+(7/64-M/8)_+$. Both costs can also be capped
+by the known positive raw excess for the respective value of $k$.
+
+Over $893/1250\le M\le19/20$, set
+$a=\max(5/8,23/32-M/8)$.  The same four alternatives hold with
+this $a$, including the same single extra chart and its two endpoint
+prices.  The verifier \path{experiments/r26_lower_declare.py} tests
+the two linear pieces of $a$ separately against all $2727$ marked
+catalogue charts. The upper interval $22/25\le M\le19/20$ uses
+$169$ additional stored lists of multipliers. The remaining ordinary leader gives $(19/2+2-2M)/16
+=23/32-M/8$. The two older signed coefficients have smaller sum.
+The verifier's \texttt{--signed} option checks the physical signed
+marks over the entire new interval. In particular the potentially
+larger $121/192$ alternative at $k=2$ has kernel type in
+$\{3,4369,13107\}$.
+The same replay also verifies the raw cap $6303/10000$ on the
+ten signed kernel/exterior marks for $893/1250\le M\le179/250$.
+This permits the signed conditional support profiles to be used on
+the lower interval.
+
+For a fixed interval $m\le M\le n$ let
+$O=\max(5/8,23/32-m/8)$. The Jensen comparison applies with $O$
+in place of $a$ and $[B-O]_+$ in place of $B-a$. The two-high
+chart costs at most $[121/192-O]_++L/8$. The three-high chart can
+be charged $L/4$, since $3/4-M/8-1/32\le O$ for the sole extra
+chart. Alternatively its cost is $L/8+[3/4-m/8-1/64-O]_+$.
+
+The same alternatives can be used before averaging in the kernel
+score or kernel type. In bins with $H>2O-(1/2+m/4)$, each
+nonstructural chart admits
+$j-\lambda L/2\le b$ for $\lambda=1/4,1/2$.
+Here $b=O$ except that it may be raised to $121/192$ at $k=2$
+in the three indicated kernel types, and to
+$3/4-m/8-\lambda/16$ at $k=3$ for kernel type $3855$.
+For $0\le t<1/2$ this implies
+\[
+ H/2+(1/2-t)(C-\lambda L)+tu
+      \le (1-2t)b+t(H+u).
+\]
+When the allowed kernel types include a structural type, also take the
+maximum with its independent upper bound on $H/2+(1/2-t)C+tu$.
+This proves the local rows in detail level $12$, including the
+kernel and high-deficit coefficients $-1/6$ and $-(1/2-t)/4$.
+
+For two additional prices $\lambda=0,1/8$, detail level $15$
+retains the full two- and three-high supports on each kernel type,
+including bins below the clipping threshold. For each of the $2727$
+catalogue flags the integer replay
+\path{experiments/r27_declared_prices.py} combines the earlier
+multipliers with $5308$ rational prices. Each nonnegative multiplier
+vector prices only the original unsigned physical restrictions, so
+it may be evaluated again with either signed objective. For a tilt
+$z<1/2$, solve its checked upper bound for $C-\lambda L$ as an affine
+function of $M,H$; for $z=1/2$ the bound applies to $H$ alone.
+The signed cases additionally use the raw bounds just verified.
+On omitted flags $M+6H+8C\le19/2$ also bounds $C-\lambda L$.
+The replay recomputes every outward-rounded entry of the accompanying
+$144$ integer arrays before checking it against the stored table.
+Given the bin for $H$, bound $C-\lambda L+wH$ for
+$w\in\{1/2,3/4,1,3/2,2\}$. Solving for the deficits gives a row
+with coefficients $-w/3$ on $R$, $-(1/4+\lambda)$ on $L$, and
+$-1/4$ on $A$.

@@ -1,0 +1,64 @@
+\begin{lemma}\label{lem:r27-dense-sparse-transfer}
+Suppose $E$ lies in an affine hyperplane $C$ missing zero and let
+$p$ be its density in $C$. On every closed $(M,p)$ rectangle
+accepted by \path{experiments/r27_dense_sparse_transfer.py},
+\[
+                         S\le 101/160 .
+\]
+\end{lemma}
+\begin{proof}
+Put $w=p/2$. The two-high maximal-line estimates and its nine
+outside count and deficit variables from
+Lemma~\ref{lem:r26-joint-sparse} require only sum-freeness.
+Use them together with the unrestricted Fano count moments, the
+individual count score caps, the marked low deficit lower bound,
+and the first application of the rearrangement inequality
+in Lemma~\ref{lem:r26-sparse-convolution}, taking $U=V=E$.
+If $c=1_E*1_E$ then $c$ is supported on $C+C$, of measure $1/2$,
+and $\mathbb E c=w^2$. Thus its energy is at least $2w^4$.
+Each four-element cap in the Fano plane has the same probability
+$\mathbb E c^2$ of being high, giving $P_4\ge14 w^4$.
+
+The supplemental rectangles use Lemma~\ref{lem:r26-high-only}.
+Under the contrary assumption $S>101/160$ one has $J>5/8$,
+and all these coefficient intervals have $M\ge1/\sqrt2$.
+Since $\mu^*\le d+(M-d)/2$ and signed scores are bounded by
+their raw scores, the full-group integrated high deficit satisfies
+\[
+       h\ge (w-1/4)(M-d),\qquad S\le d+(M-d)/4=3/4-M/8.
+\]
+Use the first inequality as an additional high-deficit price
+in both the elementary and Fano comparisons. The second proves
+the entire $19/20\le M\le1$ region immediately.
+
+The test sets the five-circuit and Clebsch inputs to zero.
+In the marked zero-high comparison the polynomial
+$1-7w+21w^2-28w^3$ decreases on $[0,1/2]$, since its derivative
+is $-7(1-6w+12w^2)<0$. The marked denominator
+$1-3w+4w^2$ is positive and convex. Use its largest endpoint
+value on each interval. The Fano first three moment identities
+and the marked-point moment comparisons count independent formal
+pairs or triples, so their unrestricted forms persist on the
+whole interval $0\le w\le1/2$.
+Finally, on $m\le M\le n$, $a\le w\le b$, maximize
+$1-M/2+w(3M/2-1)$ at the two coefficient endpoints and $w=b$.
+For an elementary affine comparison at the left coefficient,
+the correction $(n-m)(3b-1)_+/2$ suffices on the same rectangle.
+
+The verifier enumerates both maximal-line deficit ranges $[0,1]$
+and $[1,30]$. Every box is closed and is either disposed of
+by the elementary maximal-line prices or by a stored nonnegative
+rational combination of the stated inequalities, with the
+nonnegative variable upper bounds of Lemma~\ref{lem:r26-joint-sparse}
+covering residual coefficients. Each exported slab query takes
+the union of the certified density intervals at every coefficient
+subinterval endpoint.
+\end{proof}
+
+The identical comparison at the stronger threshold $1261/2000$
+uses a separate collection of rational certificates in
+\path{experiments/r27_dense_sparse_halfstep.py}. Its accepted
+rectangles include the entire region
+$1783/2500\le M\le147/200$, $1/2\le p\le1$.
+The high-only premise applies since $1261/2000>5/8$ and the
+smallest coefficient in this region exceeds $1/\sqrt2$.

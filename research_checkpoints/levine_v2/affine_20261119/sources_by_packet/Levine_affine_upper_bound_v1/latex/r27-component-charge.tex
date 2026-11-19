@@ -1,0 +1,125 @@
+Fix the random kernel plane $I$ before drawing the exterior displacement.
+Index the four exterior pairs by their positions in the affine square.
+For $k=2,3,4$, let $c_k(I)$ be the probability that the four-space is
+one of the six structural orbits and its square contains exactly $k$
+numerical highs. Choose the two most frequent third hats among all
+exterior highs, measured on $C$. Let $h_k(I)$ count the same event
+with the additional requirement that its third hats include one outside
+both the seven inner edges and the two chosen hats.
+
+For any nonempty $D\subseteq\{2,3,4\}$ put
+$c=\sum_{k\in D}c_k(I)$ and $h=\sum_{k\in D}h_k(I)$.
+At each of the three structural tilts from the six-orbit comparison,
+the conditional score on these events loses at least
+\begin{equation}\label{eq:r27-physical-component-loss}
+ \frac{2^{-R}}{6}\,
+ \mathbb E\left[\left(
+       c-1+(c-h)\frac{\epsilon_1+\cdots+\epsilon_N}{N}
+           \right)_+\right]
+\end{equation}
+in addition to the original affine support, where the signs are
+independent and uniform. Here the expectation is of the positive part.
+One may use $(R,N)=(3,1)$ for type $9$, $(4,2)$ for types $15,2313$,
+and $(5,3)$ for types $13107,3855$. Taking coordinatewise maxima
+gives a common lower bound for a union of types.
+
+To prove the assertion, let $F$ be the event that every inner edge has
+equal endpoints. If their graph has $t$ connected components and cut
+rank $r$, this event has mass $2^{-r}$. On $F$ the component colors
+are independent fair signs. Every structural exterior pair is physically
+matched. The four third hats lie in one connected component of the
+inner graph or are all equal to one fresh hat. These statements hold
+on the complete structural square, including its numerical lows.
+The finite check in \path{experiments/r27_component_charge.py}
+enumerates all physical incidence covers to verify these properties.
+Consequently the full cut of all fifteen edges on $F$ is a Walsh word:
+all inner signs are positive and the eight exterior signs are equal.
+
+The three old affine bounds have nonnegative duals with zero multipliers
+for all four exterior declarations. For each such bound the replay
+exhibits a dual under which the all-positive Walsh word beats every
+other Walsh word by at least $16$ in the objective multiplied by $48$.
+Translating by a Walsh word permutes the response candidates. Thus on
+$F$ its original support has pointwise loss at least $1/3$ whenever
+the actual response parity disagrees even at the sampled exterior base.
+Dropping signed penalties preserves this lower bound on the loss.
+For fixed $y$ the actual response is a nonzero physical edge. Its
+character is positive on at most half of $C$, since a nonzero
+character constant on $C$ must be its negative constant character.
+If the prescribed sign has positive mass $a$ on the selected structural
+events, at least $(a-1/2)_+$ of the bases incur this loss.
+
+Normalize the component colors by the color of the anchor endpoint.
+The prescribed sign at the base is the normalized color of its
+third hat. Write $m$ for its integral over the selected bases, so
+$2a=c+m$. Conditional on $F$, average first over all fresh hats
+except the two distinguished ones. Their contribution to $m$ then has
+mean zero. By convexity it suffices to keep the mass $c-h$ on the
+inner components and the two distinguished hats. The anchor component
+has constant positive sign. Its weight can be moved to any independent
+fair sign to obtain a pointwise lower bound. With at most $n$ remaining
+signs, permutation averaging of the nonnegative weights shows that
+the positive-part expectation is minimized by giving each sign
+weight $(c-h)/n$. This also holds with zero weights or repeated hats.
+If all bases use the anchor component, a single fair sign gives a
+lower bound.
+
+A kernel that admits no fresh extension needs at most $\max(1,t-1)$
+signs. Otherwise it needs at most $t+1$, including the two global hats.
+The existence of a fresh extension is a property of the fixed inner
+physical graph. The graph enumeration verifies $r\le R$ and
+$n\le N+R-r$ in both cases. Increasing the number of equal weights
+decreases the expectation by permutation averaging. Conversely,
+adding one sign decreases this nonnegative expectation by at most
+a factor two: condition the new sign to be positive, which increases
+the normalized sum of signs. Thus the additional probability
+$2^{R-r}$ compensates for all excess signs. Multiplying the
+positive-mass loss by $2^{-r}/6$ proves
+\eqref{eq:r27-physical-component-loss}.
+
+The masses retained outside the two distinguished hats satisfy
+\[
+ \mathbb E_I(h_2+3h_3+6h_4)\le 6p^2/8,\qquad
+ \mathbb E_I(h_3+4h_4)\le 4p^3/27 .
+\]
+Indeed all highs in such a square have the same outside third hat.
+Any two and any three distinct formal positions have independent
+uniform images. For sorted color masses $x_i$ of sum $p$, the
+extreme points of their ordered simplex are uniform on the first
+$j$ coordinates. Hence $\sum_{i>2} x_i^a/p^a$ is at most
+$\max_{j\ge3}(j-2)/j^a$, which equals $1/8$ and $1/27$ for
+$a=2,3$ respectively.
+
+The same local variables allow simultaneous counts across $k$. For
+$0<\eta\le1$, keep every numerical high and add each other physically
+matched exterior position independently with probability $\eta$.
+The resulting marked density is at most $s=p+\eta(1-p)$ in the
+large-padding limit. To justify that limit for a finite original
+strategy, append independent ignored coordinates and color distinct
+padded pair indices independently. Their empirical added density
+concentrates about its expectation, and coincidences of distinct
+formal exterior points have probability tending to zero. All the
+structural and mark data of the original strategy are preserved.
+The induced-path bound gives
+\[
+ \mathbb E_I\sum_{k=2}^4\eta^{4-k}c_k(I)
+      \le \operatorname{PrBound}(s),
+\]
+where $\operatorname{PrBound}$ is the increasing bound of
+Lemma~\ref{lem:r27-structural-paths} and its lower-density continuation
+$3s(1/16+(s-1/2)^2)$. The auxiliary marked set contains the original numerical highs,
+so its density is at least $p\ge1/2$. The rooted comparison applied separately at numerical
+high and low bases bounds the same sum with respective factors $k/4$
+and $(4-k)/(4\eta)$ by
+$p\operatorname{RootBound}(s)$ and $(1-p)\operatorname{RootBound}(s)$.
+The function $\operatorname{RootBound}(s)$ is $3(1/16+(s-1/2)^2)$
+up to $s=3/4$, and $3(s-1/2)/2$ above it. The factor $1/\eta$ on
+low bases conditions on that base being added. The estimates at
+$\eta=0$ follow by continuity.
+
+The matrix construction retains the original signed declared-low
+costs on the complement of the six orbits and charges the full
+structural dual at its own tilt. Collecting the largest positive
+sign-sum levels in \eqref{eq:r27-physical-component-loss} yields
+linear support rows. All coefficients for the nonnegative local
+variables are rounded down and upper right-hand sides are rounded up.

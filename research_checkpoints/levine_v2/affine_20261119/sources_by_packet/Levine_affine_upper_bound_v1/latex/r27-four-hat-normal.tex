@@ -1,0 +1,73 @@
+\begin{lemma}\label{lem:r27-four-hat-normal}
+In the dense affine case let $n$ be the physical normal of the exterior
+coset, $E$ its high set of relative density $p$, and
+$a_C=\mathbb E_C1_E(M-s_x)$ its signed high deficit. Suppose $n$ has
+weight four and the four bits of the anchor $a$ on these coordinates are
+all equal. Then
+\[
+ pM-a_C\ \le\ \frac12-(1-p)\delta+\frac12
+ \begin{cases}
+  3(p-1/2)/4,&1/2\le p\le3/4,\\
+  \max\{3/16,(p-1/2)/2\},&3/4\le p\le1.
+ \end{cases}
+\]
+The same upper holds with the unsigned high deficit.
+\end{lemma}
+\begin{proof}
+Use full-space lifts and normalized measure on $C$. On a high pair
+the two output edges meet opposite endpoints of the anchor edge $e$
+and share the same third hat. Consequently translation of the full
+$Y$ input by $e$ reverses their character signs. Pair the two inputs
+$y,y+e$. For $y\notin G$, integration against all high $x$ gives
+zero, since the two lifts have opposite agreement signs. For
+$y,y+e\in G$ the orbit average, after integration over the high
+points in $C$, is supported where
+$x\cdot (r(y)+r(y+e))=1$. If $r(y)+r(y+e)\ne n$, this support
+has relative measure at most $1/2$ in $C$. On an orbit with one
+point outside $G$ the upper bound is $p/2$, and with two it is zero.
+Compared to a baseline of $1/2$, these orbits lose at least
+$(1-p)\delta$ in total, since $1-p\le1/2$.
+
+It remains to bound any excess over $1/2$ on an orbit with
+$r(y)+r(y+e)=n$. These two physical edges partition the four
+normal coordinates into pairs. On $C$, their signs depend only on
+which of the four normal hats is the unique minority hat; this
+is a uniform four-valued variable. Each root edge in this orbit
+selects a balanced sign pattern on the four classes.
+Translation of $x$ by $a$ preserves the minority class.
+When the endpoint hats of $e$ have different signs, this translation
+reverses the sign of the selected high label within each class,
+so the orbit's contribution is zero. When they have the same sign,
+the high label evaluates to the sign of its third hat relative to
+that endpoint. These signs $Z_i$ are independent fair signs under
+the normalized law of such $y$.
+
+Let $a_j$ be the high mass relative to minority class $j$, with
+$\sum a_j=4p$. An upper bound on the positive excess on the latter
+half of the $Y$ inputs is
+\[
+ \mathbb E_Z\left(\max_{\substack{t_j=\pm1\\\sum t_j=0}}
+       \frac14\sum_{j=1}^4 t_j a_j
+         \sum_i \lambda_{ji} Z_i-\frac12\right)_+ ,
+\]
+where $\lambda_{ji}$ is the conditional distribution of the high
+third label in class $j$, chosen arbitrarily if $a_j=0$.
+Convexity lets each class choose a single third label. With these
+four labels fixed the expression is convex in $(a_j)$ on the
+cube slice of coordinate sum $4p$, so take its three or four
+possible positive entries to be ones and one fractional entry
+as needed.
+
+For $1/2\le p\le3/4$ these masses are $(1,1,4p-2,0)$.
+Positive excess requires nonconstant signs among the first three.
+This has probability at most $3/4$, and the excess is at most $p-1/2$.
+For $3/4\le p\le1$ use $(1,1,1,4p-3)$. If the three unit masses
+have equal signs the excess vanishes. Otherwise it is $p-1/2$ when
+the fourth sign is the minority among the first three, and $1-p$
+when it is their majority. For three distinct unit-mass labels
+the fourth is either fresh or repeats one of them. The respective
+expectations are $3/16$ and $3/8-p/4$, the latter at most $3/16$.
+For two distinct unit-mass labels, the split has probability $1/2$.
+The largest of the two excesses is $p-1/2$ since $p\ge3/4$.
+With only one label the excess is zero. This proves the bounds.
+\end{proof}

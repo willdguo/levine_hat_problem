@@ -1,0 +1,216 @@
+\begin{lemma}\label{lem:r28-maximum-line}
+Suppose $7/10\le M\le3/4$ and $S>5/8$. Every quotient line maximizing
+its total signed score has exactly two high positions. In particular,
+if $A$ is the minimum signed deficit of a two-high line and $e$ is
+the minimum signed deficit of a high point, then
+\[
+ A\le 1+3M/2-3S,\qquad A-e\le 1+M/2-2S.
+\]
+\end{lemma}
+\begin{proof}
+Write $s_b$ for the actual signed score of the pair at $b\in B$.
+Take $b,c\in B$ to maximize $\pi=s_b+s_c+s_{b+c}$ over all ordered
+pairs, including repetitions. For every fixed $x$ the average of
+$s_x+s_y+s_{x+y}$ over uniform $y$ is $s_x+2S$, which is therefore
+at most $\pi$. Averaging over $x$ also gives $3S\le\pi$.
+
+Choose a uniform exterior generator. The four formal quotient positions
+off the chosen line have expected mean $S$, so some choice has mean
+$T>5/8$. Number the resulting fifteen nonzero formal positions using
+four binary generators. Let $a$ denote the anchor and $I$ the seven
+nonzero positions in the preimage of the chosen line. In the formal
+quotient by $a$ all seven line sums are at most $\pi$. The six lines
+other than the chosen one contain each outside point three times and
+each inside point twice. Hence $3(4T)+2\pi\le6\pi$, and
+$T\le(4T+\pi)/7$. This remains valid if formal positions have
+coincident images. The latter average is the mean signed score of the
+fourteen nonanchor lifts.
+
+Outside the $377$ rank-four syndrome types with mean leader cost at
+most $14/5$, the total unsigned score is at most $47/5$. Removing the
+anchor bounds the fourteen-score mean by $(47/5-7/10)/14<5/8$. The
+two exceptional signed types have fourteen-score mean at most $9/16$.
+Four previously excluded types have no incidence realization.
+
+For each of the remaining $371$ types enumerate $(a,I)$ up to its
+stabilizer in $\mathrm{GL}(4,2)$. This gives $15{,}228$ flags.
+The raw score vector $q$ is bounded by the sixteen Walsh translations
+of each uniformly distributed syndrome, as in
+\eqref{eq:rank-four-weight}. Impose $q_x\le q_a$ and
+$7/10\le q_a\le3/4$. For each of the seven pairs introduce its signed
+score $s_i\in[-4,1]$ and impose $2s_i\le q_x+q_{x+a}$. Impose the
+seven line comparisons with $\pi$. For six flags, the incidence words
+admit no physical two-cover. For all but five of the other flags, a
+nonnegative rational combination of these constraints bounds the sum
+of the four outside scores by $5/2$. On each of the five exceptions,
+impose in turn each possible pair of low positions in the chosen
+line. Each imposed low pair gives $q_x+q_{x+a}+q_a\le2$. In all
+fifteen comparisons the outside sum is again at most $5/2$.
+The exact replay is \path{experiments/r28_flat_maximum_line.py}.
+It prices the remaining raw coefficients with the grouped Walsh
+maximum and the remaining signed coefficients $v_i$ with
+$\sum_i\max(v_i,-4v_i)$. The assumed $T>5/8$ thus forces two high
+positions, and Lemma~\ref{lem:r28-crossed-planes} excludes three.
+
+Consequently $A=2M+d-\pi$ for every such maximizing line. Substituting
+$\pi\ge3S$ and $\pi\ge M-e+2S$ proves the two inequalities.
+\end{proof}
+
+\begin{corollary}\label{cor:r28-sparse-low}
+If $w\le5/16$ and $M\le357/500$, then $S\le5/8$.
+\end{corollary}
+\begin{proof}
+If $S>5/8$, Lemma~\ref{lem:r28-sparse-entry} forces $M>7/10$,
+and Lemma~\ref{lem:r28-maximum-line} gives
+$0\le A\le3M/2-7/8$. For $j=0,1,2$ use the full-price affine
+bounds on the outside deficit from Lemma~\ref{lem:r26-two-high-line}
+and its extended $47/5$ catalogue. Subtract each lower deficit plane
+from $jM+(4-j)(1-M/2)$, then divide by four. In each parameter
+rectangle this gives an upper mean $u_j$ by taking the best plane
+for each flag and then the worst flag. The masses on $j=0,1,2$ sum
+to one and have mean $4w\le5/4$. The four vertices of this polygon
+give the upper bound
+\[
+ S\le\max\{u_0,u_1,(3u_0+5u_2)/8,(3u_1+u_2)/4\}.
+\]
+The verifier \path{experiments/r28_flat_sparse_low.py} reconstructs
+all $29{,}650$ original rational supports and checks $S\le5/8$ over
+the whole two-parameter region by integer subdivision.
+\end{proof}
+
+\begin{corollary}\label{cor:r28-dense-low}
+If $M\le147/200$, and $E$ lies in an exterior affine hyperplane with
+relative density $p\ge1/2$, then $S\le63/100$.
+\end{corollary}
+\begin{proof}
+Under the contrary assumption the entry lemma gives $M>89/125$.
+Lemma~\ref{lem:r28-maximum-line} bounds $A$ by $1+3M/2-189/100$.
+Apply the elementary maximal-line comparisons of
+Lemma~\ref{lem:r27-dense-sparse-transfer} on this domain, keeping
+its high-only deficit comparison. Its hypothesis $2M^2\ge1$ holds
+throughout. The proof uses both full and half prices on the four
+outside deficits and their convex envelope at $4w=2p$. The
+source replay \path{experiments/r28_flat_dense_low.py} covers
+$89/125\le M\le147/200$ and $1/2\le p\le1$ and all admissible $A$
+by rational subdivision. Every surviving rectangle satisfies
+$S\le63/100$ by the elementary affine comparisons.
+\end{proof}
+
+\begin{lemma}\label{lem:r28-sparse-upper-wing}
+In the sparse alternative $w\le1/4$ or $E$ contained in no exterior
+affine hyperplane, $M\ge114/125$ implies $S\le1257/2000$.
+\end{lemma}
+\begin{proof}
+Here $w\le5/16$. If $S>1257/2000$, then $S>d$, so $w>0$.
+Choose a maximal two-high line as in Lemma~\ref{lem:r26-two-high-line}.
+Its deficit $A$ is strictly below $2(M-d)\le1$ by $wA\le2h+l$.
+Apply the sparse maximal-line and Fano comparisons from
+Lemma~\ref{lem:r26-sparse-convolution}. Whenever $A\le M-d$, the
+chosen line has signed sum at least $M+2d$ and also maximizes the
+total over lines with any high count. Consequently every high
+position has signed deficit at least
+$\max(0,A-1-M/2+2S)$, as in the first averaging argument of
+Lemma~\ref{lem:r28-maximum-line}. The source replay
+\path{experiments/r28_flat_sparse_high.py} covers all three
+parameters $114/125\le M\le1$, $0\le A\le1$ and
+$0\le w\le5/16$. In six rectangles it checks stored nonnegative
+rational multipliers, and in the others the elementary affine
+comparisons already prove the result.
+\end{proof}
+
+\begin{lemma}\label{lem:r28-unique-line}
+If $S>5/8$, a maximal two-high signed line exists and its seven
+nonzero lifts have marked syndrome type $17$. Exactly one of the
+two low lifts carries the physical edge predicted by the two high
+pairs.
+\end{lemma}
+\begin{proof}
+The high set is sum-free by Lemma~\ref{lem:r28-crossed-planes}, hence
+$w\le1/2$. By Lemma~\ref{lem:r28-sparse-entry}, $M>7/10$.
+If $M\le3/4$, Lemma~\ref{lem:r28-maximum-line} gives both existence
+and $A\le1+3M/2-3S<M-1/2$. If $M\ge3/4$, then $d\le5/8<S$, so
+$w>0$ and $d-S<0$. The inequality $wA\le2h+l\le2(h+l)$ gives
+\[
+ A\le 2(M-d)+2(d-S)/w\le2(M-d)+4(d-S)=2+M-4S<M-1/2.
+\]
+By the genuine-triangle comparison in
+Lemma~\ref{lem:r27-sparse-marked-line}, one of the four lifted
+triangles on the chosen line gives a true triangle of physical
+edges. Because the two high pairs are matched, this is equivalent
+to agreement of at least one of the two low lifts with its predicted
+edge. If both predictions were correct, each vertex-incidence word
+on the seven lifts would be linear, of weight zero or four. The
+fourteen edge endpoints cannot be covered by such words. Thus exactly
+one of the low lifts agrees. Of the four marked types classified in
+Lemma~\ref{lem:r27-sparse-marked-line} this is precisely type $17$.
+\end{proof}
+
+For this fixed line let $U$ be the combined signed deficit of its
+two highs. Apply the original local full and half prices for type
+$17$ together with its inequalities $2H_1+L_1\ge2A-U$,
+$H_2+L_2\ge2A-U$, $H_2\ge U$. If $A\le M-d$ or $M\le3/4$, the
+maximization over all lines also gives
+$U\ge2\max(0,A-1-M/2+2S)$. The accompanying mean high-deficit
+bound is $h\ge w\max(0,A-1-M/2+2S)$. On the exterior affine branch
+use Lemma~\ref{lem:r27-dense-sparse-transfer} with its high-only
+comparison; on the sparse branch use the unrestricted sparse Fano
+and convolution comparisons as above. Each stored dual at a leaf
+of the $M,A,w,U$ subdivision in
+\path{experiments/r28_flat_typed_line.py} is checked with rational
+arithmetic after recomputing the local profile of the unique type.
+
+\begin{theorem}\label{thm:r28-sparse}
+If $w\le1/4$ or $E$ is contained in no exterior affine hyperplane,
+then $S\le1257/2000$. If $M\le147/200$, the same bound holds for all
+strategies, regardless of the density or location of $E$.
+\end{theorem}
+\begin{proof}
+In the sparse alternative Corollary~\ref{cor:r28-sparse-low} gives
+$S\le5/8$ through $357/500$. The type-$17$ comparison just proved
+covers the three intervals $[357/500,3/4]$, $[3/4,4/5]$ and
+$[4/5,114/125]$ at target $1257/2000$, using $0\le w\le5/16$.
+Lemma~\ref{lem:r28-sparse-upper-wing} covers the rest. In the dense
+case the entry bound gives $M>1771/2500$ under the contrary
+assumption. The same type-$17$ comparison covers
+$1771/2500\le M\le147/200$ and $1/2\le p\le1$ at that target.
+Its full-density lower-coefficient calculation has $2{,}295$ leaves.
+\end{proof}
+
+The same certificate, at target $63/100$, covers the low dense
+range through $M=749/1000$ at every $p\in[1/2,1]$. On
+$147/200\le M\le3/4$ it covers $p\le63/64$. For the central
+coefficient intervals $[3/4,4/5]$, $[4/5,17/20]$ and
+$[17/20,114/125]$, the respective certified ranges are
+$1/2\le p\le45/64$, $1/2\le p\le38/64$ and $1/2\le p\le35/64$.
+
+Extra prices $t=3/8,1/4$ are available when $j=2$. For each of the
+$453$ ordinary type-$17$ flags at this count, take the same list of
+linear inequalities in $M,A,U$, replacing the objective by the two
+outside low scores plus $t$ times the two outside high scores.
+The nonnegative multipliers in
+\path{experiments/r28_flat_small_prices.json.gz} give lower bounds
+for $tH_2+L_2$ exactly as for the full and half prices. On types
+outside the catalogue the full deficit is at least
+$3M-A-17/10$, by subtracting the anchor and the six marked lifts
+from the total $47/5$ ceiling, and $tH_2+L_2\ge t(H_2+L_2)$.
+Take the minimum of the resulting bound over these possibilities.
+The source for the finite calculation is
+\path{experiments/r28_flat_small_prices.py}.
+
+At target $63/100$ the two extra prices cover the remaining
+$749/1000\le M\le3/4$, $63/64\le p\le1$. Consequently every
+strategy in the entire low-coefficient range $M\le3/4$ has
+$S\le63/100$, with the sparse cases covered more strongly by
+Theorem~\ref{thm:r28-sparse}. The same prices cover
+$147/200\le M\le3/4$, $1/2\le p\le54/64$ at $1257/2000$. The
+corresponding exact multipliers and geometric subdivisions are
+replayed by \path{experiments/r28_flat_dense_prices.py}.
+
+The sparse result admits the stronger threshold $313/500$ on all
+coefficient values. The low-coefficient bound through $357/500$
+is already $5/8$. On $[357/500,3/4]$, $[3/4,4/5]$,
+$[4/5,114/125]$ and $[114/125,1]$ use the same typed maximal-line
+and Fano comparison on $0\le w\le5/16$ at $313/500$.
+The complete witness archive and its exact replay are
+\path{experiments/r28_flat_sparse_six.json.gz} and
+\path{experiments/r28_flat_sparse_six.py}.

@@ -1,0 +1,228 @@
+\section{A uniform gap below the two-thirds parity bound}
+\label{sec:strict-parity}
+
+\begin{theorem}
+\label{thm:strict-parity}
+For the two edge-valued maps of Theorem~\ref{thm:two-sided-parity}, in
+all finite dimensions,
+\[
+ J\le \frac{5333}{8000}=\frac23-\frac1{24000}.
+\]
+For all measurable strategies in the two-player hat game,
+\(\V\le45333/128000=0.3541640625\).
+\end{theorem}
+
+\begin{proof}
+Set \(u=1/24000\), \(j=2/3-u\), and suppose \(J>j\).
+As before, maximize \(q_a=\widehat\sigma_a(\gamma(a))\) over edge
+labels for fixed \(r\), and set \(M=\max_a q_a\), \(D_0=M-J\).
+For a frequency distinct from \(\gamma(a)\), its coefficient plus
+\(q_a\) is at most one, by the mean absolute sum of two distinct
+characters. This applies in particular to the constant coefficient
+\(m_a=\E_y\sigma_a(y)\).
+
+\paragraph{A large coefficient is necessary.}
+For independent uniform \(a,b\) let \(t\) be the probability that
+\(\gamma(a)+\gamma(b)=\gamma(a+b)\). Write
+\(U_a(y)=\sigma_a(y)\chi_{\gamma(a)}(y)\).
+The mean over \(y\) of \(U_aU_b\) equals \(q_{a+b}\) on an additive
+triple and is at most \(1-q_{a+b}\) otherwise. Hence
+\[
+ J^2\le \E_y(\E_a U_a)^2\le 1-J+(2M-1)t .
+\]
+Put \(p_e=\Prob(\gamma(a)=e)\), \(K=\sum_e p_e^2\), and \(s=\max_e p_e\).
+An additive triple consists of the edges of a triangle. Each ordering
+of edges \(e,f,g\) of that triangle has probability at most
+\(\min(p_ep_f,p_ep_g,p_fp_g)\), since any two input positions in the
+triple are independent. This is at most \((p_ep_fp_g)^{2/3}\).
+Form the symmetric matrix \(B\) with entries \(p_{\{i,k\}}^{2/3}\)
+off the diagonal and zeros on it. Summing over triangles and using
+its real eigenvalues gives
+\[
+ t\le\operatorname{tr}B^3\le(\operatorname{tr}B^2)^{3/2}
+   =\bigl(2\sum_e p_e^{4/3}\bigr)^{3/2}\le\sqrt{8K}.
+\]
+The last bound follows by H\"older from \(\sum p_e=1\).
+
+On any set \(S\) of density \(p>0\) with a common
+label \(e\), let \(q_S\) be the mean coefficient. For two independent
+uniform points in \(S\),
+\[
+ \E_{a,b\mid S}m_{a+b}
+ =\E_y(\E_{a\mid S}\sigma_a(y))^2\ge q_S^2 .
+\]
+We used Cauchy--Schwarz against the common character \(\chi_e\).
+Since \(q_{a+b}\le1-m_{a+b}\) and the sum distribution has density
+at most \(1/p\) relative to uniform, we obtain
+\begin{equation}
+ D_0\ge p(M+q_S^2-1).
+ \label{eq:strict-cell}
+\end{equation}
+Write \(H(z)=z^2+z-1\). On a full cell,
+\(q_S^2\ge M^2-2M(M-q_S)\) and \(p(M-q_S)\le D_0\).
+Applying \eqref{eq:strict-cell} to a largest cell gives
+\(s H(M)\le(1+2M)D_0\).
+We also have \(K H(M)\le(1+2Ms)D_0\).
+Indeed, weight the conditional bound
+\(\E_{a,b\mid S}(M-q_{a+b})\ge M+q_S^2-1\) by \(p_e^2\)
+and sum over cells. The resulting left side is at most \(D_0\)
+by dropping the same-label indicator for independent uniform \(a,b\).
+On the right use \(\sum p_e^2(M-q_S)\le sD_0\).
+
+These inequalities force \(M>2/3+32u\).
+Otherwise \(M\le167/250\), \(D_0<33u\), and
+\(H(M)\ge H(j)>111/1000\). We would have
+\(t\ge H(J)/(2M-1)>33/100\), hence \(K>(33/100)^2/8\).
+For \(s\ge3/100\), the single-cell bound gives \(D_0>33u\).
+For \(s<3/100\), the bound using \(K\) gives the same contradiction.
+
+\paragraph{Locating the pairs in a hyperplane.}
+Use the maximum-coefficient anchor and pair notation from
+Section~\ref{sec:two-sided-parity}. Put
+\[
+ x=(M-2/3)/2,\quad \delta=1/6-x,\quad d=2/3-x,\quad
+ E=\{b:Q_b>d\}.
+\]
+The physical row constraint gives the hyperplane bound as before, so
+Lemma~\ref{lem:uniform-coefficient-cap} gives
+\[
+ 16u<x<1/12+2u,\qquad
+ \Prob_B(E)\ge (J-d)/(M-d)>(x-u)/(3x)>5/16 .
+\]
+All pairs in \(E\) are matched. We check that \(E\) is sum-free at
+this lower threshold. If \(v,w,v+w\in E\), let \(L\) be their
+four-element span. With the derivative law and constants
+\(D,c,\lambda,h\) of Section~\ref{sec:two-sided-parity},
+each \(k\in L\setminus\{0\}\) has \(cD(k)<-\lambda\).
+On a coset \(z+L\), orthogonality gives
+\(-\sum_{k\in L}D(z+k)\le4\Prob_\nu(L^\perp)
+=1+\sum_{k\ne0,\ k\in L}D(k)\). If all four points were high,
+their total excess over \(d\) would be less than
+\(c-7\lambda\le1/2-8\delta<0\), by \(h\le2\delta\).
+With two or three high points, their pairwise excess bound
+\(1/2-4\delta\) from Section~\ref{sec:two-sided-parity} gives
+a coset mean at most \(11/16-\delta/2<j\) (if the pair bound is
+negative this case is impossible). With at most one high point the
+mean is at most \(d+(M-d)/4=2/3-x/4<j\). This contradicts \(J>j\).
+
+We use the \(5/16\) binary sum-free set bound of Davydov and
+Tombak \cite{davydov-tombak}. Here is a short derivation sufficient
+for this application. If five elements of \(E\) sum to zero, they
+are distinct and any four are independent by sum-freeness and
+the five-term relation. Identify their span with the even subsets
+of a five-set, taking the five elements to its four-subsets.
+In any coset, no two points of \(E\) can differ by a four-subset.
+Translate one point to zero. All remaining points are two-subsets
+that intersect pairwise, of which there are at most four.
+Thus the density is at most \(5/16\), a contradiction.
+With no such relation, \(E+E\) is disjoint from its translate by
+any \(e\in E\), hence has size at most \(|B|/2\).
+For its stabilizer \(K_0\), Kneser's theorem \cite{kneser} gives
+\(2|E+K_0|-|K_0|\le |B|/2\).
+If the index \(N=[B:K_0]\) is at least four, it is divisible by four,
+and the integer \(|E+K_0|/|K_0|\) is at most \(N/4\).
+This contradicts the density of \(E\). The index is two, since the
+sumset is nonempty and proper. Then \(E+E=K_0\) and sum-freeness
+puts \(E\) in its opposite affine hyperplane \(C\).
+
+\paragraph{Rounding with a smaller set of prescribed labels.}
+Let \(\mu=\E_{b\mid C}Q_b\ge2J-d\),
+\(\ell=1-\delta-\mu<1/6+2u\), and \(\Delta=1/2-\delta=1/3+x\).
+The density of \(E\) in \(C\) exceeds \(5/8\).
+The four-point argument in Section~\ref{sec:two-sided-parity}
+still constructs the linear frequency map on the direction of \(C\).
+We detail its thresholds. We have \(2\mu>M+d\) since \(x>4u\).
+Thus averaging the pair errors over \(E\cap(E+v)\) gives error at most
+\(\ell\) for each direction \(v\). Uniqueness follows from
+\(2\ell<\Delta\). In a defective four-point coset the bounds for
+at most two, exactly three, and exactly four high points are
+\((M+d)/2,\ 5/8-\delta/4+\ell/2,\ 3/4-\delta/2\), respectively.
+All are less than \(\mu\), using \(\ell+\delta/2<1/4\), again by
+\(x>4u\). This proves multiplicativity on the direction space.
+
+Choose the extension at a point of \(E\) with score at least \(\mu\)
+as before. On the smaller set \(E'=\{b:Q_b>d+6u\}\), the prescribed
+character has error \(<(1/4-\delta)-3u\) on \(G\).
+The other two errors in the extension test total at most
+\(3\ell/2<1/4+3u\). Their sum is less than \(\Delta\). The resulting
+linear \(R\), with \(Ra_0=e\), therefore agrees with both edge
+labels on every pair indexed by \(E'\).
+Let \(p=\Prob_{b\mid C}(E')\). The bounds on the two parts of \(C\) give
+\[
+ p\ge p_*=\frac{2x-8u}{3x-6u}>\frac47 .
+\]
+Hence more than \(2/7\) of all positions are in these pairs.
+Exactly as in Section~\ref{sec:two-sided-parity}, the fraction with
+\(Ra,Ra+e\) both edges is \(2(k-2)/2^{\operatorname{rank}R}\).
+A fraction greater than \(1/4\) already forces a single clique
+of size \(k=3,4,5\) spanning the image.
+
+In particular the positions in these pairs have at most \(2(k-2)\le6\)
+different labels. A set of density greater than \(1/21\) has the
+same label, and each of its scores is at least \(2(d+6u)-M\).
+If \(x\le1/500\), this exceeds \(329/500\), and
+\eqref{eq:strict-cell} gives
+\[
+ D_0>\frac{j+(329/500)^2-1}{21}>2/500+u .
+\]
+But \(D_0<2x+u\). Thus \(x>1/500\).
+
+Put \(\alpha=\Prob[r(y)\ne R^{\mathsf T}y]\ge1/4\).
+Integrating the sign errors over \(E'\) as in the preceding section,
+now bounding \(Q\) off \(E'\) by \(d'=d+6u\), gives
+\[
+ \alpha\le\delta+
+ \frac{p(1-\delta-d')-(2x-8u)}{2p-1}.
+\]
+This linear-fractional expression has its maximum over \([p_*,1]\)
+at an endpoint. Substitution yields \(\alpha\le A(x)\), where
+\[
+ A(x)=\max\left\{1/3-x+2u,\quad
+ (1/6-x)\left(3+\frac{12u}{x-10u}\right)\right\}.
+\]
+Both branches are convex for \(x>10u\). For the second this follows by
+writing \((1/6-x)/(x-10u)=(1/6-10u)/(x-10u)-1\).
+
+\paragraph{Cut counts for the rounded image.}
+For \(k=5\), the cut bound in Section~\ref{sec:two-sided-parity}
+gives \(J\le5M/8+\alpha/2\).
+Let \(\xi=\Prob[r(y)\notin\operatorname{im}R^{\mathsf T}]\).
+For a row difference outside this image the fraction of all
+positions in the edge fibers cut by the difference is \(5/16\),
+since it cuts half of each fiber. For all other nonzero differences
+the fraction is at least \(1/4\). Keeping these two contributions
+in the cut bound gives \(J\le5M/8+\alpha/2-\xi/8\).
+On \(\ker R\) we have \(Ra=0\) and
+\(q_a\le2\Prob_y[\sigma_a(y)\ne1]\). The right side has kernel mean
+\(\xi\) by orthogonality, giving \(16J\le15M+\xi\).
+Combining the inequalities gives \(J\le(5M+\alpha)/6\).
+
+For \(k=3,4\) the same cut count as before gives
+\(J\le3M/4+\alpha/4\). The following bounds use only rational endpoint
+evaluations. Each expression is convex on the indicated interval and
+\(M=2/3+2x\).
+\[
+\begin{array}{cclc}
+ k & x\text{ interval} & \text{upper bound for }J & \text{ceiling}\\
+ 5 &[1/500,1/50] &(5M+A(x))/6 &83/125\\
+ 5 &[1/50,1/12+2u] &5M/8+A(x)/2 &83/125\\
+ 3,4 &[1/500,1/24] &3M/4+A(x)/4 &83/125
+\end{array}
+\]
+In the remaining range \(x\ge1/24\) we have
+\(\alpha\le b\delta\) for \(b=3+1/64\).
+Indeed the two branches of \(A(x)/\delta\) are
+\(1+(1/6+2u)/\delta\) and \(3+12u/(x-10u)\).
+Use \(\delta\ge1/12-2u\) in the first and \(x\ge1/24\) in the second.
+The chord bound of Section~\ref{sec:two-sided-parity} gives
+\[
+ J\le \alpha+\frac38\frac{\alpha(1-4\delta)}{\alpha-\delta}.
+\]
+Its maximum on \([1/4,b\delta]\) is at an endpoint. These values are
+\(5/8\) and \(b\delta+3b(1-4\delta)/(8(b-1))\).
+The latter increases with \(\delta\le1/8\) and is less than
+\(83/125\) there. In every case \(J\le83/125<j\), contradicting
+the premise. This proves the parity bound. The unrestricted game
+bound follows from \((5+J)/16\) and finite-cylinder approximation,
+as in Theorem~\ref{thm:two-sided-parity}.
+\end{proof}

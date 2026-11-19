@@ -1,0 +1,205 @@
+\section{Restrictions on a high-scoring choice of Walsh rows}
+\label{sec:dual-projections}
+
+Let $A$ be the chart space, let $r(y)\in A^*\setminus\{0\}$ be a
+choice of rows, and put $\sigma_a(y)=(-1)^{r(y)\cdot a}$ and
+$q_a=\widehat\sigma_a(\gamma(a))$. The score of the choice is
+$J=\E_a q_a$. A maximizing choice gives the positive nonzero chart
+objective. The dual criterion in Section~\ref{sec:absolute-chart}
+applies to arbitrary nonzero row choices. In its proof, repairing
+the assigned edges increases the score against the fixed rows, and
+the subsequent upper bound uses a maximum over all eligible rows.
+In particular, if $r(y)$ is within probability less than $1/4$ of
+any affine map, then $J\le87/128$. To verify the premise of that
+criterion, use the affine map to approximate each dual sign word.
+The average error over $a,y$ is half the probability of a row
+disagreement.
+
+\subsection{A test on affine hyperplanes}
+
+\begin{lemma}
+\label{lem:dual-hyperplane}
+If the mean of $q$ on an affine hyperplane missing the origin
+exceeds $3/4$, the row map agrees with a homogeneous linear map
+outside probability less than $1/4$.
+In particular, if $J>87/128$, the mean on every affine hyperplane
+is at most $3/4$ and $|\widehat q(s)|\le3/4-J$ for every nonzero
+$s\in A^*$.
+\end{lemma}
+
+\begin{proof}
+Suppose an affine hyperplane $D$ missing the origin has conditional score
+above $3/4$. Write $\epsilon$ for the conditional error of the
+chosen rows on $D$, so $\epsilon<1/8$.
+
+The restrictions of the homogeneous characters on $A$ to $D$
+are precisely the affine characters on $D$, and distinct
+characters remain distinct. Their pairwise distances are at
+least $1/2$. The mean error to the nearest one is at most
+$\epsilon$, so Lemma~\ref{lem:affine-rounding} produces a
+multiplicative family of nearest characters. They extend uniquely
+to homogeneous characters $\chi_{L^{\mathsf T}y}$ of $A$.
+For $\delta_D=\Prob_{a\mid D}[\gamma(a)\ne La]$ the average
+nearest error is $\delta_D/2$, and its value at each $y$ is
+at most $\delta_D$. In particular $\delta_D<1/4$.
+
+Wherever $r(y)\ne L^{\mathsf T}y$, the two characters on $D$
+are at distance at least $1/2$. The chosen error at that $y$
+is therefore at least $1/2$ minus the nearest error. Its excess
+above the nearest error is at least $1/2-2\delta_D$. Writing
+$\alpha$ for the probability of a row disagreement gives
+\[
+ \epsilon\ge \delta_D/2+(1/2-2\delta_D)\alpha.
+\]
+The right-hand side is increasing in $\alpha$ and equals $1/8$
+at $\alpha=1/4$. Thus $\alpha<1/4$.
+The dual criterion then gives $J\le87/128$.
+On a linear hyperplane the restriction of each row is homogeneous,
+so the signed all-row bound in Section~\ref{sec:absolute-chart}
+gives the same $3/4$ bound on its mean, allowing a zero restriction.
+Finally the two hyperplanes defined by $s$ have means
+$J+\widehat q(s)$ and $J-\widehat q(s)$.
+\end{proof}
+
+\subsection{One nonlinear coordinate in the row map}
+
+\begin{lemma}
+If for a nonzero $s\in A^*$ the row map has the form
+\[
+r(y)=b+L^{\mathsf T}y+h(y)s
+\]
+with a binary function $h$, then $J\le21/32$.
+If the form holds off an exceptional set of measure $\delta$,
+then $J\le21/32+\delta$.
+\end{lemma}
+
+\begin{proof}
+Let $H=\ker s$ and let $D$ be its opposite coset. On $H$ the dual
+sign words are affine characters with linear part $La$ and phase
+$b\cdot a$. If $b$ is nontrivial on $H$, the conditional score on
+$H$ is at most $3/8$. Indeed the favorable phase occupies a half
+and its linear image has weight-two density at most $3/4$.
+The conditional score on $D$ is then at most $1/2$. For this,
+let $c$ be the largest absolute coefficient of $(-1)^{h(y)}$.
+If $c\le1/2$ the claim holds pointwise. Otherwise this coefficient
+is unique and is positive after multiplication by $(-1)^{b\cdot a}$
+on just half of $D$. On the other half the score is at most $1-c$,
+by the two-coefficient inequality for Boolean words.
+
+We may therefore assume $b$ vanishes on $H$, and absorb its
+value on $D$ into $h$. Let $p$ be the weight-two density of
+$L(H)$, so the score on $H$ is at most $p\le3/4$.
+On $D$, if $(-1)^h$ has no positive coefficient above $1/2$,
+the total score is at most $5/8$. Otherwise let $c>1/2$ be its
+coefficient at frequency $t$. On the fraction $p_D$ of $D$
+where $La+t$ has weight two, the score is at most $c$.
+On the rest it is at most $1-c$. Hence the conditional score
+on $D$ is at most $1/2$ if $p_D\le1/2$, and at most $p_D$
+otherwise.
+
+If $J>5/8$, the linear map $L'a=La+(s\cdot a)t$ therefore
+has weight-two density $(p+p_D)/2\ge J>5/8$. Its image is the
+edge span of a triangle or four-clique by the count in
+Section~\ref{sec:positive-stability}. Repair every edge at a
+weight-two fiber of $L'$. Each repair increases or preserves
+the score for the fixed rows. On $H$ the matched coefficient
+equals one and on $D$ it equals the dominant positive $c$.
+
+The repaired chart has the complete clique head of mass $3/4$.
+The row map still equals $L'^{\mathsf T}y$ modulo $s$.
+On mixed head signs, replacing it by the reference row
+$L'^{\mathsf T}y$ can only increase the score. On an all-equal
+head it must use $s$, since the reference row is zero there
+and rows are nonzero. The head score of $s$ on that event
+is at most zero. The reference tail has unconditional mean
+zero, because $L'a$ on the tail is zero or has weight four.
+On the all-equal event, the expected change from the
+reference tail to the tail at $s$ is nonpositive.
+Indeed the factor $\chi_s(a)-1$ is nonpositive, and the
+conditional mean of an edge sign is one for internal head
+edges and zero for all others. Thus $J$ is at most
+$3/4$ times the mixed-head probability, which is at most
+$21/32$.
+
+For the approximate assertion, extend the represented row map
+over the exceptional $y$. Each coset of $\langle s\rangle$
+offers a nonzero choice even if it contains zero.
+For each changed $y$, the two rows differ as signs on half
+the chart arguments, so the change in mean score is at most
+$\delta$. Apply the exact assertion to the resulting map.
+\end{proof}
+
+The constant $21/32$ is attained. Use a rank-three chart for the
+six-edge four-clique head and put one fresh disjoint edge on both
+tail positions. Take the reference row on mixed head signs and a
+fixed one-versus-three cut row on monochromatic head signs. The
+tail's expected contribution vanishes, and the row map has one
+nonlinear coordinate as above.
+
+\subsection{Several jointly accurate linear coordinates}
+
+\begin{lemma}
+Let $A_0\le A$ and suppose the projection of $r(y)$ to $A_0^*$
+agrees with an affine map $b_0+L_0^{\mathsf T}y$ outside
+probability $\delta$. Suppose every affine translate of
+$L_0(A_0)$ has weight-two density at most $p$.
+For $p\le1/2$, one has $J\le1/2+\delta$.
+For $1/2<p\le3/4$, the condition $\delta<J-1/4-p/2$ implies
+$J\le87/128$.
+\end{lemma}
+
+\begin{proof}
+Let $G$ be the set of agreement and take a complement $B$ of
+$A_0$. For each $u\in B$ put
+$v_u=\max_t|\E_y[1_G(y)\sigma_u(y)(-1)^{t\cdot y}]|$.
+For distinct frequencies $t,t'$, the sum of the absolute values
+of the corresponding coefficients is at most one. Indeed
+$\E_y[1_G|(-1)^{t\cdot y}\pm(-1)^{t'\cdot y}|]\le1$.
+On the coset $u+A_0$ a fixed maximizing frequency for $v_u$
+can supply a weight-two label on at most a fraction $p$ of the
+positions.
+The other frequencies have absolute value at most $1-v_u$.
+If $p\le1/2$ the unnormalized contribution over $G$ is thus at
+most $1/2$, both when $v_u\ge1/2$ and when $v_u<1/2$.
+For $p>1/2$, the analogous bound is $1-p+(2p-1)v_u$.
+The exceptional words contribute at most $\delta$. In this
+second case the assumed inequality on $\delta$ implies
+\[
+ \E_u v_u\ge (J-\delta-1+p)/(2p-1)>3/4.
+\]
+
+The sign words $\sigma_u$ restricted to $G$ form a multiplicative
+family. Their average unnormalized distance to affine characters
+is $(1-\delta-\E v_u)/2<(1/2-\delta)/4$, while the minimum
+unnormalized distance between two distinct restricted affine
+characters is at least $1/2-\delta$. Apply the general form of
+Lemma~\ref{lem:affine-rounding}. The nearest characters on $G$
+are multiplicative and extend uniquely to affine characters on
+the whole $Y$ cube. On $G$ the probability of disagreement of
+the projected row on $B$ with that affine map, in full-cube
+units, is twice the unnormalized mean error. This follows
+because two distinct linear characters in $u$ disagree on
+half of $B$. Combining with the affine projection on $A_0$
+and including the exceptional words gives an affine approximation
+to $r(y)$ with error at most $1-\E v_u<1/4$. The dual criterion
+now applies.
+\end{proof}
+
+By the affine weight-two count, a score at least $17/25$ requires
+projection error at least $11/200$ in rank three, $47/400$ in
+rank four, and $9/50$ in rank at least five.
+The density bound $p=3/4$ also holds for the span of two
+incident edges. A four-point affine set of weight-two vectors
+must consist of the edges of a four-cycle since their sum is
+zero. Its direction space is spanned by two disjoint edges,
+whereas the incident pair spans three weight-two vectors.
+For example, at score at least $17/25$ the lemma rules out
+two incident edge labels whose corresponding dual sign words
+each have correlation greater than $189/200$ with that edge.
+The union bound makes the projection error less than
+$11/200=17/25-5/8$ in this case.
+
+The restrictions in this section hold without a bound on chart rank.
+They leave open the case where all affine hyperplanes have means
+below $3/4$ and the row map approximates no projection satisfying
+the last lemma.

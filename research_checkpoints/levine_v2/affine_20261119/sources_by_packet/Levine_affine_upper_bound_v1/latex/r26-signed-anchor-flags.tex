@@ -1,0 +1,120 @@
+Choose a physical anchor maximizing $q-\alpha n$, write $N$ for this
+maximum and $m$ for its unsigned coefficient. Put $d=1-m/2$ and
+$u=1/2+m/4$. On the other positions write $t_i=q_i-\alpha n_i$ for
+the numerical scores used to determine the high pairs, and
+$s_i=q_i-8n_i$ for the scores in the objective. A numerical high is
+matched because $t_i\le q_i$. Suppose the high pairs in the chart
+are confined to its four exterior pairs. Let $H_s,C_s$ denote the
+means of $s$ on the six off-anchor kernel and eight exterior
+positions respectively.
+\begin{lemma}
+For $707/1000\le m\le19/20$, all ordinary four-high flags, apart
+from the six structural flags of Lemma~\ref{lem:r26-six-overlap},
+satisfy
+\[
+             (H_s+\min(C_s,u))/2\le5/8 \qquad (\alpha=8).
+\]
+Here the two marked signed-orientation cases are treated separately.
+Throughout the full interval both have the unconditional cap
+$(H_s+C_s)/2\le23/32-m/8$. The six structural flags admit the following
+three bounds on $H_s/2+(1/2-z)C_s+zu$:
+\[
+ (z,B)=(0,1/2+N/6),\quad
+ (2/15,19/30-(m-N)/30),\quad
+ (1/6,2/3-m/24).
+\]
+The three structural inequalities do not require a numerical high or
+low classification on any exterior pair.
+\end{lemma}
+\begin{proof}
+Write the numerical restrictions in terms of $y=(m,t_{i\ne a})$.
+They consist of the fourteen inequalities $t_i\le N$, the fixed
+anchor value, and the selected high or low pair inequalities. An
+unmatched anchor triple always satisfies the stronger low inequality
+on the unsigned coefficients. Use this unsigned inequality whenever
+it has a nonzero price. For an objective involving actual signed means
+$H_s,C_s$ and numerical low deficits, let $w_0$ be the coefficient
+vector on signed scores, $w$ the total coefficient vector on unsigned
+scores after expansion, and $z$ a vector of nonnegative prices. Write
+$A_s$ for the restriction normals belonging to numerical scores
+and $A$ for all normals. At every nonanchor position the coefficient
+on the negative overlap after subtracting the restrictions is
+\[
+       -\alpha\,\bigl[w-A_s^{\mathsf T}z+(8/\alpha-1)w_0\bigr]_i.
+\]
+When the bracket is nonnegative, the ordinary Walsh support of
+$w-A^{\mathsf T}z$ bounds the remaining objective. On the anchor
+use its actual unsigned $m$. Restoring the fourteen price terms gains
+$(m-N)\sum_i z_i$ relative to using the looser maximum $m$.
+
+The finite replay \texttt{r26\_signed\_anchor\_four.py} tests all
+$902$ marked spaces, excluding $22$ impossible incidence covers,
+leaving two signed-orientation flags, $872$ ordinary flags and the
+six structural exceptions. It checks the required coordinate signs
+and covers the stated $m$ interval with rational affine supports.
+On each structural exception, the price of the fourteen pointwise
+caps, normalized to the original objective, sums to $1/6$ at zero tilt.
+The $2/15$ tilt follows by interpolation with the $1/6$ tilt.
+For the two orientation-sensitive flags
+\texttt{r26\_signed\_anchor\_orientation.py} retains the negative
+overlap term with its exact coefficient, which can have either sign.
+For each actual physical cut and each of the $1024$ orientation classes
+it maximizes over all $241$ signed differences of Walsh rows.
+\end{proof}
+
+For $\alpha=4$ the two- and three-high conclusions of the declared-low
+lemma continue to hold on $77/100\le m\le22/25$ with signed scores in
+$H_s,C_s$ and low deficits computed from the numerical $t$ scores.
+On the sole three-high exception the bound remains
+$(H_s+C_s-\lambda L_t)/2\le3/4-m/8-\lambda/16$ for
+$1/4\le\lambda\le1/2$. The four-high and structural estimates just
+stated also hold, using the modified maximum $N$ for the structural
+bounds. Indeed, decreasing $\alpha$ weakens the coordinate sign test.
+The mixed replay \texttt{r26\_half\_anchor\_declare.py} checks all
+$2727$ ordinary catalogue charts, using both endpoint prices on the
+unclipped exceptional flag. The direct signed flags use the same
+orientation verifier with \texttt{--half}.
+
+For the original physical-maximum chart ($\alpha=0$) the same $902$
+bounds are valid throughout this interval.  In the ordinary Walsh
+calculation the numerical restrictions involve only the unsigned
+coefficients, while all the coefficients on the negative overlap in
+the original objective are nonpositive.  The direct orientation
+check at $\alpha=0$ uses the same physical cuts and orientation
+classes, with no overlap contribution from any numerical restriction.
+
+The optional detail level $10$ of
+\path{experiments/r26_refined_dense.py} retains a separate mass $c$
+of the six structural flags in each kernel-type and kernel-score bin.
+Let $P_4$ be that bin's four-high mass. For each orbit, solve its
+stored inequalities for $C$ at fixed $M,H$. Include the bound
+$M+6H+8C\le D$ from its Walsh leader $D$, the bound $C\le M$,
+and the special signed bounds where applicable. A price $z=1/2$
+instead bounds $H$ alone and can exclude the orbit from an entire bin.
+For $0\le t<1/2$, this bounds
+\[
+ Z_t=H/2+(1/2-t)C+tu
+    =(1/2-t)\big(C+H/(1-2t)\big)+tu .
+\]
+First minimize the upper supports on each individual orbit. Then take
+maxima separately over the six structural flags and their complement,
+giving bounds $B_1$ and $B_0$ respectively. For a complementary
+orbit the clipped bound $O=\max(5/8,23/32-m/8)$ also implies
+$Z_t\le(1-2t)O+t(H+u)$ when the lower endpoint of the bin is at
+least $2O-(1/2+m/4)$; bins are open at this endpoint. For the six
+flags each of the three stated supports additionally applies using
+$Z_t=[(1/2-t)/(1/2-z)]Z_z+[1-(1/2-t)/(1/2-z)](H+u)/2$.
+Taking the signed expectation over the group gives the row
+\[
+ \big(u-t(M-u)-B_0\big)P_4-R_4/6-(1-2t)A_4/8
+                    +(B_0-B_1)c\le0.
+\]
+Here both deficits include the contributions of complementary orbits.
+Over coefficient intervals one uses the lower endpoint value of the
+affine load or its upper endpoint value, whichever is smaller.
+These rows, the separate structural probability constraints and
+the four-high Jensen comparison are implemented in
+\path{experiments/r26_wide_critical.py}. In the Jensen numerator use
+$[B_t-O]_+$, which also covers intervals where $B_t<O$.
+The two- and three-high declared-low rows in this mode use their
+original interval $[77/100,22/25]$.

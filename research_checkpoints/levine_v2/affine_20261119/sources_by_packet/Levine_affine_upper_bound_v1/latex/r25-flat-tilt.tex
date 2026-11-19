@@ -1,0 +1,69 @@
+\begin{lemma}\label{lem:r25-sparse-tilt}
+Let $7/10\le M\le23/25$. Suppose $E$ is sum-free and either
+$w\le1/4$ or $E$ is contained in no affine hyperplane missing zero.
+Then $S\le129/200$.
+\end{lemma}
+\begin{proof}
+Continue with the marked deficits of Lemma~\ref{lem:r25-marked-deficits}.
+On a single seven-pair chart put $h=\sum_b h_b$, $l=\sum_b l_b$.
+In addition to $h+l\ge kM+(7-k)d-7B_k$, use signed bounds
+\[
+                         h/2+l\ge a+bM .
+\]
+The following finite list covers all added comparisons. Entries
+outside their indicated $M$ ranges may be replaced by zero.
+\[
+\begin{array}{c|c|c}
+ k&M\text{ range}&a+bM\\\hline
+ 0 &[7/10,91/125]&7(1-159/250)-7M/2\\
+ 1 &[7/10,18/25]&3/5-3M/4\\
+ 1 &[18/25,39/50]&7/9-M\\
+ 2 &[7/10,153/200]&9/100\\
+ 2 &[153/200,23/25]&(1-M)/4\\
+ 3 &[7/10,9/10]&9/80\\
+ 3 &[9/10,23/25]&9(1-M)/8\\
+ 4 &[7/10,217/300]&3M/2-9/10\\
+ 4 &[217/300,163/200]&37/200\\
+ 4 &[163/200,23/25]&1-M
+\end{array}
+\]
+For an ordinary physical syndrome, give each of the fourteen actual
+positions coefficient $1/2$ on a high pair and $1$ on a low pair.
+Give the auxiliary anchor coefficient $2b+7-2k$. It suffices to bound
+this linear objective in the unsigned scores by $2(7-k-a)$, since
+subtracting the negative-orientation penalties only increases $h,l$.
+The usual syndrome-coset maxima and the anchored local inequalities
+give exactly these bounds. For a raw leader $v$ for which the direct
+bound suffices, use $h+l\ge kM+(7-k)d-(v-M)/2$ and $h,l\ge0$.
+An omitted signed exceptional syndrome has off-anchor total at most
+$14(9/16)$, and therefore admits the same comparison using $v=48/5$.
+The zero-high flags have arbitrary anchor, up to the stabilizer of the
+syndrome; the other flags have the previously enumerated high positions.
+\path{experiments/r25_flat_tilt_verify.py} checks all $6741$ comparisons
+with $6159$ rational duals.
+
+The unweighted certificates for $B_k$ also cover $7/10\le M\le177/250$. The singleton cap is
+$159/250$ for $M<71/100$. For $M>91/100$, the elementary
+$d+(k/7)(M-d)$ suffices. The extended unweighted local check is
+\path{experiments/r25_flat_sparse_refined.py}.
+In the probability constraints of Lemma~\ref{lem:r25-marked-deficits}
+add, for each applicable table entry,
+$H_k/2+L_k\ge(a+bM)P_k$. When $w>19/64$ the five-circuit estimate adds
+$H\ge 7(16w-4)(7M-5)_+/32$. To see this estimate, choose a uniform
+zero-sum quintuple from the five fibres of the five-cap containing
+$E$, independently choosing the first four and determining the last.
+By the union bound the quintuple lies in $E$ with probability at least
+$16w-4$. The projected singleton labels of this matched quintuple have
+nonzero total, so their errors on $G$ have total mass at least
+$1/2-\delta$. The five pair scores then sum to at most $4-3\delta$,
+giving total high deficit at least $(7M-5)/2$. The uniform marginals
+on the five fibres and the definition of $H$ give the asserted factor.
+
+Subdivide at every breakpoint of either table, and then further to
+interval length at most $1/500$. On each $M$ interval use the smaller
+endpoint value of each affine deficit lower bound. The bisection and
+nonnegative rational dual verification are otherwise the same as in the
+previous lemma. On $115$ intervals of $M$, all $504$ two-parameter
+certificates replay in \path{experiments/r25_flat_tilt_moments.py},
+giving the stated signed upper bound.
+\end{proof}

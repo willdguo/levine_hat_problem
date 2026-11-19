@@ -1,0 +1,116 @@
+\begin{lemma}\label{lem:r27-high-ceiling}
+Fix any nonzero anchor direction and any physical edge having coefficient
+$m\ge1/\sqrt2$ at that direction. Let $C$ be any affine hyperplane
+of its pair-index space missing zero, let $H=C+C$, and write
+$d=1-m/2$, $u=1/2+m/4$, $T=m-d$. Let $p$ be the relative
+density in $C$ of the points where $Q>d$. Take
+\[
+ 0\le\varepsilon\le
+ \min\{T/2,\;1/4-m/8,\;m^2-1/2\},\qquad N=m-\varepsilon.
+\]
+For raw scores, put $Q'=\min(Q,N)$ on the exterior and
+$Z=\mathbb E_C(Q-N)_+$. Then
+\[
+ \mathbb E_C\max(Q',d)\le u-(1-p)\varepsilon
+ \qquad\hbox{or}\qquad J-Z/2\le5/8 .
+\]
+The same alternative holds with $s'=\min(s,N)$, the signed objective
+$S$, and $Z_s=\mathbb E_C(s-N)_+$, if the first expression is
+$(1-p)d+\mathbb E_C 1_Es'$. Here $E=\{Q>d\}$ and $p=\Pr_C(E)$ in both conclusions.
+\end{lemma}
+\begin{proof}
+Write $\delta=(1-m)/2$, $g=1-\delta$ and $\Delta=m/2$.
+Let $\mu'=\mathbb E_C Q'$ and $\mu'_* = \mathbb E_C\max(Q',d)$.
+For $p\le1/2$ the first alternative follows from
+$d+p(T-\varepsilon)-u+(1-p)\varepsilon=(p-1/2)(T-2\varepsilon)\le0$.
+Assume $p>1/2$ and both raw alternatives fail. Apply
+Lemma~\ref{lem:r26-arbitrary-anchor} at the same anchor with ceiling $m$.
+Its numerical condition holds for $m\ge1/\sqrt2$, and the loss at
+ceiling $m$ is at most $Z$. It therefore gives $\mu'_*\le u$. The high set is
+unchanged by clipping. The inflated error on a high point is
+$(g-Q')/2\ge(\delta+\varepsilon)/2$ and dominates its actual error.
+Every kernel direction has a character of error at most
+\[
+ e=\delta+\varepsilon+
+       \frac{p(T-\varepsilon)-(\mu'_* -d)}{2p-1}<m/4 .
+\]
+Indeed the overlap of two translates of the high set has density at
+least $2p-1$ and the excess errors $N-Q'$ there are nonnegative.
+The character is unique since $2e<\Delta$.
+
+If the decoded differences fail linearity on a plane, consider
+each of its four-point cosets in $C$. Its clipped mean, replacing
+lows by $d$, is at most $u-(4-k)\varepsilon/4$ for $k$ highs.
+For $k\le2$ this follows from $Q'\le m-\varepsilon$ and
+$\varepsilon\le T/2$. For $k=3$ the defective-pair argument of
+Section~\ref{sec:two-sided-parity} costs $\Delta-e$ on two points and
+$(\delta+\varepsilon)/2$ on the third. Its mean is at most
+$5/8-\delta/4+e/2-\varepsilon/4\le u-\varepsilon/4$.
+For $k=4$ the defective-pair or four-word parity argument costs
+at least $\Delta$, giving mean at most $u$. Averaging the resulting
+four bounds contradicts $\mu'_*>u-(1-p)\varepsilon$. Hence the
+decoded map is linear and its projection off the anchor has rank
+at most two as in Lemma~\ref{lem:decoded-kernel}.
+
+Write $D_H=\mathbb E_H(d-Q)$. In rank at most one the kernel chord
+gives $D_H\ge\min(\delta,1/4-e)$. In the first case
+$2J-Z\le3/4+1/2$. In the second case $2J-Z\le u+d-1/4+e\le5/4$.
+
+In rank two extend the map at a high of maximal clipped score $s_0$.
+Let $b$ denote the exterior mass of agreeing highs. Another high
+in a different offset class has $Q'\le1+2e-s_0$. If $b\le1/2$,
+the argument of Lemma~\ref{lem:r26-arbitrary-anchor} bounds the
+high integral by $(1-p)N+(p-1/2)(1+2e)$. Adding $(1-p)d$
+gives at most $u-(1-p)\varepsilon$, since $1+2e\le m+d$.
+If $b>1/2$ and a disagreeing high exists, its covariance estimate gives
+\[
+ \mu'_*\le\tfrac12+e\sqrt p-(1-p)\delta/2
+ \le u-(1-p)\varepsilon .
+\]
+Indeed $(m/4)/(1+\sqrt p)+\delta/2\ge m/8+\delta/2=1/4-m/8$.
+
+Thus all highs agree. Use $h_i,t_i,\xi$ from
+Lemma~\ref{lem:r26-high-only}, taking $t_i$ to be the
+mean clipped excess on the highs in eligible coset $i$. There
+are three eligible cosets and $p\le3/4$.
+Set $T'=T-\varepsilon$ and $x=\delta+\varepsilon$. We have
+$0<t_i\le T'$ and
+\[
+       \sum_i h_it_i=4(\mu'_*-d)>2T'+(4p-2)\varepsilon\ge2T'.
+\]
+The four-sign comparison and the greedy bound of that lemma apply
+with $T'$. Writing $F=\sum_i\min(1,(1-h_i)/h_i)$, they give
+\[
+ 4(u-\mu')\ge(2-F)\xi+\sum_i(1-h_i)t_i,\qquad
+ 0\le F\le2,\qquad \sum_i(1-h_i)t_i\ge (F-1)T'.
+\]
+In particular the left side is at least $\min(\xi,T')$.
+The character count on the highs in the last part of the same lemma
+gives the estimate
+$\xi<2\delta-(p-1/2)+4(1-p)\varepsilon\le2x$.
+
+The kernel chord gives $4D_H\ge2\delta-\kappa\xi$ with
+$0\le\kappa\le\delta/(1/2-\delta)<1/2$ because $2e<m/2$.
+It remains to show $4(u-\mu')\ge\kappa\xi$. This is immediate
+when $T'\ge2x$, $\xi=0$ or $F\le1$. Otherwise put $z=F-1>0$
+and $r=\max_i h_i$. With $s=\sum h_i$, the same secant comparison
+gives $s-2\le((2-z)r-1)/2$, so $r\ge1/(2-z)>1/2$.
+At this largest slot the fixed-coset estimate is
+$t_i\le T'+x-\xi(2r-1)/r$, since $T'+x=g-d$.
+The lower bound $rt_i\ge2T'-(s-r)T'$ now gives
+\[
+ \xi\le\frac{(2x+T'(2-z))r-T'}{2(2r-1)}
+     \le x/z .
+\]
+The fraction decreases in $r$ because $T'z\le2x$. Consequently
+$4(u-\mu')\ge\xi(1-z+(T'/x)z^2)$ when $x>0$.
+Our assumption $\varepsilon\le m^2-1/2$ is equivalent to
+$T'(1/2-\delta)\ge\delta x$, so $T'/x\ge\kappa$.
+For $0\le z\le1$, $1-z+\kappa z^2\ge\kappa$ as
+$\kappa\le1/2$. If $x=0$ the bound on $\xi$ already excludes
+this case. Combining the kernel and exterior bounds yields
+$2J-Z=\mu'+d-D_H\le u+d-\delta/2=5/4$, the required contradiction.
+
+Finally $s'\le Q'$ and the kernel signed score is bounded by its
+raw value. Thus $S-Z_s/2\le J-Z/2$, and the signed assertion follows.
+\end{proof}

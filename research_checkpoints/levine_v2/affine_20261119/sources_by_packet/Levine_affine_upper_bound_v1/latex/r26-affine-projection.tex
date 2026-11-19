@@ -1,0 +1,106 @@
+\begin{lemma}\label{lem:r26-affine-projection}
+Suppose $M>2/3$ and $J>5/8$. For every affine hyperplane $C$
+of the pair-index space $B$ missing zero,
+\[
+                 \mu=\mathbb E_C Q\le u=\tfrac12+M/4 .
+\]
+\end{lemma}
+\begin{proof}
+Suppose $\mu>u$. Set $H=C+C$, $\delta=(1-M)/2$, $g=1-\delta$,
+$d=1/2+\delta$, and $e=g-\mu<M/4$. Since $(M+d)/2=u$,
+the high pairs in $C$ have relative density $p>1/2$.
+In the four-point rounding argument of Section~\ref{sec:two-sided-parity},
+the approximating pair for each $v\in H$ lies in $E\cap(E+v)\cap C$.
+The subsequent linearity test uses four-point cosets contained in $C$.
+Thus $\mu>u$ gives the linear map $K$ on $H$ for this choice of $C$,
+as in Lemma~\ref{lem:decoded-kernel}. In particular the pointwise
+bound there gives $d-Q_v\ge\min(\delta+A_v,1/2-2e)\ge0$ on $H$,
+so every high pair lies in $C$.
+Its error on $G$, measured in full-cube probability, is at most $e$
+at every $v\in H$. The projection $L$ of $K$ off the anchor endpoints
+has rank at most two. Rank at most one gives $J\le5/8$ by
+Lemma~\ref{lem:rounded-dense-pairs}. We exclude rank two.
+
+Choose $b_0\in C$ with the largest $Q_{b_0}=s$ and extend $K$ to
+$R$ as in Lemma~\ref{lem:r25-rounded-kernel}, sending the anchor
+$a_0$ to its physical edge and $b_0$ to its assigned edge. This map
+has rank four. Write $b$ for the relative mass on $C$ of high points
+whose assigned frequencies agree with $R$ at both lifts. Every high
+pair is matched at the anchor, so agreement at one lift suffices.
+Every other high pair has score at most $1+2e-s$ by the comparison
+of two distinct character offsets in Lemma~\ref{lem:r25-rounded-kernel}.
+We have $b>1/2$. Indeed this holds if all highs agree. Otherwise,
+write $D=1+2e$. If $s\le D/2$, the integral over highs is at most
+$ps\le(1-p)M+(p-1/2)D$. If $s>D/2$ and $b\le1/2$, it is at most
+$p(D-s)+b(2s-D)\le(1-p)M+(p-1/2)D$. Adding the low contribution
+gives $\mu\le(1-p)(d+M)+(p-1/2)D\le u$, since
+$d+M=1+M/2$ and $D<1+M/2$.
+
+For $y\in G$ put $z(y)=r(y)-R^{\mathsf T}y$. It vanishes on $a_0$.
+On $C$ define $B_x=\mathbb E_y1_G(-1)^{z(y)\cdot x}$,
+and use the same formula on $H$ to define $F_v$.
+Let $a=\Pr(G,\ z\ne0)$ and $\rho=\Pr(G,\ z|_H\ne0)$.
+A row vanishing on $a_0$ and on $H$ is either zero or negative
+in character sign on the whole of $C$. Thus
+\[
+ \mathbb E_C B=g-2a+\rho,\qquad \mathbb E_H F=g-\rho .
+\]
+On a translate of $H$, the character coefficient of $B$ at a
+frequency $\lambda$ is a signed sum of the $G$-row masses with
+$z|_H=\lambda$. The corresponding coefficient of $F$ is the sum
+of these masses. Parseval at the nonconstant frequencies gives
+$\operatorname{Var}_C B\le\operatorname{Var}_H F$.
+Since $g-2e\le F_v\le g$, averaging
+$(g-F_v)(F_v-g+2e)\ge0$ yields
+\[
+         \operatorname{Var}_C B\le \rho(2e-\rho).
+\]
+
+Suppose some high point $x$ disagrees with $R$. Its frequency differs
+from $Rx$ by a nonzero character index $D'$. The mass of
+$\{R^{\mathsf T}y\text{ a physical edge},\ \chi_{D'}(y)=1\}$
+is at most $3/8$. In fact $R^{\mathsf T}y$ is uniform on its
+sixteen-element image. If $\chi_{D'}$ is independent of that
+image variable, at most ten of the sixteen values are edges, giving
+$5/16$. Otherwise the positive half corresponds to a rank-three
+linear subspace, which contains at most six edges by the clique count.
+On the set of mass $g-a$ where $z=0$ in $G$, the assigned error sign
+at $x$ equals $\chi_{D'}$. Since this is a high matched pair,
+$d<Q_x\le g-2(g-a-3/8)$. It follows that $a>3/8$.
+
+On the agreeing high pairs $Q_x=B_x$, and on the other high pairs
+$Q_x\le1-B_x$. The latter follows by adding the coefficients at the
+two distinct characters at each lift and averaging. Mark the two
+high classes by $+1,-1$, respectively, and all low points by zero.
+This mark has mean $k=2b-p>0$ and second moment $p$.
+Cauchy--Schwarz and the variance estimate give
+\begin{align*}
+ \mu&\le(1-p)d+(p-b)+k(g-3/4+\rho)
+                          +\sqrt{p-k^2}\sqrt{\rho(2e-\rho)}\\
+    &\le \tfrac12+(1-p)\delta+k(g+e-5/4)+e\sqrt p .
+\end{align*}
+For the second line, the vector
+$(\rho-e,\sqrt{\rho(2e-\rho)})$ has length $e$.
+Now $k\ge1-p$ and $g+e-5/4\le-3\delta/2$. The last expression
+is at most $1/2+e\le u$, a contradiction.
+
+It remains that all highs agree with $R$. Put $I=\ker L$.
+The projection of $Rx$ runs over four distinct odd-weight vectors
+on the four cosets of $I$ in $C$, and their sum is zero. At most
+three can be units. As $b=p>1/2$, exactly three cosets are eligible
+and each contains a high point. On the fourth coset both predicted
+frequencies are ineligible, so $Q_x\le1-B_x$ everywhere there.
+Write $\xi=\Pr(G,\ z|_I\ne0)$. On any coset of $I$ the contribution
+of the other rows to $B$ is constant, while the contribution of
+these rows of mass $\xi$ varies by at most $2\xi$ and has mean zero.
+In each eligible coset some high $B_x=Q_x>d$, so everywhere on
+that coset $Q_x\le B_x+2\xi\,1_{\{x\ {\rm low}\}}$.
+For a row with $z|_I=0$, the four character signs on $C/I$ have
+product $+1$. The sum of the three eligible signs minus the fourth
+is therefore at most two. Integrating these comparisons gives
+\[
+ \mu\le\tfrac14+\tfrac12(g-\xi)+2\xi(3/4-p)
+      =u+(1-2p)\xi\le u .
+\]
+This excludes rank two in the last case as well.
+\end{proof}

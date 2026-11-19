@@ -1,0 +1,480 @@
+\begin{theorem}\label{thm:r31-star-palette}
+Suppose the containing exterior has weight-two physical normal
+$n=\{d,d'\}$ at a maximum anchor of coefficient $M\ge7/10$ and
+edge $\{i,j\}$. Write $p$ for its relative high density and
+$u=\mathbb E_Cs_x$ for its signed mean. With no restriction on the
+number of third hats, $p=1$ and $u\ge673/1000$ imply $S<5/8$.
+More generally, for $M\ge m$ and high density at least $p$, the
+function \texttt{mean\_cap} in
+\path{experiments/r31_star_palette.py} bounds $u$ from above whenever
+$S$ exceeds the supplied target. For $m=4/5$ and target $1257/2000$
+the resulting ceilings at $p=1,99/100,49/50$ are
+$5/8,631/1000,637/1000$, respectively, including the refinement
+of Theorem~\ref{thm:r32-sharp-weight-two} in
+\path{research-note/r32-weight-two-cubes.tex}.
+In particular the unrestricted-palette weight-two exterior at $p=1$
+satisfies $S\le1257/2000$ for $M\ge21/25$, because otherwise
+$u>2(1257/2000)-(1-M/2)\ge677/1000$.
+\end{theorem}
+
+Normalize $X_d=1$ and $X_{d'}=-1$ on $C$, so all the remaining
+signs $Z$ are independent and fair. Write $K(Z)$ for a third label
+and $T(Z)$ for the sign specifying the chosen anchor endpoint.
+These are defined at every high. Extend them to all of $C$ by
+using a single fresh third label at the remaining pairs. This hat
+is ignored by the first player's strategy. Choose $T$ on these
+pairs to reverse under the anchor, as it does on the highs, and
+extend $K$ invariantly. The trial label therefore has zero raw
+score on the additional pairs. Its full raw mean $B$ satisfies
+\[
+                       B\ge u-(1-M/2)(1-p).
+\]
+
+\begin{lemma}\label{lem:r31-star-affine-prescription}
+If $B>2/3$, the filled label assignment agrees on at
+least $2B-1/2$ of $C$ with an affine assignment of one of the
+following forms, up to signs and coordinate permutations. With a
+constant third the endpoint bit is a singleton $Z_b$. With two
+thirds the endpoint and third bits are respectively one of
+\[
+           (Z_b,Z_c),\qquad (Z_b,Z_bZ_c),\qquad (Z_bZ_c,Z_b)
+\]
+for distinct $b,c$. In all cases the endpoint bit reverses
+under the given anchor and the third bit is invariant.
+\end{lemma}
+\begin{proof}
+For $j_0=0,1$, let $Y$ denote the uniform independent third-hat
+signs and put $f_Y(Z)=T(Z)^{j_0}Y_{K(Z)}$. This is the target on
+the sector $Y_iY_j=(-1)^{j_0}$ up to the fixed endpoint sign.
+Put
+\[
+ H_{j_0}=\mathbb E_Y\big(\max_b|\mathbb E_Z Z_b f_Y(Z)|-1/2\big)_+ .
+\]
+At the two equally likely overall signs of $Y$ the target reverses
+sign. Their average physical row correlation is at most $1/2$
+if the two row characters have distinct frequencies on $C$: up
+to sign the two characters agree on exactly half of $C$. If the
+frequencies coincide, nonzero gain requires opposite character
+signs. The only physical edges with opposite representatives
+are the two stars from $d,d'$ to the same third input hat $b$.
+They induce $\pm Z_b$. This proves
+\[
+                  B\le1/2+(H_0+H_1)/2.
+\]
+Here and below a missing singleton can simply be omitted.
+
+We use two consequences of a large hinge. For any translation $v$
+of the $Z$-cube define $R_v(Y)=\mathbb E_Z f_Y(Z)f_Y(Z+v)$, using
+additive notation for the bits of $Z$. For every $b$, if
+$|\mathbb E Z_bf_Y|=q$, the nearer signed singleton disagrees
+with $f_Y$ on mass $(1-q)/2$. Apart from these errors at the two
+points, the product sign is the fixed change of $Z_b$ under $v$.
+Thus $|R_v(Y)|\ge(2q-1)_+$. This continues to hold if $Y$ is
+conditioned on one relation $Y_kY_l=\pm1$. On this gate identify
+the labels $k,l$, putting their relative sign into the factor
+$T^{j_0}$. Write the resulting label as $k_*(Z)$ for now and the
+resulting sign as $t_*(Z)$; off a gate simply use $K,T^{j_0}$.
+Then $R_v$ is a sum of characters of the remaining independent
+$Y$ bits. Its coefficient at $e$ is
+\[
+ \omega_e=\mathbb E_Z 1_{e_{k_*(Z)}+e_{k_*(Z+v)}=e}\,
+                         t_*(Z)t_*(Z+v).
+\]
+Their absolute sum is at most one, so the $L^1$ norm is bounded by
+$\max(1/2,\max_e|\omega_e|)$. Below the half cap, convexity reduces
+the comparison to two half-size coefficients. Above the cap, the
+largest term dominates and orthogonality gives its magnitude exactly.
+
+If the mean hinge on the chosen $Y$ domain is $h$ and $2h>2/3$,
+every translation consequently has an index and a sign with
+$|\omega_e|\ge2h$. The derivative of the map
+$Z\mapsto(e_{k_*(Z)},\operatorname{bit}(t_*(Z)))$ takes this
+particular value with probability at least $2h$. The three
+predicted derivatives at $v,w,v+w$ are simultaneously correct
+on some translated triangle by the union bound, so the predictions
+form a linear map $L$. For two independent points the offsets
+from $L$ agree with probability at least $2h$. Their most frequent
+value has mass
+\[
+                    b_*\ge(1+\sqrt{4h-1})/2>3/4 :
+\]
+indeed the collision probability is at most the largest atom, and
+then at most the sum of the squares of that atom and its complement.
+The affine image in the singleton coordinates has rank at most
+one. An affine $r$-space contains at most $r+1$ singleton vectors
+by affine independence, and $(r+1)/2^r\le3/4$ for $r\ge2$.
+
+Next take the special translation $Z\mapsto-Z$ and, temporarily,
+the unrestricted $Y$ domain. Let $\theta=\Pr(K(Z)=K(-Z))$ and
+let $w$ be the largest mass of any unordered nonloop pair of
+these two labels. For $j_0=0$ the constant coefficient of $R_v$
+is $\theta$; for $j_0=1$ it is at least $-\theta$. For both
+parities every singleton $Z_b$ reverses under $v$. Therefore
+$H_{j_0}\le\mathbb E(-R_v)_+/2$. Applying the norm bound above
+to both parities gives
+\[
+ H_0+H_1\le\tfrac12\max(1/2,\theta,w).
+\]
+Put $s=B-1/2>1/6$. Either $\theta\ge4s$ or
+$w\ge4s$.
+
+If $\theta\ge4s$, then $H_0=0$ since its $R_v$ is nonnegative.
+Apply the affine derivative argument to the $j_0=1$ channel with
+$h=H_1\ge2s$. Its sign and its at most two label predictions agree
+jointly on mass $b_*>3/4$. The predicted label is a physical
+singleton on the entire image, since even one missing cell of a
+rank-one image would have mass $1/2$. For each fixed $Y$, the
+predicted sign times the predicted $Y$-label is a single signed
+Walsh character and agrees with $f_Y$ on at least $b_*$ of $C$.
+Its correlation is above $1/2$, while every different character has
+correlation at most $2(1-b_*)<1/2$. Thus only the predicted
+frequency can contribute hinge, and its orientation is fixed.
+If the label is nonconstant, both gates of its two labels must have
+a singleton predicted frequency, since a single gate contributes
+at most $1/4$ to $H_1$. In the constant-label case its sole
+frequency must likewise be a singleton. In either case
+averaging the signed predicted correlation over $Y$ kills every
+point with a wrong predicted third. This gives $H_1\le b_*-1/2$,
+with $b_*$ now the actual probability that both the label and sign
+are correct. Hence $b_*\ge1/2+2s$. With a nonconstant projected
+label the two distinct singleton frequencies on its two gates
+give the form $(Z_b,Z_bZ_c)$.
+
+Suppose instead $w\ge4s$. Let $k,l$ be the corresponding pair and
+write $c=\Pr(K\in\{k,l\})\ge w$. For $H_0$ its heavy coefficient
+fixes the sign of $R_v$, so $H_0\le(w-\theta)/4\le w/4$ and
+its hinge can be nonzero only on $Y_kY_l=-1$. For $j_0=1$ the
+source pairs of total mass $w$ split into masses $t,w-t$ on which
+the two functions on the two $Y$ gates are odd under $Z\mapsto-Z$,
+respectively. A singleton correlation is at most the mass of
+the odd part of the function, namely the probability that its
+values at $Z,-Z$ differ. On each gate this is bounded by
+$t+1-w$ or $(w-t)+1-w$, respectively. If both bounds exceed
+$1/2$, then $H_1\le(1-w)/2$. This would give
+$2s\le1/2-w/4\le1/2-s$, impossible. Thus in both channels the
+entire hinge occurs on at most one gate.
+
+Take the larger hinge $H\ge s$ and apply the derivative argument on
+its gate, where the relative mean hinge is $h=2H$. The affine agreement is above $3/4$.
+If its projected label is nonconstant, both label cells must
+be physical singleton values. On the two subgates of their signs,
+both predicted phase frequencies must be singletons since the
+relative hinge $2H>1/3$ cannot be supplied by a single subgate.
+Averaging the signed correlations as in the loop case gives
+$2H\le b_*-1/2$. But a nonconstant prediction of the merged
+label has $b_*\le1/2+(1-c)\le3/2-w$. Consequently
+$H\le(1-w)/2\le1/2-2s<s$, impossible. Thus the predicted
+label is constant and must be the merged pair $k,l$. Its predicted phase
+is a singleton: on the agreement set the target on the gate is this
+character times the merged $Y$ sign, and all other correlations
+are below $1/2$. Normalize that merged sign to positive. Averaging
+over the remaining independent $Y$ signs shows that the signed
+overlap of this singleton with the prescribed phase on
+$D=\{K\in\{k,l\}\}$ is at least $1/2+2H$. In particular
+$c\ge1/2+2H$.
+
+The smaller hinge $H'$ satisfies $H'>1-c$: otherwise
+$2s\le H+1-c\le1/2-H\le1/2-s$. On its one contributing gate
+normalize $Y_k=1$ and let $a_b$ be the signed overlap on $D$
+of the fixed target there with $Z_b$. Outside $D$ its correlation
+can change by at most $1-c$. The conditional hinge $2H'>2(1-c)$
+therefore forces $\max_b|a_b|>1/2+(1-c)$. Two different magnitudes
+sum to at most one by orthogonality of the singleton signs. Thus
+only this singleton can contribute hinge on the gate, always with
+the same orientation; in fact its signed magnitude throughout the
+gate is above $1/2$. Averaging again yields signed overlap on $D$
+of at least $1/2+2H'$.
+
+The two identified singletons predict respectively the label
+indicator on $D$ and the endpoint sign, possibly multiplied by that
+label indicator. Their simultaneous agreement on $D$ is at least
+half the sum of the two signed overlaps, hence at least
+$1/2+H_0+H_1\ge1/2+2s$. The two singleton bits differ because
+only the second reverses under the anchor shift. This gives the
+other two listed forms. In applying normalization to an affine
+predictor, its shift parity is forced by agreement greater than
+$1/2$ with the true equivariant label and phase. Swapping $i,j$
+and $k,l$ absorbs their constant phases. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:r31-star-palette}]
+Put $\epsilon=1-p$. Fix one of the rational values $t$ in the verifier, starting at
+$2/3$, and suppose
+$u>t+(1-M/2)\epsilon$. The lemma supplies a coherent filled
+assignment on a fraction $b\ge b_0=2t-1/2$ of $C$. Its input head
+has four hats $d,d',b',c'$ and its output head has four hats
+$i,j,k,l$. In the constant-third case use a fresh ignored hat
+to complete each head. The unused input hat can have the same
+shift bit as $d$. Normalize the first hat of each head to positive.
+There are eight equally likely types per side. The exterior
+comprises the four $X$ types with second sign negative. On at
+least $b_0-\epsilon$ of $C$ the actual column edge is the
+prescription.
+
+For each pair of output head types $y,y'=y+\{i,j\}$ record the
+joint law of the actual two row edges at $Y,Y+\{i,j\}$; normalization
+flips the third and fourth relative bits in this move. Allow the
+six internal edges and two outside classes recording just their
+anchor-shift parities. The conditional mean of a row cut on a
+specified $X$ type is its bit for an internal edge and $1/2$
+for every outside edge. Use seven analogous column classes
+(six internal, one outside) conditional on each $X$ type.
+Include the probability normalizations, $\delta\le3/20$,
+$\mathbb E_{X\mid H}s_X\le1-M/2\le13/20$ on each paired set of
+$H$ types, the two cut upper bounds on each
+$w_{xy}=\mathbb E[AB\mid x,y]$, and $w_{00}\le163/400$ from
+the independent monochromatic conditioning in
+Lemma~\ref{lem:r31-single-third-bellman}.
+
+For each full $Y$ the trial edge on the entire exterior induces a
+single signed character of its two input head bits. Its correlation
+with the filled response is at least $2b_0-1$. A row giving the
+opposite character has correlation at most $1-2b_0$, and a different
+frequency has correlation at most $2(1-b_0)$, since two signed
+coefficients at distinct characters sum to at most one. Outside
+row pairs are in this last class: even if one or both endpoints
+are outside the head, their characters are nonconstant on the
+tail within every head type. A row of incorrect anchor parity
+contributes zero by cancellation over the two input lifts. On
+each $Y,Y+\{i,j\}$ pair, two correct prescribed characters have
+mean at most one, one correct character has mean at most $1/2$,
+and no correct characters have mean at most $2(1-b_0)$. The
+one-correct cap holds because either the two rows give opposite
+contributions or their two frequencies differ. Identical internal
+row edges and prescribed opposite contributions give zero when
+paired. Take the minimum of these pair estimates with the average
+of the two literal estimates. This is a linear upper bound on the
+filled raw mean in the joint row law, exceeding the actual signed
+exterior mean after adding at most $(13/20)\epsilon$. The lower bound
+$u\ge t+\epsilon/2$ is also available. All conditional
+signed means here are computed as $4w_{xy}$ minus twice the
+conditional probability of a first-player cut.
+
+For each $t$, the verifier in \path{experiments/r31_star_palette.py}
+generates the four systems and checks the rational dual multipliers
+stored in \path{experiments/r31_star_palette.json}.
+All right sides are affine in $\epsilon$, and every certified
+upper line for $W$ has nonnegative slope. In particular, at
+$\epsilon=0$ and $t=673/1000$ the maximum is
+$11486843/28288000<13/32$. For a given density lower bound and
+target, take the smallest $t$ whose upper lines certify the target
+on every shape and add $(1-m/2)(1-p)$ to it. This gives the
+stated bounds on $u$ by contraposition.
+\end{proof}
+
+The function \texttt{high\_only\_cap} gives the corresponding ceiling
+for $h^*=(1-p)d+\mathbb E_C1_Es_x$. Its structural premise is the
+same: $h^*\ge t+d\epsilon$ implies $B\ge t$. Reorient the two
+outputs at each low literal antipodal pair so that its conditional
+mean $AB$ is nonnegative; this preserves the assigned edge and
+all highs, including their signed scores, and only increases $S$.
+On an anchor pair the mean of the bare row character equals
+$\mathbb E_Y1_{a\cdot r(Y)=0}(-1)^{x\cdot r(Y)}$. Its negative part
+is at most $\Pr(a\cdot r(Y)=0)\le1/2+\delta$, since the agreed
+anchor target takes the two values equally often. Thus the signed
+mean at every reoriented low pair is at least $-(3/2+\delta)$.
+For the finite head system use $u\ge t-(33/20)\epsilon$ in place
+of $u\ge t+\epsilon/2$. All other rows hold for the reoriented
+actual strategies. At $m=4/5$, target $1257/2000$, and the first
+three density thresholds above, the finite comparison alone gives
+$2/3,681/1000,697/1000$; the later corollary also applies to this mean.
+
+\begin{lemma}\label{lem:r32-star-kernel}
+On a weight-two exterior let one of the four affine prescriptions of
+Lemma~\ref{lem:r31-star-affine-prescription} have actual column
+disagreement of relative mass $\eta$ on $C$. For six of the eight
+output head types there is exactly one physical row with the
+prescribed cut on all of $C$. Let $F$ be the unconditional mass of
+these types on which the actual first-player edge differs from that
+row. Then
+\[
+    \mathbb E_C Q\le3/4-F+(4F-1/2)\eta ,
+    \qquad K=\mathbb E_H s\le1/2+F .
+\]
+Consequently if $\eta\le1/4$ then $S\le5/8$ or
+$\mathbb E_C Q\le5/8$. In particular $M\ge3/4$ gives $S\le5/8$.
+\end{lemma}
+\begin{proof}
+Write $a,b,c$ for the first-player cut, actual column cut and trial
+column cut on $C$. For each active $Y$ head type the optimal row
+contributes one to the trial raw score. Any other row contributes at
+most zero since its character either opposes the trial or has a
+different frequency. On the two inactive $Y$ types each row
+contributes at most zero. If an actual column differs from its trial,
+$b\ne c$ on exactly half of $Y$. On the two inactive types at
+most $1/8$ of the full cube has $b\ne c$: one of these types is
+fully monochromatic, on which an internal column never differs,
+and an external column has conditional disagreement probability
+exactly $1/2$ on each of the two types. On the active correct rows
+$a=c$. Independence bounds
+$\Pr_C(a\ne c,b\ne c)\le\eta(F+1/8)$ and therefore
+\[
+ \mathbb E_C Q\le(3/4-F)-2\Pr_C(b\ne c)
+                         +4\Pr_C(a\ne c,b\ne c),
+\]
+as required.
+
+On $H$ use the upper payoff $4ab-2a$. Correct every wrong active
+row before scoring this expression. For each such fixed $Y$ the
+two cut indicators disagree on at most half of $H$, by character
+orthogonality on the linear space $H$. This costs at most $F$ in
+the upper bound since $|4b-2|=2$. For an active type $y$ let $r_y$
+denote its corrected row, and for any head type $x$ put $a_r(x)$
+for the cut of an internal physical edge, or $1/2$ for the outside
+class. Use $b_g(y)$ similarly. On each inactive cell use either
+$ab\le a$ or $ab\le b$, encoded respectively by $z_{xy}=0$ or $1$.
+After correcting the active rows the upper bound for $32(K-F)$ is
+\[
+ \sum_{x\in H_0}\max_g\!\left\{
+      \sum_{y\text{ active}}a_{r_y}(x)(4b_g(y)-2)
+        +4\sum_{y\text{ inactive}}z_{xy}b_g(y)\right\}
+ +\sum_{y\text{ inactive}}\max_r\sum_{x\in H_0}
+               (2-4z_{xy})a_r(x),
+\]
+where $H_0$ is the set of four normalized kernel head types.
+Indeed the actual conditional column law on each $x$, and the
+actual row law on each inactive $y$, are probability distributions
+on the six internal edges and the outside class. The maxima
+therefore give upper bounds on their averages. All head types
+in the table normalize their first sign to positive and encode
+the next three bits from least to most significant. The eight
+choices $z_{xy}$ run first through both listed inactive types,
+then through $x=0,2,4,6$.
+\[
+\begin{array}{c|c|c|c|c}
+ (\text{endpoint},\text{third})&\text{inactive types}&z&
+            \text{column sum}&\text{row sum}\\ \hline
+ (Z_b,1)&0,4&00110011&16&0\\
+ (Z_b,Z_c)&0,3&00101000&12&4\\
+ (Z_b,Z_bZ_c)&0,2&00011011&16&0\\
+ (Z_bZ_c,Z_b)&0,7&00011011&16&0
+\end{array}
+\]
+The seven-choice maxima in each entry are independently regenerated
+by \path{experiments/r32_star_four_heads.py}. Thus $32(K-F)\le16$.
+If $F\le1/8$, adding the two claimed inequalities gives
+$2S\le5/4$. Otherwise the exterior inequality gives
+$\mathbb E_CQ\le5/8$ for $\eta\le1/4$, and $K\le1-M/2$ completes
+the result when $M\ge3/4$.
+\end{proof}
+
+\begin{corollary}\label{cor:r32-star-any-density}
+For any weight-two-containing exterior at a maximum anchor of
+coefficient $M\ge3/4$, $S>5/8$ implies
+\[
+             \mathbb E_C1_EQ\le2/3
+\]
+without any restriction on its density or palette. In particular
+the exterior raw mean with lows raised to $1-M/2$ is at most
+$2/3+(1-p)(1-M/2)$.
+\end{corollary}
+\begin{proof}
+Use the fresh-label completion at the beginning of the section.
+If $B>2/3$ then $p\ge B>2/3$ and the full assignment agrees with
+an affine prescription on mass greater than $5/6$. Its projected
+third is a constant or takes each of two values on exactly half
+of $C$. The fresh label has mass $1-p<1/3$ and cannot be any
+prescribed value, since this would bound agreement by
+$1/2+(1-p)<5/6$. Thus every filled agreement is an actual high
+agreement. Apply Lemma~\ref{lem:r32-star-kernel} with $\eta<1/6$.
+\end{proof}
+
+The choice of trials on lows also permits a physical-label refinement.
+Retain the actual frequencies on any collection of matched pairs.
+On further pairs retain one eligible literal edge (one sharing exactly
+one anchor endpoint) and complete its other lift to the complementary
+star. Put $v$ for the relative mass of pairs on which only one edge
+is retained. Use the fresh label on all other pairs. If the resulting
+trial raw mean exceeds $2/3$, the same argument excludes its fresh label
+from the affine prescription. Thus its actual literal agreement is
+at least $2B-1/2-v/2$. For $M\ge3/4$ and $S>5/8$ it follows that
+\[
+                   B\le\max(2/3,5/8+v/4).
+\]
+For a retained eligible literal of score $q_x$ the completed trial
+pair has raw score $\mathbb E_Y1_G\sigma_x\chi_{\gamma_x}
+\ge q_x-\delta$. Hence a pair of two eligible but unmatched lifts
+can contribute at least $(s_x-\delta)_+$, and one eligible lift
+can contribute at least $(2s_x-M-\delta)_+$, using the fresh label
+when the lower bound vanishes. Here $s_x$ denotes the signed pair
+mean. Fully matched lows retain their raw score, or may use the
+fresh label if it is higher.
+
+\begin{theorem}\label{thm:r32-unanchored-star}
+For any two noncolliding physical strategies with $S>5/8$, any
+physical pair $n=\{d,d'\}$ of first-stack hats and any physical
+pair $e=\{i,j\}$ of second-stack hats, one has
+\[
+ \mathbb E_{X\mid X_d\ne X_{d'}}
+       1_{|\gamma(X)\cap e|=1}(q_X)_+\le2/3 .
+\]
+The same statement holds with the two stacks exchanged. In particular
+the estimate on a dense physical exterior prices every eligible low
+literal individually.
+\end{theorem}
+\begin{proof}
+Keep precisely the positive-score literal positions with
+$|\gamma(X)\cap e|=1$ and use a fresh third hat elsewhere on $C_n$.
+The subset is antipodally invariant. No anchor shift is needed to
+write the filled response on the two endpoint parities as
+$T(Z)^{j_0}Y_{K(Z)}$, or to prove the hinge, derivative, and
+agreement estimates in Lemma~\ref{lem:r31-star-affine-prescription}.
+The endpoint and third predictors are no longer required to have
+different shift parities. In the nonloop case, if the two
+contributing singletons coincide, the two further forms are
+$(1,Z_b)$ and $(Z_b,Z_b)$ up to constant signs. All previous forms
+remain available. As before, the fresh-label mass is less than
+$1/3$ whenever the filled raw mean $B>2/3$, so no predicted label
+can be fresh. Both the filled column and the actual column
+therefore have disagreement less than $1/6$ with the prescription.
+The row comparison of Lemma~\ref{lem:r32-star-kernel} applies to
+the two further forms with table entries
+\[
+\begin{array}{c|c|c|c|c}
+ (1,Z_b)&0,1&00110011&16&0\\
+ (Z_b,Z_b)&0,5&00000000&0&8 .
+\end{array}
+\]
+In particular $K\le1/2+F$ holds for both. On the filled columns
+the raw exterior mean is $B>2/3$, hence the raw exterior comparison
+forces $F<1/8$. Apply the same comparison to the actual columns
+and add the kernel inequality to get $2S\le5/4$, a contradiction.
+This uses neither a bound on the actual kernel mean nor a maximum
+anchor.
+\end{proof}
+
+\begin{corollary}
+For the constant-third prescription $(Z_b,1)$ and the independent
+singleton prescription $(Z_b,Z_c)$, let $\eta,F$ be the actual
+column and row error probabilities above. With
+$V=\sup\mathbb E AB$ on iid stacks,
+\[
+        \mathbb E AB\le 3/8+V/16+(F-1/8)\eta/2 .
+\]
+\end{corollary}
+\begin{proof}
+Let $B_*$ be the trial raw mean and put
+$L=3/4-B_*$. At an active output type correcting a wrong row costs
+at least one unit of trial score. At an inactive type the trial
+score is nonpositive. Thus $L\ge F$, and $L-F$ also covers the
+negative trial contribution on the inactive types. In the kernel
+table use the signed mean of $AB$ on the following product.
+For $(Z_b,1)$ use input types $0,4$ and output types $0,4$.
+For $(Z_b,Z_c)$ use input types $0,6$ and output types $0,3$.
+In each stack the specified union of two antipodal types only
+requires identifications of equal hats. Substituting one independent
+hat for each class gives conditional mean at most $V$. Its contribution
+to $K$ is at most $V/2$ after multiplying by four and conditioning
+on $H$.
+
+On the four remaining inactive cells use the $ab\le a,b$
+choices $1111$ and $1010$, respectively, in the same order as
+the preceding table. On the four cells of the iid product retain
+its signed contribution and the bare term $-2a$. The exact
+maxima in \path{experiments/r32_star_four_heads.py} add the
+inactive trial raw score to the kernel row expression, giving
+$32(K-L-V/2)\le8$ in both cases. The actual exterior comparison
+with trial baseline $B_*$ gives
+$\mathbb E_Cs\le3/4-L+(4F-1/2)\eta$. Adding and using
+$\mathbb E AB=(1+S)/4$ proves the claim.
+\end{proof}

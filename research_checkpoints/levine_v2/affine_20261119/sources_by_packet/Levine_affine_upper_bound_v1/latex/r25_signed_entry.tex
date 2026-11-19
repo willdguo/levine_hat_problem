@@ -1,0 +1,47 @@
+\begin{lemma}\label{lem:r25-maximal-plane-entry}
+Let $M$ be the largest physical parity coefficient of the fixed row map.
+The unrestricted signed mean satisfies
+\[
+ S\le\max\left\{\frac{47}{75},\ \frac13+\frac{5M}{12}\right\}.
+\]
+\end{lemma}
+\begin{proof}
+Write $s_x=q_x-8n_x$. Among all linear maps from $\mathbb F_2^3$
+to the input space, fix one maximizing the sum of $s_x$ on the seven
+nonzero formal positions. Extend it to $\mathbb F_2^4$ by sending a
+fourth generator to an independent uniform input. Denote the original
+formal plane by $H$. For each realization and each other Fano plane
+$H'$, maximality gives $\sum_{H'}s\le\sum_Hs$; here and below plane
+sums omit zero. The eight points outside $H$ each have uniform image,
+so their expected mean is $S$. Averaging the maximality inequalities
+over all fifteen planes shows that the outside mean is at most the
+fifteen-position mean, because each nonzero point lies in seven planes.
+This remains valid for maps with linearly dependent images.
+
+Enumerate the syndrome spaces $K$ by the procedure of
+Section~\ref{sec:anchored-four-space} at mean coset-leader cutoff
+$14/5$. Above this cutoff the full-chart parity mean is at most
+$1-2(14/5)/15=47/75$, which also bounds the outside signed mean.
+The ranks at or below the cutoff give 377 nonzero orbits. The
+zero orbit is impossible by the same degree count as before.
+Four orbits have no physical incidence cover. For the two signed
+exceptions, the full-chart signed bounds in
+Section~\ref{sec:anchored-four-space} are at most $37/60<47/75$.
+
+For each of the other 371 orbits mark every inequivalent plane $H$.
+Let $b=88/125$ and $m=\max(b,M)$. For the 2,915 resulting flags,
+\path{experiments/r25_signed_entry.py} checks nonnegative rational
+weights $z_v,\lambda_{H'}$ such that
+\[
+ w=1_{P\setminus H}-\sum_{H'}\lambda_{H'}(1_{H'}-1_H)\ge0,
+ \qquad
+ h_K(w-z)+m\sum_v z_v\le \frac83+\frac{10m}{3}.
+\]
+Here $P=\mathbb F_2^4\setminus\{0\}$ and $h_K$ is the coset support
+in \eqref{eq:rank-four-weight}. The last inequality is affine in $m$,
+so the verifier tests both $b$ and $1$. Maximality of $H$ bounds
+the sum outside $H$ by $w\cdot s$. Nonnegativity of $w$ gives
+$w\cdot s\le w\cdot q$, and the support and $q_v\le m$ bound that
+last expression by $h_K(w-z)+m\sum_v z_v$. Divide by eight and
+use $1/3+5b/12=47/75$.
+\end{proof}

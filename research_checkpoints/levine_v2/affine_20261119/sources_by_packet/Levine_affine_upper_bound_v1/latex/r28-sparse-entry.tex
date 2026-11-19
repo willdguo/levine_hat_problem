@@ -1,0 +1,37 @@
+\begin{lemma}\label{lem:r28-sparse-entry}
+Let $M_s$ be the largest signed score at a nonzero position and
+$M$ the maximum physical coefficient. Then
+\[
+    S\le\max\{5/8,\,1/3+5M_s/12\}
+      \le\max\{5/8,\,1/3+5M/12\}.
+\]
+\end{lemma}
+\begin{proof}
+In the maximal-plane comparison of Lemmas~\ref{lem:r25-maximal-plane-entry}
+and~\ref{lem:r26-signed-entry}, every syndrome space omitted from the
+$14/5$ catalogue has mean leader weight at least $45/16$.
+Indeed the weights of the minimum-weight coset representatives have a
+common parity on each Walsh coset, since all Walsh words have even
+weight. This parity is linear on the syndrome space. At rank $r\ge2$
+the sum of the leader weights is therefore even. For $2\le r\le6$
+no even integer divided by $2^r$ lies strictly between $14/5$ and
+$45/16$. The same exclusion holds for the half-integer means of rank one.
+The catalogue contains one rank-six space. All $31$ of its rank-seven
+extensions have total leader weight at least $372>128(45/16)$.
+If a larger space had mean below $45/16$, some hyperplane would
+also have mean below $45/16$, since the zero syndrome has weight zero.
+Induction rules this out in every rank above six.
+Thus the omitted full-chart mean score is at most
+$(15-2\cdot45/16)/15=5/8$.
+On a maximal plane its signed mean dominates the signed mean of the
+complement, by averaging the other planes. Hence this full-chart
+bound controls the complement in the same comparison.
+For the retained charts use $m=\max(7/10,M_s)$ in the signed comparison.
+At $m=7/10$ and $m=1$ all $2884$ signed duals of
+Lemma~\ref{lem:r26-signed-entry} have bound $8/3+10m/3$.
+Affinity gives the same bound between these endpoints.
+The signed exceptional spaces have full-chart mean at most $37/60<5/8$.
+Dividing the complement bound by eight and averaging its translate
+gives the claim. The exact checks, including the $2915$ original
+unsigned-cap duals, are in \path{experiments/r28_flat_sparse_entry.py}.
+\end{proof}

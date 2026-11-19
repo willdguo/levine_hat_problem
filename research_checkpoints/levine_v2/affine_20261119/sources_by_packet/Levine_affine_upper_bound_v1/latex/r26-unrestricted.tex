@@ -1,0 +1,254 @@
+\section{Uniform affine estimates and fixed kernel restrictions}
+\label{sec:r26-unrestricted}
+\begin{theorem}\label{thm:r26-unrestricted}
+For independent fair stacks, every measurable pair of strategies satisfies
+\[
+                  \Pr(\mathrm{win})\le\frac{563}{1600}=0.351875 .
+\]
+\end{theorem}
+
+We retain the signed score $S=J-8N=16\Pr(\mathrm{win})-5$,
+the maximum physical coefficient $M$, and the high set
+$E=\{b:Q_b>d\}$ in the pair-index space $B$. Here
+$d=1-M/2$, $u=1/2+M/4$ and $\delta=(1-M)/2$. First we bound
+the unsigned average over an arbitrary affine hyperplane.
+\input{r26-affine-projection.tex}
+\input{r26-high-only.tex}
+\input{r26-arbitrary-anchor.tex}
+\input{r27-high-ceiling.tex}
+\input{r28-crossed-planes.tex}
+
+\subsection{Sparse high sets}
+\input{r26-flat-five-deficit.tex}
+\input{r26-flat-line.tex}
+\input{r26-flat-zero.tex}
+\input{r26-flat-combined.tex}
+\input{r26-inverse-sparse.tex}
+\input{r26-sparse-convolution.tex}
+\input{r27-sparse-marked-line.tex}
+\input{r26-signed-entry.tex}
+\input{r28-sparse-entry.tex}
+\input{r28-maximum-line.tex}
+
+\subsection{The conditional law on the four exterior points}
+Consider the remaining case, in which $E$ is contained in an
+affine hyperplane $C$ missing zero, and its relative density $p$ there
+exceeds $1/2$. Set $H=C+C$. Independently draw $v,w$ uniformly in $H$
+and $b$ uniformly in $C$. Write $K$ for the mean signed score at
+$v,w,v+w$, $T$ for the mean signed score at
+$b,b+v,b+w,b+v+w$, and $k$ for the number of exterior high points.
+At each sample let $R$ be the total deficit on the three kernel
+positions, and $L,A$ the total deficits on the low and high exterior
+positions, respectively. We have
+\[
+ K=d-R/3,\qquad T=d+k(M-d)/4-(L+A)/4 .
+\]
+At every finite dimension these definitions use multiplicity when
+images coincide. Write $\mu_s=\E_C s$ and $K_*=\E_H s$. Then
+$S=(K_*+\mu_s)/2$.
+
+Fix $v,w$, including their six actual lift assignments and the
+anchor. Translation by each of $0,v,w,v+w$ permutes $C$. Hence
+\[
+ \E_b k=4p,\qquad \E_b T=\mu_s,\qquad
+ \E_b(L+A)=4(d+p(M-d)-\mu_s).
+\]
+The separate conditional means of $L$ and $A$ also equal their
+unconditional means. These identities persist on every event determined
+by the inner restriction. When $S>t$, the bounds
+$2t-d<\mu_s\le u$ give lower and upper bounds
+\[
+ [4(d+p(M-d)-u)]_+\ \le\ \E_b(L+A)\ \le\
+ 4(2d+p(M-d)-2t).
+\]
+The higher factorial moments of $k$ and the marked deficit identities
+are applied to the original sampler as in Section~\ref{sec:r25-strong}.
+
+When $M\ge 1/\sqrt2$ and $J>5/8$, Lemma~\ref{lem:r26-high-only}
+also gives $\mu_s+\mathbb E_b L/4\le u$. Indeed raising every
+low exterior score to $d$ increases the signed mean by
+$\mathbb E_bL/4$, and each high signed score is at most its unsigned
+score. Consequently the lower bound
+$4(d+p(M-d)-u)$ holds for $\mathbb E_b A$ alone.
+\paragraph{Supports at a fixed inner restriction.}
+The seven kernel lifts including the anchor carry a binary cut
+space modulo the length-seven Walsh code. Its orbit under the
+linear relabellings that fix the anchor is a function of $v,w$.
+The verifier groups the exceptional orbit coded by $3855$ separately.
+In this encoding, with formal anchor $1$ and Walsh representatives
+supported at positions $3,5,6,7$, the binary mask $3855$ represents
+the syndrome set $\{0,1,2,3,8,9,10,11\}$. A second group includes
+every other type. Intersect both groups with intervals in $K$.
+
+On a fixed flag, put $\lambda=1/4$ for $1\le k\le3$ and
+$\lambda=0$ otherwise. From the support at the fifteen lifts in
+\eqref{eq:rank-four-weight} and the anchor and high/low inequalities,
+every nonnegative rational multiplier vector gives an affine bound
+on
+\[
+                 K/2+(1/2-z)(T-\lambda L)+zu,
+                 \qquad 0\le z\le1/2 .
+\]
+One computes its intercept and its slope in $M$ after imposing the
+anchor with right sides $-M,M$. For $z<1/2$ solve for $T-\lambda L$,
+retaining the coefficient of $K$. For $z=1/2$ this bounds $K$
+directly. The seven-lift Walsh support also bounds $M+6K$.
+For $k=1,2,3$ the retained catalogue contains respectively
+$4440,2230,497$ marked choices before the orientation comparisons.
+The omitted raw sum bound $19/2$ gives $M+6K+8T\le19/2$ on the
+remaining ordinary configurations. The two older exceptional
+syndromes have off-anchor signed sum at most $14(9/16)$.
+At ten additional marked choices a signed calculation bounds
+$(K+T)/2$, uniformly in the exterior high count. The multipliers at
+those marks vanish on the four exterior high/low comparisons, so
+the estimate also holds if a matched exterior pair is low.
+The complete $902$-orbit catalogue of Section~\ref{sec:r25-uniform-finish}
+is used when $k=4$. The finite local replays are
+\path{experiments/r26_dense_signed_marks.py},
+\path{experiments/r26_dense_outer_clip.py} and
+\path{experiments/r26_dense_conditional.py}.
+
+For $k=4$ there is also a bound $B$ for
+$(K+\min(T,u))/2$ on each of the nine coefficient intervals of
+\path{experiments/r25_signed_dense_kernel.py}.
+This check uses all ordinary orbits and every orientation in the
+two newer signed exceptions. If $K>2B-u$, it follows that
+$(K+T)/2\le B$. The $K$-partition puts the threshold in the lower
+interval. Over a coefficient interval $m\le M\le n$, the verifier
+uses the largest threshold, $2B-(1/2+m/4)$.
+
+For the unconditional exterior comparison with a low deficit price,
+fix $v,w$ maximizing $K$. Some exterior translate satisfies
+$T-\lambda L\ge\mu_s-\lambda\E L$ by the preceding conditional
+identity. Both this local score and $u$ dominate the latter
+quantity. Consequently a universal local bound
+$(K+\min(T-\lambda L,u))/2\le B_\lambda$ implies
+$S-\lambda\E L/2\le B_\lambda$.
+The remaining local rows use the four tilted deficit estimates
+of Section~\ref{sec:r25-strong} and its signed four-high comparisons,
+with the improved omitted raw sum wherever applicable.
+
+\paragraph{Exact interval calculation.}
+Each inner group has its own twenty variables. For each count $k$
+they are the group's mass $P_k$ and its unnormalized expectations
+$R_k,L_k,A_k$ at that count. Summing over groups gives the twenty
+global variables from Section~\ref{sec:r25-strong}.
+For every group use the conditional first moments above. Convert
+each local upper bound for $T-\lambda L+zK$ at that count to a
+linear inequality in its four variables by substituting the displayed
+identities for $T,K$ and multiplying by $P_k$.
+The additional slopes are $z=3/4,1,3/2,2$.
+For a fixed physical flag the verifier takes the smallest of its
+upper supports after bounding them over the full coefficient and
+kernel-score intervals. Only then does it maximize over flags.
+All group variables are nonnegative.
+
+The last coefficient interval, $93/100\le M\le19/20$, uses
+the clipped four-high cap $63/100$. The ten signed marked
+configurations there have raw cap $121/192$. These two extensions
+are checked by \path{experiments/r26_dense_four_wide.py} and
+\path{experiments/r26_dense_signed_wide.py}.
+
+\input{r26-kernel-frequency.tex}
+For $x=i/16$, $1\le i\le16$, substitute $q=x\delta$ as the
+tangency point of the cubic comparison in
+Lemma~\ref{lem:r26-kernel-frequency}.
+Since $K_*=1/2+\delta-\sum_k R_k/3$, this gives the global row
+\[
+ P-(2x+3x^2)\sum_k R_k/3
+ \le 1-\delta(2x+2x^2-2x^3).
+\]
+Here $P$ is the sum of the masses of the groups with exceptional
+kernel type. The coefficient multiplying $\delta$ on the right is
+nonnegative, so the lower endpoint of $\delta$ gives a valid
+rectangle upper bound.
+
+Every individual signed score is at least $-4$. Indeed, for fixed
+input let $a$ be the probability that the first edge crosses and
+$c$ the probability both edges cross. The second crosses with
+probability $1/2$, so the parity score is $4c-2a$ and the
+negative-orientation probability is at most $c$. Thus the signed
+score is at least $-4c-2a\ge-4$. It follows on each group that
+\[
+  R_k\le15P_k,\qquad L_k\le5(4-k)P_k,\qquad A_k\le5kP_k .
+\]
+In every parameter rectangle the verifier rounds each inequality
+coefficient down to a multiple of $2^{-25}$, and its right side
+up to the same mesh. Its stored inequality multipliers are
+nonnegative multiples of $2^{-22}$. The multipliers for the exact
+group-sum equalities may have either sign. All products and residual
+charges in the final comparison are integer operations. For the
+residual on a group and count, charge positive deficit coefficients
+using the last display, and keep the signed coefficient of $P_k$.
+The largest remaining cost per unit mass bounds their total since
+the group-count masses sum to one. This last check also verifies
+duals discovered on rectangles containing no admissible parameters.
+
+\input{r26-cube-enclosure.tex}
+\input{r26-signed-anchor-flags.tex}
+\input{r26-kernel-matched-deficit.tex}
+\input{r26-inner-histogram.tex}
+\input{r27-structural-triples.tex}
+\input{r27-structural-paths.tex}
+\input{r27-pair-graph-moments.tex}
+\paragraph{Physical cuts on the structural squares.}
+\input{r27-component-charge.tex}
+The compact conditional comparisons use $3pf(p)$ for the total
+structural probability and $3f(p)$ for the fraction of the high deficit
+on structural planes, as in Lemma~\ref{lem:r27-structural-triples}.
+Level 25 uses two kernel groups. Level 26 separates the kernel types by
+their matched directions, retains the variance and incidence comparisons,
+and applies the additional low-deficit prices from
+\path{experiments/r27_declared_prices.py}. The score-bin widths used
+on each rectangle are included in its certificate. Levels 28 and 29
+add the marked graph counts, and level 30 also charges four-high
+squares whose four representative frequencies have nonzero sum.
+Level 36 adds the conditional loss in
+\eqref{eq:r27-physical-component-loss} to level 30.
+\input{r27-dense-sparse-transfer.tex}
+\paragraph{Keeping the assignments on a maximizing line.}
+\input{r29-global-excess.tex}
+\input{r29-fixed-difference.tex}
+\input{r29-marked-line-excess.tex}
+\input{r29-maximum-line-hyperplanes.tex}
+\paragraph{The upper range of the maximal coefficient.}
+\input{r27-highwing-price.tex}
+\input{r28-signed-farwing.tex}
+
+\begin{proof}[Proof of Theorem~\ref{thm:r26-unrestricted}]
+Suppose a finite strategy has $S>t=63/100$. The entry estimate of
+Lemma~\ref{lem:r28-sparse-entry} gives $M>89/125$. Since $J\ge S>5/8$,
+Lemma~\ref{lem:r28-crossed-planes} makes the high set sum-free.
+Lemma~\ref{lem:r27-sparse-marked-line} excludes $w\le1/4$ and
+excludes the case in which $E$ lies in no exterior affine hyperplane.
+Thus $E\subset C$ with relative density $1/2<p\le1$. On the
+complementary kernel every pair has signed mean at most $d$.
+Lemma~\ref{lem:r26-affine-projection} gives $\mu_s\le u$, hence
+$2t<d+u=3/2-M/4$ and $M<24/25$.
+
+The certificate in \path{experiments/r29_affine_and_line.json.gz}
+covers the closed rectangle $[89/125,24/25]\times[1/2,1]$.
+Through $M=3/4$ it uses the type-$17$ comparison following
+Theorem~\ref{thm:r28-sparse}. On the central range the verifier uses
+the indicated type-$17$ comparison, the marked hyperplane comparison of
+Lemma~\ref{lem:r29-marked-hyperplanes}, or the conditional kernel
+calculation above. The marked calculation also uses
+Lemma~\ref{lem:r29-fixed-difference} on the leaves that price the
+two outside kernel positions. On leaves using the four secondary anchors,
+Lemma~\ref{lem:r29-marked-line-excess} supplies the excess bound on
+uniform translates from Theorem~\ref{thm:r29-global-excess}. Lemma~\ref{lem:r28-signed-farwing}
+and its accompanying $276$ conditional rectangles cover $M\ge114/125$.
+
+The verifier \path{experiments/r26_adaptive_dense.py} checks
+each stored witness on its original closed parameter interval.
+It sorts all coefficient endpoints and checks that the density
+intervals active across each consecutive pair cover $[1/2,1]$.
+Closedness also covers every endpoint. Each of the $1{,}212$
+rectangles gives $S\le t$, which contradicts $S>t$.
+
+We obtain $\Pr(\mathrm{win})\le(5+t)/16=\frac{563}{1600}$ in every
+finite game. Finite-cylinder approximation of each player's choice
+changes the win probability by at most the sum of the two error
+probabilities, which tends to zero. This proves the same upper
+bound for all measurable strategies.
+\end{proof}

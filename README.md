@@ -1,3 +1,19 @@
+# Levine's two-player hat problem
+
+## Latest upper bound · 19 November 2026
+
+For independent fair hat stacks and arbitrary measurable strategies, the new computer-assisted proof gives
+
+$$
+\frac{7}{20} \le V_2 \le \frac{11257}{32000} = 0.35178125.
+$$
+
+The gap to the known five-hat strategy is $57/32000$. The repository records the proof as **self-audited**, with independent review pending.
+
+**[Read the proof (PDF)](research_checkpoints/levine_v2/affine_20261119/delivered/Levine_affine_upper_bound_v1.pdf)** · [Proof source, certificates, and replay instructions](research_checkpoints/levine_v2/affine_20261119/README.md)
+
+## Earlier rank-four project
+
 Recent computer-assisted work showed an improved upper bound of V_2 \leq 805/2240 for Levine's hat problem in the two-player setting. See PROOF_WEAK and proof_weak.pdf for the problem setting and definitions. These should be accessible in the source folder; if they are not, terminate immediately & await further instruction.
 
 Your goal is to prove the following conjecture: Conjecture. A_4(\Pi) = 171/16, and hence V_2 \leq 57/160. As per the approach in proof_weak.pdf, the only case that remains is showing A_4(\Pi) \leq 171/16 in the none-sharp all separated case. As such, it suffices to prove the simpler claim: for none-sharp all separated projections, A_4(\pi) \leq 171/16.
