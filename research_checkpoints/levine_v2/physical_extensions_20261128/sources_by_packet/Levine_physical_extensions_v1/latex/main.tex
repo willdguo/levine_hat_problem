@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[left=0.96in,right=0.96in,top=0.95in,bottom=0.95in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Physical extensions in Levine's two-player hat problem}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\setlength{\emergencystretch}{1.5em}
+\title{Physical extensions in Levine's two-player hat problem}
+\author{}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two independent fair stacks and arbitrary measurable strategies, the
+probability that both players select white hats is at most
+$2012503/5734400=0.3509526715\ldots$. We fix three generators in
+the output sign group and compare their four-dimensional extensions.
+At the cutoff $323/100$, an exact catalogue leaves three families.
+In two of them, conditioning on equal signs identifies physical hats
+and reduces the estimate to an ordinary game on fewer hats. In the
+third, eight samples of the same strategy must fit a small set of
+sign patterns. The gap to the recursive three-hat strategy is
+$5463/5734400$.
+\end{abstract}
+
+\section{The bound and the choice of an anchor}
+Let $X,Y$ be independent sequences of independent fair signs. Each player
+sees the other stack and selects an index in their own. The signed
+correlation is $W(f,g)=\E[X_{f(Y)}Y_{g(X)}]$ and its supremum is $U$.
+Both selected signs are marginally fair, so $V_2=(1+U)/4$.
+Write
+\[
+ s_i(y)=\E_X[X_i y_{g(X)}],\qquad
+ R_g(y)=\tfrac12\bigl(\sup_i s_i(y)-\inf_i s_i(y)\bigr),
+ \qquad w=\E R_g(Y).
+\]
+Because $s_i(-y)=-s_i(y)$, choosing the best available index gives
+$\sup_f W(f,g)=w$ (with arbitrarily accurate choices if needed).
+We use the unrestricted estimate $\E(R_g-1/8)_+\le9/32$ from
+\cite[Theorem 1]{walsh}. In particular $U\le13/32$. Each conditional
+use of this estimate below is on two independent product stacks.
+
+\begin{theorem}
+For arbitrary measurable choices on the two stacks,
+\[
+ \frac7{20}\le V_2\le\frac{2012503}{5734400}<0.351 .
+\]
+\end{theorem}
+\begin{proof}
+For the lower bound, use successive blocks of three hats. On a mixed
+block, $g$ chooses index $a$ with $X_a=+1$, $X_{a+1}=-1$, and $f$
+chooses $a$ with $Y_a=+1$, $Y_{a-1}=-1$, using cyclic indices.
+Each skips a monochromatic observed block. On a mixed $Y$ block with
+chosen index $a$, the integral over mixed $X$ of the signed payoff is
+$(Y_a-Y_{a-1})/4=1/2$. The unconditional contribution with both
+blocks mixed is $3/8$. A single skipped block gives zero by fairness
+of the outside signs. Both players skip with probability $1/16$ and
+then face a fresh game. The correlation $u$ of this rule satisfies
+$u=3/8+u/16$, giving $u=2/5$ and $V_2\ge7/20$.
+
+For the upper bound it suffices to treat a finite-output cylinder rule $g$. Indeed,
+one may truncate its output and then approximate the resulting finite
+partition by cylinders, in total disagreement probability. Replacing $g$
+on mass $\varepsilon$ changes each $s_i$ by at most $2\varepsilon$,
+uniformly in $i,y$. This transfers a uniform upper bound for $w$ to all
+measurable rules.
+
+Take the sign group $\Gamma=\{-1,1\}^n$ on the finite output labels,
+with coordinatewise multiplication. Among homomorphisms $T:\F^3\to
+\Gamma$ choose one maximizing the sum of $R_g(Tv)$ over the seven
+nonzero positions. At these positions fix directed pairs of distinct
+input hats realizing the half-range. All extrema exist, since every
+unobserved input hat has score zero. At a zero range any distinct
+pair attains it. For $y\in\Gamma$ extend $T$ by the fourth generator
+$y$ to a map $S_y:\F^4\to\Gamma$. Choose witnesses at the eight
+new positions, retaining the seven old pairs. For $v\ne0$ put
+$A_v=(X_{i_v}-X_{j_v})/2$. Each physical output $j$ defines a
+frequency $r_j$ by $(S_yv)_j=(-1)^{r_j\cdot v}$. The scores
+$w_v=R_g(S_yv)=\E_X[A_v(-1)^{r_{g(X)}\cdot v}]$ therefore use a
+single frequency on all positions for each $X$.
+
+Every three-dimensional formal hyperplane has interior sum at most
+that of $T$. Subtract its sum from the total of all fifteen positions.
+With $L=323/100$, $M=13/4$, $d=M-L=1/50$, and $C=727/224$, we get
+\[
+ B(y):=\sum_{v\in\F^3}R_g(yTv)
+      =\min_{a\ne0}\sum_{a\cdot v=1}w_v,\qquad
+ \E B(Y)=8w.
+\]
+This counts formal positions with their multiplicities even for a
+noninjective map. If $G=\{B>L\}$ is empty, $8w\le L$. Otherwise
+Section~\ref{sec:catalogue} shows that all its members belong to a
+single family. Sections~\ref{sec:triangle-compression},
+\ref{sec:cycles} and~\ref{sec:book-short} give respectively
+\[
+ 8w\le L+d/128,\qquad 8w\le L+d/64,\qquad
+ 8w\le L+(C-L)/32 .
+\]
+The last right-hand side is the largest. Dividing it by eight gives
+$w\le578903/1433600$. Taking the supremum yields the theorem.
+\end{proof}
+
+\input{catalogue}
+\input{triangle}
+\input{cycle}
+\input{book}
+\begin{thebibliography}{2}
+\bibitem{walsh}
+\emph{A sharp positive-part estimate for Levine's two-player hat problem},
+Theorem 1 and Sections 2--5 (28 November 2026).
+\href{https://github.com/willdguo/levine_hat_problem/tree/84cabd3ec86627f2874312dc6acb2e36d94af71b/research_checkpoints/levine_v2/walsh_hinge_20261128}{Manuscript and integer verifier}.
+\bibitem{exterior}
+\emph{A shared triangle in Levine's two-player hat problem},
+Sections 2--5 (28 November 2026).
+\href{https://github.com/willdguo/levine_hat_problem/tree/3ce141897c5ecfce512229cd0085d4e21d991a6d/research_checkpoints/levine_v2/exterior_refinements_20261128}{Manuscript, catalogue method and integer certificates}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,5 @@
+# PHYSICAL_EXTENSIONS v1 reconstruction brief
+
+Start from the ordinary two-stack game with arbitrary measurable index selectors. Fix a three-generator output map maximizing the sum of the seven interior half-ranges and extend by a uniform fourth sign word, preserving the seven physical witnessing pairs. The target is a uniform bound $578903/1433600$ on the mean half-range. [Claim contract](CLAIM_CONTRACT_v1.md)
+
+Reconstruct the strict catalogue cutoff $323/100$ from the uniform cut-distance test, account for every quotient and physical rank, and reproduce the weighted bounds and physical cover checks. Verify that a single anchor cannot change between the three surviving families. For a triangle or five-cycle, identify which equal-sign conditions preserve the anchor action and give an ordinary product game. For the book, keep the physical output labels fixed in the sampling argument and allow auxiliary hats and repeated labels throughout. Compute the three correlation bounds and take their maximum. [Calculation record](../../EVIDENCE/CATALOGUE.md)

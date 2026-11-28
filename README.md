@@ -5,6 +5,18 @@
 For arbitrary measurable strategies on two independent fair stacks,
 
 $$
+\frac7{20}\le V_2\le\frac{2012503}{5734400}\approx 0.3509526716.
+$$
+
+This closes 33.1% of the gap left by the previous upper bound of $2519/7168$. The remaining gap to $7/20$ is $5463/5734400$. The proof compares extensions of seven fixed pairs of physical hats. At the new cutoff an exhaustive catalogue leaves a triangle, a five-cycle, or a nine-hat graph. The nine-hat case sets the final bound. The repository records the result as **self-audited**, with independent review pending.
+
+**[Read the new upper-bound proof (PDF)](research_checkpoints/levine_v2/physical_extensions_20261128/delivered/Levine_physical_extensions_v1.pdf)** · [Proof sources, integer certificates, and replay instructions](research_checkpoints/levine_v2/physical_extensions_20261128/README.md)
+
+## Previous upper bound · 28 November 2026
+
+For arbitrary measurable strategies on two independent fair stacks,
+
+$$
 \frac7{20}\le V_2\le\frac{2519}{7168}\approx 0.3514229911.
 $$
 
@@ -12,7 +24,7 @@ The new proof subtracts $1/7168$ from $45/128$. The remaining gap to $7/20$ is $
 
 **[Read the upper-bound proof (PDF)](research_checkpoints/levine_v2/exterior_refinements_20261128/delivered/Levine_exterior_bound_v1.pdf)** · [Price-interval proof (PDF)](research_checkpoints/levine_v2/exterior_refinements_20261128/delivered/Levine_price_interval_v1.pdf) · [Proof sources, integer certificates, and replay instructions](research_checkpoints/levine_v2/exterior_refinements_20261128/README.md)
 
-## Previous upper bound · 28 November 2026
+## Earlier upper bound · 28 November 2026
 
 For two independent fair stacks and arbitrary measurable strategies, the win probability satisfies
 
