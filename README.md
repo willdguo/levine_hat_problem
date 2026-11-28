@@ -5,12 +5,14 @@
 For two independent fair stacks and arbitrary measurable strategies, the win probability satisfies
 
 $$
-\frac{7}{20}\le V_2<\frac{45}{128}=0.3515625.
+\frac{7}{20}\le V_2<\frac{45}{128}-2^{-40972}.
 $$
 
-The remaining gap is less than $1/640$. The computer-assisted proof gives a sharp estimate for the upper tail of a player's best-response score. Its repository review status is **self-audited**, with independent review pending.
+The new proof gives an explicit correction to $45/128=0.3515625$. The remaining gap to $7/20=0.35$ is less than $1/640-2^{-40972}$. A second paper determines the largest correlation among strategies attaining the sharp Walsh estimate. Both results are **self-audited**, with independent review pending.
 
-**[Read the five-page proof (PDF)](research_checkpoints/levine_v2/walsh_hinge_20261128/delivered/Levine_Walsh_hinge_v1.pdf)** · [Proof source, integer certificates, and replay instructions](research_checkpoints/levine_v2/walsh_hinge_20261128/README.md)
+**[Read the new upper-bound proof (PDF)](research_checkpoints/levine_v2/hinge_refinements_20261128/delivered/Levine_output_concentration_v1.pdf)** · [Equality cases (PDF)](research_checkpoints/levine_v2/hinge_refinements_20261128/delivered/Levine_Walsh_hinge_equality_v1.pdf) · [Proof sources and replay instructions](research_checkpoints/levine_v2/hinge_refinements_20261128/README.md)
+
+The original five-page argument proves the sharp estimate for the upper tail of the best-response score and the strict bound $V_2<45/128$. [Walsh proof (PDF)](research_checkpoints/levine_v2/walsh_hinge_20261128/delivered/Levine_Walsh_hinge_v1.pdf) · [Integer certificates and replay instructions](research_checkpoints/levine_v2/walsh_hinge_20261128/README.md)
 
 ## Previous upper bound · 19 November 2026
 

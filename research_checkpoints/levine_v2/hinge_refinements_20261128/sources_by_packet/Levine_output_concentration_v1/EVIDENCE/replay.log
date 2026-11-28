@@ -1,0 +1,3 @@
+Adaptive cutoff: 40960 labels, tail threshold 255/2048.
+Two Taylor lower bounds passed; squared-coefficient slack 267/79691776.
+Unrestricted winning probability is strictly below 45/128 - 2^(-40972).

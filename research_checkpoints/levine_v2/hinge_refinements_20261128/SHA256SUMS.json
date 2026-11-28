@@ -1,0 +1,21 @@
+{
+  "DELIVERED_MANIFEST.json": "efe45d00db14ce8d6d6f2f9d22504f9684eb0d75a7ad3037ccab598ac26b576d",
+  "README.md": "7a4ade02c60fbc7ecd7f864e459dffaae27fb1c408bb67a51fba6149b0a711c9",
+  "delivered/Levine_Walsh_hinge_equality_v1.pdf": "cc31c30c39331f6f41daed394a39236dade08932d05fd848ee0995aff9d60932",
+  "delivered/Levine_output_concentration_v1.pdf": "6dc0efdc836739575add78337737f21fbc7a361386ecf701ce8694b4173d2ff0",
+  "replay.py": "99ef9a25bf6c999161e9be201acfc6d2d90e49f1c6de5386a8ee6a89d25c27bd",
+  "sources_by_packet/Levine_Walsh_hinge_equality_v1/CANDIDATES/WALSH_HINGE_EQUALITY_v1/CANDIDATE_PROOF_v1.md": "8d41b20460f9977b8a7fbf820449e7179cd27b586389186fb0cd4a3509649966",
+  "sources_by_packet/Levine_Walsh_hinge_equality_v1/CANDIDATES/WALSH_HINGE_EQUALITY_v1/CLAIM_CONTRACT_v1.md": "f8d9e74aa199cc62d014fda49ba740d1b88bdd30b52bb4f40f55a4807ec83305",
+  "sources_by_packet/Levine_Walsh_hinge_equality_v1/CANDIDATES/WALSH_HINGE_EQUALITY_v1/PREAUDIT_BRIEF_v1.md": "c4b08b64a2ee8f4fbefb4cf3f6744feadfe27530bf44e94fab5cbb3dcf7d37e7",
+  "sources_by_packet/Levine_Walsh_hinge_equality_v1/EVIDENCE/VERIFICATION_v1.md": "08c36975de52ae5b921e5c6c60a3944814a2c7ea17d652926c9d4dc9a12bc46b",
+  "sources_by_packet/Levine_Walsh_hinge_equality_v1/EVIDENCE/replay.log": "2245cacab54b69c5a13fdb61cd5fc4c32e5af7ee5d02faacf726919a5a5f74ac",
+  "sources_by_packet/Levine_Walsh_hinge_equality_v1/experiments/verify.py": "b295c1f035df25300b5e6652dfb1266a96132d0fe39cc3719978ea8272c065d9",
+  "sources_by_packet/Levine_Walsh_hinge_equality_v1/latex/main.tex": "80f7540f14ee7e87fc59e478b271a085fce0a768ef89b4439ac696ad85393ea7",
+  "sources_by_packet/Levine_output_concentration_v1/CANDIDATES/OUTPUT_CONCENTRATION_v1/CANDIDATE_PROOF_v1.md": "1c780c87d18808a9ebc67530ecc96d67ee2343de376433b2603d90face2cc0bc",
+  "sources_by_packet/Levine_output_concentration_v1/CANDIDATES/OUTPUT_CONCENTRATION_v1/CLAIM_CONTRACT_v1.md": "600419fc8bd3f2ca84b51db1710637101f2ad6909e78adc6bf43e188a2cc1174",
+  "sources_by_packet/Levine_output_concentration_v1/CANDIDATES/OUTPUT_CONCENTRATION_v1/PREAUDIT_BRIEF_v1.md": "72ac5e0ef7f0c4d67049b66e42da17a09a57bc1cc02f0c8c81ae7fb7b5df0d87",
+  "sources_by_packet/Levine_output_concentration_v1/EVIDENCE/VERIFICATION_v1.md": "bf3c7c628cbd44ffdc5e61b4090d7d8765dd948de0d13ca230c6917af4223f07",
+  "sources_by_packet/Levine_output_concentration_v1/EVIDENCE/replay.log": "b5b7ea061d7ae092ab06ae65485e08a73d62abdd69c158af961c8800c0ad6d13",
+  "sources_by_packet/Levine_output_concentration_v1/experiments/verify.py": "e8d67d086da96fc2ea456532417b3bafc47b44822ab6027ee8a5ac63ded40515",
+  "sources_by_packet/Levine_output_concentration_v1/latex/main.tex": "3a26a5ff25621c96a39830119b3a0ef425f84827ee30314d529c4de34a6c1536"
+}
