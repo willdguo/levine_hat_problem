@@ -1,0 +1,115 @@
+\section{Independent physical signs in five cyclic output classes}
+\label{sec:cycle-classes}
+
+Let $c(x)$ be any rotation-equivariant deterministic rule selecting
+a falling arc of a mixed five-cycle word. A falling arc goes from a
+positive sign to a negative one in the chosen cyclic order. Suppose there are
+five physical $X$ hats and five disjoint nonempty sets $J_0,\ldots,J_4$
+of physical $Y$ labels. On a mixed five-hat word $x$, let $g$ select
+an arbitrary label in $J_{c(x)}$. Selections may use all physical
+inputs, and the rule on the five-head monochrome is arbitrary. Then
+\[
+                       \mathbb E R_g\le \frac{101}{256}<\frac25.
+\]
+If the mixed-input class is wrong on a set of probability $q$, replace
+that output by any member of the prescribed class. At each changed
+$X$ word the two selected physical $Y$ labels are distinct and have
+mean absolute sign difference one. Multiplication by $X_{f(Y)}$ for
+any opposing rule preserves this absolute difference. Consequently
+the ordinary correlation changes by at most $q$, even after optimizing
+the opponent, and $\mathbb E R_g\le101/256+q$.
+
+\paragraph{Physical conditioning.}
+Assign every remaining $Y$ label to one of the five sets, and choose
+one representative from each set. Condition on each $Y$ sign divided
+by its representative. Five independent uniform signs $z_j$ remain.
+Independently, condition all nonhead $X$ hats on their signs divided
+by one reference outside hat. Add an ignored outside hat if needed.
+The remaining $X$ randomness consists of the five independent head
+signs and one independent fair outside sign $u$. Every physical
+outside input is now either $u$ or $-u$. This argument also holds on
+a countable stack, since the representative signs and all their
+within-set ratios have the indicated law on every finite cylinder.
+
+For fixed $Y$ the half-range is convex in the vector of $X$-averaged
+scores. Taking the conditional $X$ half-range before averaging over
+the outside ratios therefore gives an upper bound. Enlarge the
+conditional $X$ action set to all five head signs and both $u,-u$.
+For each mixed head word $x$ and each $u$, the conditional $Y$
+output is $z_{c(x)}$ times a sign that may depend arbitrarily on
+$(x,u)$. On monochrome it may be any signed $z_j$. These conditional
+sign choices are independent of the five remaining random $Y$ signs.
+Scores are odd in $z$, so their expected half-range is their
+expected maximum. We bound this finite game by $404/1024$.
+
+\paragraph{Mixed columns and the monochrome.}
+Use score units of $1/32$. Rotations give six orbits of mixed head
+words. Four orbits have one falling arc. Representatives $--+-+$
+and $-+-++$ of the other two each have two falling arcs, in positions
+$\{2,4\}$ and $\{1,4\}$ with indexing from zero. The two choices
+determine the rule on all mixed words by rotation. Each class thus
+contains six words and the remaining four classes are cyclic shifts
+of class zero. When the two output
+signs at $(x,1),(x,-1)$ agree, the word contributes $x$ or $-x$ to
+the five head entries of its column and zero to the outside entry.
+When they disagree, it contributes zero to the five head entries
+and $1$ or $-1$ to the outside entry. For fixed agreeing words and
+signs, the objective is convex in the outside coefficient of each
+column. If $b$ words disagree, it is enough to take that coefficient
+to be $b$ or $-b$. Reversing the independent sign of the entire
+column allows the choice $b$. When $b=0$ the two signs of the
+entire head column are likewise equivalent. This leaves $3^6$
+class patterns before collecting duplicates.
+
+Write $h_i(z)$ for the total mixed score of head $i$ in these units,
+and $B(z)$ for the mixed score of $u$. On the monochrome the five
+head scores receive a common addition $m(z)$ of mean zero. Subtract
+it from every row. The outside rows now have form
+\[
+              B(z)+d_+(z),\qquad -B(z)+d_-(z).
+\]
+On a monochrome with physical common head sign $H$ the contributions
+to $d_+$ and $d_-$ are respectively $(u-H)/2$ and $(-u-H)/2$
+times the selected signed $z_j$. Each of these functions is a sum
+of two signed coordinates of $z$. The two functions use disjoint
+monochrome input words. By convexity, maximizing the expected maximum
+of the seven rows requires only $d_+=\pm2z_j$ and $d_-=\pm2z_k$.
+All one hundred such pairs are available in the finite game.
+
+\paragraph{Integer calculation.}
+For an integer row $a$ put
+\[
+     H_t(a)=\sum_{z\in\{-1,1\}^5}(a\cdot z-t)_+ .
+\]
+This is invariant under changing any coefficient's sign and
+nondecreasing in its magnitude. Indeed, averaging over the sign
+of that coordinate gives an even convex function of its coefficient.
+Let $a_i$ be the coefficient vector of $h_i$ and $b$ the nonnegative
+coefficient vector of $B$. For every threshold $t$, the expected
+maximum in ordinary units is at most $1/1024$ times
+\[
+  32t+\sum_{i=0}^4 H_t(a_i)+2\max_{0\le j<5} H_t(b+2e_j).
+\]
+This follows by bounding the maximum by $t$ plus the seven positive
+parts above $t$. The two outside shifts were maximized separately.
+Consequently the test is monotone in all six column magnitudes.
+
+The standard-library C++ verifier
+\path{experiments/five_buckets.cpp} treats each of
+the four tie rules. In every case it constructs all 109 distinct
+absolute column profiles and their 39 coordinatewise maximal
+profiles. It assigns each actual profile to its first dominating
+maximal profile. Of the $39^5$ maximal five-tuples, cyclic rotation
+leaves exactly $18{,}044{,}871$ representatives. The verifier tries all
+integer thresholds from zero through thirteen. If any resulting bound
+is at most $404$, every tuple assigned to this majorant already passes.
+For each remaining majorant it checks its assigned actual profiles
+with the same thresholds. For tie positions $(2,1),(2,4),(4,1),(4,4)$
+the remaining absolute-tuple counts are respectively $72,81,81,126$,
+giving $300,323,323,593$ signed tuples after the column reversals.
+For each signed tuple and each of the one hundred monochrome choices the
+verifier sums the maximum of the seven rows on all $32$ signs $z$.
+The largest remaining sums are $368,404,404,404$, respectively.
+Thus all four rules satisfy the claimed upper bound, and three
+attain it in the enlarged finite signed game. The calculation uses
+integer arithmetic throughout.

@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=1in,right=1in,top=0.88in,bottom=0.88in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={The sharp price interval below one eighth in Levine's hat problem}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\F}{\mathbb F_2}
+\setlength{\emergencystretch}{1.5em}
+\title{The sharp price interval below one eighth\\in Levine's hat problem}
+\author{}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The unrestricted positive-part estimate for Levine's two-player hat
+problem is exactly linear immediately below the threshold \(1/8\).
+Lowering that threshold by \(h\) raises the optimal positive part by
+\(15h/16\) for every \(0\le h\le2^{-(2^{48}+17)}\). Two successive
+three-hat rules attain the formula. The proof turns near equality on
+a finite Walsh chart into a quantitative approximation by three
+physical quarter-cylinders.
+\end{abstract}
+Let \(X,Y\) be independent stacks of independent fair signs. For a
+measurable rule \(g(X)\) selecting a physical \(Y\) hat, define
+\[
+ s_i(y)=\E_X[X_i y_{g(X)}],\qquad
+ R_g(y)=\tfrac12(\sup_i s_i(y)-\inf_i s_i(y)),\qquad
+ K(t)=\sup_g \E(R_g-t)_+.
+\]
+The price is the cost of activating a response on a pair of opposite
+observations. The sharp formula above the first threshold is
+\(K(t)=\tfrac34(\tfrac12-t)\) for \(1/8\le t\le1/2\)
+\cite[Theorem 1]{walsh}.
+\input{interval}
+
+\begin{thebibliography}{2}
+\bibitem{walsh}
+\emph{A sharp positive-part estimate for Levine's two-player hat problem}
+(28 November 2026).
+\href{https://github.com/willdguo/levine_hat_problem/tree/84cabd3ec86627f2874312dc6acb2e36d94af71b/research_checkpoints/levine_v2/walsh_hinge_20261128}{Manuscript and integer verifier}.
+\bibitem{equality}
+\emph{Equality in the sharp Walsh hinge for Levine's hat problem}
+(28 November 2026), Sections 2--4.
+\href{https://github.com/willdguo/levine_hat_problem/tree/46ad35b0d5ee921ad0d59b319170697eebeb899d/research_checkpoints/levine_v2/hinge_refinements_20261128}{Manuscript and integer verifier}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,5 @@
+# Price-interval verification
+
+**Review status — self-audited.** The proof uses the earlier four-dimensional exterior inequality and the published seven-position equality classification. The denominator \(2^{14}\) forces a nearly extremal seven-position graph onto the exact finite list. The four-profile estimate at \(b=1\) bounds the approximation by a single outside hat with error at most \(5\lambda\). The replay checks the resulting numerical strict inequalities and the final affine formula with exact rational arithmetic. [Recorded replay](replay.log) · [Complete proof](../latex/interval.tex)
+
+The dependency check is reproducible from the two earlier packets. Their status is also self-audited. [Walsh packet](https://github.com/willdguo/levine_hat_problem/tree/84cabd3ec86627f2874312dc6acb2e36d94af71b/research_checkpoints/levine_v2/walsh_hinge_20261128) · [Equality packet](https://github.com/willdguo/levine_hat_problem/tree/46ad35b0d5ee921ad0d59b319170697eebeb899d/research_checkpoints/levine_v2/hinge_refinements_20261128)

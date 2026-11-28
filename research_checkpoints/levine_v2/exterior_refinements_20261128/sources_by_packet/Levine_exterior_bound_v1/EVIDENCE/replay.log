@@ -1,0 +1,15 @@
+10,445 quotient-space orbits generated. The unique rank-eight orbit clears the cutoff.
+1669715 post-minor cut spaces, zero signed survivors
+107 records in 14 oriented classes. Thirteen have value 13/4, one has value 727/224.
+tie choices 2,1, 109 absolute profiles, 39 maximal, 18044871 cyclic tuples, 72 residual profiles, 300 signed configurations, largest residual 368/1024
+tie choices 2,4, 109 absolute profiles, 39 maximal, 18044871 cyclic tuples, 81 residual profiles, 323 signed configurations, largest residual 404/1024
+tie choices 4,1, 109 absolute profiles, 39 maximal, 18044871 cyclic tuples, 81 residual profiles, 323 signed configurations, largest residual 404/1024
+tie choices 4,4, 109 absolute profiles, 39 maximal, 18044871 cyclic tuples, 126 residual profiles, 593 signed configurations, largest residual 404/1024
+Twelve common normals give support 39. The eleven mixed-word gaps are [16, 32, 16, 16, 32, 16, 16, 16, 16, 16, 16].
+Five exterior normals give support 65/4 and a minimum mixed-word gap of four.
+Five exterior normals give support 65/4 and a minimum mixed-word gap of four.
+Both five-cycle losses use exactly the oriented edges in the catalogue.
+104 triangle records passed all 15 anchor tests: 94 with gap 16, 10 with gap 32.
+The nine-vertex record has 15 distinct edges.
+132 projected-error certificates pass. The two slopes are 23/96 and 13/32.
+Correlation at most 727/1792. Win probability at most 2519/7168.

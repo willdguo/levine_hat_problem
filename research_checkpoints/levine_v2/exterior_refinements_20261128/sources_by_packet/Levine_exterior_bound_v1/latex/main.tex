@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[left=1in,right=1in,top=0.94in,bottom=0.94in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={A shared triangle in Levine's two-player hat problem}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\F}{\mathbb F_2}
+\setlength{\emergencystretch}{1.5em}
+\title{A shared triangle in\\Levine's two-player hat problem}
+\author{}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For arbitrary measurable strategies on two independent fair stacks, the
+optimal win probability is at most \(2519/7168\).
+We fix seven witnessing pairs of hats while varying the fourth
+generator of a Walsh chart. An exact finite classification shows that
+every sufficiently large extension of this fixed chart must use the
+same three physical hats. The signs on the resulting output classes are independent. This bounds
+the frequency of large extensions unless at most six output hats carry
+nearly all choices on the mixed inputs.
+The sharp positive-part estimate at \(1/8\) bounds this last case.
+\end{abstract}
+
+\section{The unrestricted bound}
+Let \(X,Y\) be independent sequences of independent fair signs. Each
+player sees the other stack and selects a hat in their own. Put
+\[
+ W(f,g)=\E[X_{f(Y)}Y_{g(X)}],\qquad U=\sup_{f,g}W(f,g).
+\]
+Each selected sign is marginally fair. The optimal probability of two
+white hats is therefore \(V_2=(1+U)/4\). For a rule \(g\) put
+\[
+ s_i(y)=\E_X[X_i y_{g(X)}],\qquad R_g(y)=\tfrac12
+                 \bigl(\sup_i s_i(y)-\inf_i s_i(y)\bigr).
+\]
+Since \(s_i(-y)=-s_i(y)\), pairing opposite observations and choosing
+the first index within any given error of the supremum gives
+\begin{equation}\label{eq:triangle-repair-score-best}
+             \sup_f W(f,g)=\E R_g(Y).
+\end{equation}
+Each difference of two scores is at most \(\E|X_i-X_j|\le1\).
+The recursive three-hat strategy gives \(U\ge2/5\). We use the
+unrestricted Walsh estimate \(\E(R_g-1/8)_+\le9/32\) of
+\cite[Theorem 1]{walsh}, which also gives \(U\le13/32\).
+
+\begin{theorem}\label{thm:main}
+For arbitrary measurable strategies,
+\[
+             \frac7{20}\le V_2\le\frac{2519}{7168}=\frac{45}{128}-\frac1{7168}.
+\]
+\end{theorem}
+\begin{proof}
+We prove \(U\le u=727/1792\). Suppose \(U>u\). Since \(U>2/5\)
+and \(u>513/1280\), we can choose a finite-output cylinder rule \(g\)
+with
+\[
+       w=\E R_g>\max\left\{u,\;\frac{513}{1280},\;\frac38+\frac U{16}\right\}.
+\]
+Indeed truncating the output and approximating the resulting finite
+partition by cylinders approximates any measurable rule in disagreement
+probability. Disagreement on mass \(\epsilon\) changes every score
+by at most \(2\epsilon\), uniformly in \(y\).
+
+Write \(\Gamma=\{-1,1\}^n\) for the finite set of output signs with
+coordinatewise multiplication. Among all homomorphisms \(T:\F^3\to
+\Gamma\) choose one maximizing \(\sum_v R_g(Tv)\). At each of its
+seven nonzero positions fix a directed pair of distinct input hats
+attaining the range, and keep these seven pairs throughout. In a
+cylinder rule the unobserved input hats all have score zero, so all
+extrema are attained. A zero range permits any distinct pair.
+
+For \(y\in\Gamma\), extend \(T\) to \(L:\F^4\to\Gamma\) by the
+fourth generator \(y\), choosing witnessing pairs at the other eight
+positions. For \(v\ne0\) set \(A_v=(X_{i_v}-X_{j_v})/2\), oriented
+so that \(w_v=R_g(Lv)=\E_X[A_v(Lv)_{g(X)}]\).
+Each physical output coordinate \(j\) has a frequency \(r_j\in\F^4\)
+with \((Lv)_j=(-1)^{r_j\cdot v}\). At each \(X\) the one frequency
+\(r_{g(X)}\) thus contributes to all fifteen scores.
+
+Every formal three-dimensional hyperplane has interior sum at most that
+of the fixed anchor by maximality of \(T\). Subtracting from the total
+sum over \(\F^4\), and then averaging in the finite sign group, gives
+\[
+ B(y):=\sum_{v\in\F^3}R_g(yTv)
+       =\min_{a\ne0}\sum_{a\cdot v=1} w_v,\qquad
+ \E B(Y)=8w.
+\]
+All formal positions count with multiplicity if a generator is dependent.
+Section~\ref{sec:raw-catalogue} proves \(B(y)\le13/4\) and classifies
+every extension with \(B(y)>649/200\). The two five-cycle classes
+would imply \(w<513/1280\) by Section~\ref{sec:cycle-classes}.
+One class has fifteen different unordered edges and \(B(y)\le727/224\).
+The other eleven contain a repeated triangle.
+
+Put \(c=649/200\), \(e=(3/4)(13/4-c)=3/800\), and \(G=\{y:B(y)>c\}\).
+Since \(8w>727/224\), at least one extension exceeds \(727/224\).
+It is a triangle class. The anchor argument in
+Section~\ref{sec:common-raw-exteriors} shows that three pairs occur
+twice each among the seven fixed witnesses. This rules out the
+all-distinct class in every extension of this same anchor.
+Every extension in \(G\) is now a repeated-triangle extension.
+Section~\ref{sec:common-raw-exteriors} identifies the same three mixed
+input cylinders and the same three output classes on the whole of \(G\).
+Section~\ref{sec:sixteen} uses the two finite stability estimates
+to prove \(\Prb(G)\le1/16\) whenever \(w\) satisfies the strict
+inequalities above. Therefore
+\[
+    w\le\frac18\left(\frac1{16}\frac{13}{4}
+                  +\frac{15}{16}\frac{649}{200}\right)
+        =\frac{2077}{5120}=\frac{727}{1792}-\frac1{35840}.
+\]
+This final contradiction proves the theorem.
+\end{proof}
+
+\input{shared-triangle}
+\input{packing}
+\input{repair}
+\input{catalogue}
+\input{five-buckets}
+\begin{thebibliography}{1}
+\bibitem{walsh}
+\emph{A sharp positive-part estimate for Levine's two-player hat problem},
+Theorem 1 and Sections 2--5 (28 November 2026).
+\href{https://github.com/willdguo/levine_hat_problem/tree/84cabd3ec86627f2874312dc6acb2e36d94af71b/research_checkpoints/levine_v2/walsh_hinge_20261128}{Manuscript and integer verifier}.
+\end{thebibliography}
+\end{document}

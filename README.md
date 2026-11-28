@@ -2,19 +2,31 @@
 
 ## Latest upper bound · 28 November 2026
 
+For arbitrary measurable strategies on two independent fair stacks,
+
+$$
+\frac7{20}\le V_2\le\frac{2519}{7168}\approx 0.3514229911.
+$$
+
+The new proof subtracts $1/7168$ from $45/128$. The remaining gap to $7/20$ is $51/35840$. It identifies the same three physical hats across the large four-dimensional Walsh charts and bounds how often those charts occur. The companion paper determines the sharp positive-part estimate immediately below $1/8$. Both results are **self-audited**, with independent review pending.
+
+**[Read the upper-bound proof (PDF)](research_checkpoints/levine_v2/exterior_refinements_20261128/delivered/Levine_exterior_bound_v1.pdf)** · [Price-interval proof (PDF)](research_checkpoints/levine_v2/exterior_refinements_20261128/delivered/Levine_price_interval_v1.pdf) · [Proof sources, integer certificates, and replay instructions](research_checkpoints/levine_v2/exterior_refinements_20261128/README.md)
+
+## Previous upper bound · 28 November 2026
+
 For two independent fair stacks and arbitrary measurable strategies, the win probability satisfies
 
 $$
 \frac{7}{20}\le V_2<\frac{45}{128}-2^{-40972}.
 $$
 
-The new proof gives an explicit correction to $45/128=0.3515625$. The remaining gap to $7/20=0.35$ is less than $1/640-2^{-40972}$. A second paper determines the largest correlation among strategies attaining the sharp Walsh estimate. Both results are **self-audited**, with independent review pending.
+The preceding proof gives an explicit correction to $45/128=0.3515625$. The remaining gap to $7/20=0.35$ is less than $1/640-2^{-40972}$. A second paper determines the largest correlation among strategies attaining the sharp Walsh estimate. Both results are **self-audited**, with independent review pending.
 
-**[Read the new upper-bound proof (PDF)](research_checkpoints/levine_v2/hinge_refinements_20261128/delivered/Levine_output_concentration_v1.pdf)** · [Equality cases (PDF)](research_checkpoints/levine_v2/hinge_refinements_20261128/delivered/Levine_Walsh_hinge_equality_v1.pdf) · [Proof sources and replay instructions](research_checkpoints/levine_v2/hinge_refinements_20261128/README.md)
+**[Read the preceding upper-bound proof (PDF)](research_checkpoints/levine_v2/hinge_refinements_20261128/delivered/Levine_output_concentration_v1.pdf)** · [Equality cases (PDF)](research_checkpoints/levine_v2/hinge_refinements_20261128/delivered/Levine_Walsh_hinge_equality_v1.pdf) · [Proof sources and replay instructions](research_checkpoints/levine_v2/hinge_refinements_20261128/README.md)
 
 The original five-page argument proves the sharp estimate for the upper tail of the best-response score and the strict bound $V_2<45/128$. [Walsh proof (PDF)](research_checkpoints/levine_v2/walsh_hinge_20261128/delivered/Levine_Walsh_hinge_v1.pdf) · [Integer certificates and replay instructions](research_checkpoints/levine_v2/walsh_hinge_20261128/README.md)
 
-## Previous upper bound · 19 November 2026
+## Earlier upper bound · 19 November 2026
 
 The preceding affine-averaging proof gives
 

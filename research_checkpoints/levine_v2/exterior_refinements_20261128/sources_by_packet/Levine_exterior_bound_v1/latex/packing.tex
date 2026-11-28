@@ -1,0 +1,110 @@
+\section{The probability of a large exterior}
+\label{sec:sixteen}
+
+Use the notation of Theorem~\ref{thm:main} and suppose \(\Prb(G)>1/16\).
+
+\paragraph{Independent signs on the three output classes.}
+The common-anchor argument gives three fixed directed input
+quarter-cylinders \(D_1,D_2,D_3\). Their prescribed anchor frequencies
+specify three pairwise disjoint sets \(J_1,J_2,J_3\) of physical output
+labels. Let
+\[
+ \eta=\sum_i\Prb(D_i,\ g(X)\notin J_i),\qquad
+ \mu_i(j)=\Prb(D_i,\ g(X)=j)\quad(j\in J_i).
+\]
+For each \(y\in G\), the chart prescribes one fourth sign on each
+\(D_i\). Let \(q(y)\) be the mass in the correct anchor classes on
+which this fourth sign is wrong. Every other frequency error has total
+mass \(\eta\). The two stability certificates in Section~\ref{sec:raw-catalogue} give
+\[
+ q(y)+\eta<e=\frac3{800},\qquad
+ q(y)+\frac{\eta}{4}<\kappa=\frac{13}{6400},
+\]
+using \(13/4-B(y)<1/200\). Write
+\[
+             s=\min\{e-\eta,\ \kappa-\eta/4\}>0 .
+\]
+For every \(y\in G\), the total weight of labels whose signs differ
+from their respective prescriptions is less than \(s\), with weights
+\(\mu_i\) on the three correct classes.
+
+Call a label heavy if its weight exceeds \(s\). A set of labels of
+total weight greater than \(2s\) has probability at most \(1/2\) of
+disagreeing with a fixed sign on weight at most \(s\), since reversing all
+its signs exchanges the disagreement weight with its complement.
+These events are independent on disjoint sets of labels for fixed
+prescribed signs. The same assertion holds if distinct classes have
+different fixed signs, by reversing all signs in the given set.
+
+Each class contains a heavy label. Otherwise its labels all have
+weight at most \(s\). Its total weight is at least \(1/4-\eta>14s\),
+so greedy accumulation produces five disjoint sets each of weight
+greater than \(2s\), as the first four have weight at most \(3s\) each.
+For either prescribed sign the probability that all five sets have
+disagreement weight at most \(s\) is at most \(2^{-5}\). Taking the
+union over the two signs yields \(\Prb(G)\le1/16\), a contradiction.
+
+Fix one heavy label in each class and let \(h\) count the additional
+heavy labels in all three classes. On a large word every heavy sign
+agrees with the fixed heavy sign in its class, since a single mismatch
+would cost more than \(s\). Given the three fixed signs, the probability
+of all these additional agreements is \(2^{-h}\). Given these
+agreements and signs, all light signs remain independent and fair.
+In particular, if there are \(\ell\) disjoint sets of light labels of
+weight greater than \(2s\) each, then
+\[
+                      \Prb(G)\le 2^{-h-\ell}.
+\]
+Here one conditions only on the heavy signs, and bounds membership in
+\(G\) by the necessary light-sign agreements. Thus \(h\le3\) and
+at most \(3-h\) disjoint light sets can each exceed weight \(2s\).
+Greedily collecting such sets gives weight at most \(3s\) in each
+and leaves at most \(2s\) behind. The total light weight is therefore
+at most \((11-3h)s\).
+
+The \(3+h\) heavy physical labels consequently contain all mixed
+selections apart from mass
+\begin{equation}\label{eq:sixteen-missing-mass}
+                   \zeta\le\eta+(11-3h)s .
+\end{equation}
+When \(h=0\), there is one distinct heavy label per directed cylinder.
+The total mass of errors from prescribing that label on its cylinder
+is at most \(\eta+11s\le11\kappa<1/16\).
+Equation~\eqref{eq:two-sided-triangle-repair} then gives
+\(w\le3/8+U/16\), contradicting the choice of \(g\).
+
+\paragraph{Conditioning on the heavy signs.}
+For \(h=1,2,3\), put \(J\) equal to the \(3+h\) heavy labels, and
+let \(A\) be the event that all their signs agree. Its probability is
+\(2^{-(2+h)}\). Equation~\eqref{eq:five-equal-mixed-support}
+gives \(\E[R_g\mid A]\le U/4+\zeta\).
+
+Using the sharp estimate \(\E(R_g-1/8)_+\le9/32\) and
+\(U\le13/32\), we obtain
+\begin{equation}\label{eq:sixteen-hinge}
+ w\le\frac{13}{32}-2^{-(2+h)}
+                     \left(\frac{3}{128}-\zeta\right).
+\end{equation}
+Indeed \(R=1/8+(R-1/8)_+-(1/8-R)_+\), and the conditional
+expectation of the last positive part is at least
+\(1/8-\E[R_g\mid A]\) on \(A\).
+For \(h=1,2\), inequality~\eqref{eq:sixteen-missing-mass} gives
+\(\zeta\le8\kappa\) and \(\zeta\le5\kappa\), respectively, using
+\(s\le\kappa-\eta/4\). When \(h=3\), it gives
+\[
+ \zeta\le\min\{2e-\eta,\,2\kappa+\eta/2\}
+       \le\frac{2e+4\kappa}{3}=\frac1{192}.
+\]
+The second inequality takes one third of the first expression and two
+thirds of the second. The resulting exact estimates are
+\[
+\begin{array}{c|c|c|c}
+ h&\text{upper bound on }\zeta&
+   \text{upper bound on }w\text{ from \eqref{eq:sixteen-hinge}}&
+   u-\text{upper bound on }w\\ \hline
+ 1&13/800&10377/25600&61/179200\\
+ 2&13/1280&8303/20480&39/143360\\
+ 3&1/192&4985/12288&1/86016
+\end{array}
+\]
+Every case contradicts \(w>u\), proving \(\Prb(G)\le1/16\).
