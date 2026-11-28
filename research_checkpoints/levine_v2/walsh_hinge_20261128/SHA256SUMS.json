@@ -1,0 +1,18 @@
+{
+  "DELIVERED_MANIFEST.json": "bad365c7b3224b81078d83193a2d5de78979810818ae3169ef7772bf496da956",
+  "README.md": "bb0eb6dbebec1c9e55a3139b44065783243e257cbbb3c1ef89a038899931a3c3",
+  "delivered/Levine_Walsh_hinge_v1.pdf": "1ad57aaf477aca8590a1da50d2ff50807888479fb1b1ad514c2b8a5112b6b215",
+  "replay.py": "d9df4914af30cb8cdcd9f2cbda347db5bb66c6a4b35d6fa4d9eb35e1c4acdfa8",
+  "sources_by_packet/Levine_Walsh_hinge_v1/CANDIDATES/WALSH_HINGE_v1/CANDIDATE_PROOF_v1.md": "151d5aad0afab08941062d046323c147fe5bd282d1369d08136b58892e42bd7a",
+  "sources_by_packet/Levine_Walsh_hinge_v1/CANDIDATES/WALSH_HINGE_v1/CLAIM_CONTRACT_v1.md": "cfe1d6ead7b936b07581b8db80ab811df7199760fe84a0c73ffe673e7b723a30",
+  "sources_by_packet/Levine_Walsh_hinge_v1/CANDIDATES/WALSH_HINGE_v1/PREAUDIT_BRIEF_v1.md": "10f4c7cf8eeec957bc34964a20105a9e3349287075e6b2ef0b58b9427da60a74",
+  "sources_by_packet/Levine_Walsh_hinge_v1/EVIDENCE/VERIFICATION_v1.md": "19f1440f16179ea0addc538f93e8d0b41e259c06c83fccb5f5d4507bfeab8aaf",
+  "sources_by_packet/Levine_Walsh_hinge_v1/EVIDENCE/catalogue.log": "71d1c98483ac54fcf2852647d12d52025339068361a7e942b6ef2959f05faf26",
+  "sources_by_packet/Levine_Walsh_hinge_v1/EVIDENCE/fifteen_positions.log": "54d4521436f181e785d0657731ed1915e1ed34922729f324f794bb6a0558a84c",
+  "sources_by_packet/Levine_Walsh_hinge_v1/EVIDENCE/fourteen_positions.log": "c48b9ec787a676e1031589b0e218e54582670c572ddee0a123c1c976dec54a21",
+  "sources_by_packet/Levine_Walsh_hinge_v1/experiments/quotients.txt": "5a46be082f8239fec31b0c824741ad80ea0712403b10bc591bfe8b13dd2abef6",
+  "sources_by_packet/Levine_Walsh_hinge_v1/experiments/r36_bellman_walsh_four.cpp": "b8d96617c7af819a5794807e672b92ff5819357b1378f474981cc79cae0333fa",
+  "sources_by_packet/Levine_Walsh_hinge_v1/experiments/r36_bellman_walsh_four_catalogue.cpp": "f74e6739e2e83058ec5e922e04c87c5908752fa19eedc49180501023e5d69cb2",
+  "sources_by_packet/Levine_Walsh_hinge_v1/experiments/r36_bellman_walsh_four_prices.txt": "29b86315027a733b87ba146949c4e0ecc6458a06c560f391a8123635bebae334",
+  "sources_by_packet/Levine_Walsh_hinge_v1/latex/main.tex": "6c03c9b88ab2aa0cfb901747d6a338cb8681a67a902af6a2e089f8a873935d5d"
+}

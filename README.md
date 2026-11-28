@@ -1,14 +1,26 @@
 # Levine's two-player hat problem
 
-## Latest upper bound · 19 November 2026
+## Latest upper bound · 28 November 2026
 
-For independent fair hat stacks and arbitrary measurable strategies, the new computer-assisted proof gives
+For two independent fair stacks and arbitrary measurable strategies, the win probability satisfies
+
+$$
+\frac{7}{20}\le V_2<\frac{45}{128}=0.3515625.
+$$
+
+The remaining gap is less than $1/640$. The computer-assisted proof gives a sharp estimate for the upper tail of a player's best-response score. Its repository review status is **self-audited**, with independent review pending.
+
+**[Read the five-page proof (PDF)](research_checkpoints/levine_v2/walsh_hinge_20261128/delivered/Levine_Walsh_hinge_v1.pdf)** · [Proof source, integer certificates, and replay instructions](research_checkpoints/levine_v2/walsh_hinge_20261128/README.md)
+
+## Previous upper bound · 19 November 2026
+
+The preceding affine-averaging proof gives
 
 $$
 \frac{7}{20} \le V_2 \le \frac{11257}{32000} = 0.35178125.
 $$
 
-The gap to the known five-hat strategy is $57/32000$. The repository records the proof as **self-audited**, with independent review pending.
+The gap in that estimate is $57/32000$. The repository records the proof as **self-audited**, with independent review pending.
 
 **[Read the proof (PDF)](research_checkpoints/levine_v2/affine_20261119/delivered/Levine_affine_upper_bound_v1.pdf)** · [Proof source, certificates, and replay instructions](research_checkpoints/levine_v2/affine_20261119/README.md)
 
