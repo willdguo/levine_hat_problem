@@ -1,0 +1,116 @@
+\section{One output graph mapping to the five-cycle}
+\begin{theorem}\label{th:c5-one-side}
+Suppose the vertices of one player's antipodal output graph admit labels
+$1,\ldots,5$ such that the endpoints of each edge are consecutive modulo
+five. Against any measurable opposing strategy,
+\[
+                  u=4P-1\le25/64,\qquad P\le89/256<7/20 .
+\]
+\end{theorem}
+\begin{proof}
+Take the colored side to be Alice's and write
+$A=(X_{f(Y)}-X_{f(-Y)})/2$ and $B=(Y_{g(X)}-Y_{g(-X)})/2$.
+Independent stack negations give $u=\mathbb E AB$. Regard the five
+colors as three-bit vectors and write $w_i(t)=(-1)^{i\cdot t}$
+for $t\in\mathbb F_2^3$. Form $X^t$ by multiplying each coordinate of
+color $i$ by $w_i(t)$. Isolated vertices can be labeled arbitrarily.
+Every translate preserves product measure, including on countable stacks.
+
+For fixed $X$, Bob's differences on the eight translates are eight fixed
+physical arrows $B_t=(Y_{g(X^t)}-Y_{g(-X^t)})/2$. On a nonzero
+Alice choice her eight differences have the form $(a w_i-b w_j)/2$
+with fixed phases $a,b\in\{-1,1\}$ and adjacent colors $i,j$.
+The graph hypothesis holds almost surely since the labels are countable.
+A tie gives zero. Put
+\[
+ F_i=\sum_t w_i(t)B_t,\qquad
+ H(B)=\tfrac12\max_{1\le i\le5}(|F_i|+|F_{i+1}|).
+\]
+Here $F_6=F_1$. Maximizing the two phases and averaging the eight translates gives
+$8u\le\mathbb E_X\mathbb E_Y H(B)$. We show that every fixed array
+of physical arrows satisfies $\mathbb E_YH(B)\le25/8$. A tied arrow
+may first be replaced by a fresh independent physical arrow, using
+conditional mean zero and convexity of $H$.
+
+Let $z\in\mathbb F_2^8$ indicate the arrows whose endpoint signs
+differ. Each allowed half-difference of characters is supported on a
+four-point coset perpendicular to $i+j$. The possible directions are
+$1,3,4,7$. Writing $\mathcal Q$ for the eight resulting cosets, we have
+$H(B)\le h(z):=\max_{Q\in\mathcal Q}|Q\cap z|$, with $z$ viewed also
+as a set. Associate to each nonisolated physical vertex its star word,
+the mask of its incident arrow slots. The cut $z$ is uniform on the
+binary span $C$ of those stars, since it is their sum over the vertices
+of positive sign. Every slot occurs in some star.
+
+The following finite check first discards every such space $C$ with
+$8\sum_{z\in C}h(z)\le25|C|$. Enumerate all reduced row-echelon
+bases by fixing their pivot columns, then freely choosing the nonpivot
+entries strictly to the right of each row's pivot. There are 417,198
+nonzero spaces. For full-coordinate-support spaces of ranks one through
+eight, the maxima of the mean of $h$ are respectively
+\[
+               2,\ 3,\ 7/2,\ 27/8,\ 13/4,\ 51/16,\ 99/32,\ 3 .
+\]
+A slot translation $t\mapsto t+v$ multiplies $F_i$ by $w_i(v)$,
+preserving $H$. Of the spaces left by the test, retain the least sorted
+list of words among the eight translates.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Rank & Remaining spaces & Translation classes & Physical graphs & Largest $\mathbb E H$\\
+\midrule
+3 & 281 & 50 & 88 & $3$\\
+4 & 1,434 & 206 & 1,594 & $25/8$\\
+5 & 294 & 47 & 5,637 & $25/8$\\
+6 & 6 & 3 & 15,009 & $97/32$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each retained space the physical realizations are precisely the
+multisets of nonzero words in $C$ that span $C$ and cover every slot
+exactly twice. Make one vertex per occurrence and join the two
+occurrences covering each slot. Repeated words give distinct vertices
+and parallel edges are allowed. With $v$ nonisolated vertices and $c$
+components, zero cut means constant signs on each component, so
+$r=\dim C=v-c$ and $v\le2r$. To enumerate, take the least slot
+not yet covered twice and append a word containing it that avoids all
+saturated slots. While that slot is unchanged, append masks in
+nondecreasing order. This generates each multiset once, by sorting its
+remaining words at the least unsaturated slot. Stop a branch at $2r$
+vertices and test the rank and coverage of completed multisets.
+
+For each graph, fix the orientation of one arrow per component. Reversing
+every arrow there is equivalent in law to negating its physical signs. Enumerate all remaining orientations and take the
+uniform sign average separately for each. One physical sign may be
+fixed throughout that average since $H(-B)=H(B)$. The resulting
+149,397,504 sign and orientation evaluations give the last column of
+the table. The embedded C++17 verifier computes $2H$ from the five
+signed Walsh sums using integer arithmetic, and checks every entry.
+This proves the asserted local upper bound and hence the theorem.
+
+The constant $25/8$ in the eight-arrow calculation is sharp. In slot
+order $t=0,\ldots,7$ use the ordered physical labels
+\[
+ (0,1),(2,0),(3,4),(1,0),(0,3),(4,1),(1,4),(4,2).
+\]
+On the 32 physical sign assignments the values $0,2,3,4$ of $H$
+occur $2,6,8,16$ times. This witnesses the local relaxation. Attaining
+the same value in the game would also require consistency of Alice's
+choices across the translated orbits.
+\end{proof}
+
+For any assignment of five-cycle colors let $e$ be the mass of
+nonzero antipodal edges joining equal or nonadjacent colors. In either
+case the two colors have a common neighbor. Route such an edge through
+a fresh hat of that color and choose one of the two path edges by a fair
+coin. For the opposite input use the reversed chosen edge. This is
+implemented measurably by ordering the old labels and making the same
+coin choice along that canonical ordering. Each fixed coin gives a
+legal five-cycle rule. The mean of the two signed half-differences is
+the old half-difference divided by two, by telescoping along the path.
+The original edge crosses with probability $1/2$ conditional on the
+observed stack, so the mean correlation loss is at most $e/4$.
+Thus $u\le25/64+e/4$. If $P>7/20$, every such assignment on either
+side has violation mass $e>3/80$.

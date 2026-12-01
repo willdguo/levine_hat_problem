@@ -1,0 +1,91 @@
+\subsection{Common exterior deficit and countwise bounds in the upper wing}
+\label{sec:upper-common-budget}
+Write \(t_0=628391/10^6\) and let
+\(t\in\{201/320,t_0\}\) be the score premise recorded for the leaf.
+In the central comparison's notation, assume \(S>t_0\ge t>5/8\)
+in the finite noncolliding game. Fix an exterior of actual high density
+\(\theta\in[p,q]\),
+\(\theta>1/2\). Here \(m\le M\le n\) and
+\(173/200\le m\le n\le89/100\). Write \(T=M-d\),
+\(u=d+T/2\), \(\mu=\mathbb E_C s\), and
+\(K_*=\mathbb E_Hs\). On a formal square let \(K\) be the mean
+of the three signed kernel scores and \(R=3(d-K)\) their total
+deficit. Set \(\bar R=\mathbb E R=3(d-K_*)\). The separate
+probabilities and deficit totals in an inner group \(I\) are
+unnormalized, so \(P_{I,k}=\Pr(I,\,\text{count}=k)\).
+
+\paragraph{One deficit budget shared by all inner groups.}
+Define \(\sigma=4(u-\mu)\). It is nonnegative by the raised
+high-only ceiling, since \(M\ge1/\sqrt2\) and \(J_{\rm raw}\ge S>5/8\).
+At every fixed pair of kernel generators each of the four translated
+exterior positions is uniformly distributed on \(C\). The conditional
+means of \(k\) and \(L+A\) are consequently \(4\theta\) and
+\(4(d+\theta T-\mu)\), respectively. Thus the conditional mean of
+\(L+A-(k-2)T\) equals the same \(\sigma\) in every inner group.
+Using \(2S=K_*+\mu\) gives
+\[
+ \sigma+4\bar R/3=4(u+d-2S)=6-M-8S\le c:=6-m-8t .
+\]
+In particular \(0\le\sigma\le c\) and \(0\le\bar R\le3c/4\).
+
+Let \(P_I=\sum_kP_{I,k}\), \(R_I=\sum_kR_{I,k}\).
+If \(K\in[\ell,h]\) on the group, then
+\(a_-=\max\{0,3(1-n/2-h)\}\le R\le a_+=3(1-m/2-\ell)\).
+The common-mean identity gives the linear lower bound
+\[
+ B_I:=\sum_k\left[L_{I,k}+A_{I,k}
+  -P_{I,k}\max_{x\in\{m,n\}}(k-2)(3x/2-1)\right]
+ \le \sigma P_I .
+\]
+Both \(a_-B_I\) and
+\(a_+B_I+c(R_I-a_+P_I)\) are at most \(\sigma R_I\).
+For the second, use \(R_I-a_+P_I\le0\) and \(\sigma\le c\).
+All terms vanish on a null group. Select either lower bound in each
+group and sum them to obtain \(F\). For every real \(z\),
+\begin{equation}\label{eq:upper-common-tangent}
+ F+(8z/3-c)\bar R\le 4z^2/3.
+\end{equation}
+Indeed \(F\le\sigma\bar R\le c\bar R-4\bar R^2/3\); the displayed
+inequality follows from \((\bar R-z)^2\ge0\). The verifier tests
+finitely many \(z\)'s and groupwise choices. This argument uses the
+conditional one-position marginals only.
+
+\paragraph{Countwise and joint orientation rows.}
+The fixed-unordered-map orientation argument in the central comparison
+also applies here. It preserves \(M,Q,E,\theta\) and cannot lower
+\(S\). At a literal it gives \(s_x\ge-2\alpha_x\) and
+\(0\le q_x-s_x\le2\). Thus each numerical high has
+\(M-s\le1+3n/2\) and each low or kernel position has
+\(d-s\le3-m/2\). The sharper anchor argument gives
+\(d-s\le3-m\) on a low or kernel pair. For clarity, with
+\(\tau=\Pr_y(a\cdot r(y)=1)\ge M/2\), those rows cut exactly one
+of a quotient point's two anchor lifts. Their average cut probability,
+including the remaining rows, is at most \(1-\tau/2\).
+
+In particular the local count-\(k\) rows charge at most
+\((4-k)(3-m)\) for \(L\), \(k(1+3n/2)\) for \(A\), and \(2k\)
+for \(A-X\), where \(X\) is the total raw high deficit (the physical
+graph stores \(X/2\)). The central seven-position inequality applies
+for each tested nonnegative weight triple on \((R,L,A)\). Indeed the
+same four exterior points and three kernel points form the same
+formal binary three-space in this band. A row annihilating the anchor
+cuts either no kernel positions or two, and its cut is bounded by the
+count-\(k\) support in that inequality. A row crossing the anchor
+cuts half the weighted lifts. The resulting affine upper bound in
+\(M\) may be maximized at the two endpoints. Its kernel-only instance
+gives \(R\le7-2m\). Multiplication by \(1_I1_{\{\mathrm{count}=k\}}\)
+and integration yields the local linear rows, including repeated
+sampled images.
+
+For complementary kernel moment rows use the \emph{individual}
+nonnegative weight \((3-m)-D_h\), where \(D_h=d-s_h\). Its global
+count-\(k\) total is \(3(3-m)P_k-R_k\); the larger individual ceiling
+\(3-m/2\) also gives a valid complement. The kernel generating
+identity applies globally, with only its first-moment identity used
+inside an arbitrary inner group. The bound \(7-2m\) applies to the
+sum of the three deficits. The marked-root comparisons apply to the
+signed, raw, and complementary marks with their respective ceilings
+by the capped-tail inequality \eqref{eq:m04-mark-tail}. The raw paid-high and unique-pair
+kernel charge rows are those proved in the central comparison; their
+hypotheses \(S>t>5/8\), \(M\ge3/4\), \(2M^2\ge1\) and
+\(\theta>1/2\) hold throughout these numerical leaves.

@@ -1,0 +1,19 @@
+# Auditing which added inequalities the accepted witnesses use
+
+From this directory, run the following **in place of a separate final union replay**. Use the same frozen work directory as the main verifier.
+
+```sh
+python3 -B audit_row_usage.py --work /private/tmp/levine-wings-20261126 --require-complete
+```
+
+A single archived key can be checked with `--key KEY`. Omit `--require-complete` for a partial replay. The command takes the proof worker's exclusive lock. It invokes the pinned heterogeneous verifier in `raw_grid/rescue.py` and receives each witness only after its exact residual and recorded upper bound have passed. Recording the actual before/after sizes of the augmentation calls identifies the added indices even when the native row count or number of inner groups varies. The matrices are built once, including for coefficient-subdivided leaves.
+
+The per-leaf audit records the number of positive multipliers separately for each added family. These include the three local matched rows, the four cross-group thinning prices, the kernel global and group rows with separate complementary weights, the lexicographic count and rooted rows, and the four optional unsigned-rooted families. Historical native inequalities and the link equalities remain available in every test. A directly paid leaf uses the analytic paid-high estimate outside the LP.
+
+For every family with positive weight, the audit drops precisely its multipliers from the original certificate and sends the remaining weights to the archived exact checker on the same system. It also tests dropping each entire augmentation layer and all extra rows together. It then greedily accepts joint deletions, revisiting earlier choices until none of the tested blocks can be deleted from the current witness. Deleting weights can change the residual in either direction. Separate successful deletions therefore cannot be combined without another exact check. A changed dual is saved, read back and rechecked. A reduced leaf points to its original witness when no deletion was necessary.
+
+The reports are written under `row-usage/full-band/`, or to the key-specific subfolder. Each leaf record pins its source receipt, its coefficient and density rectangle, its original and reduced rational bounds, its independent deletion tests and any new reduced dual file. The summary gives, for each family, the number of leaves using positive original multipliers, the number of greedy witnesses retaining it, and whether accepted leaves with an exact omission of that family cover the entire closed band. Each individual omission claim may use a different set of witnesses. The full-band result is limited to this coefficient band, the tested families and the available witnesses. A failed deletion does not rule out reoptimizing the other weights, and a row omitted here can still be a premise of another retained estimate.
+
+To reproduce a reduced certificate directly, construct the same matrix as for the pinned source receipt, read its compressed reduced dual, run `r26_conditional_verify.certify`, and compare the returned rational to `reduced_upper`. For independent single-family deletions on the original witness, omit the indexed entries assigned to that family as in `RowLayout`. Repeating the audit recomputes these tests in-memory on each original matrix.
+
+A development check used the actual native integer checker and all four augmentation functions on two small synthetic systems. In one case every extra family had positive multipliers and all could be deleted. In the other the lexicographic quadruple-count price was essential to the supplied witness. Both stored reduced duals re-priced exactly, and 200 small closed-band coverage comparisons agreed with an independent grid check. No production rectangle was replayed during development.

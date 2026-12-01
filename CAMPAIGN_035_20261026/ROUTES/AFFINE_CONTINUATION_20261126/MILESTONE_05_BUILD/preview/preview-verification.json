@@ -1,0 +1,8 @@
+{
+  "c5_attachment": "bde015bd33af24fd36265e4112c8f0f355982b73cd24c146f2a0cee420f1db6c",
+  "c5_replay_stdout": "rank residual translated representatives multigraphs evaluations signed-max/2048\n3 281 50 88 90112 6144/2048\n4 1434 206 1594 3264512 6400/2048\n5 294 47 5637 23089152 6400/2048\n6 6 3 15009 122953728 6208/2048\nEvery physical eight-arrow tuple has mean at most 25/8; the five-sign witness attains 25/8.\n",
+  "pages": 18,
+  "pdf_sha256": "3b81d002fee689efd10f0687e87eccb85e79bc9853f83dff496d2f1bfc92b161",
+  "source_sha256": "58a212d626fe77e9de9b80f5573049dd3d15956b01e57284495942ff7853e5f2",
+  "status": "conditional preview; western band missing"
+}

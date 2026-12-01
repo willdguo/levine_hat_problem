@@ -1,0 +1,16 @@
+{
+  "archive_sha256": "65e41ca37aff6b8bb42c07a7f685a7c2f91fd0faad8b0e1cc611c47d62b435a0",
+  "closed_interval": [
+    8650,
+    8900
+  ],
+  "count": 590,
+  "grid": 10000,
+  "max_keys": [
+    "8653/8656/1/2/65/128"
+  ],
+  "max_upper": "88453499478771/140737488355328",
+  "pin": "51b697fce5d26401c8dc0ab347434a75cc94a484",
+  "receipt_sha256": "be637baae7bfaf1d6a8223b6830a4334521a8e4a4658cb518104a094d0a7400e",
+  "target": "62849999/100000000"
+}

@@ -1,0 +1,2 @@
+{'rank': 3, 'graphical_top_codes': 48, 'maxima': [25, 25], 'counts': [12, 36], 'examples': [[241, 242, 60], [193, 186, 20]], 'denominator': 64}
+{'rank': 4, 'graphical_top_codes': 7, 'maxima': [51, 50], 'counts': [1, 6], 'examples': [[1, 2, 204, 240], [33, 234, 68, 16]], 'denominator': 128}

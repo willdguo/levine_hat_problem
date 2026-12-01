@@ -1,0 +1,90 @@
+{
+  "all_original_parents_covered": 590,
+  "certificate_sha256": "fc8846b17aa6cc41333a1b1f32cc5a816429d404177147707b8d3a290b8556b6",
+  "closed_coefficient_band": [
+    "173/200",
+    "89/100"
+  ],
+  "complete_geometry": true,
+  "leaf_counts_by_native_mode": {
+    "25": 140,
+    "36": 212,
+    "40": 37,
+    "41": 156,
+    "analytic": 302
+  },
+  "nonzero_row_families": {
+    "analytic_paid": 285,
+    "analytic_thin": 17,
+    "conditional_paid": 124,
+    "density_lex": 116,
+    "kernel_count": 384,
+    "lex": 235,
+    "matched": 254,
+    "native_only": 142,
+    "thinning": 1
+  },
+  "portable_input_hashes_reverified": 1323,
+  "portable_inputs_sha256": "3de301da5d044da04441f2dc9ee18c402db3b6da02a39133de6d1f77a5b1291c",
+  "positive_by_native_mode": {
+    "25": {
+      "conditional_paid": 65,
+      "density_lex": 29,
+      "kernel_count": 122,
+      "lex": 104,
+      "native_only": 18
+    },
+    "36": {
+      "conditional_paid": 36,
+      "density_lex": 26,
+      "kernel_count": 135,
+      "lex": 45,
+      "matched": 132,
+      "native_only": 67,
+      "thinning": 1
+    },
+    "40": {
+      "conditional_paid": 3,
+      "density_lex": 15,
+      "kernel_count": 19,
+      "lex": 8,
+      "matched": 18,
+      "native_only": 18
+    },
+    "41": {
+      "conditional_paid": 20,
+      "density_lex": 46,
+      "kernel_count": 108,
+      "lex": 78,
+      "matched": 104,
+      "native_only": 39
+    },
+    "analytic": {
+      "paid": 285,
+      "thin": 17
+    }
+  },
+  "selected_count": 847,
+  "selected_leaf_hashes_match_portable_selection": true,
+  "selection_sha256": "3e279e39dadea4de5182860a4757873a001834741985f5c4a7028061a1126411",
+  "simplified_receipt_dual_map": {
+    "68943e57a54c3d6815a303b13fd40ab216ab61f277c54dbac2d36ed19afd71dc": "58b69355aa1fe9b655dbf4a364a3371957c2e6b432b2afc72521a7b6a56fd770",
+    "698a37c30a175e902228c0d4ab0717f292b42a7c47d07a3fbe079ca7cdaa0774": "07471f2be7f23a947c6bd731dd0149dc8259658cb49546a5186ca97bfc4a1238",
+    "6c4ab3ac221a22b87839ef207e9fe3f97990e0714c3296960b5e084b12921768": "479d44c6bbcae3f3f773ff8e54f10c1ee27cdfcc19c30d5d2795aefe80e504f8",
+    "834ccbd6cb1ac2e67080dc6f44e0db8e5ac8030ee6fa9b1eea482043b3967596": "17f905a6dd2b5bcf4b352a860514d6b22051079aa3cd6731322af29b2f144c34",
+    "bcc44f5092c66726ed75acddf8d6d4c357c67a0244f240c9a9959be43b96678a": "dc0ae91731623a5a24c97589ee9ae36b5a21693530a79e6e254118628db966f2"
+  },
+  "target": "1571/2500",
+  "type_counts": {
+    "archive": 95,
+    "density": 136,
+    "matched": 45,
+    "native": 14,
+    "paid": 285,
+    "rich": 255,
+    "thin": 17
+  },
+  "without_extra_matched_repriced": {
+    "41": 5
+  }
+}

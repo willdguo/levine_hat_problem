@@ -1,0 +1,8 @@
+{
+  "files": 1323,
+  "manifest_sha256": "3de301da5d044da04441f2dc9ee18c402db3b6da02a39133de6d1f77a5b1291c",
+  "selected_geometry": 847,
+  "density_leaf_result": "isolated geometry 847 selected; density leaf 8662/8675/19/32/39/64 88415177459335/140737488355328",
+  "isolated_clone": true,
+  "physical_profiles": "fresh profiles already rebuilt by the November 26 bootstrap in the shared temporary work directory"
+}

@@ -1,0 +1,22 @@
+{
+  "analytic_count": 84,
+  "complete": true,
+  "dense_band": [
+    "351/400",
+    "89/100",
+    "1/2",
+    "1"
+  ],
+  "discovery": false,
+  "end_utc": "2026-11-26T23:53:41+00:00",
+  "exit_code": 0,
+  "fresh_process": true,
+  "input_manifest_sha256": "92b16c6a06ee767ca30989d453b2ee5fc2c84d1901fb08a090e93792ebc9ed08",
+  "leaf_count": 247,
+  "log_sha256": "23dac4c2d601ba42659501f7bddb4b50ed88e2a51e4168d597f66dc2a732d414",
+  "pricing_premise": "201/320",
+  "selected_sha256": "8b1112647cc3283b8825d3eb9a93ebe0b423023ae91468c7084a220e6073810a",
+  "start_utc": "2026-11-26T23:48:35+00:00",
+  "target": "44219039481705/70368744177664",
+  "verified_sha256": "1eaaed82f0b18e7c005acb1c907db2d09e118140ab65d93968c283fed248c235"
+}

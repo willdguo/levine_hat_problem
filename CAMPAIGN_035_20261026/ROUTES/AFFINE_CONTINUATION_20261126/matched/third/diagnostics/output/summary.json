@@ -1,0 +1,310 @@
+{
+  "area_at_target": "75",
+  "area_priced": "75",
+  "band_probability_bound": "1801/5120",
+  "band_signed_bound": "201/320",
+  "bottleneck_groups": 0,
+  "coarse_inputs_sha256": {
+    "intervals": "cff916dd0d5064d103a68a7af2d40edba37f51d76f22cb145c43f329b7204abc",
+    "oriented-22": "a5c067dabe0925f0b1b5e0edbdcdce181d875bb435e23d76ea052d91d97b3ac1",
+    "oriented-30": "bc6efbf724599c98f78eee3758ece1c61597d95d461ccba64944a947d567a658"
+  },
+  "conditional_minimax": "22630553739727193/36028797018963968",
+  "domain": [
+    8500,
+    8650,
+    "1/2",
+    "1"
+  ],
+  "domain_area": "75",
+  "donor_ids_without_linked_attempt": [],
+  "donor_packet_sha256": "8ae3abee63ee98240b96440720b3a9c10088582a9462ba9931e4acffd2758692",
+  "envelope_sha256": "b75882b1e75de2f2d5eac13ce771e993abc6cb39e7b4744da8d9f7059f64b4fa",
+  "full_domain_at_target": true,
+  "full_domain_priced": true,
+  "highest_finite_best": "22630553739727193/36028797018963968",
+  "minimax_slabs": [
+    {
+      "conditional_minimax": "11315244689267785/18014398509481984",
+      "m": [
+        "8500",
+        "8512",
+        true,
+        false
+      ]
+    },
+    {
+      "conditional_minimax": "22630187481198633/36028797018963968",
+      "m": [
+        "8512",
+        "8525",
+        true,
+        false
+      ]
+    },
+    {
+      "conditional_minimax": "88393450449279/140737488355328",
+      "m": [
+        "8525",
+        "8525",
+        true,
+        true
+      ]
+    },
+    {
+      "conditional_minimax": "44199018795801/70368744177664",
+      "m": [
+        "8525",
+        "8537",
+        false,
+        false
+      ]
+    },
+    {
+      "conditional_minimax": "2828736980718641/4503599627370496",
+      "m": [
+        "8537",
+        "8550",
+        true,
+        false
+      ]
+    },
+    {
+      "conditional_minimax": "44196814224027/70368744177664",
+      "m": [
+        "8550",
+        "8550",
+        true,
+        true
+      ]
+    },
+    {
+      "conditional_minimax": "88400540873249/140737488355328",
+      "m": [
+        "8550",
+        "8575",
+        false,
+        true
+      ]
+    },
+    {
+      "conditional_minimax": "22630553739727193/36028797018963968",
+      "m": [
+        "8575",
+        "8600",
+        false,
+        false
+      ]
+    },
+    {
+      "conditional_minimax": "44197178059947/70368744177664",
+      "m": [
+        "8600",
+        "8600",
+        true,
+        true
+      ]
+    },
+    {
+      "conditional_minimax": "88400291501297/140737488355328",
+      "m": [
+        "8600",
+        "8625",
+        false,
+        false
+      ]
+    },
+    {
+      "conditional_minimax": "44197178059947/70368744177664",
+      "m": [
+        "8625",
+        "8625",
+        true,
+        true
+      ]
+    },
+    {
+      "conditional_minimax": "11049548296347/17592186044416",
+      "m": [
+        "8625",
+        "8650",
+        false,
+        true
+      ]
+    }
+  ],
+  "receipt_count": 1142,
+  "receipt_ids_at_finite_maximum": [
+    "oriented-30:e3f8d4ebb0abb3d2c0496506"
+  ],
+  "receipt_inputs_sha256": "ee4437a3f1fed9acd113d7904d9b12dd63c526949ae35e5bc1bf2522f6069919",
+  "signed_target": "201/320",
+  "source_keys": 855,
+  "source_sha256": "307253643834a0166dce9dc27fc73adb024b0420020af58361d8b13f677ff48c",
+  "status_slabs": [
+    {
+      "all_densities_at_target": true,
+      "all_densities_priced": true,
+      "m": [
+        "8500",
+        "8650",
+        true,
+        true
+      ]
+    }
+  ],
+  "supplied_donors": 921,
+  "top_obstructions": [],
+  "top_unpriced": [],
+  "unpriced_pieces": 0,
+  "with_prior_caps": {
+    "area_at_target": "75",
+    "area_priced": "75",
+    "band_probability_bound": "1801/5120",
+    "band_signed_bound": "201/320",
+    "bottleneck_groups": 0,
+    "conditional_minimax": "22630553739727193/36028797018963968",
+    "domain": [
+      8500,
+      8650,
+      "1/2",
+      "1"
+    ],
+    "domain_area": "75",
+    "full_domain_at_target": true,
+    "full_domain_priced": true,
+    "highest_finite_best": "22630553739727193/36028797018963968",
+    "minimax_slabs": [
+      {
+        "conditional_minimax": "11315244689267785/18014398509481984",
+        "m": [
+          "8500",
+          "8512",
+          true,
+          false
+        ]
+      },
+      {
+        "conditional_minimax": "22630187481198633/36028797018963968",
+        "m": [
+          "8512",
+          "8525",
+          true,
+          false
+        ]
+      },
+      {
+        "conditional_minimax": "88393450449279/140737488355328",
+        "m": [
+          "8525",
+          "8525",
+          true,
+          true
+        ]
+      },
+      {
+        "conditional_minimax": "44199018795801/70368744177664",
+        "m": [
+          "8525",
+          "8537",
+          false,
+          false
+        ]
+      },
+      {
+        "conditional_minimax": "2828736980718641/4503599627370496",
+        "m": [
+          "8537",
+          "8550",
+          true,
+          false
+        ]
+      },
+      {
+        "conditional_minimax": "44196814224027/70368744177664",
+        "m": [
+          "8550",
+          "8550",
+          true,
+          true
+        ]
+      },
+      {
+        "conditional_minimax": "88400540873249/140737488355328",
+        "m": [
+          "8550",
+          "8575",
+          false,
+          true
+        ]
+      },
+      {
+        "conditional_minimax": "22630553739727193/36028797018963968",
+        "m": [
+          "8575",
+          "8600",
+          false,
+          false
+        ]
+      },
+      {
+        "conditional_minimax": "44197178059947/70368744177664",
+        "m": [
+          "8600",
+          "8600",
+          true,
+          true
+        ]
+      },
+      {
+        "conditional_minimax": "88400291501297/140737488355328",
+        "m": [
+          "8600",
+          "8625",
+          false,
+          false
+        ]
+      },
+      {
+        "conditional_minimax": "44197178059947/70368744177664",
+        "m": [
+          "8625",
+          "8625",
+          true,
+          true
+        ]
+      },
+      {
+        "conditional_minimax": "11049548296347/17592186044416",
+        "m": [
+          "8625",
+          "8650",
+          false,
+          true
+        ]
+      }
+    ],
+    "receipt_count": 2063,
+    "receipt_ids_at_finite_maximum": [
+      "oriented-30:e3f8d4ebb0abb3d2c0496506"
+    ],
+    "signed_target": "201/320",
+    "source_keys": 855,
+    "status_slabs": [
+      {
+        "all_densities_at_target": true,
+        "all_densities_priced": true,
+        "m": [
+          "8500",
+          "8650",
+          true,
+          true
+        ]
+      }
+    ],
+    "supplied_donors": 921,
+    "top_obstructions": [],
+    "top_unpriced": [],
+    "unpriced_pieces": 0
+  }
+}

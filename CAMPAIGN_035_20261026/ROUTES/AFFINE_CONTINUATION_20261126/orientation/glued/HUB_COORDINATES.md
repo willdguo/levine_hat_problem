@@ -1,0 +1,13 @@
+# Exact relative-bit model for petal graphs with one common hub
+
+26 November 2026. Let the actual output edges on each stack lie in triangles having one common hub and otherwise disjoint leaf pairs. The number of petals can be finite or countably infinite. Denote the two hub signs by \(X_0,Y_0\). For each other hat define \(a_i=1_{\{X_i\ne X_0\}}\), \(b_j=1_{\{Y_j\ne Y_0\}}\). Conditional on the hubs, all relative bits are independent fair bits, and their joint law is independent of the two hub signs. For countably many hats this follows on every cylinder.
+
+Under complementation of a whole observed stack, its relative bits stay fixed and its antipodal output arrow reverses. Therefore its unordered edge and its orientation relative to the observed hub sign are determined by the relative bits alone. A physical spoke half-difference on the opposite stack is, up to sign, \(X_0a_i\), and the oriented half-difference on a rim between leaves \(i,k\) is, up to sign, \(X_0(a_i-a_k)\). It follows that the full signed payoff \(u=\mathbb E[AB]\) is exactly the value of this auxiliary game: observing all \(b\) bits, the first player selects one of
+\[
+ \pm a_i,\quad \pm a_k,\quad \pm(a_i-a_k)
+\]
+in one petal \(\{i,k\}\); the second acts likewise on the other side. Ties supply a zero option when present. Multiply the selected two numbers and average. The two factors \(X_0Y_0\) cancel. Conversely any such signed relative-bit rule is implementable, choosing its physical orientation with the observed hub phase; this makes opposite observed inputs select opposite endpoints. Unused observed bits are independent private randomness and may be retained in the formulation.
+
+**Stars.** Restrict both sides to spokes. Then the signed product is at most \(a_{i(b)}b_{j(a)}\) pointwise, including any orientation choices, and choosing positive relative orientations attains that product. Hence the exact supremum of the signed correlation for two infinite stars is **\(V_2\)** of the original independent fair-stack game. With fixed finite stars the corresponding value is the original game on their leaf sets. In particular an unrestricted upper bound from the repository on \(V_2\) is also an upper bound on \(u\) in the two-star subcase, and the sharp original-game lower construction on leaves gives \(u\ge7/20\) there. This equality does not assign the unrestricted \(V_2\) a numerical value.
+
+In the full petal graph the rim is a difference of two Bernoulli outcomes while a spoke is a signed Bernoulli outcome of nonzero mean before orientation. This distinction survives arbitrarily many petals and explains why replacing the shared hub by independent spins is not a payoff-preserving symmetry.

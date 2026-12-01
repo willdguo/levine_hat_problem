@@ -1,0 +1,23 @@
+{
+  "closed_cover": true,
+  "coefficient": [
+    "17/20",
+    "173/200"
+  ],
+  "console_sha": "9d6c7061867a256191062f4dc52700dd2ce853f164691456d59770634c8d9e86",
+  "density": [
+    "1/2",
+    "1"
+  ],
+  "detail": "Fresh standalone numerical replay using digest-checked native input sources and previously rebuilt digest-checked profiles.",
+  "exit_code": 0,
+  "leaves": 602,
+  "manifest_sha": "316ff9831632a452423ad4d258f32e0ebfbeb1fb64fb01be170e9236c65602b3",
+  "max_exact_comparison": "22630553739727193/36028797018963968",
+  "proof_sha": "24e6133ee15080f77693e94b3fbb3d03f1c6d3b01708bce739d3e7c048fd680b",
+  "signed_premise": "201/320",
+  "signed_upper": "201/320",
+  "source": "51b697fce5d26401c8dc0ab347434a75cc94a484",
+  "source_profiles_sha256": "912d620962ce1577b918e0290ecdd1821c1b7fca708e3f28910c176c2e90d689",
+  "verifier_sha": "1cd4b27aa16f24e0a8b5b5a30f5a1c2e4b0770c93521975e7729da90a902da48"
+}

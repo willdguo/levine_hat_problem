@@ -1,0 +1,14 @@
+{
+  "paused": true,
+  "paused_utc": "2026-11-27T03:27:06.911058+00:00",
+  "signed_target": "201/320",
+  "frozen_original_numerical_replay": "aee853de677abadb4a820b916e3b95aaf3d78e28160ea2ec6c2405f79c7317db",
+  "issue": "No complete physical proof was located for the 3/8 and 5/16 superhigh density caps used by the frozen native level 40/41 checker. The unrestricted conclusion from that replay remains provisional.",
+  "safe_cap": "min(q,(3*n/2-1)/(n+2*cut-2))",
+  "safe_input_receipts": 286,
+  "safe_passes": 153,
+  "safe_complete": false,
+  "next_baseline": "132/375 reprice at 157/250 under earlier provisional native rows",
+  "next_alignment_attempts": 5,
+  "next_alignment_passes": 4
+}

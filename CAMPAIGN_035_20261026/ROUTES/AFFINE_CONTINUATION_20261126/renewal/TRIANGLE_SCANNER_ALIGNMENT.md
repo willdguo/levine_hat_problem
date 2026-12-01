@@ -1,0 +1,22 @@
+# A signed upper bound for spin-dependent triangle scanners
+
+26 November 2026. Candidate restricted Bellman comparison. The control and output triangles of the two players may be selected independently and may depend on all spins in the observed stack. This theorem assumes the prescribed first-step behavior on every mixed input of the control triangle, which is stronger than a frequency bound on random four-point orbits.
+
+Condition on both players' triangle spins and allow each player to know both spin vectors for this upper bound. The triangle states, independent and uniform on \(\{0,1,2,3\}\), record the monochromatic state \(0\) and the three minority positions. On any triangle at fixed spin, each oriented physical half-difference equals \(1_{\{z=a\}}-1_{\{z=b\}}\) for two distinct minority states \(a,b\), up to orientation. Each such difference vanishes at state zero and its conditional mean on all four states is zero.
+
+Let \(U\) be the \(X\)-triangle read first by \(g\) and \(J\) its \(Y\)-triangle of output arrows on the three mixed states of \(U\). Let \(V\) be the \(Y\)-triangle read first by \(f\) and \(I\) its \(X\)-triangle of outputs there. On each side the correspondence between the three states and the three consistently cyclic arrows is a bijection and depends only on the fixed spins. On a monochromatic control the selector may continue using the remaining states or return into the head. The following bounds are for \(u=\mathbb E[AB]\), where \(A\) is \(f\)'s chosen signed half-difference on \(X\) and \(B\) is \(g\)'s on \(Y\).
+
+* If \(U=I,\ V=J\), then \(u\le3/8+u'/16\), where \(u'\) is the payoff conditional on the two controls being zero.
+* If \(U\ne I\) or \(V\ne J\), then \(u\le1/4\), for any continuations.
+
+For the first assertion the contributions with exactly one monochromatic control vanish pointwise, since the other selector chooses an edge of that control. On the nine mixed–mixed states, the table of \(A\) has precisely six nonzero entries. Thus the unnormalized contribution to \(\mathbb E AB\) there is at most \(6/16\). The remaining state gives the term \(u'/16\).
+
+For the second assertion, suppose first \(I\ne U\). On the two mixed controls, conditioning on \(X_U,Y_V\) fixes both arrows. The signed difference chosen by \(f\) has zero mean on the independent \(X_I\) state, and the \(B\) factor is independent of \(X_I\), so the mixed–mixed contribution vanishes. If \(J\ne V\), conditioning instead on the independent \(Y_J\) state gives the same conclusion by integrating it out.
+
+On \(X_U=0,\ Y_V\ne0\), if \(I=U\) the contribution is zero. If \(I\ne U\), condition on the full \(X\), so \(g\)'s arrow is fixed. If its component is different from \(V\), integrating over the states of \(Y\) outside \(V\) gives zero. If it is \(V\), its signed value \(B\) can be nonzero on only two of the four \(Y_V\) states. Moreover \(A\) always vanishes when \(X_I=0\). The unnormalized contribution is at most
+\[
+ \frac12\Pr(X_U=0,X_I\ne0)=\frac3{32}.
+\]
+The exchanged mixed branch has the same upper bound. The two monochromatic controls contribute at most \(1/16\) by \(|AB|\le1\). Together these give \(u\le1/4\). This computation requires the mixed-control arrow assignment to be fixed by that one state and the spins, even when the states of all the other triangles are varied.
+
+In particular, recursive scanners which choose their successive as-yet-unread control triangles and cyclic output assignments from the conditioned spins and their own preceding zero-state history have \(u\le2/5\). With finite depth this follows from the two comparisons above and a terminal zero payoff (an independent fixed arrow on each side also has zero payoff on fresh components). Returns into a previously consumed monochromatic output component give a zero signed value. More explicitly, at a matched leading pair a return into the previously consumed opposite component on a later mixed branch makes that player's chosen edge identically zero there. The same proof of the mismatched bound applies, with this component's mixed probability replaced by zero if necessary. For an infinite scan, apply the comparisons along matched zero controls to depth \(m\), bounding the last payoff by one. The remaining term has weight at most \(16^{-m}\), and \(3/8+(2/5)/16=2/5\). Mismatches end the estimate at \(1/4\). Integrating out the spins gives the original-game bound \(v\le7/20\) for this class. Arbitrary selectors on exceptional four-point orbits need not be such scanners.

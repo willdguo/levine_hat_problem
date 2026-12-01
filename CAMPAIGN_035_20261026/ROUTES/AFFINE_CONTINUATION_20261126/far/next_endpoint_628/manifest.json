@@ -1,0 +1,35 @@
+{
+  "archive_bytes": 28081,
+  "archive_sha": "7cd84ff335debee0d938e8fcbc190d854167415a5917797803012a84f5af17c4",
+  "domain": [
+    "19/20",
+    "1"
+  ],
+  "extra_rows": "One averaged quarter-refund inequality per inner kernel group",
+  "files": {
+    "certificates.json.gz": {
+      "bytes": 25639,
+      "sha256": "5c5e082e454b7ff0e18594ca952e33a24c5af333667988ae1ad1396214e8ee2e"
+    },
+    "verify.py": {
+      "bytes": 4513,
+      "sha256": "d7ffbbacf22099b5e5f7acb71f63b3fe33b061f4b09f4933ec67e93c2e9df33d"
+    }
+  },
+  "max_numeric": "88361417613199/140737488355328",
+  "mode19_support": [
+    "19/20",
+    "239/250"
+  ],
+  "numeric_coefficient": [
+    "19/20",
+    "119/125"
+  ],
+  "numeric_density": [
+    "1/2",
+    "197/250"
+  ],
+  "numeric_leaves": 9,
+  "pin": "51b697fce5d26401c8dc0ab347434a75cc94a484",
+  "target": "157/250"
+}

@@ -1,0 +1,25 @@
+# Live state
+
+Third-target scan 27788 completed all 921 initial tiles. Native donor-repair process 95737 was intentionally stopped after saving progress and primal near misses. Serial interval process 74887 completed all eleven planned tests and closed the entire coefficient slab \([.8550,.8556]\). Its \([.8575,.8650]\times[107/128,109/128]\) box and the full coefficient band at \(p\in[7/8,57/64]\) are also certified.
+
+Active stage: enhanced native raw/lex/kernel/paid repair, child-owned PTY session 26860. This one process holds \(\mathtt{worker.lock}\). Its durable log is \(\mathtt{repair\text{-}enhanced.log}\), direct and optimized exact receipts are under \(\mathtt{receipts/}\), and widened/subdivided exact receipts are under \(\mathtt{intervals/receipts/}\). The diagnostic script checks the union of both sources. No Fano solve has been launched for this band at the third target.
+
+At 22:51 UTC the enhanced raw worker was reaped after its accepted and near-miss receipts were saved. The single active process is now PTY 74701, testing the orientation-preserving raw paid and exact count-two kernel cuts. It starts with actual raw-LP failures and then tries merged, pinned boxes. Its log is \(\mathtt{oriented.log}\) and its exact records are in \(\mathtt{oriented\text{-}22/}\). The structural proof is \(\mathtt{experimental/ORIENTED\_INTERVAL.md}\). All prior sources and witnesses remain available.
+
+At 23:24 UTC the first orientation macro sweep finished and its single worker was reaped. The next exclusive worker is PTY 18807. It uses the same signed mathematical model with dyadic price denominator \(2^{30}\), preserves every exact dual under \(\mathtt{oriented\text{-}30/}\), and first retests nine failed boxes whose unrounded objective was below the target. It then tests remaining density gaps on the original narrow coefficient subranges. See \(\mathtt{oriented\text{-}second.log}\), \(\mathtt{second\text{-}wave\text{-}plan.json}\), and the separately proved denominator rule in \(\mathtt{DYADIC\_PRICES.md}\). No Fano branch has yet been needed.
+
+At 23:57 UTC the final two half-density witnesses covered the last rectangle. The closed central band is now complete at \(201/320\) in the search receipts. All search workers have stopped. The proof-only export \(\mathtt{proof\_packet\_201\_320/}\) contains a 602-leaf closed cover with 201 explicitly stored duals. After adding the explicit standard-library submodule import needed by a clean standalone invocation, the proof-only numerical replay started as PTY 62916 at 00:03 UTC on 27 November (16:03 Pacific on 26 November). Its live log is \(\mathtt{strict\_replay\_2.log}\). The intermediate \(0.628391\) packet remains independently reproducible.
+
+The separate strict central replay exited successfully. Its 602 selected leaves and closed cover passed, with exact largest conditional upper \(22630553739727193/36028797018963968<201/320\). The replay receipt is strict_replay_receipt.json; the portable distribution is proof_packet_201_320/. The finite-game central region is complete at \(P\le1801/5120\).
+
+Next assignment from the upper-wing coordinator: exclusively prior leaf 321, \([8700,8725]/10000\times[3/4,49/64]\), at the same signed threshold. Its separate state is upper_leaf_321/. The only current search worker is child-owned PTY 10097.
+
+Leaf 321 closed in one rectangle and passed fresh replay. Its \(2^{-22}\) exact upper is \(88358645111939/140737488355328\). The subsequent exclusive assignment is the 58-leaf region \([.8725,.875]\times[5/8,27/32]\), with no overlap with another worker. Its unique active process is PTY 31128, and its progress/dual receipts are in upper_block_8725_8750/. Earlier direct search handle 4415 was reaped before starting this faster proposal stage.
+
+The delegated block now has all 58/58 original leaves passing, without any subdivision. Fresh re-evaluation of every accepted dual and a standard-grid alternate for the single 30-bit leaf are running in PTY 59471. The search itself has finished.
+
+At 00:56:43 UTC on 27 November the full delegated 58-leaf upper-wing replay exited successfully. Both finer-price original successes also acquired independently checked ordinary-grid alternative duals. The proof import index is upper_block_8725_8750/wings_import.json, SHA-256 5c06d52b4e807b2339f48a65402c986b5a93293ebd5775579f0e6b24804513a0. The accepted closed domain is \([.8725,.875]\times[5/8,27/32]\). No numerical process is currently owned by this workstream.
+
+The next upper-wing handoff is frozen in wings/third/delegated-handoff-next.json. Its two disjoint new regions and all source identities are in upper_block_next/. Its only live numerical process started at 01:09 UTC on 27 November, child-owned PTY 54446.
+
+At 01:33–01:34 UTC the original new-block worker 54446 was stopped and reaped after stalling on a high-density full solve. Six fresh receipts already existed. New child-owned session 60217 holds the exclusive slot and resumes the two assigned regions using bounded proposal time and the valid alternative mode 36 on index 328. The continued log is upper_block_next/resumed.log.

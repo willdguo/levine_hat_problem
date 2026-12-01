@@ -1,0 +1,14 @@
+{
+  "complete": true,
+  "state": "Covered by the four direct mode-40 leaves included in the main western selector. The redundant fine mode-36 subprocess has been stopped.",
+  "target": "201/320",
+  "closed_domain": [
+    "4331/5000",
+    "347/400",
+    "9/16",
+    "5/8"
+  ],
+  "verified_leaves": 4,
+  "source": "wings/third/endgame-second/verified.json",
+  "source_sha256": "b395ab34f6a29e6604ed9f88928a2fd62aa9fbbfd234cba8ecb54da55e9a8ef0"
+}

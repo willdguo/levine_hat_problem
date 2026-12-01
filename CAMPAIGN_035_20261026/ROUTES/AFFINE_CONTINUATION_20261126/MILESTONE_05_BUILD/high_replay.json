@@ -1,0 +1,47 @@
+{
+  "exit_code": 0,
+  "fresh": true,
+  "log_sha256": "b464753ba4a9349772bb77080f03b14c08d534b9c1311d1542e6ff4fd7f0c28c",
+  "manifest_sha256": "8e6b3357df69997279b64700b36ed56cb7987e0f80aa61052978e47a806ea929",
+  "packet_sha256": "d0fca2b9f709e28f23b038c0bca631fb2310b3089056283fad6cdf35519f6f8c",
+  "pin": "51b697fce5d26401c8dc0ab347434a75cc94a484",
+  "profile_sha256": "b9c77b6a419648cae1547962332be7630c6e2772e3d0f603964148911e78b74f",
+  "result": {
+    "active_families": {
+      "common-window": 133,
+      "joint-oriented": 535,
+      "matched-cut": 229,
+      "pd-joint": 44,
+      "raw-signed": 118
+    },
+    "closed_domain": [
+      "351/400",
+      "89/100",
+      "1/2",
+      "1"
+    ],
+    "domain": [
+      "351/400",
+      "89/100"
+    ],
+    "leaf_count": 752,
+    "max_upper": "201/320",
+    "method_counts": {
+      "archive": 1,
+      "common-window": 133,
+      "density": 11,
+      "joint-oriented": 309,
+      "matched-cut": 96,
+      "oriented": 50,
+      "paid": 103,
+      "pair": 16,
+      "pd-joint": 18,
+      "rich": 4,
+      "thin": 11
+    },
+    "pin": "51b697fce5d26401c8dc0ab347434a75cc94a484",
+    "target": "201/320"
+  },
+  "tex_sha256": "861ed287b2cf8b57e459ef03cc921d0d3e423a33c7bc0a8ed1e6534aa009a05b",
+  "verifier_sha256": "bd64e0811b76d283a678b79d1b78b540a91f2b6cdc7c1422703e1d7a1112a448"
+}

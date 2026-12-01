@@ -1,0 +1,555 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[left=0.88in,right=0.88in,top=0.80in,bottom=0.83in]{geometry}
+\usepackage[hidelinks,pdftitle={Five hats on one side of Levine's hat game}]{hyperref}
+\usepackage{embedfile}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\range}{\operatorname{range}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\allowdisplaybreaks
+\raggedbottom
+\linespread{0.98}
+\title{Five hats on one side of Levine's hat game}
+\author{}
+\date{}
+
+
+
+\begin{document}
+
+\maketitle
+\vspace{-2.3em}
+Let $X$ and $Y$ be independent stacks of independent fair signs.
+Alice observes $Y$ and chooses $f(Y)$ on her own stack $X$.
+Bob observes $X$ and chooses $g(X)$ on $Y$. They win when both
+selected signs are positive. The rules may be arbitrary measurable
+functions of the full observed stacks. Write $P$ for the win
+probability and $u=4P-1$.
+
+\begin{theorem}\label{th:five}
+Suppose there is a fixed set of at most five of Alice's hats such that,
+almost surely, $f(Y)\ne f(-Y)$ implies that both labels belong to
+this set. Against any Bob,
+\[
+                    u\le\frac{51}{128},\qquad
+                    P\le\frac{179}{512}.
+\]
+Both bounds are attained. The same result holds with the players interchanged.
+\end{theorem}
+
+The five hats restrict the possible nonzero differences between Alice's
+choices on opposite inputs. She can inspect any number of hats, and tied
+choices may use any label. The proof reduces the sixteen possible head
+classes to a range of five random integers. A finite classification of
+the ten classes with a two-against-three split leaves one exceptional
+form. Its three largest coordinates are governed by the transitions of a
+directed triangle. This dependence supplies the sharp bound. The result
+also extends to output graphs of incidence rank at most four.
+
+\section{The sixteen head classes}
+
+Put
+\[
+ A=\frac{X_{f(Y)}-X_{f(-Y)}}2,\qquad
+ B=\frac{Y_{g(X)}-Y_{g(-X)}}2 .
+\]
+Both selected signs are fair. Averaging their product under the two
+independent stack negations gives
+$u=\E[X_{f(Y)}Y_{g(X)}]=\E[AB]$.
+
+Relabel and, if needed, pad the permitted hats to $I=\{0,1,2,3,4\}$.
+Condition on the outside relative signs $(X_kX_0)_{k\notin I}$.
+They are independent of the five head signs and of $Y$, as can be
+checked on every finite cylinder. At fixed relative signs the entire
+$X$ stack is determined by the head, and negating the head negates
+the entire stack. The product $AB$ is invariant under this negation.
+Represent each of the sixteen equiprobable antipodal classes by the
+head whose positive set $S$ has size at most two.
+
+A \emph{physical arrow} is a half-difference $(Y_s-Y_t)/2$ with fixed
+ordered labels. Equal labels give a tie. At the representative $S$,
+Bob's half-difference is such an arrow. Denote it by $B_i$ on
+$S=\{i\}$ and $C_{ij}=C_{ji}$ on $S=\{i,j\}$. If Alice's ordered
+labels are $a,b\in I$, her half-difference on $S$ is
+$1_{a\in S}-1_{b\in S}$. The empty representative contributes zero.
+Thus the sum over the sixteen classes is $(B_a+D_a)-(B_b+D_b)$,
+where $D_i=\sum_{j\ne i}C_{ij}$. A tied choice contributes zero.
+It suffices to show, for every fixed assignment of the fifteen arrows,
+\begin{equation}\label{eq:target}
+                   \E_Y\range_{i\in I}(B_i+D_i)\le 51/8 .
+\end{equation}
+Here $\range$ denotes maximum minus minimum. The choice of $a,b$
+can depend on all of $Y$.
+
+\begin{lemma}\label{le:short}
+For $k=3$ or $5$, the expected range of $k$ physical arrows or ties
+is at most $2(1-2^{1-k})$.
+\end{lemma}
+\begin{proof}
+We show that the probability of no positive arrow is at least
+$2^{1-k}$. In the graph of the nonzero arrows let
+$h=\sum (s-1)$ over its connected components of sizes $s\ge2$.
+If $h<k$, the signs agree throughout each component with
+probability $2^{-h}\ge2^{1-k}$. Otherwise $h=k$, so all $k$ edges
+are distinct and form a forest. In each component, choose a topological
+ordering of the directed tree from initial to terminal endpoints.
+Any terminal segment can be the set of positive signs without creating
+a positive arrow. This gives at least $s+1$ assignments.
+For one component $s=k+1$, so $s+1\ge4$. For $c\ge2$ components,
+$\prod(s+1)/2^c\ge(3/2)^c>2$. In either case there are at least
+twice as many admissible assignments as componentwise-constant ones,
+giving probability at least $2^{1-k}$. Negating the signs gives the
+same bound for no negative arrow. The range is at most the sum of
+the indicators that a positive and a negative arrow occur.
+\end{proof}
+
+\section{The exceptional split}
+
+We can assume that each $C_{ij}$ has distinct endpoints. Replace each
+tied split arrow by a separate arrow on two fresh independent fair signs.
+Conditional on the original signs its mean is zero, so convexity of the
+range can only increase the expectation in \eqref{eq:target}.
+
+\begin{lemma}\label{le:split}
+For the ten split arrows, either $\E\range_i D_i\le9/2$, or, up to
+permuting the five indices and a simultaneous reversal,
+\[
+              (D_0,D_1,D_2,D_3,D_4)=(3U,3V,Z,Z,3W).
+\]
+On three distinct physical hats the arrows are
+$U=(Y_0-Y_2)/2$, $V=(Y_2-Y_1)/2$ and $W=(Y_1-Y_0)/2$.
+The arrow $Z$ joins a fourth physical hat to one of those three or
+to a fifth distinct hat.
+\end{lemma}
+
+Section~\ref{sec:class} proves the finite classification. In its first
+case, Lemma~\ref{le:short} and range subadditivity give
+$15/8+9/2=51/8$. For its second case, reversing all singletons together
+with the split arrows preserves the range. Write $T_0=U$, $T_1=V$,
+$T_4=W$. When the three physical triangle signs are nonmonochromatic,
+these three arrows take the values $+1,0,-1$. The split vector then
+has a unique largest and a unique smallest coordinate, of values
+$3$ and $-3$. Every other coordinate has magnitude at most one.
+Adding the singleton arrows can create ties, but the old extreme
+indices still give the new maximum and minimum. The new range on this
+event is exactly $6+\sum_{i\in\{0,1,4\}} B_iT_i$.
+
+The event has probability $3/4$, and the $T_i$ all vanish on its
+complement. By independence of physical signs,
+$\E[B_iT_i]=1/2$ if $B_i$ is the same directed arrow as $T_i$.
+Every other arrow or tie has inner product at most $1/4$.
+If at least one of the three arrows differs, the nonmonochromatic
+contribution is at most $6(3/4)+5/4$. Conditional on a monochromatic
+triangle its three hats collapse to one fair sign independent of the
+others. In that case the split range is $|Z|$, of conditional mean
+at most $1/2$, and the singleton range is at most two. The total is
+at most $6(3/4)+5/4+(1/4)(1/2+2)=51/8$.
+
+If all three arrows agree, the nonmonochromatic contribution is
+$6(3/4)+3/2=6$. Conditional on the monochromatic event the full range is
+\[
+   \range(0,Z+B_2,Z+B_3)=\range(-Z,B_2,B_3).
+\]
+These are three physical arrows or ties on the collapsed independent signs.
+Their conditional expected range is at most $3/2$ by Lemma~\ref{le:short}.
+Hence \eqref{eq:target} follows from $6+(1/4)(3/2)=51/8$.
+Dividing by sixteen and averaging over the outside relative signs
+proves the upper bound.
+
+\section{Exact classification of the ten arrows}\label{sec:class}
+
+\begin{proof}[Proof of Lemma~\ref{le:split}]
+Identify the ten index pairs with the edges of $K_5$ and write every
+physical sign as $2x-1$. Equal initial physical endpoints define a
+partition $\pi$ of the ten edges, and equal terminal endpoints define
+another partition $\sigma$. Retain the blocks whose common sign is positive.
+If $d_i^+$ and $d_i^-$ are the resulting initial and terminal degrees,
+then $D_i=d_i^+-d_i^-$. For a partition $\pi$, define
+$w(\pi)=2\E\range_i d_i$ when its blocks are retained independently
+and fairly. Even if the two endpoint partitions share physical hats,
+\[
+        \E\range_i D_i\le\tfrac12\big(w(\pi)+w(\sigma)\big).
+\]
+
+List the edges in lexicographic order $01,02,03,04,12,13,14,23,24,34$,
+with the first edge in bit zero. Enumerate set partitions by assigning
+each successive edge either to an existing block or to a single new last
+block. Ordering the blocks by first appearance gives every partition once.
+For each partition, sum the integer degree ranges over all subsets of its
+blocks. The following are the exact endpoint maxima.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Number of blocks&1&2&3&4&5&6&7&8&9&10\\
+Maximum of $w$&0&3&$9/2$&$19/4$&$9/2$&$35/8$&$35/8$&$265/64$&$255/64$&$125/32$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Exactly 20 of the 115,975 partitions have $w>9/2$, all in one orbit
+under the 120 permutations of the head indices. A representative has
+the four block masks $(7,776,112,128)$. If the asserted $9/2$ bound
+fails, one endpoint is exceptional. Interchange initial and terminal
+endpoints if needed and permute the head indices to put this endpoint
+in the displayed form. Only terminal partitions with $w>17/4$
+remain, because $(19/4+17/4)/2=9/2$. There are 1,829.
+
+Any coincidence of physical hats across the two partitions is described
+by a partial injection from the four initial blocks to the terminal
+blocks. Matched blocks must have disjoint masks since no arrow is a tie.
+Conversely every such injection is realizable with distinct fresh hats
+for the unmatched labels. For $k$ terminal blocks and $h$ identifications
+there are $2^{4+k-h}$ equally likely joint sign assignments. For each
+terminal sign pattern, force its signs at the matched initial blocks
+and sum the range of $d^+-d^-$ over the freely chosen initial signs.
+The numbers of injections for $h=0,1,2,3,4$ are
+$1{,}829$, $22{,}517$, $89{,}259$, $128{,}687$, $53{,}059$,
+respectively. This gives 295,351 injections and 41,720,816 sign
+assignments in total.
+
+The exact checker attached to this paper finds four terminal block lists
+with mean range above $9/2$, each with mean $37/8$. In all four the first
+three initial blocks match terminal blocks $2,0,1$, numbered from zero,
+and the fourth initial block is unmatched. Give the initial blocks
+physical labels $0,1,2,3$. The terminal labels are $1,2,0$, followed
+by a fresh label $4$ if present. Adding the incident arrows gives
+$3U,3V,3W$ at head indices $0,1,4$ in every case. The other two sums
+are both $(Y_3-Y_j)/2$, with $j$ given in the table.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Terminal masks&$(177,14,832)$&$(49,142,832)$&$(49,14,960)$&$(49,14,832,128)$\\
+$j$&1&2&0&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+This exhausts all exceptions. The computation involves only the ten
+split arrows.
+\end{proof}
+
+\section{Attainment and renewal}
+
+On a mixed triple indexed by $\mathbb Z/3$, choose $-i$ for a lone
+positive sign at $i$, and $1-i$ for a lone negative at $i$. Use a
+fixed index on a monochromatic triple. When both players use this rule
+there are 15 wins on the 36 pairs of mixed triples. For two positive
+minorities their indices must sum to zero, for two negative minorities
+the sum must differ from one, and for opposite minorities it must be
+one. These give $3+6+3+3$ wins. Of the 24 pairs with one monochromatic
+triple, 12 have that triple positive, and exactly six of these win.
+One of the four remaining pairs wins. Thus $P_3=22/64$ and $u_3=3/8$.
+
+Use the triple $0,1,2$ first. When the observed first triple is
+monochromatic, use the same rule on the triple formed by hats $0,3,4$,
+reindexing them by $\mathbb Z/3$. With both first triples mixed, their
+unconditional contribution to $\E AB$ is $u_3$, since every other pair gives
+zero in the stand-alone three-hat correlation. If exactly one first
+triple is monochromatic, the player pointing to that stack uses an
+arrow inside its first triple and the product vanishes. With probability
+$1/16$ both first triples are monochromatic. On each side their common
+sign and the two new signs then form an independent fair triple.
+The total correlation is $u_3+u_3/16=51/128$, proving attainment in
+Theorem~\ref{th:five}.
+
+\begin{corollary}\label{cor:rank}
+Let $G$ be a fixed graph on one player's output hats and suppose its
+incidence rank $h=\sum_C(|C|-1)$ is at most four, with the sum over
+nontrivial connected components. If $e$ is the probability of a nonzero
+antipodal output edge outside $G$, then
+\[
+                         u\le 51/128+e/2 .
+\]
+\end{corollary}
+\pagebreak[4]
+\begin{proof}
+First suppose $e=0$. With no nontrivial component the correlation is
+zero. Otherwise, in components $C_1,\ldots,C_c$ choose roots $r_j$.
+Condition on $t_j=X_{r_j}X_{r_1}$ for every $j$. Multiplying each
+sign in $C_j$ by $t_j$ identifies all the roots with the one fair
+sign $X_{r_1}$. The $h$ transformed nonroot signs are independent
+fair signs, independent also of the root and of all coordinates
+outside the components. At fixed $t$ the original $X$ is reconstructed
+from these data by a map commuting with global negation. Bob may apply
+his old rule after that reconstruction.
+
+For the conditional Alice rule, reindex each antipodal output edge on
+the $1+h$ new labels. On a component with $t_j=-1$ reverse its direction,
+using the old choice at $-Y$ in place of the one at $Y$. Both antipodal
+inputs specify the same component, so this defines a single measurable
+selector. Take a fixed tie on the old tied pairs. Its half-difference
+equals the original one at fixed $t$. Theorem~\ref{th:five} now bounds
+the conditional correlation, since $1+h\le5$.
+
+For general $e$ replace each escaping arrow by a fixed tie on its
+antipodal pair. At fixed $Y$ on this event, the old $X$-arrow crosses
+with probability $1/2$. As $|B|\le1$, deletion costs at most $e/2$ in
+correlation. Apply the preceding case. In particular $P>7/20$ requires
+$e>1/320$ on either side. Since $|C|\le2(|C|-1)$, a graph of rank four
+can involve up to eight hats. The five-hat example attains the bound
+at rank four and $e=0$.
+\end{proof}
+
+\begin{theorem}\label{th:renew}
+Partition each infinite stack into successive disjoint five-hat blocks.
+Require each player to select in block $j$ on their own stack when
+$j$ is the first observed nonmonochromatic block. With arbitrary
+measurable full-stack dependence inside that block, the sharp value
+is $P=7/20$.
+\end{theorem}
+\begin{proof}
+The two stopping indices $m$ on $Y$ and $n$ on $X$ are invariant under
+global negation. If $m<n$, Alice's arrow lies in the monochromatic
+$X$ block $m$. If $n<m$, Bob's arrow vanishes for the same reason.
+Each block is monochromatic with probability $1/16$, so both indices
+are finite almost surely. Use a fixed label on the null never-stop input.
+
+Condition on all blocks preceding $j$ being monochromatic on both
+sides, an event of probability $256^{-(j-1)}$. Each earlier block
+collapses to one independent fair sign, and the remaining signs retain
+their product law. This identification commutes with global negation.
+Complete each rule by taking its original output on a mixed observed
+block $j$, and a fixed label in block $j$ on a monochromatic one.
+The completed product agrees with the original on $m=n=j$ and
+vanishes when either current block is monochromatic. Every completed
+arrow lies in its five-hat block, so the conditional contribution from
+$m=n=j$ is at most $51/128$ by Theorem~\ref{th:five}. Summing gives
+\[
+             u\le \frac{51}{128}\sum_{j\ge1}256^{-(j-1)}
+               =\frac25 .
+\]
+Repeat the attaining five-hat rule inside the first observed mixed block.
+Its stand-alone correlation is already zero whenever either block is
+monochromatic, so every term attains its upper bound.
+\end{proof}
+
+\section*{Reproducing the integer check}
+The PDF contains the complete C++17 source as its single embedded file.
+Compiling the LaTeX source also writes the same source under
+\texttt{fivehat-1a657d72d4b7.cpp}. With Poppler and a C++17 compiler,
+the following commands extract and run the published copy.
+\begin{verbatim}
+pdfdetach -save 1 -o check_split_arrows.cpp five-hat-bound.pdf
+c++ -std=c++17 -O2 check_split_arrows.cpp -o check_split_arrows
+./check_split_arrows
+\end{verbatim}
+Keep assertions enabled. The program uses only integer masks, counts,
+and comparisons. Its SHA-256 digest is
+\begin{center}\footnotesize\ttfamily
+1a657d72d4b78748736657bf978ab3f4c33f8299ff0a43d0667e3cd3f8f51df7.
+\end{center}
+\begin{filecontents*}[overwrite]{fivehat-1a657d72d4b7.cpp}
+// Exact local audit of the ten split-class arrows on unordered pairs of five
+// vertices. This program has no singleton classes or player strategy tables.
+// Build with c++ -std=c++17 -O2 and run without defining NDEBUG.
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <iostream>
+#include <map>
+#include <set>
+#include <vector>
+
+using Blocks = std::vector<int>;
+using Degrees = std::array<int, 5>;
+using Matching = std::array<int, 4>;
+constexpr int edge_count = 10;
+constexpr int scale = 1024;
+constexpr int full_mask = (1 << edge_count) - 1;
+
+// Bit order is 01,02,03,04,12,13,14,23,24,34.
+const Blocks exceptional_start{7, 776, 112, 128};
+std::array<std::array<int, 2>, edge_count> edges;
+std::array<Degrees, 1 << edge_count> degree;
+std::array<int, 1 << edge_count> degree_range;
+std::array<int, 11> partition_count{}, maximum_endpoint{};
+std::set<Blocks> bad_endpoints;
+std::vector<Blocks> possible_ends;
+std::array<int, 5> matchings_by_size{};
+long long consistent_assignments = 0;
+std::set<Blocks> exceptional_ends;
+
+int range(const Degrees& values) {
+    const auto bounds = std::minmax_element(values.begin(), values.end());
+    return *bounds.second - *bounds.first;
+}
+
+// Each mask here is a union of whole color classes.
+std::vector<int> color_subsets(const Blocks& blocks) {
+    std::vector<int> subsets{0};
+    subsets.reserve(1 << blocks.size());
+    for (int block : blocks) {
+        int previous = static_cast<int>(subsets.size());
+        for (int i = 0; i < previous; ++i) subsets.push_back(subsets[i] | block);
+    }
+    return subsets;
+}
+
+void inspect_partition(const Blocks& blocks) {
+    const auto subsets = color_subsets(blocks);
+    int total = 0;
+    for (int mask : subsets) total += degree_range[mask];
+    // Positive-endpoint row sums are 2*degree-4.
+    int scaled_width = 2 * total * (scale / static_cast<int>(subsets.size()));
+    ++partition_count[blocks.size()];
+    maximum_endpoint[blocks.size()] =
+        std::max(maximum_endpoint[blocks.size()], scaled_width);
+    if (2 * scaled_width > 9 * scale) {
+        assert(4 * scaled_width == 19 * scale);
+        auto sorted = blocks;
+        std::sort(sorted.begin(), sorted.end());
+        bad_endpoints.insert(sorted);
+    }
+    if (4 * scaled_width > 17 * scale) possible_ends.push_back(blocks);
+}
+
+void all_partitions(int next, Blocks& blocks) {
+    if (next == edge_count) {
+        inspect_partition(blocks);
+        return;
+    }
+    int bit = 1 << next;
+    for (std::size_t i = 0; i < blocks.size(); ++i) {
+        blocks[i] += bit;
+        all_partitions(next + 1, blocks);
+        blocks[i] -= bit;
+    }
+    blocks.push_back(bit);
+    all_partitions(next + 1, blocks);
+    blocks.pop_back();
+}
+
+std::set<Blocks> start_orbit() {
+    std::set<Blocks> result;
+    Degrees perm{0, 1, 2, 3, 4};
+    do {
+        std::array<int, edge_count> image{};
+        for (int i = 0; i < edge_count; ++i) {
+            auto e = std::array<int, 2>{perm[edges[i][0]], perm[edges[i][1]]};
+            std::sort(e.begin(), e.end());
+            image[i] = static_cast<int>(std::find(edges.begin(), edges.end(), e)
+                                        - edges.begin());
+            assert(image[i] < edge_count);
+        }
+        Blocks transformed;
+        for (int block : exceptional_start) {
+            int mask = 0;
+            for (int i = 0; i < edge_count; ++i)
+                if (block & (1 << i)) mask |= 1 << image[i];
+            transformed.push_back(mask);
+        }
+        std::sort(transformed.begin(), transformed.end());
+        result.insert(transformed);
+    } while (std::next_permutation(perm.begin(), perm.end()));
+    return result;
+}
+
+struct EndpointPair {
+    const Blocks& end;
+    // For each pair of positive-sign color subsets, store the range of
+    // degree(start positive) - degree(end positive), the actual arrow sum.
+    std::vector<std::array<int, 16>> widths;
+    Matching mate{};
+
+    explicit EndpointPair(const Blocks& blocks) : end(blocks) {
+        auto starts = color_subsets(exceptional_start);
+        auto ends = color_subsets(end);
+        widths.resize(ends.size());
+        for (std::size_t b = 0; b < ends.size(); ++b)
+            for (int a = 0; a < 16; ++a) {
+                Degrees diff;
+                for (int i = 0; i < 5; ++i)
+                    diff[i] = degree[starts[a]][i] - degree[ends[b]][i];
+                widths[b][a] = range(diff);
+            }
+    }
+
+    void audit(int free_starts, int matched) {
+        int sum = 0;
+        int assignments = 0;
+        for (int b = 0; b < static_cast<int>(widths.size()); ++b) {
+            int forced_starts = 0;
+            for (int i = 0; i < 4; ++i)
+                if (mate[i] >= 0 && (b & (1 << mate[i]))) forced_starts |= 1 << i;
+            int free_pattern = free_starts;
+            for (;;) {
+                sum += widths[b][forced_starts | free_pattern];
+                ++assignments;
+                if (!free_pattern) break;
+                free_pattern = (free_pattern - 1) & free_starts;
+            }
+        }
+        assert(assignments == (1 << (4 + end.size() - matched)));
+        ++matchings_by_size[matched];
+        consistent_assignments += assignments;
+        if (2 * sum <= 9 * assignments) return;
+        assert(8 * sum == 37 * assignments);
+        assert((mate == Matching{2, 0, 1, -1}));
+        assert(exceptional_ends.insert(end).second);
+    }
+
+    // The two endpoint partitions share physical labels by a partial
+    // matching. Overlapping blocks cannot be matched: that would be a tie.
+    void all_matchings(int i, int used_ends, int free_starts, int matched) {
+        if (i == 4) {
+            audit(free_starts, matched);
+            return;
+        }
+        mate[i] = -1;
+        all_matchings(i + 1, used_ends, free_starts | (1 << i), matched);
+        for (int j = 0; j < static_cast<int>(end.size()); ++j) {
+            if ((used_ends & (1 << j)) || (exceptional_start[i] & end[j])) continue;
+            mate[i] = j;
+            all_matchings(i + 1, used_ends | (1 << j), free_starts, matched + 1);
+        }
+    }
+};
+
+int main() {
+#ifdef NDEBUG
+    std::cerr << "Run with assertions enabled.\n";
+    return 1;
+#endif
+    int position = 0;
+    for (int i = 0; i < 5; ++i)
+        for (int j = i + 1; j < 5; ++j) edges[position++] = {i, j};
+    for (int mask = 0; mask <= full_mask; ++mask) {
+        for (int i = 0; i < edge_count; ++i)
+            if (mask & (1 << i))
+                for (int vertex : edges[i]) ++degree[mask][vertex];
+        degree_range[mask] = range(degree[mask]);
+    }
+
+    Blocks blocks;
+    all_partitions(0, blocks);
+    const std::array<int, 11> expected_counts{
+        0,1,511,9330,34105,42525,22827,5880,750,45,1};
+    const std::array<int, 11> expected_maxima{
+        0,0,3072,4608,4864,4608,4480,4480,4240,4080,4000};
+    assert(partition_count == expected_counts && maximum_endpoint == expected_maxima);
+    assert(bad_endpoints.size() == 20 && bad_endpoints == start_orbit());
+    assert(possible_ends.size() == 1829);
+    for (const auto& end : possible_ends)
+        EndpointPair(end).all_matchings(0, 0, 0, 0);
+
+    assert((matchings_by_size == std::array<int, 5>{1829,22517,89259,128687,53059}));
+    assert(consistent_assignments == 41720816);
+    const std::set<Blocks> expected_ends{
+        {177,14,832}, {49,142,832}, {49,14,960}, {49,14,832,128}};
+    assert(exceptional_ends == expected_ends);
+    std::cout << "115975 endpoint partitions; one exceptional start orbit (20 members).\n"
+              << "1829 candidate ends; 295351 partial matchings; 41720816 sign assignments.\n"
+              << "Exactly four canonical configurations above 9/2, each at 37/8.\n";
+}
+\end{filecontents*}
+\begingroup
+\makeatletter
+% The embedded checker is generated during this PDF build.
+\def\pdf@filemoddate#1{\pdfcreationdate}
+\makeatother
+\embedfile[filespec=check-split-arrows.cpp,ucfilespec=check-split-arrows.cpp,
+  mimetype=text/plain,desc={Exact C++17 verifier for the split-arrow lemma}]{fivehat-1a657d72d4b7.cpp}
+\endgroup
+\end{document}

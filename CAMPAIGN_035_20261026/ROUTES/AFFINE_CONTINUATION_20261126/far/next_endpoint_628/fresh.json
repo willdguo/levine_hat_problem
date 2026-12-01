@@ -1,0 +1,33 @@
+{
+  "archive_sha": "7cd84ff335debee0d938e8fcbc190d854167415a5917797803012a84f5af17c4",
+  "began_utc": "2026-11-27T00:39:15+00:00",
+  "clean_driver_sha": "11a8f89da00a902241462ff42ff553598b55da9095bba6a57ba142c72d392f6b",
+  "exit_code": 0,
+  "manifest_sha": "76222c6fbebfb8ee37b9f2b1d3b07c10be44ad12936ff3fb0e4bdff9709905f3",
+  "result": {
+    "cells": 9,
+    "domain": [
+      "19/20",
+      "1"
+    ],
+    "largest_numeric": "88361417613199/140737488355328",
+    "mode": 19,
+    "numerical_coefficients": [
+      "19/20",
+      "119/125"
+    ],
+    "numerical_density": [
+      "1/2",
+      "197/250"
+    ],
+    "pin": "51b697fce5d26401c8dc0ab347434a75cc94a484",
+    "support_domain": [
+      "19/20",
+      "239/250"
+    ],
+    "target": "157/250"
+  },
+  "seconds": 275.48,
+  "source_files_verified": 357,
+  "utc": "2026-11-27T00:43:50+00:00"
+}

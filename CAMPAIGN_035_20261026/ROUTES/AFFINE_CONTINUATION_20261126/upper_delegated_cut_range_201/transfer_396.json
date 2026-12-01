@@ -1,0 +1,14 @@
+{
+  "box": [
+    8725,
+    8775,
+    "37/64",
+    "19/32"
+  ],
+  "exclusive": true,
+  "index": 396,
+  "owner": "wings",
+  "parent_assignment": "a5b0a1a4e2a60cbe4a4f7fe457856ce8605c34eadd6992f7d610f99220fc00c6",
+  "previous_owner": "cut_range",
+  "target": "201/320"
+}

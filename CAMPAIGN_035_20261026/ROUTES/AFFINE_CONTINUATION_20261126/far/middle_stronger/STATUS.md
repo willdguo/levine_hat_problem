@@ -1,0 +1,7 @@
+# Independently replayed interval, 26 November 2026
+
+The exact signed-score threshold \(1571/2500\) passed on the entire closed physical-coefficient interval \([89/100,114/125]\). The dense test covers every exterior high density in \([1/2,1]\). The sparse alternative has signed ceiling \(313/500\).
+
+A fresh process rebuilt the pinned native matrices and checked every selected exact dual, analytic comparison and interval endpoint. It finished with exit code zero. There are 182 original rectangles and 244 accepted leaves, consisting of 76 analytic paid-high comparisons, five thinning comparisons, 64 original duals at the new premise, 59 new paid-high duals and 40 fine-grid duals. The largest accepted upper is exactly \(1571/2500\), attained as an analytic endpoint in this certificate. The finite-chart probability conclusion on this branch is \(14071/40000=0.351775\).
+
+The full record is `verified-complete.json`, SHA-256 `b7d583b1691b9d49fe2bde1a75c104b52a0b89d9ac69751dd11c5eb4e896bf5d`. The proof requires the pinned November 19 local support results, the exterior thinning lemma, the paid-high inequality, and the matched-structure inequalities listed in the record for leaves using them. This same-worker fresh-process replay is a computational check. It does not constitute an independent model or external mathematical audit. There are no outstanding rectangles in this interval. Other physical-coefficient intervals are separate assignments.

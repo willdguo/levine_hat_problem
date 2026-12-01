@@ -1,0 +1,20 @@
+{
+  "pin": "51b697fce5d26401c8dc0ab347434a75cc94a484",
+  "signed_bound": "5/8",
+  "coefficient_interval": [
+    "99/100",
+    "1"
+  ],
+  "certificate_sha256": "2dc7ad0440180e8ab13df59d297273df2f3a8056c759ae3162bd6619e22a4c83",
+  "manifest_sha256": "109e299149be35d64968617a02e2919507fc5816ee4d4ceb9f8685d8574754d0",
+  "source_files": 357,
+  "exit_code": 0,
+  "worker_limit": 1,
+  "replay_output": "{'nodes': 612, 'basic': 4, 'duals': 303, 'rays': 0, 'open': 0, 'depth': 16} seconds 0.65",
+  "driver_sha256": {
+    "endpoint_model.py": "dbe27ef018f9854463cdbfd3b47b94683faa3276e7a2bf2ea61c9ce20b40c25f",
+    "endpoint.py": "80015612f6a5406115cd5795d44009d26a7a1fe553a9217ad65dd3000808406e",
+    "rooted.py": "381cf58bd69ef847269ecc76589acce7e198e6247afaba6a8fe7ec669efedd31",
+    "endpoint_replay_pin.py": "9fc0fb2468da9699d9888456e06a6fe51aa9b0cdaa1d2d8cc04c6dc0d4a6ae84"
+  }
+}

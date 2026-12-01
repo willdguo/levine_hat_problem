@@ -1,0 +1,39 @@
+{
+  "archive": "r31_signed_middle_upper",
+  "archive_sha256": "72ac7d2f14dc28349ab6a3879846e752742c0af9d319a8b1c3e54979f1c6c491",
+  "call": "verify(experiments, profiles)",
+  "canonical_core_sha256": "8d89a9ae1c3e63f7946e2154c4116232aabeff6857ab3a6dda5d4619bc25aaa0",
+  "coefficient_band": [
+    "17/20",
+    "173/200"
+  ],
+  "density_band": [
+    "1/2",
+    "1"
+  ],
+  "entry": "verify.py",
+  "files": {
+    "central_628391.json.gz": "f272cbd2821b157bc56439584d966b0bd9a19295fa110d8418826bf3a2a8364e",
+    "replay_core.py": "8a6ee3c1db12139af944ba1fe93812dc25f1d6f7a22766386a2f194c8db29f00",
+    "rows/kernel_count_rows.py": "769727da77df6efcaf658fe5c7fcdbd886032b210863c31b4a41153f30906b3f",
+    "rows/kernel_pair_charge.py": "63cc57494488c92c40a79724d60e24d04141f09b19fc1ebd3fbbec40d5ad8a43",
+    "rows/lex_counts.py": "29121a04ab7e3b81105e38df1dba0c74a5a9a95c151fb5f98f20ae7818789bc1",
+    "rows/matched_rows.py": "2a2fb02b0edcbd683d58ec1b20c504d674f1bbe5c331bf289e097619241853d1",
+    "rows/oriented_rows.py": "b48f4ea8057d3f893fbcdccedfe1c126ba8bb015557d3289d539f7f4f1f5cb57",
+    "rows/raw_rooted.py": "8bacd24abb862a8ed5388ea3f4718178dbb3ccbf5ba491085b82b60887f62c35",
+    "rows/unsigned_pay.py": "13c4986f07c6ac6caece2acac3d856263196ea9eb172683a56b4dbf320ebebab",
+    "verify.py": "c25d1c21efdc9b3143347eb3b7ee15bd598065124d7662c99debe555b35be154"
+  },
+  "format": 1,
+  "leaf_count": 620,
+  "method_counts": {
+    "archive": 117,
+    "matched": 2,
+    "oriented": 68,
+    "paid": 387,
+    "raw-grid": 46
+  },
+  "pricing_premise": "201/320",
+  "source_commit": "51b697fce5d26401c8dc0ab347434a75cc94a484",
+  "target": "628391/1000000"
+}

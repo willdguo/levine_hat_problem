@@ -1,0 +1,225 @@
+% Fragment for the central-band intermediate estimate. Requires amsmath, amssymb.
+\subsection{The additional comparisons in the central coefficient band}
+
+Fix a finite noncolliding chart. Write \(S=16\Pr(\mathrm{win})-5\),
+\(t=201/320\), \(t_0=628391/10^6\), and consider a putative strategy
+with \(S>t_0>t>5/8\). Let \(a\) be a maximum anchor, \(e\) its
+physical output edge, \(M\) its coefficient, \(d=1-M/2\),
+\(\delta=(1-M)/2\), and \(T=M-d\). We use a containing exterior
+\(C\) with parallel kernel \(H\). The raw high set \(E=\{Q>d\}\)
+has relative density \(\theta>1/2\) in \(C\). The numerical boxes
+include \(p\le\theta\le q\) and \(m\le M\le n\), with
+\(p\ge1/2\), \(m\ge3/4\) and \(2m^2\ge1\). These hypotheses hold
+on the oriented leaves of the central packet. All measures on \(C\)
+and \(H\) below are normalized.
+
+Sample independent uniform \(v,w\in H\) and \(b\in C\). The three
+kernel positions are \(v,w,v+w\), and the four exterior positions
+are \(b,b+v,b+w,b+v+w\). Write \(P_k\) for the probability of
+\(k\) exterior highs. The quantities \(R_k,L_k,A_k\) are the expected sums of
+signed kernel, exterior low, and exterior high deficits times the
+indicator of count \(k\). These sums count all formal positions,
+including repetitions. The physical graph model stores \(X_k/2\),
+where \(X_k\) is the corresponding total of the \emph{raw} high
+deficit \(X_x=M-Q_x\). Thus \(0\le X_k\le A_k\).
+A subscript \(J,k\) denotes the same expectation with an additional
+indicator of an inner-data group \(J\); in particular it includes
+the factor \(\Pr(J)\).
+
+\paragraph{Orientation at fixed unordered maps.}
+In sign notation let
+\[
+ A=\tfrac12(X_{f(Y)}-X_{f(-Y)}),\qquad
+ B=\tfrac12(Y_{g(X)}-Y_{g(-X)}).
+\]
+Averaging the two independent stack negations gives
+\(\mathbb E AB=(1+S)/4\).
+Choose orientations of the fixed unordered maps maximizing \(\mathbb E AB\).
+There are finitely many choices. Reversing just the column orientation
+on an antipodal class \(x,-x\) reverses that class's conditional
+signed product. Both literals have the same conditional mean, since
+negating the entire first stack reverses both contrasts. Hence
+\(\mathbb E_Y[AB\mid x]\ge0\) at each \(x\). The orientation choice
+preserves \(M,Q,E,C,\theta\) and can only increase \(S\). All signed
+quantities henceforth refer to this maximizing pair.
+
+Set \(\alpha_x=\Pr_Y(|A|=1\mid x)\),
+\(c_x=\Pr_Y(|AB|=1\mid x)\) and \(n_x=\Pr_Y(AB=-1\mid x)\).
+A physical column has two distinct hats, so
+\(2n_x\le c_x\le1/2\). Expanding the parity of the two cut
+indicators gives \(q_x=4c_x-2\alpha_x\). Consequently
+\[
+ q_x-s_x=8n_x\le2,\qquad
+ s_x=4\mathbb E_Y[AB\mid x]-2\alpha_x\ge-2\alpha_x .
+\]
+The same inequalities average over the two anchor lifts of each
+quotient point. In particular, on an exterior high,
+\(M-s\le M-d+2=1+3M/2\). The graph columns therefore satisfy
+\(0\le A_k-X_k\le 2kP_k\), also inside each inner group.
+
+For the sharper joint bound put
+\(\tau=\Pr_y(a\cdot r(y)=1)\), where \(r(y)\) is the physical row.
+Its parity at \(a\) disagrees with the fair bit \(e\cdot y\) on
+mass \(\delta\), so \(\tau\ge M/2\). If \(a\cdot r(y)=1\),
+the two anchor lifts have opposite row cuts at every quotient
+position and their mean is \(1/2\). Otherwise the row cut is
+a linear functional on the quotient. Thus a single pair has
+mean cut probability at most \(1-\tau/2\le1-M/4\), and a kernel
+or exterior low has signed deficit at most \(3-M\).
+
+Fix nonnegative weights \(r,\ell,h\) on a kernel position, exterior
+low and exterior high respectively. On a fixed seven-position sample
+at count \(k\), put \(W_k=3r+(4-k)\ell+kh\). For an annihilating row,
+the induced functional either vanishes on the formal kernel, in which
+case it cuts zero or all four exterior positions, or it cuts two
+kernel and two exterior positions. In the latter case between
+\(\max(0,k-2)\) and \(\min(2,k)\) of its exterior cuts are high.
+The weighted cut is therefore at most
+\[
+ B_k=\max\{(4-k)\ell+kh,\ 2r+2\ell+(h-\ell)j\},\qquad
+ j=\begin{cases}\min(2,k),&h\ge\ell,\\
+                 \max(0,k-2),&h<\ell.\end{cases}
+\]
+Each of the seven formal vectors is nonzero, hence is cut by half
+of all formal linear functionals. In particular \(B_k\ge W_k/2\).
+Averaging actual rows bounds their weighted cut by
+\((1-\tau)B_k+\tau W_k/2\le(1-M/2)B_k+MW_k/4\).
+Adding the baselines \(3rd+(4-k)\ell d+khM\) and using
+\(s\ge-2\bar\alpha\) now gives, pointwise on the formal square,
+\[
+ rR+\ell L+hA\le
+ 3r+(4-k)\ell+\tfrac32khM+(2-M)B_k .
+\]
+In particular \(R\le7-2M\). The bound holds for every tested
+nonnegative weight triple, so using any finite list of such triples
+is valid. Its right side is affine in \(M\); the larger endpoint
+bounds the entire interval. Taking unnormalized conditional
+expectations yields the implemented local rows. Repeated sampled
+images only restrict the possible pulled-back functionals.
+
+\paragraph{Spending the actual raw high mass.}
+Let \(D=\{x\in C:\gamma(x+a)=\gamma(x)+e\}\) be the genuinely
+matched pairs and \(r_D=\Pr_C(D)\). Use the established
+matched-set inequality
+\[
+ E\subset D,\qquad \int_D(Q-\delta)_+\le5/8-\delta .
+\]
+It applies because \(S>5/8\), \(M\ge3/4\), the inputs are
+independent and the containing exterior has \(\theta>1/2\).
+If \(\bar X=\int_E(M-Q)\), the high part of the integral equals
+\(\theta(M-\delta)-\bar X\), since \(Q>d>\delta\) on \(E\).
+The remaining positive signed mass satisfies
+\[
+ B_{\rm low}:=\int_{D\setminus E}(s-\delta)_+
+ \le 5/8-\theta M+\bar X-(1-\theta)\delta .
+\]
+In the graph variables \(4\bar X=\sum_kX_k\). This is where the
+factor two on the stored unsigned columns is needed.
+
+For any fixed event \(J\) determined by the two inner generators,
+each of the four exterior positions is conditionally uniform on
+\(C\) by translation. Thus \(\sum_kX_{J,k}=4\Pr(J)\bar X\) and
+\(\sum_k kP_{J,k}=4\theta\Pr(J)\).
+Write \(c_{J,k}\) for the mass of the six structural graphs in \(J\)
+at count \(k\). Every exterior assignment on these graphs is matched.
+For a matched low,
+\((s-\delta)_+\ge 1/2-(d-s)\). The low weight on the structural
+two- and three-high events consequently has unnormalized expectation
+at least \(c_{J,2}+c_{J,3}/2-\sum_kL_{J,k}\).
+The preceding positive-mass budget yields
+\[
+\begin{aligned}
+ \sum_kX_{J,k}&\ge \Pr(J)\,[4\theta M+4(1-\theta)\delta-5/2],\\
+ \sum_k(X_{J,k}+L_{J,k})&\ge
+     \Pr(J)\,[4\theta M+4(1-\theta)\delta-5/2]
+          +c_{J,2}+c_{J,3}/2 .
+\end{aligned}
+\]
+The raised raw exterior ceiling \(d+T/2\) also gives
+\(\sum_kX_{J,k}\ge 4\Pr(J)(\theta-1/2)T\).
+Its hypotheses hold since the overall raw mean satisfies \(J_{\rm raw}\ge S>5/8\), \(M\ge1/\sqrt2\)
+and \(\theta>1/2\). In implementing these local rows replace
+\(4\theta\Pr(J)\) by the count sum and lower-bound each mass
+coefficient at the two coefficient endpoints. The inequalities
+extend to zero-mass \(J\) in their unnormalized form.
+
+For the global rooted rows keep each additional matched low with
+probability \(\eta\), so the limiting marked density is
+\(z=\theta+\eta(r_D-\theta)\). Use the established structural
+root bound \(\mathcal R(z)=3(1/16+(z-1/2)^2)\) through \(3/4\),
+and \(3(z-1/2)/2\) thereafter. Force a particular matched-low root
+in and weight it by \((s-\delta)_+\). Its remaining marks survive
+at count two with probability \(\eta\) and at count three with
+probability one. Summing over the four root choices gives
+\[
+ \eta c_2+c_3/2\le\eta L_2+L_3+
+ 4\mathcal R(z)\,[5/8-\theta M+\bar X-(1-\theta)\delta].
+\]
+This is the same root-forced thinning argument as for the signed
+high-deficit budget, including its ignored-coordinate padding
+for repeated finite images. Only the upper budget for the root
+weight has changed. The bracket is nonnegative on a true chart.
+Thus an upper bound on \(z\) from the matched-density comparison
+and the maximum of the bilinear constant at the four parameter
+corners give a valid upper right side, including \(\eta=0,1\).
+These rooted rows are summed over all inner groups.
+
+\paragraph{Kernel charge at two highs.}
+Write \(D_h=d-s_h\ge0\) for a kernel pair deficit and
+\(a_h=\Pr_{x\in C}(x,x+h\in E)\) for its high overlap. Let
+\(R_*=\sum_kR_k\) and \(T_i=\sum_k\binom{k}{i}R_k\).
+Conditional on one formal kernel difference \(h\), the square
+consists of two \(h\)-pairs at independent uniform exterior bases.
+Indeed for \(h=v,w,v+w\) one may retain respectively \(w,v,v\)
+as a uniform independent direction. Each pair has high-count
+generating polynomial \(1+2\theta z+a_hz^2\) at argument \(1+z\).
+Consequently the measure weighted by the sum of the three kernel
+deficits has generating polynomial
+\(3\mathbb E_hD_h(1+2\theta z+a_hz^2)^2\), so that
+\[
+ T_1=4\theta R_*,\qquad
+ T_2=4\theta^2R_*+6\mathbb E_h D_ha_h,\qquad
+ T_3=12\theta\mathbb E_h D_ha_h .
+\]
+There are two formal pairs of each difference, hence the expected
+total kernel charge of all high pairs is \(6\mathbb E_h D_ha_h\).
+At count three the three high pairs use each formal direction
+once, and at count four they use each twice. The expected
+unnormalized charge \(J_2\) of the unique high pair at count two is
+therefore
+\[
+ J_2=R_2+2R_3+4R_4-4\theta^2R_*
+    =\bigl((2\theta)^{-1}-1\bigr)R_3+
+       \bigl(2/\theta-2\bigr)R_4 .
+\]
+The reciprocal expression is legitimate since \(\theta\ge1/2\).
+In it the lower density endpoint gives an upper bound and the upper
+endpoint a lower bound. In the first expression use the tangents
+\(\theta^2\ge2z\theta-z^2\) and the secant
+\(\theta^2\le(p+q)\theta-pq\), eliminating
+\(\theta R_*=T_1/4\). Formal directions can have equal realized
+images; the multiplicity argument remains the same.
+
+The native bound \(s_h\ge-4\) gives \(D_h\le c=5-m/2\). Hence
+\(J_2\le R_2\), \(J_2\le cP_2\), and \(R_2-J_2\le2cP_2\).
+Let \(P_{2,e}\) be the mass of the two-high shape whose unique
+pair forms a physical edge in the archive's pair graph. At count
+two, \(30W_2\) is precisely the kernel charge on the missing-pair
+events, while \(60U_2\) is the sum of their endpoint \emph{raw}
+high deficits. Thus
+\[
+  30W_2\le J_2\le30W_2+cP_{2,e},\qquad
+  60U_2+30W_2\le A_2+J_2 .
+\]
+The last inequality uses \(X_x\le M-s_x\) at each high. The
+fixed-line deficit floor in these rows is zero. Substituting the
+foregoing upper or lower supports in the appropriate directions
+gives the global cross-group rows in the packet; no higher
+kernel-count moment is conditioned on an arbitrary inner group.
+
+On the complete 620-rectangle cover, every accepted integer
+certificate yields \(S\le u_i\) under \(S>t\), with
+\(\max_i u_i=44219064191695/70368744177664<t_0\).
+This contradicts the normalized counterexample \(S>t_0\).
+Equivalently the unconditional bound on a rectangle is
+\(\max(t,u_i)\). No upper score-window premise is used.

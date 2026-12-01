@@ -1,0 +1,34 @@
+{
+  "checkpoint_manifest": "109e299149be35d64968617a02e2919507fc5816ee4d4ceb9f8685d8574754d0",
+  "clean_runner": "b2bc98300ddb869dae831d62aa8f3b576a7e1b27057ef3b0a969297c8a98b356",
+  "completed": "2026-11-27T00:05:27+00:00",
+  "component_manifest": "318e316e5faadd41d39ab97b4fdb30eaca09b0398fee5ac8131751edc6c9bd73",
+  "elapsed_seconds": 667.604,
+  "fresh_profiles": true,
+  "pin": "51b697fce5d26401c8dc0ab347434a75cc94a484",
+  "relocated_component": true,
+  "result": {
+    "bands": {
+      "central": {
+        "largest_local": "44219064191695/70368744177664",
+        "largest_numeric": "44219064191695/70368744177664",
+        "leaf_count": 620,
+        "method_counts": {
+          "archive": 117,
+          "matched": 2,
+          "oriented": 68,
+          "paid": 387,
+          "raw-grid": 46
+        },
+        "signed_ceiling": "44219064191695/70368744177664"
+      }
+    },
+    "domain": [
+      "17/20",
+      "173/200"
+    ],
+    "pin": "51b697fce5d26401c8dc0ab347434a75cc94a484",
+    "pricing_premise": "201/320",
+    "target": "628391/1000000"
+  }
+}

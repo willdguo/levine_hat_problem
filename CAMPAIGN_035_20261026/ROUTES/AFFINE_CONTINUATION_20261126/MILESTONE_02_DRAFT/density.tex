@@ -1,0 +1,29 @@
+\paragraph{Keeping the same density in a moment estimate.}
+If \(a\) is a negative integer power of two or one and \(a\le\theta\le2a\)
+within the probability domain, the preceding recursions give
+\[
+ H_3(\theta)=4a^2-6a\theta+3\theta^2,\qquad
+ H_4(\theta)=a^3+6a(\theta-a)^2+H_4(\theta-a).
+\]
+The formulas agree at shared dyadic endpoints. Apply the second one while
+the whole residual interval lies in a common dyadic band, subtracting the
+successive \(a_i\)'s. Bound the remaining \(H_4(z)\) by \(z^3\), by dropping
+the fourth color requirement, or by its value at the upper density endpoint.
+This produces a cubic majorant \(g(\theta)=\sum_{j=0}^3 g_j\theta^j\)
+on the entire interval. If \(I\) counts the chosen color on the four-point
+square, each set of at most three formal images is independent uniform.
+Consequently
+\[
+ \Pr(I=4)\le
+ \sum_{k=0}^4\Pr(I=k)\sum_{j=0}^3g_j\binom kj/\binom4j .
+\]
+For the rooted bounds, condition on a marked point and let \(J\) count
+that color on the other three positions. They are pairwise independent
+uniform, so for a nonnegative weight \(W\) of the marked point,
+\[
+ \E[W1_{\{J=3\}}]\le H_3(\theta)\E W
+   =\E[W(4a^2-2aJ+\tbinom J2)] .
+\]
+Summing over the four formal marks gives the stated global rows for
+signed deficits and their complements. These replacements retain the
+common true density across moment constraints.

@@ -1,0 +1,70 @@
+[
+  {
+    "gap_cap": "1/32",
+    "density_cap": "1/4",
+    "physical_cap": "4/5",
+    "targets": [
+      "1/2",
+      "0",
+      "51/256"
+    ],
+    "payoff_margin": "0",
+    "counts": {
+      "0": 1412,
+      "1": 1374,
+      "2": 453
+    },
+    "misses": []
+  },
+  {
+    "gap_cap": "1/16",
+    "density_cap": "1/4",
+    "physical_cap": "4/5",
+    "targets": [
+      "1/2",
+      "0",
+      "-359/256"
+    ],
+    "payoff_margin": "-231/512",
+    "counts": {
+      "0": 1412,
+      "1": 1374,
+      "2": 453
+    },
+    "misses": []
+  },
+  {
+    "gap_cap": "1/8",
+    "density_cap": "1/4",
+    "physical_cap": "4/5",
+    "targets": [
+      "1/2",
+      "0",
+      "-3/2"
+    ],
+    "payoff_margin": "-1/2",
+    "counts": {
+      "0": 1412,
+      "1": 1374,
+      "2": 453
+    },
+    "misses": []
+  },
+  {
+    "gap_cap": "1/4",
+    "density_cap": "1/4",
+    "physical_cap": "4/5",
+    "targets": [
+      "1/2",
+      "-13/128",
+      "-3/2"
+    ],
+    "payoff_margin": "-1/2",
+    "counts": {
+      "0": 1412,
+      "1": 1374,
+      "2": 453
+    },
+    "misses": []
+  }
+]

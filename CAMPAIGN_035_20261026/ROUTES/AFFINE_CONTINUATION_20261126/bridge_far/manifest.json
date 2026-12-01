@@ -1,0 +1,27 @@
+{
+  "closed_coefficient_domain": [
+    "89/100",
+    "1"
+  ],
+  "component": "far_bands",
+  "files": {
+    "certificates.json.gz": {
+      "bytes": 981917,
+      "sha256": "5b38d6fc30cb4255dc1607e3d880203a6eb482ba1e36bea945b5c585d3926036"
+    },
+    "matched_rows.py": {
+      "bytes": 4400,
+      "sha256": "2a2fb02b0edcbd683d58ec1b20c504d674f1bbe5c331bf289e097619241853d1"
+    },
+    "verify.py": {
+      "bytes": 6802,
+      "sha256": "f0270dfbe0f04ee37e8640bc999cf22a717a479bcda0fad65dd4261a11143dbc"
+    }
+  },
+  "function": "verify(experiments,profiles)",
+  "numeric_hi": "9457/10000",
+  "pin": "51b697fce5d26401c8dc0ab347434a75cc94a484",
+  "target": "62839999/100000000",
+  "zip_bytes": 986958,
+  "zip_sha256": "40abd1a1e368ddaa65894909433cdbe6982fd18479ca1751f44f6b1d5b27bd4e"
+}

@@ -1,0 +1,97 @@
+\subsection{The two western maximizing-line comparisons}
+\label{sec:west-fano}
+Consider $173/200\le M\le347/400$ and
+$1017/2000\le\theta\le17/32$, where $\theta$ is the density of
+$E$ in its containing exterior $C$. Put $H=C+C$, $w=\theta/2$, and
+$t=201/320$. For a strategy in the normalized score window
+$t<S\le t+10^{-8}$ we have $S>5/8$, $2M^2\ge1$ and
+$S\le1571/2500$. The maximizing two-high line of the
+\afsource{r28-maximum-line}{pinned maximizing-line comparison}
+therefore exists. Its exterior high points $b,c$ have difference $h=b+c$.
+Write $\mathcal A$ for the combined signed deficit of the three
+line positions and $U$ for its two high deficits. Each summand
+is nonnegative, so $0\le U\le\mathcal A$.
+The \afsource{r29-maximum-line-hyperplanes}{marked hyperplane estimate}
+gives
+\[
+ \mathcal A\le\min\{2+M-4t,\;3M-2+(2-M-2t)/w\}.
+\]
+The independent closed subdivisions used below cover the resulting
+triangle of parameters, including all its boundary points.
+
+For the native square, let $P_k,R_k,L_k,A_k$ be its count mass and
+its unnormalized signed deficits on kernel positions, exterior lows
+and exterior highs, respectively. A subscript $*$ denotes a sum over
+the count $k$. In the unrestricted Fano sampler the three independent
+generators all lie in $H$ with probability $1/8$. Conditional on this
+event, every one of their seven nonzero formal combinations is uniform
+in $H$. For any other coset-bit vector of the three generators,
+choose a basis of its kernel and extend it by one exterior basis
+element. This converts the generators to two independent uniform
+kernel points and an independent uniform exterior point.
+Thus the unrestricted Fano count and deficit variables satisfy
+\[
+ P^{(7)}_k=\tfrac78P_k+\tfrac18\mathbf{1}_{k=0},\quad
+ H^{(7)}_k=\tfrac78 A_k,\quad
+ L^{(7)}_k=\tfrac78(R_k+L_k)+\tfrac7{24}\mathbf{1}_{k=0}R_* .
+\]
+These identities count multiplicities, also for collapsed images.
+
+For uniform $z\in H$, sample the four positions $z,z+h,b+z,c+z$.
+At exterior high count $j\in\{0,1,2\}$ write
+$f_j,H_j,D_j,O_j$ for their count mass, high deficit, kernel
+deficit and exterior low deficit; each deficit is multiplied by its
+count indicator before averaging. The two kernel positions have
+the uniform kernel marginal, and the two exterior positions have
+the uniform exterior marginal. Hence
+\[
+ \sum f_j=1,\quad \sum j f_j=\tfrac12\sum kP_k,\quad
+ H_0=O_2=0,\quad
+ \sum H_j=A_*/2,\quad \sum D_j=2R_*/3,\quad \sum O_j=L_*/2.
+\]
+The \afsource{r27-dense-sparse-transfer}{pinned Fano and maximal-line comparisons}
+apply because $E\subset C$, $\theta>1/2$, $S>t>5/8$ and $M>1/\sqrt2$;
+the numerical construction uses their inequalities under this actual
+score premise. The \afsource{r29-fixed-difference}{fixed-difference comparison}
+on the same line applies because $2M^2\ge1$. For each admitted
+price $(\gamma,s)$, its conditional charge lower bound is
+$B_jf_j\le sH_j+\gamma D_j+O_j$. The marked-line inequalities also give
+$H_2\ge U f_2$ and $(3-j)H_j+D_j+O_j\ge(2\mathcal A-U)f_j$ for
+$j=1,2$. The former compares the outside high pair to the fixed pair
+at the same difference. The latter follows by pairing one outside
+high with each fixed high, or both outside highs with both fixed highs,
+as in the \afsource{r27-sparse-marked-line}{marked-line proof}.
+The accompanying rooted Fano inequalities are applied to the
+unrestricted Fano variables above. Finally, summing the line-deficit
+minimum over all high pairs in the native square gives, at count
+$k=2,3,4$,
+\[
+ \binom{k}{2}\mathcal A P_k
+       \le (k-1)A_k+\max(1,k-2)R_k .
+\]
+Each high endpoint occurs $k-1$ times, and each formal difference
+occurs at most $1,1,2$ times, respectively.
+
+Every resulting inequality is linear in $x=(P,R,L,A)$ and
+$y=(f_j,H_j,D_j,O_j)_{j=0}^2$. The displayed identities eliminate
+all but $z=(f_2,H_2,D_0,D_2,O_0)$ of the twelve line moments.
+Keep the nonnegativity of the eliminated coordinates
+$f_0,f_1,H_1,D_1,O_1$. For $m\le M\le n$, true values satisfy
+$0\le z_i\le B_i$ coordinatewise with
+\[
+ B=(1,2(4+n),2(5-m/2),2(5-m/2),2(5-m/2)).
+\]
+These caps count exterior high, kernel and exterior low positions,
+using the signed lower bound $-4$. If a native kernel group $G$ has
+mass $p_G$, place the five numbers $p_G z_i/B_i$ in its new columns.
+This preserves the five aggregate line moments and bounds every new
+column by $p_G$, including groups of mass zero.
+For a reduced global inequality $u\cdot x+v\cdot z\le b$, summing
+the group variables reconstructs the same inequality. Applying the
+previously proved common-moment localization to $u\cdot x\le
+b-v\cdot z$ is also valid: its additional term in group $G$ is
+$p_G v\cdot z$, which is linear in those five new columns.
+Coordinatewise downward rounding of prices and upward rounding of
+right sides preserve all these inequalities. The portable check
+recomputes every support from the pinned sources and verifies the
+closed $(\mathcal A,U)$ covers on the two adjacent density intervals.

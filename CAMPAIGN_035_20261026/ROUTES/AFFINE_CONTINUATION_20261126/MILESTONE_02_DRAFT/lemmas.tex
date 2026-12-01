@@ -1,0 +1,281 @@
+% An input section for an article using amsmath, amssymb and hyperref.
+\section{Additional inequalities for the exterior sampler}
+\begingroup
+\newcommand{\afsource}[2]{\href{https://github.com/willdguo/levine_hat_problem/blob/51b697fce5d26401c8dc0ab347434a75cc94a484/research_checkpoints/levine_v2/affine_20261119/sources_by_packet/Levine_affine_upper_bound_v1/latex/#1.tex}{#2}}
+Work with a finite noncolliding strategy. Fix a maximizing physical anchor
+\((a,e)\), let \(M\) be its coefficient, and put
+\(\delta=(1-M)/2,\ d=1-M/2\). Use the quotient by \(\langle a\rangle\).
+At each quotient point let \(Q,s\) be the averages of the two actual raw
+and signed scores, respectively. Suppose the numerical high set
+\(E=\{Q>d\}\) is contained in the nonzero coset \(C\) of a hyperplane
+\(H\), and write \(p=\Pr_C(E)\ge1/2\). All exterior integrals below use
+normalized measure on \(C\). Write \(K_*=\mathbb E_Hs\), so
+\(K_*\le d\) and \(2S=K_*+\mathbb E_Cs\).
+
+\paragraph{A paid bound for genuinely matched pairs.}
+Let \(D=\{x\in C:\gamma(x+a)=\gamma(x)+e\}\) and \(r=\Pr_C(D)\);
+the condition is independent of the chosen lift of \(x\).
+The \afsource{two-sided-parity}{pair comparison} gives \(E\subseteq D\).
+Assume \(M\ge3/4\) and \(S>5/8\). For every \(F\subseteq D\) of
+exterior mass \(f\ge1/2\),
+\begin{equation}\label{eq:af-paid-matched}
+ \int_F Q+(1-f)\delta\le5/8,\qquad
+ \int_D(Q-\delta)_+\le5/8-\delta .
+\end{equation}
+It suffices to prove the first inequality for
+\(F_*=\{x\in D:Q_x>\delta\}\), since this maximizes the left side
+over all subsets of \(D\), and \(E\subseteq F_*\). Its lift is invariant
+under both the anchor shift and antipodal negation. Indeed the latter
+preserves the actual physical edge and all raw scores. It also preserves
+\(C\), since it preserves the nonempty set \(E\subset C\).
+
+Write \(\rho(y)\) for the row edge and \(n\) for the physical normal of
+the lifted exterior. For a matched pair its two raw terms cancel outside
+\(G=\{y:a\cdot\rho(y)=e\cdot y\}\), where \(\Pr(G^c)=\delta\).
+Give a row outside \(G\) the auxiliary contribution \(1-f\).
+On \(y,y+e\) every retained column reverses sign. An orbit with one
+agreement has mean at most \((f+1-f)/2\); with none it has mean at
+most \(1-f\le1/2\). With two agreements its mean is at most \(1/2\)
+unless \(\rho(y)+\rho(y+e)=n\): equal row edges cancel, and a
+difference other than zero or \(n\) gives a nonconstant character
+which bisects \(C\). Such an exceptional difference has weight two or four.
+
+For weight four, \(a\cdot n=0\) leaves two anchor-bit patterns up to
+global negation. If all four bits agree, use the four minority classes
+of the \afsource{r31-homogeneous-four-hats}{homogeneous comparison},
+assigning each class its masses on \(F_*\) by third hat. Their row sums
+are at most one, their mean is \(f\), and translation by \(a\)
+interchanges the two assigned endpoints at the same third hat. These
+are the inputs to that comparison. Its exceptional constant-pattern
+bound \(1-|Z_0|\), where \(Z_0\) is the average of the four signed
+third-hat class masses, still allows the rejected contribution since
+\(|Z_0|\le f\). The paid bound is at most \(9/16\).
+For the two-against-two pattern use the
+\afsource{r31-mixed-four-hats}{mixed comparison and its rejection-loss
+calculation} with the same mask. Its class and sign arrays only require
+genuine matching and invariance. If the two most frequent third hats
+on the mask have total exterior mass \(c\), the paid bound is
+\(\max(5/8,1/4+c/2)\). For \(c>3/4\), the four-phase argument there
+shows their best affine overlaps sum to at most three: a larger sum
+gives a physical affine prescription correct on more than \(3/4\) of
+the entire exterior, counting omitted points as errors. The unused
+fourth symbol and the remaining mass \(1-c<1/4\) exclude the two
+nonphysical alternatives. The cited reciprocity corollary would give
+\(S\le5/8\). With sum at most three, the odd-phase contribution before
+payment is at most \(3/8-(3-2f)D_1/4\) for odd-phase rejection mass
+\(D_1\). Since \((3-2f)/4\ge1-f\), the paid odd contribution is at
+most \(3/8\), and the paid even contribution is at most \(1/4\).
+
+For weight two normalize the two normal hats to opposite fixed signs,
+using antipodal invariance. In a two-agreement orbit the exceptional
+opposite representatives are edges from the two normal hats to one
+common hat. Their excess above \(1/2\) is bounded by the positive
+part of the largest absolute singleton coefficient of the masked
+target minus \(1/2\). Complete each omitted normalized input with a
+fresh third hat, first padding by ignored coordinates so each fresh
+label has mass \(<1/4\). Averaging out the fresh signs recovers the
+masked coefficients; convexity preserves their upper comparison.
+A paid bound above \(5/8\) would give a filled mean excess \(>1/8\).
+The \afsource{r32-weight-two-cubes}{weight-two recovery argument}
+from this hinge produces one of six affine physical prescriptions
+with agreement \(>3/4\). No prescribed label can be fresh: a
+prescribed label occurs on at least half the inputs, while its actual
+fresh mass is \(<1/4\). The
+\afsource{r31-star-palette}{six physical comparisons} applied to the
+actual columns give \(S\le5/8\) or \(\mathbb E_CQ\le5/8\). The
+latter also contradicts \(S>5/8\) since \(K_*\le d\le5/8\).
+This proves \eqref{eq:af-paid-matched}, including the positive-part
+form by evaluating the paid objective on \(F_*\).
+
+In particular \(2S\le K_*+5/8+(1-r)/2\): apply
+\eqref{eq:af-paid-matched} to \(D\), use \(s\le Q\), and use
+\(s\le d\) outside \(D\). If \(S>t\ge5/8\), then
+\[
+ r<17/4-M-4t-2(d-K_*).
+\]
+
+\paragraph{Structural square probabilities and deficits.}
+Draw \(v,w\) independently uniformly from \(H\), and \(b\) independently
+uniformly from \(C\). Let \(k\) count the highs at
+\(b,b+v,b+w,b+v+w\) with formal multiplicity. Write \(P_j=\Pr(k=j)\).
+Let \(A,L\) be the sums of the high deficits \(M-s\) and the low
+deficits \(d-s\) on these four positions, and \(A_j,L_j\) their
+expectations times the indicator of \(k=j\). Let \(c_j\) be the
+probability of one of the six structural squares with \(j\) highs,
+for \(j=2,3,4\). All four positions in each of these squares are
+genuinely matched, including every numerical low, by the
+\afsource{r27-component-charge}{physical component comparison}.
+Define
+\[
+ R(z)=\begin{cases}3(1/16+(z-1/2)^2),&1/2\le z\le3/4,\\
+ 3(z-1/2)/2,&3/4\le z\le1,\end{cases}\qquad
+ P(z)=\begin{cases}zR(z),&1/2\le z\le3/4,\\
+ 3z^3(2z-1)/(7z-3),&3/4\le z\le1.\end{cases}
+\]
+These bounds apply to an arbitrary marked subset of genuinely matched
+positions of relative density \(z\). Fix a marked base. Partition the
+directions to the other marked positions by whether exactly one of the two
+physical triangle identities from the \afsource{r26-six-overlap}{six-orbit
+comparison} holds. Their densities sum to \(z\). The 96 marked-space
+incidence check forces the same two-against-one pattern of these classes
+on every fully marked structural square. It tests the physical identities,
+independently of the numerical scores of its four positions. The
+\afsource{r27-structural-triples}{rooted convolution argument} thus bounds
+the fixed-base probability by \(R(z)\). Its symmetric adjacency test is valid
+at both ends because all marked positions are genuinely matched. The square
+is a four-cycle for that test, so the
+\afsource{r27-structural-paths}{path comparison} gives the unconditional
+bound \(P(z)\).
+For \(0\le\eta\le1\) put \(z=p+\eta(r-p)\) and
+\(B_*=5/8-pM+\mathbb EA/4-(1-p)\delta\). Then
+\begin{align*}
+ \sum_{j=2}^4\eta^{4-j}c_j&\le P(z),&
+ \sum_{j=2}^4(j/4)\eta^{4-j}c_j&\le pR(z),\\
+ (2\eta c_2+c_3)/4&\le(r-p)R(z),&
+ \eta c_2+c_3/2&\le\eta L_2+L_3+4R(z)B_* .
+\end{align*}
+For the first two inequalities retain \(E\) and independently mark
+each point of \(D\setminus E\) with probability \(\eta\).
+A structural square with \(j\) highs requires \(4-j\) extra marks.
+For the third inequality force a matched low root into the marked
+set; this leaves \(3-j\) extra marks at counts \(j=2,3\).
+For the fourth give that root weight \((s-\delta)_+\).
+The total integral of this weight on \(D\setminus E\) is at most
+\(B_*\) by \eqref{eq:af-paid-matched} and \(s\le Q\) on highs.
+Each retained low contributes at least \(1/2-(d-s)\). The two
+low roots at count two and the one at count three give the displayed
+inequality. To justify distinct marks, append \(h\) ignored binary
+input coordinates: the probability of any repeated padded position
+is at most \(6\,2^{-h}\), also with a fixed root. Independent marking
+then has empirical density tending in mean square to \(z\), even with
+one forced mark. The physical data are unchanged under projection.
+The bounded continuous functions \(R,P\) permit passage to the
+limit; \(\eta=0,1\) follow by continuity.
+
+For a positive-mass event \(I\) determined by the inner generators
+and their data, every translated exterior position is still uniform
+on \(C\). Write \(c_{j\mid I}\) for the conditional structural masses.
+The same single-position integrals give
+\begin{align*}
+ \mathbb E[A\mid I]&\ge4pM+4(1-p)\delta-5/2,\\
+ \mathbb E[A+L\mid I]&\ge4pM+4(1-p)\delta-5/2+c_{2\mid I}+c_{3\mid I}/2,\\
+ \mathbb E[k\mid I]+2c_{2\mid I}+c_{3\mid I}&\le4r.
+\end{align*}
+Indeed the conditional sum of the matched low-root weights is at
+most \(4B_*\), and it is at least \(c_{2\mid I}+c_{3\mid I}/2-
+\mathbb E[L\mid I]\). The last line counts matched positions: all
+highs are matched, as are the extra lows on the two indicated
+structural events. Multiplying the rows by \(\Pr(I)\) gives their
+unnormalized forms, including zero-mass groups.
+
+\paragraph{A kernel-weighted count identity.}
+Let \(D_h\ge0\) be any weight on directions \(h\in H\) and put
+\(R_j=\mathbb E[1_{\{k=j\}}(D_v+D_w+D_{v+w})]\).
+With \(a_h=\Pr_C(b,b+h\in E)\),
+\[
+ \sum_jR_j z^j=3\mathbb E_hD_h
+       \big(1-2p+a_h+2(p-a_h)z+a_h z^2\big)^2 .
+\]
+Condition on \(v=h\): \(b,b+w\) are independent uniform bases
+of the two \(h\)-pairs. The polynomial for either pair is the
+one displayed before squaring. The same reasoning holds conditional
+on \(w=h\), or on \(v+w=h\) using the independent bases \(b,b+v\).
+This includes \(h=0\). Write \(R_*=\sum_jR_j\),
+\(T_i=\sum_j\binom jiR_j\), and \(B=(T_2-4p^2R_*)/2\). Expansion at
+\(z=1\) gives \(T_1=4pR_*\), \(T_3=2pT_2-8p^3R_*\),
+\(B=3\mathbb E D_h a_h\), and \(R_4=3\mathbb E D_ha_h^2\). Thus
+\[
+ (2p-1)R_*\le B\le pR_*,\qquad
+ 2xB-x^2R_*\le R_4\le(3p-1)B-p(2p-1)R_*\quad(x\in\mathbb R).
+\]
+The bounds follow from \(2p-1\le a_h\le p\), the tangent to the
+square at \(x\), and the secant between those endpoints. On
+\(m\le M\le n\) one can use \(D_h=d-s_h\) or its complement in
+\(5-m/2\), since \(s_h\ge-4\). This latter lower bound follows from
+\(s_x=4\mathbb E_Y AB-2\mathbb E_Y|A|\) and
+\(\mathbb E_Y|B|=1/2\) at a fixed lift, with \(A,B\) here denoting
+the original oriented sign differences. Of the factorial moment identities only the
+first is used inside an arbitrary inner group: there the total
+direction weight is fixed at given \(v,w\), and \(\mathbb E_bk=4p\).
+On a closed density interval one may lower-bound the coefficient of
+each nonnegative variable separately by the minimum Bernstein
+coefficient of its polynomial after rescaling the interval to \([0,1]\).
+The Bernstein basis functions are nonnegative and sum to one.
+
+\paragraph{Cubic and quartic bounds for the exterior counts.}
+Identify \(C\) with its direction space by a translation. Let \(H_j(u)\)
+be the probability that all entries of a uniformly sampled zero-sum
+\(j\)-tuple lie in the binary integer-order initial segment of density
+\(u\), for \(j=3,4\) and dyadic \(u\). These initial segments maximize
+the same probability among prescribed sets of the same sizes. To see
+this, compress all indicator functions along a fixed nonzero direction,
+putting their larger value first in each two-point coset. Earlier
+representatives form the hyperplane with zero at the direction's
+leading bit. Given quotient elements summing to zero, the admissible
+labels have even parity. Their sum of products is half the product
+of the two-point sums plus half the product of the two-point differences.
+Sorting keeps the first term and replaces the second product by its
+absolute value. Whenever the sets change, the sum of integer ranks
+of their members strictly decreases. Repeating available changes
+terminates at initial segments, since every inverted pair could be
+compressed in its difference direction. For a prescribed nonzero sum,
+first translate one of the sets.
+
+Both functions are nondecreasing with endpoint values zero and one;
+extension to a larger dimension at the same achievable density preserves
+the probability (ignore the new least significant bits). For
+\(0<u<1/2\), \(H_j(u)=2^{1-j}H_j(2u)\). For \(1/2\le u<1\)
+put \(v=2u-1\). Conditioning on the even-parity pattern of leading
+bits gives
+\[
+ H_3(u)=(1+3v^2)/4,\qquad H_4(u)=(1+6v^2+H_4(v))/8 .
+\]
+Indeed any two selected tails among three or four zero-sum entries
+are independent uniform. We have \(P_4\le H_4(p)\) and
+\(P_0\le H_4(1-p)\). Given one fixed root, the three other entries
+are uniform subject to their prescribed sum. Weight a high root by
+any nonnegative function of that root alone and let \(W_j\) be the
+expected sum of these weights on \(k=j\). Then
+\[
+ W_4\le H_3(p)\sum W_j,\qquad W_1\le H_3(1-p)\sum W_j.
+\]
+For a low-supported weight the corresponding left sides are \(W_3,W_0\).
+In particular this prices \(A_j,L_j\) and their complementary totals
+\(j(4+n)P_j-A_j,\ (4-j)(5-m/2)P_j-L_j\). It also applies separately
+on a high root to \(M-Q,\ (3n/2-1)-(M-Q),\ Q-s,\ 4-(Q-s)\):
+\(Q>d\) gives the raw deficit bound, and \(Q-s\) is eight times a
+negative-product probability of at most \(1/2\). On
+\(p_0\le p\le q\), use the upper arguments \(q,1-p_0\), rounding
+up to a dyadic grid if needed. These root comparisons are global.
+
+\paragraph{Thinning to the sparse threshold.}
+Under the stated exterior hypothesis one has
+\[
+ S\le313/500+(p-1/2)/4.
+\]
+At a fixed lift let \(A\) be Alice's oriented half-difference and
+\(B=(Y_i-Y_j)/2\) Bob's. Adjoin a fresh \(Y\)-hat \(\ell\) ignored
+by Alice. For \(u_h=\mathbb E_Y[A Y_h]\), \(u_\ell=0\).
+Replacing the ordered pair \(i,j\) by the better of
+\(i,\ell\) and \(\ell,j\) retains at least
+\((u_i-u_j)/4=\mathbb E_Y[AB]/2\). Its raw coefficient is zero
+by independence, and its signed loss is at most
+\(2\mathbb E_Y AB\le2\mathbb E_Y|B|=1\). Make the reversed choice
+at the antipodal lift. Replacing just one of the two anchor lifts of
+a high pair makes its new mean at most \(M/2\le d\).
+
+At \(p=1/2\) use the checkpoint's
+\afsource{r28-maximum-line}{strengthened sparse bound} directly.
+For \(p>1/2\), let \(\mathbf1\) be the all-ones input shift.
+Its quotient action preserves \(E,C\) and has no fixed point:
+the coefficients at \(0,\mathbf1\) vanish by the even physical row
+weights, whereas a high pair implies \(M>d\). Append two ignored
+input hats, extending \(a\) by zeros, so \(|C|/2\) and \(|E|\)
+are even. Delete \(|E|-|C|/2\) quotient positions in complete
+\(\mathbf1\)-orbits, modifying one lift and its antipode in each
+orbit. The original anchor remains available, since \(\rho\) is
+unchanged and new observed physical frequencies have zero coefficient.
+All other pairs retain their scores. The resulting high set has global
+density \(1/4\); its signed score is at most \(313/500\).
+The mass of modified full inputs is \((p-1/2)/4\), proving the bound.
+\endgroup

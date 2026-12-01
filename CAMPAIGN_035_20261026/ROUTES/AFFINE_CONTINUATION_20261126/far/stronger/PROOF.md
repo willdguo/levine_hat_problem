@@ -1,0 +1,21 @@
+# Replaying the far range at $t=1571/2500$
+
+Let $S=16\Pr(\mathrm{win})-5$ for an antipodally noncolliding finite strategy pair, and take a physical maximum anchor of coefficient $M\ge114/125$ in one direction. Suppose $S>t=1571/2500$. Since $S>5/8$, the crossed-plane lemma makes the high set sum-free. The sparse comparison with signed bound $313/500<t$ then supplies a containing exterior of relative high density $p>1/2$. These are the assumptions in the signed far-wing lemma of the main-branch checkpoint. For $M\ge591/625$ that lemma gives
+$$
+ S\le5/8+(1-M)/16\le 5/8+(1-591/625)/16=1571/2500.
+$$
+It remains to exclude $S>t$ in the closed rectangle $[114/125,591/625]\times[1/2,1]$.
+
+Write $m$ for the left coefficient endpoint of a rectangular cell. The one-sided transfer lemma in `../../wings/SPARSE_TRANSFER.md` handles $p\le637/1250$, including equality. The main-branch paid high-mass estimate gives $2S\le1-m/2+5/8+(1-p)/2$, so $S\le t$ for $p\ge17/4-m-4t$, including equality. The source high-only bound is available throughout this coefficient range, since $S>t>251/400$ and $M>353/500$. All remaining comparisons take the same hypothesis $S>t$.
+
+The 276 archived cells cover $[0.912,0.944]\times[1/2,1]$. Extending the density spans of the twelve cells with right endpoint $0.944$ across the new slab $[0.944,0.9456]$ gives a closed cover consisting of 288 cells. The two union checks sort the coefficient endpoints and cover the complete density interval on every consecutive slab. Each cell's density interval is intersected with $[637/1250,17/4-m-4t]$, retaining its two endpoints whenever the intersection has positive length. The analytic estimates already include both boundaries.
+
+For each remaining rectangle, construct the original mode-25 or mode-36 dense conditional linear system at its actual coefficient and density endpoints. The system comes from `r26_refined_dense.prepare`, `r26_refined_dense.rows_at`, and `r26_refined_dense.matrix` at commit `51b697fce5d26401c8dc0ab347434a75cc94a484`. The scalar hypothesis supplied to the latter two routines is exactly $t$. No cell conditions on an adaptive high- or low-deficit subinterval. The quarter-price and physical hull rows require only the pinned parameter ranges described in the source. The source `r28_signed_dense_wing.json.gz` supplies candidate duals. For an enlarged interval, rebuilding the new matrix may change its number of kernel bins. A dual with incompatible dimensions has no evidentiary role.
+
+When a stored dual is inadequate, optimize the cell's native system to obtain another candidate. Test that candidate with the original integer and rational checker `r26_conditional_verify.certify`. If necessary bisect the cell, retaining closed adjacent subrectangles. Floating-point optimization selects candidates only. Every accepted comparison uses nonnegative inequality multipliers, exact linking equalities and the original bounded-variable residual allowance. The checker evaluates the two sides after outward rounding of the primitive coefficients. A comparison is accepted only when its exact rational upper is at most $t$.
+
+The terminal verifier reconstructs the source, validates the profile digest (or regenerates the profiles), checks the complete cover, and recomputes each accepted dual bound. It checks that each pair of child rectangles exactly covers its parent, that the archived and repaired density domains cover every point left by the two analytic inequalities, and that the analytic tail also includes $M=591/625$. `verified.json` is written only when all these checks pass. It records the counts, maximum exact score, source digests, and every repaired certificate digest.
+
+The resulting statement is directional. An upper bound for all physical maxima also requires the other coefficient ranges; the finite-cylinder passage can be used after that assembly.
+
+The full acceptance replay passed on November 26. The paid inequality settled 193 cells, archived duals settled 82 rectangles, and the remaining 13 roots were certified by 16 freshly discovered rational duals. The largest of the 98 conditional numerical bounds was $88437933064467/140737488355328<1571/2500$. This proves the stated one-sided coefficient comparison.

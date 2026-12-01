@@ -1,0 +1,43 @@
+{
+  "all_source_files_checked": 20,
+  "call": "verify(experiments,profiles)",
+  "counts": {
+    "archive": 14,
+    "matched": 1,
+    "oriented": 152,
+    "paid": 387,
+    "raw-grid": 48
+  },
+  "domain": [
+    "17/20",
+    "173/200",
+    "1/2",
+    "1"
+  ],
+  "entry": "verify.py",
+  "files": {
+    "central_201_320.json.gz": "24e6133ee15080f77693e94b3fbb3d03f1c6d3b01708bce739d3e7c048fd680b",
+    "proof/core/replay_core.py": "1cd4b27aa16f24e0a8b5b5a30f5a1c2e4b0770c93521975e7729da90a902da48",
+    "proof/source_checksums.json": "bf352266d3ebd5f0fb62908963c29321ba6a8a7b144b45b76ffea476c9cd52ae",
+    "proof/strict_replay_receipt.json": "d772c90eda2be0ad7c1bc710e9b542b72b59b559b9aef503642ebc962cdd945e",
+    "rows/kernel_count_rows.py": "769727da77df6efcaf658fe5c7fcdbd886032b210863c31b4a41153f30906b3f",
+    "rows/kernel_pair_charge.py": "63cc57494488c92c40a79724d60e24d04141f09b19fc1ebd3fbbec40d5ad8a43",
+    "rows/lex_counts.py": "29121a04ab7e3b81105e38df1dba0c74a5a9a95c151fb5f98f20ae7818789bc1",
+    "rows/matched_rows.py": "2a2fb02b0edcbd683d58ec1b20c504d674f1bbe5c331bf289e097619241853d1",
+    "rows/oriented_rows.py": "b48f4ea8057d3f893fbcdccedfe1c126ba8bb015557d3289d539f7f4f1f5cb57",
+    "rows/raw_rooted.py": "8bacd24abb862a8ed5388ea3f4718178dbb3ccbf5ba491085b82b60887f62c35",
+    "rows/unsigned_pay.py": "13c4986f07c6ac6caece2acac3d856263196ea9eb172683a56b4dbf320ebebab",
+    "verify.py": "c12fda9b135332954329734bb4fecf780cc29b3a0b63a41b71731a545d16f020"
+  },
+  "inherited_profile_sha": "912d620962ce1577b918e0290ecdd1821c1b7fca708e3f28910c176c2e90d689",
+  "native_archive": "r31_signed_middle_upper.json.gz",
+  "native_archive_sha": "72ac7d2f14dc28349ab6a3879846e752742c0af9d319a8b1c3e54979f1c6c491",
+  "numeric_multiplier_bit_counts": {
+    "22": 128,
+    "30": 87
+  },
+  "source": "51b697fce5d26401c8dc0ab347434a75cc94a484",
+  "source_checksums_sha": "316ff9831632a452423ad4d258f32e0ebfbeb1fb64fb01be170e9236c65602b3",
+  "strict_replay_receipt_sha": "d772c90eda2be0ad7c1bc710e9b542b72b59b559b9aef503642ebc962cdd945e",
+  "target": "201/320"
+}

@@ -1,0 +1,9 @@
+{
+  "target": "211/250",
+  "minimum_b": "13/20",
+  "certified_boxes": 2328,
+  "excluded_boxes": 81,
+  "maximum_depth": 22,
+  "stoploss_mesh": 512,
+  "gaussian_knot_mesh": 64
+}

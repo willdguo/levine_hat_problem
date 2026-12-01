@@ -1,0 +1,15 @@
+{
+  "zip_sha256": "e116e8ca4c7de2031180d465a181890df648e1416f722d6572d6e4eebfcc47c3",
+  "zip_bytes": 986816,
+  "byte_identical_second_build": true,
+  "replay_provenance": "New temporary ZIP extraction, fresh child interpreter, complete native profiles regenerated from the pinned Git archive, without using an external profile cache.",
+  "exit_code": 0,
+  "elapsed_seconds": 424.99,
+  "pin": "51b697fce5d26401c8dc0ab347434a75cc94a484",
+  "target": "1571/2500",
+  "domain": ["89/100", "1"],
+  "bands": {
+    "middle": {"rows": 244, "numeric": 163, "largest_numeric": "22109855772441/35184372088832", "kinds": {"matched": 25, "paid": 76, "thin": 5, "archive": 64, "paid-dual": 59, "thin-paid": 15}},
+    "far": {"rows": 325, "numeric": 98, "largest_numeric": "88437933064467/140737488355328", "kinds": {"paid": 210, "thin": 17, "archive": 82, "custom": 16}}
+  }
+}

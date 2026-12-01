@@ -1,0 +1,7 @@
+# Verified central coefficient band at \(201/320\)
+
+The finite noncolliding chart satisfies \(S\le201/320\) for \(17/20\le M\le173/200\) on either stack. The sparse branch is covered by the pinned November 19 comparison at \(313/500<201/320\). The dense branch's exact closed cover has 602 rectangles, now independently reconstructed from the pinned experiment sources and pinned baseline profiles. The largest exact conditional residual was \(22630553739727193/36028797018963968<201/320\); since every matrix uses the strict hypothesis \(S>201/320\), its unconditional conclusion is precisely \(S\le201/320\). The win-probability upper on this whole band is \(1801/5120=0.3517578125\).
+
+The compact distribution is proof_packet_201_320/. It comprises 387 analytic cells, 14 archived-dual cells, 1 matched cell, 48 raw-grid cells and 152 oriented cells. Eighty-seven of the oriented multipliers use a \(2^{-30}\) denominator. No fixed-line/Fano branch or prior \(S\le0.6284\) upper premise is used. For proof formulas and reproduction see proof_packet_201_320/README.md and proof_packet_201_320/rows.tex. The completed independent audit record is strict_replay_receipt.json, SHA-256 d772c90eda2be0ad7c1bc710e9b542b72b59b559b9aef503642ebc962cdd945e.
+
+The independent intermediate packet intermediate_628391/ uses exclusively \(2^{-22}\) multipliers. All 620 of its comparisons were also reverified in the independent bridge audit documented in the parent campaign. Neither central-band result alone is a game-wide proof.

@@ -1,0 +1,5 @@
+# Paused at user instruction
+
+All numerical work on this band stopped on November 26 at approximately 19:01 Pacific. The initial all-752 rerun finished, the preliminary native mode-40 scan stopped with exit 130, and the cap-independent repair pilot also stopped with exit 130. There are no running numerical workers or descendants from this assignment.
+
+The complete previous-multiplier repricing at 157/250 accepts 187 of the 752 source leaves. Together with 26 analytic rectangles this covers exactly 4720999/10000000 of the assigned [.8775,.89] × [.5,1] band by area. baseline.json (SHA-256 9dfeb60fc7b23cd0debd0867e78481809b42fc27972123e98ebf685f26372d09) freezes all 60 gaps and all per-leaf digests. Two native mode-40 trial receipts were excluded because the published 3/8 marginal cap needs a written justification. The corresponding rigorously weakened construction uses the proved min(q,3/4) cap in UNRESTRICTED_MARKS.md, drops the special rainbow bound and couples the actual unsigned high deficits to the threshold marks. Its four completed pilot attempts did not close a new rectangle. No claim of full-band coverage at 157/250 is made.

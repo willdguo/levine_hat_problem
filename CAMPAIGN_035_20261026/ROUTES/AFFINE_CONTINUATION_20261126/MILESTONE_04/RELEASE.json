@@ -1,0 +1,147 @@
+{
+  "date_utc": "2026-11-27",
+  "goal_id": "01a20977-964b-70e2-ad51-7545c422d7ae",
+  "goal_status": "active; unrestricted equality remains open",
+  "unrestricted_lower": "7/20",
+  "unrestricted_upper": "5628391/16000000",
+  "signed_threshold": "628391/1000000",
+  "gap_to_attainer": "28391/16000000",
+  "gain_vs_pinned_source": "109/16000000",
+  "gain_vs_previous_release": "899/1600000000",
+  "main_pin": "51b697fce5d26401c8dc0ab347434a75cc94a484",
+  "pinned_manifest_entries": 357,
+  "profiles_sha256": "b9c77b6a419648cae1547962332be7630c6e2772e3d0f603964148911e78b74f",
+  "scope": "Uses the self-audited chart and physical support lemmas of the pinned November 19 packet; replay requires access to its Git object.",
+  "verification": "All four relocated proof-only comparators exited zero; each packaged file was checked byte for byte against the tested copy. Native profiles were rebuilt from the verified pinned object.",
+  "replay_bundle_sha256": "1ae8070cb8860db3f242e9426a7a467f226e8e5810c10ca4949fc24ce0317ca9",
+  "replay_bundle_bytes": 11091927,
+  "packed_files_including_manifest": 44,
+  "selected_leaves": 1925,
+  "mixed_premise_policy": "Numeric systems use the actual signed lower premise, 201/320 or 628391/1000000; accepted upper bound is at most 628391/1000000.",
+  "manuscript_review_sha256": "6df9b99efa387babc54aaa4b1d1a8b9fdf7a2b217a50667ac1d702f48eef3776",
+  "five_output_value": "179/512",
+  "five_block_value": "7/20",
+  "forest_pair_value": "(1+V_2)/4",
+  "five_verification": "PDF attachment matched the audited source and its integer replay returned four exceptional split configurations in 41,720,816 sign assignments.",
+  "layout": "16 pages, all rendered and inspected. No undefined references or overflowing text boxes.",
+  "bands": {
+    "central_bands": {
+      "pin": "51b697fce5d26401c8dc0ab347434a75cc94a484",
+      "target": "628391/1000000",
+      "pricing_premise": "201/320",
+      "domain": [
+        "17/20",
+        "173/200"
+      ],
+      "bands": {
+        "central": {
+          "leaf_count": 620,
+          "method_counts": {
+            "paid": 387,
+            "archive": 117,
+            "oriented": 68,
+            "raw-grid": 46,
+            "matched": 2
+          },
+          "largest_numeric": "44219064191695/70368744177664",
+          "largest_local": "44219064191695/70368744177664",
+          "signed_ceiling": "44219064191695/70368744177664"
+        }
+      }
+    },
+    "low_bands": {
+      "pin": "51b697fce5d26401c8dc0ab347434a75cc94a484",
+      "target": "628391/1000000",
+      "domain": [
+        "173/200",
+        "351/400"
+      ],
+      "closed_domain": [
+        "173/200",
+        "351/400",
+        "1/2",
+        "1"
+      ],
+      "max_upper": "628391/1000000",
+      "leaf_count": 402,
+      "counts": {
+        "analytic-paid": 56,
+        "density": 190,
+        "extra": 14,
+        "rich": 125,
+        "native": 1,
+        "matched": 4,
+        "archive": 11,
+        "analytic-thinning": 1
+      }
+    },
+    "high_bands": {
+      "pin": "51b697fce5d26401c8dc0ab347434a75cc94a484",
+      "target": "628391/1000000",
+      "pricing_premise": "201/320",
+      "domain": [
+        "351/400",
+        "89/100"
+      ],
+      "closed_domain": [
+        "351/400",
+        "89/100",
+        "1/2",
+        "1"
+      ],
+      "max_upper": "44219039481705/70368744177664",
+      "leaf_count": 331,
+      "counts": {
+        "archive": 48,
+        "matched": 1,
+        "rich": 54,
+        "density": 66,
+        "pair": 12,
+        "oriented": 13,
+        "joint-oriented": 53,
+        "thin": 42,
+        "paid": 42
+      }
+    },
+    "far_bands": {
+      "pin": "51b697fce5d26401c8dc0ab347434a75cc94a484",
+      "target": "628391/1000000",
+      "domain": [
+        "89/100",
+        "1"
+      ],
+      "analytic_start": "9458/10000",
+      "bands": {
+        "middle": {
+          "rows": 247,
+          "kinds": {
+            "matched": 25,
+            "paid": 76,
+            "thin": 5,
+            "custom": 1,
+            "paid-dual": 62,
+            "archive": 63,
+            "thin-paid": 15
+          },
+          "largest_numeric": "88438104368475/140737488355328",
+          "largest_local": "628391/1000000"
+        },
+        "far": {
+          "rows": 325,
+          "kinds": {
+            "paid": 210,
+            "thin": 17,
+            "archive": 82,
+            "custom": 16
+          },
+          "largest_numeric": "44218448299427/70368744177664",
+          "largest_local": "628391/1000000"
+        }
+      }
+    }
+  },
+  "files": {
+    "levine-bound.tex": "e1d5562fe4b2568860aecdb336c1df9eb0d00caa9ed1fbec23234e88a1fcf75d",
+    "levine-bound.pdf": "feda7ca5cf7cf7cd39254c02bb98bf7afe46bb8adb9475c2c3b6ff1b7679783e"
+  }
+}
