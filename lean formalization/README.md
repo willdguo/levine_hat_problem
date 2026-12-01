@@ -14,10 +14,11 @@ pinned; the present modules use only the bundled Lean libraries.
 | Component | Status |
 | --- | --- |
 | Two-triple sign count and monochrome count | Checked in `Levine/Finite.lean` |
-| Algebraic closed form for the truncated recurrence | Checked; actual strategy payoff is not yet connected |
+| Finite winning probability | Checked: the actual selectors win on a fraction `7/20 − 1/(10·16^m)` for `m` triples |
 | Final contraction arithmetic | Checked for a common denominator; not yet lifted to the real supremum |
 | Finite cyclic selectors and their first-block signed payoff | Checked in `Levine/Finite.lean`, including cancellation in the one-monochrome cases |
-| Full finite payoff sum, padding and supremum | Open |
+| Uniform finite enumeration and signed payoff recurrence | Checked in `Levine/Finite.lean` |
+| Padding and passage to the supremum | Open |
 | Transfer from measurable strategies to finite rules | Open |
 | Proof of completeness for the rank and physical-chart search | Open |
 | Fixed-anchor reductions, family inequalities and certificate checks | Open |
