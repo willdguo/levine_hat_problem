@@ -1,5 +1,7 @@
 # Campaign state
 
+The journal edition is available as a [paper PDF](../output/pdf/Levine-Hat-Game.pdf) and a [LaTeX project with certificates](../output/pdf/Levine-Hat-Game-LaTeX.zip). The [journal release manifest](ROUTES/SHARP_20261201/JOURNAL_RELEASE.json) connects both artifacts to the sealed proof and its verification receipts.
+
 **Completed, December 1, 2026.** The unrestricted two-player fair-hat value is \(V_2=7/20\). Goal `01a20977-964b-70e2-ad51-7545c422d7ae` reached its mathematical target. Both acceptance modes ran from the final distributed LaTeX. Full verification regenerated the native catalogue, checked every required physical comparison, and returned \(U=2/5\). The recursive three-hat strategy attains the probability bound. [LaTeX](ROUTES/SHARP_20261201/RELEASE_SHARP_BUILD/levine-proof.tex) · [PDF](ROUTES/SHARP_20261201/RELEASE_SHARP_BUILD/levine-proof.pdf) · [Final release manifest](ROUTES/SHARP_20261201/RELEASE_SHARP_BUILD/RELEASE.json) · [Research history](ROUTES/SHARP_20261201/STATUS.md)
 
 The pause notices and numerical caveats below concern earlier routes.

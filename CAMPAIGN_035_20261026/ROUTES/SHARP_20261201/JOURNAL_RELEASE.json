@@ -1,0 +1,35 @@
+{
+  "value": "7/20",
+  "proof_release_commit": "fce4205eeb33ea8f041ba3ce925b11fb9a53951e",
+  "artifacts": {
+    "journal_pdf": {
+      "path": "output/pdf/Levine-Hat-Game.pdf",
+      "pages": 22,
+      "sha256": "8a50733955b7081ee26a074644b0c4386d03f8a7aa36b56fe2d780faa295d0fb"
+    },
+    "latex_project": {
+      "path": "output/pdf/Levine-Hat-Game-LaTeX.zip",
+      "entry_point": "main.tex",
+      "sha256": "4bd935bcf4b33e5e8b292608550fda06f74fb485ac2e079c76e54e4fc91efdde"
+    }
+  },
+  "certificate_archive": {
+    "name": "certificates.zip",
+    "sha256": "caed2a3e878b96b31c4974a3ed62f8abdcd5a6fd72cec1a586b91438c4264e19",
+    "indexed_inputs": 26
+  },
+  "proof_release_manifest": {
+    "path": "CAMPAIGN_035_20261026/ROUTES/SHARP_20261201/RELEASE_SHARP_BUILD/RELEASE.json",
+    "sha256": "c663d1c20007892ce1708ddb6dbb7b4c9a7bd8f82008657e36bfa01e54fb28dd"
+  },
+  "verification_receipts": {
+    "full": {
+      "path": "CAMPAIGN_035_20261026/ROUTES/SHARP_20261201/RELEASE_SHARP_BUILD/checks/final-fresh.json",
+      "sha256": "0d10c69269ebb504478a345d5678ac63fa1248bccf2174a54dd56277e233b25c"
+    },
+    "stored": {
+      "path": "CAMPAIGN_035_20261026/ROUTES/SHARP_20261201/RELEASE_SHARP_BUILD/checks/final-stored.json",
+      "sha256": "fb5517e1522135d5b8ea64ce87a263130861f9745e7a83c37ff888c36600c1e8"
+    }
+  }
+}

@@ -1,6 +1,14 @@
 # Levine's two-player hat problem
 
-## Latest upper bound · 28 November 2026
+## Exact value · 1 December 2026
+
+For two independent, countably infinite stacks of fair hats and arbitrary measurable strategies, the optimal probability of both players choosing white is **$V_2=7/20=0.35$**. The recursive three-hat strategy attains this value, and the paper proves the matching upper bound.
+
+**[Journal paper (PDF)](output/pdf/Levine-Hat-Game.pdf)** · **[LaTeX project with certificates (ZIP)](output/pdf/Levine-Hat-Game-LaTeX.zip)**
+
+The PDF contains the same offline certificate archive as the LaTeX project. The [journal release manifest](CAMPAIGN_035_20261026/ROUTES/SHARP_20261201/JOURNAL_RELEASE.json) gives their SHA-256 digests. The [campaign state](CAMPAIGN_035_20261026/RUN_STATE.md) and [full verification receipt](CAMPAIGN_035_20261026/ROUTES/SHARP_20261201/RELEASE_SHARP_BUILD/checks/final-fresh.json) document the proof and its from-scratch replay.
+
+## Earlier upper bound · 28 November 2026
 
 For arbitrary measurable strategies on two independent fair stacks,
 
