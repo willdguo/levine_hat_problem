@@ -1,0 +1,6 @@
+name = "levine_hat"
+version = "0.1.0"
+defaultTargets = ["Levine"]
+
+[[lean_lib]]
+name = "Levine"
