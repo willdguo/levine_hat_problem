@@ -1,0 +1,79 @@
+\subsection{Competing three-generator anchors}
+\label{sec:competing-anchors}
+Let $w=\mathbb E R_g$. Fix a globally maximizing three-generator
+anchor and extend it by $y$. Write $w_v$ for the fifteen witnessed
+half-ranges and $r_j\in\mathbb F_2^4$ for the full frequency of
+physical output label $j$. Since every formal three-space in this
+extension is an available competing anchor,
+\[
+ B(y)=\min_{a\ne0}\sum_{a\cdot v=1}w_v,\qquad
+ I=\sum_{v\ne0}w_v-B(y),
+\]
+where $I$ is the globally maximizing interior sum. These identities
+also hold for tied minimizing normals and for repeated images of
+formal points.
+
+Fix any map $k:\mathbb F_2^4\to\mathbb F_2^3$ and any seven
+directed physical input pairs $A'_t=(X_{i_t}-X_{j_t})/2$.
+The assignment $(T't)_j=(-1)^{k(r_j)\cdot t}$ is a homomorphism
+in $t$, including when $k$ is nonlinear or $T'$ has a kernel.
+The choice of $k$ can depend on this extension. Therefore
+\[
+ I\ge\sum_{t\ne0}R_g(T't)\ge
+   \mathbb E_X\sum_{t\ne0}A'_t(X)(-1)^{k(r_{g(X)})\cdot t}.
+\]
+Subtracting the last expression from $\sum_{v\ne0}w_v$ gives an
+upper comparison for $B(y)$ independent of the original exterior
+normal. Using all sixteen full frequencies preserves the observation
+that the same physical label is chosen at all the formal positions.
+
+One certificate uses the contrary hypothesis $w>2/5$. Fix two
+generator signs by an arbitrary map
+$k:\mathbb F_2^4\to\mathbb F_2^2$, and draw the third generator
+uniformly from the physical output sign group. Each of the four
+points using the last generator is uniform, so their expected
+half-range sum is $4w$. On the three nonzero fixed points use any
+three directed input pairs. Thus $I$ is at least the sum of those
+three witnessed scores plus $8/5$. Joint independence of the four
+uniform points is unnecessary.
+
+For the numerical check take a nonnegative integer combination of
+the original exterior upper bounds and the competing-anchor upper
+comparisons. Let $D$ be the sum of their multipliers. One may also
+add to the numerator a nonnegative multiple of
+$\mathbb E[(X_{i_v}-X_k)(-1)^{r_{g(X)}\cdot v}]$ or
+$\mathbb E[(X_k-X_{j_v})(-1)^{r_{g(X)}\cdot v}]$,
+since the chosen ordered pair $(i_v,j_v)$ realizes the score
+extrema at $v$. Conditional on the finite word of input hats,
+maximize the resulting numerator over its sixteen possible full
+frequencies and average over all fair words. Divide by $D$ and, for
+the one random comparison, retain its constant subtraction. This
+bounds every selector, including one randomized conditional on the
+displayed input hats. A canonical Walsh orientation shift is a
+relabeling of $r$ also usable in $k$, and global arrow reversal is
+absorbed by replacing $X$ by $-X$.
+
+The resulting nine comparisons are as follows. The three rows
+sharing raw value $77/24$ refer to distinct physical classes, as
+do the two rows with raw value $2869/896$.
+\[
+\begin{array}{c|c|c}
+\text{quotient rank}&\text{raw value}& \text{upper bound for }B(y)\\\hline
+4&205/64&16/5\\
+4&77/24&811/256\\
+4&77/24&3265/1024\\
+5&77/24&1739/544\\
+5&411/128&136861813181/42949671680\\
+6&6557/2048&106407/33280\\
+6&2869/896&13677248489/4294967424\\
+6&2869/896&54683147231/17179869184\\
+6&4933/1536&109675154735/34359740416
+\end{array}
+\]
+The five-hat $205/64$ row uses one extremizer comparison and no
+new anchor. Only the $411/128$ row uses a random completion.
+All nine bounds are at most $16/5$, which suffices to exclude the
+strict event $B(y)>16/5$. The integer checker
+\texttt{anchors/verify.py} reconstructs the arrows and the prescribed
+maps from \texttt{anchors/certificates.json} and tests the support
+sum directly.

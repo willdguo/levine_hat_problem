@@ -1,0 +1,258 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,upquote,amsmath,amssymb,amsthm,booktabs,geometry,xcolor}
+\geometry{letterpaper,top=.85in,bottom=.82in,left=.95in,right=.95in}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,urlcolor=blue!45!black,citecolor=blue!40!black]{hyperref}
+\hypersetup{pdftitle={An upper bound for Levine's two-player hat problem}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\setlength{\emergencystretch}{1.4em}
+\title{An upper bound for Levine's two-player hat problem}
+\author{}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We refine the physical-extension comparison at the November 28 checkpoint. An exact census at the lower cutoff \ensuremath{\frac{108511}{33600}} leaves the same fourteen exceptional classes. The main analytic step combines four sampling tests for the nine-vertex book graph. Near the critical score, two charts that disagree in different exterior slots must have compensating deficits. This gives the following unrestricted bounds for two independent fair stacks,
+\[
+  \frac7{20}\le V_2\le \ensuremath{\frac{12074491}{34406400}}=0.3509373546\ldots .
+\]
+The interval has width \ensuremath{\frac{32251}{34406400}}. The LaTeX source contains the finite replay supplement.
+\end{abstract}
+
+\section{The game and its physical extensions}
+On independent stacks of fair signs \(X,Y\), let \(f(Y)\) and \(g(X)\) be the players' measurable choices. Each selected sign is marginally fair. If \(U\) is the supremum of their correlation, the win probability satisfies \(V_2=(1+U)/4\). Write
+\[
+ s_i(y)=\E_X[X_i y_{g(X)}],\qquad R_g(y)=\tfrac12(\sup_i s_i(y)-\inf_i s_i(y)),
+ \qquad w=\E R_g(Y).
+\]
+Since \(s_i(-y)=-s_i(y)\), optimizing the first selector gives \(w\). A countable selector \(g\) can be truncated to finitely many outputs with arbitrarily small error and its finite partition approximated by a cylinder partition. An error of probability \(\varepsilon\) changes every score by at most \(2\varepsilon\), uniformly in \(i,y\). It therefore suffices to upper-bound \(w\) for finite cylinder rules.
+
+\begin{theorem}For arbitrary measurable choices in the two-player game,
+\(7/20\le V_2\le \ensuremath{\frac{12074491}{34406400}}\).\end{theorem}
+
+For the lower bound, use disjoint triples of hats in order. Each player skips a monochromatic observed triple. On a mixed triple choose the index \(a\) with observed signs \((+, -)\) at \((a,a+1)\) for one player and \((a,a-1)\) for the other, using cyclic indices. For a fixed mixed output word \(y\), the mixed-input contribution for choosing \(a\) is \((y_a-y_{a-1})/4\), by integrating each directed transition on its quarter-cylinder. Its maximum is \(1/2\). Thus two mixed triples contribute \(3/8\) unconditionally. If exactly one triple is skipped, the common sign on the monochrome side is independent and fair conditional on its being monochrome, and the continuation ignores that triple. Both triples are skipped with probability \(1/16\). This recursion terminates almost surely on each side. Its correlation therefore satisfies \(u=3/8+u/16\). Hence \(u=2/5\).
+
+For the upper bound let \(\Gamma\) be the sign group of the finitely many output hats of \(g\). Choose a homomorphism \(T:\F^3\to\Gamma\) maximizing the sum of \(R_g\) over its seven nonzero formal positions. Fix directed physical pairs attaining those ranges. For each \(y\), extend \(T\) by a fourth generator mapping to \(y\). Let
+\[
+ B(y)=\sum_{v\in\F^3}R_g(yTv),\qquad \E B(Y)=8w .
+\]
+The complement of any formal hyperplane is an exterior. Its sum plus its complementary interior sum equals the same fifteen-position total, and its interior gives an admissible three-generator map. Thus \(B(y)\) is the \emph{least} exterior sum of the extension. This argument counts multiplicities even when generators have dependent images.
+
+\section{The finite catalogue}
+We use the physical catalogue and its local integer certificates from the pinned checkpoint \cite{physical,exterior}. Here are the changes needed to apply them at our cutoff. Set
+\[
+ M=13/4,\quad C=727/224,\quad L=C-1/64=1447/448,\quad
+ \ell=\ensuremath{\frac{108511}{33600}},\qquad H=L-\ell=\ensuremath{\frac{1}{2400}} .
+\]
+Only extensions with \(B>\ell\) require classification. For each formal position \(v\ne0\), write \(A_v=(X_{i_v}-X_{j_v})/2\) for its directed witness. Every physical output of \(g\) determines a frequency \(r\in\F^4\) by its four generator signs. For any nonnegative weights \(n_a\) on exterior normals of positive sum \(N\), the least exterior is at most
+\begin{equation}\label{eq:prices}
+ \frac1N\E_X\max_{r\in\F^4}
+ \sum_{v\ne0}A_v(X)(-1)^{r\cdot v}\!\sum_{a\cdot v=1} n_a .
+\end{equation}
+All frequencies of one selected label come from this same \(r\), including when its choice depends on extra hats. The expectation in the price check is a finite sum over the actual physical endpoints.
+
+Let \(D\) denote the length-fifteen binary Walsh simplex and \(S\) the physical cut space. Each position occurs in eight of the fifteen exteriors. Thus \(B>\ell\) forces signed total \(>15\ell/8\). The unsigned cut bound of \cite[Section 2]{physical} is \(31/4-\E_S d_*/2\) for distance \(d_*\) to a nonzero simplex word. The quotient leader mean, which allows zero, must therefore be strictly below \(31/2-15\ell/4\). The three exact input parameters of the changed census are
+\[
+   15\ell/8=\ensuremath{\frac{108511}{17920}},\qquad 31/2-15\ell/4=\ensuremath{\frac{30369}{8960}},\qquad 2\ell=\ensuremath{\frac{108511}{16800}} .
+\]
+The last parameter applies on the doubled-score grid of the orientation-price comparisons. The appendix gives a replay from the pinned integer generators.
+
+The quotient orbits at ranks one through nine number
+\[
+                12,\ 130,\ 1522,\ 5952,\ 2541,\ 269,\ 18,\ 1,\ 0 .
+\]
+These are the orbits of subspaces in \((S+D)/D\) passing the strict mean test. A passing nonzero space has a passing hyperplane by averaging leader sums. The unique rank-eight orbit has mean \(27/8\). The zero-word and vertex-star corrections add at least \((8+\max(0,8(p+1)-60))/2^p\) at physical ranks \(8\le p\le12\). Ranks eight through eleven fail the corrected distance test, and rank twelve is tested in the higher-rank census. The rank-zero obstruction is the published degree count: each nonzero star would have weight eight and all graph degrees sum to thirty.
+
+At quotient ranks at most five, enumerate covers of all positions by distinct vertex-star instances with multiplicity two at each position; test the generated cut space and the signed orientations. The changed comparison tested 13,606,811 undirected candidates and 4,038 orientations, leaving 767 records in 66 classes. At higher ranks 7,216,971 cut spaces passed the minor test. The signed-gradient screen left 97, whose 68,136 physical covers left no surviving orientation. Finally the 52 extra low-rank classes, containing 660 records, have exact maxima of their stored weighted upper bounds at most \(155/48\le\ell\) by \eqref{eq:prices}. These classes therefore cannot have \(B>\ell\).
+
+
+The remaining records represent eleven repeated-triangle classes, two five-cycles, and one oriented book with two hubs and seven leaves. The catalogue upper is \(M\) on the first thirteen and \(C\) on the last. These conclusions use both the physical graph and its orientation. The seven fixed edges keep the family the same for every \(y\) with \(B(y)>\ell\). To see why the published anchor test remains applicable, put \(x=M-\ell\). In a repeated triangle each of twelve positions is at least \(1/2-3x/2\), by the certified mixed-frequency error. An anchor containing the exceptional plane would give an exterior of eight such terms, whose sum exceeds \(M\). Other triangle anchors have edge multiplicities \((2,2,2,1)\). The book anchors have seven distinct edges and degree lists \((4,4,2,2,2)\), \((7,1,1,1,1,1,1,1)\), or \((4,3,1,1,1,1,1,1)\). The fifteen-hyperplane check on each of the two cycle representatives in \cite[Section 2]{physical} excludes all these profiles. No other types have survived the strict test. In particular an empty exceptional set gives \(\E B\le\ell\).
+
+\section{The triangle and five-cycle cases}
+We record the numerical hypotheses of the physical arguments because the cutoff here is lower than the interval in the statement of \cite{physical}. The local price and graph tables are unchanged.
+
+\paragraph{Triangle.} The common prescribed frequencies on the three directed mixed quarters follow from the full error \(e=3x/4\) and \(2e<1/8\): disagreement on one mixed three-sign word would already cost \(1/8\). For the wrong-class mass \(\eta\) and the wrong-sign mass \(q_y\) in the correct classes, the two triangle certificates give \(q_y+\eta\le3(M-B)/4\) and \(q_y+\eta/4\le13(M-B)/32\). Put \(k=13x/32\) and \(s=\min(e-\eta,k-\eta/4)>0\) on a nonempty upper family. Every atom of weight greater than \(s\) must have the prescribed sign. If one class has no such atom, its total weight is at least \(1/4-\eta>23s\), since \(e+23k<1/4\). Greedily form eight disjoint sets, each weighing more than \(2s\), using at most \(3s\) for each of the first seven. For either prescribed sign each set has probability at most \(1/2\) of mismatch weight at most \(s\), by simultaneous sign reversal. This gives upper-family probability at most \(2/2^8\).
+
+Otherwise condition on agreement of the heavy signs within each class. This event contains the upper family and is invariant under translation by \(T\). Equal hats can be identified with an ordinary independent fair sign per class. If \(\eta+R\le1/16\), with \(R\) the total light weight, the published physical triangle repair \cite[Section 4]{exterior} bounds the conditional mean range by \(3/8+U/16\). Its eightfold value is at most \(3+13/64<\ell\), using the published hinge bound \(U\le13/32\) \cite{walsh}. Otherwise \(\eta+7s\le7k<1/16\) implies \(R>7s\). Given the heavy signs, each light sign independently mismatches with probability \(1/2\). For their weighted mismatch \(Q\) the price attaining \(s\) bounds \((B-\ell)_+\le x(1-Q/s)_+\) on the upper family, and the left side vanishes elsewhere. For weights at most \(s\) of total at least \(cs\), the expected hinge is at most
+\[
+ F(c)=2^{-n}(1-v/2),\qquad c=n+v,\quad n\in\mathbb Z_{\ge0},\quad 0\le v<1 .
+\]
+Reduce the total to \(cs\) and move fractional weights apart in pairs until at most one remains. Conditional on the other signs, convexity increases their expected hinge. The extremal weights are \(n\) copies of \(s\) and one of \(vs\). Thus both alternatives give \(\E B\le\ell+x/128<L\).
+
+\paragraph{Five-cycle.} The pinned two-cycle comparison \cite[Section 4]{physical} gives five mixed cells of mass \(3/16\), with full error at most \(E=5x/4\). The old restrictions are either all distinct or merge one pair. Their common identification follows because \(2E<1/16<3/32\); these are respectively the minimum changed-map distance on fixed hats and the missing-fifth-hat test in the published calculation. The correct-restriction wrong-sign price is \(K/x\) times \(M-B\), where \(K=5x/18\) in the distinct case and \(K=2x/3\) otherwise. We use the published assignment of ambiguous labels to the larger of their two cell masses. With wrong-restriction mass \(\eta\), shared-label overlap \(\xi\) (zero for distinct restrictions), the permitted sign-error weight is \(s=\min(E-\eta-\xi,K-\xi)>0\). An empty upper family is already settled.
+
+Each assigned bin has weight at least \(3/16-\eta-\xi>11s\). A bin with no heavy atom gives mean excess at most \(2x/2^{11}\) by the same hinge bound. Otherwise condition on the heavy signs agreeing within each bin. This event contains the upper family and is invariant under \(T\). Let \(R\) be the total light weight, \(c=R/s\), and \(\zeta=\eta+2\xi+R\). This bounds the nomination error for the five heavy representatives. On an identification with \(m\) nominated hats the published hinge estimate gives conditional mean range at most
+\[
+  13/32-2^{1-m}(1/8-U/16-\zeta).
+\]
+It follows by conditioning all nominees equal and compressing the five monochromatic input hats; this gives conditional mean at most \(U/16+\zeta\), while the ordinary game satisfies \(\E(R_g-1/8)_+\le9/32\) \cite{walsh}. Put \(d_0=1/8-13/512\), \(z_0=d_0-2x\). For \(\zeta\le z_0\) the display with \(m=5\) gives \(\E[B\mid H_{\mathrm{eq}}]\le\ell\), where \(H_{\mathrm{eq}}\) denotes agreement within the five bins. Here and below invariance gives \(\E[B\mid H_{\mathrm{eq}}]=8\E[R_g\mid H_{\mathrm{eq}}]\).
+
+For \(\zeta>z_0\) and distinct restrictions, \(\eta+6s\le E+25x/18<z_0\) forces \(c>6\). Hence the mean excess is at most \(x/64\). In the merged case, \(R\le us\) with \(u\ge2\) implies \(\zeta\le E+(u-1)K\). Indeed \(\eta+\xi+s\le E\) and \(\xi+(u-1)s\le(u-1)K\). Thus \(c>3\), since \(E+2K<z_0\). Conditional on \(H_{\mathrm{eq}}\), the two heavy signs in the merged restriction agree or disagree with equal probability. The upper family requires opposite signs. On the equal half use the displayed estimate with four nominations, alongside \(B\le\ell\); on the opposite half use the independent light-sign hinge. The resulting conditional bounds are
+\[
+  \ell-(d_0-x-\zeta)_+,\qquad \ell+xF(c).
+\]
+For \(3<c<4\) the compensation exceeds \(x/8\ge xF(c)\), since \(d_0-x-E-3K>x/8\). For \(4\le c<19/4\), use \(d_0-x-E-15K/4>x/16=xF(4)\). For \(c\ge19/4\) the average is at most \(\ell+xF(19/4)/2=\ell+5x/256<L\). Off \(H_{\mathrm{eq}}\) there is no excess, so the five-cycle bound is \(\E B\le L\).
+
+\section{Pooling the four book samplers}
+Let the upper family consist of books, with all charts taken at the same maximizing anchor. Write \(d=C-L=1/64\). We prove
+\begin{equation}\label{eq:pooled}
+               \E B\le \max\{L,\ell+(C-\ell)/32\}.
+\end{equation}
+
+\paragraph{Physical sampling data.} In the coordinates of \cite[Section 5]{physical}, the book has central position \(c\) joining two hubs, and seven physical leaves indexed by the nonzero vectors in a binary three-space complementary to \(c\). Each leaf occurs at two positions separated by \(c\). If \(F_X(r)\) is the sum of the fourteen directed leaf half-differences with their frequency signs, the seven exterior normals annihilating \(c\) give the local inequality
+\[
+ C-B(y)\ge\tfrac47\E_X\big[\max_s F_X(s)-F_X(r_y(X))\big].
+\]
+It follows by averaging their exterior sums, using the pinned total \(\sum_{X\in\{\pm1\}^9}\max_s F_X(s)=2908\). All samples below observe the same physical selector \(g\), including when it depends on hats outside these nine.
+
+Let \(a\) be the normal of the chosen interior. If \(a(c)=1\), the fixed interior witnesses align all seven physical leaves as in the published book comparison. For the type with both hubs fixed, the nine-sample test uses nine distinct physical output labels on a simultaneous affine fit and permits at most sixteen sign words. Its success probability is at most \(1/32\). A miss costs at least \(1/28\). For the star type, the seven-sample test on nonzero restrictions succeeds on at most \(1/8\) of the output words; the independent zero-restriction mask test, conditional on the required sign, passes on at most \(1/4\). A sampled miss costs at least \(1/14\), and the mask argument charges the full truncation \(C-\ell\) if \(16(C-\ell)/3<1/6\). These are the precise costs and hypotheses of the two tests in \cite[Section 5]{physical}. At our cutoff \(C-\ell<1/28\) and \(16(C-\ell)/3<1/6\). On \(B\le\ell\) the deterministic deficit already reaches the truncation. Thus in either type \(\E B\le\ell+(C-\ell)/32\).
+
+Suppose \(a(c)=0\). The interior fixes the oriented hub edge and the two edges of three common leaves. There are four remaining slots, indexed by an affine binary plane. After the common normalization the only remaining permutations of this plane are translations. For charts with values \(B_1,B_2\), projecting their two losses to the common old frequency costs at most \((7/4)(2C-B_1-B_2)\). The published check of all 209 partial injections of physical leaves shows that the mean projected cost is at least \(7/128\) unless at least three remaining slots agree after translation. Hence
+\begin{equation}\label{eq:pair}
+   B_1+B_2>2L\quad\Longrightarrow\quad
+   \text{at least three slots agree after translation}.
+\end{equation}
+Indeed \((7/4)(2C-2L)=7/128\). This is a strict test on the sum and imposes no restriction at equality.
+
+When the two hubs and six leaves are fixed, the same source gives eight disjoint input events, one for each frequency \(r\in c^\perp\), each of probability \(1/128\). On an event prescribe the six target signs and the indicated two choices of hub signs. Its designated frequency maximizes \(F\) with gap at least four for either sign of the seventh leaf. Draw one independent full input from each of these conditional events. Define \(\rho(y)\) to be the probability that the eight selected output labels have the required old restrictions and fourth signs matching one of the permitted affine prescriptions. It is defined for every output \(y\), independently of whether \(y\) belongs to a particular book family. The four pairs of equal old restriction require opposite fourth signs, hence a fit needs eight distinct labels. There are at most eight sign words on those physical labels, including the two global signs. Therefore
+\begin{equation}\label{eq:rho}
+   \E_Y\rho(Y)\le1/32,\qquad C-B(y)\ge\gamma(1-\rho(y)),\quad \gamma=1/56 ,
+\end{equation}
+where the second inequality is asserted only for a chart with those fixed physical leaves in the specified slots. On that chart an impossible fit entails at least one miss of the actual frequency. The expected sum of the eight disjoint losses bounds the probability of that event times \((4/7)4/128=1/56\). The first inequality follows by first freezing the sampled inputs and then averaging the independent output signs.
+
+\paragraph{Simultaneous prices.} Take a chart maximizing \(B=L+z\); the sign space is finite. If \(z\le0\) the bound holds. Otherwise put \(h=\min(H,z)>0\). Every chart with \(B>L-h\) is a book and satisfies \eqref{eq:pair} with the reference. Its translation aligning at least three of its four external slots is unique: each of the four distinct reference labels can match at only one translation, so two translations cannot each have three matches. A change at one slot must replace its label by a label outside the reference four. Two charts genuinely changed at different slots match on at most two under the identity translation. At a nonidentity translation the two unaffected common labels cannot match themselves, and neither can match any other label. Thus they also match on at most two there. By \eqref{eq:pair} the values of such charts sum to at most \(2L\).
+
+For slot \(j\) let \(b_j\) be the maximum of \(B-L\) among these genuine changes, and put \(b_j=-\infty\) if none occurs. Thus \(b_j+b_k\le0\) whenever both are finite and \(j\ne k\). Apply \eqref{eq:rho} to the six fixed leaves outside slot \(j\), obtaining a field \(\rho_j\). Every unchanged chart in the upper shell admits all four fields. For \(t=B-L>-h\) on a compatible chart, \(\rho_j\ge1/8+56t\), using \(1-d/\gamma=1/8\). On this interval define
+\[
+ F_h(t)=\frac{t+h}{1/8+56t}, \qquad F_h(t)=0\quad(t\le-h).
+\]
+Since \(h\le H<1/448\), its denominator is positive on the upper shell, and its derivative \((1/8-56h)/(1/8+56t)^2\) is positive and decreasing there. Choose nonnegative prices \(c_j\ge F_h(b_j)\) with sum \(\max(F_h(z),\sum_j F_h(b_j))\), taking \(F_h(-\infty)=0\). For a changed chart \(t+h\le c_j\rho_j\) on its slot. For an unchanged chart the sum of all four prices times their fields is at least \(t+h\), since every field has the same lower bound. Off the upper shell the excess over \(L-h\) is nonpositive.
+
+If every \(b_j\le0\), then \(\sum_j F_h(b_j)\le4F_h(0)=32h\). If the largest \(b>0\) is at least \(h\), all other prices have lower bound zero, so their lower-bound sum is at most \(F_h(z)\). For \(0<b<h\), the sum is at most \(F_h(b)+3F_h(-b)\le4F_h(0)\) by the decreasing positive derivative. Taking expectations now gives
+\[
+   \E B\le L-h+\tfrac1{32}\max\{F_h(z),32h\}.
+\]
+When \(h=z\), \(F_h(z)\le16h\). Otherwise \(h=H\), \(z\le d\), and \(F_H(z)\le F_H(d)=d+H\). This proves \eqref{eq:pooled}.
+
+
+\section{Conclusion and reproducibility}
+Along with the triangle and cycle estimates this gives \(8w=\E B\le \ensuremath{\frac{3472891}{1075200}}\). Taking the unrestricted supremum and using \(V_2=(1+U)/4\) yields \ensuremath{\frac{12074491}{34406400}}. The upper endpoint exceeds \(7/20\) by \ensuremath{\frac{32251}{34406400}}. The unrestricted equality remains open.
+
+\paragraph{Finite replay.} The computations use integer catalogue comparisons and rational prices. The source ends with a compressed, checksummed replay supplement. In a checkout containing Git object
+\begin{center}\small\ttfamily 5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4\end{center}
+run the following command with this source saved as \texttt{levine-bound.tex}. It extracts the small Python programs into a temporary directory, compiles the four C++17 generators from the indicated Git object at the new cutoff, and checks the graph catalogue, its prices and the rational endpoint. Python 3, Git and a C++17 compiler supporting 128-bit integer products are required. The manuscript itself compiles with \texttt{pdflatex}.
+\begin{verbatim}
+python3 -c "import sys;exec(next(x[8:] for x in open(sys.argv[1]) \
+if x.startswith('%RUNPY: ')))" levine-bound.tex
+\end{verbatim}
+\begin{thebibliography}{3}
+\bibitem{physical} \emph{Physical extensions in Levine's two-player hat problem}, November 28, 2026, Sections 1--5 and the associated physical verifiers. \href{https://github.com/willdguo/levine_hat_problem/tree/5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4/research_checkpoints/levine_v2/physical_extensions_20261128}{Pinned manuscript and source}.
+\bibitem{exterior} \emph{A shared triangle in Levine's two-player hat problem}, November 28, 2026, Sections 4--5. \href{https://github.com/willdguo/levine_hat_problem/tree/5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4/research_checkpoints/levine_v2/exterior_refinements_20261128}{Pinned manuscript and source}.
+\bibitem{walsh} \emph{A sharp positive-part estimate for Levine's two-player hat problem}, November 28, 2026, Theorem 1. \href{https://github.com/willdguo/levine_hat_problem/tree/5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4/research_checkpoints/levine_v2/walsh_hinge_20261128}{Pinned manuscript and source}.
+\end{thebibliography}
+\end{document}
+%RUNPY: import sys,pathlib,base64,io,zipfile,hashlib,tempfile,subprocess;p=pathlib.Path(sys.argv[1]);b=base64.b64decode(''.join(x[7:] for x in p.read_text().splitlines() if x.startswith('%B64PY ')));assert hashlib.sha256(b).hexdigest()=='1962beaa2b575e468f081500b37da4b6c09970a3d70a2613b6772aa52102d51a';t=tempfile.TemporaryDirectory();z=zipfile.ZipFile(io.BytesIO(b));assert all(pathlib.Path(n).name==n for n in z.namelist());z.extractall(t.name);subprocess.run([sys.executable,'-B','-u',str(pathlib.Path(t.name)/'run_bundle.py'),*sys.argv[2:]],check=True)
+%B64PY UEsDBBQAAAAIAAAAgV1hVXAObQEAAJ4CAAAMAAAAY29uc3RhbnRzLnB5bVJLboMwEN1ziimbYD4F
+%B64PY G0NQCt3BhlyCgmlQHUDgKCSnr+2gKlRhw/jNvA9jTNPMOTuzXlTTDcTUVf03Z1D1DdS3WlVTJ05n
+%B64PY Jroa2mECcWIgrgP07Ar1RQxtO7+bpmm003CGdqpq0Q39DN15HCYBxQpANUNhHLPCwpTuXUoTZCg1
+%B64PY Dl0P1tGTuEtoECBXVlHkyj46GCCfRXFClyKP6zNzf6pxrLLQXnzqYvUKie5U88ykJbFZquQSpD+C
+%B64PY OSS0NUWj9IHunyAcP7DQ0U4xRSl/FuTO4mOSpEcN5m6ZRdqbKGuNNUH2cPS0QoQJ+rhnTeDJkW20
+%B64PY fONYWKGqvfwTY7vceip1ElBpq0dViJiuGdah3CEqCU7Su56RZ7tM788jMsPiWbkT2iX6XPxE97oW
+%B64PY +Fv2t+jHnl+QcGSXPlU8HK8hlB+J4jUH4zM7/CPtJYdsOOqK9P48edEc+dQYp64X1u7Fz/Y1XPpm
+%B64PY hlGJNjtk/AJQSwMEFAAAAAgAAACBXdbyPiUDAgAAqQMAAA0AAABleHBlY3RlZC5qc29uXVPLjtsw
+%B64PY DLz3KxY5F11SIimpPxPouWs0tVPbSQss9t9L2XmgvdEcajgzkj8O+bJOrR2+vxwQPCO+WisAh68v
+%B64PY h/e4vNdFkY9Dnq51Xr6VuMY+CRldCoEMFcnBImXbGhJikJhBXCJutflcPYkrJA2ZrdRkW2Uvdmcf
+%B64PY 3t4fhMVkiFRtEe/ISW2tZJu9cPMtJbQuN/ScjYNANlRg9oFzqylLcIVdJzxNvx98QUC4QAKihqBH
+%B64PY go2S0FAotQYJDWuo1RqJAYwng1CIIULECJV86Xy/LtM61HF92i6cktjoWnOhtATJJ2eYIfsssaKV
+%B64PY oB/kIVlUrRYwu0DsiVFaNJgPnzffxz1P5RSvx+7dtzmWvvG4XObrcJ22ieDu8DiV7TrQsSVj7+0l
+%B64PY z7WOtSjiDGoe+EA2mmF8O05z543rMI2dAfa4jvkUl2XjFLm1VMNZ9cWxDGp736cPQnXibWKueZpL
+%B64PY B5y4W08H11r+X0NgvQ6ch7Gnx9UlLCEhtOiyBhSzBYetGo2Pg2UjSbOjnv15mk7Kl6bpRz9qyRkf
+%B64PY 8BXBsdkf5/12dGca1v2VYhdrFDSb6u7S9opNb5KWHLiXrKVh6o6klxK0cn206/W96Fc112Uol3g6
+%B64PY /ox/th+E+ZV83/5M9hkh0j/AMyZVrchlvJm6nM913lypaaeeDO2WHgAacETq1xKBdPTzy19QSwME
+%B64PY FAAAAAgAAACBXTh1jvZRBAAA8AkAAAgAAABsb3dlci5weZVWS4+jOBC+8yu8uQBpJjySkKQVWtpL
+%B64PY a0fKzvZh9tRqWQ6YxNsBs7bzmp7+71s2kEA/VpocInB99VXVV2WbwWDwJ1FUMLJjPyhSW4pKotiB
+%B64PY opQosuObPTzxoiKCSV5KRBRaJWEwn4ahPx7HQTAaDAZWLniBKqK2O7ZGrKi4UOgBXmtDLkiqmPZu
+%B64PY TPfNAiIS3VvNotyvK8FTKuVl5Swt6+H3738ktqCSEpFucbql6XPFWamkv6MHVlJ8iPxqe5YsJTtM
+%B64PY T4qWUsfCURDFYRjNfcn3Amjx+owrkj5T5a9qx4+8DqFPTxXoUVAIYVsPX78l9pTO1mG2WIdBTmbp
+%B64PY NI1IOg5mYU6jeRpPF+NpFK/nwXpiW6vk3qnV8Yw6riVoyioqkxfLviiK/91zxUyAW/To2NEs9FC6
+%B64PY VzzPcUZLXjDoARcoQfPA9uxxMI4XnwEWcWC7T16XfSNItTXUlmOHi/EcDaGH+1IhH40jzVinuFp1
+%B64PY DOFsASbX0y5BAAay2Qi6gdlAywTFkxiWCnYaFUTK1k0zxXODdjCGnoDcbs+vDtSzvyOpY8aaJWNS
+%B64PY oSWaTiLtEqLlEhUuRNFVmmwbgFHELFxAhgWqgzW5L0zsunL5Q6epqzMOrfGqAAA6ZZ+u5daeukCD
+%B64PY O33mZ1I/vslb9PI+fpA0IN43LruMBTCzDP2mQ04mU/TzJ1IcgFhRqagxzCJIbhFCnA6wzsnRxQ8l
+%B64PY bGnXr1vutJk3q51+R0EwNNzLBAo3dj11en4B3lh67he1a2urduvaqN0xvncGtYeOAdzA9hPE7QVv
+%B64PY VH+L+ISn6ekH/m+63fWLIX5Nj4+UbbZquYQJpUJSczZhQcpnt46MUy6Ve5dAf4dOuFx2ZvKXOZop
+%B64PY aHk6E7TjRyr+d/pbxEfj35+klB8gC/v2sSXXQtyhRbyA5y3Z5W2X/r5sirtGpXrFYNwn69XKaI4q
+%B64PY QeEGoE7G4DiDg+fs3loIfrCNqT7PnXDqzd3hKrkef4bd7aKivl13yO2zjEMvcr8YtknDVp99WoEa
+%B64PY m8OpV5KCejRjCi6UEjUH7IgpWkinSUz/9H2U5PaLvkFe/Rft9TpKq8q+IDLQK7neOyNzuWC+V9Ve
+%B64PY OY/2hukTTm750fY0z9dvr7cvmvXVfvIUdDX5LvbUvdDp3Pgu80p61ImZDK/pdCoFkAbo8B489yAm
+%B64PY J/03As13JKVOQ3mNk0mVXDrhO7qwG9tU1sOMjgI0wTpRRxNejZ2Sxb6EStObG6j0y19j/S9VlsBC
+%B64PY OLM9qYQDTC6s8ubtEleHhakzmnWEaBukC3Q6EyloTgUtU+oLcmx2ixypk5b4IxTML8vPWG6Jbm51
+%B64PY /gTGhT4wadYC/4GvlB60Eiy9rjesF7Mm7oxMX1ldRk9QvQdKNSqeAePUL9KU7tETXEyYP7+ZiGsX
+%B64PY 1mc4t51fnLXu5NpPrmuxHGGsXzFOEhvjgrASY7suoN2k+sPLgW+nERGbw2P45MIkSb47UAcY/gNQ
+%B64PY SwMEFAAAAAgAAACBXVtZQ3A/CAAAxRIAAAkAAAByZXBsYXkucHmFGGtv47jxe36Fmn4QadOKJT/i
+%B64PY OOECxd4ucIBxPWBzV6BZQ2Ak2tZFryUlO76i/70zpF5OurcBYkszw3lxnr6+vv70KqLKqZL9oZK5
+%B64PY jJ1I5rrWjshjJy5Oua6UFJlT50rCYxJVQFKXpVSOgFMH6cg8Loskr7zr6+urnSoyJyrSVEZVUuTa
+%B64PY SbKyUJXzsajzSiqL3ylxif3cAByhnc+W5iD0IU2eWwp9EMFiedW82S9Ae3WVpC30D13k7bOSlk0p
+%B64PY qiGbX+G1JdH1c6mKSGrdQc7dYyWzcpeksn1PixNofxXLnRMdZPRCdkUaS8WcEXPka6KrJN/zzyLV
+%B64PY kq6vHPjbcHPE25i3ZOfkRdVRWhL8s0SlkqVQsmFKO+yuUE4uMsmcoq6YI9S+zmReaQYujqWT5M4T
+%B64PY cSNRibTY1zL8VhdVgniXud2zFwPeZU9bNqWs49z+DY/vlSgPeBaUak+94zOgV3InlcwjeaPEKTxJ
+%B64PY jCDtVa8VUE3h35/6iyV+L9wt838sPG51PwCn7ymAZmzXF6xOSXVwGt/dgKOoV5QyJ+7p2aUYUTaC
+%B64PY WUtB0KNj1wO5Ln1LC8D1Oz2VrHgfLZ6qc/IETFuGyI+yUXc7WxadYt4EiK5iUIk3OsCbVApCY08v
+%B64PY pAitpYnayoP/WuV4v5zjJ0P2hhg9wVuhb/1C4aCIw0q+VoR6ukwTyI9camIFKZG/aN5kYQPD6Eog
+%B64PY 0DGOkFtv+Av7wka6EkrzTJQEkpshoWVLKL1v9E3BdYaMcv5iKsbqbjkdfXmYTWfLuxHxHx5e6L2R
+%B64PY /fSyHXO/kwAJ8cL5av3/vPAFEMv5BQZVNXoCr70kK+bP6Pt7AtuV4KtxJl7JlK1GJBv7dLKc0neU
+%B64PY jSRi1CXky8MDySYvlI4NC/qB9wZkFIwj2d+4H1g+re2QysSY5qFvwNFAZ4AyhzhQopKE+AFoOmX+
+%B64PY IgjY4m4RsGAx91mwvGP+ClPCp5YnZFx/s136/eBOIYq6Q8ScwpBG17Z1xpFQkJx3Kd6G/oC7Yajr
+%B64PY LBPqzJX0tBQqOhDlmmoHJZ98jcfUKRSGnLDFG+q1hdZ5nChpOoMR4EQQCgmYIPW9bRxFemx5fNWj
+%B64PY r/92WZcCjTsb2SaIIN5I8/4026JbIc7AvkbLUkb8sgN4CAux4IdYtMO0iIyOxKpv2lPYecFlraeP
+%B64PY UiW7c4/xyrNrhRzfSsiKuAbORgZKI/hB7/ET3CmAnSdfQQlLR470/uhtPv3+acNtBzh6rbAULda9
+%B64PY PVjt+svva98Pbj/CXGajWOqI46Gnib9tE7TNT4PkT25Z6GqSJXmhsIDXWKB1KaCYudvO4YYf/TC1
+%B64PY zLsLtLzXwNzeltprPix+g+CKCjBRu9RSQk/bJa/8ads2wC4oUWJ/3ByCa1O6au02lGBnn+Hg9j9l
+%B64PY fumlyzN/6auBPn8p+IdMGr826vDeTU9rjFELp9apCLBCmwhusLYewzA1PD4gXm9bijp913fQ/yzJ
+%B64PY S2gpruv9AYFNXsfu19w1JfLVlEhgTVkkSugjMoTmg8SPqpYMLbNPJi3Mo1UHqDS38sdWsGcb13s3
+%B64PY vHFg67qTgipoffc9xVAIvayhYLWBWgf1/mhDHCXwHLqg5tOuZ6nixEqRYNg6fybl4BgzzAbTlXiW
+%B64PY KfvGRJocJRs9C51oDsfbPOkIC4aVnOXsyJTMuqaHUrqm9zYIDHPO3Y9ul0NGDuSQARScI+wbNW/I
+%B64PY 31pptGiAIKsxrLd3zPN7Y/KYHw3qI/9MboNbFgRzeh/Di8+W8LQBRpJ/nMT3BwML5tPphXc3nBua
+%B64PY ycEI23wAqsWCzVeWai+gwpqTi2VfMcaHB4MwR/xJfGPJDF1zMDpHqUTAdDa7ZbMAxLbHLQpws2DG
+%B64PY fECMDf/pCBQeqmboJsSoNz7czKkVMJstp9+ni29mweR2dICvhj7wF9P55Ql/OSJgBL2ZIcntLbsD
+%B64PY LR6Mzy7o0FDDYnUBhqHBQOkkGIEVbE4NAB8mG0o/NM/mSFxASRU5zGT+2Ch6s6I3886TLRa9sbgD
+%B64PY T/nT/orKokhlzHFSMcaxzbhR+3LKaOiQx/w2WN35wOV2EbRs/u48HnAPiCVMsTG05vQMha7AZmtP
+%B64PY TnYiSwAYFRlsGAlsSE6iQbfIjKoSw7Zh5Hk3j//6Z2h6VviP3376+dHLYs/wl6lEamzPsAHCBAam
+%B64PY GoPtLqQhK1McP2ylbxawOi/PtpDhExavEJcxgr0D1zAS2l4dQu2AAT7EMRf6NQwWlcCpFltxk3Rm
+%B64PY 3UQvW5su3GxxGA3B9HY+BwfN5vPpsnM0zCUyKSsew+ZKyiRv1rJff/6FQSMsdjsczcmGwkBysuNR
+%B64PY OGh+w0kk2FoigIPjwuEodEHnA107nAPVcwKl1Ug3w6LlAVoVKtbdYGOAzWTAl8t+VYJinMS1SEOI
+%B64PY FA6b1OJmvnKZaX86UhIXdt53b4toV6lQ1+qYHAul31bXnr850NRZ+2V52JprPhtphhe070vDp6xH
+%B64PY tEZBhA6grVX+vJdqLw0db54ogxAxVxv2mDZ/KGtQz0XxYjD2fWiE0AeQ8J/d2v5MQNoetWta+vO5
+%B64PY wv5FvYN8jZM9XCChppXssIeQwcI73D0vOty7jZr+t8lkhf7H3x68uM5KTZqIYxrSIHyRZ237bBuO
+%B64PY uN21UXkFY1FoIj8MoZOEcMtJHobuelgCwjCWz/U+DJnjKlmm4uzkUsbakbl4Bkc0dHgdbjtrmcXs
+%B64PY rD0YF45QK2emmrcAiFAQNpm0A5m7tj9pmKzsiCDcvWZyJ5R1v3H0MwPuFut3TfFScL/wmSW9/VXF
+%B64PY e5RYJSBbfjKLQ6HOzfTD3VRC2MiJEqeJTdCJ3cztlQ5VbX4toVf/A1BLAwQUAAAACAAAAIFdG/p+
+%B64PY /TYDAAAKBgAADQAAAHJ1bl9idW5kbGUucHl9VE1v4zYQvftXsL5QsiU5lhUnSKICRRqvDwE22Kan
+%B64PY IBAoa2RzVyIFksra/fUdkpLj7qG8iJqPxzdvhpxOp996QcwBSN03DdFG8Z0hOxC616RWsnU+aEuo
+%B64PY KqiI7ruugRaEIUxUztdxIdDzhRsiy++wM8l0Op3wtpPKkO9ainEv9cQBdswcGl6SwfyCv2OIPulx
+%B64PY a6Dtat6Az6kV2xkuhR6zNoOBME02Y46CrmGnyeTb16+vucUNisJiFEWYKNCy+YAgTDqmkP9kUkFN
+%B64PY WsZFEN5NCC5eEyENKYoKyn5fFHdEMa6BoECGt/CklFQBfRKsbIC8nMzBna5BOWI0HEGwiAR5mFqq
+%B64PY Ns9pxdRPLqjTy3Gii16rRcnFYjef0zCBI9dGjyzskjoB8cGVFG/05Y/XLX3Pz0l3dP7pTvZgAh8S
+%B64PY 0YEB6vUPiNwqnzSSVToIrB4LCscOuwNVYl3UKsKqojwZwLPP5BsQgS2Aqf1HmOcrR3s0vC3fsaA4
+%B64PY doy52NNPyihv35jcdyDZHWD3I3DVnnPT94smRCNE/qp68KdDo+ET8Fcuv+XLsSF/nTROx9ORY+1/
+%B64PY 47+QBEN6O5U4s1IRhiKAPgzzkAzC2PWTm8N5tJJXsHPD1OlPrlAaqU5Bp6Dmx5w28MEFxP4ixDS0
+%B64PY c2YH95Pg/1ZtQwdR/YiQi364bdW3nQ48QIhK+7b5Nvhp3uFUGYY1OeNjVEXbfBPcpDdRmmZhtAmW
+%B64PY 0Xr4ptnVlT/tOX+Mq3tomvw53t7vWduy3EZcr8P7o92toiyM0X/JzYajz1N4o7veyLqm76FrPuZc
+%B64PY X0fZbfiQ/5KWzoLH+DmcISkEtQg30TK99WnbB3tshnmXKcu4WnhSjtUQmyGE5TU7Piwvo29ngasu
+%B64PY jFez4yINfx/4/wdxbVkgs3CxckeuPaazOUM6UCjBsLxlx+A5Qtc8qOZbzEm9E981UI5TFs5tJHou
+%B64PY j3HJFxp1UjaA10fKH6NQHuIixhnQe4njbLFVKr1ykq3S9HoZrbLsan1uYqe4wNne2BfZzxbOHuZX
+%B64PY CXlRsmQlb7g5eSwauU9E96wb9iN8VDe9Pgw3bIIXqigEa/E1xEtcFPbpKwp655/Ayb9QSwECFAMU
+%B64PY AAAACAAAAIFdYVVwDm0BAACeAgAADAAAAAAAAAAAAAAAgAEAAAAAY29uc3RhbnRzLnB5UEsBAhQD
+%B64PY FAAAAAgAAACBXdbyPiUDAgAAqQMAAA0AAAAAAAAAAAAAAIABlwEAAGV4cGVjdGVkLmpzb25QSwEC
+%B64PY FAMUAAAACAAAAIFdOHWO9lEEAADwCQAACAAAAAAAAAAAAAAAgAHFAwAAbG93ZXIucHlQSwECFAMU
+%B64PY AAAACAAAAIFdW1lDcD8IAADFEgAACQAAAAAAAAAAAAAAgAE8CAAAcmVwbGF5LnB5UEsBAhQDFAAA
+%B64PY AAgAAACBXRv6fv02AwAACgYAAA0AAAAAAAAAAAAAAIABohAAAHJ1bl9idW5kbGUucHlQSwUGAAAA
+%B64PY AAUABQAdAQAAAxQAAAAA

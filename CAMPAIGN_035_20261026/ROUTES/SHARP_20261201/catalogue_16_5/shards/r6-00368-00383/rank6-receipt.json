@@ -1,0 +1,20 @@
+{
+  "pin": "5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4",
+  "threshold": "16/5",
+  "rank": 6,
+  "first": 368,
+  "last": 383,
+  "post_minor": 263154,
+  "gradient_candidates": 0,
+  "unpriced_gradient_spaces": 0,
+  "surviving_physical_spaces": [],
+  "files": {
+    "gradient.data": "e154e9fbab96c8d16c12aca55fdac4bb418ead70729ebe0b9de8ba9aea66da01",
+    "exterior-mixtures.txt.gz": "f1b651238a58fe290baec6c5e32f3bdb1943dd2bd582f02569231f7a757c7837",
+    "exterior-check.data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exterior-pending.data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exterior-receipt.json": "d6f052a5ef9eebf8ed3213679e0b9fdcc7fddfb11baf6c3c445bb1cffdc92ca8",
+    "pending-covers.data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "sec": 11.52
+}

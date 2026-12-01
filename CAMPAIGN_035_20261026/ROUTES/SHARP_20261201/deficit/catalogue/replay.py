@@ -29,7 +29,7 @@ def check(folder, *, existing=False):
             assert S==864
             for m in range(8,13):
                 extra=8+max(0,8*(m+1)-60)
-                assert 1792*((S<<(m-k))+extra)>=6071*(1<<m)
+                assert (1792*((S<<(m-k))+extra)>=6071*(1<<m))==(m!=12)
     assert list(ranks.items())==list(enumerate((12,130,1522,5952,2541,269,18,1),1))
     low=(folder/'low.data').read_text().splitlines()
     log=(folder/('low.log' if existing else 'catalogue_graphs.log')).read_text()
@@ -39,12 +39,19 @@ def check(folder, *, existing=False):
     v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v);v.LEVEL=L
     v.verify_classes(low)
     high=(folder/'high.data').read_text().splitlines()
-    count,*desc=high[-1].split();assert desc==['post-minor','cut','spaces']
+    count,*desc=high[-1].split();assert desc==['post-minor','cut','spaces'] and int(count)==7216971
     candidates=high[:-1]
     args=[str(folder/'catalogue_covers')]
-    result=subprocess.run(args,input='\n'.join(candidates)+'\n',capture_output=True,text=True,check=True)
-    (folder/'covers.data').write_text(result.stdout)
-    outs=result.stdout.splitlines();assert len(outs)==len(candidates)
+    prefix=[]
+    if existing and (folder/'covers_first.data').exists():
+        frozen=(folder/'high_first.data').read_text().splitlines()
+        prefix=(folder/'covers_first.data').read_text().splitlines()
+        assert frozen==candidates[:len(frozen)] and len(prefix)==len(frozen)
+    rest=candidates[len(prefix):]
+    result=subprocess.run(args,input=''.join(x+'\n' for x in rest),capture_output=True,text=True,check=True)
+    outs=prefix+result.stdout.splitlines()
+    (folder/'covers.data').write_text(''.join(x+'\n' for x in outs))
+    assert len(outs)==len(candidates)
     covers=nodes=0
     for row,paid in zip(candidates,outs):
         label,q,alive,*basis=row.split()

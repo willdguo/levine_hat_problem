@@ -23,8 +23,16 @@ def files():
             parts = file.relative_to(SOURCE / tree).parts
             if any(p.startswith(".") or p=="__pycache__" for p in parts):
                 continue
+            if file.name.endswith(("-partial.json", ".partial.json")):
+                continue
+            sharp_receipt = tree.name == "SHARP_20261201" and (
+                (parts[0] == "catalogue_16_5" and file.suffix in {".data", ".inc", ".log"})
+                or (parts[0].startswith("RELEASE_") and file.name.startswith("replay-")
+                    and file.suffix == ".log")
+                or (parts[:2] == ("RELEASE_SHARP_BUILD", "checks") and file.suffix == ".log")
+            )
             if not file.is_symlink() and file.is_file() and (
-                file.suffix in FORMATS or file.name.startswith("SHA256SUMS")
+                file.suffix in FORMATS or file.name.startswith("SHA256SUMS") or sharp_receipt
             ):
                 yield file
 

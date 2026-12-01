@@ -1,0 +1,90 @@
+{
+  "source": "5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4",
+  "cutoff": "361/112",
+  "upper": "1257/3584",
+  "lower": "7/20",
+  "gap": "13/17920",
+  "clean_status": "passed",
+  "clean_receipt": "replay-fresh.log",
+  "tex_sha256": "7ff8df00052e0ddaf98f5e802ece2e44c7d77db2be689d1f56ef919d0985ad3d",
+  "pdf_sha256": "c69c8ff8829011c36610b68eb3d34a0d78c257f6c761cc61f75a5f8bb4e8447a",
+  "payload_sha256": "5b42cf9b9424d0d63a7910346de9c829d968cfeeb04afae8aa0df57334d5d8d9",
+  "supplement": {
+    "cycle_joint.zip": "44790131fbafaeaf5cfbd00b3f9c9c0fdc291991abe7fea90db39e0316dfe7e8",
+    "extra-prices.json": "7451b0391f2c8a677024282a0d9c5335f4503de77aefbbb958a3d00eaaed34e6",
+    "high.py": "9135981b85a5513d710167e796e8d5c5358f5b43acc6db50a9d6b2e105c4ef5d",
+    "high_expected.json": "32eaccbd525f8dcb85f16796b40f7229823b8bfe05e664d712320d0a20b983fa",
+    "low.py": "d765398e4b73f568dcb13eb49aed65f6a38f15eef734d19cf8e7801b0eba09a8",
+    "low_expected.json": "a95f9a6c85fd908808833c652e225c5a2602e5356339624cd5b811b98b5ac6e3",
+    "orbit.py": "3a8da513fe18a327a7e05ccff364ed459ef802454549ddc8afdc6f018ac6aa06",
+    "paired.py": "1a19f9c4dd75f74c93a19ee6689cf88461c1db032c51c917cf9159e0b719e1cf",
+    "physical_book_check.py": "9f3b71dda099def600fb8a173420b6c6b1d8b1de48ff66d992003f95ff68b1a7",
+    "quotients.data": "fda941edcd3bb4f389fc1c60545363ad6dc11892cf66b7a776f4bc63b7461f4f",
+    "release_361_overlaps.jsonl": "0ddcc7294adf10a2a80d16f7ce003e523bdb636173d9e295abb0470a452acce3",
+    "release_361_standard.jsonl": "647bd78422f3a2b075855d68fe5ce2fa64d0b39334a27cf87c3b5084d0d1c291",
+    "run_bundle.py": "8b4d66dbdac0c531f7d1550db2ba2d6b435f04ae643c03fcc346da63296f2793",
+    "verify_cycle_361.py": "e0cf883426c3ca270f1905713e6f81f3e83d8e2b549e8ce54c7b28545286647c"
+  },
+  "native": {
+    "high_expected.json": {
+      "cutoff": "361/112",
+      "hashes": {
+        "high.data": "65e1c3e1d33988e9fb4da0d7e5115b7fcd82d0705f2bbb710e8793411ebf4d63",
+        "physical.data": "ac18115e14cf14324338e687aef8466b63fb5233059a51e2191ec7f77040325d",
+        "quotients.data": "fda941edcd3bb4f389fc1c60545363ad6dc11892cf66b7a776f4bc63b7461f4f"
+      },
+      "high_oriented_spaces": 374,
+      "high_postminor_spaces": 13780212,
+      "physical_graphs": 322236,
+      "physical_nodes": 6800804,
+      "pin": "5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4",
+      "quotient_orbits": {
+        "1": 12,
+        "2": 130,
+        "3": 1522,
+        "4": 5952,
+        "5": 2541,
+        "6": 320,
+        "7": 23,
+        "8": 1
+      },
+      "quotient_rank_scope": [
+        6,
+        7,
+        8
+      ],
+      "surviving_physical_orientations": 0
+    },
+    "low_expected.json": {
+      "boundary_book_upper": "361/112",
+      "cutoff": "361/112",
+      "extra_prices": 9,
+      "extra_prices_sha": "7451b0391f2c8a677024282a0d9c5335f4503de77aefbbb958a3d00eaaed34e6",
+      "graph_candidates": 17834950,
+      "low_sha": "80e50339f0af94489b7e776fff74e275ca950a8ed3be2782d040ff1d2fcd7ac9",
+      "old_classes": 14,
+      "old_projected_integer_prices": 132,
+      "pin": "5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4",
+      "quotient_ranks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "quotient_sha": "fda941edcd3bb4f389fc1c60545363ad6dc11892cf66b7a776f4bc63b7461f4f",
+      "raw": 782,
+      "raw_classes": 75,
+      "secondary_triangle_classes": 48,
+      "source_sha": "c0c30df378ba73adc8112cf94b49a2b1765c2b02f053190d50b108dd7d0fe913",
+      "surviving_classes": 62,
+      "surviving_raw_records": 763,
+      "tested": 4786,
+      "triangle_supports": 59
+    }
+  },
+  "receipt_hashes": {
+    "replay-fresh.log": "46bc814714a01c48f9716944b10c09eef2b1e5921ce9926c34e9a392bdb2f318",
+    "replay-output.log": "14658dab0070d5a97c69d23441031791d93d2825532aeac042967bdd1e26f31b"
+  }
+}

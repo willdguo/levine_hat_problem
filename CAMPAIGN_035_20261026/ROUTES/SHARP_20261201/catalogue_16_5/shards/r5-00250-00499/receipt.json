@@ -1,0 +1,14 @@
+{
+  "pin": "5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4",
+  "target": "16/5",
+  "quotient_sha256": "3bb98c2d7e2312d650c7d8a0a4197b937b9cc59949b0e0477b95425564f960ce",
+  "rank": 5,
+  "first": 250,
+  "last": 499,
+  "extended_space_screen": false,
+  "physical_raw": 40,
+  "tested_orientations": 107,
+  "graph_candidates": 5503637,
+  "sha256": "a81fec753e17e147030af938b03d3ce2390c57cedff2419b64e51ee8030c1c98",
+  "seconds": 75.872
+}

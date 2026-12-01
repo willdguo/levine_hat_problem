@@ -1,0 +1,16 @@
+Verified two native transcripts, all prices and all triangle structures
+0 1 Counter({'excluded': 35, 'aligned': 5})
+0 9 Counter({'excluded': 35, 'aligned': 5})
+0 10 Counter({'excluded': 35, 'aligned': 5})
+0 12 Counter({'excluded': 35, 'aligned': 5})
+0 14 Counter({'excluded': 35, 'aligned': 5})
+1 1 Counter({'excluded': 30, 'aligned': 10})
+1 9 Counter({'excluded': 30, 'aligned': 10})
+1 10 Counter({'excluded': 30, 'aligned': 10})
+1 12 Counter({'excluded': 30, 'aligned': 10})
+1 14 Counter({'excluded': 30, 'aligned': 10})
+Exact cycle orbit bound: (2, 4) 719/1792
+Exact cycle orbit bound: (4, 4) 1425/3584
+Regenerating release_361_standard.jsonl
+Regenerating release_361_overlaps.jsonl
+Full replay passed. Probability upper 1257/3584 gap 13/17920

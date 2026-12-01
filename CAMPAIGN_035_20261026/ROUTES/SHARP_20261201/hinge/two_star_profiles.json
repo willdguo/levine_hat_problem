@@ -1,0 +1,170 @@
+[
+  {
+    "rank": "through-four",
+    "value": "727/224",
+    "record": "0 1582 256 26214 6585 65 10 20 8320 16640 2560 5120",
+    "normal": 3,
+    "hub_position": 6,
+    "kind": "book"
+  },
+  {
+    "rank": "through-four",
+    "value": "727/224",
+    "record": "0 1582 256 26214 6585 65 10 20 8320 16640 2560 5120",
+    "normal": 4,
+    "hub_position": 6,
+    "kind": "book"
+  },
+  {
+    "rank": "through-four",
+    "value": "727/224",
+    "record": "0 1582 256 26214 6585 65 10 20 8320 16640 2560 5120",
+    "normal": 5,
+    "hub_position": 6,
+    "kind": "book"
+  },
+  {
+    "rank": "through-four",
+    "value": "727/224",
+    "record": "0 1582 256 26214 6585 65 10 20 8320 16640 2560 5120",
+    "normal": 10,
+    "hub_position": 6,
+    "kind": "book"
+  },
+  {
+    "rank": "through-four",
+    "value": "727/224",
+    "record": "0 1582 256 26214 6585 65 10 20 8320 16640 2560 5120",
+    "normal": 11,
+    "hub_position": 6,
+    "kind": "book"
+  },
+  {
+    "rank": "through-four",
+    "value": "727/224",
+    "record": "0 1582 256 26214 6585 65 10 20 8320 16640 2560 5120",
+    "normal": 12,
+    "hub_position": 6,
+    "kind": "book"
+  },
+  {
+    "rank": "through-four",
+    "value": "727/224",
+    "record": "0 1582 256 26214 6585 65 10 20 8320 16640 2560 5120",
+    "normal": 13,
+    "hub_position": 6,
+    "kind": "book"
+  },
+  {
+    "rank": "rank-five",
+    "value": "411/128",
+    "record": "0 1577 256 26214 6585 81 10 4 8320 16640 2560 5120",
+    "normal": 3,
+    "hub_position": 6,
+    "kind": "fold"
+  },
+  {
+    "rank": "rank-five",
+    "value": "411/128",
+    "record": "0 1577 256 26214 6585 81 10 4 8320 16640 2560 5120",
+    "normal": 4,
+    "hub_position": 6,
+    "kind": "fold"
+  },
+  {
+    "rank": "rank-five",
+    "value": "411/128",
+    "record": "0 1577 256 26214 6585 81 10 4 8320 16640 2560 5120",
+    "normal": 11,
+    "hub_position": 6,
+    "kind": "fold"
+  },
+  {
+    "rank": "rank-five",
+    "value": "411/128",
+    "record": "0 1577 256 26214 6585 81 10 4 8320 16640 2560 5120",
+    "normal": 12,
+    "hub_position": 6,
+    "kind": "fold"
+  },
+  {
+    "rank": "rank-five",
+    "value": "411/128",
+    "record": "0 1577 256 26214 6585 69 10 16 8320 16640 2560 5120",
+    "normal": 5,
+    "hub_position": 6,
+    "kind": "fold"
+  },
+  {
+    "rank": "rank-five",
+    "value": "411/128",
+    "record": "0 1577 256 26214 6585 69 10 16 8320 16640 2560 5120",
+    "normal": 10,
+    "hub_position": 6,
+    "kind": "fold"
+  },
+  {
+    "rank": "rank-five",
+    "value": "411/128",
+    "record": "0 1577 256 26214 6585 69 10 16 8320 16640 2560 5120",
+    "normal": 13,
+    "hub_position": 6,
+    "kind": "fold"
+  },
+  {
+    "rank": "rank-five",
+    "value": "825/256",
+    "record": "0 3164 512 26214 6585 65 10 4 16 8320 16640 2560 5120",
+    "normal": 3,
+    "hub_position": 6,
+    "kind": "split"
+  },
+  {
+    "rank": "rank-five",
+    "value": "825/256",
+    "record": "0 3164 512 26214 6585 65 10 4 16 8320 16640 2560 5120",
+    "normal": 4,
+    "hub_position": 6,
+    "kind": "split"
+  },
+  {
+    "rank": "rank-five",
+    "value": "825/256",
+    "record": "0 3164 512 26214 6585 65 10 4 16 8320 16640 2560 5120",
+    "normal": 5,
+    "hub_position": 6,
+    "kind": "split"
+  },
+  {
+    "rank": "rank-five",
+    "value": "825/256",
+    "record": "0 3164 512 26214 6585 65 10 4 16 8320 16640 2560 5120",
+    "normal": 10,
+    "hub_position": 6,
+    "kind": "split"
+  },
+  {
+    "rank": "rank-five",
+    "value": "825/256",
+    "record": "0 3164 512 26214 6585 65 10 4 16 8320 16640 2560 5120",
+    "normal": 11,
+    "hub_position": 6,
+    "kind": "split"
+  },
+  {
+    "rank": "rank-five",
+    "value": "825/256",
+    "record": "0 3164 512 26214 6585 65 10 4 16 8320 16640 2560 5120",
+    "normal": 12,
+    "hub_position": 6,
+    "kind": "split"
+  },
+  {
+    "rank": "rank-five",
+    "value": "825/256",
+    "record": "0 3164 512 26214 6585 65 10 4 16 8320 16640 2560 5120",
+    "normal": 13,
+    "hub_position": 6,
+    "kind": "split"
+  }
+]

@@ -1,0 +1,71 @@
+{
+  "correlation": "2/5",
+  "cycle_joint": [
+    400,
+    224
+  ],
+  "excluded": 9,
+  "families": {
+    "K5": 3,
+    "book": 6,
+    "seven": 1,
+    "triangle": 102
+  },
+  "mode": "stored",
+  "native_inputs_regenerated": false,
+  "pin": "5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4",
+  "post_exclusion": 112,
+  "raw_certificate": {
+    "classified_minimax_classes": 477,
+    "high_price_replay": "9ae31c02feda9a213de5eae995c5ceed9bb82352290d7eac0fef7c8e57feac96",
+    "physical_canonical_counts": {
+      "rank-five": [
+        219,
+        109,
+        6
+      ],
+      "rank-six": [
+        1288,
+        34,
+        4
+      ],
+      "through-four": [
+        1466,
+        334,
+        111
+      ]
+    },
+    "pin": "5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4",
+    "rank_orbits": [
+      12,
+      130,
+      1522,
+      5952,
+      4349,
+      648,
+      37,
+      1
+    ],
+    "strict_histogram": {
+      "103/32": 1,
+      "13/4": 13,
+      "155/48": 48,
+      "205/64": 2,
+      "2869/896": 2,
+      "361/112": 1,
+      "411/128": 3,
+      "4933/1536": 1,
+      "617/192": 1,
+      "6557/2048": 1,
+      "727/224": 1,
+      "77/24": 46,
+      "825/256": 1
+    },
+    "strict_threshold": "16/5",
+    "surviving_classes": 121
+  },
+  "raw_classes": 121,
+  "sharp_L": "16/5",
+  "supplement_index_sha256": "5d64f98432896f943ed507e8b28fde2d4867b95bdbebe8562d89654ea9190eeb",
+  "win": "7/20"
+}

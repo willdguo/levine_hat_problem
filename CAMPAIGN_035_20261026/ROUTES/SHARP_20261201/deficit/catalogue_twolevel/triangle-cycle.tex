@@ -1,0 +1,46 @@
+\paragraph{Cycle and triangle estimates at the two lower cutoffs.}
+Let $L=1447/448$, let $l$ be either $108511/33600$ or $155/48$,
+and put $x=13/4-l$. In either case the November triangle argument
+gives $\mathbb EB\le l+x/128<L$ for an exclusively triangular
+family above $l$. Its numerical assumptions remain valid, since
+$x\le1/48$, $e=3x/4$, $\kappa=13x/32$, and
+\[
+  2e<1/8,\qquad e+23\kappa<1/4,\qquad
+  7\kappa<1/16,\qquad 3+13/64<l .
+\]
+In particular each bin without a heavy atom still has sufficient mass
+for the eight disjoint sign tests; the last inequality covers the
+conditional compression when the mixed error is at most $1/16$.
+
+For an exclusively cyclic family put $E=5x/4$, $d_0=1/8-13/512$
+and $z=d_0-2x$. The common five-cell prescription in the November proof
+continues to hold because $2E\le5/96<1/16<3/32$. A bin without a
+heavy label has total mass at least $3/16-E>11(2x/3)\ge11s$.
+The mismatch bound for either possible sign thus gives
+$\mathbb E(B-l)_+\le2x/2^{11}$. Assume every bin has a heavy label.
+All subsequent identifications and averaging on $H,H_=,H_{\ne}$ are
+those of the published cycle argument. In the branch $\zeta\le z$
+that argument gives $\mathbb E B\le l$. Otherwise, if the five
+restrictions are distinct, $E+5(5x/18)<z$ gives $R>6s$ and
+$\mathbb E(B-l)_+\le x/64$.
+
+In the merged case write $K=2x/3$, $c=R/s$. We have $c>3$
+because $\zeta\le E+2K$ if $c\le3$, and $E+2K<z$.
+Indeed for any $u\ge2$, $R\le us$ implies
+$\zeta\le E+(u-1)K$. The published comparisons on the equally
+likely parts of $H$ give
+\[
+ \mathbb E[B\mid H_=]\le l-(d_0-x-\zeta)_+,
+ \qquad \mathbb E[B\mid H_{\ne}]\le l+xF(c)
+\]
+where $F(n+u)=2^{-n}(1-u/2)$ for integers $n\ge0$ and $0\le u<1$.
+If $3<c<4$, then $d_0-x-(E+3K)>x/8=xF(3)$, and averaging gives
+$\mathbb E[B\mid H]\le l$.
+
+For $l=108511/33600$ and $4\le c<19/4$ one has
+$d_0-x-(E+15K/4)>x/16=xF(4)$, with the same conclusion.
+At $c\ge19/4$ the conditional mean on $H$ is at most
+$l+xF(19/4)/2=l+5x/256<L$. For $l=155/48$ and $4\le c<9/2$, the equal half has
+compensation $d_0-x-(E+7K/2)>x/16$. For $c\ge9/2$, the other half
+has gain at most $xF(9/2)=3x/64$. Hence $\mathbb E[B\mid H]\le l+3x/128<L-(L-l)/4$. Since $B\le l$
+off $H$, these give $\mathbb E B\le L$ throughout both cycle branches.

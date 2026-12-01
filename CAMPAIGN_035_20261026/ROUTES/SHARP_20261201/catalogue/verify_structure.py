@@ -36,3 +36,18 @@ for record in bank()[:48]:
 edges,n=physical(bank()[50]["record"])
 assert n==5 and sorted(Counter(tuple(sorted(e)) for e in edges).values())==[1]*5+[2]*5
 print("48 triangle supports, mixed gaps and ideal scores verified; one K5.")
+
+# The only rank-nine quotient that survives the radius-three screen.
+D = [sum((s<0)<<j for j,s in enumerate(ch)) for ch in CHARS]
+def mask(labels):
+    return sum(1<<(v-1) for v in labels)
+pivot = mask((1,2,4,8))
+line1, line2 = mask((1,2,3)), mask((1,4,5))
+hist = Counter()
+for x in range(1<<15):
+    if x&pivot or (x&line1).bit_count()%2 or (x&line2).bit_count()%2:
+        continue
+    hist[min((x^d).bit_count() for d in D)] += 1
+assert [hist[w] for w in range(7)]==[1,10,47,144,203,102,5] and sum(hist.values())==512
+assert sum(w*n for w,n in hist.items())==1888
+print("Unique rank-nine candidate has quotient leader mean 59/16.")

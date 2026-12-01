@@ -1,0 +1,12 @@
+{
+  "pin": "5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4",
+  "entry": "python3 -B verify.py",
+  "count": 9,
+  "threshold": "16/5",
+  "files": {
+    "certificates.json": "2ab6444d8c9bdfceb7bd111aa26c70f00fc7d29e50abc1b45e01a81dc913b5fd",
+    "certificates.verified.json": "1fb7b98c38bc7dcaaf97282e38c099c4f2cb6aa5c71db456e0c9e6834bf59e33",
+    "section.tex": "b892abf2078ef11b4aa7adc45fc66eaf1847b1168b7ff9768fc1f1bb848cc9c6",
+    "verify.py": "93a58f127f680b30c0db2abcf6b5a99d5cbcc71d109795fb7d59c0afaa9315c1"
+  }
+}

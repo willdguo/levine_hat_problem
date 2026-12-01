@@ -1,0 +1,146 @@
+{"orbit": 0, "left": "ordinary", "right": "ordinary", "multiplicity": 1, "result": "pass", "ceiling": "16/5", "nodes": 17601, "leaves": 0}
+{"orbit": 1, "left": "ordinary", "right": "split", "multiplicity": 4, "result": "pass", "ceiling": "16/5", "nodes": 14011, "leaves": 11}
+{"orbit": 2, "left": "ordinary", "right": "split", "multiplicity": 3, "result": "pass", "ceiling": "16/5", "nodes": 11843, "leaves": 12}
+{"orbit": 3, "left": "ordinary", "right": "firstFold", "multiplicity": 12, "result": "pass", "ceiling": "16/5", "nodes": 2609, "leaves": 1}
+{"orbit": 4, "left": "ordinary", "right": "firstFold", "multiplicity": 12, "result": "pass", "ceiling": "16/5", "nodes": 3132, "leaves": 1}
+{"orbit": 5, "left": "ordinary", "right": "secondFold", "multiplicity": 12, "result": "pass", "ceiling": "16/5", "nodes": 2877, "leaves": 1}
+{"orbit": 6, "left": "ordinary", "right": "secondFold", "multiplicity": 6, "result": "pass", "ceiling": "16/5", "nodes": 3146, "leaves": 1}
+{"orbit": 7, "left": "identified", "right": "identified", "multiplicity": 1, "result": "pass", "ceiling": "16/5", "nodes": 1458, "leaves": 0}
+{"orbit": 8, "left": "identified", "right": "firstFold", "multiplicity": 1, "result": "pass", "ceiling": "131071/40960", "nodes": 691, "leaves": 1}
+{"orbit": 9, "left": "identified", "right": "secondFold", "multiplicity": 1, "result": "pass", "ceiling": "131071/40960", "nodes": 681, "leaves": 1}
+{"orbit": 10, "left": "identified", "right": "doubleFold", "multiplicity": 1, "result": "pass", "ceiling": "196601/61440", "nodes": 326, "leaves": 0}
+{"orbit": 11, "left": "identified", "right": "doubleFold", "multiplicity": 1, "result": "pass", "ceiling": "16/5", "nodes": 210, "leaves": 0}
+{"orbit": 12, "left": "identified", "right": "identified", "multiplicity": 1, "result": "pass", "ceiling": "8191/2560", "nodes": 548, "leaves": 0}
+{"orbit": 13, "left": "identified", "right": "secondFold", "multiplicity": 2, "result": "pass", "ceiling": "16/5", "nodes": 288, "leaves": 0}
+{"orbit": 14, "left": "identified", "right": "doubleFold", "multiplicity": 2, "result": "pass", "ceiling": "16/5", "nodes": 132, "leaves": 0}
+{"orbit": 15, "left": "identified", "right": "identified", "multiplicity": 1, "result": "pass", "ceiling": "16/5", "nodes": 564, "leaves": 0}
+{"orbit": 16, "left": "identified", "right": "firstFold", "multiplicity": 2, "result": "pass", "ceiling": "16/5", "nodes": 422, "leaves": 0}
+{"orbit": 17, "left": "identified", "right": "doubleFold", "multiplicity": 2, "result": "pass", "ceiling": "196607/61440", "nodes": 117, "leaves": 0}
+{"orbit": 18, "left": "split", "right": "split", "multiplicity": 1, "result": "pass", "ceiling": "262143/81920", "nodes": 2047, "leaves": 0}
+{"orbit": 19, "left": "split", "right": "split", "multiplicity": 1, "result": "pass", "ceiling": "52425/16384", "nodes": 566, "leaves": 0}
+{"orbit": 20, "left": "split", "right": "split", "multiplicity": 3, "result": "pass", "ceiling": "32767/10240", "nodes": 129, "leaves": 0}
+{"orbit": 21, "left": "split", "right": "split", "multiplicity": 3, "result": "pass", "ceiling": "262143/81920", "nodes": 490, "leaves": 0}
+{"orbit": 22, "left": "split", "right": "split", "multiplicity": 3, "result": "pass", "ceiling": "131029/40960", "nodes": 23, "leaves": 0}
+{"orbit": 23, "left": "split", "right": "split", "multiplicity": 3, "result": "pass", "ceiling": "262143/81920", "nodes": 459, "leaves": 0}
+{"orbit": 24, "left": "split", "right": "firstFold", "multiplicity": 6, "result": "pass", "ceiling": "65529/20480", "nodes": 27, "leaves": 0}
+{"orbit": 25, "left": "split", "right": "firstFold", "multiplicity": 6, "result": "pass", "ceiling": "131059/40960", "nodes": 46, "leaves": 0}
+{"orbit": 26, "left": "split", "right": "firstFold", "multiplicity": 3, "result": "pass", "ceiling": "261457/81920", "nodes": 4, "leaves": 0}
+{"orbit": 27, "left": "split", "right": "firstFold", "multiplicity": 3, "result": "pass", "ceiling": "262121/81920", "nodes": 53, "leaves": 0}
+{"orbit": 28, "left": "split", "right": "firstFold", "multiplicity": 3, "result": "pass", "ceiling": "13107/4096", "nodes": 112, "leaves": 0}
+{"orbit": 29, "left": "split", "right": "firstFold", "multiplicity": 3, "result": "pass", "ceiling": "131067/40960", "nodes": 137, "leaves": 0}
+{"orbit": 30, "left": "split", "right": "secondFold", "multiplicity": 6, "result": "pass", "ceiling": "65533/20480", "nodes": 52, "leaves": 0}
+{"orbit": 31, "left": "split", "right": "secondFold", "multiplicity": 6, "result": "pass", "ceiling": "65529/20480", "nodes": 47, "leaves": 0}
+{"orbit": 32, "left": "split", "right": "secondFold", "multiplicity": 3, "result": "pass", "ceiling": "26155/8192", "nodes": 4, "leaves": 0}
+{"orbit": 33, "left": "split", "right": "secondFold", "multiplicity": 3, "result": "pass", "ceiling": "6553/2048", "nodes": 48, "leaves": 0}
+{"orbit": 34, "left": "split", "right": "split", "multiplicity": 4, "result": "pass", "ceiling": "32767/10240", "nodes": 129, "leaves": 0}
+{"orbit": 35, "left": "split", "right": "split", "multiplicity": 4, "result": "pass", "ceiling": "262143/81920", "nodes": 490, "leaves": 0}
+{"orbit": 36, "left": "split", "right": "split", "multiplicity": 1, "result": "pass", "ceiling": "13107/4096", "nodes": 708, "leaves": 0}
+{"orbit": 37, "left": "split", "right": "split", "multiplicity": 1, "result": "pass", "ceiling": "262137/81920", "nodes": 189, "leaves": 0}
+{"orbit": 38, "left": "split", "right": "split", "multiplicity": 2, "result": "pass", "ceiling": "8189/2560", "nodes": 20, "leaves": 0}
+{"orbit": 39, "left": "split", "right": "split", "multiplicity": 2, "result": "pass", "ceiling": "262143/81920", "nodes": 519, "leaves": 0}
+{"orbit": 40, "left": "split", "right": "firstFold", "multiplicity": 8, "result": "pass", "ceiling": "131063/40960", "nodes": 30, "leaves": 0}
+{"orbit": 41, "left": "split", "right": "firstFold", "multiplicity": 8, "result": "pass", "ceiling": "65533/20480", "nodes": 46, "leaves": 0}
+{"orbit": 42, "left": "split", "right": "firstFold", "multiplicity": 4, "result": "incompatible", "cost": "273/4096"}
+{"orbit": 43, "left": "split", "right": "firstFold", "multiplicity": 4, "result": "pass", "ceiling": "13105/4096", "nodes": 48, "leaves": 0}
+{"orbit": 44, "left": "split", "right": "secondFold", "multiplicity": 8, "result": "pass", "ceiling": "65529/20480", "nodes": 52, "leaves": 0}
+{"orbit": 45, "left": "split", "right": "secondFold", "multiplicity": 2, "result": "incompatible", "cost": "273/4096"}
+{"orbit": 46, "left": "split", "right": "secondFold", "multiplicity": 4, "result": "pass", "ceiling": "13107/4096", "nodes": 58, "leaves": 0}
+{"orbit": 47, "left": "split", "right": "secondFold", "multiplicity": 2, "result": "pass", "ceiling": "262133/81920", "nodes": 57, "leaves": 0}
+{"orbit": 48, "left": "split", "right": "secondFold", "multiplicity": 2, "result": "pass", "ceiling": "131071/40960", "nodes": 250, "leaves": 0}
+{"orbit": 49, "left": "firstFold", "right": "firstFold", "multiplicity": 1, "result": "pass", "ceiling": "131063/40960", "nodes": 52, "leaves": 0}
+{"orbit": 50, "left": "firstFold", "right": "firstFold", "multiplicity": 1, "result": "incompatible", "cost": "21/512"}
+{"orbit": 51, "left": "firstFold", "right": "secondFold", "multiplicity": 1, "result": "incompatible", "cost": "119/2048"}
+{"orbit": 52, "left": "firstFold", "right": "secondFold", "multiplicity": 1, "result": "pass", "ceiling": "130933/40960", "nodes": 3, "leaves": 0}
+{"orbit": 53, "left": "firstFold", "right": "doubleFold", "multiplicity": 1, "result": "incompatible", "cost": "77/1536"}
+{"orbit": 54, "left": "firstFold", "right": "doubleFold", "multiplicity": 1, "result": "incompatible", "cost": "175/2048"}
+{"orbit": 55, "left": "firstFold", "right": "firstFold", "multiplicity": 1, "result": "pass", "ceiling": "32767/10240", "nodes": 103, "leaves": 0}
+{"orbit": 56, "left": "firstFold", "right": "firstFold", "multiplicity": 1, "result": "pass", "ceiling": "32767/10240", "nodes": 37, "leaves": 0}
+{"orbit": 57, "left": "firstFold", "right": "firstFold", "multiplicity": 2, "result": "incompatible", "cost": "63/1024"}
+{"orbit": 58, "left": "firstFold", "right": "firstFold", "multiplicity": 2, "result": "pass", "ceiling": "8187/2560", "nodes": 4, "leaves": 0}
+{"orbit": 59, "left": "firstFold", "right": "firstFold", "multiplicity": 2, "result": "pass", "ceiling": "65299/20480", "nodes": 4, "leaves": 0}
+{"orbit": 60, "left": "firstFold", "right": "firstFold", "multiplicity": 2, "result": "pass", "ceiling": "13103/4096", "nodes": 4, "leaves": 0}
+{"orbit": 61, "left": "firstFold", "right": "firstFold", "multiplicity": 2, "result": "incompatible", "cost": "91/2048"}
+{"orbit": 62, "left": "firstFold", "right": "firstFold", "multiplicity": 2, "result": "pass", "ceiling": "32763/10240", "nodes": 3, "leaves": 0}
+{"orbit": 63, "left": "firstFold", "right": "firstFold", "multiplicity": 2, "result": "incompatible", "cost": "21/512"}
+{"orbit": 64, "left": "firstFold", "right": "firstFold", "multiplicity": 2, "result": "incompatible", "cost": "21/512"}
+{"orbit": 65, "left": "firstFold", "right": "firstFold", "multiplicity": 1, "result": "pass", "ceiling": "32751/10240", "nodes": 3, "leaves": 0}
+{"orbit": 66, "left": "firstFold", "right": "firstFold", "multiplicity": 1, "result": "pass", "ceiling": "65467/20480", "nodes": 4, "leaves": 0}
+{"orbit": 67, "left": "firstFold", "right": "firstFold", "multiplicity": 2, "result": "pass", "ceiling": "131019/40960", "nodes": 11, "leaves": 0}
+{"orbit": 68, "left": "firstFold", "right": "firstFold", "multiplicity": 2, "result": "pass", "ceiling": "65299/20480", "nodes": 4, "leaves": 0}
+{"orbit": 69, "left": "firstFold", "right": "secondFold", "multiplicity": 1, "result": "incompatible", "cost": "189/2048"}
+{"orbit": 70, "left": "firstFold", "right": "secondFold", "multiplicity": 2, "result": "incompatible", "cost": "49/1024"}
+{"orbit": 71, "left": "firstFold", "right": "secondFold", "multiplicity": 2, "result": "pass", "ceiling": "32383/10240", "nodes": 1, "leaves": 0}
+{"orbit": 72, "left": "firstFold", "right": "secondFold", "multiplicity": 2, "result": "pass", "ceiling": "13103/4096", "nodes": 4, "leaves": 0}
+{"orbit": 73, "left": "firstFold", "right": "secondFold", "multiplicity": 2, "result": "pass", "ceiling": "8187/2560", "nodes": 2, "leaves": 0}
+{"orbit": 74, "left": "firstFold", "right": "secondFold", "multiplicity": 2, "result": "incompatible", "cost": "91/2048"}
+{"orbit": 75, "left": "firstFold", "right": "secondFold", "multiplicity": 2, "result": "pass", "ceiling": "13103/4096", "nodes": 4, "leaves": 0}
+{"orbit": 76, "left": "firstFold", "right": "secondFold", "multiplicity": 1, "result": "incompatible", "cost": "7/128"}
+{"orbit": 77, "left": "firstFold", "right": "secondFold", "multiplicity": 2, "result": "incompatible", "cost": "133/2048"}
+{"orbit": 78, "left": "firstFold", "right": "secondFold", "multiplicity": 2, "result": "incompatible", "cost": "133/2048"}
+{"orbit": 79, "left": "firstFold", "right": "firstFold", "multiplicity": 1, "result": "pass", "ceiling": "32767/10240", "nodes": 37, "leaves": 0}
+{"orbit": 80, "left": "firstFold", "right": "firstFold", "multiplicity": 1, "result": "pass", "ceiling": "32767/10240", "nodes": 193, "leaves": 0}
+{"orbit": 81, "left": "firstFold", "right": "firstFold", "multiplicity": 2, "result": "pass", "ceiling": "13103/4096", "nodes": 4, "leaves": 0}
+{"orbit": 82, "left": "firstFold", "right": "firstFold", "multiplicity": 2, "result": "incompatible", "cost": "63/1024"}
+{"orbit": 83, "left": "firstFold", "right": "firstFold", "multiplicity": 2, "result": "pass", "ceiling": "131019/40960", "nodes": 11, "leaves": 0}
+{"orbit": 84, "left": "firstFold", "right": "firstFold", "multiplicity": 2, "result": "pass", "ceiling": "65523/20480", "nodes": 21, "leaves": 0}
+{"orbit": 85, "left": "firstFold", "right": "firstFold", "multiplicity": 2, "result": "incompatible", "cost": "91/2048"}
+{"orbit": 86, "left": "firstFold", "right": "firstFold", "multiplicity": 2, "result": "pass", "ceiling": "8187/2560", "nodes": 4, "leaves": 0}
+{"orbit": 87, "left": "firstFold", "right": "firstFold", "multiplicity": 2, "result": "incompatible", "cost": "21/512"}
+{"orbit": 88, "left": "firstFold", "right": "firstFold", "multiplicity": 2, "result": "incompatible", "cost": "21/512"}
+{"orbit": 89, "left": "firstFold", "right": "firstFold", "multiplicity": 1, "result": "incompatible", "cost": "175/2048"}
+{"orbit": 90, "left": "firstFold", "right": "firstFold", "multiplicity": 1, "result": "pass", "ceiling": "32751/10240", "nodes": 3, "leaves": 0}
+{"orbit": 91, "left": "firstFold", "right": "firstFold", "multiplicity": 2, "result": "incompatible", "cost": "91/2048"}
+{"orbit": 92, "left": "firstFold", "right": "firstFold", "multiplicity": 2, "result": "incompatible", "cost": "91/2048"}
+{"orbit": 93, "left": "firstFold", "right": "secondFold", "multiplicity": 1, "result": "pass", "ceiling": "4093/1280", "nodes": 11, "leaves": 0}
+{"orbit": 94, "left": "firstFold", "right": "secondFold", "multiplicity": 2, "result": "pass", "ceiling": "32623/10240", "nodes": 1, "leaves": 0}
+{"orbit": 95, "left": "firstFold", "right": "secondFold", "multiplicity": 2, "result": "incompatible", "cost": "49/1024"}
+{"orbit": 96, "left": "firstFold", "right": "secondFold", "multiplicity": 2, "result": "pass", "ceiling": "16383/5120", "nodes": 19, "leaves": 0}
+{"orbit": 97, "left": "firstFold", "right": "secondFold", "multiplicity": 2, "result": "pass", "ceiling": "8187/2560", "nodes": 4, "leaves": 0}
+{"orbit": 98, "left": "firstFold", "right": "secondFold", "multiplicity": 2, "result": "incompatible", "cost": "91/2048"}
+{"orbit": 99, "left": "firstFold", "right": "secondFold", "multiplicity": 2, "result": "pass", "ceiling": "131063/40960", "nodes": 47, "leaves": 0}
+{"orbit": 100, "left": "firstFold", "right": "secondFold", "multiplicity": 1, "result": "pass", "ceiling": "65471/20480", "nodes": 5, "leaves": 0}
+{"orbit": 101, "left": "firstFold", "right": "secondFold", "multiplicity": 2, "result": "pass", "ceiling": "13103/4096", "nodes": 5, "leaves": 0}
+{"orbit": 102, "left": "firstFold", "right": "secondFold", "multiplicity": 2, "result": "pass", "ceiling": "16383/5120", "nodes": 24, "leaves": 0}
+{"orbit": 103, "left": "firstFold", "right": "firstFold", "multiplicity": 1, "result": "pass", "ceiling": "13107/4096", "nodes": 64, "leaves": 0}
+{"orbit": 104, "left": "firstFold", "right": "firstFold", "multiplicity": 1, "result": "incompatible", "cost": "21/512"}
+{"orbit": 105, "left": "firstFold", "right": "firstFold", "multiplicity": 1, "result": "incompatible", "cost": "175/2048"}
+{"orbit": 106, "left": "firstFold", "right": "firstFold", "multiplicity": 1, "result": "incompatible", "cost": "203/4096"}
+{"orbit": 107, "left": "firstFold", "right": "doubleFold", "multiplicity": 1, "result": "incompatible", "cost": "77/1536"}
+{"orbit": 108, "left": "firstFold", "right": "doubleFold", "multiplicity": 1, "result": "incompatible", "cost": "175/2048"}
+{"orbit": 109, "left": "secondFold", "right": "secondFold", "multiplicity": 1, "result": "pass", "ceiling": "13105/4096", "nodes": 132, "leaves": 0}
+{"orbit": 110, "left": "secondFold", "right": "secondFold", "multiplicity": 2, "result": "incompatible", "cost": "63/1024"}
+{"orbit": 111, "left": "secondFold", "right": "secondFold", "multiplicity": 2, "result": "pass", "ceiling": "131019/40960", "nodes": 12, "leaves": 0}
+{"orbit": 112, "left": "secondFold", "right": "secondFold", "multiplicity": 2, "result": "pass", "ceiling": "32623/10240", "nodes": 1, "leaves": 0}
+{"orbit": 113, "left": "secondFold", "right": "secondFold", "multiplicity": 2, "result": "incompatible", "cost": "133/2048"}
+{"orbit": 114, "left": "secondFold", "right": "secondFold", "multiplicity": 2, "result": "pass", "ceiling": "65523/20480", "nodes": 26, "leaves": 0}
+{"orbit": 115, "left": "secondFold", "right": "secondFold", "multiplicity": 2, "result": "pass", "ceiling": "32623/10240", "nodes": 1, "leaves": 0}
+{"orbit": 116, "left": "secondFold", "right": "secondFold", "multiplicity": 1, "result": "incompatible", "cost": "7/128"}
+{"orbit": 117, "left": "secondFold", "right": "secondFold", "multiplicity": 2, "result": "incompatible", "cost": "21/512"}
+{"orbit": 118, "left": "secondFold", "right": "secondFold", "multiplicity": 2, "result": "incompatible", "cost": "21/512"}
+{"orbit": 119, "left": "secondFold", "right": "secondFold", "multiplicity": 4, "result": "pass", "ceiling": "131019/40960", "nodes": 12, "leaves": 0}
+{"orbit": 120, "left": "secondFold", "right": "secondFold", "multiplicity": 4, "result": "incompatible", "cost": "21/512"}
+{"orbit": 121, "left": "secondFold", "right": "secondFold", "multiplicity": 1, "result": "pass", "ceiling": "13107/4096", "nodes": 169, "leaves": 0}
+{"orbit": 122, "left": "secondFold", "right": "secondFold", "multiplicity": 4, "result": "incompatible", "cost": "133/2048"}
+{"orbit": 123, "left": "secondFold", "right": "secondFold", "multiplicity": 1, "result": "incompatible", "cost": "259/2048"}
+{"orbit": 124, "left": "secondFold", "right": "secondFold", "multiplicity": 1, "result": "pass", "ceiling": "1637/512", "nodes": 4, "leaves": 0}
+{"orbit": 125, "left": "secondFold", "right": "secondFold", "multiplicity": 1, "result": "incompatible", "cost": "7/128"}
+{"orbit": 126, "left": "secondFold", "right": "secondFold", "multiplicity": 1, "result": "pass", "ceiling": "65467/20480", "nodes": 4, "leaves": 0}
+{"orbit": 127, "left": "secondFold", "right": "secondFold", "multiplicity": 1, "result": "pass", "ceiling": "1637/512", "nodes": 4, "leaves": 0}
+{"orbit": 128, "left": "secondFold", "right": "secondFold", "multiplicity": 1, "result": "pass", "ceiling": "131041/40960", "nodes": 42, "leaves": 0}
+{"orbit": 129, "left": "secondFold", "right": "secondFold", "multiplicity": 1, "result": "incompatible", "cost": "21/512"}
+{"orbit": 130, "left": "secondFold", "right": "secondFold", "multiplicity": 1, "result": "incompatible", "cost": "175/2048"}
+{"orbit": 131, "left": "secondFold", "right": "secondFold", "multiplicity": 1, "result": "incompatible", "cost": "203/4096"}
+{"orbit": 132, "left": "secondFold", "right": "doubleFold", "multiplicity": 1, "result": "pass", "ceiling": "196511/61440", "nodes": 2, "leaves": 0}
+{"orbit": 133, "left": "secondFold", "right": "doubleFold", "multiplicity": 1, "result": "incompatible", "cost": "301/6144"}
+{"orbit": 134, "left": "secondFold", "right": "secondFold", "multiplicity": 1, "result": "pass", "ceiling": "65527/20480", "nodes": 113, "leaves": 0}
+{"orbit": 135, "left": "secondFold", "right": "secondFold", "multiplicity": 1, "result": "incompatible", "cost": "21/512"}
+{"orbit": 136, "left": "secondFold", "right": "doubleFold", "multiplicity": 1, "result": "pass", "ceiling": "196213/61440", "nodes": 4, "leaves": 0}
+{"orbit": 137, "left": "secondFold", "right": "doubleFold", "multiplicity": 1, "result": "incompatible", "cost": "301/6144"}
+{"orbit": 138, "left": "doubleFold", "right": "doubleFold", "multiplicity": 1, "result": "pass", "ceiling": "49151/15360", "nodes": 48, "leaves": 0}
+{"orbit": 139, "left": "doubleFold", "right": "doubleFold", "multiplicity": 1, "result": "incompatible", "cost": "35/192"}
+{"orbit": 140, "left": "doubleFold", "right": "doubleFold", "multiplicity": 1, "result": "incompatible", "cost": "35/192"}
+{"orbit": 141, "left": "doubleFold", "right": "doubleFold", "multiplicity": 1, "result": "pass", "ceiling": "819/256", "nodes": 37, "leaves": 0}
+{"orbit": 142, "left": "doubleFold", "right": "doubleFold", "multiplicity": 1, "result": "pass", "ceiling": "49139/15360", "nodes": 9, "leaves": 0}
+{"orbit": 143, "left": "doubleFold", "right": "doubleFold", "multiplicity": 1, "result": "incompatible", "cost": "133/768"}
+{"orbit": 144, "left": "doubleFold", "right": "doubleFold", "multiplicity": 1, "result": "pass", "ceiling": "4915/1536", "nodes": 39, "leaves": 0}
+{"orbit": 145, "left": "doubleFold", "right": "doubleFold", "multiplicity": 1, "result": "incompatible", "cost": "133/768"}

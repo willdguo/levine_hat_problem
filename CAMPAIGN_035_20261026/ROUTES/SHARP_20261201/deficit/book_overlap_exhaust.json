@@ -1,0 +1,1 @@
+{"compatible_survivor_counts": {"8": 24}, "conditional_loss": "11/384", "fourth_survivor_counts": {"3": 192}, "pairs": 24, "scope": "155/48 <= ell <= 323/100", "tests": {"compatible neighbor labelings": 768, "fourth labelings modulo translations": 17280, "incompatible triples": 672}, "triple_counts": {"8": 24}}

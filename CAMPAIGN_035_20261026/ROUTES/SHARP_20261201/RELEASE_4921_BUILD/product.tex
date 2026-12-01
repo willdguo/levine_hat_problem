@@ -1,0 +1,61 @@
+\section{Products of two book exteriors}
+Suppose all \(B>\ell\) are nine-vertex books. Put \(C=727/224\), \(\Delta=C-\ell\), and \(d_y=C-B(y)\). The following comparison pays for the excess of a large exterior by the deficit on a product of two large exteriors.
+\begin{lemma}\label{lem:product}
+For \(G=\{y:B(y)>\ell\}\) and \(y,y'\in G\),
+\[
+ B(yy')\le\ell-\Delta+\tfrac12(d_y+d_{y'}).
+\]
+Consequently \(\E B\le\ell\).
+\end{lemma}
+
+\paragraph{Common coordinates.}
+Use the standard presentation of the book in \cite[Section 5]{physical} on \(V=\F^4\), with binary coordinates written as integers. Put \(c=6\) and \(K=\{0,1,4,5,8,9,12,13\}\). The edge at \(c\) joins hubs 0 and 1. For \(t\in K\setminus\{0\}\), the edges at \(t,t+c\) point from hubs 1 and 0 respectively to the leaf indexed by \(t\). The seven leaves receive labels 2 through 8 in increasing \(t\) order. For a given physical input define
+\[
+ F_X(r)=\sum_{v\ne0,c} A_v(X)(-1)^{r\cdot v},\qquad
+ D_X(r)=\max_s F_X(s)-F_X(r).
+\]
+The seven exterior normals annihilating \(c\) count each leaf position four times. The pinned total \(\sum_{X\in\{\pm1\}^9}\max_sF_X(s)=2908\) therefore yields
+\[
+ \E_X D_X(r_y(X))\le(7/4)d_y
+\]
+for the actual selected physical frequency. The expectation includes every additional hat on which the selector depends.
+
+Write \(H_0\subset V\) for the interior and \(a\) for its normal. Normalize the two charts to agree on the physical interior as in \cite[Section 5]{physical}. When \(a(c)=0\), the directed hub edge identifies the two hubs and the three inner leaves can be aligned by a linear permutation of \(H_0\cap K\), extended across \(K\) fixing \(c\). These align all seven old positions. When \(a(c)=1\), projection along \(c\) is an isomorphism \(H_0\to K\). Each old position reveals its leaf and whether the edge comes from hub 1 or 0. Thus the induced linear permutation of \(K\) aligns the old slots and all seven leaves. In the star only the second hub may vary. The relative reversals and Walsh twists must preserve all six or seven fixed directed leaf edges. A nonconstant Walsh character on \(H_0\) is negative at four of its eight positions. Hence the two global reversals agree, and the two twists agree on \(H_0\). A common reversal can be absorbed by replacing \(X\) by \(-X\).
+
+For a physical selected output, write \(r,s\) for the respective normalized frequencies. They have the same restriction to \(H_0\), so \(s=r+\epsilon a\) with \(\epsilon\in\{0,1\}\). Its two fourth signs are given by evaluation at some fixed lifts \(e,e'\notin H_0\), up to fixed signs. Consequently the exponent at a product position \(v\in H_0\) is
+\[
+   r\cdot e+s\cdot e'+r\cdot v
+   =r\cdot(v+e+e')+\epsilon
+       \pmod 2 ,
+\]
+apart from a fixed phase at that position. The vector \(e+e'\) lies in \(H_0\), so its translation permutes the eight summands defining \(B(yy')\). A position-dependent fixed sign is absorbed by reversing that position's directed witness.
+
+\paragraph{Pricing all physical test edges.}
+Let \(X,X'\) denote the two nine-hat words of the book charts on the \emph{same} stack, with common hats given the same sign, and write
+\[
+ D(r,s)=D_X(r)+D_{X'}(s),\qquad t_0=(7/2)\Delta .
+\]
+Every actual pair of decoders has \(\E D\le(7/4)(d_y+d_{y'})<t_0\). For an ordered collection of physical test edges \(A'_v\), the integral on a subset \(I\subseteq H_0\) is at most
+\[
+ \E_X\max_{s=r+\epsilon a}
+ \left\{\sum_{v\in I}A'_v(X)(-1)^{r\cdot v+\epsilon}
+             -\lambda_I D(r,s)\right\}
+       +\lambda_I\E D(r_y(X),r_{y'}(X))
+\]
+for any \(\lambda_I\ge0\). The maximum ranges over both \(r\in V\) and \(\epsilon\in\{0,1\}\).
+
+The finite comparison in the source checks that, for every physical assignment to the eight ordered edges, there are disjoint groups covering those positions and prices summing to \(\lambda\ge1/2\) whose combined upper at budget \(t_0\) is at most \(\ell\). The normal representatives are 1 (three inner leaves), 2 (star), and 3 (two hubs and seven fixed leaves). For normal 1, enumerate all 209 partial injections between the four remaining slots. A translation agreeing on at least three slots gives either zero changes or a single change, with all positions of that change equivalent by a simultaneous affine relabeling of the four slots. These cover 20 matchings. Of the other 189, the exact unconditional minimum of \(D\) alone excludes 165 at budget \(t_0\). The remaining 24 pass the price test. The star has two layouts according to whether its second hub is shared. The final normal has one layout. These five representative runs and 189 overlap runs are all checked.
+
+At each cube word compute the smallest loss for each of the eight old restrictions and each parity \(\epsilon\). Price partial sums at the positive multipliers \(k/4\) for \(k\in\{2,3,4,6,8,12,16,24,32,64,128\}\). The search extends an assigned prefix of witnesses by all ordered pairs of known hats, by one old and one fresh hat in either order, or by two fresh hats, named in first-occurrence order. All signs of fresh hats are summed independently. The unassigned suffix can be bounded by the sum of its single-position caps; if this already pays the budget, it settles every completion of that prefix. Otherwise compute a joint prefix cap and continue. Different groups may use different prices, but each pays its price times the \emph{same unconditional} mean loss. Even a one-group certificate has total price at least \(1/2\).
+
+Taking the actual maximizing product edges now gives
+\[
+ B(yy')\le\ell-\lambda\bigl(t_0-(7/4)(d_y+d_{y'})\bigr)
+        \le\ell-\Delta+(d_y+d_{y'})/2 .
+\]
+The bracket is positive, and the second inequality only needs \(\lambda\ge2/7\). Finally let \(p=\Pr(G)>0\); the zero case is immediate. The product of two independent uniforms on \(G\) has probability density at most \(1/p\) with respect to the original uniform group law, by counting its possible first factors. It follows that
+\[
+ \E(\ell-B)_+\ge p\E_{G,G}(\ell-B(YY'))_+
+ \ge p\Delta-\E[1_G d_Y]=\E(B-\ell)_+ .
+\]
+This proves the lemma.

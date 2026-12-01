@@ -1,0 +1,31 @@
+\begin{lemma}\label{lem:high-361}
+At $l=361/112$, no physical four-chart of cut-space quotient
+rank at least six has least exterior strictly above $l$.
+\end{lemma}
+\begin{proof}
+Use the November physical-extension catalogue at commit
+\texttt{5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4}. A chart above
+$l$ requires total greater than $15l/8=5415/896$ and mean distance
+to the nonzero simplex words less than $31/2-15l/4=1529/448$.
+The doubled exterior price threshold is $2l=361/56$. In
+\texttt{high\_361\_112/verify.py} the signed, unsigned, distance,
+and doubled-price comparisons of the three native verifiers are
+evaluated at these exact fractions with the original strictness.
+For instance, with $N$ antipodal input representatives the last
+physical orientation survives its total test exactly when its
+integer price sum $s$ satisfies $896s>5415N$.
+
+The generated quotient orbit counts are $12,130,1522,5952,2541,320,23,1,0$
+in ranks one through nine. The zero frontier at rank nine suffices
+in every higher rank by averaging over hyperplanes. In ranks six
+through eight exhaust all eligible inverse-image cut spaces, apply
+the November signed-gradient comparisons, and pass the full basis
+of every surviving cut space to the physical star-cover verifier.
+Of 13,780,212 cut spaces passing the minor screens, 374 reach the
+physical-cover stage. It checks 322,236 physical graph realizations
+and returns zero surviving orientations.
+The generated quotient rows, the
+surviving gradient bases, the physical pricing results for every
+one of those bases, their SHA-256 fingerprints and the reconstruction
+script are in the accompanying archive.
+\end{proof}

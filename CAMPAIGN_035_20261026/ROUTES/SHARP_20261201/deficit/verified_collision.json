@@ -1,0 +1,1 @@
+{"case": "all charts", "conditional_gap_lower": "1/2000", "head_count": 36000, "old_branch_buffer": "31/358400", "probability_at_least": "2^(1-36000)", "win_bound": "160999/458752 - 2^(-35999)/64000"}

@@ -1,0 +1,182 @@
+\subsection*{Book extensions with two common exterior leaf slots}
+Put \(C=727/224,\ D=1/64,\ L=C-D,\ \gamma=1/56\). Suppose the
+catalogue and anchor have restricted every extension with \(B>\ell\)
+to a book, where \(155/48\le\ell<L\). Write \(H=L-\ell\). For the
+book with anchor normal \(a(c)=0\) we prove
+\[
+ \mathbb E B\le\max\{\ell+(C-\ell)/32,\ L-H/4\}.
+ \tag{2}
+\]
+For the other two book anchors the costs in the published sampling
+proof give directly \(\mathbb EB\le\ell+(C-\ell)/32\):
+the single misses cost at least \(1/28\) and \(1/14\), respectively,
+and the star uses \(16(C-\ell)/3<1/6\). Its fit probability is still
+at most \(1/32\). All these inequalities hold at \(\ell=155/48\).
+
+Use the published book normalization at \(a(c)=0\). The two physical
+hubs, three interior leaves, their orientations and the old frequency
+are common. The four exterior slots are ordered by the affine binary
+plane of translations fixing the anchor. Two ordered charts are called
+compatible if a translation makes at least three of their four
+physical labels agree. For a chart with endpoint word \(x\), let
+\(D_x(u)=\max_r F_x(r)-\max_{r|_{\rm anchor}=u}F_x(r)\) as in the
+physical-extensions proof. Its restriction is determined by the same
+physical selector on all extensions. Thus for every finite selection
+of charts with words \(x_i\) and masses \(\lambda_i\ge0\),
+\[
+ \mathbb E\min_u\sum_i\lambda_iD_{x_i}(u)
+ \le {7\over4}\sum_i\lambda_i(C-B_i).
+ \tag{3}
+\]
+The coordinate identification here is exactly that of the published
+pair test. In particular any incompatible pair satisfies
+\(B_i+B_j\le 2L\), by its lower cost \(7/128\).
+
+The finite check uses the published fifteen directed edges in the
+order of the four-space words. Its exterior slots are physical
+vertex indices \(2,4,6,8\). On the \(2^9\) independent sign words
+compute the eight entries of \(D_x\) by integer Walsh sums. Whenever
+two or more charts name the same physical hat, average over a single
+copy of that hat in (3). A new label is assigned the first unused
+index in order of its first appearance; this exhausts all equality
+patterns of physical labels. A configuration fails if its left side
+in (3) reaches \((11/384)\sum_i\lambda_i\). Indeed
+\(11/384=7(C-155/48)/4\) and every selected score strictly exceeds
+\(\ell\). The following census is reproduced by
+\texttt{book\_overlap\_exhaust.py} using \texttt{book\_triples.py}.
+\begin{enumerate}
+\item Against a fixed first chart, precisely 24 incompatible ordered
+matchings pass the two-chart test. All have two common exterior
+labels; these align uniquely to two corresponding slots. For each
+such pair, enumerate a third chart compatible with at least one
+member by placing distinct old labels in any subset of its slots
+and introducing fresh labels elsewhere. Filter by the two pair
+tests and by (3) with weights
+\((1,1,1),(2,1,1),(1,2,1),(2,2,1),(1,0,1),(0,1,1)\).
+Across the 24 cases, 768 ordered compatible candidates enter the
+third-chart checks. Every survivor can be translated to agree in
+the same two designated slots of the reference pair. This translation
+is unique since the two designated physical labels are distinct and
+none may be used twice.
+\item Of 672 candidate triples of pairwise incompatible charts
+passing all pair tests, 192 pass the equal-weight joint test.
+In each survivor the three four-element sets of external hats have
+empty triple intersection and union of size six. Any fourth actual
+chart uses only these six hats. If it is compatible with two of
+the triple, it contains at least three labels from each of two sets
+whose intersection has size two, accounting for all four of its
+labels. Otherwise it is incompatible with two of the triple, and
+the six-label assertion applies to that new triple.
+\item For every one of the 192 triples, exhaust the ordered
+four-element arrangements from its six labels, modulo exterior
+translations. The verifier checks equality of the eight-coordinate
+loss vectors under each of the three translations on the full joint
+cube. Only the three original charts survive (3) with equal weights.
+There are 17,280 tested fourth arrangements modulo translation.
+\end{enumerate}
+
+A collection sharing three designated exterior slots has six common
+physical leaves in all. The eight sampling events \(E_r\) and their
+two hub choices in the published \(a(c)=0\) book proof then give a
+function \(\rho(y)\) with \(0\le\rho\le1\) and
+\(\mathbb E\rho\le1/32\). Explicitly, it is the probability over
+eight physical input samples of an admissible simultaneous fit to the
+output signs, allowing the common orientation sign and choice of the
+fourth generator. A fit requires eight distinct physical labels and
+admits at most eight sign patterns. On each chart of the collection
+the expected number of sample misses controls the probability of
+failure to fit, since each event has mass \(1/128\) and its unique
+frequency has gap at least four. Including the factor \(4/7\) of the
+book comparison gives \(C-B\ge\gamma(1-\rho)\).
+The same field works for every possible value of the single free
+physical leaf; its defining samples depend only on the six fixed
+leaves and two hubs. This statement uses the mean fit probability
+unconditionally even if a particular chart occurs only on some masks.
+
+On an active chart put \(x=B-L\) and \(f(x)=(x+H)/(1/8+x/\gamma)\)
+for \(-H<x\le D\). Here \(1/8=1-D/\gamma\) and \(H<\gamma/8\).
+The function \(f\) is nonnegative, increasing and concave. On a chart
+covered by a given field, \(\rho\ge1/8+x/\gamma\), so a coefficient
+of at least \(f(x)\) on this field pays its excess \(B-\ell\).
+
+If all active charts are pairwise compatible, translate them to
+agree with a reference at three or four slots. Genuine changes cannot
+occur at two different slots, since the zero shift then agrees at
+only two slots, and a nonzero shift cannot recover a third common
+label. More explicitly, the two unchanged shared reference labels
+are each moved by a nonzero shift; even if both new names coincide,
+only that one new label can agree. One field thus suffices with
+coefficient \(f(D)=D+H\).
+
+If there are three pairwise incompatible charts, only the three
+original configurations occur by the census. Use one field for each.
+For two distinct configurations the suprema \(b_i\) of \(B-L\)
+satisfy \(b_i+b_j\le0\) by (3). For any \(k=2,3\) such numbers,
+\[
+             \sum_{i=1}^k f(b_i)\le\max\{f(D),k f(0)\}.
+ \tag{4}
+\]
+If all are nonpositive this follows from monotonicity. If the largest
+is \(b>0\), the others are at most \(-b\); when there are others
+one has \(b<H\). By concavity and monotonicity,
+\(f(b)+(k-1)f(-b)\le kf(0)\). A singleton uses \(f(D)\).
+
+In the remaining case fix an incompatible pair. Every active chart
+is compatible with at least one of this pair, hence all share their
+two designated slots by the census. Normalize these two slots once
+and represent a chart by the ordered pair \((i,j)\) of its other
+two physical labels. Form a bipartite graph with one side for each
+slot. A row star and a column star each have a common fit field. Two
+vertex-disjoint graph edges give incompatible charts: the zero
+translation cannot match a third slot, and any nonzero translation
+mismatches both fixed labels, each of which appears only once.
+The graph therefore has matching number at most two.
+Give an edge weight \(f(b_{ij})\), with \(b_{ij}\) the supremum of
+\(B-L\) for that ordered configuration. Every two-edge matching has
+weight at most \(2f(0)\) by (4); a one-edge matching has weight at
+most \(f(D)\). The weighted bipartite matching dual gives nonnegative
+vertex prices of total at most \(\max\{f(D),2f(0)\}\) whose two
+endpoint prices cover each edge weight. For completeness, the
+fractional matching constraints are the node-edge incidence matrix
+with unit vertex capacities and nonnegative edge variables. Changing
+the signs of one bipartition makes each column have one positive
+and one negative entry. Every square subdeterminant is \(0,\pm1\)
+by induction expanding a column of support at most one, or by row
+dependence when all columns have two entries. Adding the coordinate
+constraints preserves this property. Each vertex of the polytope
+is integral by Cramer's rule, so ordinary finite LP duality gives
+the prices claimed. Finite rules suffice here.
+
+Weight the corresponding fit fields by the vertex prices. On each
+active chart both endpoint fields are valid, and their weighted sum
+dominates \(B-\ell\); off the active set all contributions are
+nonnegative. Combining the cases gives
+\[
+ \mathbb E(B-\ell)_+
+    \le {1\over32}\max\{f(D),3f(0)\}
+    ={1\over32}\max\{D+H,24H\}.
+\]
+This proves (2) and also permits subtraction of the independently
+verified lower-tail loss on the all-equal output cylinder.
+
+For this entire interval the right side of (2) can be improved to the
+single ideal bound
+\[
+         \mathbb E(B-\ell)_+\le(C-\ell)/32.                  \tag{5}
+\]
+The only branch previously paying for three fields is the incompatible
+triple. Each of its three charts now has all seven leaves fixed.
+For each of the eight even frequencies fix either allowed hub pattern
+and allow at most one mismatch with its target on the seven leaves.
+Its eight leaf words, times its two hub patterns, give probability
+\(1/32\). The events are disjoint by the target code distance four.
+As verified in the original book argument, when the hubs are
+\((+1,-1)\) every target has gap at least four after one mismatch;
+for nonzero even targets the same holds on \((-1,-1)\) and for target
+zero on \((+1,+1)\). The success field still has mean at most \(1/32\)
+and the charge for a miss is now \(\gamma'=1/14\).
+Consequently (4) applies in this branch with
+\(f(x)=(x+H)/(25/32+14x)\). Its upper is
+\(\max(D+H,96H/25)=D+H\) when \(H\le1/1344\).
+For the bipartite two-slot branch \(2f(0)=16H\le D+H\) on the
+same interval. This proves (5).

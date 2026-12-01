@@ -1,0 +1,2584 @@
+{
+  "pin": "5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4",
+  "target": "16/5",
+  "quotient_sha256": "4558c400b54d307bb65cecdf6fd8b2b2b848e3baa4e693fd837f320a5bfb5104",
+  "rank": 6,
+  "first": 0,
+  "last": 15,
+  "post_minor": 5484332,
+  "gradient_candidates": 2896,
+  "physical_covers": 2814702,
+  "unpriced_spaces": [
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        30840,
+        10961,
+        16,
+        26182,
+        32704,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        30840,
+        10961,
+        16,
+        6598,
+        32704,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        30840,
+        10961,
+        16,
+        6598,
+        64,
+        32384,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        30840,
+        10961,
+        16,
+        26182,
+        64,
+        256,
+        31616
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        26214,
+        21161,
+        16,
+        32672,
+        1976,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        26214,
+        21161,
+        16,
+        32672,
+        64,
+        1784,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        26214,
+        21161,
+        16,
+        11533,
+        64,
+        1784,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        26214,
+        21161,
+        16,
+        11533,
+        64,
+        256,
+        1016
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        26214,
+        32644,
+        16,
+        21133,
+        21781,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        26214,
+        32644,
+        16,
+        21133,
+        64,
+        21589,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        26214,
+        11561,
+        16,
+        21133,
+        64,
+        21589,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        26214,
+        11561,
+        16,
+        21133,
+        64,
+        256,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        6630,
+        19279,
+        16,
+        26182,
+        7774,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        6630,
+        19279,
+        16,
+        26182,
+        64,
+        256,
+        6686
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        6630,
+        19279,
+        16,
+        11533,
+        64,
+        7966,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        6630,
+        19279,
+        16,
+        11533,
+        64,
+        256,
+        6686
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        6630,
+        26210,
+        16,
+        19307,
+        21781,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        6630,
+        11561,
+        16,
+        19307,
+        64,
+        21589,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        6630,
+        26210,
+        16,
+        19307,
+        64,
+        256,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        6630,
+        11561,
+        16,
+        19307,
+        64,
+        256,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        7710,
+        26210,
+        16,
+        19603,
+        21781,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        7710,
+        13111,
+        16,
+        19603,
+        64,
+        21589,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        7710,
+        26210,
+        16,
+        19603,
+        64,
+        256,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        7710,
+        13111,
+        16,
+        19603,
+        64,
+        256,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        24990,
+        30844,
+        16,
+        13075,
+        21781,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        24990,
+        30844,
+        16,
+        13075,
+        64,
+        21589,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        24990,
+        11561,
+        16,
+        13075,
+        64,
+        21589,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        24990,
+        11561,
+        16,
+        13075,
+        64,
+        256,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        10965,
+        26210,
+        16,
+        30808,
+        21781,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        10965,
+        13111,
+        16,
+        30808,
+        21781,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        10965,
+        13111,
+        16,
+        30808,
+        64,
+        21589,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        10965,
+        26210,
+        16,
+        30808,
+        64,
+        256,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        11565,
+        26210,
+        16,
+        32672,
+        21781,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        11565,
+        6626,
+        16,
+        32672,
+        21781,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        11565,
+        6626,
+        16,
+        32672,
+        64,
+        21589,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        11565,
+        26210,
+        16,
+        32672,
+        64,
+        256,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        11565,
+        32644,
+        16,
+        26182,
+        10901,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        11565,
+        32644,
+        16,
+        6598,
+        10901,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        11565,
+        32644,
+        16,
+        6598,
+        64,
+        11221,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        11565,
+        32644,
+        16,
+        26182,
+        64,
+        256,
+        11989
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        26210,
+        16,
+        11533,
+        21781,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        19279,
+        16,
+        11533,
+        21781,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        7706,
+        16,
+        30808,
+        21781,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        13111,
+        16,
+        30808,
+        21781,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        26210,
+        16,
+        11533,
+        64,
+        21589,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        13111,
+        16,
+        30808,
+        64,
+        21589,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        19279,
+        16,
+        11533,
+        64,
+        256,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        7706,
+        16,
+        30808,
+        64,
+        256,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        11561,
+        16,
+        26182,
+        21781,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        11561,
+        16,
+        19307,
+        21781,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        30844,
+        16,
+        7742,
+        21781,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        30844,
+        16,
+        13075,
+        21781,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        11561,
+        16,
+        26182,
+        64,
+        21589,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        30844,
+        16,
+        13075,
+        64,
+        21589,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        11561,
+        16,
+        19307,
+        64,
+        256,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        30844,
+        16,
+        7742,
+        64,
+        256,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        19279,
+        16,
+        26182,
+        64,
+        21589,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        26210,
+        16,
+        19307,
+        64,
+        21589,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        13111,
+        16,
+        7742,
+        64,
+        21589,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        7706,
+        16,
+        13075,
+        64,
+        21589,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        19279,
+        16,
+        26182,
+        64,
+        256,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        26210,
+        16,
+        19307,
+        64,
+        256,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        13111,
+        16,
+        7742,
+        64,
+        256,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        21165,
+        7706,
+        16,
+        13075,
+        64,
+        256,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        13107,
+        21161,
+        16,
+        10997,
+        1976,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        13107,
+        21161,
+        16,
+        10997,
+        64,
+        1784,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        13107,
+        21161,
+        16,
+        11533,
+        64,
+        1784,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        13107,
+        21161,
+        16,
+        11533,
+        64,
+        256,
+        1016
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        19635,
+        7706,
+        16,
+        26182,
+        19211,
+        256,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        19635,
+        7706,
+        16,
+        11533,
+        64,
+        19019,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        19635,
+        7706,
+        16,
+        26182,
+        64,
+        256,
+        20299
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 7,
+      "orientations": 1,
+      "basis": [
+        19635,
+        7706,
+        16,
+        11533,
+        64,
+        256,
+        20299
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        10961,
+        16,
+        26182,
+        32704,
+        31096,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        11561,
+        16,
+        6598,
+        64,
+        31096,
+        31616
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        10961,
+        16,
+        6598,
+        32704,
+        256,
+        31864
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        11561,
+        16,
+        26182,
+        64,
+        32384,
+        31864
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        13111,
+        16,
+        6598,
+        26150,
+        24734,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        13519,
+        16,
+        6598,
+        26150,
+        24734,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        19639,
+        16,
+        26182,
+        6566,
+        256,
+        6686
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        19279,
+        16,
+        26182,
+        6566,
+        256,
+        6686
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        13519,
+        16,
+        6598,
+        64,
+        24734,
+        25190
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        19279,
+        16,
+        26182,
+        64,
+        6374,
+        6686
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        13519,
+        16,
+        11533,
+        26150,
+        24734,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        19279,
+        16,
+        11533,
+        6566,
+        256,
+        6686
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        13111,
+        16,
+        11533,
+        64,
+        24734,
+        25190
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        13519,
+        16,
+        11533,
+        64,
+        24734,
+        25190
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        19639,
+        16,
+        11533,
+        64,
+        6374,
+        6686
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        19279,
+        16,
+        11533,
+        64,
+        6374,
+        6686
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        13519,
+        16,
+        6598,
+        21229,
+        1784,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        19279,
+        16,
+        26182,
+        21229,
+        256,
+        1016
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        11561,
+        16,
+        6598,
+        19211,
+        7966,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        11561,
+        16,
+        26182,
+        13451,
+        256,
+        26014
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        7706,
+        16,
+        13075,
+        21229,
+        1784,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        24986,
+        16,
+        19603,
+        21229,
+        256,
+        1016
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        13111,
+        16,
+        10997,
+        21229,
+        1784,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        13519,
+        16,
+        11533,
+        21229,
+        1784,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        19639,
+        16,
+        10997,
+        21229,
+        256,
+        1016
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        19279,
+        16,
+        11533,
+        21229,
+        256,
+        1016
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        10961,
+        16,
+        13075,
+        21229,
+        1784,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        10961,
+        16,
+        19603,
+        21229,
+        256,
+        1016
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        26210,
+        16,
+        30808,
+        32704,
+        11221,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        26210,
+        16,
+        32672,
+        30776,
+        11309,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        6626,
+        16,
+        32672,
+        30776,
+        11309,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        7706,
+        16,
+        30808,
+        1976,
+        21421,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        24986,
+        16,
+        30808,
+        1976,
+        21421,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        32644,
+        16,
+        26182,
+        1976,
+        21421,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        32644,
+        16,
+        6598,
+        1976,
+        21421,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        30844,
+        16,
+        25022,
+        1976,
+        21421,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        6626,
+        16,
+        25022,
+        26150,
+        12851,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        26210,
+        16,
+        6598,
+        7774,
+        19019,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        19279,
+        16,
+        26182,
+        64,
+        21421,
+        1016
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        19639,
+        16,
+        25022,
+        64,
+        21421,
+        1016
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        11561,
+        16,
+        25022,
+        64,
+        12851,
+        25190
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        6626,
+        16,
+        11533,
+        64,
+        11221,
+        31616
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        6626,
+        16,
+        10997,
+        30776,
+        11309,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        24986,
+        16,
+        19603,
+        64,
+        21421,
+        1016
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        6626,
+        16,
+        13547,
+        26150,
+        12851,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        6626,
+        16,
+        13547,
+        64,
+        12851,
+        25190
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        6626,
+        16,
+        13075,
+        64,
+        13771,
+        26014
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        19279,
+        16,
+        11533,
+        64,
+        21421,
+        1016
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        10961,
+        16,
+        19603,
+        64,
+        21421,
+        1016
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        11561,
+        16,
+        13547,
+        26150,
+        12851,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        11561,
+        16,
+        13075,
+        25054,
+        13771,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        11561,
+        16,
+        13547,
+        64,
+        12851,
+        25190
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        24986,
+        16,
+        30808,
+        21229,
+        21589,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        26210,
+        16,
+        32672,
+        21781,
+        21421,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        6626,
+        16,
+        32672,
+        21781,
+        21421,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        30844,
+        16,
+        25022,
+        21229,
+        21589,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        32644,
+        16,
+        26182,
+        10901,
+        11309,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        32644,
+        16,
+        6598,
+        10901,
+        11309,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        30844,
+        16,
+        6598,
+        10901,
+        11309,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        6626,
+        16,
+        26182,
+        19699,
+        19019,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        24986,
+        16,
+        19603,
+        21229,
+        21589,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        6626,
+        16,
+        13547,
+        21229,
+        21589,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        6626,
+        16,
+        11533,
+        19211,
+        19891,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        24986,
+        16,
+        11533,
+        13171,
+        13771,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        13111,
+        16,
+        10997,
+        21781,
+        21421,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        11561,
+        16,
+        13547,
+        21229,
+        21589,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        10961,
+        16,
+        13075,
+        21781,
+        21421,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        10961,
+        16,
+        19603,
+        21781,
+        21421,
+        1024
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        6626,
+        16,
+        30808,
+        32704,
+        256,
+        11989
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        26210,
+        16,
+        32672,
+        30776,
+        256,
+        10541
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        6626,
+        16,
+        32672,
+        30776,
+        256,
+        10541
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        7706,
+        16,
+        30808,
+        1976,
+        256,
+        22189
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        24986,
+        16,
+        30808,
+        1976,
+        256,
+        22189
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        32644,
+        16,
+        26182,
+        1976,
+        256,
+        22189
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        32644,
+        16,
+        6598,
+        1976,
+        256,
+        22189
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        30844,
+        16,
+        7742,
+        1976,
+        256,
+        22189
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        26210,
+        16,
+        7742,
+        6566,
+        256,
+        18611
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        6626,
+        16,
+        26182,
+        25054,
+        256,
+        12491
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        13519,
+        16,
+        6598,
+        64,
+        1784,
+        22189
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        13111,
+        16,
+        7742,
+        64,
+        1784,
+        22189
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        11561,
+        16,
+        7742,
+        64,
+        6374,
+        18611
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        26210,
+        16,
+        11533,
+        64,
+        32384,
+        11989
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        26210,
+        16,
+        10997,
+        30776,
+        256,
+        10541
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        7706,
+        16,
+        13075,
+        64,
+        1784,
+        22189
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        26210,
+        16,
+        19307,
+        6566,
+        256,
+        18611
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        26210,
+        16,
+        19307,
+        64,
+        6374,
+        18611
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        26210,
+        16,
+        19603,
+        64,
+        7966,
+        20299
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        13519,
+        16,
+        11533,
+        64,
+        1784,
+        22189
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        10961,
+        16,
+        13075,
+        64,
+        1784,
+        22189
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        11561,
+        16,
+        19307,
+        6566,
+        256,
+        18611
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        11561,
+        16,
+        19603,
+        7774,
+        256,
+        20299
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        11561,
+        16,
+        19307,
+        64,
+        6374,
+        18611
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        7706,
+        16,
+        30808,
+        21229,
+        256,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        26210,
+        16,
+        32672,
+        21781,
+        256,
+        22189
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        6626,
+        16,
+        32672,
+        21781,
+        256,
+        22189
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        30844,
+        16,
+        7742,
+        21229,
+        256,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        32644,
+        16,
+        26182,
+        10901,
+        256,
+        10541
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        32644,
+        16,
+        6598,
+        10901,
+        256,
+        10541
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        30844,
+        16,
+        26182,
+        10901,
+        256,
+        10541
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        26210,
+        16,
+        6598,
+        13171,
+        256,
+        12491
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        7706,
+        16,
+        13075,
+        21229,
+        256,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        26210,
+        16,
+        19307,
+        21229,
+        256,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        26210,
+        16,
+        11533,
+        13451,
+        256,
+        14131
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        7706,
+        16,
+        11533,
+        19699,
+        256,
+        20299
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        19639,
+        16,
+        10997,
+        21781,
+        256,
+        22189
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        11561,
+        16,
+        19307,
+        21229,
+        256,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        10961,
+        16,
+        13075,
+        21781,
+        256,
+        22189
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        10961,
+        16,
+        19603,
+        21781,
+        256,
+        22189
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        7706,
+        16,
+        30808,
+        64,
+        21421,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        24986,
+        16,
+        30808,
+        64,
+        21589,
+        22189
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        24986,
+        16,
+        6598,
+        64,
+        13771,
+        14131
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        7706,
+        16,
+        26182,
+        64,
+        19891,
+        20299
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        13111,
+        16,
+        7742,
+        64,
+        21421,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        19639,
+        16,
+        25022,
+        64,
+        21589,
+        22189
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        7706,
+        16,
+        13075,
+        64,
+        21421,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        26210,
+        16,
+        19307,
+        64,
+        21421,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        24986,
+        16,
+        19603,
+        64,
+        21589,
+        22189
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        6626,
+        16,
+        13547,
+        64,
+        21589,
+        22189
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        11561,
+        16,
+        19307,
+        64,
+        21421,
+        20821
+      ]
+    },
+    {
+      "index": 1,
+      "physical_rank": 6,
+      "orientations": 1,
+      "basis": [
+        11561,
+        16,
+        13547,
+        64,
+        21589,
+        22189
+      ]
+    }
+  ],
+  "gradient_sha256": "52852271ec8fbc622e3d4678bd9d078cbec06225f14fb771473b481a720eec57",
+  "cover_sha256": "35c54f58281a50d7fc32a952e9661666b824d842ab5d916c36c6fb4c9580504e",
+  "seconds": 712.202
+}

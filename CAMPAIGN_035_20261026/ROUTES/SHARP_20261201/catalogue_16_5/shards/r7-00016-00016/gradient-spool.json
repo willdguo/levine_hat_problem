@@ -1,0 +1,10 @@
+{
+  "first": 16,
+  "gradient_sha256": "41994ac376266d2310434d5bde4750e4ab6fd12d2e57c04c806b799c5252cad4",
+  "gradient_source_sha256": "347f6cba3fc4a2bc5f93aa2ef86c476ad0eee8179a1d5d2597cdda66e9717fe6",
+  "last": 16,
+  "pin": "5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4",
+  "quotient_sha256": "b488833bf5108799d2d177e28ee01abc405bd098195c2357fc804918796f7ebc",
+  "rank": 7,
+  "target": "16/5"
+}

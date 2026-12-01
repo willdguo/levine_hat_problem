@@ -1,0 +1,7 @@
+# Competing-anchor results through quotient rank five
+
+Of the twelve strictly surviving nontriangle charts other than the original two cycles and book, five have exact new prices at most 16/5. The compact certificates in `certificates.json` verify with the standard-library `../rank6_anchor/verify.py` entry point. Four bounds use deterministic nonlinear competing rank-three anchors. The bound on the raw 411/128 class with key 1-2-48-72-768-6557-12288-19584-281 also uses uniform random completions under the contrary assumption that the strategy's correlation exceeds 2/5. Its conditional justification is in `RANDOM_COMPLETION.tex`.
+
+The other two-hub variants are assigned to the book analysis. The new 103/32 K5 is handled by the independent integrated orbit argument in `../cycle/k5_103/`. The remaining seven-hat 205/64 representative has not been discharged by the current competing-anchor prices.
+
+Both original cycle charts show why an integrated argument can be necessary. Fill their mixed five-head words with the prescribed falling-arc choice and give the two monochrome inputs a common label. Over the 32 sign patterns on the five output labels, the exact mean half-range is 25/64, while the greatest rank-three interior sum is exactly 3. The prescribed four-space has total score 25/4 and therefore B=13/4 at its maximizing anchor. Thus an actual finite strategy can exhibit the raw exceptional chart at a globally maximizing anchor, even though its integrated game correlation is strictly below 2/5.

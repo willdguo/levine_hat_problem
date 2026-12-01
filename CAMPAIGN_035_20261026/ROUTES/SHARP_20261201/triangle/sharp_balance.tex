@@ -1,0 +1,257 @@
+\section{Paying the exterior excess of a repeated triangle}
+\label{sec:sharp-triangle-balance}
+Put $L=16/5$, $M=13/4$, and let $U$ be the unrestricted supremum
+of the selected-sign correlation. Fix a finite selector $g$ and
+a maximizing three-generator anchor, so that the eight-position exterior
+sum $B$ has mean $8w$, with $w=\mathbb E R_g$.
+Suppose every member of $G=\{y:B(y)>L\}$ is one of the 102 repeated
+triangles of the sharp census. We will prove
+\begin{equation}\label{eq:triangle-alternatives}
+ w\le 2/5+(U-2/5)/16
+ \quad\hbox{or}\quad
+ w\le 3/10+U/4 .
+\end{equation}
+When $G$ is empty, $w\le2/5$ suffices. We henceforth assume $G$ nonempty.
+
+\paragraph{The common physical prescription.}
+For each class, a plane $Z\subset\mathbb F_2^4$ has three nonzero
+cosets carrying the three physical triangle edges four times each.
+Put equal weights on the twelve exterior normals outside $Z^\perp$.
+Summing the resulting integer character scores over the endpoint words
+gives mean maximum $12M_i$, where the class ceilings $M_i$ are
+$13/4$, $155/48$, and $77/24$ for respectively 11, 48, and 43 classes.
+On a mixed physical triangle word the unique prescribed frequency exceeds
+every wrong frequency in this weighted score by at least 16. Thus its
+unconditional mixed error is at most $3(M_i-B)/4<3/80$, even if the
+selector uses auxiliary hats. The exact structure test checks that the
+three ideal frequencies have differences in $Z^\perp$, each is used on
+a directed mixed quarter (two of the six mixed words), and each repeated
+position has ideal score $1/2$. Each such score is consequently greater
+than $1/2-2(3/80)$. An anchor containing $Z$ would have all eight
+exterior positions repeated, forcing $B>17/5>M$. Therefore the anchor
+sees two copies of each repeated edge and its seven fixed witnesses
+identify the same three physical input hats. The three prescribed
+frequencies restrict distinctly to the anchor. Two projected
+prescriptions disagreeing on even one mixed word would differ on
+mass $1/8>2(3/80)$, although both approximate the same restricted
+physical selector. They agree on all six words. In original physical
+coordinates, after cyclically listing the heads, the common quarters
+are $D_i=\{X_i=+1,X_{i+1}=-1\}$, $i\in\mathbb Z/3$, and their distinct
+prescribed old frequencies give disjoint classes $J_i$ of output hats.
+
+For $j\in J_i$ let $w_j=\Pr(D_i,g=j)$. Put
+$\eta=3/4-\sum_j w_j$. For a given $y\in G$ let $q$ be the mass on the
+correct-class events whose fourth sign disagrees with the prescription.
+The two prices needed below are
+\begin{equation}\label{eq:triangle-sharp-prices}
+ q+\eta\le\tfrac34(M-B),\qquad q+\eta/4\le\tfrac{13}{32}(M-B).
+\end{equation}
+The first follows from the full-error estimate just proved. For the
+second, given integer normal weights of total $N$, add a bonus $d>0$
+for the wrong lift of the correct restriction, $d/4$ at any wrong
+restriction, and zero on monochromes and at the intended frequency.
+The mean over endpoint words of the maximum over all sixteen frequencies
+is at most $NM_i$ for each saved witness. This gives
+$q+\eta/4\le(N/d)(M_i-B)$. The 132 November witnesses for the eleven
+original shapes have slope at most $13/32$. For the 48 secondary
+shapes the 576 witnesses give slope $1/4$ in 116 cases and $15/32$
+in 460. For $B\ge L$, the difference
+$[13(M-B)-15(155/48-B)]/32$ is at least $17/2560$.
+For the remaining 43 shapes $q+\eta/4\le3(77/24-B)/4<1/160
+<13(M-77/24)/32$. These comparisons include every admissible anchor
+normal. With
+\[
+ s=\min\{3/80-\eta,\ 13/640-\eta/4\},
+\]
+we have $q<s$, $s>0$ and $B-L\le (32/13)(s-q)$ on $G$.
+
+\paragraph{A subgroup of physical sign agreements.}
+Choose a threshold $s\le D\le1/8-\eta$ as specified below. Select all
+labels of weight greater than $s$, then the largest positive remaining
+weights in descending order until the unselected mass $r$ is at most
+$D$. Every class contains a selected label, since its mass is at least
+$1/4-\eta>D$. Let $A$ be the event that the selected signs within each
+class agree. Each anchor generator is constant on the class, so all
+eight anchor translates preserve $A$. If $N$ hats are selected,
+$\Pr(A)=8\,2^{-N}$. Conditional on $A$, identifying the selected hats
+in each class with its representative leaves an ordinary product
+of fair signs, independent of the input stack. The conditional
+mean $\mathbb E[B\mid A]$ is eight times the best-response correlation
+$w_A$ of this compressed game. If $m\ge1$ light labels were selected,
+let $u$ be the smallest selected weight. We have $D-u<r\le D$,
+$0<u\le s$, and every residual weight is at most $u$.
+When $m=0$, put $u=s$. In that case $G\subseteq A$.
+
+\paragraph{Loss and response gain on the subgroup.}
+Let $z_i$ be the three representative signs. Against their actual
+selector choose a best response $f$. On mixed words take reference
+selectors $g_0$ equal to representative $i$ on $D_i$, and $f_0$
+equal to head $i$ when $z_i=+1,z_{i-1}=-1$. On the respective
+monochrome words preserve the original choices. The canonical
+mixed-mixed payoff contributes $3/8$, either one-sided monochrome
+contributes zero by reversal, and on two monochromes merging each
+triple gives an ordinary game of mass $1/16$. Thus
+$W(f_0,g_0)\le3/8+U/16$. The mixed-input contribution to the
+score at head $i$ against $g_0$ is $(z_i-z_{i-1})/4$, and it
+vanishes at an outside competitor. The monochrome contributes
+equally to all three heads and changes a head--outside contrast by
+at most $\mathbb E[1_{\rm mono}|X_i-X_k|]=1/4$.
+On mixed outputs the canonical winner consequently leads the other heads
+by at least $1/2$ and outsiders by at least $1/4$. Exchanging the
+stacks gives the same margins for $g_0$ against $f_0$.
+Restoring $g$ against $f_0$ loses at least $(r+\eta)/4$ on the
+ordinary compressed product space.
+
+Expose all unselected-to-representative sign ratios within each
+class and the absolute signs outside the classes. The three $z_i$
+remain independent and fair. First correct wrong-class selections on
+$D_i$ to representative $i$. For the remaining correct-class moves,
+write $t_i$ for the conditional fraction on $D_i$ whose sign is
+$-z_i$, and $v_{ik}=\mathbb E[X_k1_{\rm mismatch}\mid D_i]$.
+Here $T=\sum_i t_i=4Z$, where $Z=\sum_{j\,\rm residual} w_j I_j$
+and the $I_j$ are independent fair mismatch bits. The score change
+from $g_0$ at $k$ on this corrected move is $-\sum_i z_iv_{ik}/2$.
+Restoring all moves perturbs any contrast by at most $4(r+\eta)\le1/2$,
+so only outside competitors can improve on the canonical head.
+
+On the two mixed words with winning head $i$, that head is free
+on the remaining quarter $a=i+1$ and fixed on the others.
+Its term $\sum_b z_bv_{bi}$ is $T-t_a\pm v_{ai}$ on the two words.
+For every outside competitor the absolute value of the corresponding sum
+is at most $T$. With the original outside gap $1/4$, the two
+positive gains are bounded by the hinges at
+$T-1/4-(t_a\pm v_{ai})/2$. Their sum is convex in $v_{ai}$, so
+$|v_{ai}|\le t_a$ gives its maximum at an endpoint. Averaging over
+the eight sign words, with zero response gain on the two monochromes,
+gives the corrected-move bound
+\[
+ \tfrac18\{3(T-1/4)_++\textstyle\sum_a(T-t_a-1/4)_+\}
+ \le\tfrac58(T-1/4)_+ .
+\]
+For the inequality use the convex chord on $[0,T]$ and
+$\sum_a(T-t_a)=2T$. Both sides vanish at $T=0$.
+
+Restoring a wrong-class move in $D_a$ gives a fixed sign or a fixed
+multiple of $z_b$ with $b\ne a$. At most four of the eight words
+disagree with $z_a$. Thus the mismatched mass $\eta(z)$ on these
+inputs satisfies $0\le\eta(z)\le\eta$ and
+$\mathbb E_z[1_{\rm mixed}\eta(z)]\le\eta/2$. The additional
+contrast perturbation is at most $4\eta(z)$. Every corrected outside
+advantage was at most $T-1/4$. For $c\ge0$, the difference
+$(v+c)_+-v_+$ increases with $v$ and is convex in $c$.
+The chord on $[0,4\eta]$ therefore bounds the additional mean gain
+by $[(T-1/4+4\eta)_+-(T-1/4)_+]/2$, including zero when $\eta=0$.
+The calculation allows a label to be right on one quarter and wrong
+on another. Combining both response gains with the unilateral loss yields
+\[
+ \mathbb E[B\mid A]\le 3+U/2-2(r+\eta)
+     +4\mathbb E(Z-1/16)_+ +16\mathbb E(Z-1/16+\eta)_+ .
+\]
+For $H(b,v)=(b+\sqrt{b^2+v})/2$, the identity
+$z_+=(z+|z|)/2$ and Cauchy--Schwarz bound the positive-part
+expectation of a variable of mean $b$ and variance $v$ by $H(b,v)$.
+Since $\mathbb EZ=r/2$ and $\operatorname{Var}Z\le ur/4$, the
+subgroup discount from $3+U/2$ is at least
+\[
+ J(r,\eta,u)=2(r+\eta)-16H(r/2-1/16+\eta,ur/4)
+                            -4H(r/2-1/16,ur/4).
+\]
+
+\paragraph{A spectral bound on the residual mass.}
+Return to the original product law. Let $f_1(v)=v(1+\log(1/(4v)))$
+and $g_1(v)=v f_1(v)$, extended at zero by continuity. On a
+correct-label event of mass $w_j$ in a quarter, the two fixed
+input-coordinate moments are $w_j,-w_j$. The remaining signs on the
+quarter are independent fair bits before restriction to the label
+event, whose conditional probability is $4w_j$. For every unit
+coefficient vector $c$ on those signs,
+$\mathbb E\exp(\lambda c\cdot X)\le\exp(\lambda^2/2)$.
+Jensen after restriction and optimization in $\lambda$ bound the
+squared conditional mean vector by $2\log(1/(4w_j))$.
+Thus half the squared norm of the unconditional first-moment column
+is at most $g_1(w_j)$. The half-range of a vector is at most its
+Euclidean norm divided by $\sqrt2$. Independence of the physical
+output signs and subadditivity of half-range therefore bound the
+mean contribution of correct columns by $\sqrt{\sum_jg_1(w_j)}$.
+The wrong mass costs at most $\eta$. Merging the equal input hats
+on the monochromatic quarter bounds its contribution by $U/4$.
+
+Suppose $m\ge1$ and put $R_*=mu+r$. The function $f_1$ increases
+up to $f_1(1/4)=1/4$. Charge each residual unit at $f_1(u)$.
+For a selected light atom $w$ charge its first $u$ units at
+$f_1(u)$ and the rest at $1/4$, since
+$g_1'(w)=w(1+2\log(1/(4w)))<1/4$ throughout $0<w\le13/640$.
+Each heavy unit costs at most $1/4$. Unless $w(g)\le U/4+3/10$,
+squaring the preceding bound gives
+\[
+ R_*<R(\eta,u)=\frac{(3/4-\eta)/4-(3/10-\eta)^2}{1/4-f_1(u)} .
+\]
+Here $3/10-\eta>0$ and $s\le13/640<1/4$.
+
+\paragraph{An exterior bound on the original product.}
+For any fixed triple of target signs, every matching high word has
+all its heavy signs correct. If $Q$ is the light mismatch weight
+at those targets, \eqref{eq:triangle-sharp-prices} bounds its
+positive excess by $(32s/13)(1-Q/s)_+$. Fix $a>0$ and put
+$\lambda=a\log(2)/u$. Since $(s-Q)_+\le
+\exp(\lambda(s-Q)-1)/\lambda$, each selected light supplies a
+factor at most $(1+2^{-a})/2$ in the exponential moment.
+For a residual weight $v\le u$, the chord of the convex function
+$\log((1+e^{-\lambda v})/2)$ on $[0,u]$ bounds its factor
+by $((1+2^{-a})/2)^{v/u}$. Sum over the eight target triples.
+Their heavy matches cost $2^{-(N-m)}$ each and are independent of
+the light bits. Dividing by $\Pr(A)=8\,2^{-N}$ and using
+$m+r/u=R_*/u$ gives
+\[
+ \frac{\mathbb E[(B-L)_+1_{A^c}]}{\Pr(A)}
+ \le P(r,\eta,u,a)=\frac{32u}{13\exp(1)a\log 2}
+  2^{(as+R(\eta,u)\log_2(1+2^{-a})-r)/u}.
+\]
+Only cases with $m\ge1$ require this bound.
+
+\paragraph{Exact continuum check.}
+The integer checker partitions $[0,3/80]$ into 512 equal closed
+slabs $[\alpha,\beta]$. Write $n(\eta)=39/400+7\eta/20-\eta^2$,
+$s_+=s(\alpha)$, and let $b_a$ be an upper enclosure of
+$\log_2(1+2^{-a})$. On a slab use
+\[
+ D=\max\{1/20,\ 2^{-13}+\min_{a=4,\ldots,9}
+                   (a s_+ +4n(\beta)b_a)\}.
+\]
+The checker verifies $s_+\le D\le1/8-\beta$ and bisects
+$[0,s_+]$ into intervals $[v,w']$. For $r=D$ and $r=D-u$ use
+respectively $[r_-,r_+]=[D,D]$ and $[D-w',D-v]$.
+A lower enclosure of $J$ uses $2(r_-+\alpha)$ and both larger
+hinges at $r_+,\beta,w'$. An upper enclosure of $R$ uses
+$n(\beta)/(1/4-\overline f_1(w'))$, with positive denominator.
+Let $K=a s_++\overline R b_a-r_-$. In $P$, use prefactor
+$32w'/(13\exp(1)a\log 2)$ and exponent $K/w'$ for $K\le0$
+or $K/v$ for $K>0,v>0$. If $K>0,v=0$ discard that price.
+This also covers arbitrarily small positive $u$ and the last
+slab where $s$ can approach zero. At both endpoints the same
+price proves $J\ge P$. At fixed $u,\eta$ the square roots in $J$
+have radicand $r^2/4+(c+u/4)r+c^2$, $c=-1/16$ or $c=\eta-1/16$.
+Their second derivatives are nonnegative since
+$c^2-(c+u/4)^2\ge0$. Thus $J-P$ is concave in $r$, proving the
+whole interval. For $m=0$ the checker verifies $J(D,\eta,s)\ge0$,
+and $J(0,\eta,s)=2\eta$ gives all intermediate $r$ by concavity.
+
+For reproducibility the outward dyadic grid is $2^{-24}$. On
+$1\le z\le2$ write $y=(z-1)/(z+1)$ and bound $\log z$ by
+$2(\sum_{i=1,3,\ldots,9}y^i/i+y^{11}/(11(1-y^2)))$ from
+above, omitting the remainder for a lower bound. Use powers of
+two to reduce the logarithm in $f_1$ to this interval. The checker
+bounds $\log(1+t)$ by $t-t^2/2+t^3/3$ for $t=2^{-a}$,
+$1/(\exp(1)\log2)$ by $8/15$, square roots by upward integer
+square roots and powers $2^x$ by rounding $x$ up to a multiple
+of $1/64$ and comparing integral 64th powers. For $x\le-30$
+the upper $2^{-30}$ suffices. The 4,129 final boxes use prices
+$4,5,6$ respectively 2,383, 1,622, and 124 times, with maximum
+bisection depth nine.
+
+Finally the discount $J$ on $A$ pays for the positive excess
+off $A$. When $m=0$ the excess off $A$ vanishes. Therefore
+$8w\le L+\Pr(A)(3+U/2-L)\le L+(U-2/5)/2$,
+using the cyclic lower bound $U\ge2/5$. Together with the
+alternative preceding the spectral bound this proves
+\eqref{eq:triangle-alternatives}.

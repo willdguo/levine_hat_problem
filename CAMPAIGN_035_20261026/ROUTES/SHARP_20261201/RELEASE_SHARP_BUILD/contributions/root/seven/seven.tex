@@ -1,0 +1,110 @@
+\subsection{The seven-hat chart}\label{sec:sharp-seven}
+Set \(L=16/5\) and retain the contrary assumption \(w>2/5\) used
+for the global pointwise exclusions. On a fixed maximizing anchor, suppose some \(y\) with
+\(B(y)>L\) has the seven-hat chart of raw value \(C=205/64\).
+We show that every such \(y\) has the same chart type and that
+\(\mathbb E B\le L\).
+
+For a chart with tight nonnegative exterior weights \(n_a\), let
+\(m=\sum_a n_a\), \(w_j=m^{-1}\sum_{a:a\cdot j=1}n_a\), and
+\[
+ F_x(r)=\sum_{j=1}^{15}w_j A_j(x)(-1)^{r\cdot j},\qquad
+ D_x(r)=\max_sF_x(s)-F_x(r).
+\]
+Writing \(C_y=\mathbb E\max_sF_X(s)\) for its raw price, all fifteen
+exteriors dominate \(B(y)\), so the actual decoder satisfies
+\(\mathbb E D_X(r_y(X))\le C_y-B(y)\). Use the normal vector
+\((1,0,0,0,2,0,1,1,0,0,0,2,0,1,0)\) for the seven-hat chart.
+Its mass is eight. Direct summation over the 128 sign words gives
+\(C_y=205/64\).
+
+\paragraph{Matching physical charts.}
+The seven oriented anchor witnesses are fixed. Choose a basis of the
+first formal anchor and a single exterior lift. In the second chart try
+all \(168\) ordered bases of its anchor. In these coordinates let the
+star of a physical hat be the subset of the seven interior positions
+incident to it. A physical vertex identification must carry equal
+stars to equal stars. Enumerating all bijections within each equal-star set
+therefore exhausts the possible vertex identifications. Test whether at all seven slots the directions agree
+after a reversal and Walsh change, with signs
+\((-1)^{b+u\cdot v}\), \(b\in\mathbb F_2\), \(u\in\mathbb F_2^3\).
+Apply this same change to the second full chart, extending \(u\) with
+fourth bit zero. Every remaining identification of physical signs is described by a
+partial injection between the two
+lists of hats outside the common anchor. Give every unmatched hat a
+fresh label. This permits arbitrary coincidences between the two sets
+of external hats and preserves all physical signs on the anchor.
+
+After the alignment let \(r,s\) be the normalized four-bit output
+frequencies for the same selected physical label. They have the same
+first three bits. A change of exterior lift multiplies the corresponding
+exterior generator by an anchor element, translating the eight product
+slots by a fixed anchor vector. Any remaining fixed sign per slot can
+be absorbed by its directed test pair. Thus the sign at a product slot
+\(v\in\mathbb F_2^3\) is
+\((-1)^{r|_H\cdot v+\epsilon}\), where \(\epsilon\) is the XOR of the
+two fourth bits. All frequencies outside the actual selection rule are
+permitted in the following maxima and minima.
+
+The only repeated-triangle interior matching the seven-hat family has
+seven-hat normal 6. At its repeated positions
+\(J=\{1,6,7,8,14,15\}\), let \(I_x(r)\) indicate a negative
+\(A_j(x)(-1)^{r\cdot j}\) for some \(j\in J\). A correct triangle prescription makes all six products nonnegative
+on mixed words, and on a monochromatic triangle all six contrasts vanish.
+A coexisting high triangle therefore gives \(\mathbb E I<3/80\). On the seven-hat
+chart the exact 128-word sum of
+\(\max_r\{8F_x(r)-12I_x(r)\}\) is \(3208\). This bounds
+\(B(y)\le(3208/128+12(3/80))/8=2041/640<L\).
+
+For two remaining matched charts, with one seven-hat chart, compute
+\[
+ J_{12}=\mathbb E\min_{r|_H=s|_H}\{D_X(r)+D'_X(s)\}.
+\]
+The expectation uses the independent fair signs of their physical
+union. If both are above \(L\), necessarily \(J_{12}<C_y+C_z-2L\).
+After the previously proved global chart exclusions, the nontriangle
+matches with a distinct family are six two-hub charts at seven-hat
+normals \(1,7,8,14\), and three five-hat charts at normal \(9\).
+There are \(13{,}776\) such aligned placements. The smallest excess of
+\(J_{12}\) over \(C_y+C_z-2L\) in each of these normals is, respectively,
+\(79/8960,23/1120,79/8960,23/1120,1/3840\), in the order
+\(1,7,8,14,9\). All are excluded. Of the 960 seven-hat against
+seven-hat placements, exactly 30 survive the same test, two for each
+first normal. The verifier checks its ten priced representatives
+against the catalogue by explicit linear changes, physical hat
+bijections and sign phases. It computes every \(J_{12}\) by taking the
+minimum loss in the two lifts separately for each old restriction and
+then the minimum of their sums across the eight restrictions.
+
+\paragraph{Paying the upper tail.}
+Fix one of the 30 remaining pairs and its eight actual product
+witnesses. Let \(D=(7/4)(D_X(r)+D'_X(s))\),
+\(t_0=(7/4)(2C-2L)=7/640\).
+For a group of slots with signed sum \(T_X(r,s)\), its upper at this
+budget and price \(\lambda\ge0\) is
+\[
+ \mathbb E\max_{r|_H=s|_H}\{T_X(r,s)-\lambda D\}+\lambda t_0 .
+\]
+For every placement and every assignment of eight ordered physical
+test pairs, the sum of the priced group uppers is at most \(L\),
+with total price at least \(1/2\). The finite verification uses all
+prices \(k/4\) for \(k\in\{2,3,4,6,8,12,16,24,32,64,128\}\) as
+available choices. It bounds a prefix jointly and the remaining slots
+by individual suprema, or extends the prefix by one more ordered pair.
+An extension may use any two known distinct labels, one known and one
+fresh in either order, or two fresh labels. Fresh signs are integrated
+independently, and a label already used in the prefix remains known.
+At the last slot the verifier computes a joint upper for each possible
+completion. Prices are selected after taking the expectation for the
+prescribed tuple of physical pairs. Every verified group pays its
+price times the same unconditional mean loss.
+
+It follows, for any two \(y,z\in G=\{B>L\}\) in this branch, that
+\[
+ L-B(yz)\ge\frac78\big[(B(y)-L)+(B(z)-L)\big].
+\]
+Indeed \(\mathbb E D\le(7/4)(2C-B(y)-B(z))<t_0\).
+For \(p=\Pr(G)>0\), the product of two independent uniforms on \(G\)
+has density at most \(1/p\) under the original group law. Therefore
+\(\mathbb E(L-B)_+\ge(7/4)\mathbb E(B-L)_+\), which gives
+\(\mathbb E B\le L\). The case \(p=0\) is immediate.

@@ -1,0 +1,38 @@
+{
+  "old-half.json": {
+    "sha256": "bcb488d832ae2bafcdcb7f1d8107e9f56b1160c062895c21ac340c5fce9da9dc",
+    "slope_counts": {
+      "13/48": 24,
+      "5/16": 36,
+      "7/16": 72
+    }
+  },
+  "old-lift.json": {
+    "sha256": "5c6c32f6699b2dde6b8c46e26b9654aae254aa51a03bb0c9a186930b478e32fb",
+    "slope_counts": {
+      "3/8": 72,
+      "5/24": 60
+    }
+  },
+  "old-minus.json": {
+    "sha256": "0b4c299f9561860186cbfb091440c446bead22a3bb037317c06034493b02c57d",
+    "slope_counts": {
+      "1/4": 72,
+      "1/6": 60
+    }
+  },
+  "quarter.json": {
+    "sha256": "357880639d4756f78557fe29b0f9d0539e22198bf611f1f8cca7f5b85cd97741",
+    "slope_counts": {
+      "1/4": 116,
+      "15/32": 460
+    }
+  },
+  "wrong-lift.json": {
+    "sha256": "ae16f16db69a44f9aa5194ce12553c3ecf3896e8d274098a7a6cb4f7cea95b5f",
+    "slope_counts": {
+      "1/4": 116,
+      "3/8": 460
+    }
+  }
+}

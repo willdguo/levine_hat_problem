@@ -1,0 +1,33 @@
+\paragraph{Triangle.}
+Write \(x=M-\ell=1/48\), \(e=3x/4\) and \(k=13x/32\). The physical triangle chart gives three common directed mixed quarters \(D_i\) of measure \(1/4\) and disjoint classes \(J_i\) of possible physical output labels with the three distinct prescribed old frequencies. Indeed two prescriptions disagreeing on one mixed three-hat word differ on mass \(1/8>2e\), and the old anchor test in Section~2 excludes a normal that merges these restrictions. Give each \(j\in J_i\) weight \(w_j=\Pr(D_i,g=j)\). Let \(\eta\) be the total mass of wrong-class choices on the mixed head. For each \(y\in G=\{B>\ell\}\), one target sign is prescribed per class. The total correct-class weight \(q_y\) with the wrong sign satisfies the pinned triangle prices \(q_y+\eta\le3(M-B(y))/4\) and \(q_y+\eta/4\le13(M-B(y))/32\). An empty \(G\) is immediate. Otherwise
+\[
+   0\le q_y<s:=\min(e-\eta,k-\eta/4),\qquad \eta<e .
+\]
+
+We need the physical repair on a slightly larger neighborhood than in the published two-sided estimate. For reciprocal cyclic mixed rules \(f_0,g_0\), keep the respective original continuation on monochrome. Let \(h,o\) be the unconditional mixed probabilities that \(g\) chooses, respectively, a wrong head or an outside hat, put \(m=h+o\), and write \(m_f\) for the other mixed mismatch. The mixed head scores against a reference rule are \(1/2,0,-1/2\); the monochrome scores coincide on the heads, and a head-versus-outsider monochrome difference has magnitude at most \(1/4\). Thus the losses from changing each reference rule separately are at least \(h/2+o/4\) and \(m_f/4\). The remaining bilinear term
+\[
+ \E[(X_{f(Y)}-X_{f_0(Y)})(Y_{g(X)}-Y_{g_0(X)})]
+\]
+is at most \(4m m_f\) by independence. It is also at most \(2h+5o/4\). For fixed erroneous \(X\), two distinct fixed head signs differ with probability \(1/2\). For an outside choice, a positive term requires two sign changes and positive product of the two reference signs. Exactly five of the eight opposite head words are mixed with positive reference product: on each of the two possible winning indices at a fixed transition endpoint both words give positive product, and on the remaining index exactly one does. The outside hat differs from the reference sign independently with probability \(1/2\). This gives the \(5/4\) coefficient. When \(m\le1/16\), the term is at most \(m_f/4\). For \(1/16<m\le5/64\), maximizing \(\min(4m m_f,2h+5o/4)-m_f/4\) over \(m_f\ge0\) gives at most \((2h+5o/4)(1-1/(16m))\le h/2+o/4\). Hence either case gives \(w\le3/8+U/16\), since the two reciprocal reference rules have mixed contribution \(3/8\) and residual contribution at most \(U/16\).
+
+Select every label of weight greater than \(s\), called heavy. If necessary add the largest remaining positive weights until the discarded mass \(r\) is at most \(D=5/64-\eta\). Every bin has a selected label because its mass is at least \(1/4-\eta>D\). Let \(N\) be the number selected and \(A\) the event that their signs are equal within each class. It is a subgroup of probability \(8\,2^{-N}\), invariant under \(T\) by constancy of each class's old frequency. Conditional on \(A\), identify the selected labels of each class with a representative. The three representatives and all other output hats are independent fair signs. The mixed mismatch is at most \(r+\eta\le5/64\), so the repair just proved gives
+\[
+     \E[B\mid A]=8\E[R_g\mid A]\le3+U/2\le3+13/64.
+\]
+
+We claim \(\Pr(G)\le\Pr(A)\). With no selected light labels, \(G\subseteq A\). Otherwise let \(m\ge1\) be their number and \(u\le s\) their smallest weight. Then \(r>D-u\) by minimality. For a fixed triple of target signs let \(Q=\sum w_jZ_j\) sum the light error, using independent fair bits \(Z_j\). Choose \(\lambda>0\) by \(e^{-\lambda u}=1/64\). Each selected weight is at least \(u\). On the interval from zero to \(u\), convexity bounds \(\log_2((1+e^{-\lambda w})/2)\) above by its chord from zero. Exponential Markov therefore gives
+\[
+ \log_2\bigl(2^m\Pr(Q<s)\bigr)
+   \le\frac{6s+(mu+r)\log_2(65/64)-r}{u}
+\]
+when the probability is positive. Here \(mu+r\le3/4\), and \(65^{44}<2\cdot64^{44}\). Since \(u\le s\le k-\eta/4\),
+\[
+  6s+(mu+r)\log_2(65/64)+u+\eta
+       <7k+3/176<5/64 .
+\]
+Together with \(r>D-u\) this gives \(\Pr(Q<s)\le2^{-m}\). The \(N-m\) heavy signs must all match their targets independently of these light signs. Summing over eight candidate triples gives \(\Pr(G)\le8\,2^{-N}=\Pr(A)\).
+
+On \(A^c\), only \(G\) can exceed \(\ell\), and its excess is at most \(x\). Since \(\ell-3-13/64>x\), the conditional deficit on \(A\) pays that excess. More precisely,
+\[
+       \E B\le\ell+(3+13/64-\ell)\Pr(A)+x\Pr(G)\le\ell .
+\]

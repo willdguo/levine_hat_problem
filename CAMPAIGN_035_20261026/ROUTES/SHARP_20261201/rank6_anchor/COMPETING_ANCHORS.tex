@@ -1,0 +1,59 @@
+\subsection{Nonlinear competing anchors}
+Let $T$ be a three-generator anchor maximizing its sum of seven
+half-ranges over all homomorphisms into the physical output sign group.
+For an extension $S_y$ write $r_j\in\mathbb F_2^4$ for the frequency
+of physical output label $j$. Denote the fifteen prescribed directed
+input arrows by $A_v$ and their actual scores by $w_v$. For $d\ne0$
+let $L_d=\sum_{d\cdot v=1}w_v$. Then $B=\min_d L_d$ and the
+old anchor has interior sum $\sum_v w_v-B$; both assertions hold
+also when several exteriors attain the minimum.
+
+Choose any map $k:\mathbb F_2^4\to\mathbb F_2^3$, without a
+linearity requirement, and any seven directed physical input pairs
+$A'_t$, $t\in\mathbb F_2^3\setminus\{0\}$. Set
+$(T't)_j=(-1)^{k(r_j)\cdot t}$ for every physical output label.
+This is a homomorphism in $t$, including when labels have identical
+frequencies or the resulting anchor has a kernel. By global maximality
+and the definition of the half-range,
+\[
+ \sum_v w_v-B\ \ge\ \sum_{t\ne0} R_g(T't)
+ \ \ge\ \mathbb E_X\sum_{t\ne0}A'_t(X)(-1)^{k(r_{g(X)})\cdot t}.
+\]
+Consequently $B$ is at most the total score of all fifteen arrows
+minus the latter expectation. This upper bound is independent of the
+unknown minimizing exterior normal. It remains valid if $k$ and the
+seven competing pairs are chosen for the particular extension.
+
+Take a nonnegative integer combination of any of these upper bounds
+and the original $B\le L_d$ inequalities. Divide by the sum of the
+multipliers. If a comparison also uses extremality prices, it may add
+nonnegative multiples of
+$\mathbb E[(X_{i_v}-X_k)(-1)^{r_{g(X)}\cdot v}]$
+or
+$\mathbb E[(X_k-X_{j_v})(-1)^{r_{g(X)}\cdot v}]$
+to its numerator, since $(i_v,j_v)$ is a maximizing directed
+pair. All expressions are linear in the sign word on the finite
+union of their physical heads. Conditional on that word, maximize
+over the sixteen possible values of the common frequency $r_{g(X)}$
+and average over all fair head words. This gives a rational upper
+bound for any dependence of $g$ on the other input hats. A Walsh
+shift of the four-bit frequencies merely relabels the sixteen
+arguments of each competing map and can be absorbed into $k$.
+
+For the four surviving physical classes in quotient rank six,
+the stored prices give
+\[
+\begin{array}{c|c}
+ \text{unanchored minimax value}&\text{maximizing-anchor upper bound}\\\hline
+ 6557/2048&106407/33280\\
+ 2869/896&13677248489/4294967424\;\text{ or }\;54683147231/17179869184\\
+ 4933/1536&109675154735/34359740416
+\end{array}
+\]
+All four upper bounds are below $16/5$. These four certificates
+use no extremality prices. The standard-library checker in
+\texttt{rank6\_anchor/verify.py} reconstructs each physical graph,
+forms the integer coefficient of each head and each full frequency
+from the indicated exteriors and the competing seven-arrow
+comparisons, then verifies the average of the sixteen-way maximum
+without numerical optimization.

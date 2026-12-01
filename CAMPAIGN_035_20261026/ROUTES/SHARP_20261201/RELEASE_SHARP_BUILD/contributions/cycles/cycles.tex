@@ -1,0 +1,148 @@
+\subsection{The two cycle classes at \texorpdfstring{$16/5$}{16/5}}
+Fix a maximizing three-generator anchor and its seven directed
+maximizing pairs as in the physical extension comparison. Suppose
+every extension with $B(y)>16/5$ belongs to one of the two five-cycle
+classes of that comparison. Then $\mathbb E R_g\le2/5$.
+The same conclusion holds for finite cylinder strategies of any
+dimension. The following finite comparison uses the two oriented
+templates and allows an arbitrary output graph for the rule.
+In fact their ideal falling-arc selectors realize all ten unordered
+pairs of their five output labels on antipodal mixed words.
+
+Choose the canonical order of a template's five physical input hats.
+Write $a\ne0$ for the normal of the old three-space, $e_v=(i_v,j_v)$
+for its fifteen directed arrows, $c(x)$ for its prescribed cell on a
+mixed word $x$, and $r_i$ for the full target frequency of cell $i$.
+Set $A_v(x)=(x_{i_v}-x_{j_v})/2$.
+For every exterior normal $s$ define the integer table
+\[
+ D_s(x,r)=\sum_{s\cdot v=1} A_v(x)(-1)^{r\cdot v}.
+\]
+The baseline exterior $b_s^0$ is the mean of $D_s(x,r_{c(x)})$ on all
+32 words, with zero on monochrome words. If a mixed mass is moved from
+its prescribed frequency to $r$, its defect is the vector
+$D_s(x,r_{c(x)})-D_s(x,r)$.
+Every exterior sum is at least $16/5$. The exterior of $a$ is
+smallest because its complementary interior is the globally
+maximizing anchor. These give fifteen defect budgets $b_s^0-16/5$
+and fifteen difference budgets $b_s^0-b_a^0$. A mixed word has
+capacity $1/32$. The extremality of both indicated heads at each
+position $v$ also gives five upper and five lower comparisons with
+the other heads. Their baseline totals and defects use
+$(x_{i_v}-x_k)(-1)^{r\cdot v}$ and
+$(x_k-x_{j_v})(-1)^{r\cdot v}$ respectively. The two monochrome
+words have zero head contrasts in all these budgets.
+
+\paragraph{A fixed five-cell partition.}
+First suppose the five mixed cylinders and their projected frequencies
+are common among the merged extensions under consideration. With five
+distinct projected frequencies simply partition
+the labels by the eight possible old frequencies. With two equal old
+frequencies split that class into two bins, assigning a label to the
+cell in which it has larger input mass and breaking ties by a fixed
+rule. Include labels of zero mass arbitrarily. Take the group of
+individual bin flips together with the anchor translations. When
+studying an orbit which contains a qualifying cycle point, fix such a
+point $y_0$, condition on the anchor translate and the flips of unused
+classes, and denote the five independent fair target signs by $z_i$.
+In a formally empty bin use an independent dummy sign. Uniform
+sampling of these generators gives uniform measure on the orbit.
+
+Each erroneous mixed word contributes a move from $z_i$ to $\pm z_j$
+or a constant sign. A label in the shared class of $A,B$, heavier in
+$A$, has masses $h\ge l$. If its fourth sign at $y_0$ matches $A$,
+move only the lighter mass $l$ in $B$ to $z_A$. Otherwise match $l$
+units of the heavier mass to $l$ of the lighter mass. Both paired
+words from $A,B$ move to $-z_A$. The remaining $h-l$ gives
+a self-flip in $A$. In this paired move only the word from $A$ has
+wrong full frequency, so only that word contributes exterior and
+extremizer defects. Both consume word capacity. This decomposition
+works with arbitrary allocations within a cell by pairing normalized
+word marginals. All other wrong full frequencies incur their own
+defects, and an unused bin may contribute either constant. Thus the
+nonnegative move masses $p_e$ satisfy the stated linear budgets
+$Ap\le b$. These budgets are those of the actual seed extension,
+even though the comparison averages its bin-sign translates.
+
+Let $V_{ki}=\sum_{c(x)=i}x_k$. For a reference pattern $z$, start
+with $h=Vz/32$. A move on $x$ from $z_i$ to $u$ adds
+$p_ex(u-z_i)$ to $h$. A paired move adds both terms.
+Put $T_z=\sum p_e|u-z_i|$, counting both terms of a pair. The five
+entries of $h$ are the mixed scores at the nominated heads. The ideal
+mixed scores vanish at all other input hats, so their actual mixed
+scores have absolute value at most $T_z$. Monochrome inputs contribute
+the same to all head scores. For an arrow involving an outside hat
+the absolute conditional mean of the arrow is at most $1/2$ on the
+monochrome input event (the five equal heads collapse to one
+independent fair sign). Consequently twice the actual half-range is
+bounded by
+\[
+ \max\{\max h-\min h,\;\max |h|+T_z+1/16,\;2T_z+1/16\}.
+\]
+Let $F(p)$ be half of this upper bound averaged over all 32 patterns.
+It is convex. Its value at $p=0$ is $201/512$ in both templates.
+
+A nonnegative integer vector $\lambda$ gives move costs
+$c_e=(\lambda A)_e$. If $Q=\lambda b>0$ and all $c_e>0$, the
+feasible set lies in the convex hull of zero and the single-move
+vectors $(Q/c_e)\mathbf e$. Check $F\le2/5$ at all these points.
+Alternatively, $\lambda A\ge0$ and $\lambda b<0$ exclude the anchor
+outright. The integer tests give
+\[
+\begin{array}{c|l|l}
+ \text{tie choices}&\text{infeasible old normals}&\text{all other old normals}\\\hline
+ (2,4)&3,4,5,13,15& F\le2/5\\
+ (4,4)&4,6,7,8,13& F\le2/5
+\end{array}
+\]
+Indices are nonzero four-bit integers as in the pinned templates.
+The local calculations use $30$ individual word capacities and allow
+arbitrary conditional laws on each word.
+
+\paragraph{Compatibility of the old-frequency prescriptions.}
+The feasible merged anchors in each template have normal
+$1,9,10,12,$ or $14$ and use four old physical hats. Each
+distinct-projection anchor uses five. Since the old seven pairs
+are fixed, these two possibilities cannot coexist. In the
+distinct-projection case the partition by all eight old frequencies
+already suffices, irrespective of how the charts vary.
+
+For a feasible merged seed, number the four old hats $0,1,2,3$ and
+its fifth hat $4$. Identify its old formal coordinates with the first
+basis of the normal's kernel in lexicographic order. This uses only a
+common formal relabeling, physical permutation, global reversal and
+a common old Walsh shift. For a second template enumerate all
+ordered bases of its old kernel, all relabelings of the four old hats,
+both global input signs, and all eight old Walsh shifts. Retain only
+instances with the exact same seven ordered old arrows.
+These cover all possibilities under the original catalogue symmetry because
+a full Walsh shift restricts to an old Walsh shift, and changing the
+fourth formal coordinate cannot alter the old restrictions.
+There are twenty retained identifications per base. The second fifth
+hat is either $4$ or one fresh hat $5$.
+
+Let $u_i(r)$ denote the old frequency of full character $r$ in
+chart $i$, including its old shift. At every assignment $x$ to the
+five or six union hats the two physical full frequencies must satisfy
+$u_1(r)=u_2(r')$, because both report the same selector label and
+the same three original output signs. Conditional on the union hats
+the remaining inputs may supply an arbitrary joint distribution on
+these 32 allowed pairs. For each chart retain its fifteen exterior
+lower bounds, fifteen anchor-minimality inequalities and the two head
+extremizer comparisons at each other head. If the two projected
+mixed-word maps or their unordered five-cell refinements differ, the
+checker supplies nonnegative integer weights. On every union word
+take the largest combined left side over the allowed frequency pairs,
+and average the results. The exact average is strictly below the
+combined lower bound. This excludes a common physical selector.
+In particular all identifications with a fresh fifth hat are excluded.
+The surviving identifications on the same five hats have identical
+projected maps and identical unordered five-cell refinements.
+These conclusions are checked separately for all ten feasible
+merged base template-normal choices.
+
+Thus the partitions used in the orbit comparison exist in both
+cases. Every orbit touching $\{B>16/5\}$ has conditional mean
+$R_g\le2/5$. It is anchor-invariant, giving $\mathbb E B=
+8\mathbb E R_g$ within that orbit. Other orbits have $B\le16/5$
+pointwise. Averaging proves the result.

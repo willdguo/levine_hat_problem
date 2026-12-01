@@ -1,0 +1,45 @@
+\begin{lemma}\label{lem:raw-book-endpoint}
+At the raw exterior cutoff $L=1447/448$ the surviving physical four-charts
+are the 107 records in the fourteen classes of the November catalogue.
+\end{lemma}
+\begin{proof}
+In the signed and unsigned total tests replace $1938/320$ by
+$15L/8=21705/3584$. The required strict bound on the mean distance to
+a nonzero simplex word becomes $31/2-15L/4=6071/1792$. The mixture
+tests compare their doubled prices against $2L=1447/224$.
+These are all the cutoff occurrences in the four integer verifiers.
+The quotient enumeration at these values retains
+$12,130,1522,5952,2541,269,18,1,0$ orbits in ranks one through nine.
+The unique rank-eight orbit has leader sum 864, and the zero-cut and
+vertex-star corrections exclude it in physical ranks eight through eleven.
+Its physical rank twelve is included in the higher-rank scan. The search on the remaining orbits and
+the integer sign checks are specified by \texttt{replay.py}.
+The residual price bank gives at most $155/48<L$ on the 52 additional
+low-rank classes. All surviving records thus have one of the fourteen
+previously identified types.
+\end{proof}
+
+\begin{theorem}
+For unrestricted measurable strategies, $V_2\le160999/458752$.
+\end{theorem}
+\begin{proof}
+Write $L_0=323/100$, $C=727/224$ and fix an interior maximizing
+the sum of its seven unpriced ranges, as in the physical-extensions
+theorem. If no exterior exceeds $L_0$, then $8w\le L_0$.
+If an exterior above $L_0$ is a triangle or five-cycle, the
+November bounds imply $8w\le L_0+(13/4-L_0)/64$.
+Both bounds are below $L+(C-L)/32$. In the remaining case a book
+extension fixes the degree profile of the seven interior edges.
+Every extension exceeding $L$ belongs to the classes in
+Lemma~\ref{lem:raw-book-endpoint}. A putative triangle would have
+its twelve repeated positions at least $1/2-(3/2)(13/4-L)$.
+The interior cannot contain its kernel plane, since the resulting
+exterior would exceed $13/4$. The other interiors have repeated
+edges. Neither they nor the two cycle classes have the book
+anchor's degree and multiplicity profile, as verified in the
+November anchor table. Every exterior exceeding $L$ is therefore
+a book. Since $C-L=1/64$, the physical book estimate applies
+at this endpoint. It yields $8w\le L+(C-L)/32=46311/14336$.
+Taking the supremum and converting correlation to success probability
+gives the stated bound.
+\end{proof}

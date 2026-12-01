@@ -1,0 +1,32 @@
+{
+  "cutoff": "155/48",
+  "pin": "5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4",
+  "quotients": {
+    "1": 12,
+    "2": 130,
+    "3": 1522,
+    "4": 5952,
+    "5": 2541,
+    "6": 269,
+    "7": 18,
+    "8": 1
+  },
+  "low_raw": 769,
+  "low_orientations": 4038,
+  "low_graphs": 13606971,
+  "high_tested": 7247797,
+  "high_residuals": 97,
+  "high_graphs": 68136,
+  "high_surviving": 0,
+  "additional_low_prices": [
+    "239/76",
+    "205/64"
+  ],
+  "classes_above_cutoff": 14,
+  "hashes": {
+    "quotients.data": "d5bb63a7ff79dfb0b8b72550c8c6ae1369550480b315c2301c794584516fa21c",
+    "low.data": "fd18bc107d5e8f5c57cc336a80d9eeeb945206810468855476317a779bc9558d",
+    "high.data": "41c79f863aea3c3ed2643f391075d158ae207482569c92b1c81a6bbd68903b25",
+    "physical.data": "0c17b99424d6c9314c3ff141196ac067b45fef8ce8467d46f15536eb3fe58630"
+  }
+}

@@ -3,6 +3,7 @@ from collections import Counter
 from fractions import Fraction
 from itertools import product
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -14,7 +15,7 @@ CHARS = [[1 - 2 * ((v & r).bit_count() % 2) for v in range(1,16)] for r in range
 EXTERIORS = [[v for v in range(15) if char[v] < 0] for char in CHARS[1:]]
 
 def bank():
-    return json.loads(subprocess.check_output(["git", "show", f"{PIN}:{BANK}"], cwd=HERE))
+    return json.loads(subprocess.check_output(["git", "show", f"{PIN}:{BANK}"], cwd=os.environ.get("LEVINE_PINNED_REPO",HERE)))
 
 def physical(record):
     o, _, half, *stars = map(int, record.split())

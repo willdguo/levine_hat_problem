@@ -1,0 +1,7 @@
+# Release at 4921/1524
+
+The standalone LaTeX source levine-bound.tex and its compiled PDF prove 7/20 ≤ V₂ ≤ 17113/48768. The remaining gap is 221/243840. The proof applies to both independent infinite stacks and arbitrary measurable selections. Its only baseline is the November 28 physical/Walsh checkpoint at commit 5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4.
+
+The LaTeX source carries an embedded checksum-verified supplement. A full replay from a checkout with the pinned object regenerates the low and high native censuses concurrently; both check the same quotient fingerprint. The low-rank program checks the original fourteen classes, 48 additional triangles and all required local error prices. The same launcher then runs the exact triangle inequalities, six cycle tests and the full book product test at the actual cutoff. The latter covers five standard layouts and the 189 nontranslation matchings. Its 165 incompatible and 24 priced cases are recorded in the paper. Only the source and PDF need be distributed.
+
+Run python3 build.py to reconstruct the two files from this folder. The manuscript's final page gives the fresh proof-replay command. The clean combined transcript from that command is replay-fresh.log. Its supplementary cross-check on independent precomputed native data is replay-output.log. A completed RELEASE.json identifies the distributed bytes, the exact embedded auxiliary files and the two transcripts. Earlier releases are retained in separate RELEASE_155_BUILD and RELEASE_BUILD folders.

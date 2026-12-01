@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,upquote,amsmath,amssymb,amsthm,booktabs,geometry,xcolor}
+\geometry{letterpaper,top=.80in,bottom=.76in,left=.88in,right=.88in}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,urlcolor=blue!45!black,citecolor=blue!40!black]{hyperref}
+\hypersetup{pdftitle={An upper bound for Levine's two-player hat problem}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\setlength{\emergencystretch}{1.4em}
+\title{An upper bound for Levine's two-player hat problem}
+\author{}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We refine the physical-extension comparison at the November 28 checkpoint. An exact census at cutoff @@ELL@@ leaves fourteen previously extremal classes and forty-eight further repeated-triangle classes. We identify their common physical structure and pay for the upper tail on a subgroup where selected hats have equal signs. A cycle orbit estimate and a product comparison for books bound the two other families. This gives the following unrestricted bounds for two independent fair stacks,
+\[
+  \frac7{20}\le V_2\le @@UPPER@@=@@DECIMAL@@\ldots .
+\]
+The interval has width @@GAP@@. The LaTeX source contains the finite replay supplement.
+\end{abstract}
+
+\section{The game and its physical extensions}
+On independent stacks of fair signs \(X,Y\), let \(f(Y)\) and \(g(X)\) be the players' measurable choices. Each selected sign is marginally fair. If \(U\) is the supremum of their correlation, the win probability satisfies \(V_2=(1+U)/4\). Write
+\[
+ s_i(y)=\E_X[X_i y_{g(X)}],\qquad R_g(y)=\tfrac12(\sup_i s_i(y)-\inf_i s_i(y)),
+ \qquad w=\E R_g(Y).
+\]
+Since \(s_i(-y)=-s_i(y)\), optimizing the first selector gives \(w\). A countable selector \(g\) can be truncated to finitely many outputs with arbitrarily small error and its finite partition approximated by a cylinder partition. An error of probability \(\varepsilon\) changes every score by at most \(2\varepsilon\), uniformly in \(i,y\). It therefore suffices to upper-bound \(w\) for finite cylinder rules.
+
+\begin{theorem}For arbitrary measurable choices in the two-player game,
+\(7/20\le V_2\le @@UPPER@@\).\end{theorem}
+
+For the lower bound, use disjoint triples of hats in order. Each player skips a monochromatic observed triple. On a mixed triple choose the index \(a\) with observed signs \((+, -)\) at \((a,a+1)\) for one player and \((a,a-1)\) for the other, using cyclic indices. For a fixed mixed output word \(y\), the mixed-input contribution for choosing \(a\) is \((y_a-y_{a-1})/4\), by integrating each directed transition on its quarter-cylinder. Its maximum is \(1/2\). Thus two mixed triples contribute \(3/8\) unconditionally. If exactly one triple is skipped, the common sign on the monochrome side is independent and fair conditional on its being monochrome, and the continuation ignores that triple. Both triples are skipped with probability \(1/16\). This recursion terminates almost surely on each side. Its correlation therefore satisfies \(u=3/8+u/16\). Hence \(u=2/5\).
+
+For the upper bound let \(\Gamma\) be the sign group of the finitely many output hats of \(g\). Choose a homomorphism \(T:\F^3\to\Gamma\) maximizing the sum of \(R_g\) over its seven nonzero formal positions. Fix directed physical pairs attaining those ranges. For each \(y\), extend \(T\) by a fourth generator mapping to \(y\). Let
+\[
+ B(y)=\sum_{v\in\F^3}R_g(yTv),\qquad \E B(Y)=8w .
+\]
+The complement of any formal hyperplane is an exterior. Its sum plus its complementary interior sum equals the same fifteen-position total, and its interior gives an admissible three-generator map. Thus \(B(y)\) is the \emph{least} exterior sum of the extension. This argument counts multiplicities even when generators have dependent images.
+
+\section{The finite catalogue}
+We use the physical catalogue and its local integer certificates from the pinned checkpoint \cite{physical,exterior}. Here are the changes needed to apply them at our cutoff. Set
+\[
+ M=13/4,\qquad C=727/224,\qquad T=155/48,\qquad \ell=@@ELL@@ .
+\]
+Only extensions with \(B>\ell\) require classification. For each formal position \(v\ne0\), write \(A_v=(X_{i_v}-X_{j_v})/2\) for its directed witness. Every physical output of \(g\) determines a frequency \(r\in\F^4\) by its four generator signs. For any nonnegative weights \(n_a\) on exterior normals of positive sum \(N\), the least exterior is at most
+\begin{equation}\label{eq:prices}
+ \frac1N\E_X\max_{r\in\F^4}
+ \sum_{v\ne0}A_v(X)(-1)^{r\cdot v}\!\sum_{a\cdot v=1} n_a .
+\end{equation}
+All frequencies of one selected label come from this same \(r\), including when its choice depends on extra hats. The expectation in the price check is a finite sum over the actual physical endpoints.
+
+Let \(D\) denote the length-fifteen binary Walsh simplex and \(S\) the physical cut space. Each position occurs in eight of the fifteen exteriors. Thus \(B>\ell\) forces signed total \(>15\ell/8\). The unsigned cut bound of \cite[Section 2]{physical} is \(31/4-\E_S d_*/2\) for distance \(d_*\) to a nonzero simplex word. The quotient leader mean, which allows zero, must therefore be strictly below \(31/2-15\ell/4\). The three exact input parameters of the changed census are
+\[
+   15\ell/8=@@TOTAL@@,\qquad 31/2-15\ell/4=@@DIST@@,\qquad 2\ell=@@DOUBLE@@ .
+\]
+The last parameter applies on the doubled-score grid of the orientation-price comparisons. The appendix gives a replay from the pinned integer generators.
+
+@@CENSUS@@
+
+Among the 62 classes, the original eleven triangles and two cycles have local upper \(M\), the original book has upper \(C\), and forty-eight further triangles have upper \(T\). The triangle comparison below explains why the two sets of triangles share the same physical conclusions at this cutoff. For each surviving triangle all twelve repeated positions have ideal score \(1/2\); their physical errors lower any one of these by at most \(2e\), with \(e=3(M-\ell)/4\). If the fixed formal interior contained the exceptional plane, every exterior position would be repeated and its eight scores would sum to more than \(8(1/2-2e)=476/127>M\). Otherwise the seven fixed interior edges have multiplicities \((2,2,2,1)\), with their three repeated physical edges uniquely identifying the same triangle. The book has seven distinct edges and interior degree profiles \((4,4,2,2,2)\), \((7,1,1,1,1,1,1,1)\), or \((4,3,1,1,1,1,1,1)\). The fifteen-hyperplane check for each original cycle in \cite[Section 2]{physical} excludes all these triangle and book profiles. Consequently every \(y\) with \(B(y)>\ell\) belongs to a single family of the three. An empty upper family already implies \(\E B\le\ell\).
+
+\section{The triangle and five-cycle cases}
+We record the numerical hypotheses of the physical arguments because the cutoff here is lower than the interval in the statement of \cite{physical}. The local price and graph tables are unchanged.
+
+@@TRIANGLE@@
+@@CYCLE@@
+@@BOOK@@
+
+\section{Conclusion and reproducibility}
+Along with the triangle and cycle estimates this gives \(8w=\E B\le @@SCORE@@\). Taking the unrestricted supremum and using \(V_2=(1+U)/4\) yields @@UPPER@@. The upper endpoint exceeds \(7/20\) by @@GAP@@. The unrestricted equality remains open.
+
+\paragraph{Finite replay.} The computations use integer catalogue comparisons and rational prices. The source ends with a compressed, checksummed replay supplement. In a checkout containing Git object
+\begin{center}\small\ttfamily 5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4\end{center}
+run the following command with this source saved as \texttt{levine-bound.tex}. It extracts the small Python programs into a temporary directory, compiles the C++17 catalogue generators from the indicated Git object at the new cutoff, and checks the graph catalogue and its prices, all 59 triangle structures, the six cycle orbits, the book product prices and the rational endpoint. Python 3 with NumPy, Git and a C++17 compiler supporting 128-bit integer products are required. The manuscript itself compiles with \texttt{pdflatex}.
+\begin{verbatim}
+python3 -c "import sys;exec(next(x[8:] for x in open(sys.argv[1]) \
+if x.startswith('%RUNPY: ')))" levine-bound.tex
+\end{verbatim}
+\begin{thebibliography}{3}
+\bibitem{physical} \emph{Physical extensions in Levine's two-player hat problem}, November 28, 2026, Sections 1--5 and the associated physical verifiers. \href{https://github.com/willdguo/levine_hat_problem/tree/5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4/research_checkpoints/levine_v2/physical_extensions_20261128}{Pinned manuscript and source}.
+\bibitem{exterior} \emph{A shared triangle in Levine's two-player hat problem}, November 28, 2026, Sections 4--5. \href{https://github.com/willdguo/levine_hat_problem/tree/5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4/research_checkpoints/levine_v2/exterior_refinements_20261128}{Pinned manuscript and source}.
+\bibitem{walsh} \emph{A sharp positive-part estimate for Levine's two-player hat problem}, November 28, 2026, Theorem 1. \href{https://github.com/willdguo/levine_hat_problem/tree/5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4/research_checkpoints/levine_v2/walsh_hinge_20261128}{Pinned manuscript and source}.
+\end{thebibliography}
+\end{document}

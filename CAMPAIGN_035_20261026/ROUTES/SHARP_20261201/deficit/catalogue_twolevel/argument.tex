@@ -1,0 +1,68 @@
+\paragraph{A two-level book estimate.}
+Write $C=727/224$, $d=1/64$, $L=C-d$, $h=1/2400$, and $l=L-h$.
+Suppose that every extension with $B>l$ is a book with the fixed
+maximizing seven-edge anchor. We prove
+\[
+ \mathbb E B\le\max\{L+h/4,\ L+d/32-7h/32\}<10337/3200.
+\]
+If $a(c)=1$, the November book argument aligns its seven leaf
+indices using the fixed interior edges alone. For the two-hub type
+the least sampled miss costs $1/28>d+h$. In the star type the
+seven sampled misses cost at least $1/14>d+h$, and the additional
+mask comparison is valid since $16(d+h)/3=77/900<1/6$.
+Thus the same truncated sampling proof applies with $\Delta=d+h$,
+giving $\mathbb EB\le l+(d+h)/32$.
+
+Suppose $a(c)=0$. On any family where both hubs and six leaves
+agree with a fixed reference, use the eight disjoint input events
+from the November book sampler, leaving one leaf slot variable.
+For fixed $y$, let $\rho(y)$ be the probability that the sampled
+physical labels' observed signs fit at least one of the allowed
+affine prescriptions, sampling independently from the eight input
+events. The frequency-restriction tests are part of this fit. A fit
+needs eight distinct labels and permits at most eight fair sign
+patterns. Independence of the physical $Y$ signs gives
+$\mathbb E_Y\rho(Y)\le1/32$ without restricting $Y$ to the family.
+On the family itself the one-sample miss charge
+$\gamma=(4/7)\cdot4/128=1/56$ and linearity of expectation give
+$C-B(y)\ge\gamma(1-\rho(y))$. This charges one miss even if several
+occur. Any affine prescription appropriate to the actual chart is a
+candidate in the fit, so minimizing over prescriptions preserves the
+lower bound.
+
+The pair comparison of the November book proof shows that any two
+extensions with $B(y)+B(z)>2L$ align in at least three of the
+four noninterior slots. Indeed their total projected loss is at most
+$(7/4)(2C-B(y)-B(z))<7/128$, whereas a bad overlap costs at least
+$7/128$ by the matching table. In particular all members of
+$\{B>L\}$ share six leaves after alignment, by the same
+different-slot argument as in the published proof. If $B\le L+h$
+everywhere, use this family. On $B>L$ its fit probability satisfies
+$\rho\ge1-d/\gamma=1/8$. It follows that
+$\mathbb E B\le L+8h\mathbb E\rho\le L+h/4$. The empty family is
+immediate.
+
+Otherwise choose a reference $z$ with $B(z)>L+h$. Every $y$ with
+$B(y)>l$ has $B(y)+B(z)>2L$, so after translating slots it either
+agrees in all slots with the reference or differs in just one.
+The translation when three slots agree is unique, since the four
+reference leaves are distinct. In a changed slot the new label lies
+outside the four reference labels. Variants changing different slots
+have at most two agreements under any translation: at the identity
+they retain exactly the other two common reference leaves, whereas a
+nonzero translation displaces those two common labels. Hence extensions
+of different changed-slot types cannot both have $B>L$. Choose as
+dominant the one changed-slot type containing such a member, if it
+exists, and an arbitrary one otherwise. Put every unchanged member
+in the dominant group. Each of the at most four groups has six
+fixed leaves and therefore its own fit-probability field $\rho_j$.
+Throughout a group $B-l\le d+h-\gamma(1-\rho_j)\le(d+h)\rho_j$,
+since $d+h<\gamma$. The dominant group contributes at most
+$(d+h)/32$ to $\mathbb E(B-l)_+$.
+On any minor group $l<B\le L$.
+The function $(b-l)/(1-(C-b)/\gamma)$ is increasing for
+$l\le b\le L$ because $\gamma>C-l$. It takes the value $8h$ at $L$.
+Thus each minor group contributes at most
+$8h\mathbb E\rho_j\le h/4$. Summing the groups yields
+$l+(d+h)/32+3h/4=L+d/32-7h/32$. The two bounds for $a(c)=0$
+are below $10337/3200$ by $1/3360$ and $1/215040$, respectively.

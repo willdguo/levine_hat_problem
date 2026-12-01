@@ -1,0 +1,10 @@
+Generating rank 6-8 physical censusGenerating rank 1-5 physical census and all 59 triangle comparisons
+
+Quotient orbits {1: 12, 2: 130, 3: 1522, 4: 5952, 5: 2541, 6: 269, 7: 18, 8: 1}
+{"cutoff": "4921/1524", "extra_prices": 2, "extra_prices_sha": "6674dd99e049a0fd01e427b0df63822567ae70e2f9596de2a1134703f98693c0", "graph_candidates": 13849333, "low_sha": "740c6ed661cb1a9c3363f8ee67af44bbec6c27eb6fa7062d838d5ffd5331634e", "old_classes": 14, "old_projected_integer_prices": 132, "pin": "5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4", "quotient_ranks": [1, 2, 3, 4, 5], "quotient_sha": "d5bb63a7ff79dfb0b8b72550c8c6ae1369550480b315c2301c794584516fa21c", "raw": 770, "raw_classes": 68, "secondary_triangle_classes": 48, "source_sha": "5aa925791f71b268c4d8c804aeb01a9de0514a94a5db27eb35d965f763e872ba", "surviving_classes": 62, "surviving_raw_records": 763, "tested": 4062, "triangle_supports": 59}
+{"cutoff": "4921/1524", "hashes": {"high.data": "13d0043c061552ee895ce7ae2a47ec34c373b9f910b2c872f74a4f75632e3171", "physical.data": "012012105bb230bc91b9f65e397a46bca3fa9ffdce75588bc0f16fdbbadc839f", "quotients.data": "d5bb63a7ff79dfb0b8b72550c8c6ae1369550480b315c2301c794584516fa21c"}, "high_oriented_spaces": 157, "high_postminor_spaces": 7298174, "physical_graphs": 77128, "physical_nodes": 2063859, "pin": "5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4", "quotient_orbits": {"1": 12, "2": 130, "3": 1522, "4": 5952, "5": 2541, "6": 269, "7": 18, "8": 1}, "quotient_rank_scope": [6, 7, 8], "surviving_physical_orientations": 0}
+Cycle tie rule (2, 4) at most 77861/195072
+Cycle tie rule (4, 4) at most 77221/195072
+Regenerating release_4921_standard.jsonl
+Regenerating release_4921_overlaps.jsonl
+Full replay passed. Probability upper 17113/48768 gap 221/243840

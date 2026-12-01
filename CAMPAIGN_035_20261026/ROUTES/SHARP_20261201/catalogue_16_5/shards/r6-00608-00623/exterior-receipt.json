@@ -1,0 +1,12 @@
+{
+  "pin": "5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4",
+  "cutoff": "16/5",
+  "total": 15,
+  "pending": 0,
+  "checked": true,
+  "input_sha": "d7446b846d95c836149ecd3a691daa6a09af6b67a55854cffe8376181460f825",
+  "proof_sha": "df354062496559c034e91b868e0b8689a69c4dfcef24e72a5190648a87c8814a",
+  "verification_sha": "e19d67b875651f09cade0267eaaf8ac30955584ef9ba33c9442fa0d4d9647b97",
+  "pending_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "checker_sha": "6325cc07802dbdbbe8192cc0f0b6b181e94d8d1fd5e3633297bb056c00a2bc38"
+}

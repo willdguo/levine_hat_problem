@@ -1,0 +1,26 @@
+{
+  "cover_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "files": {
+    "exterior-check.data": "61581d1c48d59041c3791cdd490afd13c98c86d82cbdb62ab1a1cec1b3b02937",
+    "exterior-mixtures.txt.gz": "425f18582232ee121774089f2d7bc4081853ee80c6e8a18eb6f3578c58f24c29",
+    "exterior-pending.data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exterior-receipt.json": "e617d2bacdd60c154eb4dd7f8070bb171b9203fe34d8530b07d8bc8c1a7455ba",
+    "gradient-spool.json": "bfec6ea5ab7182e9d7baa88339b10ee31d23f5ae3321efc039857c48fc20dbae",
+    "gradient.data": "540fe2066f7e833b3fe4f35f2a2e109c3ce61fce31ecfe29bde1e131521c3ae9",
+    "pending-covers.data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "first": 2,
+  "gradient_candidates": 105,
+  "gradient_sha256": "540fe2066f7e833b3fe4f35f2a2e109c3ce61fce31ecfe29bde1e131521c3ae9",
+  "gradient_source_sha256": "347f6cba3fc4a2bc5f93aa2ef86c476ad0eee8179a1d5d2597cdda66e9717fe6",
+  "last": 2,
+  "physical_covers": 0,
+  "pin": "5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4",
+  "post_minor": 1044547,
+  "price_residuals": 0,
+  "quotient_sha256": "b488833bf5108799d2d177e28ee01abc405bd098195c2357fc804918796f7ebc",
+  "rank": 7,
+  "seconds": 76.0,
+  "target": "16/5",
+  "unpriced_spaces": []
+}

@@ -1,0 +1,21 @@
+{
+  "rank": 6,
+  "quotient_sha256": "4558c400b54d307bb65cecdf6fd8b2b2b848e3baa4e693fd837f320a5bfb5104",
+  "workers": [
+    {
+      "first": 0,
+      "last": 191,
+      "work": "/private/tmp/levine-sharp-rank6-postscan"
+    },
+    {
+      "first": 320,
+      "last": 647,
+      "work": "/private/tmp/levine-sharp-rank6-tail",
+      "additional": [
+        192,
+        319
+      ]
+    }
+  ],
+  "tail_320_647": "complete, 328 quotient orbits, zero residuals"
+}

@@ -1,0 +1,11 @@
+{
+  "source_sha256": "01b762761caceb72e045c0465777941265ac70c484a174d6eadd6d3dcb2a37bc",
+  "pdf_sha256": "eff29acb305b0b549b39ca1283571aa4da3be0203dd7b997303596257a518f91",
+  "pdflatex_passes": 3,
+  "pages": 21,
+  "undefined_refs": 0,
+  "overfull_boxes": 0,
+  "warnings": 0,
+  "visual": "All 21 pages rendered at 105 dpi. Final pages 1\u201320 were pixel-identical to the inspected renders; I separately inspected the revised final page and its replay paragraph.",
+  "extraction_only_compiles": true
+}

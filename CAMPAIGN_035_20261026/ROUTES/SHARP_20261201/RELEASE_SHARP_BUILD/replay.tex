@@ -1,0 +1,19 @@
+\section{Reproducing the finite comparisons}
+The source file contains the executable supplement after \verb|\end{document}|. It carries the integer witnesses, the native catalogue generators, the scripts that produce the census from those generators, and the Git objects required by the November inputs. No network connection or external optimization solver is required. Use Python 3.10 or later with NumPy, Git, and a C++17 compiler supporting signed 128-bit products. To typeset the article, run \texttt{pdflatex} twice.
+
+\paragraph{Full verification.}
+With the source saved as \texttt{levine-proof.tex}, run
+\begin{verbatim}
+python3 -c "import sys;exec(next(x[8:] for x in open(sys.argv[1]) \
+if x.startswith('%RUNPY: ')))" levine-proof.tex
+\end{verbatim}
+This checks the embedded digest, unpacks into a temporary writable directory, materializes the official Git objects there, regenerates the native outputs and checks their equality to the frozen data. It then reprices the physical bounds and checks the joins in the final argument. The optional argument \texttt{--jobs 4} runs independent native stages concurrently after the quotient stage. The temporary files are local to the run. \texttt{--receipt result.json} additionally writes a machine-readable final report.
+
+\paragraph{Stored-data verification.}
+Adding \texttt{--stored} accepts the recorded quotient and graph-enumeration outputs as inputs. It recompiles the integer pricer, checks the 27,628 stored gradient-survivor prices, verifies all 477 terminal class price pairs, and replays the same physical-family and integration tests. The printed report explicitly distinguishes this mode from regeneration. An existing Git object store containing the pinned sources can alternatively be supplied with \texttt{--repo PATH}.
+
+A row-by-row comparison checks that the complete bases and surviving multiplicities of the 169 positive physical cover records are exactly the ones recovered for final pricing. The joins require equality of the canonical key, price and physical witness record for the 121 classes appearing in both the census and the fixed-anchor partition. The nine exclusions are matched to their actual corrected prices. The triangle and five-hat inputs are canonicalized against the resulting raw roster. The book and seven-hat tests share the same six regular models and the same exceptional graph, and the partition checks the complete incidence list of the remaining cross-family comparisons. The replay concludes with the counts \(121\to112\) and \(112=102+3+6+1\).
+
+The previous physical catalogue, its orientation conventions and the Walsh reduction are supplied at Git commit
+\begin{center}\small\ttfamily 5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4.\end{center}
+The embedded object pack verifies each blob against the commit and its path. The original physical-extension, shared-triangle and Walsh-hinge manuscripts are available in that checkpoint \cite{physical,exterior,walsh}.

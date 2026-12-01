@@ -1,0 +1,36 @@
+\paragraph{Which four-slot configurations can coexist.} Call two configurations compatible if a translation aligns at least three external slots. For endpoints of chart \(i\) with sign word \(X^{(i)}\), set
+\[
+   D_i(t)=\max_r F_{X^{(i)}}(r)-\max_{r|_{\rm anchor}=t}F_{X^{(i)}}(r).
+\]
+All charts use the same restricted output frequency for the same physical input. For any nonnegative weights \(\lambda_i\), the sum of their projected losses therefore satisfies
+\begin{equation}\label{eq:joint}
+  \E\min_t\sum_i\lambda_iD_i(t)
+  \le (7/4)\sum_i\lambda_i(C-B_i).
+\end{equation}
+Heads sharing a physical hat have the same sign in this expectation. For active charts \(B_i>\ell=155/48\) and positive total weight, the right side is strictly below \((11/384)\sum_i\lambda_i\).
+
+Three features of the resulting incidence structure will be needed. They are checked by the joint enumeration in the supplement.
+\begin{enumerate}
+\item Of the 209 partial injections against a fixed reference, 24 incompatible pairs pass \eqref{eq:joint} at weights \((1,1)\). They have exactly two common external labels, identifiable in two corresponding slots. For any such pair, every feasible third chart compatible with either member can be translated to agree in these same two slots.
+\item A feasible triple of pairwise incompatible charts uses six external hats in total, with no label common to all three.
+\item If such a triple occurs, every feasible fourth configuration is one of its three configurations, modulo translations.
+\end{enumerate}
+For reproducibility, the four marked external vertex indices in the pinned nine-vertex chart are \(2,4,6,8\). On all \(512\) physical head words compute the eight losses by maximizing each frequency pair with the required restriction. To extend an ordered list, place distinct old hats in any subset of four slots and name fresh hats in order of first appearance. For the 24 pairs, 768 compatible-neighbor candidates survive the pair tests. Testing \eqref{eq:joint} with weight vectors \((1,1,1),(2,1,1),(1,2,1),(2,2,1),(1,0,1),(0,1,1)\) yields the first assertion. There are also 672 pairwise incompatible candidates; 192 pass the equal-weight triple test, all with the stated union and intersection. A fourth chart compatible with two members must use four hats from their union, since it shares at least three with each and the pair shares only two. If it is incompatible with two members, applying the triple assertion to those two and the fourth gives the same conclusion, since the union of the first two already has size six. Enumerating all four-position arrangements from these six hats, modulo translations, gives 17,280 tests. The equal-weight four-chart test leaves precisely the three original configurations in each case. The checker also checks invariance of the loss vectors under slot translations.
+
+\paragraph{Charging the excess.} Write \(d=1/64\), \(H=L-\ell=1/1344\). For a configuration set its level \(s\) equal to the greatest value of \(B-L\) it attains in the finite upper family. Levels of incompatible configurations sum to at most zero by \eqref{eq:pair}. On a collection that shares at least three external slots, use \eqref{eq:rho} with \(\gamma=1/56\). Then a field at price
+\[
+     f(s)=\frac{s+H}{1/8+56s},\qquad -H<s\le d,
+\]
+pays \(B-\ell\) on that configuration. It has unconditional mean cost at most \(f(s)/32\). The function is increasing and concave on its domain since \(H<1/448\). If a list of at most \(k\) levels has pairwise sums at most zero, then
+\[
+     \sum_i f(s_i)\le\max\{f(d), k f(0)\}.
+\]
+If the largest is nonpositive, all terms are at most \(f(0)\). Otherwise the remaining terms are at most \(f(-s_{\max})\), and their presence implies \(s_{\max}<H\). Concavity gives \(f(s_{\max})+f(-s_{\max})\le2f(0)\). A singleton costs at most \(f(d)=d+H\).
+
+If every pair is compatible, align to one reference. Changes in two different slots would keep exactly two reference matches at the identity and could match at most two under a nonzero translation. Hence one slot suffices for all variation, and one field priced at \(d+H\) covers the family.
+
+If a pair is incompatible but there is no incompatible triple, every other chart is compatible with one member. Fix the two common slots guaranteed by the incidence test. Represent the other two slots by the endpoints of an edge of a bipartite graph, with one side for each slot. Configurations with disjoint edges are incompatible: the two fixed labels prevent a nonzero translation from preserving a third match. Thus a matching has at most two edges, and with edge weights \(f(s)\), every matching has total weight at most \(\max(f(d),2f(0))=d+H\), since \(16H\le d+H\). Weighted bipartite matching duality supplies nonnegative vertex prices of total at most \(d+H\) that cover the weight of every edge. Indeed signing one bipartition makes the vertex-edge incidence matrix a directed incidence matrix. Each square subdeterminant is \(0,\pm1\) by expansion at sparse columns, or row dependence if each column has two entries. With unit capacities this gives an integral matching polytope, so finite linear programming duality gives those vertex prices. A vertex fixes one extra slot, hence has a single valid field. Both endpoint fields are valid on its edge, so their prices pay the required excess.
+
+If there is an incompatible triple, only three configurations occur. In each, all seven leaves are fixed. The target words on seven leaves have mutual Hamming distance four. Permit a single wrong leaf sign and either of the same two allowable hub patterns for each target. The eight disjoint input events now have probability \(1/32\), and the gap of four still holds. In the second hub pattern for a nonzero target the correct even score is eight before a change, the other nonzero even scores are zero, and a changed leaf moves each score by at most two. At target zero the six or seven negative leaves give score at least twelve with both positive hubs. The usual opposite-hub test gives the same gap. Thus the sampling field has the same mean cap \(1/32\) and improved miss charge \(\gamma'=1/14\). Use \(f_7(s)=(s+H)/(25/32+14s)\) for these seven-leaf events. This function is increasing and concave and satisfies \(f_7(d)=d+H\), \(3f_7(0)=96H/25\le d+H\). The three pairwise incompatible levels are paid at total price at most \(d+H\).
+
+We conclude \(\E(B-\ell)_+\le(d+H)/32=(C-\ell)/32\) for this book type as well. The comparison gives \(\E B\le\ell+(C-\ell)/32\).

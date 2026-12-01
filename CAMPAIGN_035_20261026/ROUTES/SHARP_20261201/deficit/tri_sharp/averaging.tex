@@ -1,0 +1,99 @@
+\subsection*{The triangle tail at \(161/50\)}
+Fix a maximizing three-generator physical chart. Assume all extensions
+with \(B(y)>\ell=161/50\) have an oriented repeated-triangle witness
+from the published eleven classes, with the same seven anchor
+witnesses. Then \(\mathbb E B\le161/50\).
+
+Write \(M=13/4\), \(d=M-\ell=3/100\), \(e=3d/4\) and \(k=13d/32\).
+The twelve repeated positions have score at least \(1/2-2e>M/8\),
+so the interior cannot contain their complementary plane. The
+three doubled anchor edges determine the physical triangle, and
+its mixed quarter prescriptions into old-frequency classes are common:
+when two prescriptions differ on any mixed word they disagree on at
+least \(1/8>2e\), while each has old-frequency error less than \(e\).
+The three projected frequencies are distinct by the anchor-plane
+condition. On quarter \(D_a\) (mass \(1/4\)) let
+\(w_j=\Pr(D_a,g(X)=j)\) for labels in the prescribed old class.
+The three classes are disjoint. The total wrong-class mass \(\eta\)
+satisfies \(\eta<e\). For every high extension its prescribed three
+signs have correct-class disagreement weight \(Q\) obeying the
+published two integer price bounds
+\[
+ Q+\eta\le3(M-B)/4,\qquad Q+\eta/4\le13(M-B)/32 .
+\]
+These inequalities hold for each compatible choice of high witnesses;
+the prescribed signs may depend on \(y\).
+
+Set \(s=\min(e-\eta,k-\eta/4)>0\), and let \(P\) be the total
+correct-class weight of labels of weight at most \(s\).
+If \(5s+\eta+2P/45\le1/12\), select all labels heavier than \(s\)
+and then successively heaviest remaining labels until their omitted
+mass \(r\) satisfies \(r\le1/12-\eta\). Every class contributes a
+selected label since its total weight is at least \(1/4-\eta\).
+Let \(A\) require the signs of the selected labels in each class
+to agree. Conditional on \(A\) these labels collapse to one fair
+physical representative per class. All other hats remain fair and
+independent, and the event is invariant under each anchor shift.
+The mixed mismatch of this ordinary physical selector is at most
+\(\eta+r\le1/12\); hence
+\(\mathbb E[B\mid A]\le3+U/2\le3+13/64\) by (1).
+If no light labels were selected, no high extension occurs off
+\(A\), already proving the claim.
+
+Otherwise let \(m\) count the selected light labels, \(u>0\) be
+their smallest weight, and set \(\lambda u=5\log2\).
+The stopping rule gives \(r>1/12-\eta-u\); also \(mu+r\le P\).
+For fixed target signs the light mismatches have the law of
+\(Z=\sum_jw_jI_j\) for independent fair bits \(I_j\). The heavy
+labels must all match. On the high event the appropriate price
+bounds \(B-\ell\) by \(d(1-Z/s)_+\). The exponential majorant
+\((1-Z/s)_+\le e^{\lambda s-1-\lambda Z}/(\lambda s)\)
+and convexity of \(\log_2((1+e^{-\lambda t})/2)\), equal to zero
+at \(t=0\), give
+\[
+ 2^m\mathbb E(1-Z/s)_+\le
+ {1\over e\lambda s}
+ 2^{[5s+(mu+r)\log_2(33/32)-r]/u}.
+\]
+For selected weights use \(t\ge u\), and for unselected weights use
+the chord on \([0,u]\). The exponent is at most one by
+\(\log_2(33/32)<2/45\). Consequently the expression is at most
+\(2/(5e\log2)<1/3\). Summing over the eight targets and requiring
+the independent heavy matches yields
+\(\mathbb E[1_{A^c}(B-\ell)_+]\le(d/3)\Pr(A)\). Indeed for \(N\)
+selected labels the agreement subgroup has probability \(8\,2^{-N}\).
+Since \(\ell-3-13/64>d/3\), the mean deficit on \(A\) pays this
+upper tail.
+
+It remains to treat \(5s+\eta+2P/45>1/12\).
+Since \(s\le k-\eta/4\), this implies
+\(P>(45/2)(1/12-5k+\eta/4)\). On correctly classified mixed cells
+the first-moment column for \(j\) has two entries of magnitude \(w_j\).
+On the independent free input signs its squared norm is at most
+\(2w_j^2\log(1/(4w_j))\) by the exponential moment of a unit
+Rademacher linear form on that quarter. Averaging the squared
+Euclidean norm of the score vector over output signs cancels all
+off-diagonal terms. The half-range seminorm is at most the
+Euclidean norm divided by \(\sqrt2\). The wrong-class mixed part
+has half-range at most \(\eta\); the monochrome part has expected
+half-range at most \(U/4\) by merging the equal input triple into
+one fair physical hat. These bounds use the unconditional product
+measure on \(Y\). Thus
+\[
+ w\le\eta+U/4+\sqrt{\sum_j w_j^2(1+\log(1/(4w_j)))} .
+\]
+The function \(x(1+\log(1/(4x)))\) increases on \([0,1/4]\).
+Its maximum there is \(1/4\), and at a light weight it is at most
+\(\theta=41k/10\), since \(\log(1/(4k))<31/10\).
+The sum under the radical is bounded by
+\[
+ (3/4-\eta)/4-(1/4-\theta)(45/2)(1/12-5k+\eta/4).
+\]
+At \(\eta=0\) this is less than \((\ell/8-13/128)^2\).
+Its slope is more negative than \(-2(\ell/8-13/128)\); hence
+the same strict inequality holds against
+\((\ell/8-13/128-\eta)^2\) for \(0\le\eta<e\).
+The square root is taken on a nonnegative interval and
+\(\ell/8-13/128-\eta>0\). This proves \(w<\ell/8\) in the
+spectral case. The claim assumes a common triangle branch only;
+membership in this branch requires its own catalogue.

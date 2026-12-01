@@ -1,6 +1,6 @@
 # Campaign state
 
-**Active, December 1, 2026.** The user resumed the exact \(7/20\) goal. The [current research note](ROUTES/SHARP_20261201/STATUS.md) starts from the newer November 28 GitHub checkpoint. The pause and numerical qualification below describe the earlier affine route.
+**Active, December 1, 2026.** Goal `01a20977-964b-70e2-ad51-7545c422d7ae` seeks the exact unrestricted upper bound \(7/20\). The latest sealed intermediate proof establishes \(7/20\le V_2\le1257/3584\), leaving \(13/17920\). All four sharp families and their common-anchor partition now have audited proofs at the target. The 21-page equality manuscript and its embedded offline verification are in final acceptance. GitHub checkpoint attempts are scheduled every two hours on `codex/levine-checkpoints`. [Current results and open cases](ROUTES/SHARP_20261201/STATUS.md) · [Sealed proof and replay manifest](ROUTES/SHARP_20261201/RELEASE_361_BUILD/RELEASE.json)
 
 **Paused by the user.** [Authoritative pause handoff](ROUTES/AFFINE_CONTINUATION_20261126/PAUSED_HANDOFF.md). The new unrestricted bounds are conditional on two unresolved superhigh density caps. Earlier numerical receipts document exact replay under the model used. The entries below are historical.
 

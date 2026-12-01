@@ -17,6 +17,7 @@ recipes={
 ('100 * x <= 646 * sz','224LL * x <= 1447LL * sz'),
 ('160 * w < 542 * (1 << r)','1792LL * w < 6071LL * (1 << r)')],
 'catalogue_gradients': [
+('total_tested != 7216891','total_tested != 7216971'),
 ('(1938*size)/320','(21705LL*size)/3584'),
 ('200*total<=646*size','448LL*total<=1447LL*size'),
 ('320*total <= 1938*size','3584LL*total <= 21705LL*size'),

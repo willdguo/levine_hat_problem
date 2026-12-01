@@ -1,0 +1,2 @@
+omitted [[2], [5], [1], [4], [0], [3]] basic entropy cutoff 16591/5148
+hybrid cutoff 161/50 light mass when eta=0 at least 129/256

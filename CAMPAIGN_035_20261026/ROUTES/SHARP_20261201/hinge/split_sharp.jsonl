@@ -1,0 +1,364 @@
+{"orbit": 0, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [1, 1], [2, 2], [3, 4]]], "result": "pass", "ceiling": "64711/20480", "nodes": 1, "leaves": 0}
+{"orbit": 1, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [1, 1], [2, 3], [4, 4]]], "result": "incompatible", "cost": "21/256"}
+{"orbit": 2, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [1, 1], [3, 2], [4, 4]]], "result": "incompatible", "cost": "175/2048"}
+{"orbit": 3, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [1, 1], [3, 3], [2, 4]]], "result": "incompatible", "cost": "399/4096"}
+{"orbit": 4, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [1, 1], [3, 3], [4, 2]]], "result": "incompatible", "cost": "413/4096"}
+{"orbit": 5, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [1, 1], [3, 3], [4, 5]]], "result": "incompatible", "cost": "49/512"}
+{"orbit": 6, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [1, 1], [3, 4], [2, 2]]], "result": "incompatible", "cost": "217/2048"}
+{"orbit": 7, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [1, 1], [3, 4], [5, 5]]], "result": "incompatible", "cost": "427/4096"}
+{"orbit": 8, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [1, 2], [3, 3], [4, 4]]], "result": "incompatible", "cost": "413/4096"}
+{"orbit": 9, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [1, 3], [2, 2], [4, 4]]], "result": "incompatible", "cost": "21/256"}
+{"orbit": 10, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [1, 3], [4, 4], [2, 2]]], "result": "incompatible", "cost": "385/4096"}
+{"orbit": 11, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [1, 3], [4, 4], [5, 5]]], "result": "incompatible", "cost": "413/4096"}
+{"orbit": 12, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [2, 1], [3, 3], [4, 4]]], "result": "incompatible", "cost": "399/4096"}
+{"orbit": 13, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [2, 2], [1, 3], [4, 4]]], "result": "incompatible", "cost": "7/64"}
+{"orbit": 14, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [2, 2], [3, 1], [4, 4]]], "result": "incompatible", "cost": "7/64"}
+{"orbit": 15, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [2, 2], [3, 3], [1, 4]]], "result": "pass", "ceiling": "64339/20480", "nodes": 1, "leaves": 0}
+{"orbit": 16, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [2, 2], [3, 3], [4, 1]]], "result": "pass", "ceiling": "64189/20480", "nodes": 1, "leaves": 0}
+{"orbit": 17, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [2, 2], [3, 3], [4, 5]]], "result": "incompatible", "cost": "385/4096"}
+{"orbit": 18, "multiplicity": 96, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [2, 2], [3, 4], [1, 1]]], "result": "incompatible", "cost": "49/512"}
+{"orbit": 19, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [2, 2], [3, 4], [5, 5]]], "result": "incompatible", "cost": "105/1024"}
+{"orbit": 20, "multiplicity": 96, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [2, 3], [4, 4], [1, 1]]], "result": "pass", "ceiling": "130859/40960", "nodes": 1, "leaves": 0}
+{"orbit": 21, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [2, 3], [4, 4], [5, 5]]], "result": "incompatible", "cost": "49/512"}
+{"orbit": 22, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 1], [2, 2], [4, 4]]], "result": "incompatible", "cost": "21/256"}
+{"orbit": 23, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 1], [4, 4], [2, 2]]], "result": "incompatible", "cost": "399/4096"}
+{"orbit": 24, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 1], [4, 4], [5, 5]]], "result": "incompatible", "cost": "413/4096"}
+{"orbit": 25, "multiplicity": 96, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 2], [4, 4], [1, 1]]], "result": "pass", "ceiling": "32129/10240", "nodes": 1, "leaves": 0}
+{"orbit": 26, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 2], [4, 4], [5, 5]]], "result": "incompatible", "cost": "203/2048"}
+{"orbit": 27, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [1, 2], [4, 4]]], "result": "incompatible", "cost": "175/2048"}
+{"orbit": 28, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [1, 4], [2, 2]]], "result": "pass", "ceiling": "32021/10240", "nodes": 1, "leaves": 0}
+{"orbit": 29, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [1, 4], [5, 5]]], "result": "incompatible", "cost": "7/64"}
+{"orbit": 30, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [2, 1], [4, 4]]], "result": "incompatible", "cost": "21/256"}
+{"orbit": 31, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [2, 2], [1, 4]]], "result": "pass", "ceiling": "16/5", "nodes": 365, "leaves": 0}
+{"orbit": 32, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [2, 2], [4, 1]]], "result": "pass", "ceiling": "16/5", "nodes": 344, "leaves": 0}
+{"orbit": 33, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [2, 2], [4, 5]]], "result": "pass", "ceiling": "129023/40960", "nodes": 1, "leaves": 0}
+{"orbit": 34, "multiplicity": 96, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [2, 4], [1, 1]]], "result": "pass", "ceiling": "131069/40960", "nodes": 103, "leaves": 0}
+{"orbit": 35, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [2, 4], [5, 5]]], "result": "incompatible", "cost": "329/4096"}
+{"orbit": 36, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [4, 1], [2, 2]]], "result": "incompatible", "cost": "21/256"}
+{"orbit": 37, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [4, 1], [5, 5]]], "result": "incompatible", "cost": "7/64"}
+{"orbit": 38, "multiplicity": 96, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [4, 2], [1, 1]]], "result": "pass", "ceiling": "16/5", "nodes": 91, "leaves": 0}
+{"orbit": 39, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [4, 2], [5, 5]]], "result": "incompatible", "cost": "343/4096"}
+{"orbit": 40, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [4, 4], [1, 2]]], "result": "incompatible", "cost": "21/256"}
+{"orbit": 41, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [4, 4], [1, 5]]], "result": "pass", "ceiling": "63809/20480", "nodes": 1, "leaves": 0}
+{"orbit": 42, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [4, 4], [2, 1]]], "result": "pass", "ceiling": "6355/2048", "nodes": 1, "leaves": 0}
+{"orbit": 43, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [4, 4], [2, 5]]], "result": "incompatible", "cost": "49/512"}
+{"orbit": 44, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [4, 4], [5, 1]]], "result": "pass", "ceiling": "63863/20480", "nodes": 1, "leaves": 0}
+{"orbit": 45, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [4, 4], [5, 2]]], "result": "incompatible", "cost": "203/2048"}
+{"orbit": 46, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [4, 4], [5, 6]]], "result": "incompatible", "cost": "819/8192"}
+{"orbit": 47, "multiplicity": 96, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [4, 5], [1, 1]]], "result": "incompatible", "cost": "91/1024"}
+{"orbit": 48, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [4, 5], [2, 2]]], "result": "incompatible", "cost": "399/4096"}
+{"orbit": 49, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [4, 5], [6, 6]]], "result": "incompatible", "cost": "875/8192"}
+{"orbit": 50, "multiplicity": 96, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 4], [2, 2], [1, 1]]], "result": "pass", "ceiling": "131071/40960", "nodes": 161, "leaves": 0}
+{"orbit": 51, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 4], [2, 2], [5, 5]]], "result": "pass", "ceiling": "128601/40960", "nodes": 1, "leaves": 0}
+{"orbit": 52, "multiplicity": 96, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 4], [5, 5], [1, 1]]], "result": "pass", "ceiling": "130367/40960", "nodes": 1, "leaves": 0}
+{"orbit": 53, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 4], [5, 5], [2, 2]]], "result": "incompatible", "cost": "91/1024"}
+{"orbit": 54, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 4], [5, 5], [6, 6]]], "result": "incompatible", "cost": "805/8192"}
+{"orbit": 55, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 1], [2, 2], [3, 3], [4, 4]]], "result": "pass", "ceiling": "32339/10240", "nodes": 1, "leaves": 0}
+{"orbit": 56, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 1], [3, 3], [2, 2], [4, 4]]], "result": "pass", "ceiling": "25861/8192", "nodes": 1, "leaves": 0}
+{"orbit": 57, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 1], [3, 3], [4, 4], [2, 2]]], "result": "incompatible", "cost": "217/2048"}
+{"orbit": 58, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 1], [3, 3], [4, 4], [5, 5]]], "result": "incompatible", "cost": "427/4096"}
+{"orbit": 59, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 2], [3, 3], [4, 4], [5, 5]]], "result": "incompatible", "cost": "105/1024"}
+{"orbit": 60, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 3], [2, 2], [4, 4], [5, 5]]], "result": "incompatible", "cost": "203/2048"}
+{"orbit": 61, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 3], [4, 4], [2, 2], [5, 5]]], "result": "pass", "ceiling": "257097/81920", "nodes": 1, "leaves": 0}
+{"orbit": 62, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 3], [4, 4], [5, 5], [2, 2]]], "result": "incompatible", "cost": "203/2048"}
+{"orbit": 63, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[0, 3], [4, 4], [5, 5], [6, 6]]], "result": "incompatible", "cost": "217/2048"}
+{"orbit": 64, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[2, 0], [3, 3], [4, 4], [5, 5]]], "result": "incompatible", "cost": "203/2048"}
+{"orbit": 65, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[2, 2], [3, 0], [4, 4], [5, 5]]], "result": "incompatible", "cost": "203/2048"}
+{"orbit": 66, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[2, 2], [3, 1], [4, 4], [5, 5]]], "result": "pass", "ceiling": "25657/8192", "nodes": 1, "leaves": 0}
+{"orbit": 67, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[2, 2], [3, 3], [4, 4], [5, 0]]], "result": "incompatible", "cost": "203/2048"}
+{"orbit": 68, "multiplicity": 96, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[2, 2], [3, 3], [4, 4], [5, 6]]], "result": "incompatible", "cost": "805/8192"}
+{"orbit": 69, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[2, 2], [3, 3], [4, 5], [6, 6]]], "result": "incompatible", "cost": "791/8192"}
+{"orbit": 70, "multiplicity": 96, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[2, 3], [4, 4], [5, 5], [6, 6]]], "result": "incompatible", "cost": "413/4096"}
+{"orbit": 71, "multiplicity": 192, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[3, 0], [4, 4], [5, 5], [6, 6]]], "result": "incompatible", "cost": "217/2048"}
+{"orbit": 72, "multiplicity": 96, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[3, 2], [4, 4], [5, 5], [6, 6]]], "result": "incompatible", "cost": "427/4096"}
+{"orbit": 73, "multiplicity": 96, "pair": [[[-3, -3], [0, 0], [1, 1], [2, 2]], [[3, 3], [4, 4], [5, 5], [6, 7]]], "result": "incompatible", "cost": "1771/16384"}
+{"orbit": 74, "multiplicity": 192, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 0], [1, 1], [2, 2], [3, 4]]], "result": "pass", "ceiling": "8137/2560", "nodes": 1, "leaves": 0}
+{"orbit": 75, "multiplicity": 192, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 0], [1, 1], [2, 3], [4, 4]]], "result": "pass", "ceiling": "8121/2560", "nodes": 1, "leaves": 0}
+{"orbit": 76, "multiplicity": 192, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 0], [1, 1], [3, 2], [4, 4]]], "result": "pass", "ceiling": "8121/2560", "nodes": 1, "leaves": 0}
+{"orbit": 77, "multiplicity": 192, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 0], [1, 1], [3, 3], [4, 5]]], "result": "incompatible", "cost": "91/1024"}
+{"orbit": 78, "multiplicity": 96, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 0], [1, 2], [3, 3], [4, 4]]], "result": "incompatible", "cost": "7/64"}
+{"orbit": 79, "multiplicity": 192, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 0], [1, 3], [2, 2], [4, 4]]], "result": "pass", "ceiling": "64329/20480", "nodes": 1, "leaves": 0}
+{"orbit": 80, "multiplicity": 96, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 0], [1, 3], [4, 4], [5, 5]]], "result": "incompatible", "cost": "385/4096"}
+{"orbit": 81, "multiplicity": 192, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 1], [2, 2], [4, 4]]], "result": "pass", "ceiling": "64329/20480", "nodes": 1, "leaves": 0}
+{"orbit": 82, "multiplicity": 96, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 1], [4, 4], [5, 5]]], "result": "incompatible", "cost": "385/4096"}
+{"orbit": 83, "multiplicity": 192, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [1, 1], [2, 4]]], "result": "pass", "ceiling": "131071/40960", "nodes": 399, "leaves": 50}
+{"orbit": 84, "multiplicity": 192, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [1, 1], [4, 2]]], "result": "pass", "ceiling": "13107/4096", "nodes": 396, "leaves": 50}
+{"orbit": 85, "multiplicity": 192, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [1, 1], [4, 5]]], "result": "pass", "ceiling": "13075/4096", "nodes": 5, "leaves": 0}
+{"orbit": 86, "multiplicity": 192, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [1, 2], [4, 4]]], "result": "pass", "ceiling": "131037/40960", "nodes": 16, "leaves": 0}
+{"orbit": 87, "multiplicity": 192, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [1, 4], [5, 5]]], "result": "pass", "ceiling": "52253/16384", "nodes": 5, "leaves": 0}
+{"orbit": 88, "multiplicity": 192, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [4, 1], [5, 5]]], "result": "pass", "ceiling": "52253/16384", "nodes": 5, "leaves": 0}
+{"orbit": 89, "multiplicity": 96, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 3], [4, 4], [5, 6]]], "result": "incompatible", "cost": "371/4096"}
+{"orbit": 90, "multiplicity": 96, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 4], [1, 1], [2, 2]]], "result": "pass", "ceiling": "16/5", "nodes": 388, "leaves": 39}
+{"orbit": 91, "multiplicity": 192, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 4], [1, 1], [5, 5]]], "result": "pass", "ceiling": "65519/20480", "nodes": 6, "leaves": 0}
+{"orbit": 92, "multiplicity": 48, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 0], [3, 4], [5, 5], [6, 6]]], "result": "incompatible", "cost": "371/4096"}
+{"orbit": 93, "multiplicity": 96, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 1], [2, 2], [3, 3], [4, 4]]], "result": "pass", "ceiling": "129691/40960", "nodes": 1, "leaves": 0}
+{"orbit": 94, "multiplicity": 192, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 1], [3, 3], [2, 2], [4, 4]]], "result": "pass", "ceiling": "32609/10240", "nodes": 1, "leaves": 0}
+{"orbit": 95, "multiplicity": 96, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 1], [3, 3], [4, 4], [5, 5]]], "result": "incompatible", "cost": "203/2048"}
+{"orbit": 96, "multiplicity": 192, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 3], [1, 1], [2, 2], [4, 4]]], "result": "pass", "ceiling": "130201/40960", "nodes": 1, "leaves": 0}
+{"orbit": 97, "multiplicity": 96, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 3], [1, 1], [4, 4], [5, 5]]], "result": "incompatible", "cost": "203/2048"}
+{"orbit": 98, "multiplicity": 96, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 3], [4, 4], [1, 1], [2, 2]]], "result": "pass", "ceiling": "131071/40960", "nodes": 448, "leaves": 47}
+{"orbit": 99, "multiplicity": 192, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 3], [4, 4], [1, 1], [5, 5]]], "result": "pass", "ceiling": "26201/8192", "nodes": 1, "leaves": 0}
+{"orbit": 100, "multiplicity": 48, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[0, 3], [4, 4], [5, 5], [6, 6]]], "result": "incompatible", "cost": "105/1024"}
+{"orbit": 101, "multiplicity": 96, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[1, 0], [2, 2], [3, 3], [4, 4]]], "result": "pass", "ceiling": "129691/40960", "nodes": 1, "leaves": 0}
+{"orbit": 102, "multiplicity": 192, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[1, 0], [3, 3], [2, 2], [4, 4]]], "result": "pass", "ceiling": "32609/10240", "nodes": 1, "leaves": 0}
+{"orbit": 103, "multiplicity": 96, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[1, 0], [3, 3], [4, 4], [5, 5]]], "result": "incompatible", "cost": "203/2048"}
+{"orbit": 104, "multiplicity": 96, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[1, 1], [2, 2], [3, 0], [4, 4]]], "result": "pass", "ceiling": "16/5", "nodes": 356, "leaves": 0}
+{"orbit": 105, "multiplicity": 96, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[1, 1], [2, 2], [3, 3], [4, 5]]], "result": "pass", "ceiling": "13069/4096", "nodes": 4, "leaves": 0}
+{"orbit": 106, "multiplicity": 96, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[1, 1], [2, 3], [4, 4], [5, 5]]], "result": "pass", "ceiling": "16301/5120", "nodes": 1, "leaves": 0}
+{"orbit": 107, "multiplicity": 192, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[1, 1], [3, 0], [2, 2], [4, 4]]], "result": "pass", "ceiling": "130201/40960", "nodes": 1, "leaves": 0}
+{"orbit": 108, "multiplicity": 96, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[1, 1], [3, 0], [4, 4], [5, 5]]], "result": "incompatible", "cost": "203/2048"}
+{"orbit": 109, "multiplicity": 96, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[1, 1], [3, 2], [4, 4], [5, 5]]], "result": "pass", "ceiling": "16301/5120", "nodes": 1, "leaves": 0}
+{"orbit": 110, "multiplicity": 192, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[1, 1], [3, 3], [2, 2], [4, 5]]], "result": "incompatible", "cost": "175/2048"}
+{"orbit": 111, "multiplicity": 192, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[1, 1], [3, 3], [2, 4], [5, 5]]], "result": "incompatible", "cost": "49/512"}
+{"orbit": 112, "multiplicity": 192, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[1, 1], [3, 3], [4, 0], [5, 5]]], "result": "pass", "ceiling": "65229/20480", "nodes": 1, "leaves": 0}
+{"orbit": 113, "multiplicity": 192, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[1, 1], [3, 3], [4, 2], [5, 5]]], "result": "incompatible", "cost": "49/512"}
+{"orbit": 114, "multiplicity": 192, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[1, 1], [3, 3], [4, 4], [5, 6]]], "result": "incompatible", "cost": "805/8192"}
+{"orbit": 115, "multiplicity": 96, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[1, 1], [3, 4], [5, 5], [6, 6]]], "result": "incompatible", "cost": "805/8192"}
+{"orbit": 116, "multiplicity": 96, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[1, 2], [3, 3], [4, 4], [5, 5]]], "result": "incompatible", "cost": "231/2048"}
+{"orbit": 117, "multiplicity": 96, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[1, 3], [4, 4], [5, 5], [6, 6]]], "result": "incompatible", "cost": "861/8192"}
+{"orbit": 118, "multiplicity": 48, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[3, 0], [4, 4], [5, 5], [6, 6]]], "result": "incompatible", "cost": "105/1024"}
+{"orbit": 119, "multiplicity": 96, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[3, 1], [4, 4], [5, 5], [6, 6]]], "result": "incompatible", "cost": "861/8192"}
+{"orbit": 120, "multiplicity": 48, "pair": [[[0, 0], [0, 0], [1, 1], [2, 2]], [[3, 3], [4, 4], [5, 5], [6, 7]]], "result": "incompatible", "cost": "903/8192"}
+{"orbit": 121, "multiplicity": 32, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [1, 1], [2, 2], [3, 4]]], "result": "pass", "ceiling": "16/5", "nodes": 6987, "leaves": 271}
+{"orbit": 122, "multiplicity": 32, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [1, 1], [2, 2], [4, 3]]], "result": "pass", "ceiling": "16/5", "nodes": 7038, "leaves": 319}
+{"orbit": 123, "multiplicity": 32, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [1, 1], [2, 2], [4, 5]]], "result": "pass", "ceiling": "16/5", "nodes": 1398, "leaves": 62}
+{"orbit": 124, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [1, 1], [2, 3], [4, 4]]], "result": "pass", "ceiling": "16/5", "nodes": 2712, "leaves": 152}
+{"orbit": 125, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [1, 1], [2, 4], [5, 5]]], "result": "pass", "ceiling": "16/5", "nodes": 1534, "leaves": 65}
+{"orbit": 126, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [1, 1], [3, 2], [4, 4]]], "result": "pass", "ceiling": "16/5", "nodes": 2692, "leaves": 152}
+{"orbit": 127, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [1, 1], [3, 3], [2, 4]]], "result": "pass", "ceiling": "262141/81920", "nodes": 87, "leaves": 0}
+{"orbit": 128, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [1, 1], [3, 3], [4, 2]]], "result": "pass", "ceiling": "262141/81920", "nodes": 87, "leaves": 0}
+{"orbit": 129, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [1, 1], [3, 3], [4, 5]]], "result": "pass", "ceiling": "131071/40960", "nodes": 110, "leaves": 1}
+{"orbit": 130, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [1, 1], [3, 4], [5, 5]]], "result": "pass", "ceiling": "262141/81920", "nodes": 86, "leaves": 1}
+{"orbit": 131, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [1, 1], [4, 2], [5, 5]]], "result": "pass", "ceiling": "16/5", "nodes": 1535, "leaves": 65}
+{"orbit": 132, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [1, 1], [4, 3], [5, 5]]], "result": "pass", "ceiling": "262141/81920", "nodes": 88, "leaves": 1}
+{"orbit": 133, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [1, 1], [4, 4], [5, 6]]], "result": "pass", "ceiling": "65533/20480", "nodes": 89, "leaves": 1}
+{"orbit": 134, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [1, 2], [3, 3], [4, 4]]], "result": "pass", "ceiling": "262141/81920", "nodes": 122, "leaves": 1}
+{"orbit": 135, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [1, 2], [4, 4], [5, 5]]], "result": "pass", "ceiling": "262129/81920", "nodes": 118, "leaves": 1}
+{"orbit": 136, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [1, 4], [3, 3], [5, 5]]], "result": "pass", "ceiling": "524287/163840", "nodes": 237, "leaves": 1}
+{"orbit": 137, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [1, 4], [5, 5], [6, 6]]], "result": "pass", "ceiling": "262141/81920", "nodes": 60, "leaves": 1}
+{"orbit": 138, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [2, 1], [3, 3], [4, 4]]], "result": "pass", "ceiling": "32767/10240", "nodes": 120, "leaves": 1}
+{"orbit": 139, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [2, 1], [4, 4], [5, 5]]], "result": "pass", "ceiling": "524271/163840", "nodes": 120, "leaves": 1}
+{"orbit": 140, "multiplicity": 64, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [2, 2], [3, 3], [1, 4]]], "result": "incompatible", "cost": "553/4096"}
+{"orbit": 141, "multiplicity": 64, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [2, 2], [3, 3], [4, 1]]], "result": "incompatible", "cost": "553/4096"}
+{"orbit": 142, "multiplicity": 64, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [2, 2], [3, 3], [4, 5]]], "result": "pass", "ceiling": "32341/10240", "nodes": 1, "leaves": 0}
+{"orbit": 143, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [2, 2], [3, 4], [5, 5]]], "result": "pass", "ceiling": "51357/16384", "nodes": 1, "leaves": 0}
+{"orbit": 144, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [2, 2], [4, 1], [5, 5]]], "result": "pass", "ceiling": "16/5", "nodes": 167, "leaves": 0}
+{"orbit": 145, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [2, 2], [4, 3], [5, 5]]], "result": "pass", "ceiling": "51357/16384", "nodes": 1, "leaves": 0}
+{"orbit": 146, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [2, 2], [4, 4], [5, 6]]], "result": "pass", "ceiling": "130741/40960", "nodes": 2, "leaves": 0}
+{"orbit": 147, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [2, 3], [4, 4], [5, 5]]], "result": "pass", "ceiling": "51029/16384", "nodes": 1, "leaves": 0}
+{"orbit": 148, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [2, 4], [5, 5], [6, 6]]], "result": "pass", "ceiling": "516589/163840", "nodes": 1, "leaves": 0}
+{"orbit": 149, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [4, 1], [5, 5], [6, 6]]], "result": "pass", "ceiling": "262141/81920", "nodes": 60, "leaves": 1}
+{"orbit": 150, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [4, 2], [5, 5], [6, 6]]], "result": "pass", "ceiling": "516589/163840", "nodes": 1, "leaves": 0}
+{"orbit": 151, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 0], [4, 4], [5, 5], [6, 7]]], "result": "pass", "ceiling": "15927/5120", "nodes": 1, "leaves": 0}
+{"orbit": 152, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 1], [4, 4], [5, 5], [6, 6]]], "result": "pass", "ceiling": "51145/16384", "nodes": 1, "leaves": 0}
+{"orbit": 153, "multiplicity": 32, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[0, 4], [5, 5], [6, 6], [7, 7]]], "result": "pass", "ceiling": "100457/32768", "nodes": 1, "leaves": 0}
+{"orbit": 154, "multiplicity": 32, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[4, 0], [5, 5], [6, 6], [7, 7]]], "result": "pass", "ceiling": "100457/32768", "nodes": 1, "leaves": 0}
+{"orbit": 155, "multiplicity": 8, "pair": [[[0, 0], [1, 1], [2, 2], [3, 3]], [[4, 4], [5, 5], [6, 6], [7, 8]]], "result": "pass", "ceiling": "118507/40960", "nodes": 1, "leaves": 0}
+{"orbit": 156, "multiplicity": 16, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [2, 2], [3, 4]]], "result": "pass", "ceiling": "16/5", "nodes": 740, "leaves": 1}
+{"orbit": 157, "multiplicity": 16, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [2, 2], [3, 5]]], "result": "pass", "ceiling": "262119/81920", "nodes": 47, "leaves": 0}
+{"orbit": 158, "multiplicity": 16, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [2, 2], [4, 3]]], "result": "pass", "ceiling": "16/5", "nodes": 1745, "leaves": 7}
+{"orbit": 159, "multiplicity": 32, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [2, 2], [4, 5]]], "result": "pass", "ceiling": "16/5", "nodes": 55, "leaves": 0}
+{"orbit": 160, "multiplicity": 16, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [2, 2], [5, 4]]], "result": "pass", "ceiling": "65513/20480", "nodes": 61, "leaves": 0}
+{"orbit": 161, "multiplicity": 16, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [2, 2], [5, 6]]], "result": "incompatible", "cost": "343/4096"}
+{"orbit": 162, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [2, 3], [4, 4]]], "result": "pass", "ceiling": "16/5", "nodes": 35, "leaves": 1}
+{"orbit": 163, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [2, 3], [5, 5]]], "result": "incompatible", "cost": "329/4096"}
+{"orbit": 164, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [2, 4], [3, 3]]], "result": "pass", "ceiling": "13107/4096", "nodes": 94, "leaves": 1}
+{"orbit": 165, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [2, 4], [5, 5]]], "result": "pass", "ceiling": "126959/40960", "nodes": 1, "leaves": 0}
+{"orbit": 166, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [2, 5], [3, 3]]], "result": "pass", "ceiling": "32767/10240", "nodes": 95, "leaves": 1}
+{"orbit": 167, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [2, 5], [4, 4]]], "result": "pass", "ceiling": "104853/32768", "nodes": 103, "leaves": 1}
+{"orbit": 168, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [2, 5], [6, 6]]], "result": "pass", "ceiling": "496061/163840", "nodes": 1, "leaves": 0}
+{"orbit": 169, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [3, 2], [4, 4]]], "result": "pass", "ceiling": "262143/81920", "nodes": 93, "leaves": 1}
+{"orbit": 170, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [3, 2], [5, 5]]], "result": "pass", "ceiling": "126959/40960", "nodes": 1, "leaves": 0}
+{"orbit": 171, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [3, 3], [2, 4]]], "result": "pass", "ceiling": "32191/10240", "nodes": 1, "leaves": 0}
+{"orbit": 172, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [3, 3], [2, 5]]], "result": "incompatible", "cost": "217/2048"}
+{"orbit": 173, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [3, 3], [4, 2]]], "result": "pass", "ceiling": "64137/20480", "nodes": 1, "leaves": 0}
+{"orbit": 174, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [3, 3], [4, 5]]], "result": "pass", "ceiling": "1939/640", "nodes": 1, "leaves": 0}
+{"orbit": 175, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [3, 3], [5, 2]]], "result": "incompatible", "cost": "189/2048"}
+{"orbit": 176, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [3, 3], [5, 4]]], "result": "pass", "ceiling": "128621/40960", "nodes": 1, "leaves": 0}
+{"orbit": 177, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [3, 3], [5, 6]]], "result": "incompatible", "cost": "833/8192"}
+{"orbit": 178, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [3, 4], [2, 2]]], "result": "incompatible", "cost": "49/512"}
+{"orbit": 179, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [3, 4], [5, 5]]], "result": "incompatible", "cost": "49/512"}
+{"orbit": 180, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [3, 5], [2, 2]]], "result": "incompatible", "cost": "217/2048"}
+{"orbit": 181, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [3, 5], [6, 6]]], "result": "incompatible", "cost": "231/2048"}
+{"orbit": 182, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [4, 2], [5, 5]]], "result": "incompatible", "cost": "329/4096"}
+{"orbit": 183, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [4, 3], [2, 2]]], "result": "incompatible", "cost": "63/512"}
+{"orbit": 184, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [4, 3], [5, 5]]], "result": "incompatible", "cost": "63/512"}
+{"orbit": 185, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [4, 4], [3, 2]]], "result": "pass", "ceiling": "32191/10240", "nodes": 1, "leaves": 0}
+{"orbit": 186, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [4, 4], [3, 5]]], "result": "pass", "ceiling": "128621/40960", "nodes": 1, "leaves": 0}
+{"orbit": 187, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [4, 4], [5, 2]]], "result": "incompatible", "cost": "217/2048"}
+{"orbit": 188, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [4, 4], [5, 3]]], "result": "pass", "ceiling": "1939/640", "nodes": 1, "leaves": 0}
+{"orbit": 189, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [4, 4], [5, 6]]], "result": "incompatible", "cost": "833/8192"}
+{"orbit": 190, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [4, 5], [2, 2]]], "result": "incompatible", "cost": "245/2048"}
+{"orbit": 191, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [4, 5], [6, 6]]], "result": "incompatible", "cost": "259/2048"}
+{"orbit": 192, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [5, 2], [4, 4]]], "result": "pass", "ceiling": "524247/163840", "nodes": 97, "leaves": 1}
+{"orbit": 193, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [5, 2], [6, 6]]], "result": "pass", "ceiling": "496061/163840", "nodes": 1, "leaves": 0}
+{"orbit": 194, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [5, 4], [2, 2]]], "result": "incompatible", "cost": "217/2048"}
+{"orbit": 195, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [5, 4], [6, 6]]], "result": "incompatible", "cost": "231/2048"}
+{"orbit": 196, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [5, 5], [3, 4]]], "result": "pass", "ceiling": "26213/8192", "nodes": 176, "leaves": 1}
+{"orbit": 197, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [5, 5], [3, 6]]], "result": "pass", "ceiling": "257637/81920", "nodes": 1, "leaves": 0}
+{"orbit": 198, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [5, 5], [4, 3]]], "result": "pass", "ceiling": "16/5", "nodes": 130, "leaves": 1}
+{"orbit": 199, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [5, 5], [4, 6]]], "result": "pass", "ceiling": "62511/20480", "nodes": 1, "leaves": 0}
+{"orbit": 200, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [5, 5], [6, 4]]], "result": "pass", "ceiling": "257637/81920", "nodes": 1, "leaves": 0}
+{"orbit": 201, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [5, 5], [6, 7]]], "result": "incompatible", "cost": "805/8192"}
+{"orbit": 202, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [5, 6], [2, 2]]], "result": "incompatible", "cost": "469/4096"}
+{"orbit": 203, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 1], [5, 6], [7, 7]]], "result": "incompatible", "cost": "945/8192"}
+{"orbit": 204, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 2], [3, 3], [4, 4]]], "result": "pass", "ceiling": "30341/10240", "nodes": 1, "leaves": 0}
+{"orbit": 205, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 2], [3, 3], [5, 5]]], "result": "incompatible", "cost": "833/8192"}
+{"orbit": 206, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 2], [4, 4], [3, 3]]], "result": "incompatible", "cost": "21/256"}
+{"orbit": 207, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 2], [4, 4], [5, 5]]], "result": "incompatible", "cost": "889/8192"}
+{"orbit": 208, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 2], [5, 5], [3, 3]]], "result": "pass", "ceiling": "50367/16384", "nodes": 1, "leaves": 0}
+{"orbit": 209, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 2], [5, 5], [4, 4]]], "result": "pass", "ceiling": "50367/16384", "nodes": 1, "leaves": 0}
+{"orbit": 210, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 2], [5, 5], [6, 6]]], "result": "incompatible", "cost": "847/8192"}
+{"orbit": 211, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 3], [4, 4], [2, 2]]], "result": "incompatible", "cost": "119/1024"}
+{"orbit": 212, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 3], [4, 4], [5, 5]]], "result": "incompatible", "cost": "945/8192"}
+{"orbit": 213, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 3], [5, 5], [2, 2]]], "result": "incompatible", "cost": "945/8192"}
+{"orbit": 214, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 3], [5, 5], [4, 4]]], "result": "pass", "ceiling": "30757/10240", "nodes": 1, "leaves": 0}
+{"orbit": 215, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 3], [5, 5], [6, 6]]], "result": "incompatible", "cost": "917/8192"}
+{"orbit": 216, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 4], [3, 3], [2, 2]]], "result": "incompatible", "cost": "49/512"}
+{"orbit": 217, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 4], [3, 3], [5, 5]]], "result": "incompatible", "cost": "777/8192"}
+{"orbit": 218, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 4], [5, 5], [2, 2]]], "result": "incompatible", "cost": "777/8192"}
+{"orbit": 219, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 4], [5, 5], [3, 3]]], "result": "pass", "ceiling": "8101/2560", "nodes": 1, "leaves": 0}
+{"orbit": 220, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 4], [5, 5], [6, 6]]], "result": "incompatible", "cost": "749/8192"}
+{"orbit": 221, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 5], [3, 3], [2, 2]]], "result": "incompatible", "cost": "49/512"}
+{"orbit": 222, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 5], [3, 3], [4, 4]]], "result": "pass", "ceiling": "50367/16384", "nodes": 1, "leaves": 0}
+{"orbit": 223, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 5], [3, 3], [6, 6]]], "result": "incompatible", "cost": "427/4096"}
+{"orbit": 224, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 5], [4, 4], [2, 2]]], "result": "incompatible", "cost": "49/512"}
+{"orbit": 225, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 5], [4, 4], [6, 6]]], "result": "incompatible", "cost": "427/4096"}
+{"orbit": 226, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 5], [6, 6], [2, 2]]], "result": "incompatible", "cost": "847/8192"}
+{"orbit": 227, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 5], [6, 6], [3, 3]]], "result": "pass", "ceiling": "506919/163840", "nodes": 1, "leaves": 0}
+{"orbit": 228, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 5], [6, 6], [4, 4]]], "result": "pass", "ceiling": "253567/81920", "nodes": 1, "leaves": 0}
+{"orbit": 229, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [1, 5], [6, 6], [7, 7]]], "result": "incompatible", "cost": "105/1024"}
+{"orbit": 230, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 1], [3, 3], [4, 4]]], "result": "incompatible", "cost": "21/256"}
+{"orbit": 231, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 1], [3, 3], [5, 5]]], "result": "incompatible", "cost": "889/8192"}
+{"orbit": 232, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 1], [4, 4], [5, 5]]], "result": "incompatible", "cost": "833/8192"}
+{"orbit": 233, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 1], [5, 5], [4, 4]]], "result": "pass", "ceiling": "50367/16384", "nodes": 1, "leaves": 0}
+{"orbit": 234, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 1], [5, 5], [6, 6]]], "result": "incompatible", "cost": "847/8192"}
+{"orbit": 235, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [3, 1], [4, 4]]], "result": "incompatible", "cost": "49/512"}
+{"orbit": 236, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [3, 1], [5, 5]]], "result": "incompatible", "cost": "777/8192"}
+{"orbit": 237, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [3, 3], [1, 4]]], "result": "incompatible", "cost": "119/1024"}
+{"orbit": 238, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [3, 3], [1, 5]]], "result": "incompatible", "cost": "553/4096"}
+{"orbit": 239, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [3, 3], [4, 1]]], "result": "incompatible", "cost": "133/1024"}
+{"orbit": 240, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [3, 3], [4, 5]]], "result": "incompatible", "cost": "469/4096"}
+{"orbit": 241, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [3, 3], [5, 1]]], "result": "incompatible", "cost": "525/4096"}
+{"orbit": 242, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [3, 3], [5, 4]]], "result": "incompatible", "cost": "385/4096"}
+{"orbit": 243, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [3, 3], [5, 6]]], "result": "incompatible", "cost": "959/8192"}
+{"orbit": 244, "multiplicity": 32, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [3, 4], [1, 1]]], "result": "incompatible", "cost": "147/1024"}
+{"orbit": 245, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [3, 4], [5, 5]]], "result": "incompatible", "cost": "105/1024"}
+{"orbit": 246, "multiplicity": 32, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [3, 5], [1, 1]]], "result": "incompatible", "cost": "553/4096"}
+{"orbit": 247, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [3, 5], [6, 6]]], "result": "incompatible", "cost": "119/1024"}
+{"orbit": 248, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [4, 1], [5, 5]]], "result": "incompatible", "cost": "945/8192"}
+{"orbit": 249, "multiplicity": 32, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [4, 3], [1, 1]]], "result": "incompatible", "cost": "189/1024"}
+{"orbit": 250, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [4, 3], [5, 5]]], "result": "incompatible", "cost": "147/1024"}
+{"orbit": 251, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [4, 4], [3, 1]]], "result": "incompatible", "cost": "119/1024"}
+{"orbit": 252, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [4, 4], [3, 5]]], "result": "incompatible", "cost": "385/4096"}
+{"orbit": 253, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [4, 4], [5, 1]]], "result": "incompatible", "cost": "553/4096"}
+{"orbit": 254, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [4, 4], [5, 3]]], "result": "incompatible", "cost": "469/4096"}
+{"orbit": 255, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [4, 4], [5, 6]]], "result": "incompatible", "cost": "959/8192"}
+{"orbit": 256, "multiplicity": 64, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [4, 5], [1, 1]]], "result": "incompatible", "cost": "637/4096"}
+{"orbit": 257, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [4, 5], [6, 6]]], "result": "incompatible", "cost": "35/256"}
+{"orbit": 258, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [5, 1], [4, 4]]], "result": "incompatible", "cost": "49/512"}
+{"orbit": 259, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [5, 1], [6, 6]]], "result": "incompatible", "cost": "847/8192"}
+{"orbit": 260, "multiplicity": 32, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [5, 4], [1, 1]]], "result": "incompatible", "cost": "553/4096"}
+{"orbit": 261, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [5, 4], [6, 6]]], "result": "incompatible", "cost": "119/1024"}
+{"orbit": 262, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [5, 5], [3, 4]]], "result": "pass", "ceiling": "6487/2048", "nodes": 1, "leaves": 0}
+{"orbit": 263, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [5, 5], [3, 6]]], "result": "incompatible", "cost": "371/4096"}
+{"orbit": 264, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [5, 5], [4, 3]]], "result": "incompatible", "cost": "105/1024"}
+{"orbit": 265, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [5, 5], [4, 6]]], "result": "incompatible", "cost": "455/4096"}
+{"orbit": 266, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [5, 5], [6, 4]]], "result": "incompatible", "cost": "371/4096"}
+{"orbit": 267, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [5, 5], [6, 7]]], "result": "incompatible", "cost": "931/8192"}
+{"orbit": 268, "multiplicity": 32, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [5, 6], [1, 1]]], "result": "incompatible", "cost": "133/1024"}
+{"orbit": 269, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 2], [5, 6], [7, 7]]], "result": "incompatible", "cost": "1001/8192"}
+{"orbit": 270, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 3], [4, 4], [5, 5]]], "result": "incompatible", "cost": "133/1024"}
+{"orbit": 271, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 3], [5, 5], [4, 4]]], "result": "incompatible", "cost": "945/8192"}
+{"orbit": 272, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 3], [5, 5], [6, 6]]], "result": "incompatible", "cost": "35/256"}
+{"orbit": 273, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 4], [3, 3], [5, 5]]], "result": "incompatible", "cost": "119/1024"}
+{"orbit": 274, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 4], [5, 5], [6, 6]]], "result": "incompatible", "cost": "119/1024"}
+{"orbit": 275, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 5], [3, 3], [6, 6]]], "result": "incompatible", "cost": "133/1024"}
+{"orbit": 276, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 5], [4, 4], [6, 6]]], "result": "incompatible", "cost": "63/512"}
+{"orbit": 277, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 5], [6, 6], [4, 4]]], "result": "incompatible", "cost": "427/4096"}
+{"orbit": 278, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [2, 5], [6, 6], [7, 7]]], "result": "incompatible", "cost": "511/4096"}
+{"orbit": 279, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 1], [4, 4], [5, 5]]], "result": "incompatible", "cost": "777/8192"}
+{"orbit": 280, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 1], [5, 5], [4, 4]]], "result": "pass", "ceiling": "8101/2560", "nodes": 1, "leaves": 0}
+{"orbit": 281, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 1], [5, 5], [6, 6]]], "result": "incompatible", "cost": "749/8192"}
+{"orbit": 282, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 2], [4, 4], [5, 5]]], "result": "incompatible", "cost": "119/1024"}
+{"orbit": 283, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 2], [5, 5], [6, 6]]], "result": "incompatible", "cost": "119/1024"}
+{"orbit": 284, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 3], [4, 4], [1, 2]]], "result": "incompatible", "cost": "105/1024"}
+{"orbit": 285, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 3], [4, 4], [1, 5]]], "result": "incompatible", "cost": "441/4096"}
+{"orbit": 286, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 3], [4, 4], [2, 1]]], "result": "incompatible", "cost": "91/1024"}
+{"orbit": 287, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 3], [4, 4], [2, 5]]], "result": "incompatible", "cost": "413/4096"}
+{"orbit": 288, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 3], [4, 4], [5, 1]]], "result": "incompatible", "cost": "413/4096"}
+{"orbit": 289, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 3], [4, 4], [5, 2]]], "result": "incompatible", "cost": "441/4096"}
+{"orbit": 290, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 3], [4, 4], [5, 6]]], "result": "incompatible", "cost": "959/8192"}
+{"orbit": 291, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 3], [5, 5], [1, 4]]], "result": "pass", "ceiling": "14947/5120", "nodes": 1, "leaves": 0}
+{"orbit": 292, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 3], [5, 5], [1, 6]]], "result": "incompatible", "cost": "427/4096"}
+{"orbit": 293, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 3], [5, 5], [2, 4]]], "result": "incompatible", "cost": "385/4096"}
+{"orbit": 294, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 3], [5, 5], [2, 6]]], "result": "incompatible", "cost": "483/4096"}
+{"orbit": 295, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 3], [5, 5], [4, 1]]], "result": "incompatible", "cost": "91/1024"}
+{"orbit": 296, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 3], [5, 5], [4, 2]]], "result": "incompatible", "cost": "469/4096"}
+{"orbit": 297, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 3], [5, 5], [4, 6]]], "result": "incompatible", "cost": "455/4096"}
+{"orbit": 298, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 3], [5, 5], [6, 1]]], "result": "incompatible", "cost": "399/4096"}
+{"orbit": 299, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 3], [5, 5], [6, 2]]], "result": "incompatible", "cost": "483/4096"}
+{"orbit": 300, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 3], [5, 5], [6, 4]]], "result": "incompatible", "cost": "371/4096"}
+{"orbit": 301, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 3], [5, 5], [6, 7]]], "result": "incompatible", "cost": "119/1024"}
+{"orbit": 302, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 4], [5, 5], [6, 6]]], "result": "incompatible", "cost": "203/2048"}
+{"orbit": 303, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [3, 5], [6, 6], [7, 7]]], "result": "incompatible", "cost": "959/8192"}
+{"orbit": 304, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [4, 1], [5, 5], [6, 6]]], "result": "incompatible", "cost": "917/8192"}
+{"orbit": 305, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [4, 2], [5, 5], [6, 6]]], "result": "incompatible", "cost": "35/256"}
+{"orbit": 306, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [4, 3], [5, 5], [6, 6]]], "result": "incompatible", "cost": "287/2048"}
+{"orbit": 307, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [4, 4], [5, 1], [6, 6]]], "result": "incompatible", "cost": "133/1024"}
+{"orbit": 308, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [4, 4], [5, 2], [6, 6]]], "result": "incompatible", "cost": "427/4096"}
+{"orbit": 309, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [4, 4], [5, 5], [3, 1]]], "result": "pass", "ceiling": "14947/5120", "nodes": 1, "leaves": 0}
+{"orbit": 310, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [4, 4], [5, 5], [3, 2]]], "result": "incompatible", "cost": "385/4096"}
+{"orbit": 311, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [4, 4], [5, 5], [3, 6]]], "result": "incompatible", "cost": "371/4096"}
+{"orbit": 312, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [4, 4], [5, 5], [6, 1]]], "result": "incompatible", "cost": "427/4096"}
+{"orbit": 313, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [4, 4], [5, 5], [6, 2]]], "result": "incompatible", "cost": "483/4096"}
+{"orbit": 314, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [4, 4], [5, 5], [6, 3]]], "result": "incompatible", "cost": "455/4096"}
+{"orbit": 315, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [4, 4], [5, 5], [6, 7]]], "result": "incompatible", "cost": "119/1024"}
+{"orbit": 316, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [4, 4], [5, 6], [7, 7]]], "result": "incompatible", "cost": "511/4096"}
+{"orbit": 317, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [4, 5], [6, 6], [7, 7]]], "result": "incompatible", "cost": "1127/8192"}
+{"orbit": 318, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [5, 1], [6, 6], [4, 4]]], "result": "pass", "ceiling": "506919/163840", "nodes": 1, "leaves": 0}
+{"orbit": 319, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [5, 1], [6, 6], [7, 7]]], "result": "incompatible", "cost": "105/1024"}
+{"orbit": 320, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [5, 4], [6, 6], [7, 7]]], "result": "incompatible", "cost": "959/8192"}
+{"orbit": 321, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [5, 5], [6, 6], [3, 4]]], "result": "pass", "ceiling": "32529/10240", "nodes": 1, "leaves": 0}
+{"orbit": 322, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [5, 5], [6, 6], [3, 7]]], "result": "incompatible", "cost": "749/8192"}
+{"orbit": 323, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [5, 5], [6, 6], [4, 3]]], "result": "incompatible", "cost": "203/2048"}
+{"orbit": 324, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [5, 5], [6, 6], [4, 7]]], "result": "incompatible", "cost": "917/8192"}
+{"orbit": 325, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [5, 5], [6, 6], [7, 4]]], "result": "incompatible", "cost": "749/8192"}
+{"orbit": 326, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [5, 5], [6, 6], [7, 8]]], "result": "incompatible", "cost": "483/4096"}
+{"orbit": 327, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 0], [5, 5], [6, 7], [8, 8]]], "result": "incompatible", "cost": "259/2048"}
+{"orbit": 328, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 1], [3, 3], [4, 4], [5, 5]]], "result": "incompatible", "cost": "441/4096"}
+{"orbit": 329, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 1], [3, 3], [5, 5], [4, 4]]], "result": "incompatible", "cost": "441/4096"}
+{"orbit": 330, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 1], [3, 3], [5, 5], [6, 6]]], "result": "incompatible", "cost": "1015/8192"}
+{"orbit": 331, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 1], [4, 4], [5, 5], [3, 3]]], "result": "incompatible", "cost": "441/4096"}
+{"orbit": 332, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 1], [4, 4], [5, 5], [6, 6]]], "result": "incompatible", "cost": "1015/8192"}
+{"orbit": 333, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 1], [5, 5], [3, 3], [4, 4]]], "result": "incompatible", "cost": "91/1024"}
+{"orbit": 334, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 1], [5, 5], [3, 3], [6, 6]]], "result": "incompatible", "cost": "7/64"}
+{"orbit": 335, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 1], [5, 5], [4, 4], [3, 3]]], "result": "incompatible", "cost": "91/1024"}
+{"orbit": 336, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 1], [5, 5], [4, 4], [6, 6]]], "result": "incompatible", "cost": "7/64"}
+{"orbit": 337, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 1], [5, 5], [6, 6], [3, 3]]], "result": "incompatible", "cost": "7/64"}
+{"orbit": 338, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 1], [5, 5], [6, 6], [4, 4]]], "result": "incompatible", "cost": "7/64"}
+{"orbit": 339, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 1], [5, 5], [6, 6], [7, 7]]], "result": "incompatible", "cost": "2065/16384"}
+{"orbit": 340, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 3], [4, 4], [5, 5], [6, 6]]], "result": "incompatible", "cost": "35/256"}
+{"orbit": 341, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 3], [5, 5], [6, 6], [4, 4]]], "result": "incompatible", "cost": "497/4096"}
+{"orbit": 342, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 3], [5, 5], [6, 6], [7, 7]]], "result": "incompatible", "cost": "2275/16384"}
+{"orbit": 343, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 4], [3, 3], [5, 5], [6, 6]]], "result": "incompatible", "cost": "119/1024"}
+{"orbit": 344, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 4], [5, 5], [6, 6], [3, 3]]], "result": "incompatible", "cost": "413/4096"}
+{"orbit": 345, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 4], [5, 5], [6, 6], [7, 7]]], "result": "incompatible", "cost": "1939/16384"}
+{"orbit": 346, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 5], [3, 3], [6, 6], [7, 7]]], "result": "incompatible", "cost": "1043/8192"}
+{"orbit": 347, "multiplicity": 192, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 5], [4, 4], [6, 6], [7, 7]]], "result": "incompatible", "cost": "1043/8192"}
+{"orbit": 348, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 5], [6, 6], [7, 7], [3, 3]]], "result": "incompatible", "cost": "903/8192"}
+{"orbit": 349, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 5], [6, 6], [7, 7], [4, 4]]], "result": "incompatible", "cost": "903/8192"}
+{"orbit": 350, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[0, 5], [6, 6], [7, 7], [8, 8]]], "result": "incompatible", "cost": "4263/32768"}
+{"orbit": 351, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[3, 0], [4, 4], [5, 5], [6, 6]]], "result": "incompatible", "cost": "119/1024"}
+{"orbit": 352, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[3, 0], [5, 5], [6, 6], [4, 4]]], "result": "incompatible", "cost": "413/4096"}
+{"orbit": 353, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[3, 0], [5, 5], [6, 6], [7, 7]]], "result": "incompatible", "cost": "1939/16384"}
+{"orbit": 354, "multiplicity": 16, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[3, 4], [5, 5], [6, 6], [7, 7]]], "result": "incompatible", "cost": "105/1024"}
+{"orbit": 355, "multiplicity": 16, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[3, 5], [6, 6], [7, 7], [8, 8]]], "result": "incompatible", "cost": "2023/16384"}
+{"orbit": 356, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[4, 0], [5, 5], [6, 6], [7, 7]]], "result": "incompatible", "cost": "2275/16384"}
+{"orbit": 357, "multiplicity": 16, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[4, 3], [5, 5], [6, 6], [7, 7]]], "result": "incompatible", "cost": "147/1024"}
+{"orbit": 358, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[4, 4], [5, 0], [6, 6], [7, 7]]], "result": "incompatible", "cost": "1043/8192"}
+{"orbit": 359, "multiplicity": 48, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[4, 4], [5, 2], [6, 6], [7, 7]]], "result": "incompatible", "cost": "903/8192"}
+{"orbit": 360, "multiplicity": 96, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[4, 4], [5, 5], [6, 6], [7, 8]]], "result": "incompatible", "cost": "4263/32768"}
+{"orbit": 361, "multiplicity": 32, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[4, 5], [6, 6], [7, 7], [8, 8]]], "result": "incompatible", "cost": "2359/16384"}
+{"orbit": 362, "multiplicity": 16, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[5, 4], [6, 6], [7, 7], [8, 8]]], "result": "incompatible", "cost": "2023/16384"}
+{"orbit": 363, "multiplicity": 16, "pair": [[[0, 0], [1, 1], [2, 2], [3, 4]], [[5, 5], [6, 6], [7, 7], [8, 9]]], "result": "incompatible", "cost": "4445/32768"}

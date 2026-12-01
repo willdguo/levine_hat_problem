@@ -1,0 +1,8 @@
+{
+  "finite_cases": 750,
+  "input_hats": 6,
+  "output_hats": 8,
+  "conditional_words": 128,
+  "unilateral_min_slack": "0",
+  "largest_response_gain": "1/2048"
+}
