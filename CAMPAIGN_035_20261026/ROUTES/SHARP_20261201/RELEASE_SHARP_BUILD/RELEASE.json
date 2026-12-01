@@ -1,0 +1,80 @@
+{
+  "acceptance": {
+    "full": {
+      "log": "final-fresh.log",
+      "log_sha256": "d90c2c52a04e1618f4db6c76b04639da5ba81176d99f9d4a7f575f75cf7d37f8",
+      "receipt": "final-fresh.json",
+      "receipt_sha256": "0d10c69269ebb504478a345d5678ac63fa1248bccf2174a54dd56277e233b25c"
+    },
+    "stored": {
+      "log": "final-stored.log",
+      "log_sha256": "d0ddb8ab883de20c2750c1ff3f48ff3b686c51a244417cbeef136937366da987",
+      "receipt": "final-stored.json",
+      "receipt_sha256": "fb5517e1522135d5b8ea64ce87a263130861f9745e7a83c37ff888c36600c1e8"
+    }
+  },
+  "archive_files": {
+    "anchors/certificates.json": "2ab6444d8c9bdfceb7bd111aa26c70f00fc7d29e50abc1b45e01a81dc913b5fd",
+    "anchors/certificates.verified.json": "1fb7b98c38bc7dcaaf97282e38c099c4f2cb6aa5c71db456e0c9e6834bf59e33",
+    "anchors/verify.py": "93a58f127f680b30c0db2abcf6b5a99d5cbcc71d109795fb7d59c0afaa9315c1",
+    "books/all_books.py": "03663da35b23b0b78e0f100668fda636d3dc9bc3a1ef7bace6aadeb72f832d8c",
+    "books/physical_book_check.py": "54e76a5e4be6befbf1622ea91cae8afc385c3d1d992a2da70f82f8b6042abf7d",
+    "books/receipt.json": "cba0c127ac551a4ff108463abb0f449d61525e150f0d6e29d5c8d7f4f933fec3",
+    "books/replay.py": "b08e90e15fb25c5a588571168d98335dd8e55fc1b1ea6054d660649c93f225e0",
+    "books/roster.json": "6d81832acd5ce46d6fddf1d644a366b1fc1ca9eaae89501aae43db9e6bce1a67",
+    "census/raw-16-5.zip": "bd8a8cef3539e5ff80c3683394c91420aab82f107944ffa603ed89e88afa65d0",
+    "census_join.py": "3110a41ad4a0f8dc1368117226c3697a944d2b8d1dee8ce44c21497064997c5e",
+    "cycles/three-cycle-proof.zip": "fbe24020e08931e47cb746b018d1a62d625d1beb9baf4a6a13af672b28d3fbcb",
+    "partition/classes.json.gz": "ed2b2de9cad620442e6b7f469bd3c6a1ab41225c6208095df6cf525df45f27c7",
+    "partition/receipt.json": "c5f1d18b2eb2496af93f99a770a25922a3c338cf8c8bd4d37e9010f5d2930b09",
+    "partition/verify.py": "4e2781460e84e99073d7d75ef3760155ced8956ccdf5fe8826cd87ca69815ad9",
+    "run_sharp.py": "f762b743892e935b75b427233e1ea773e9ae918bc685a9c099953ae4cd9b20da",
+    "seven/expected.json": "a7d478609f3d3382e2c4b3d6b156d29b17aa6ce0796d14f422168a12ac0e122b",
+    "seven/geometry.py": "b1ff70044be15c7dc6b70a4c518dbd71320adcdc1e1435ca21aa9910d2c53a90",
+    "seven/models.json": "47768b8937274c97bf9a94873427c6bcd83be8721daf1345cfb14f4a9da6ba6d",
+    "seven/verify.py": "178a2d13e003efc05975e5653a96f66d428dd66f6b1ba6c5e97324bfc28c6cc9",
+    "seven/weighted_product.py": "54e76a5e4be6befbf1622ea91cae8afc385c3d1d992a2da70f82f8b6042abf7d",
+    "triangles/balance.py": "58dd8d26a522a42c46cd16c276c3983b40aa47cb814b87355ba7d75f1fa6e7be",
+    "triangles/receipt.json": "182935b5f9b49ee4b4f17af83653b953dd676ebd3c1157d48bb62ac3b92436f0",
+    "triangles/roster.json": "715b25ef7a9b89df9fb57d3abd1368df9fff6c5afccb6a93eda3a92c8ec3030f",
+    "triangles/run.py": "36dce46277708d524ea2c24490914e6f60197a9a5c4bbe14c3e18e2a946a6f36",
+    "upstream/upstream.py": "09348be6d52706ed256f59ee557d3c117c39f0d188d6831d17bd2d484644a71c",
+    "upstream/upstream.zip": "7b833559b3e7ed6c72398bf463046bf192384a7098ecbc1035dbfff1a02cef15"
+  },
+  "correlation": "2/5",
+  "index_sha256": "5d64f98432896f943ed507e8b28fde2d4867b95bdbebe8562d89654ea9190eeb",
+  "lower": "7/20",
+  "mathematical_sources": {
+    "contributions/books/books.tex": "8de399569fc57e923e705a75679f8fa4af27ff2ea5f9773ff6670d3c82f77b06",
+    "contributions/census/census.tex": "27108f5cb50bf21c597fc03215e96270486507b3272357152b3d8ca313b0db96",
+    "contributions/census/rank8.tex": "0114f67c50e89a88cfd1de1c913008435885929351558c5f132aeab2463745f4",
+    "contributions/cycles/cycles.tex": "b7e033579550a091ff41a819e75da2959b135aeddb1509819c14e45000210f94",
+    "contributions/cycles/third-class.tex": "9a5649c17f6538edc4685f1d1121a3f5a34b1f2d90af503fbde8d183d6e25078",
+    "contributions/root/anchors/section.tex": "b892abf2078ef11b4aa7adc45fc66eaf1847b1168b7ff9768fc1f1bb848cc9c6",
+    "contributions/root/closure.tex": "986325fe3de265e070f92eecd86e458e247e5d5d1f0ac2a7a0fd19707216e697",
+    "contributions/root/partition/partition.tex": "64fb8b995617e010f56fb2795a728d2557fe5bd83715cb2625e820e32fac9dad",
+    "contributions/root/replay_cost.tex": "4ae592969442f604cc455ac4f273644d2d1205fccc593143b7293f0b335167da",
+    "contributions/root/seven/seven.tex": "98981e44c9a6f71120698e7f3561befa7d8e49be0f280ab6bca5b3a5eb2f6852",
+    "contributions/triangles/triangles.tex": "72ae2e3bf53af35e933a1882a5c51a77727c8787e9f8e57ad6e7a50b4f5715ec",
+    "introduction.tex": "c8c4f60b2868856b9d7308db3ab9c65d2f3be00866c709234ea183062cad753b",
+    "references.tex": "0239587354092af2bda520c358d14b7a1fc292fec038c3e63335a7f12881e8af",
+    "replay.tex": "9590923b8881010efc6ce489feeaf0a5821dcb6bcffa251e5a5629faea1d3a6f"
+  },
+  "offline": true,
+  "payload_sha256": "c8660fe6fa8792f62f65c238a59f87c1b56296613adbc8ecad1242788c41af55",
+  "pdf_sha256": "eff29acb305b0b549b39ca1283571aa4da3be0203dd7b997303596257a518f91",
+  "pin": "5e7b1d9b10fa7c5c2ac3071fe28c6593526b80b4",
+  "tex_sha256": "01b762761caceb72e045c0465777941265ac70c484a174d6eadd6d3dcb2a37bc",
+  "upper": "7/20",
+  "visual": {
+    "extraction_only_compiles": true,
+    "overfull_boxes": 0,
+    "pages": 21,
+    "pdf_sha256": "eff29acb305b0b549b39ca1283571aa4da3be0203dd7b997303596257a518f91",
+    "pdflatex_passes": 3,
+    "source_sha256": "01b762761caceb72e045c0465777941265ac70c484a174d6eadd6d3dcb2a37bc",
+    "undefined_refs": 0,
+    "visual": "All 21 pages rendered at 105 dpi. Final pages 1\u201320 were pixel-identical to the inspected renders; I separately inspected the revised final page and its replay paragraph.",
+    "warnings": 0
+  }
+}

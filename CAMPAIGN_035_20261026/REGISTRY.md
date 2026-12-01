@@ -1,5 +1,11 @@
 # Approach registry
 
+## Completed sharp physical-extension route, December 1, 2026
+
+The sharp route closes the campaign objective \(V_2=7/20\). A catalogue at strict level \(16/5\) yields 121 raw classes. Nine pointwise exclusions and the fixed-anchor separation leave 102 triangles, three five-hat classes, six two-hub classes and one seven-hat class. Each comparison has an exact certificate, and all of their data joins passed the full offline replay. [LaTeX and certificates](ROUTES/SHARP_20261201/RELEASE_SHARP_BUILD/levine-proof.tex) · [PDF](ROUTES/SHARP_20261201/RELEASE_SHARP_BUILD/levine-proof.pdf) · [Full verification](ROUTES/SHARP_20261201/RELEASE_SHARP_BUILD/checks/final-fresh.json) · [Sealed release](ROUTES/SHARP_20261201/RELEASE_SHARP_BUILD/RELEASE.json)
+
+The records below describe the historical campaign.
+
 **Paused by the user.** [Authoritative pause handoff](ROUTES/AFFINE_CONTINUATION_20261126/PAUSED_HANDOFF.md). The new unrestricted bounds are conditional on two unresolved superhigh density caps. Earlier numerical receipts document exact replay under the model used.
 
 **Historical route entry, 2026-11-26 local time.** [Affine certificate replay and structural search](ROUTES/AFFINE_CONTINUATION_20261126/RUN_STATE.md). Unrestricted signed score \(628391/1000000\) is covered by the [fourth release](ROUTES/AFFINE_CONTINUATION_20261126/MILESTONE_04/RELEASE.json). The terminal goal remains \(7/20\).

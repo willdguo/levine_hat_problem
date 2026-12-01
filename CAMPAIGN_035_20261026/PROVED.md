@@ -1,5 +1,11 @@
 # Promoted results
 
+## Exact unrestricted value, December 1, 2026
+
+The fair two-player Levine hat game has \(V_2=7/20\) for arbitrary measurable selectors. A three-hat cyclic strategy attains it. The upper bound follows from an exhaustive four-generator catalogue and a physical comparison in each surviving family. Both the full from-scratch and stored-data replays passed. The final native receipt has SHA-256 0d10c69269ebb504478a345d5678ac63fa1248bccf2174a54dd56277e233b25c. [LaTeX and certificates](ROUTES/SHARP_20261201/RELEASE_SHARP_BUILD/levine-proof.tex) · [PDF](ROUTES/SHARP_20261201/RELEASE_SHARP_BUILD/levine-proof.pdf) · [Full verification](ROUTES/SHARP_20261201/RELEASE_SHARP_BUILD/checks/final-fresh.json) · [Sealed release](ROUTES/SHARP_20261201/RELEASE_SHARP_BUILD/RELEASE.json)
+
+The records below describe the historical campaign.
+
 **Status correction at pause.** [Authoritative pause handoff](ROUTES/AFFINE_CONTINUATION_20261126/PAUSED_HANDOFF.md). The new unrestricted bounds are conditional on two unresolved superhigh density caps. Earlier numerical receipts document exact replay under the model used. The fifth unrestricted bound has not been established.
 
 ## Historical numerical continuation reports, under review
