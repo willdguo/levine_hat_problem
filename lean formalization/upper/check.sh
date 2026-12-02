@@ -12,8 +12,8 @@ for file in Levine/TriangleBalance/*.lean Levine/Terminal/Group*.lean \
   Levine/Quotient/Archive/Maps*.lean Levine/Quotient/Archive/Rows[1-7]*.lean \
   Levine/Quotient/Archive/Layer[1-7].lean \
   Levine/CoreTables/Core[0-3].lean Levine/MixedCertificates/K[1-3]G*.lean \
-  Levine/MixedCertificates/Frames[1-3].lean Levine/MixedCertificates/Book[4678]Part*.lean \
-  Levine/MixedCertificates/Book[4678]Normal*.lean Levine/SevenProductPrices/Data*.lean \
+  Levine/MixedCertificates/Frames[1-3].lean Levine/MixedCertificates/Book[456789]Part*.lean \
+  Levine/MixedCertificates/Book[456789]Normal*.lean Levine/SevenProductPrices/Data*.lean \
   Levine/BookSingles/Axis*Book*.lean Levine/BookPairPriceArithmetic/Row3385.lean \
   Levine/SevenProductPrices/Check*.lean Levine/FourTableChecks/Group*.lean \
   Levine/RankEightDoubledTransform.lean Levine/RankEightTetrahedronTransform.lean \
@@ -22,7 +22,7 @@ for file in Levine/TriangleBalance/*.lean Levine/Terminal/Group*.lean \
   Levine/PhysicalPlaneArchive.lean Levine/LowTerminal.lean Levine/UpperScreened.lean \
   Levine/RawPhysical/Rows*.lean Levine/FourSeedChecks/Group*.lean \
   Levine/LowUnsignedMoveChecks/Part*.lean Levine/LowUnsignedMoveTail/*.lean \
-  Levine/LowSignedSheets/Part*.lean
+  Levine/LowSignedSheets/Part*.lean Levine/LowStarRows/Chart*.lean
 do
   [ -f "$file" ] || continue
   lake build "$file"
