@@ -13,15 +13,19 @@ Here a rule takes an entire infinite sequence of bits as input and returns a nat
 
 ## Proof status
 
-**The unrestricted upper bound is still incomplete in Lean.** The strongest combined theorem is `Levine.unrestrictedUpperBound_of_seven_and_books`. It proves the displayed statement given the three finite hypotheses below. They are explicit arguments of the theorem. [Combined theorem](Levine/UpperSeven.lean)
+**The unrestricted upper bound is still incomplete in Lean.** The theorem `Levine.unrestrictedUpperBound_of_remaining_charts_and_books` proves the displayed statement given the three finite hypotheses below. [Combined theorem](Levine/UpperScreened.lean)
 
 | Remaining hypothesis | What it asks us to prove |
 | --- | --- |
-| Physical graphs over the quotient list | Lean covers every eligible quotient space. For each actual graph of quotient dimension two through seven represented above one of those spaces, its signed edge record must lead to a verified terminal record or price, or every possible scoring rule for that graph must give a low score. Each graph uses at most thirty hats. [Precise test](Levine/UpperSeven.lean) · [Transfer to the game](Levine/ArchivePhysical.lean) |
+| Physical graphs over 12,371 quotient representatives | Fix one of the remaining representatives of dimensions two through seven. For every graph over that space and every scoring rule, a high score must imply that its oriented graph occurs in the verified catalogue. Each graph uses at most thirty hats. The rule may read additional hats. [Precise test and counts](Levine/UpperScreened.lean) · [Transfer to the game](Levine/PhysicalChartRanks.lean) |
 | Two mixed book types | Show that an exceptional seven-hat graph and a book graph of type 5 or 9 cannot both give high scores on a common anchor. The two types leave 44 combinations of graph type and normal directions. [Remaining types](Levine/MixedAfterEight.lean) |
 | Pairs of books | For every aligned pair among the six book types and every placement of eight more directed edges, show that the two scores are incompatible or give a price certificate for their joint contribution. The eight edges can use fresh hats or reuse hats from either graph. [Precise test](Levine/BookPairs.lean) |
 
 The computational supplement supplies the original enumerations. Their outputs alone do not discharge these three Lean hypotheses. [Manuscript and computational supplement](https://github.com/willdguo/levine_hat_problem/tree/fce4205eeb33ea8f041ba3ce925b11fb9a53951e/CAMPAIGN_035_20261026/ROUTES/SHARP_20261201/RELEASE_SHARP_BUILD)
+
+Lean checks that each of the 2,973 signed records produced by the graph search can be relabeled as one of the 477 published records. It compares all fifteen ordered pairs of endpoints. The remaining graph hypothesis asks whether every physical graph with a high score reaches the catalogue. [Verified relabelings](Levine/RawPhysical/Complete.lean)
+
+The formal proof eliminates 267 quotient representatives in dimensions two through seven before examining their signed graphs. On 130 representatives, each vertex would meet a particular set of seven edges in a multiple of four incidences. But seven edges have fourteen endpoints in total, which is impossible. On another 135 representatives of dimension six and two of dimension seven, the average distance of a cut from the formal characters forces the required price bound, regardless of how the edges are oriented. This leaves 112, 1,480, 5,906, 4,331, 508, and 34 representatives, respectively, in dimensions two through seven. [Incidence proof](Levine/PhysicalPlaneRows.lean) · [Rank-six estimate](Levine/RankSixMass.lean) · [Rank-seven estimate](Levine/RankSevenMass.lean) · [Verified counts](Levine/UpperScreened.lean)
 
 ## Reading the proof
 
@@ -52,12 +56,13 @@ The script checks the larger numerical tables in sequence to limit memory use. T
 lake env lean --stdin <<'LEAN'
 import Levine
 #print Levine.UnrestrictedUpperBound
-#check Levine.unrestrictedUpperBound_of_seven_and_books
+#check Levine.unrestrictedUpperBound_of_remaining_charts_and_books
 #print axioms Levine.unrestrictedUpperBound_of_finite
 #print axioms Levine.FiveHats.upper_of_three_five_hat_graphs
 #print axioms Levine.SevenProduct.joint_of_seven_self
 #print axioms Levine.RankEight.real_decoder
 #print axioms Levine.SpaceCensus.Archive.representative
-#print axioms Levine.unrestrictedUpperBound_of_seven_and_books
+#print axioms Levine.ScreenedCharts.counts
+#print axioms Levine.unrestrictedUpperBound_of_remaining_charts_and_books
 LEAN
 ```

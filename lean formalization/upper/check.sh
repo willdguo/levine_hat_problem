@@ -17,7 +17,12 @@ for file in Levine/TriangleBalance/*.lean Levine/Terminal/Group*.lean \
   Levine/BookSingles/Axis*Book*.lean Levine/BookPairPriceArithmetic/Row3385.lean \
   Levine/SevenProductPrices/Check*.lean Levine/FourTableChecks/Group*.lean \
   Levine/RankEightDoubledTransform.lean Levine/RankEightTetrahedronTransform.lean \
-  Levine/RankEightDoubledBounds.lean Levine/RankEightTetrahedronBounds.lean
+  Levine/RankEightDoubledBounds.lean Levine/RankEightTetrahedronBounds.lean \
+  Levine/GradientBracketData/Columns.lean Levine/RankSixMass.lean \
+  Levine/PhysicalPlaneArchive.lean Levine/LowTerminal.lean Levine/UpperScreened.lean \
+  Levine/RawPhysical/Rows*.lean Levine/FourSeedChecks/Group*.lean \
+  Levine/LowUnsignedMoveChecks/Part*.lean Levine/LowUnsignedMoveTail/*.lean \
+  Levine/LowSignedSheets/Part*.lean
 do
   [ -f "$file" ] || continue
   lake build "$file"
