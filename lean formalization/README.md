@@ -24,7 +24,7 @@ The upper-bound development has its own pinned Lean 4.24.0 and mathlib project. 
 | Padding and real supremum | Open |
 | Transfer from finite upper bounds to measurable strategies | Proved for all almost-everywhere measurable selectors. [Game.lean](upper/Levine/Game.lean) |
 | Proof of completeness for the rank and physical-chart search | Verified in part. The exhaustive pruning to the 477 records remains open in Lean. |
-| Fixed-anchor reductions, family inequalities and certificate checks | The complete five-hat and exceptional seven-hat families are verified. The combined upper-bound theorem has three finite hypotheses. [Theorem](upper/Levine/Upper.lean) · [Detailed proof status](upper/README.md) |
+| Fixed-anchor reductions, family inequalities and certificate checks | Lean covers every eligible quotient space and verifies the five-hat and exceptional seven-hat families. The upper bound still has three finite hypotheses. [Theorem](upper/Levine/UpperPhysical.lean) · [Detailed proof status](upper/README.md) |
 | End-to-end theorem (upper and lower bounds) | Open |
 
 ## Simplifications before formalization

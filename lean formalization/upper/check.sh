@@ -8,12 +8,13 @@ for file in Levine/TriangleBalance/*.lean Levine/Terminal/Group*.lean \
   Levine/CoreGeometry.lean Levine/SevenProductCases.lean Levine/SevenProductRouteTable.lean \
   Levine/FiveHatOldBlocks/Group*.lean Levine/FiveHatJointBlocks/Group*.lean \
   Levine/FiveHatThirdBlocks/Group*.lean Levine/FiveHatThirdJointBlocks/Group*.lean \
-  Levine/Quotient/Archive/Checks/maps_*.lean Levine/Quotient/Archive/Checks/rows[1-4]_*.lean \
-  Levine/Quotient/Archive/Maps*.lean Levine/Quotient/Archive/Rows[1-4]*.lean \
+  Levine/Quotient/Archive/Checks/maps_*.lean Levine/Quotient/Archive/Checks/rows[1-7]_*.lean \
+  Levine/Quotient/Archive/Maps*.lean Levine/Quotient/Archive/Rows[1-7]*.lean \
   Levine/Quotient/Archive/Layer[1-7].lean \
   Levine/CoreTables/Core[0-3].lean Levine/MixedCertificates/K[1-3]G*.lean \
-  Levine/MixedCertificates/Frames[1-3].lean Levine/MixedCertificates/Book[46]Part*.lean \
-  Levine/MixedCertificates/Book[46]Normal*.lean Levine/SevenProductPrices/Data*.lean \
+  Levine/MixedCertificates/Frames[1-3].lean Levine/MixedCertificates/Book[4678]Part*.lean \
+  Levine/MixedCertificates/Book[4678]Normal*.lean Levine/SevenProductPrices/Data*.lean \
+  Levine/BookSingles/Axis*Book*.lean Levine/BookPairPriceArithmetic/Row3385.lean \
   Levine/SevenProductPrices/Check*.lean Levine/FourTableChecks/Group*.lean \
   Levine/RankEightDoubledTransform.lean Levine/RankEightTetrahedronTransform.lean \
   Levine/RankEightDoubledBounds.lean Levine/RankEightTetrahedronBounds.lean
