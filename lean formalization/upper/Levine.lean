@@ -1,0 +1,99 @@
+import Levine.Game
+import Levine.Sharp
+import Levine.Atlas
+import Levine.Classification
+import Levine.CensusOutputs
+import Levine.CensusPruning
+import Levine.WeightedCuts
+import Levine.CutSpectrum
+import Levine.GradientScreen
+import Levine.TetrahedronScreen
+import Levine.CorePriceData
+import Levine.CoreProduct
+import Levine.FiniteProducts
+import Levine.BookPrototypes
+import Levine.VisibleCensus
+import Levine.SearchChecks
+import Levine.Remaining
+import Levine.Catalogue
+import Levine.Chart
+import Levine.Competing
+import Levine.FiveHatAnchorPhysical
+import Levine.FiveHatExclusionPhysical
+import Levine.FiveHatDistinctPhysical
+import Levine.FiveHatFirstPhysical
+import Levine.FiveHatPairedFirst
+import Levine.FiveHatPairedSecond
+import Levine.FiveHatInputLayout
+import Levine.FiveHatOrientedSlices
+import Levine.FiveHatPhysicalCuts
+import Levine.FiveHatCycleFamily
+import Levine.FiveHatMergedRouting
+import Levine.FiveHatReferences
+import Levine.ProductPhysical
+import Levine.Quotient.Descent
+import Levine.Quotient.CensusForest
+import Levine.Quotient.CensusCosets
+import Levine.Quotient.Archive.Cover2
+import Levine.Quotient.Archive.Model
+import Levine.Quotient.RankOne
+import Levine.SevenPhysical
+import Levine.SevenProductCases
+import Levine.SevenProductFresh
+import Levine.SevenProductSearch
+import Levine.SevenProductRouting
+import Levine.SevenProductCertificate
+import Levine.SevenProductLinks
+import Levine.MixedFamilies
+import Levine.TerminalCatalogue
+import Levine.TriangleAgreement
+import Levine.TriangleBalance
+import Levine.TriangleBudget
+import Levine.TriangleCosts
+import Levine.TriangleEnclosures
+import Levine.TriangleExterior
+import Levine.TriangleInterpolation
+import Levine.TriangleMargins
+import Levine.TriangleRoster
+import Levine.TriangleChartPrice
+import Levine.TriangleBranch
+
+/-! The sharp bound for two independent infinite stacks is the proposition
+`Levine.UnrestrictedUpperBound`.  The theorem below identifies the finite
+classification still required to prove it. -/
+
+namespace Levine
+
+/-- A proof of the finite family cover implies the `7/20` upper bound for
+every pair of almost-everywhere measurable rules on independent fair stacks. -/
+theorem unrestrictedUpperBound_of_familyCover (cover : HighFamilyCover) : UnrestrictedUpperBound :=
+  unrestrictedUpperBound_of_finite (finiteUpperBound_of_familyCover cover)
+
+/-- The geometric classification may supply a listed triangle realization
+on each high extension. Its analytic bounds are proved inside Lean. -/
+theorem unrestrictedUpperBound_of_atlas (atlas : AtlasClassification) : UnrestrictedUpperBound :=
+  unrestrictedUpperBound_of_familyCover (highFamilyCover_of_atlas atlas)
+
+/-- The remaining finite checks after eliminating all priced graphs and
+all mixed placements involving a repeated triangle. -/
+theorem unrestrictedUpperBound_of_checks (coverage : Classification.TerminalCoverage)
+    (mixed : Classification.MixedSevenExclusion)
+    (books : Classification.ProductPrices (fun k => 4≤k.val))
+    (seven : Classification.ProductPrices (fun k => k=0))
+    (five : Classification.FiveHatAverages) : UnrestrictedUpperBound :=
+  unrestrictedUpperBound_of_atlas (Classification.atlas_of_checks coverage mixed books seven five)
+
+/-- The first four hypotheses can instead be supplied by tests on the
+visible vertices. The graph test uses at most thirty hats, the mixed test
+uses at most eighteen, and the product placements use at most thirty-eight. -/
+theorem unrestrictedUpperBound_of_certificate_checks
+    (graphs : VisibleCensus.FiniteGraphCheck)
+    (mixedBooks : ∀ k : Fin 10, 4≤k.val → Mixed.PriceAll k)
+    (books : CorePrices.PairChecks (fun k => 4≤k.val))
+    (seven : CorePrices.PairChecks (fun k => k=0))
+    (five : Classification.FiveHatAverages) : UnrestrictedUpperBound :=
+  unrestrictedUpperBound_of_checks (VisibleCensus.terminalCoverage_of_visible graphs)
+    (Mixed.mixedSevenExclusion_of_books mixedBooks) (CorePrices.productPrices_of_checks books)
+    (CorePrices.productPrices_of_checks seven) five
+
+end Levine

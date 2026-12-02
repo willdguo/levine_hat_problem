@@ -9,6 +9,8 @@ project does **not** yet prove that theorem.
 With Elan installed, run `lake build` from this directory. The toolchain is
 pinned; the present modules use only the bundled Lean libraries.
 
+The upper-bound development has its own pinned Lean 4.24.0 and mathlib project. It defines the game on independent infinite stacks, proves the transfer from every finite game to all almost-everywhere measurable selectors, and verifies parts of the finite classification. Its top-level theorem lists the remaining assumptions explicitly. [Upper-bound proof and build instructions](upper/README.md)
+
 ## Status
 
 | Component | Status |
@@ -20,9 +22,9 @@ pinned; the present modules use only the bundled Lean libraries.
 | Uniform finite enumeration and signed payoff recurrence | Checked in `Levine/Finite.lean` |
 | Ordered prefix rules and finite lower bound | Checked in `Levine/Prefix.lean`: for each positive q, ordinary rules on 3q+1 hats win with probability greater than `7/20 − 1/(10q)` |
 | Padding and real supremum | Open |
-| Transfer from measurable strategies to finite rules | Open |
-| Proof of completeness for the rank and physical-chart search | Open |
-| Fixed-anchor reductions, family inequalities and certificate checks | Open |
+| Transfer from finite upper bounds to measurable strategies | Proved for all almost-everywhere measurable selectors. [Game.lean](upper/Levine/Game.lean) |
+| Proof of completeness for the rank and physical-chart search | Verified in part. The exhaustive pruning to the 477 records remains open in Lean. |
+| Fixed-anchor reductions, family inequalities and certificate checks | The reduction and several full families are verified. [Detailed proof status](upper/README.md) |
 | End-to-end theorem (upper and lower bounds) | Open |
 
 ## Simplifications before formalization
