@@ -21,7 +21,8 @@ The upper-bound development has its own pinned Lean 4.24.0 and mathlib project. 
 | Finite cyclic selectors and their first-block signed payoff | Checked in `Levine/Finite.lean`, including cancellation in the one-monochrome cases |
 | Uniform finite enumeration and signed payoff recurrence | Checked in `Levine/Finite.lean` |
 | Ordered prefix rules and finite lower bound | Checked in `Levine/Prefix.lean`: for each positive q, ordinary rules on 3q+1 hats win with probability greater than `7/20 − 1/(10q)` |
-| Padding and real supremum | Open |
+| Padding | Checked in `Levine/Padding.lean`: appending an ignored fair hat to each stack preserves the win fraction; a cofinal family of finite lengths suffices for the upper bound. The cyclic witnesses use the same finite-game enumeration. |
+| Lower bound for the real supremum | The finite witnesses approach `7/20`; the bridge from these counts to the probability model remains open. |
 | Transfer from finite upper bounds to measurable strategies | Proved for all almost-everywhere measurable selectors. [Game.lean](upper/Levine/Game.lean) |
 | Proof of completeness for the rank and physical-chart search | Verified in part. The exhaustive pruning to the 477 records remains open in Lean. |
 | Fixed-anchor reductions, family inequalities and certificate checks | Lean covers all quotient spaces, excludes every rank-eight graph and verifies the five-hat and exceptional seven-hat families. Three finite hypotheses remain. [Theorem](upper/Levine/UpperSeven.lean) · [Detailed proof status](upper/README.md) |
