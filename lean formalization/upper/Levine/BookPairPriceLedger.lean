@@ -1,11 +1,9 @@
 import Levine.BookPairPriceSearch
-import Levine.BookPairNumericTicket
-import Levine.BookPairHashLookup
+import Levine.BookPairPriceKey
 
-/-! A ledger stores all singleton tickets by endpoint index. Longer
-ordered prefixes are keyed by their slot and endpoint labels. A lookup
-checks that the decoded list equals the requested list. The same row
-then supplies its price and its numerical support proof. -/
+/-! Each price is read from the numerical ticket whose ordered slots
+and endpoints agree with the requested group. Any ordering of the
+search is legitimate once all its branches have been checked. -/
 
 namespace Levine.BookPair.PriceSearch
 
@@ -18,14 +16,13 @@ structure RawTicket where
   price : ℕ
   ceiling : ℤ
 
-private def field (data : Array ℕ) (bits packet j : ℕ) : ℕ :=
-  ((data[j/packet]!) >>> (bits*(j%packet)))%2^bits
+def numericEdge (t : Program.Edge) : PrefixEdge := ⟨t.1,t.2.1,t.2.2⟩
 
-private def tag : List PrefixEdge → ℕ
-  | [] => 1
-  | h::ts => 2048*tag ts+256*h.slot.val+16*h.head+h.tail
+def encodeEdge (t : PrefixEdge) : Program.Edge := (t.slot,t.head,t.tail)
 
-def numericEdge (t : Fin 8 × ℕ × ℕ) : PrefixEdge := ⟨t.1,t.2.1,t.2.2⟩
+@[simp] theorem numeric_encode (t : PrefixEdge) : numericEdge (encodeEdge t)=t := rfl
+
+@[simp] theorem encode_numeric (t : Program.Edge) : encodeEdge (numericEdge t)=t := rfl
 
 def PriceLedger.ticket (L : PriceLedger) (i : Fin L.ticketCount) : RawTicket :=
   let r := L.numericTicket i.val
@@ -36,58 +33,39 @@ theorem PriceLedger.ticket_numeric (L : PriceLedger) (i : Fin L.ticketCount) :
     (L.ticket i).price=(L.numericTicket i.val).price ∧
     (L.ticket i).ceiling=(L.numericTicket i.val).ceiling := ⟨rfl,rfl,rfl⟩
 
-private def PriceLedger.findJoint (L : PriceLedger) (key : ℕ) :
-    ℕ → ℕ → ℕ → Option (Fin L.ticketCount)
-  | 0,_,_ => none
-  | fuel+1,low,high =>
-    let mid := (low+high)/2
-    if ok : mid<L.jointCount then
-      let z := L.jointCell mid >>> 35
-      if z=key then some ⟨8*L.singleWidth+mid,by dsimp [ticketCount];omega⟩
-      else if z<key then L.findJoint key fuel (mid+1) high else L.findJoint key fuel low mid
-    else none
-
-private def PriceLedger.candidate (L : PriceLedger) (ts : List PrefixEdge) : Option (Fin L.ticketCount) :=
-  match ts with
-  | [] => none
-  | [t] =>
-    let idx := t.slot.val*L.singleWidth+t.head*L.count+(if t.tail<t.head then t.tail else t.tail-1)
-    if h : idx<8*L.singleWidth then some ⟨idx,h.trans_le (by dsimp [ticketCount];omega)⟩ else none
-  | _ =>
-    if L.hashReady then do
-      let row ← L.hashJoint (tag ts)
-      if h : row<L.jointCount then some ⟨8*L.singleWidth+row,by dsimp [ticketCount];omega⟩ else none
-    else L.findJoint (tag ts) 24 0 L.jointCount
-
 def PriceLedger.lookup (L : PriceLedger) (ts : List PrefixEdge) : Option (Fin L.ticketCount) :=
-  (L.candidate ts).filter fun i => (L.ticket i).terms==ts
+  L.rawLookup (ts.map encodeEdge)
 
-private def PriceLedger.bound (L : PriceLedger) (j : ℕ) : ℤ :=
-  128*((field L.bounds 32 32 j:ℤ)-33554432)
-
-private def mask (ts : List Square) : ℕ := ts.foldl (fun z u => z ||| (1 <<< u.val)) 0
-
-private def blocks : ℕ → ℕ → List Block
-  | 0,_ => []
-  | fuel+1,z =>
-    let a := z%128
-    if a=0 then [] else
-      (if a≤8 then Block.single (Fin.ofNat 8 (a-1))
-        else Block.pair (Fin.ofNat 8 ((a-9)/8)) (Fin.ofNat 8 (a-9)))::blocks fuel (z >>> 7)
+def Program.Block.physical : Program.Block → Levine.BookPair.PriceSearch.Block
+  | .single u => .single u
+  | .pair u v => .pair u v
 
 def PriceLedger.table (L : PriceLedger) : Table where
-  cost ts := (L.lookup ts).map fun i => (L.ticket i).ceiling
-  high u := L.bound u.val
-  pair u v := L.bound (8+8*u.val+v.val)
-  plan l := blocks 8 (field L.suffixes 88 16 (mask l) >>> 32)
-  tail l := 128*((field L.suffixes 88 16 (mask l)%4294967296:ℕ)-((33554432:ℕ):ℤ))
-  next pre :=
-    match pre with
-    | [] => L.rootSlot
-    | _ =>
-      match L.candidate pre with
-      | none => 0
-      | some i => Fin.ofNat 8 ((L.numericCell i.val) >>> 32)
+  cost ts := L.rawCost (ts.map encodeEdge)
+  high := L.rawHigh
+  pair := L.rawPair
+  plan l := (L.rawBlocks l).map Program.Block.physical
+  tail := L.rawTail
+  next pre := L.rawNext (pre.map encodeEdge)
+
+/-- The candidate index is checked against the full numerical ticket. -/
+theorem PriceLedger.rawLookup_terms {L : PriceLedger} {ts : List Program.Edge} {i : Fin L.ticketCount}
+    (hit : L.rawLookup ts=some i) : (L.numericTicket i.val).terms=ts := by
+  unfold rawLookup at hit
+  cases candidate : L.proposed ts with
+  | none => simp [candidate] at hit
+  | some j =>
+    rw [candidate] at hit
+    change (if h : j<L.ticketCount then if L.rawTermsAgree j ts then some ⟨j,h⟩ else none else none)=some i at hit
+    split at hit
+    · rename_i bounded
+      split at hit
+      · rename_i same
+        have eq : (⟨j,bounded⟩ : Fin L.ticketCount)=i := Option.some.inj hit
+        subst i
+        exact L.rawTermsAgree_sound j ts same
+      · contradiction
+    · contradiction
 
 /-- Every cap used by the search is the cap on the same decoded ticket
 that was verified numerically. -/
@@ -95,12 +73,15 @@ theorem PriceLedger.rows (L : PriceLedger) (D : Diagram)
     (checked : ∀ i,Supported D (L.ticket i).terms (L.ticket i).price (L.ticket i).ceiling) :
     L.table.Rows D := by
   intro ts h hit
-  change (L.lookup ts).map (fun i => (L.ticket i).ceiling)=some h at hit
-  cases s : L.lookup ts with
+  change (L.rawLookup (ts.map encodeEdge)).map (fun i => (L.ticket i).ceiling)=some h at hit
+  cases s : L.rawLookup (ts.map encodeEdge) with
   | none => simp [s] at hit
   | some i =>
     simp only [s,Option.map_some,Option.some.injEq] at hit
-    have eq := beq_iff_eq.mp (Option.filter_eq_some_iff.mp s).2
+    have eq : (L.ticket i).terms=ts := by
+      change (L.numericTicket i.val).terms.map numericEdge=ts
+      rw [rawLookup_terms s,List.map_map]
+      simp [Function.comp_def]
     exact ⟨(L.ticket i).price,eq ▸ hit ▸ checked i⟩
 
 end Levine.BookPair.PriceSearch
