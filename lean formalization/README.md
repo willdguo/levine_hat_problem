@@ -18,7 +18,8 @@ pinned; the present modules use only the bundled Lean libraries.
 | Final contraction arithmetic | Checked for a common denominator; not yet lifted to the real supremum |
 | Finite cyclic selectors and their first-block signed payoff | Checked in `Levine/Finite.lean`, including cancellation in the one-monochrome cases |
 | Uniform finite enumeration and signed payoff recurrence | Checked in `Levine/Finite.lean` |
-| Padding and passage to the supremum | Open |
+| Ordered prefix rules and finite lower bound | Checked in `Levine/Prefix.lean`: for each positive q, ordinary rules on 3q+1 hats win with probability greater than `7/20 − 1/(10q)` |
+| Padding and real supremum | Open |
 | Transfer from measurable strategies to finite rules | Open |
 | Proof of completeness for the rank and physical-chart search | Open |
 | Fixed-anchor reductions, family inequalities and certificate checks | Open |
@@ -28,8 +29,10 @@ pinned; the present modules use only the bundled Lean libraries.
 
 - Use finite truncated cyclic strategies with a fresh fallback hat to prove the
   lower bound on the supremum. This avoids relying on an infinite stopping rule.
-- Keep the upper proof and compressed games finite; prove a padding lemma and
-  approximate the two measurable selectors independently only at the end.
+- Keep the upper proof and compressed games finite. At the end, truncate the
+  selected indices, fix both stacks’ tails, and apply the finite upper bound
+  to the resulting rules on the two independent prefixes. Then let the
+  truncation length tend to infinity.
 - The census need only prove coverage of all charts with exterior score
   strictly above `16/5`. Exact minimax lower tables and uniqueness of the
   canonical records are not needed for the end theorem. For quotient-space
