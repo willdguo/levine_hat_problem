@@ -25,7 +25,7 @@ The upper-bound development has its own pinned Lean 4.24.0 and mathlib project. 
 | Lower bound for the real supremum | For every positive error there are measurable rules with win probability above `7/20` minus that error. [Previously verified lower bound](upper/Levine/LowerBridge.lean) |
 | Transfer from finite upper bounds to measurable strategies | Proved for all almost-everywhere measurable selectors. [Game.lean](upper/Levine/Game.lean) |
 | Proof of completeness for the rank and physical-chart search | Verified in part. The exhaustive pruning to the 477 records remains open in Lean. |
-| Fixed-anchor reductions, family inequalities and certificate checks | Lean completes the physical graph classification in ranks one, two and eight, excludes 31 of 37 rank-seven rows and 1,808 rank-five rows, and settles 8,285 of 8,371 regular book diagrams. The remaining proof requires the surviving graph cases, 12 book seatings and 86 diagram prices. [Theorem](upper/Levine/UpperProgress.lean) · [Counts and proof status](upper/README.md) |
+| Fixed-anchor reductions, family inequalities and certificate checks | Lean completes the physical graph classification in ranks one, two and eight, excludes 31 of 37 rank-seven rows and 1,808 rank-five rows, and settles 8,285 of 8,371 regular book diagrams. The twelve book seatings have a proof. The remaining obligations are the surviving graph cases and the prices for the 86 listed diagrams. [Reduction](upper/Levine/UpperProgress.lean) · [Seating proof](upper/Levine/BookPairProgress/CurrentSeatingProof.lean) · [Contributor handoff](upper/HANDOFF.md) |
 | End-to-end theorem (upper and lower bounds) | Open |
 
 ## Simplifications before formalization

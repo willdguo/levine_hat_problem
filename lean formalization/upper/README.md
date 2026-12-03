@@ -13,12 +13,11 @@ Here a rule takes an entire infinite sequence of bits as input and returns a nat
 
 ## Proof status
 
-**The unrestricted upper bound is still incomplete in Lean.** The theorem `Levine.unrestrictedUpperBound_of_current_cases` proves that the following three finite checks suffice. Its conclusion covers every pair of almost-everywhere measurable rules on independent fair stacks, including two different rules that each use the entire observed stack. [Combined theorem and measurable specialization](Levine/UpperProgress.lean)
+**The unrestricted upper bound is still incomplete in Lean.** The theorem `Levine.unrestrictedUpperBound_of_current_cases` takes three finite hypotheses. The twelve book seatings have a proof, leaving physical graphs and book prices. The conclusion covers every pair of almost-everywhere measurable rules on independent fair stacks, including two different rules that each use the entire observed stack. [Combined theorem and measurable specialization](Levine/UpperProgress.lean) · [Seating proof](Levine/BookPairProgress/CurrentSeatingProof.lean) · [Contributor handoff and build targets](HANDOFF.md)
 
 | Remaining hypothesis | What it asks us to prove |
 | --- | --- |
 | Physical graphs in quotient dimensions three through seven | Classify the high-scoring graphs above each surviving representative. Each graph uses at most thirty hats. The rule may depend on additional hats. [Remaining cases](Levine/PhysicalRemainder.lean) · [Physical classification](Levine/PhysicalChartRanks.lean) |
-| 12 book seatings | Verify the remaining right templates for axis 0 and left template 148. The placement theorem then covers every overlap between a pair of regular books. [Seating list and placement theorem](Levine/BookPairProgress/CurrentCases.lean) |
 | 86 book diagrams | For each listed diagram, prove that its scores are incompatible or supply a joint price for every placement of its eight additional directed edges. [Diagram list and price theorem](Levine/BookPairProgress/CurrentCases.lean) |
 
 **Dimension two is complete.** For each of the 130 quotient representatives, Lean recovers the graph on its visible hats. The 16,973 unsigned records reduce to 5,732 canonical records. A price rules out 5,062 of those in every orientation. Lean checks the orientations of the other 670 records and gives a relabeling for each of the 84 signed records that survive. The theorem `RankTwoPhysical.listed` allows the scoring rule to read the entire ambient word. [Physical classification](Levine/RankTwoPhysical.lean) · [Unsigned prices](Levine/LowUnsigned.lean) · [Signed relabelings](Levine/LowSignedPublished.lean)
@@ -67,10 +66,12 @@ The project uses Lean 4.24.0. Its mathlib revision is pinned in `lake-manifest.j
 
 ```sh
 lake exe cache get
-sh check.sh
+lake build Levine.lean Levine/BookPairProgress/CurrentSeatingProof.lean
 ```
 
-The script checks the larger numerical tables in sequence to limit memory use. To inspect the target, the remaining hypotheses, and the axiom dependencies of the checked theorem, run
+The separate script `sh check.sh` also visits draft modules. The contributor handoff records a known failure and gives narrower build commands. [Contributor handoff](HANDOFF.md)
+
+To inspect the target, the remaining hypotheses, and the axiom dependencies of the checked theorem, run
 
 ```sh
 lake env lean --stdin <<'LEAN'
