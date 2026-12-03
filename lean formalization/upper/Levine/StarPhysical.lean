@@ -44,15 +44,15 @@ private theorem restore_labels {A B : Type*} (f : A → B) {s t : List B} (h : s
     exact ⟨zs,hz,hq.trans hp⟩
 
 
-theorem order_physical {n : ℕ} (i j : Point → Fin n) (hd : ∀ v, i v≠j v)
+theorem order_physical_where {n : ℕ} (i j : Point → Fin n) (hd : ∀ v, i v≠j v)
     (tag : Fin n → ℕ) (htag : ∀ k (s : Fin 15), (tag k).testBit s.val =
       (decide (k=i (numbered s)) != decide (k=j (numbered s))))
-    (allowed : List ℕ) (roster : List (List ℕ))
+    (allowed : List ℕ) (accept : List ℕ → Prop)
     (mem : ∀ k, (∃ s : Fin 15, (tag k).testBit s.val=true) → tag k∈allowed)
     (small : ∀ m∈allowed, m<2^15)
     (complete : ∀ xs : List ℕ, xs.length≤30 → (∀ m∈xs, m∈allowed) → (∀ m∈xs, m<2^15) →
-      (∀ m∈xs, ∃ v<15, m.testBit v=true) → (∀ v<15, count xs v=2) → ∃ ys∈roster, ys.Perm xs) :
-    ∃ hats : List (Fin n), hats.Nodup ∧ hats.map tag∈roster ∧ ∀ v, i v∈hats ∧ j v∈hats := by
+      (∀ m∈xs, ∃ v<15, m.testBit v=true) → (∀ v<15, count xs v=2) → ∃ ys, accept ys ∧ ys.Perm xs) :
+    ∃ hats : List (Fin n), hats.Nodup ∧ accept (hats.map tag) ∧ ∀ v, i v∈hats ∧ j v∈hats := by
   classical
   let H := univ.image i ∪ univ.image j
   let xs := H.toList
@@ -109,5 +109,16 @@ theorem order_physical {n : ℕ} (i j : Point → Fin n) (hd : ∀ v, i v≠j v)
   refine ⟨ys,hperm.nodup_iff.mpr H.nodup_toList,hy ▸ hms,?_⟩
   intro v
   exact ⟨hperm.mem_iff.mpr (Finset.mem_toList.mpr (hi v)),hperm.mem_iff.mpr (Finset.mem_toList.mpr (hj v))⟩
+
+theorem order_physical {n : ℕ} (i j : Point → Fin n) (hd : ∀ v, i v≠j v)
+    (tag : Fin n → ℕ) (htag : ∀ k (s : Fin 15), (tag k).testBit s.val =
+      (decide (k=i (numbered s)) != decide (k=j (numbered s))))
+    (allowed : List ℕ) (roster : List (List ℕ))
+    (mem : ∀ k, (∃ s : Fin 15, (tag k).testBit s.val=true) → tag k∈allowed)
+    (small : ∀ m∈allowed, m<2^15)
+    (complete : ∀ xs : List ℕ, xs.length≤30 → (∀ m∈xs, m∈allowed) → (∀ m∈xs, m<2^15) →
+      (∀ m∈xs, ∃ v<15, m.testBit v=true) → (∀ v<15, count xs v=2) → ∃ ys∈roster, ys.Perm xs) :
+    ∃ hats : List (Fin n), hats.Nodup ∧ hats.map tag∈roster ∧ ∀ v, i v∈hats ∧ j v∈hats :=
+  order_physical_where i j hd tag htag allowed (fun s => s∈roster) mem small complete
 
 end Levine.StarSearch

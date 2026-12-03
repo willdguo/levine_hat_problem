@@ -105,13 +105,13 @@ theorem ordinary_sum {n : ℕ} (i j : Point→Fin n) :
   have law := uniform_image_sum F Quotient.leader
   simpa only [score,hk,rng] using law
 
-theorem strict_distance {n : ℕ} (i j : Point→Fin n) (f : Word n→Four→ₗ[Bit] Bit)
-    (distinct : ∀ v,i v≠j v) (odd : ¬∃ side : Fin n→Bool,∀ v,side (i v)≠side (j v))
+/-- The mean distance uses every physical cut, each with the same multiplicity. -/
+theorem strict_cost {n : ℕ} (i j : Point→Fin n) (f : Word n→Four→ₗ[Bit] Bit)
     (high : 6*(wordCount n : ℤ)<∑ x,∑ v,value i j f x v) :
     let S := LinearMap.range (cutMap i j)
     let R := LinearMap.range (projected i j)
     let p := Module.finrank Bit S
-    2*(((2^(p-Module.finrank Bit R) : ℕ) : ℤ)*mass R+8+max 0 (8*((p:ℤ)+1)-60)) <
+    2*(((2^(p-Module.finrank Bit R) : ℕ) : ℤ)*mass R + ∑ c:S,penalty (bits c.val)) <
       7*((2^p : ℕ) : ℤ) := by
   let S := LinearMap.range (cutMap i j)
   let dist := fun c : Point→Bit=>leader (bits c)+penalty (bits c)
@@ -132,8 +132,19 @@ theorem strict_distance {n : ℕ} (i j : Point→Fin n) (f : Word n→Four→ₗ
   have sumCut : 2*(∑ c:S,(leader (bits c.val)+penalty (bits c.val)))<7*(Nat.card S : ℤ) :=
     transfer _ _ (uniform_image_strict (cutMap i j) dist obs)
   rw [sum_add_distrib,ordinary_sum i j,power_card S] at sumCut
+  exact sumCut
+
+theorem strict_distance {n : ℕ} (i j : Point→Fin n) (f : Word n→Four→ₗ[Bit] Bit)
+    (distinct : ∀ v,i v≠j v) (odd : ¬∃ side : Fin n→Bool,∀ v,side (i v)≠side (j v))
+    (high : 6*(wordCount n : ℤ)<∑ x,∑ v,value i j f x v) :
+    let S := LinearMap.range (cutMap i j)
+    let R := LinearMap.range (projected i j)
+    let p := Module.finrank Bit S
+    2*(((2^(p-Module.finrank Bit R) : ℕ) : ℤ)*mass R+8+max 0 (8*((p:ℤ)+1)-60)) <
+      7*((2^p : ℕ) : ℤ) := by
+  have sumCut := strict_cost i j f high
   have extra := star_penalty i j distinct odd
-  dsimp only at extra ⊢
+  dsimp only at extra sumCut ⊢
   linarith
 
 end Levine.RankSeven

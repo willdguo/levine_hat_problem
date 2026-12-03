@@ -13,20 +13,23 @@ Here a rule takes an entire infinite sequence of bits as input and returns a nat
 
 ## Proof status
 
-**The unrestricted upper bound is still incomplete in Lean.** The theorem `Levine.unrestrictedUpperBound_of_remaining_charts_and_book_pairs` proves the displayed statement given the two finite hypotheses below. [Combined theorem](Levine/UpperScreenedMixed.lean)
+**The unrestricted upper bound is still incomplete in Lean.** The theorem `Levine.unrestrictedUpperBound_of_remaining_graphs_seats_and_prices` reduces the upper bound to the three finite statements below. Its conclusion applies to every pair of almost-everywhere measurable rules on independent fair stacks. The two rules may differ. [Combined theorem and measurable specialization](Levine/UpperBookRemainder.lean)
 
 | Remaining hypothesis | What it asks us to prove |
 | --- | --- |
-| Physical graphs over 12,371 quotient representatives | Fix one of the remaining representatives of dimensions two through seven. For every graph over that space and every scoring rule, a high score must imply that its oriented graph occurs in the verified catalogue. Each graph uses at most thirty hats. The rule may read additional hats. [Precise test and counts](Levine/UpperScreened.lean) · [Transfer to the game](Levine/PhysicalChartRanks.lean) |
-| Pairs of books | For every aligned pair among the six book types and every placement of eight more directed edges, show that the two scores are incompatible or give a price certificate for their joint contribution. The eight edges can use fresh hats or reuse hats from either graph. [Precise test](Levine/BookPairs.lean) |
+| Physical graphs in quotient dimensions three through seven | For each surviving representative, show that every high-scoring graph over it occurs in the published catalogue. The graph uses at most thirty hats. The scoring rule may still consult additional hats. [Surviving rows](Levine/CertifiedCensusFilters.lean) · [Physical classification](Levine/PhysicalChartRanks.lean) |
+| 29 book seatings | Check the listed right templates for axis 0 and left template 148. Once these pass, Lean proves that every physical pair among the six regular book types reduces to a catalogue diagram. [Seating list and coverage theorem](Levine/RegularBookProgress.lean) |
+| 419 book diagrams | For each listed diagram, show that its scores are incompatible or supply a joint price for every placement of the eight additional directed edges. These edges can reuse old hats or use fresh ones. [Diagram list and pricing theorem](Levine/RegularBookProgress.lean) |
 
-The computational supplement supplies the original enumerations. Their outputs alone do not discharge these two Lean hypotheses. [Manuscript and computational supplement](https://github.com/willdguo/levine_hat_problem/tree/fce4205eeb33ea8f041ba3ce925b11fb9a53951e/CAMPAIGN_035_20261026/ROUTES/SHARP_20261201/RELEASE_SHARP_BUILD)
+**Dimension two is complete.** For each of the 130 quotient representatives, Lean recovers the graph on its visible hats. The 16,973 unsigned records reduce to 5,732 canonical records. A price rules out 5,062 of those in every orientation. Lean checks the orientations of the other 670 records and gives a relabeling for each of the 84 signed records that survive. The theorem `RankTwoPhysical.listed` allows the scoring rule to read the entire ambient word. [Physical classification](Levine/RankTwoPhysical.lean) · [Unsigned prices](Levine/LowUnsigned.lean) · [Signed relabelings](Levine/LowSignedPublished.lean)
 
-Lean checks that each of the 2,973 signed records produced by the graph search can be relabeled as one of the 477 published records. It compares all fifteen ordered pairs of endpoints. The remaining graph hypothesis asks whether every physical graph with a high score reaches the catalogue. [Verified relabelings](Levine/RawPhysical/Complete.lean)
+In dimension five, Lean rules out all 1,808 representatives of mass at least 110. At full cut rank, the shortest representative of each coset is an actual cut. The resulting distinct cuts give a lower bound on the total distance penalty. At smaller cut rank, counting the edges incident to each vertex gives the required estimate. In dimension seven, geometric obstructions and prices exclude 24 of the 37 representatives. [Full-rank argument](Levine/FullCutMass.lean) · [Dimension-five theorem](Levine/FullCutCharts.lean) · [Dimension-seven theorem](Levine/RankSevenPhysicalRows.lean)
 
-In dimension two, Lean proves that every actual graph above any of the 130 quotient representatives occurs on the unsigned list of 16,973 records. The proof allows different hats to meet precisely the same edges. Establishing this list covers the choice of endpoints. Classifying their orientations and scores is a further step. [Unsigned graph coverage](Levine/LowStarRows/Complete.lean)
+Two more tests apply to the surviving graphs. One counts short cuts in a space or hyperplane. The other assigns nonnegative weights to the edges and uses the fact that each edge has two endpoints. Running the integer tests on the complete archive gives 1,331, 3,762, 2,523, 315, and 13 survivors in dimensions three through seven, respectively (7,944 in total). The separate theorem `CertifiedCensus.counts_after_receipts` uses only the numerical certificates already replayed in the kernel. It currently bounds the surviving counts by 1,331, 5,644, 2,523, 508, and 13, respectively. [Short-cut estimate](Levine/SmallCutBound.lean) · [Weighted degree inequality](Levine/WeightedStarBudget.lean) · [Implementation](Levine/UpperIncidenceCensus.lean) · [Kernel-checked counts](Levine/CertifiedCensusCounts.lean)
 
-The formal proof eliminates 267 quotient representatives in dimensions two through seven before examining their signed graphs. On 130 representatives, each vertex would meet a particular set of seven edges in a multiple of four incidences. But seven edges have fourteen endpoints in total, which is impossible. On another 135 representatives of dimension six and two of dimension seven, the average distance of a cut from the formal characters forces the required price bound, regardless of how the edges are oriented. This leaves 112, 1,480, 5,906, 4,331, 508, and 34 representatives, respectively, in dimensions two through seven. [Incidence proof](Levine/PhysicalPlaneRows.lean) · [Rank-six estimate](Levine/RankSixMass.lean) · [Rank-seven estimate](Levine/RankSevenMass.lean) · [Verified counts](Levine/UpperScreened.lean)
+For the book diagrams, Lean proves the low-score condition for 7,592 entries and supplies a joint price for 360 more. This accounts for 7,952 of all 8,371 diagrams. The placement theorem connects this finite calculation to graphs in which the players share an arbitrary collection of hats. [Verified rows and remaining diagrams](Levine/RegularBookProgress.lean) · [Placement argument](Levine/BookPairCoverage.lean)
+
+Lean checks a relabeling into the 477 published records for each of the 2,973 signed records produced by the original graph search. In dimension three it also verifies all 193 relabelings from a separate orientation search. These comparisons include the order of the two endpoints on each of the fifteen edges. The outstanding graph hypothesis requires proving that every high-scoring physical graph in the remaining dimensions reaches one of the published records. [Relabelings from the original search](Levine/RawPhysical/Complete.lean) · [Dimension-three relabelings](Levine/RankThreeTerminal.lean) · [Manuscript and computational supplement](https://github.com/willdguo/levine_hat_problem/tree/fce4205eeb33ea8f041ba3ce925b11fb9a53951e/CAMPAIGN_035_20261026/ROUTES/SHARP_20261201/RELEASE_SHARP_BUILD)
 
 ## Reading the proof
 
@@ -51,13 +54,14 @@ lake exe cache get
 sh check.sh
 ```
 
-The script checks the larger numerical tables in sequence to limit memory use. To inspect the target, the two hypotheses, and the axiom dependencies of the checked theorem, run
+The script checks the larger numerical tables in sequence to limit memory use. To inspect the target, the remaining hypotheses, and the axiom dependencies of the checked theorem, run
 
 ```sh
 lake env lean --stdin <<'LEAN'
 import Levine
 #print Levine.UnrestrictedUpperBound
-#check Levine.unrestrictedUpperBound_of_remaining_charts_and_book_pairs
+#check Levine.unrestrictedUpperBound_of_remaining_graphs_seats_and_prices
+#check Levine.winProbability_le_of_remaining_graphs_seats_and_prices
 #print axioms Levine.unrestrictedUpperBound_of_finite
 #print axioms Levine.FiveHats.upper_of_three_five_hat_graphs
 #print axioms Levine.SevenProduct.joint_of_seven_self
@@ -65,6 +69,10 @@ import Levine
 #print axioms Levine.SpaceCensus.Archive.representative
 #print axioms Levine.Mixed.mixedSevenExclusion
 #print axioms Levine.ScreenedCharts.counts
-#print axioms Levine.unrestrictedUpperBound_of_remaining_charts_and_book_pairs
+#print axioms Levine.RankTwoPhysical.listed
+#print axioms Levine.PhysicalCuts.counts
+#print axioms Levine.CertifiedCensus.counts_after_receipts
+#print axioms Levine.BookPair.Verified.distinct_pairs_of_remaining
+#print axioms Levine.unrestrictedUpperBound_of_remaining_graphs_seats_and_prices
 LEAN
 ```

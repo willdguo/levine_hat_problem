@@ -10,9 +10,10 @@ namespace Levine.FourSubspaces
 open Anchor CutSpace QuotientBridge
 open scoped Classical
 
-theorem physical_candidates {E : Type*} [AddCommGroup E] [Module Bit E]
+theorem physical_candidates_with_image {E : Type*} [AddCommGroup E] [Module Bit E]
     (S : Submodule Bit E) (ι : Four →ₗ[Bit] E) (h : S ⊔ LinearMap.range ι = ⊤) :
     ∃ (i : Index) (L : Code → Module.Dual Bit E),
+      space i = CutLifts.projected S ι ∧
       (∀ w∈basis i, (L w).comp ι=functional w) ∧
       ∀ x, x∈S ↔ ∀ w∈basis i, L w x=0 := by
   classical
@@ -25,7 +26,7 @@ theorem physical_candidates {E : Type*} [AddCommGroup E] [Module Bit E]
     exact Submodule.subset_span ⟨w,hw,rfl⟩
   let L := fun w => if hw : functional w∈J then F ⟨functional w,hw⟩ else 0
   have act (w) (hw : functional w∈J) : L w=F ⟨functional w,hw⟩ := dif_pos hw
-  refine ⟨i,L,fun w hw => ?_,fun x => ?_⟩
+  refine ⟨i,L,hi,fun w hw => ?_,fun x => ?_⟩
   · rw [act w (inside w hw)]
     exact CutLifts.lift_restrict S ι h _
   · rw [CutLifts.mem_iff_lifts_zero S ι h x]
@@ -50,6 +51,14 @@ theorem physical_candidates {E : Type*} [AddCommGroup E] [Module Bit E]
       have eq : q=p := Subtype.ext same
       subst q
       exact hq
+
+theorem physical_candidates {E : Type*} [AddCommGroup E] [Module Bit E]
+    (S : Submodule Bit E) (ι : Four →ₗ[Bit] E) (h : S ⊔ LinearMap.range ι = ⊤) :
+    ∃ (i : Index) (L : Code → Module.Dual Bit E),
+      (∀ w∈basis i, (L w).comp ι=functional w) ∧
+      ∀ x, x∈S ↔ ∀ w∈basis i, L w x=0 := by
+  obtain ⟨i,L,_,restrictions,kernels⟩ := physical_candidates_with_image S ι h
+  exact ⟨i,L,restrictions,kernels⟩
 
 def simplex : Four →ₗ[Bit] (Point → Bit) where
   toFun t v := dot t v.val
