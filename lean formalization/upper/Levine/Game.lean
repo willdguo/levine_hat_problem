@@ -243,4 +243,66 @@ theorem unrestrictedUpperBound_of_finite (hfinite : FiniteUpperBound) : Unrestri
   rw [hp]
   exact measurable_upperBound hfinite _ _ hf.measurable_mk hg.measurable_mk
 
+
+/-- Play a finite strategy on the first `n` hats of the observed stack. -/
+def liftFiniteStrategy {n : ℕ} (f : Strategy n) : Rule :=
+  fun x => (f (fun i : Fin n => x i)).val
+
+theorem measurable_liftFiniteStrategy {n : ℕ} (f : Strategy n) :
+    Measurable (liftFiniteStrategy f) := by
+  exact (measurable_of_countable (fun w : Word n => (f w).val)).comp
+    (measurable_pi_lambda _ fun i : Fin n => measurable_pi_apply (i : ℕ))
+
+private theorem orbit_measure_of_count {Ω M : Type*}
+    [MeasurableSpace Ω] [Fintype M] [Nonempty M]
+    {μ : Measure Ω} [IsProbabilityMeasure μ] (T : M → Ω → Ω)
+    (hT : ∀ m, MeasurePreserving (T m) μ μ) {E : Set Ω} (hE : MeasurableSet E)
+    (c : ℕ) (h : ∀ x, ((Finset.univ : Finset M).filter (fun m => T m x ∈ E)).card = c) :
+    μ.real E = (c : ℝ) / Fintype.card M := by
+  classical
+  let I (m : M) := ((T m) ⁻¹' E).indicator (fun _ : Ω => (1 : ℝ))
+  have hm (m : M) : MeasurableSet ((T m) ⁻¹' E) := (hT m).measurable hE
+  have hI (m : M) : Integrable (I m) μ := (integrable_const _).indicator (hm m)
+  have hInt (m : M) : (∫ x, I m x ∂μ) = μ.real E := by
+    rw [show (∫ x, I m x ∂μ) = μ.real ((T m) ⁻¹' E) from integral_indicator_one (hm m)]
+    exact (hT m).measureReal_preimage hE.nullMeasurableSet
+  have hCount (x : Ω) : (∑ m : M, I m x) = (c : ℝ) := by
+    simpa only [I, Set.indicator_apply, Set.mem_preimage, Finset.sum_boole] using
+      congrArg (fun k : ℕ => (k : ℝ)) (h x)
+  have hAvg : (∫ x, ∑ m : M, I m x ∂μ) = (c : ℝ) := by
+    simp only [hCount, integral_const, measureReal_univ_eq_one, one_smul]
+  rw [integral_finset_sum _ (fun m _ => hI m)] at hAvg
+  simp only [hInt, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at hAvg
+  exact (eq_div_iff (by exact_mod_cast Fintype.card_ne_zero)).2 (by
+    rw [mul_comm]; exact hAvg)
+
+theorem winProbability_liftFiniteStrategy {n : ℕ} (f g : Strategy n) :
+    winProbability (liftFiniteStrategy f) (liftFiniteStrategy g) =
+      (winningCount f g : ℝ) / (Fintype.card (Word n) : ℝ)^2 := by
+  classical
+  unfold winProbability
+  rw [sq, ← Nat.cast_mul, ← Fintype.card_prod]
+  apply orbit_measure_of_count (flipPair (n := n)) flipPair_preserving
+    (measurableSet_winningEvent (measurable_liftFiniteStrategy f)
+      (measurable_liftFiniteStrategy g))
+  intro xy
+  let e := (maskToPrefix n xy.1).prodCongr (maskToPrefix n xy.2)
+  unfold winningCount
+  have hp (x : Stack) (u : Word n) (i : Fin n) :
+      flipStack u x i = maskToPrefix n x u i := by
+    simp [flipStack, coordFlip, maskToPrefix, bitFlip, i.isLt]
+  have hrel (m : MaskPair n) :
+      flipPair m xy ∈ winningEvent (liftFiniteStrategy f) (liftFiniteStrategy g) ↔
+        (e m).1 (f (e m).2) = true ∧ (e m).2 (g (e m).1) = true := by
+    have h₁ : (fun i : Fin n => flipStack m.1 xy.1 i) = maskToPrefix n xy.1 m.1 :=
+      funext (hp xy.1 m.1)
+    have h₂ : (fun i : Fin n => flipStack m.2 xy.2 i) = maskToPrefix n xy.2 m.2 :=
+      funext (hp xy.2 m.2)
+    change flipStack m.1 xy.1 (f (fun i : Fin n => flipStack m.2 xy.2 i)).val = true ∧
+      flipStack m.2 xy.2 (g (fun i : Fin n => flipStack m.1 xy.1 i)).val = true ↔ _
+    rw [h₁, h₂, hp, hp]
+    rfl
+  exact Finset.card_bijective e e.bijective (fun m => by
+    simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using hrel m)
+
 end Levine
