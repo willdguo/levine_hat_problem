@@ -9,6 +9,9 @@ import Levine.WeightedStarData.Checks3_192
 import Levine.WeightedStarData.Range3_384
 import Levine.WeightedStarData.Range3_1152
 import Levine.WeightedStarData.Range4_0
+import Levine.WeightedStarData.Range4_1152
+import Levine.WeightedStarData.Range4_2304
+import Levine.WeightedStarData.Range4_5760
 
 /-! Each selected row below has a checked numerical certificate as well
 as the geometric theorem transferring that certificate to physical hats. -/
@@ -32,14 +35,24 @@ private theorem star3 : Holds (WeightedStarTests.test 3) 0 1522 := (SpaceCensus.
 
 private theorem star4 : Holds (WeightedStarTests.test 4) 0 1152 := (SpaceCensus.CensusTable.join (SpaceCensus.CensusTable.join WeightedStarTests.segment4_0 (SpaceCensus.CensusTable.join WeightedStarTests.segment4_192 WeightedStarTests.segment4_384)) (SpaceCensus.CensusTable.join WeightedStarTests.segment4_576 (SpaceCensus.CensusTable.join WeightedStarTests.segment4_768 WeightedStarTests.segment4_960)))
 
-def star (r k : ℕ) : Bool := ((r==3 && decide (k<1522)) || (r==4 && decide (k<1152))) && WeightedStarData.selected r k
+private theorem star4Through3456 : Holds (WeightedStarTests.test 4) 0 3456 :=
+  join star4 (join
+    (join (join WeightedStarTests.segment4_1152 (join WeightedStarTests.segment4_1344 WeightedStarTests.segment4_1536))
+      (join WeightedStarTests.segment4_1728 (join WeightedStarTests.segment4_1920 WeightedStarTests.segment4_2112)))
+    (join (join WeightedStarTests.segment4_2304 (join WeightedStarTests.segment4_2496 WeightedStarTests.segment4_2688))
+      (join WeightedStarTests.segment4_2880 (join WeightedStarTests.segment4_3072 WeightedStarTests.segment4_3264))))
+
+def star (r k : ℕ) : Bool :=
+  ((r==3 && decide (k<1522)) || (r==4 && decide (k<3456 ∨ 5760≤k ∧ k<5952))) &&
+    WeightedStarData.selected r k
 
 theorem star_sound {r k : ℕ} (h : star r k=true) : IncidenceCensus.weightedStar r k=true := by
   simp only [star,Bool.and_eq_true,Bool.or_eq_true,beq_iff_eq,decide_eq_true_eq] at h
   obtain ⟨w,sel⟩ := h
-  rcases w with ⟨rfl,lt⟩ | ⟨rfl,lt⟩
+  rcases w with ⟨rfl,lt⟩ | ⟨rfl,lt | ⟨lo,hi⟩⟩
   · simp [IncidenceCensus.weightedStar,sel,star3 k (Nat.zero_le _) lt]
-  · simp [IncidenceCensus.weightedStar,sel,star4 k (Nat.zero_le _) lt]
+  · simp [IncidenceCensus.weightedStar,sel,star4Through3456 k (Nat.zero_le _) lt]
+  · simp [IncidenceCensus.weightedStar,sel,WeightedStarTests.segment4_5760 k lo hi]
 
 def passed (r k : ℕ) := short r k || star r k
 

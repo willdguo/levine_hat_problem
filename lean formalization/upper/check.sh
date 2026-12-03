@@ -30,7 +30,11 @@ for file in Levine/TriangleBalance/*.lean Levine/Terminal/Group*.lean \
   Levine/RankFiveMass.lean Levine/SmallCutWeightTable.lean \
   Levine/MarkedCutChecks/Range*.lean Levine/SingleCutMatrix4.lean \
   Levine/RankThreeSingleMatrix.lean Levine/RankThreeSingleChecks/Range*.lean \
-  Levine/RankFourMarkedData/All.lean \
+  Levine/RankFourMarkedData/Range*.lean Levine/RankFourMarkedData/All.lean \
+  Levine/BookJoint/PackedTable*.lean Levine/BookJoint/PackedRight*.lean \
+  Levine/BookPairProgress/EndpointGroup*.lean Levine/RankThreeMass26Prices/Part*.lean \
+  Levine/SingleCutMatrix5.lean Levine/RankFourDoubleMarkedBounds.lean \
+  Levine/RankFiveDoubleMarkedBounds.lean \
   Levine/RankSevenData/*.lean Levine/SmallCutData/*.lean Levine/WeightedStarData/*.lean
 do
   [ -f "$file" ] || continue

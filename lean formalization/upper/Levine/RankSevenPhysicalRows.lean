@@ -1,41 +1,25 @@
-import Levine.RankSevenVerified
-import Levine.RankSevenData.Tetra10
-import Levine.RankSevenData.Tetra12
-import Levine.RankSevenData.Tetra14
-import Levine.RankSevenData.Tetra17
-import Levine.RankSevenData.Tetra20
-import Levine.RankSevenData.Tetra23
-import Levine.RankSevenData.Tetra25
-import Levine.RankSevenData.Tetra26
-import Levine.RankSevenData.Tetra36
+import Levine.RankSevenTetrahedralVerified
 
-/-! A price on the marked tetrahedron rules out each additional quotient row
-for every physical realization of that row. -/
+/-! These rank-seven price proofs apply to every diagram with the given
+quotient image. The number of hats and the order of the endpoints are arbitrary. -/
+
 namespace Levine.RankSeven.PhysicalRows
-open Anchor CutSpace QuotientBridge SpaceCensus PhysicalChartRanks
 
-def additional : List (Fin 37) := [10, 12, 14, 17, 20, 23, 25, 26, 36]
-def rows := additional ++ Verified.rows
+open SpaceCensus PhysicalChartRanks
 
-theorem checked (k : Fin 37) (h : k∈rows) : Checked (Archive.basis 7 k.val) := by
-  rcases List.mem_append.mp h with hi | hi
-  · intro n i j distinct _ image f high
-    let d : Levine.Catalogue.Diagram n := ⟨i,j,distinct⟩
-    have priced : ∃ w,VisibleCensus.priceCheck d w := by
-      simp only [additional,List.mem_cons,List.not_mem_nil,or_false] at hi
-      rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-      · exact Data.Tetra10.price d image
-      · exact Data.Tetra12.price d image
-      · exact Data.Tetra14.price d image
-      · exact Data.Tetra17.price d image
-      · exact Data.Tetra20.price d image
-      · exact Data.Tetra23.price d image
-      · exact Data.Tetra25.price d image
-      · exact Data.Tetra26.price d image
-      · exact Data.Tetra36.price d image
-    obtain ⟨w,hw⟩ := priced
-    obtain ⟨g,hg⟩ := ArchivePhysical.exists_high_decoder d (Function.Embedding.refl _) f high
-    exact (VisibleCensus.price_excludes d w hw g hg).elim
-  · exact Verified.checked k hi
+/-- Rows covered by the marked tetrahedron calculation. -/
+def additional : List (Fin 37) := TetrahedralVerified.tetrahedral
+
+/-- All rank-seven rows covered by the assembled price proofs. -/
+def rows : List (Fin 37) := additional ++ Verified.rows
+
+theorem checked (k : Fin 37) (h : k ∈ rows) : Checked (Archive.basis 7 k.val) :=
+  TetrahedralVerified.checked k h
+
+/-- The six rank-seven cases left by the tetrahedron calculation. -/
+theorem remaining :
+    (List.finRange 37).filter (fun k => !rows.contains k) =
+      [0, 2, 4, 13, 15, 16] :=
+  TetrahedralVerified.remaining
 
 end Levine.RankSeven.PhysicalRows
