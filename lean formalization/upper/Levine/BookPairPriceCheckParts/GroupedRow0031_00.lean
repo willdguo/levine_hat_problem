@@ -1,0 +1,2812 @@
+import Levine.BookPairRankedSearch
+import Levine.Quotient.CensusBoolean
+import Levine.BookPairPriceData.Part012
+import Levine.BookPairPriceProgramCuts
+import Levine.BookPairPriceRankData.Part012
+
+namespace Levine.BookPair.PriceChecks.Subtrees
+
+open PriceData
+
+set_option Elab.async false
+set_option maxRecDepth 65536
+set_option maxHeartbeats 1000000000
+
+def rack0031 : PriceSearch.ProgramReplay.Rack := ⟨111,#[
+  0x23600001238940812389407123894061238940512471c09124938041249380312493802124a280a1275fc008283580072835800628358005287180782871806828718058288da00a28b1407628b1407528b1406728b1406528b1405728b1405628ed408728ed408628ed408528fc4080290780452907803629078027290b4072290b4063290b4054291c204a291c203a291c202a291e007a291e006a291e005a292d0048292d0038292d00282934809a293fc079293fc069293fc059294380042943800329438002294b0049294b0039294b0029294b0009295640702956406029564050295be08a296540472965404629654037296540352965402629654025296900742969007329690064296900622969005329690052296cc097296cc096296cc095297bc094297bc093297bc092297e90ab29a140a829ac808429ac808329ac808229c8a0a929df20a729df20a629df20a529e100a429e100a329e100a229f0004329f0004229f0003429f0003229f0002429f000232a3ec0982a6080402a6080302a6080202a6f80a02a8d80892a98c0902d86c0182e0280172e0280162e0280152e5aa01a2ebe00192eca00102f1080142f1080132f108012,
+  0x182780201d3900101e1a00601e1a00501e7400701e7f40801ef380901efec0401efec0301f8d40a025838027266c002926c4202426c4202326dc802a26e2202626e2202527020028271c40212a8600172b5080182b77e0672b77e0572b8140162b8140152bdb40192c00c0142c00c0132c02a01a2c0c00872c1b00682c1b00582c2fa0472c2fa0372c4bc0632c4bc0542c7c80862c7c80852c7c80692c7c80592c87c06a2c87c05a2c8b80612c8b80512c9300652c9300562c96c0892cb100452cb100362cb8808a2cb880492cb880392cba60762cba60752cba604a2cba603a2cbc40812cc3c0642cc3c0532cc780972cd2c0712cd860a72ce1c09a2ce940982ce940842ce940832ced00782ced00482ced00382d00b0ab2d0740942d0740932d0ce0742d0ce0732d1dc0432d1dc0342d1fa0a92d29007a2d2900462d2900352d3080962d3080952d4700a42d4700a32d48e0a82d5600792d7040412d7040312d79a0a62d79a0a52d9980912dfec0a131688012321c80723238a0623238a05232768092327fe042327fe03232ba00823324e0a2390a400739f2c00639f2c00539f680083a1840093a1c00013a7240043a7240033a74200a3f56c002,
+  0x182780211d3900011e1640811e1a00611e1a00511e7400711efec0411efec0311f5c80911f8d40a1258380272668402926c4202426c4202326dc802a26e2202626e220252705c028271c40202a8600072b7240092b77e0672b77e0572b8140062b8140052bb980082c00c0042c00c0032c02a00a2c2dc0892c2fa0472c2fa0372c3cc0872c4800862c4800852c4800692c4800592c4bc0632c4bc0542c4f80682c4f80582c84008a2c8400492c8400392c87c06a2c87c05a2c8b80602c8b80502cb100452cb100362cb4c0842cb4c0832cb4c0642cb4c0532cba60762cba60752cba604a2cba603a2cbc40802cd2c0702cd860a72ceb20a92d00b0ab2d0b00652d0b00562d0ce0742d0ce0732d16409a2d1a00462d1a00352d2180482d2180382d29007a2d2cc0972d3bc0942d3bc0932d4700a42d4700a32d5240982d5240792d6500962d6500952d7040402d7040302d79a0a62d79a0a52d7d60a82d86c0782d95c0432d95c0342d9980902dfec0a031688002321c80723238a0623238a0523254c082327fe042327fe03232dbc0923324e0a2390a401739f2c01639f2c01539f680183a1840193a1c00103a7240143a7240133a74201a3f56c012,
+  0x125000101b7340701b7340601b7340501b8240801c4cc0901c7d80401c7d80301c7d80201c8c80a01f2140181fca00171fca00161fca00152027c01a20d8001420d8001320d800122110401928cb807828cb806828cb8058293fc076293fc075293fc067293fc065293fc057293fc056298700482987003829870028298e809a29a5004529a5003629a5002729a8c07229a8c06329a8c05429aaa04a29aaa03a29aaa02a29ac807a29ac806a29ac805a29b0408729b0408629b0408529c6c09729c6c09629c6c09529d5c09429d5c09329d5c09229f3c04729f3c04629f3c03729f3c03529f3c02629f3c02529f7807429f7807329f7806429f7806229f7805329f7805229fb40a82a02c0792a02c0692a02c0592a0d10ab2a0e00492a0e00392a0e00292a1ee08a2a4dc0982a6da0a72a6da0a62a6da0a52a6f80a42a6f80a32a6f80a22a6f80842a6f80832a6f80822a7e80432a7e80422a7e80342a7e80322a7e80242a7e80232a8ba0a92b6e8089328940813289407132894061328940513371c09133938041339380313393802133a280a1365fc008373580073735800637358005378da00a384380043843800338438002384b000941600001,
+  0x182780311d3900011e1640811e1a00711e1a00511e7400611efec0411efec0211f5c80911f8d40a1258380362668403926c4203426c4203226dc803a26e2203726e220352705c038271c40302a8600062b7240092b77e0762b77e0562b8140072b8140052bb980082c00c0042c00c0022c02a00a2c2dc0892c2fa0462c2fa0262c3cc0862c4800872c4800852c4800792c4800592c4bc0722c4bc0542c4f80782c4f80582c84008a2c8400492c8400292c87c07a2c87c05a2c8b80702c8b80502cb100452cb100272cb4c0842cb4c0822cb4c0742cb4c0522cba60672cba60652cba604a2cba602a2cbc40802cd2c0602cd860a62ceb20a92d00b0ab2d0b00752d0b00572d0ce0642d0ce0622d16409a2d1a00472d1a00252d2180482d2180282d29006a2d2cc0962d3bc0942d3bc0922d4700a42d4700a22d5240982d5240692d6500972d6500952d7040402d7040202d79a0a72d79a0a52d7d60a82d86c0682d95c0422d95c0242d9980902dfec0a031688003321c80633238a0733238a0533254c083327fe043327fe02332dbc0933324e0a3390a401639f2c01739f2c01539f680183a1840193a1c00103a7240143a7240123a74201a3f56c013,
+  0x182780401d3900101e1a00701e1a00601e7400501e7f40801ef380901efec0301efec0201f8d40a025838045266c004926c4204326c4204226dc804a26e2204726e2204627020048271c40412a8600152b5080182b77e0752b77e0652b8140172b8140162bdb40192c00c0132c00c0122c02a01a2c0c00852c1b00782c1b00682c2fa0352c2fa0252c4bc0722c4bc0632c7c80872c7c80862c7c80792c7c80692c87c07a2c87c06a2c8b80712c8b80612c9300762c9300672c96c0892cb100362cb100272cb8808a2cb880392cb880292cba60572cba60562cba603a2cba602a2cbc40812cc3c0732cc3c0622cc780952cd2c0512cd860a52ce1c09a2ce940982ce940832ce940822ced00582ced00382ced00282d00b0ab2d0740932d0740922d0ce0532d0ce0522d1dc0322d1dc0232d1fa0a92d29005a2d2900372d2900262d3080972d3080962d4700a32d4700a22d48e0a82d5600592d7040312d7040212d79a0a72d79a0a62d9980912dfec0a131688014321c80543238a0743238a06432768094327fe034327fe02432ba00843324e0a4390a400539f2c00739f2c00639f680083a1840093a1c00013a7240033a7240023a74200a3f56c004,
+  0x182780411d3900011e1640811e1a00711e1a00611e7400511efec0311efec0211f5c80911f8d40a1258380452668404926c4204326c4204226dc804a26e2204726e220462705c048271c40402a8600052b7240092b77e0752b77e0652b8140072b8140062bb980082c00c0032c00c0022c02a00a2c2dc0892c2fa0352c2fa0252c3cc0852c4800872c4800862c4800792c4800692c4bc0722c4bc0632c4f80782c4f80682c84008a2c8400392c8400292c87c07a2c87c06a2c8b80702c8b80602cb100362cb100272cb4c0832cb4c0822cb4c0732cb4c0622cba60572cba60562cba603a2cba602a2cbc40802cd2c0502cd860a52ceb20a92d00b0ab2d0b00762d0b00672d0ce0532d0ce0522d16409a2d1a00372d1a00262d2180382d2180282d29005a2d2cc0952d3bc0932d3bc0922d4700a32d4700a22d5240982d5240592d6500972d6500962d7040302d7040202d79a0a72d79a0a62d7d60a82d86c0582d95c0322d95c0232d9980902dfec0a031688004321c80543238a0743238a0643254c084327fe034327fe02432dbc0943324e0a4390a401539f2c01739f2c01639f680183a1840193a1c00103a7240133a7240123a74201a3f56c014,
+  0x182780301d3900101e1a00701e1a00501e7400601e7f40801ef380901efec0401efec0201f8d40a025838036266c003926c4203426c4203226dc803a26e2203726e2203527020038271c40312a8600162b5080182b77e0762b77e0562b8140172b8140152bdb40192c00c0142c00c0122c02a01a2c0c00862c1b00782c1b00582c2fa0462c2fa0262c4bc0722c4bc0542c7c80872c7c80852c7c80792c7c80592c87c07a2c87c05a2c8b80712c8b80512c9300752c9300572c96c0892cb100452cb100272cb8808a2cb880492cb880292cba60672cba60652cba604a2cba602a2cbc40812cc3c0742cc3c0522cc780962cd2c0612cd860a62ce1c09a2ce940982ce940842ce940822ced00682ced00482ced00282d00b0ab2d0740942d0740922d0ce0642d0ce0622d1dc0422d1dc0242d1fa0a92d29006a2d2900472d2900252d3080972d3080952d4700a42d4700a22d48e0a82d5600692d7040412d7040212d79a0a72d79a0a52d9980912dfec0a131688013321c80633238a0733238a05332768093327fe043327fe02332ba00833324e0a3390a400639f2c00739f2c00539f680083a1840093a1c00013a7240043a7240023a74200a3f56c003]⟩
+
+theorem rack0031_ok : rack0031.valid ledger0031 ranks0031=true := by kernel_check_true
+
+def state0031_0000 : PriceSearch.SearchPosition := ⟨1,11,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,4),(7,0,3),(6,1,10)],[0],1546739712⟩
+
+theorem verified0031_0000 : state0031_0000.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0000 (by kernel_check_true)
+
+def state0031_0001 : PriceSearch.SearchPosition := ⟨1,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,4),(7,0,3),(6,1,4)],[0],1585815552⟩
+
+theorem verified0031_0001 : state0031_0001.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0001 (by kernel_check_true)
+
+def state0031_0002 : PriceSearch.SearchPosition := ⟨1,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,4),(7,0,3),(6,1,9)],[0],1545019392⟩
+
+theorem verified0031_0002 : state0031_0002.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0002 (by kernel_check_true)
+
+def state0031_0003 : PriceSearch.SearchPosition := ⟨1,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,4),(7,0,3),(6,1,8)],[0],1543790592⟩
+
+theorem verified0031_0003 : state0031_0003.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0003 (by kernel_check_true)
+
+def state0031_0004 : PriceSearch.SearchPosition := ⟨1,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,4),(7,0,3),(6,1,6)],[0],1544650752⟩
+
+theorem verified0031_0004 : state0031_0004.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0004 (by kernel_check_true)
+
+def state0031_0005 : PriceSearch.SearchPosition := ⟨1,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,4),(7,0,3),(6,1,7)],[0],1544650752⟩
+
+theorem verified0031_0005 : state0031_0005.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0005 (by kernel_check_true)
+
+def state0031_0006 : PriceSearch.SearchPosition := ⟨1,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,4),(7,0,3),(6,1,5)],[0],1538629632⟩
+
+theorem verified0031_0006 : state0031_0006.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0006 (by kernel_check_true)
+
+def state0031_0007 : PriceSearch.SearchPosition := ⟨2,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,4),(7,0,3)],[0,6],1398915072⟩
+
+private def saved0031_0007 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0000 verified0031_0000 (
+    PriceSearch.Saved.insert state0031_0001 verified0031_0001 (
+    PriceSearch.Saved.insert state0031_0002 verified0031_0002 (
+    PriceSearch.Saved.insert state0031_0003 verified0031_0003 (
+    PriceSearch.Saved.insert state0031_0004 verified0031_0004 (
+    PriceSearch.Saved.insert state0031_0005 verified0031_0005 (
+    PriceSearch.Saved.insert state0031_0006 verified0031_0006 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)))))))
+
+theorem verified0031_0007 : state0031_0007.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0007 state0031_0007 (by kernel_check_true)
+
+def state0031_0008 : PriceSearch.SearchPosition := ⟨2,11,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,4),(7,0,10)],[0,6],1336369152⟩
+
+theorem verified0031_0008 : state0031_0008.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0008 (by kernel_check_true)
+
+def state0031_0009 : PriceSearch.SearchPosition := ⟨2,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,4),(7,0,9)],[0,6],1332498432⟩
+
+theorem verified0031_0009 : state0031_0009.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0009 (by kernel_check_true)
+
+def state0031_0010 : PriceSearch.SearchPosition := ⟨2,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,4),(7,0,8)],[0,6],1332989952⟩
+
+theorem verified0031_0010 : state0031_0010.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0010 (by kernel_check_true)
+
+def state0031_0011 : PriceSearch.SearchPosition := ⟨2,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,4),(7,0,5)],[0,6],1333850112⟩
+
+theorem verified0031_0011 : state0031_0011.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0011 (by kernel_check_true)
+
+def state0031_0012 : PriceSearch.SearchPosition := ⟨2,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,4),(7,0,7)],[0,6],1332559872⟩
+
+theorem verified0031_0012 : state0031_0012.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0012 (by kernel_check_true)
+
+def state0031_0013 : PriceSearch.SearchPosition := ⟨2,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,4),(7,0,6)],[0,6],1327398912⟩
+
+theorem verified0031_0013 : state0031_0013.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0013 (by kernel_check_true)
+
+def state0031_0014 : PriceSearch.SearchPosition := ⟨2,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,4),(7,0,2)],[0,6],1342636032⟩
+
+theorem verified0031_0014 : state0031_0014.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0014 (by kernel_check_true)
+
+def state0031_0015 : PriceSearch.SearchPosition := ⟨2,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,4),(7,0,4)],[0,6],1325985792⟩
+
+theorem verified0031_0015 : state0031_0015.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0015 (by kernel_check_true)
+
+def state0031_0016 : PriceSearch.SearchPosition := ⟨2,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,4),(7,0,1)],[0,6],1307553792⟩
+
+theorem verified0031_0016 : state0031_0016.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0016 (by kernel_check_true)
+
+def state0031_0017 : PriceSearch.SearchPosition := ⟨2,11,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,4),(7,10,3)],[0,6],1299720192⟩
+
+theorem verified0031_0017 : state0031_0017.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0017 (by kernel_check_true)
+
+def state0031_0018 : PriceSearch.SearchPosition := ⟨2,11,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,10),(6,1,4)],[0,7],1336369152⟩
+
+theorem verified0031_0018 : state0031_0018.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0018 (by kernel_check_true)
+
+def state0031_0019 : PriceSearch.SearchPosition := ⟨2,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,9),(6,1,4)],[0,7],1332498432⟩
+
+theorem verified0031_0019 : state0031_0019.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0019 (by kernel_check_true)
+
+def state0031_0020 : PriceSearch.SearchPosition := ⟨2,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,8),(6,1,4)],[0,7],1332989952⟩
+
+theorem verified0031_0020 : state0031_0020.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0020 (by kernel_check_true)
+
+def state0031_0021 : PriceSearch.SearchPosition := ⟨2,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,6),(6,1,4)],[0,7],1333850112⟩
+
+theorem verified0031_0021 : state0031_0021.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0021 (by kernel_check_true)
+
+def state0031_0022 : PriceSearch.SearchPosition := ⟨2,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,7),(6,1,4)],[0,7],1333420032⟩
+
+theorem verified0031_0022 : state0031_0022.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0022 (by kernel_check_true)
+
+def state0031_0023 : PriceSearch.SearchPosition := ⟨3,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,5)],[0,6,7],1131528192⟩
+
+theorem verified0031_0023 : state0031_0023.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0023 (by kernel_check_true)
+
+def state0031_0024 : PriceSearch.SearchPosition := ⟨3,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,4)],[0,6,7],1181724672⟩
+
+private def saved0031_0024 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0007 verified0031_0007 (
+    PriceSearch.Saved.insert state0031_0008 verified0031_0008 (
+    PriceSearch.Saved.insert state0031_0009 verified0031_0009 (
+    PriceSearch.Saved.insert state0031_0010 verified0031_0010 (
+    PriceSearch.Saved.insert state0031_0011 verified0031_0011 (
+    PriceSearch.Saved.insert state0031_0012 verified0031_0012 (
+    PriceSearch.Saved.insert state0031_0013 verified0031_0013 (
+    PriceSearch.Saved.insert state0031_0014 verified0031_0014 (
+    PriceSearch.Saved.insert state0031_0015 verified0031_0015 (
+    PriceSearch.Saved.insert state0031_0016 verified0031_0016 (
+    PriceSearch.Saved.insert state0031_0017 verified0031_0017 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)))))))))))
+
+theorem verified0031_0024 : state0031_0024.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0024 state0031_0024 (by kernel_check_true)
+
+def state0031_0025 : PriceSearch.SearchPosition := ⟨3,11,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,10)],[0,6,7],1141051392⟩
+
+private def saved0031_0025 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0018 verified0031_0018 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0025 : state0031_0025.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0025 state0031_0025 (by kernel_check_true)
+
+def state0031_0026 : PriceSearch.SearchPosition := ⟨3,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,8)],[0,6,7],1138839552⟩
+
+private def saved0031_0026 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0020 verified0031_0020 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0026 : state0031_0026.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0026 state0031_0026 (by kernel_check_true)
+
+def state0031_0027 : PriceSearch.SearchPosition := ⟨3,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,6)],[0,6,7],1137119232⟩
+
+private def saved0031_0027 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0021 verified0031_0021 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0027 : state0031_0027.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0027 state0031_0027 (by kernel_check_true)
+
+def state0031_0028 : PriceSearch.SearchPosition := ⟨3,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,9)],[0,6,7],1137610752⟩
+
+private def saved0031_0028 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0019 verified0031_0019 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0028 : state0031_0028.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0028 state0031_0028 (by kernel_check_true)
+
+def state0031_0029 : PriceSearch.SearchPosition := ⟨3,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,7)],[0,6,7],1137549312⟩
+
+private def saved0031_0029 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0022 verified0031_0022 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0029 : state0031_0029.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0029 state0031_0029 (by kernel_check_true)
+
+def state0031_0030 : PriceSearch.SearchPosition := ⟨3,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,3)],[0,6,7],1129684992⟩
+
+theorem verified0031_0030 : state0031_0030.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0030 (by kernel_check_true)
+
+def state0031_0031 : PriceSearch.SearchPosition := ⟨3,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,2)],[0,6,7],1113403392⟩
+
+theorem verified0031_0031 : state0031_0031.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0031 (by kernel_check_true)
+
+def state0031_0032 : PriceSearch.SearchPosition := ⟨3,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,0,1)],[0,6,7],1134108672⟩
+
+theorem verified0031_0032 : state0031_0032.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0032 (by kernel_check_true)
+
+def state0031_0033 : PriceSearch.SearchPosition := ⟨3,11,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,10,4)],[0,6,7],1082437632⟩
+
+theorem verified0031_0033 : state0031_0033.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0033 (by kernel_check_true)
+
+def state0031_0034 : PriceSearch.SearchPosition := ⟨3,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,2,4)],[0,6,7],1100009472⟩
+
+theorem verified0031_0034 : state0031_0034.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0034 (by kernel_check_true)
+
+def state0031_0035 : PriceSearch.SearchPosition := ⟨3,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,3,4)],[0,6,7],1085079552⟩
+
+theorem verified0031_0035 : state0031_0035.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0035 (by kernel_check_true)
+
+def state0031_0036 : PriceSearch.SearchPosition := ⟨3,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,8,4)],[0,6,7],1077153792⟩
+
+theorem verified0031_0036 : state0031_0036.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0036 (by kernel_check_true)
+
+def state0031_0037 : PriceSearch.SearchPosition := ⟨3,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,9,4)],[0,6,7],1077276672⟩
+
+theorem verified0031_0037 : state0031_0037.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0037 (by kernel_check_true)
+
+def state0031_0038 : PriceSearch.SearchPosition := ⟨3,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3),(5,5,4)],[0,6,7],1075863552⟩
+
+theorem verified0031_0038 : state0031_0038.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0038 (by kernel_check_true)
+
+def state0031_0039 : PriceSearch.SearchPosition := ⟨1,11,[(3,0,1),(1,0,2),(2,1,2),(4,1,10),(5,0,4),(6,1,4),(7,0,3)],[0],1546739712⟩
+
+theorem verified0031_0039 : state0031_0039.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0039 (by kernel_check_true)
+
+def state0031_0040 : PriceSearch.SearchPosition := ⟨3,11,[(3,0,1),(1,0,2),(2,1,2),(4,1,10),(5,0,4)],[0,6,7],1141051392⟩
+
+private def saved0031_0040 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0039 verified0031_0039 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0040 : state0031_0040.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0040 state0031_0040 (by kernel_check_true)
+
+def state0031_0041 : PriceSearch.SearchPosition := ⟨3,12,[(3,0,1),(1,0,2),(2,1,2),(4,1,10),(5,0,11)],[0,6,7],1085571072⟩
+
+theorem verified0031_0041 : state0031_0041.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0041 (by kernel_check_true)
+
+def state0031_0042 : PriceSearch.SearchPosition := ⟨3,11,[(3,0,1),(1,0,2),(2,1,2),(4,1,10),(5,0,10)],[0,6,7],1082068992⟩
+
+theorem verified0031_0042 : state0031_0042.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0042 (by kernel_check_true)
+
+def state0031_0043 : PriceSearch.SearchPosition := ⟨3,11,[(3,0,1),(1,0,2),(2,1,2),(4,1,10),(5,0,3)],[0,6,7],1077706752⟩
+
+theorem verified0031_0043 : state0031_0043.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0043 (by kernel_check_true)
+
+def state0031_0044 : PriceSearch.SearchPosition := ⟨3,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,2),(5,0,4)],[0,6,7],1134907392⟩
+
+theorem verified0031_0044 : state0031_0044.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0044 (by kernel_check_true)
+
+def state0031_0045 : PriceSearch.SearchPosition := ⟨3,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,4),(5,0,4)],[0,6,7],1129684992⟩
+
+theorem verified0031_0045 : state0031_0045.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0045 (by kernel_check_true)
+
+def state0031_0046 : PriceSearch.SearchPosition := ⟨3,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,0),(5,0,4)],[0,6,7],1134108672⟩
+
+theorem verified0031_0046 : state0031_0046.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0046 (by kernel_check_true)
+
+def state0031_0047 : PriceSearch.SearchPosition := ⟨2,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,9),(5,0,4),(6,1,4)],[0,7],1364017152⟩
+
+theorem verified0031_0047 : state0031_0047.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0047 (by kernel_check_true)
+
+def state0031_0048 : PriceSearch.SearchPosition := ⟨3,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,9),(5,0,4)],[0,6,7],1138470912⟩
+
+private def saved0031_0048 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0047 verified0031_0047 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0048 : state0031_0048.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0048 state0031_0048 (by kernel_check_true)
+
+def state0031_0049 : PriceSearch.SearchPosition := ⟨2,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,8),(5,0,4),(6,1,4)],[0,7],1366683648⟩
+
+theorem verified0031_0049 : state0031_0049.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0049 (by kernel_check_true)
+
+def state0031_0050 : PriceSearch.SearchPosition := ⟨3,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,8),(5,0,4)],[0,6,7],1137979392⟩
+
+private def saved0031_0050 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0049 verified0031_0049 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0050 : state0031_0050.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0050 state0031_0050 (by kernel_check_true)
+
+def state0031_0051 : PriceSearch.SearchPosition := ⟨2,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,5),(5,0,4),(6,1,4)],[0,7],1365245952⟩
+
+theorem verified0031_0051 : state0031_0051.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0051 (by kernel_check_true)
+
+def state0031_0052 : PriceSearch.SearchPosition := ⟨3,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,5),(5,0,4)],[0,6,7],1137119232⟩
+
+private def saved0031_0052 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0051 verified0031_0051 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0052 : state0031_0052.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0052 state0031_0052 (by kernel_check_true)
+
+def state0031_0053 : PriceSearch.SearchPosition := ⟨2,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,7),(5,0,4),(6,1,4)],[0,7],1365245952⟩
+
+theorem verified0031_0053 : state0031_0053.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0053 (by kernel_check_true)
+
+def state0031_0054 : PriceSearch.SearchPosition := ⟨3,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,7),(5,0,4)],[0,6,7],1137549312⟩
+
+private def saved0031_0054 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0053 verified0031_0053 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0054 : state0031_0054.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0054 state0031_0054 (by kernel_check_true)
+
+def state0031_0055 : PriceSearch.SearchPosition := ⟨3,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,6),(5,0,4)],[0,6,7],1131528192⟩
+
+theorem verified0031_0055 : state0031_0055.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0055 (by kernel_check_true)
+
+def state0031_0056 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,9)],[0,5,6,7],923123712⟩
+
+private def saved0031_0056 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0048 verified0031_0048 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0056 : state0031_0056.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0056 state0031_0056 (by kernel_check_true)
+
+def state0031_0057 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,8)],[0,5,6,7],924106752⟩
+
+private def saved0031_0057 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0050 verified0031_0050 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0057 : state0031_0057.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0057 state0031_0057 (by kernel_check_true)
+
+def state0031_0058 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,7)],[0,5,6,7],922509312⟩
+
+private def saved0031_0058 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0054 verified0031_0054 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0058 : state0031_0058.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0058 state0031_0058 (by kernel_check_true)
+
+def state0031_0059 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,2),(4,1,10)],[0,5,6,7],927301632⟩
+
+private def saved0031_0059 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0040 verified0031_0040 (
+    PriceSearch.Saved.insert state0031_0041 verified0031_0041 (
+    PriceSearch.Saved.insert state0031_0042 verified0031_0042 (
+    PriceSearch.Saved.insert state0031_0043 verified0031_0043 (
+    PriceSearch.Saved.empty ledger0031 ranks0031))))
+
+theorem verified0031_0059 : state0031_0059.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0059 state0031_0059 (by kernel_check_true)
+
+def state0031_0060 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,5)],[0,5,6,7],924106752⟩
+
+private def saved0031_0060 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0052 verified0031_0052 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0060 : state0031_0060.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0060 state0031_0060 (by kernel_check_true)
+
+def state0031_0061 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,0)],[0,5,6,7],917962752⟩
+
+private def saved0031_0061 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0046 verified0031_0046 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0061 : state0031_0061.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0061 state0031_0061 (by kernel_check_true)
+
+def state0031_0062 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,3)],[0,5,6,7],983212032⟩
+
+private def saved0031_0062 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0023 verified0031_0023 (
+    PriceSearch.Saved.insert state0031_0024 verified0031_0024 (
+    PriceSearch.Saved.insert state0031_0025 verified0031_0025 (
+    PriceSearch.Saved.insert state0031_0026 verified0031_0026 (
+    PriceSearch.Saved.insert state0031_0027 verified0031_0027 (
+    PriceSearch.Saved.insert state0031_0028 verified0031_0028 (
+    PriceSearch.Saved.insert state0031_0029 verified0031_0029 (
+    PriceSearch.Saved.insert state0031_0030 verified0031_0030 (
+    PriceSearch.Saved.insert state0031_0031 verified0031_0031 (
+    PriceSearch.Saved.insert state0031_0032 verified0031_0032 (
+    PriceSearch.Saved.insert state0031_0033 verified0031_0033 (
+    PriceSearch.Saved.insert state0031_0034 verified0031_0034 (
+    PriceSearch.Saved.insert state0031_0035 verified0031_0035 (
+    PriceSearch.Saved.insert state0031_0036 verified0031_0036 (
+    PriceSearch.Saved.insert state0031_0037 verified0031_0037 (
+    PriceSearch.Saved.insert state0031_0038 verified0031_0038 (
+    PriceSearch.Saved.empty ledger0031 ranks0031))))))))))))))))
+
+theorem verified0031_0062 : state0031_0062.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0062 state0031_0062 (by kernel_check_true)
+
+def state0031_0063 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,6)],[0,5,6,7],917102592⟩
+
+private def saved0031_0063 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0055 verified0031_0055 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0063 : state0031_0063.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0063 state0031_0063 (by kernel_check_true)
+
+end Levine.BookPair.PriceChecks.Subtrees
+
+namespace Levine.BookPair.PriceChecks.Subtrees
+
+open PriceData
+
+set_option Elab.async false
+set_option maxRecDepth 65536
+set_option maxHeartbeats 1000000000
+
+def state0031_0064 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,2)],[0,5,6,7],921034752⟩
+
+private def saved0031_0064 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0044 verified0031_0044 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0064 : state0031_0064.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0064 state0031_0064 (by kernel_check_true)
+
+def state0031_0065 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,1,4)],[0,5,6,7],918331392⟩
+
+private def saved0031_0065 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0045 verified0031_0045 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0065 : state0031_0065.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0065 state0031_0065 (by kernel_check_true)
+
+def state0031_0066 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,2),(4,10,3)],[0,5,6,7],875814912⟩
+
+theorem verified0031_0066 : state0031_0066.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0066 (by kernel_check_true)
+
+def state0031_0067 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,4,3)],[0,5,6,7],870346752⟩
+
+theorem verified0031_0067 : state0031_0067.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0067 (by kernel_check_true)
+
+def state0031_0068 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,9,3)],[0,5,6,7],871514112⟩
+
+theorem verified0031_0068 : state0031_0068.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0068 (by kernel_check_true)
+
+def state0031_0069 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,8,3)],[0,5,6,7],872128512⟩
+
+theorem verified0031_0069 : state0031_0069.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0069 (by kernel_check_true)
+
+def state0031_0070 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,6,3)],[0,5,6,7],868933632⟩
+
+theorem verified0031_0070 : state0031_0070.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0070 (by kernel_check_true)
+
+def state0031_0071 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,2,3)],[0,5,6,7],869363712⟩
+
+theorem verified0031_0071 : state0031_0071.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0071 (by kernel_check_true)
+
+def state0031_0072 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,7,3)],[0,5,6,7],869117952⟩
+
+theorem verified0031_0072 : state0031_0072.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0072 (by kernel_check_true)
+
+def state0031_0073 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,5,3)],[0,5,6,7],868503552⟩
+
+theorem verified0031_0073 : state0031_0073.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0073 (by kernel_check_true)
+
+def state0031_0074 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,0,3)],[0,5,6,7],858243072⟩
+
+theorem verified0031_0074 : state0031_0074.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0074 (by kernel_check_true)
+
+def state0031_0075 : PriceSearch.SearchPosition := ⟨4,12,[(3,0,1),(1,0,2),(2,1,2),(4,10,11)],[0,5,6,7],812163072⟩
+
+theorem verified0031_0075 : state0031_0075.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0075 (by kernel_check_true)
+
+def state0031_0076 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,2),(4,10,0)],[0,5,6,7],820211712⟩
+
+theorem verified0031_0076 : state0031_0076.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0076 (by kernel_check_true)
+
+def state0031_0077 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,2),(4,10,8)],[0,5,6,7],813146112⟩
+
+theorem verified0031_0077 : state0031_0077.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0077 (by kernel_check_true)
+
+def state0031_0078 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,2),(4,10,5)],[0,5,6,7],815081472⟩
+
+theorem verified0031_0078 : state0031_0078.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0078 (by kernel_check_true)
+
+def state0031_0079 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,2),(4,10,7)],[0,5,6,7],814958592⟩
+
+theorem verified0031_0079 : state0031_0079.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0079 (by kernel_check_true)
+
+def state0031_0080 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,2),(4,10,2)],[0,5,6,7],815757312⟩
+
+theorem verified0031_0080 : state0031_0080.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0080 (by kernel_check_true)
+
+def state0031_0081 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,2),(4,10,4)],[0,5,6,7],805804032⟩
+
+theorem verified0031_0081 : state0031_0081.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0081 (by kernel_check_true)
+
+def state0031_0082 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,2),(4,6,10)],[0,5,6,7],813391872⟩
+
+theorem verified0031_0082 : state0031_0082.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0082 (by kernel_check_true)
+
+def state0031_0083 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,2),(4,9,10)],[0,5,6,7],811241472⟩
+
+theorem verified0031_0083 : state0031_0083.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0083 (by kernel_check_true)
+
+def state0031_0084 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,2),(4,10,9)],[0,5,6,7],813084672⟩
+
+theorem verified0031_0084 : state0031_0084.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0084 (by kernel_check_true)
+
+def state0031_0085 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,2),(4,10,6)],[0,5,6,7],810934272⟩
+
+theorem verified0031_0085 : state0031_0085.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0085 (by kernel_check_true)
+
+def state0031_0086 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,2),(4,2,10)],[0,5,6,7],808568832⟩
+
+theorem verified0031_0086 : state0031_0086.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0086 (by kernel_check_true)
+
+def state0031_0087 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,2),(4,4,10)],[0,5,6,7],818522112⟩
+
+theorem verified0031_0087 : state0031_0087.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0087 (by kernel_check_true)
+
+def state0031_0088 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,2),(4,5,10)],[0,5,6,7],809244672⟩
+
+theorem verified0031_0088 : state0031_0088.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0088 (by kernel_check_true)
+
+def state0031_0089 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,2),(4,7,10)],[0,5,6,7],809367552⟩
+
+theorem verified0031_0089 : state0031_0089.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0089 (by kernel_check_true)
+
+def state0031_0090 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,2),(4,8,10)],[0,5,6,7],811180032⟩
+
+theorem verified0031_0090 : state0031_0090.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0090 (by kernel_check_true)
+
+def state0031_0091 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,9,0)],[0,5,6,7],814620672⟩
+
+theorem verified0031_0091 : state0031_0091.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0091 (by kernel_check_true)
+
+def state0031_0092 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,2,4)],[0,5,6,7],805834752⟩
+
+theorem verified0031_0092 : state0031_0092.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0092 (by kernel_check_true)
+
+def state0031_0093 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,4,2)],[0,5,6,7],825741312⟩
+
+theorem verified0031_0093 : state0031_0093.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0093 (by kernel_check_true)
+
+def state0031_0094 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,6,8)],[0,5,6,7],813760512⟩
+
+theorem verified0031_0094 : state0031_0094.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0094 (by kernel_check_true)
+
+def state0031_0095 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,2,0)],[0,5,6,7],806756352⟩
+
+theorem verified0031_0095 : state0031_0095.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0095 (by kernel_check_true)
+
+def state0031_0096 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,4,0)],[0,5,6,7],823959552⟩
+
+theorem verified0031_0096 : state0031_0096.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0096 (by kernel_check_true)
+
+def state0031_0097 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,9,5)],[0,5,6,7],813023232⟩
+
+theorem verified0031_0097 : state0031_0097.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0097 (by kernel_check_true)
+
+def state0031_0098 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,9,7)],[0,5,6,7],814374912⟩
+
+theorem verified0031_0098 : state0031_0098.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0098 (by kernel_check_true)
+
+def state0031_0099 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,6,9)],[0,5,6,7],815603712⟩
+
+theorem verified0031_0099 : state0031_0099.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0099 (by kernel_check_true)
+
+def state0031_0100 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,9,8)],[0,5,6,7],809582592⟩
+
+theorem verified0031_0100 : state0031_0100.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0100 (by kernel_check_true)
+
+def state0031_0101 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,9,2)],[0,5,6,7],815480832⟩
+
+theorem verified0031_0101 : state0031_0101.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0101 (by kernel_check_true)
+
+def state0031_0102 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,9,6)],[0,5,6,7],811302912⟩
+
+theorem verified0031_0102 : state0031_0102.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0102 (by kernel_check_true)
+
+def state0031_0103 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,2,8)],[0,5,6,7],805896192⟩
+
+theorem verified0031_0103 : state0031_0103.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0103 (by kernel_check_true)
+
+def state0031_0104 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,4,8)],[0,5,6,7],818675712⟩
+
+theorem verified0031_0104 : state0031_0104.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0104 (by kernel_check_true)
+
+def state0031_0105 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,2,5)],[0,5,6,7],809029632⟩
+
+theorem verified0031_0105 : state0031_0105.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0105 (by kernel_check_true)
+
+def state0031_0106 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,4,7)],[0,5,6,7],820826112⟩
+
+theorem verified0031_0106 : state0031_0106.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0106 (by kernel_check_true)
+
+def state0031_0107 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,6,2)],[0,5,6,7],811671552⟩
+
+theorem verified0031_0107 : state0031_0107.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0107 (by kernel_check_true)
+
+def state0031_0108 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,5,7)],[0,5,6,7],812470272⟩
+
+theorem verified0031_0108 : state0031_0108.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0108 (by kernel_check_true)
+
+def state0031_0109 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,7,5)],[0,5,6,7],812716032⟩
+
+theorem verified0031_0109 : state0031_0109.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0109 (by kernel_check_true)
+
+def state0031_0110 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,6,0)],[0,5,6,7],812900352⟩
+
+theorem verified0031_0110 : state0031_0110.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0110 (by kernel_check_true)
+
+def state0031_0111 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,8,0)],[0,5,6,7],814620672⟩
+
+theorem verified0031_0111 : state0031_0111.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0111 (by kernel_check_true)
+
+def state0031_0112 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,6,5)],[0,5,6,7],811302912⟩
+
+theorem verified0031_0112 : state0031_0112.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0112 (by kernel_check_true)
+
+def state0031_0113 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,6,7)],[0,5,6,7],810442752⟩
+
+theorem verified0031_0113 : state0031_0113.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0113 (by kernel_check_true)
+
+def state0031_0114 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,5,2)],[0,5,6,7],810381312⟩
+
+theorem verified0031_0114 : state0031_0114.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0114 (by kernel_check_true)
+
+def state0031_0115 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,8,2)],[0,5,6,7],811118592⟩
+
+theorem verified0031_0115 : state0031_0115.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0115 (by kernel_check_true)
+
+def state0031_0116 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,2,7)],[0,5,6,7],806019072⟩
+
+theorem verified0031_0116 : state0031_0116.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0116 (by kernel_check_true)
+
+def state0031_0117 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,4,5)],[0,5,6,7],818184192⟩
+
+theorem verified0031_0117 : state0031_0117.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0117 (by kernel_check_true)
+
+def state0031_0118 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,5,0)],[0,5,6,7],811180032⟩
+
+theorem verified0031_0118 : state0031_0118.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0118 (by kernel_check_true)
+
+def state0031_0119 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,7,0)],[0,5,6,7],809828352⟩
+
+theorem verified0031_0119 : state0031_0119.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0119 (by kernel_check_true)
+
+def state0031_0120 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,2,9)],[0,5,6,7],810135552⟩
+
+theorem verified0031_0120 : state0031_0120.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0120 (by kernel_check_true)
+
+def state0031_0121 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,4,9)],[0,5,6,7],818245632⟩
+
+theorem verified0031_0121 : state0031_0121.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0121 (by kernel_check_true)
+
+def state0031_0122 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,5,8)],[0,5,6,7],806141952⟩
+
+theorem verified0031_0122 : state0031_0122.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0122 (by kernel_check_true)
+
+def state0031_0123 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,7,8)],[0,5,6,7],808722432⟩
+
+theorem verified0031_0123 : state0031_0123.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0123 (by kernel_check_true)
+
+def state0031_0124 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,7,2)],[0,5,6,7],807616512⟩
+
+theorem verified0031_0124 : state0031_0124.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0124 (by kernel_check_true)
+
+def state0031_0125 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,5,9)],[0,5,6,7],809029632⟩
+
+theorem verified0031_0125 : state0031_0125.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0125 (by kernel_check_true)
+
+def state0031_0126 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,7,9)],[0,5,6,7],810627072⟩
+
+theorem verified0031_0126 : state0031_0126.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0126 (by kernel_check_true)
+
+def state0031_0127 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,8,5)],[0,5,6,7],810012672⟩
+
+theorem verified0031_0127 : state0031_0127.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0127 (by kernel_check_true)
+
+end Levine.BookPair.PriceChecks.Subtrees
+
+namespace Levine.BookPair.PriceChecks.Subtrees
+
+open PriceData
+
+set_option Elab.async false
+set_option maxRecDepth 65536
+set_option maxHeartbeats 1000000000
+
+def state0031_0128 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,8,7)],[0,5,6,7],812347392⟩
+
+theorem verified0031_0128 : state0031_0128.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0128 (by kernel_check_true)
+
+def state0031_0129 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,8,6)],[0,5,6,7],809336832⟩
+
+theorem verified0031_0129 : state0031_0129.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0129 (by kernel_check_true)
+
+def state0031_0130 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,2),(4,4,6)],[0,5,6,7],814313472⟩
+
+theorem verified0031_0130 : state0031_0130.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0130 (by kernel_check_true)
+
+def state0031_0131 : PriceSearch.SearchPosition := ⟨3,11,[(3,0,1),(1,0,2),(2,1,10),(5,0,4),(4,1,3)],[0,6,7],1113833472⟩
+
+theorem verified0031_0131 : state0031_0131.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0131 (by kernel_check_true)
+
+def state0031_0132 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,10),(5,0,4)],[0,4,6,7],907855872⟩
+
+private def saved0031_0132 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0131 verified0031_0131 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0132 : state0031_0132.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0132 state0031_0132 (by kernel_check_true)
+
+def state0031_0133 : PriceSearch.SearchPosition := ⟨4,12,[(3,0,1),(1,0,2),(2,1,10),(5,0,11)],[0,4,6,7],851791872⟩
+
+theorem verified0031_0133 : state0031_0133.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0133 (by kernel_check_true)
+
+def state0031_0134 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,10),(5,0,1)],[0,4,6,7],846077952⟩
+
+theorem verified0031_0134 : state0031_0134.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0134 (by kernel_check_true)
+
+def state0031_0135 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,10),(5,0,9)],[0,4,6,7],845125632⟩
+
+theorem verified0031_0135 : state0031_0135.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0135 (by kernel_check_true)
+
+def state0031_0136 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,10),(5,0,8)],[0,4,6,7],851791872⟩
+
+theorem verified0031_0136 : state0031_0136.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0136 (by kernel_check_true)
+
+def state0031_0137 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,10),(5,0,6)],[0,4,6,7],848842752⟩
+
+theorem verified0031_0137 : state0031_0137.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0137 (by kernel_check_true)
+
+def state0031_0138 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,10),(5,0,7)],[0,4,6,7],847706112⟩
+
+theorem verified0031_0138 : state0031_0138.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0138 (by kernel_check_true)
+
+def state0031_0139 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,3),(4,1,3)],[0,5,6,7],897134592⟩
+
+theorem verified0031_0139 : state0031_0139.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0139 (by kernel_check_true)
+
+def state0031_0140 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,3),(4,1,10)],[0,5,6,7],851853312⟩
+
+theorem verified0031_0140 : state0031_0140.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0140 (by kernel_check_true)
+
+def state0031_0141 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,3),(4,1,0)],[0,5,6,7],846630912⟩
+
+theorem verified0031_0141 : state0031_0141.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0141 (by kernel_check_true)
+
+def state0031_0142 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,3),(4,1,9)],[0,5,6,7],846938112⟩
+
+theorem verified0031_0142 : state0031_0142.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0142 (by kernel_check_true)
+
+def state0031_0143 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,4),(4,1,3)],[0,5,6,7],902356992⟩
+
+theorem verified0031_0143 : state0031_0143.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0143 (by kernel_check_true)
+
+def state0031_0144 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,9),(4,1,3)],[0,5,6,7],902971392⟩
+
+theorem verified0031_0144 : state0031_0144.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0144 (by kernel_check_true)
+
+def state0031_0145 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,9),(4,1,10)],[0,5,6,7],848596992⟩
+
+theorem verified0031_0145 : state0031_0145.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0145 (by kernel_check_true)
+
+def state0031_0146 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,9),(4,1,0)],[0,5,6,7],844173312⟩
+
+theorem verified0031_0146 : state0031_0146.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0146 (by kernel_check_true)
+
+def state0031_0147 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,9),(4,1,9)],[0,5,6,7],834588672⟩
+
+theorem verified0031_0147 : state0031_0147.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0147 (by kernel_check_true)
+
+def state0031_0148 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,8),(4,1,3)],[0,5,6,7],905367552⟩
+
+theorem verified0031_0148 : state0031_0148.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0148 (by kernel_check_true)
+
+def state0031_0149 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,8),(4,1,10)],[0,5,6,7],849549312⟩
+
+theorem verified0031_0149 : state0031_0149.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0149 (by kernel_check_true)
+
+def state0031_0150 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,8),(4,1,9)],[0,5,6,7],848658432⟩
+
+theorem verified0031_0150 : state0031_0150.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0150 (by kernel_check_true)
+
+def state0031_0151 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,8),(4,1,5)],[0,5,6,7],848965632⟩
+
+theorem verified0031_0151 : state0031_0151.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0151 (by kernel_check_true)
+
+def state0031_0152 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,5),(4,1,3)],[0,5,6,7],903340032⟩
+
+theorem verified0031_0152 : state0031_0152.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0152 (by kernel_check_true)
+
+def state0031_0153 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,5),(4,1,10)],[0,5,6,7],848934912⟩
+
+theorem verified0031_0153 : state0031_0153.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0153 (by kernel_check_true)
+
+def state0031_0154 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,5),(4,1,9)],[0,5,6,7],846815232⟩
+
+theorem verified0031_0154 : state0031_0154.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0154 (by kernel_check_true)
+
+def state0031_0155 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,5),(4,1,7)],[0,5,6,7],844111872⟩
+
+theorem verified0031_0155 : state0031_0155.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0155 (by kernel_check_true)
+
+def state0031_0156 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,6),(4,1,3)],[0,5,6,7],902909952⟩
+
+theorem verified0031_0156 : state0031_0156.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0156 (by kernel_check_true)
+
+def state0031_0157 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,2),(2,1,6),(4,1,10)],[0,5,6,7],848719872⟩
+
+theorem verified0031_0157 : state0031_0157.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0157 (by kernel_check_true)
+
+def state0031_0158 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,6),(4,1,9)],[0,5,6,7],845094912⟩
+
+theorem verified0031_0158 : state0031_0158.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0158 (by kernel_check_true)
+
+def state0031_0159 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,6),(4,1,0)],[0,5,6,7],842330112⟩
+
+theorem verified0031_0159 : state0031_0159.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0159 (by kernel_check_true)
+
+def state0031_0160 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,2),(2,1,7),(4,1,3)],[0,5,6,7],897196032⟩
+
+theorem verified0031_0160 : state0031_0160.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0160 (by kernel_check_true)
+
+def state0031_0161 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,1,8)],[0,4,5,6,7],684736512⟩
+
+private def saved0031_0161 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0148 verified0031_0148 (
+    PriceSearch.Saved.insert state0031_0149 verified0031_0149 (
+    PriceSearch.Saved.insert state0031_0150 verified0031_0150 (
+    PriceSearch.Saved.insert state0031_0151 verified0031_0151 (
+    PriceSearch.Saved.empty ledger0031 ranks0031))))
+
+theorem verified0031_0161 : state0031_0161.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0161 state0031_0161 (by kernel_check_true)
+
+def state0031_0162 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,1,2)],[0,4,5,6,7],752566272⟩
+
+private def saved0031_0162 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0056 verified0031_0056 (
+    PriceSearch.Saved.insert state0031_0057 verified0031_0057 (
+    PriceSearch.Saved.insert state0031_0058 verified0031_0058 (
+    PriceSearch.Saved.insert state0031_0059 verified0031_0059 (
+    PriceSearch.Saved.insert state0031_0060 verified0031_0060 (
+    PriceSearch.Saved.insert state0031_0061 verified0031_0061 (
+    PriceSearch.Saved.insert state0031_0062 verified0031_0062 (
+    PriceSearch.Saved.insert state0031_0063 verified0031_0063 (
+    PriceSearch.Saved.insert state0031_0064 verified0031_0064 (
+    PriceSearch.Saved.insert state0031_0065 verified0031_0065 (
+    PriceSearch.Saved.insert state0031_0066 verified0031_0066 (
+    PriceSearch.Saved.insert state0031_0067 verified0031_0067 (
+    PriceSearch.Saved.insert state0031_0068 verified0031_0068 (
+    PriceSearch.Saved.insert state0031_0069 verified0031_0069 (
+    PriceSearch.Saved.insert state0031_0070 verified0031_0070 (
+    PriceSearch.Saved.insert state0031_0071 verified0031_0071 (
+    PriceSearch.Saved.insert state0031_0072 verified0031_0072 (
+    PriceSearch.Saved.insert state0031_0073 verified0031_0073 (
+    PriceSearch.Saved.insert state0031_0074 verified0031_0074 (
+    PriceSearch.Saved.insert state0031_0075 verified0031_0075 (
+    PriceSearch.Saved.insert state0031_0076 verified0031_0076 (
+    PriceSearch.Saved.insert state0031_0077 verified0031_0077 (
+    PriceSearch.Saved.insert state0031_0078 verified0031_0078 (
+    PriceSearch.Saved.insert state0031_0079 verified0031_0079 (
+    PriceSearch.Saved.insert state0031_0080 verified0031_0080 (
+    PriceSearch.Saved.insert state0031_0081 verified0031_0081 (
+    PriceSearch.Saved.insert state0031_0082 verified0031_0082 (
+    PriceSearch.Saved.insert state0031_0083 verified0031_0083 (
+    PriceSearch.Saved.insert state0031_0084 verified0031_0084 (
+    PriceSearch.Saved.insert state0031_0085 verified0031_0085 (
+    PriceSearch.Saved.insert state0031_0086 verified0031_0086 (
+    PriceSearch.Saved.insert state0031_0087 verified0031_0087 (
+    PriceSearch.Saved.insert state0031_0088 verified0031_0088 (
+    PriceSearch.Saved.insert state0031_0089 verified0031_0089 (
+    PriceSearch.Saved.insert state0031_0090 verified0031_0090 (
+    PriceSearch.Saved.insert state0031_0091 verified0031_0091 (
+    PriceSearch.Saved.insert state0031_0092 verified0031_0092 (
+    PriceSearch.Saved.insert state0031_0093 verified0031_0093 (
+    PriceSearch.Saved.insert state0031_0094 verified0031_0094 (
+    PriceSearch.Saved.insert state0031_0095 verified0031_0095 (
+    PriceSearch.Saved.insert state0031_0096 verified0031_0096 (
+    PriceSearch.Saved.insert state0031_0097 verified0031_0097 (
+    PriceSearch.Saved.insert state0031_0098 verified0031_0098 (
+    PriceSearch.Saved.insert state0031_0099 verified0031_0099 (
+    PriceSearch.Saved.insert state0031_0100 verified0031_0100 (
+    PriceSearch.Saved.insert state0031_0101 verified0031_0101 (
+    PriceSearch.Saved.insert state0031_0102 verified0031_0102 (
+    PriceSearch.Saved.insert state0031_0103 verified0031_0103 (
+    PriceSearch.Saved.insert state0031_0104 verified0031_0104 (
+    PriceSearch.Saved.insert state0031_0105 verified0031_0105 (
+    PriceSearch.Saved.insert state0031_0106 verified0031_0106 (
+    PriceSearch.Saved.insert state0031_0107 verified0031_0107 (
+    PriceSearch.Saved.insert state0031_0108 verified0031_0108 (
+    PriceSearch.Saved.insert state0031_0109 verified0031_0109 (
+    PriceSearch.Saved.insert state0031_0110 verified0031_0110 (
+    PriceSearch.Saved.insert state0031_0111 verified0031_0111 (
+    PriceSearch.Saved.insert state0031_0112 verified0031_0112 (
+    PriceSearch.Saved.insert state0031_0113 verified0031_0113 (
+    PriceSearch.Saved.insert state0031_0114 verified0031_0114 (
+    PriceSearch.Saved.insert state0031_0115 verified0031_0115 (
+    PriceSearch.Saved.insert state0031_0116 verified0031_0116 (
+    PriceSearch.Saved.insert state0031_0117 verified0031_0117 (
+    PriceSearch.Saved.insert state0031_0118 verified0031_0118 (
+    PriceSearch.Saved.insert state0031_0119 verified0031_0119 (
+    PriceSearch.Saved.insert state0031_0120 verified0031_0120 (
+    PriceSearch.Saved.insert state0031_0121 verified0031_0121 (
+    PriceSearch.Saved.insert state0031_0122 verified0031_0122 (
+    PriceSearch.Saved.insert state0031_0123 verified0031_0123 (
+    PriceSearch.Saved.insert state0031_0124 verified0031_0124 (
+    PriceSearch.Saved.insert state0031_0125 verified0031_0125 (
+    PriceSearch.Saved.insert state0031_0126 verified0031_0126 (
+    PriceSearch.Saved.insert state0031_0127 verified0031_0127 (
+    PriceSearch.Saved.insert state0031_0128 verified0031_0128 (
+    PriceSearch.Saved.insert state0031_0129 verified0031_0129 (
+    PriceSearch.Saved.insert state0031_0130 verified0031_0130 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+
+theorem verified0031_0162 : state0031_0162.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0162 state0031_0162 (by kernel_check_true)
+
+def state0031_0163 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,1,3)],[0,4,5,6,7],687501312⟩
+
+private def saved0031_0163 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0139 verified0031_0139 (
+    PriceSearch.Saved.insert state0031_0140 verified0031_0140 (
+    PriceSearch.Saved.insert state0031_0141 verified0031_0141 (
+    PriceSearch.Saved.insert state0031_0142 verified0031_0142 (
+    PriceSearch.Saved.empty ledger0031 ranks0031))))
+
+theorem verified0031_0163 : state0031_0163.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0163 state0031_0163 (by kernel_check_true)
+
+def state0031_0164 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,1,4)],[0,4,5,6,7],687501312⟩
+
+private def saved0031_0164 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0143 verified0031_0143 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0164 : state0031_0164.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0164 state0031_0164 (by kernel_check_true)
+
+def state0031_0165 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,2),(2,1,10)],[0,4,5,6,7],686948352⟩
+
+private def saved0031_0165 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0132 verified0031_0132 (
+    PriceSearch.Saved.insert state0031_0133 verified0031_0133 (
+    PriceSearch.Saved.insert state0031_0134 verified0031_0134 (
+    PriceSearch.Saved.insert state0031_0135 verified0031_0135 (
+    PriceSearch.Saved.insert state0031_0136 verified0031_0136 (
+    PriceSearch.Saved.insert state0031_0137 verified0031_0137 (
+    PriceSearch.Saved.insert state0031_0138 verified0031_0138 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)))))))
+
+theorem verified0031_0165 : state0031_0165.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0165 state0031_0165 (by kernel_check_true)
+
+def state0031_0166 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,1,6)],[0,4,5,6,7],683200512⟩
+
+private def saved0031_0166 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0156 verified0031_0156 (
+    PriceSearch.Saved.insert state0031_0157 verified0031_0157 (
+    PriceSearch.Saved.insert state0031_0158 verified0031_0158 (
+    PriceSearch.Saved.insert state0031_0159 verified0031_0159 (
+    PriceSearch.Saved.empty ledger0031 ranks0031))))
+
+theorem verified0031_0166 : state0031_0166.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0166 state0031_0166 (by kernel_check_true)
+
+def state0031_0167 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,1,9)],[0,4,5,6,7],682033152⟩
+
+private def saved0031_0167 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0144 verified0031_0144 (
+    PriceSearch.Saved.insert state0031_0145 verified0031_0145 (
+    PriceSearch.Saved.insert state0031_0146 verified0031_0146 (
+    PriceSearch.Saved.insert state0031_0147 verified0031_0147 (
+    PriceSearch.Saved.empty ledger0031 ranks0031))))
+
+theorem verified0031_0167 : state0031_0167.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0167 state0031_0167 (by kernel_check_true)
+
+def state0031_0168 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,1,5)],[0,4,5,6,7],683200512⟩
+
+private def saved0031_0168 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0152 verified0031_0152 (
+    PriceSearch.Saved.insert state0031_0153 verified0031_0153 (
+    PriceSearch.Saved.insert state0031_0154 verified0031_0154 (
+    PriceSearch.Saved.insert state0031_0155 verified0031_0155 (
+    PriceSearch.Saved.empty ledger0031 ranks0031))))
+
+theorem verified0031_0168 : state0031_0168.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0168 state0031_0168 (by kernel_check_true)
+
+def state0031_0169 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,1,7)],[0,4,5,6,7],675274752⟩
+
+private def saved0031_0169 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0160 verified0031_0160 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0169 : state0031_0169.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0169 state0031_0169 (by kernel_check_true)
+
+def state0031_0170 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,2),(2,10,2)],[0,4,5,6,7],645844992⟩
+
+theorem verified0031_0170 : state0031_0170.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0170 (by kernel_check_true)
+
+def state0031_0171 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,1,0)],[0,4,5,6,7],659423232⟩
+
+theorem verified0031_0171 : state0031_0171.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0171 (by kernel_check_true)
+
+def state0031_0172 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,9,2)],[0,4,5,6,7],641114112⟩
+
+theorem verified0031_0172 : state0031_0172.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0172 (by kernel_check_true)
+
+def state0031_0173 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,4,2)],[0,4,5,6,7],639823872⟩
+
+theorem verified0031_0173 : state0031_0173.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0173 (by kernel_check_true)
+
+def state0031_0174 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,8,2)],[0,4,5,6,7],641359872⟩
+
+theorem verified0031_0174 : state0031_0174.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0174 (by kernel_check_true)
+
+def state0031_0175 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,3,2)],[0,4,5,6,7],639823872⟩
+
+theorem verified0031_0175 : state0031_0175.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0175 (by kernel_check_true)
+
+def state0031_0176 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,7,2)],[0,4,5,6,7],636444672⟩
+
+theorem verified0031_0176 : state0031_0176.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0176 (by kernel_check_true)
+
+def state0031_0177 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,6,2)],[0,4,5,6,7],637612032⟩
+
+theorem verified0031_0177 : state0031_0177.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0177 (by kernel_check_true)
+
+def state0031_0178 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,5,2)],[0,4,5,6,7],637612032⟩
+
+theorem verified0031_0178 : state0031_0178.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0178 (by kernel_check_true)
+
+def state0031_0179 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,0,2)],[0,4,5,6,7],630300672⟩
+
+theorem verified0031_0179 : state0031_0179.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0179 (by kernel_check_true)
+
+def state0031_0180 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,2),(2,0,10)],[0,4,5,6,7],576417792⟩
+
+theorem verified0031_0180 : state0031_0180.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0180 (by kernel_check_true)
+
+def state0031_0181 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,0,5)],[0,4,5,6,7],572669952⟩
+
+theorem verified0031_0181 : state0031_0181.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0181 (by kernel_check_true)
+
+def state0031_0182 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,0,9)],[0,4,5,6,7],574513152⟩
+
+theorem verified0031_0182 : state0031_0182.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0182 (by kernel_check_true)
+
+def state0031_0183 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,0,8)],[0,4,5,6,7],571195392⟩
+
+theorem verified0031_0183 : state0031_0183.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0183 (by kernel_check_true)
+
+def state0031_0184 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,0,6)],[0,4,5,6,7],572669952⟩
+
+theorem verified0031_0184 : state0031_0184.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0184 (by kernel_check_true)
+
+def state0031_0185 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,0,3)],[0,4,5,6,7],576970752⟩
+
+theorem verified0031_0185 : state0031_0185.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0185 (by kernel_check_true)
+
+def state0031_0186 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,0,4)],[0,4,5,6,7],576970752⟩
+
+theorem verified0031_0186 : state0031_0186.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0186 (by kernel_check_true)
+
+def state0031_0187 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,0,7)],[0,4,5,6,7],565174272⟩
+
+theorem verified0031_0187 : state0031_0187.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0187 (by kernel_check_true)
+
+def state0031_0188 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,2),(2,7,8)],[0,4,5,6,7],563331072⟩
+
+theorem verified0031_0188 : state0031_0188.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0188 (by kernel_check_true)
+
+def state0031_0189 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,2),(2,10,3)],[0,4,5,6,7],563177472⟩
+
+theorem verified0031_0189 : state0031_0189.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0189 (by kernel_check_true)
+
+def state0031_0190 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,2),(2,10,4)],[0,4,5,6,7],563177472⟩
+
+theorem verified0031_0190 : state0031_0190.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0190 (by kernel_check_true)
+
+def state0031_0191 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,2),(2,10,8)],[0,4,5,6,7],561487872⟩
+
+theorem verified0031_0191 : state0031_0191.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0191 (by kernel_check_true)
+
+end Levine.BookPair.PriceChecks.Subtrees
+
+namespace Levine.BookPair.PriceChecks.Subtrees
+
+open PriceData
+
+set_option Elab.async false
+set_option maxRecDepth 65536
+set_option maxHeartbeats 1000000000
+
+def state0031_0192 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,2),(2,10,5)],[0,4,5,6,7],562194432⟩
+
+theorem verified0031_0192 : state0031_0192.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0192 (by kernel_check_true)
+
+def state0031_0193 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,2),(2,10,6)],[0,4,5,6,7],562194432⟩
+
+theorem verified0031_0193 : state0031_0193.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0193 (by kernel_check_true)
+
+def state0031_0194 : PriceSearch.SearchPosition := ⟨3,11,[(3,0,1),(1,0,10),(2,1,2),(5,0,4),(4,1,3)],[0,6,7],1111099392⟩
+
+theorem verified0031_0194 : state0031_0194.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0194 (by kernel_check_true)
+
+def state0031_0195 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,10),(2,1,2),(5,0,4)],[0,4,6,7],907855872⟩
+
+private def saved0031_0195 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0194 verified0031_0194 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0195 : state0031_0195.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0195 state0031_0195 (by kernel_check_true)
+
+def state0031_0196 : PriceSearch.SearchPosition := ⟨4,12,[(3,0,1),(1,0,10),(2,1,2),(5,0,11)],[0,4,6,7],851791872⟩
+
+theorem verified0031_0196 : state0031_0196.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0196 (by kernel_check_true)
+
+def state0031_0197 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,10),(2,1,2),(5,0,1)],[0,4,6,7],846077952⟩
+
+theorem verified0031_0197 : state0031_0197.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0197 (by kernel_check_true)
+
+def state0031_0198 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,10),(2,1,2),(5,0,9)],[0,4,6,7],845125632⟩
+
+theorem verified0031_0198 : state0031_0198.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0198 (by kernel_check_true)
+
+def state0031_0199 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,10),(2,1,2),(5,0,8)],[0,4,6,7],851791872⟩
+
+theorem verified0031_0199 : state0031_0199.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0199 (by kernel_check_true)
+
+def state0031_0200 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,10),(2,1,2),(5,0,6)],[0,4,6,7],848842752⟩
+
+theorem verified0031_0200 : state0031_0200.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0200 (by kernel_check_true)
+
+def state0031_0201 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,10),(2,1,2),(5,0,7)],[0,4,6,7],848136192⟩
+
+theorem verified0031_0201 : state0031_0201.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0201 (by kernel_check_true)
+
+def state0031_0202 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,10),(2,1,2)],[0,4,5,6,7],686948352⟩
+
+private def saved0031_0202 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0195 verified0031_0195 (
+    PriceSearch.Saved.insert state0031_0196 verified0031_0196 (
+    PriceSearch.Saved.insert state0031_0197 verified0031_0197 (
+    PriceSearch.Saved.insert state0031_0198 verified0031_0198 (
+    PriceSearch.Saved.insert state0031_0199 verified0031_0199 (
+    PriceSearch.Saved.insert state0031_0200 verified0031_0200 (
+    PriceSearch.Saved.insert state0031_0201 verified0031_0201 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)))))))
+
+theorem verified0031_0202 : state0031_0202.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0202 state0031_0202 (by kernel_check_true)
+
+def state0031_0203 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,10),(2,1,10)],[0,4,5,6,7],662427648⟩
+
+theorem verified0031_0203 : state0031_0203.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0203 (by kernel_check_true)
+
+def state0031_0204 : PriceSearch.SearchPosition := ⟨5,12,[(3,0,1),(1,0,10),(2,1,11)],[0,4,5,6,7],641974272⟩
+
+theorem verified0031_0204 : state0031_0204.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0204 (by kernel_check_true)
+
+def state0031_0205 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,10),(2,1,3)],[0,4,5,6,7],644186112⟩
+
+theorem verified0031_0205 : state0031_0205.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0205 (by kernel_check_true)
+
+def state0031_0206 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,10),(2,1,9)],[0,4,5,6,7],637980672⟩
+
+theorem verified0031_0206 : state0031_0206.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0206 (by kernel_check_true)
+
+def state0031_0207 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,10),(2,1,5)],[0,4,5,6,7],638103552⟩
+
+theorem verified0031_0207 : state0031_0207.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0207 (by kernel_check_true)
+
+def state0031_0208 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,10),(2,1,6)],[0,4,5,6,7],638103552⟩
+
+theorem verified0031_0208 : state0031_0208.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0208 (by kernel_check_true)
+
+def state0031_0209 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,10),(2,1,8)],[0,4,5,6,7],639393792⟩
+
+theorem verified0031_0209 : state0031_0209.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0209 (by kernel_check_true)
+
+def state0031_0210 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,10),(2,1,7)],[0,4,5,6,7],632881152⟩
+
+theorem verified0031_0210 : state0031_0210.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0210 (by kernel_check_true)
+
+def state0031_0211 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,10),(2,1,4)],[0,4,5,6,7],644186112⟩
+
+theorem verified0031_0211 : state0031_0211.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0211 (by kernel_check_true)
+
+def state0031_0212 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,3),(2,1,2),(4,1,3)],[0,5,6,7],906657792⟩
+
+theorem verified0031_0212 : state0031_0212.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0212 (by kernel_check_true)
+
+def state0031_0213 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,3),(2,1,2),(4,1,10)],[0,5,6,7],851853312⟩
+
+theorem verified0031_0213 : state0031_0213.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0213 (by kernel_check_true)
+
+def state0031_0214 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,3),(2,1,2),(4,1,0)],[0,5,6,7],846630912⟩
+
+theorem verified0031_0214 : state0031_0214.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0214 (by kernel_check_true)
+
+def state0031_0215 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,3),(2,1,2),(4,1,9)],[0,5,6,7],846938112⟩
+
+theorem verified0031_0215 : state0031_0215.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0215 (by kernel_check_true)
+
+def state0031_0216 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,3),(2,1,2),(4,1,7)],[0,5,6,7],847429632⟩
+
+theorem verified0031_0216 : state0031_0216.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0216 (by kernel_check_true)
+
+def state0031_0217 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,3),(2,1,2),(4,1,8)],[0,5,6,7],848166912⟩
+
+theorem verified0031_0217 : state0031_0217.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0217 (by kernel_check_true)
+
+def state0031_0218 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,3),(2,1,2)],[0,4,5,6,7],687501312⟩
+
+private def saved0031_0218 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0212 verified0031_0212 (
+    PriceSearch.Saved.insert state0031_0213 verified0031_0213 (
+    PriceSearch.Saved.insert state0031_0214 verified0031_0214 (
+    PriceSearch.Saved.insert state0031_0215 verified0031_0215 (
+    PriceSearch.Saved.insert state0031_0216 verified0031_0216 (
+    PriceSearch.Saved.insert state0031_0217 verified0031_0217 (
+    PriceSearch.Saved.empty ledger0031 ranks0031))))))
+
+theorem verified0031_0218 : state0031_0218.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0218 state0031_0218 (by kernel_check_true)
+
+def state0031_0219 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,3),(2,1,3)],[0,4,5,6,7],664793088⟩
+
+theorem verified0031_0219 : state0031_0219.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0219 (by kernel_check_true)
+
+def state0031_0220 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,3),(2,1,10)],[0,4,5,6,7],644186112⟩
+
+theorem verified0031_0220 : state0031_0220.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0220 (by kernel_check_true)
+
+def state0031_0221 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,3),(2,1,6)],[0,4,5,6,7],640253952⟩
+
+theorem verified0031_0221 : state0031_0221.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0221 (by kernel_check_true)
+
+def state0031_0222 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,3),(2,1,8)],[0,4,5,6,7],642158592⟩
+
+theorem verified0031_0222 : state0031_0222.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0222 (by kernel_check_true)
+
+def state0031_0223 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,3),(2,1,9)],[0,4,5,6,7],639086592⟩
+
+theorem verified0031_0223 : state0031_0223.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0223 (by kernel_check_true)
+
+def state0031_0224 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,3),(2,1,5)],[0,4,5,6,7],639393792⟩
+
+theorem verified0031_0224 : state0031_0224.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0224 (by kernel_check_true)
+
+def state0031_0225 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,3),(2,1,4)],[0,4,5,6,7],648603648⟩
+
+theorem verified0031_0225 : state0031_0225.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0225 (by kernel_check_true)
+
+def state0031_0226 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,4),(2,1,2),(4,1,3)],[0,5,6,7],902356992⟩
+
+theorem verified0031_0226 : state0031_0226.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0226 (by kernel_check_true)
+
+def state0031_0227 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,4),(2,1,2)],[0,4,5,6,7],687501312⟩
+
+private def saved0031_0227 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0226 verified0031_0226 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0227 : state0031_0227.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0227 state0031_0227 (by kernel_check_true)
+
+def state0031_0228 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,4),(2,1,4)],[0,4,5,6,7],664793088⟩
+
+theorem verified0031_0228 : state0031_0228.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0228 (by kernel_check_true)
+
+def state0031_0229 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,4),(2,1,10)],[0,4,5,6,7],644186112⟩
+
+theorem verified0031_0229 : state0031_0229.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0229 (by kernel_check_true)
+
+def state0031_0230 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,4),(2,1,3)],[0,4,5,6,7],648603648⟩
+
+theorem verified0031_0230 : state0031_0230.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0230 (by kernel_check_true)
+
+def state0031_0231 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,4),(2,1,6)],[0,4,5,6,7],639393792⟩
+
+theorem verified0031_0231 : state0031_0231.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0231 (by kernel_check_true)
+
+def state0031_0232 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,4),(2,1,9)],[0,4,5,6,7],639086592⟩
+
+theorem verified0031_0232 : state0031_0232.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0232 (by kernel_check_true)
+
+def state0031_0233 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,4),(2,1,8)],[0,4,5,6,7],642158592⟩
+
+theorem verified0031_0233 : state0031_0233.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0233 (by kernel_check_true)
+
+def state0031_0234 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,1),(2,1,2)],[0,4,5,6,7],659423232⟩
+
+theorem verified0031_0234 : state0031_0234.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0234 (by kernel_check_true)
+
+def state0031_0235 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,1),(2,1,10)],[0,4,5,6,7],609042432⟩
+
+theorem verified0031_0235 : state0031_0235.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0235 (by kernel_check_true)
+
+def state0031_0236 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,1),(2,1,3)],[0,4,5,6,7],608980992⟩
+
+theorem verified0031_0236 : state0031_0236.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0236 (by kernel_check_true)
+
+def state0031_0237 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,1),(2,1,9)],[0,4,5,6,7],600440832⟩
+
+theorem verified0031_0237 : state0031_0237.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0237 (by kernel_check_true)
+
+def state0031_0238 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,1),(2,1,8)],[0,4,5,6,7],610516992⟩
+
+theorem verified0031_0238 : state0031_0238.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0238 (by kernel_check_true)
+
+def state0031_0239 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,1),(2,1,5)],[0,4,5,6,7],604803072⟩
+
+theorem verified0031_0239 : state0031_0239.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0239 (by kernel_check_true)
+
+def state0031_0240 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,9),(2,1,2),(4,1,3)],[0,5,6,7],905981952⟩
+
+theorem verified0031_0240 : state0031_0240.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0240 (by kernel_check_true)
+
+def state0031_0241 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,9),(2,1,2),(4,1,10)],[0,5,6,7],851607552⟩
+
+theorem verified0031_0241 : state0031_0241.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0241 (by kernel_check_true)
+
+def state0031_0242 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,9),(2,1,2),(4,1,9)],[0,5,6,7],847122432⟩
+
+theorem verified0031_0242 : state0031_0242.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0242 (by kernel_check_true)
+
+def state0031_0243 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,9),(2,1,2),(4,1,5)],[0,5,6,7],849764352⟩
+
+theorem verified0031_0243 : state0031_0243.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0243 (by kernel_check_true)
+
+def state0031_0244 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,9),(2,1,2),(4,1,0)],[0,5,6,7],844173312⟩
+
+theorem verified0031_0244 : state0031_0244.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0244 (by kernel_check_true)
+
+def state0031_0245 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,9),(2,1,2)],[0,4,5,6,7],688054272⟩
+
+private def saved0031_0245 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0240 verified0031_0240 (
+    PriceSearch.Saved.insert state0031_0241 verified0031_0241 (
+    PriceSearch.Saved.insert state0031_0242 verified0031_0242 (
+    PriceSearch.Saved.insert state0031_0243 verified0031_0243 (
+    PriceSearch.Saved.insert state0031_0244 verified0031_0244 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)))))
+
+theorem verified0031_0245 : state0031_0245.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0245 state0031_0245 (by kernel_check_true)
+
+def state0031_0246 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,9),(2,1,9)],[0,4,5,6,7],658894848⟩
+
+theorem verified0031_0246 : state0031_0246.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0246 (by kernel_check_true)
+
+def state0031_0247 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,9),(2,1,10)],[0,4,5,6,7],644001792⟩
+
+theorem verified0031_0247 : state0031_0247.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0247 (by kernel_check_true)
+
+def state0031_0248 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,9),(2,1,6)],[0,4,5,6,7],640192512⟩
+
+theorem verified0031_0248 : state0031_0248.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0248 (by kernel_check_true)
+
+def state0031_0249 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,9),(2,1,8)],[0,4,5,6,7],646520832⟩
+
+theorem verified0031_0249 : state0031_0249.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0249 (by kernel_check_true)
+
+def state0031_0250 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,9),(2,1,3)],[0,4,5,6,7],645070848⟩
+
+theorem verified0031_0250 : state0031_0250.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0250 (by kernel_check_true)
+
+def state0031_0251 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,9),(2,1,5)],[0,4,5,6,7],640192512⟩
+
+theorem verified0031_0251 : state0031_0251.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0251 (by kernel_check_true)
+
+def state0031_0252 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,9),(2,1,7)],[0,4,5,6,7],635731968⟩
+
+theorem verified0031_0252 : state0031_0252.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0252 (by kernel_check_true)
+
+def state0031_0253 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,8),(2,1,2),(4,1,3)],[0,5,6,7],902356992⟩
+
+theorem verified0031_0253 : state0031_0253.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0253 (by kernel_check_true)
+
+def state0031_0254 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,8),(2,1,2),(4,1,10)],[0,5,6,7],846538752⟩
+
+theorem verified0031_0254 : state0031_0254.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0254 (by kernel_check_true)
+
+def state0031_0255 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,8),(2,1,2),(4,1,5)],[0,5,6,7],845955072⟩
+
+theorem verified0031_0255 : state0031_0255.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0255 (by kernel_check_true)
+
+end Levine.BookPair.PriceChecks.Subtrees
+
+namespace Levine.BookPair.PriceChecks.Subtrees
+
+open PriceData
+
+set_option Elab.async false
+set_option maxRecDepth 65536
+set_option maxHeartbeats 1000000000
+
+def state0031_0256 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,8),(2,1,2)],[0,4,5,6,7],678715392⟩
+
+private def saved0031_0256 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0253 verified0031_0253 (
+    PriceSearch.Saved.insert state0031_0254 verified0031_0254 (
+    PriceSearch.Saved.insert state0031_0255 verified0031_0255 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)))
+
+theorem verified0031_0256 : state0031_0256.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0256 state0031_0256 (by kernel_check_true)
+
+def state0031_0257 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,8),(2,1,8)],[0,4,5,6,7],651436032⟩
+
+theorem verified0031_0257 : state0031_0257.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0257 (by kernel_check_true)
+
+def state0031_0258 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,8),(2,1,10)],[0,4,5,6,7],633372672⟩
+
+theorem verified0031_0258 : state0031_0258.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0258 (by kernel_check_true)
+
+def state0031_0259 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,8),(2,1,3)],[0,4,5,6,7],636137472⟩
+
+theorem verified0031_0259 : state0031_0259.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0259 (by kernel_check_true)
+
+def state0031_0260 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,8),(2,1,9)],[0,4,5,6,7],634478592⟩
+
+theorem verified0031_0260 : state0031_0260.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0260 (by kernel_check_true)
+
+def state0031_0261 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,8),(2,1,5)],[0,4,5,6,7],628273152⟩
+
+theorem verified0031_0261 : state0031_0261.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0261 (by kernel_check_true)
+
+def state0031_0262 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,8),(2,1,6)],[0,4,5,6,7],628273152⟩
+
+theorem verified0031_0262 : state0031_0262.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0262 (by kernel_check_true)
+
+def state0031_0263 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,5),(2,1,2),(4,1,3)],[0,5,6,7],903340032⟩
+
+theorem verified0031_0263 : state0031_0263.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0263 (by kernel_check_true)
+
+def state0031_0264 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,5),(2,1,2),(4,1,10)],[0,5,6,7],848934912⟩
+
+theorem verified0031_0264 : state0031_0264.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0264 (by kernel_check_true)
+
+def state0031_0265 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,5),(2,1,2),(4,1,9)],[0,5,6,7],846815232⟩
+
+theorem verified0031_0265 : state0031_0265.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0265 (by kernel_check_true)
+
+def state0031_0266 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,5),(2,1,2),(4,1,8)],[0,5,6,7],847859712⟩
+
+theorem verified0031_0266 : state0031_0266.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0266 (by kernel_check_true)
+
+def state0031_0267 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,5),(2,1,2)],[0,4,5,6,7],683200512⟩
+
+private def saved0031_0267 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0263 verified0031_0263 (
+    PriceSearch.Saved.insert state0031_0264 verified0031_0264 (
+    PriceSearch.Saved.insert state0031_0265 verified0031_0265 (
+    PriceSearch.Saved.insert state0031_0266 verified0031_0266 (
+    PriceSearch.Saved.empty ledger0031 ranks0031))))
+
+theorem verified0031_0267 : state0031_0267.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0267 state0031_0267 (by kernel_check_true)
+
+def state0031_0268 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,5),(2,1,5)],[0,4,5,6,7],654102528⟩
+
+theorem verified0031_0268 : state0031_0268.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0268 (by kernel_check_true)
+
+def state0031_0269 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,5),(2,1,10)],[0,4,5,6,7],638103552⟩
+
+theorem verified0031_0269 : state0031_0269.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0269 (by kernel_check_true)
+
+def state0031_0270 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,5),(2,1,3)],[0,4,5,6,7],639393792⟩
+
+theorem verified0031_0270 : state0031_0270.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0270 (by kernel_check_true)
+
+def state0031_0271 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,5),(2,1,6)],[0,4,5,6,7],636690432⟩
+
+theorem verified0031_0271 : state0031_0271.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0271 (by kernel_check_true)
+
+def state0031_0272 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,5),(2,1,9)],[0,4,5,6,7],634171392⟩
+
+theorem verified0031_0272 : state0031_0272.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0272 (by kernel_check_true)
+
+def state0031_0273 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,5),(2,1,8)],[0,4,5,6,7],634294272⟩
+
+theorem verified0031_0273 : state0031_0273.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0273 (by kernel_check_true)
+
+def state0031_0274 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,5),(2,1,7)],[0,4,5,6,7],627290112⟩
+
+theorem verified0031_0274 : state0031_0274.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0274 (by kernel_check_true)
+
+def state0031_0275 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,6),(2,1,2),(4,1,3)],[0,5,6,7],903340032⟩
+
+theorem verified0031_0275 : state0031_0275.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0275 (by kernel_check_true)
+
+def state0031_0276 : PriceSearch.SearchPosition := ⟨4,11,[(3,0,1),(1,0,6),(2,1,2),(4,1,10)],[0,5,6,7],848719872⟩
+
+theorem verified0031_0276 : state0031_0276.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0276 (by kernel_check_true)
+
+def state0031_0277 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,6),(2,1,2),(4,1,9)],[0,5,6,7],845094912⟩
+
+theorem verified0031_0277 : state0031_0277.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0277 (by kernel_check_true)
+
+def state0031_0278 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,6),(2,1,2),(4,1,7)],[0,5,6,7],846016512⟩
+
+theorem verified0031_0278 : state0031_0278.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0278 (by kernel_check_true)
+
+def state0031_0279 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,6),(2,1,2)],[0,4,5,6,7],683200512⟩
+
+private def saved0031_0279 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0275 verified0031_0275 (
+    PriceSearch.Saved.insert state0031_0276 verified0031_0276 (
+    PriceSearch.Saved.insert state0031_0277 verified0031_0277 (
+    PriceSearch.Saved.insert state0031_0278 verified0031_0278 (
+    PriceSearch.Saved.empty ledger0031 ranks0031))))
+
+theorem verified0031_0279 : state0031_0279.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0279 state0031_0279 (by kernel_check_true)
+
+def state0031_0280 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,6),(2,1,6)],[0,4,5,6,7],654102528⟩
+
+theorem verified0031_0280 : state0031_0280.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0280 (by kernel_check_true)
+
+def state0031_0281 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,6),(2,1,10)],[0,4,5,6,7],638103552⟩
+
+theorem verified0031_0281 : state0031_0281.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0281 (by kernel_check_true)
+
+def state0031_0282 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,6),(2,1,3)],[0,4,5,6,7],640253952⟩
+
+theorem verified0031_0282 : state0031_0282.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0282 (by kernel_check_true)
+
+def state0031_0283 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,6),(2,1,9)],[0,4,5,6,7],634171392⟩
+
+theorem verified0031_0283 : state0031_0283.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0283 (by kernel_check_true)
+
+def state0031_0284 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,6),(2,1,5)],[0,4,5,6,7],636690432⟩
+
+theorem verified0031_0284 : state0031_0284.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0284 (by kernel_check_true)
+
+def state0031_0285 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,6),(2,1,8)],[0,4,5,6,7],634294272⟩
+
+theorem verified0031_0285 : state0031_0285.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0285 (by kernel_check_true)
+
+def state0031_0286 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,6),(2,1,7)],[0,4,5,6,7],627290112⟩
+
+theorem verified0031_0286 : state0031_0286.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0286 (by kernel_check_true)
+
+def state0031_0287 : PriceSearch.SearchPosition := ⟨4,10,[(3,0,1),(1,0,7),(2,1,2),(4,1,3)],[0,5,6,7],897196032⟩
+
+theorem verified0031_0287 : state0031_0287.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0287 (by kernel_check_true)
+
+def state0031_0288 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,7),(2,1,2)],[0,4,5,6,7],675274752⟩
+
+private def saved0031_0288 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0287 verified0031_0287 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0288 : state0031_0288.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0288 state0031_0288 (by kernel_check_true)
+
+def state0031_0289 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,7),(2,1,7)],[0,4,5,6,7],641200128⟩
+
+theorem verified0031_0289 : state0031_0289.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0289 (by kernel_check_true)
+
+def state0031_0290 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,0,7),(2,1,10)],[0,4,5,6,7],632881152⟩
+
+theorem verified0031_0290 : state0031_0290.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0290 (by kernel_check_true)
+
+def state0031_0291 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,7),(2,1,9)],[0,4,5,6,7],630915072⟩
+
+theorem verified0031_0291 : state0031_0291.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0291 (by kernel_check_true)
+
+def state0031_0292 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,7),(2,1,8)],[0,4,5,6,7],630509568⟩
+
+theorem verified0031_0292 : state0031_0292.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0292 (by kernel_check_true)
+
+def state0031_0293 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,7),(2,1,6)],[0,4,5,6,7],627290112⟩
+
+theorem verified0031_0293 : state0031_0293.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0293 (by kernel_check_true)
+
+def state0031_0294 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,0,7),(2,1,5)],[0,4,5,6,7],627290112⟩
+
+theorem verified0031_0294 : state0031_0294.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0294 (by kernel_check_true)
+
+def state0031_0295 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,1),(1,10,2),(5,0,4)],[0,2,4,6,7],638994432⟩
+
+theorem verified0031_0295 : state0031_0295.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0295 (by kernel_check_true)
+
+def state0031_0296 : PriceSearch.SearchPosition := ⟨5,12,[(3,0,1),(1,10,2),(5,0,11)],[0,2,4,6,7],582515712⟩
+
+theorem verified0031_0296 : state0031_0296.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0296 (by kernel_check_true)
+
+def state0031_0297 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,1),(1,1,2),(2,1,2)],[0,4,5,6,7],630300672⟩
+
+theorem verified0031_0297 : state0031_0297.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0297 (by kernel_check_true)
+
+def state0031_0298 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,8,2)],[0,2,4,5,6,7],402604032⟩
+
+theorem verified0031_0298 : state0031_0298.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0298 (by kernel_check_true)
+
+def state0031_0299 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,0,2)],[0,2,4,5,6,7],514547712⟩
+
+private def saved0031_0299 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0161 verified0031_0161 (
+    PriceSearch.Saved.insert state0031_0162 verified0031_0162 (
+    PriceSearch.Saved.insert state0031_0163 verified0031_0163 (
+    PriceSearch.Saved.insert state0031_0164 verified0031_0164 (
+    PriceSearch.Saved.insert state0031_0165 verified0031_0165 (
+    PriceSearch.Saved.insert state0031_0166 verified0031_0166 (
+    PriceSearch.Saved.insert state0031_0167 verified0031_0167 (
+    PriceSearch.Saved.insert state0031_0168 verified0031_0168 (
+    PriceSearch.Saved.insert state0031_0169 verified0031_0169 (
+    PriceSearch.Saved.insert state0031_0170 verified0031_0170 (
+    PriceSearch.Saved.insert state0031_0171 verified0031_0171 (
+    PriceSearch.Saved.insert state0031_0172 verified0031_0172 (
+    PriceSearch.Saved.insert state0031_0173 verified0031_0173 (
+    PriceSearch.Saved.insert state0031_0174 verified0031_0174 (
+    PriceSearch.Saved.insert state0031_0175 verified0031_0175 (
+    PriceSearch.Saved.insert state0031_0176 verified0031_0176 (
+    PriceSearch.Saved.insert state0031_0177 verified0031_0177 (
+    PriceSearch.Saved.insert state0031_0178 verified0031_0178 (
+    PriceSearch.Saved.insert state0031_0179 verified0031_0179 (
+    PriceSearch.Saved.insert state0031_0180 verified0031_0180 (
+    PriceSearch.Saved.insert state0031_0181 verified0031_0181 (
+    PriceSearch.Saved.insert state0031_0182 verified0031_0182 (
+    PriceSearch.Saved.insert state0031_0183 verified0031_0183 (
+    PriceSearch.Saved.insert state0031_0184 verified0031_0184 (
+    PriceSearch.Saved.insert state0031_0185 verified0031_0185 (
+    PriceSearch.Saved.insert state0031_0186 verified0031_0186 (
+    PriceSearch.Saved.insert state0031_0187 verified0031_0187 (
+    PriceSearch.Saved.insert state0031_0188 verified0031_0188 (
+    PriceSearch.Saved.insert state0031_0189 verified0031_0189 (
+    PriceSearch.Saved.insert state0031_0190 verified0031_0190 (
+    PriceSearch.Saved.insert state0031_0191 verified0031_0191 (
+    PriceSearch.Saved.insert state0031_0192 verified0031_0192 (
+    PriceSearch.Saved.insert state0031_0193 verified0031_0193 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)))))))))))))))))))))))))))))))))
+
+theorem verified0031_0299 : state0031_0299.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0299 state0031_0299 (by kernel_check_true)
+
+def state0031_0300 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,1),(1,10,2)],[0,2,4,5,6,7],407764992⟩
+
+private def saved0031_0300 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0295 verified0031_0295 (
+    PriceSearch.Saved.insert state0031_0296 verified0031_0296 (
+    PriceSearch.Saved.empty ledger0031 ranks0031))
+
+theorem verified0031_0300 : state0031_0300.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0300 state0031_0300 (by kernel_check_true)
+
+def state0031_0301 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,0,4)],[0,2,4,5,6,7],464105472⟩
+
+private def saved0031_0301 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0227 verified0031_0227 (
+    PriceSearch.Saved.insert state0031_0228 verified0031_0228 (
+    PriceSearch.Saved.insert state0031_0229 verified0031_0229 (
+    PriceSearch.Saved.insert state0031_0230 verified0031_0230 (
+    PriceSearch.Saved.insert state0031_0231 verified0031_0231 (
+    PriceSearch.Saved.insert state0031_0232 verified0031_0232 (
+    PriceSearch.Saved.insert state0031_0233 verified0031_0233 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)))))))
+
+theorem verified0031_0301 : state0031_0301.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0301 state0031_0301 (by kernel_check_true)
+
+def state0031_0302 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,0,1)],[0,2,4,5,6,7],451878912⟩
+
+private def saved0031_0302 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0234 verified0031_0234 (
+    PriceSearch.Saved.insert state0031_0235 verified0031_0235 (
+    PriceSearch.Saved.insert state0031_0236 verified0031_0236 (
+    PriceSearch.Saved.insert state0031_0237 verified0031_0237 (
+    PriceSearch.Saved.insert state0031_0238 verified0031_0238 (
+    PriceSearch.Saved.insert state0031_0239 verified0031_0239 (
+    PriceSearch.Saved.empty ledger0031 ranks0031))))))
+
+theorem verified0031_0302 : state0031_0302.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0302 state0031_0302 (by kernel_check_true)
+
+def state0031_0303 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,0,8)],[0,2,4,5,6,7],459620352⟩
+
+private def saved0031_0303 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0256 verified0031_0256 (
+    PriceSearch.Saved.insert state0031_0257 verified0031_0257 (
+    PriceSearch.Saved.insert state0031_0258 verified0031_0258 (
+    PriceSearch.Saved.insert state0031_0259 verified0031_0259 (
+    PriceSearch.Saved.insert state0031_0260 verified0031_0260 (
+    PriceSearch.Saved.insert state0031_0261 verified0031_0261 (
+    PriceSearch.Saved.insert state0031_0262 verified0031_0262 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)))))))
+
+theorem verified0031_0303 : state0031_0303.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0303 state0031_0303 (by kernel_check_true)
+
+def state0031_0304 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,7,2)],[0,2,4,5,6,7],398548992⟩
+
+theorem verified0031_0304 : state0031_0304.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0304 (by kernel_check_true)
+
+def state0031_0305 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,0,3)],[0,2,4,5,6,7],464105472⟩
+
+private def saved0031_0305 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0218 verified0031_0218 (
+    PriceSearch.Saved.insert state0031_0219 verified0031_0219 (
+    PriceSearch.Saved.insert state0031_0220 verified0031_0220 (
+    PriceSearch.Saved.insert state0031_0221 verified0031_0221 (
+    PriceSearch.Saved.insert state0031_0222 verified0031_0222 (
+    PriceSearch.Saved.insert state0031_0223 verified0031_0223 (
+    PriceSearch.Saved.insert state0031_0224 verified0031_0224 (
+    PriceSearch.Saved.insert state0031_0225 verified0031_0225 (
+    PriceSearch.Saved.empty ledger0031 ranks0031))))))))
+
+theorem verified0031_0305 : state0031_0305.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0305 state0031_0305 (by kernel_check_true)
+
+def state0031_0306 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,0,7)],[0,2,4,5,6,7],452739072⟩
+
+private def saved0031_0306 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0288 verified0031_0288 (
+    PriceSearch.Saved.insert state0031_0289 verified0031_0289 (
+    PriceSearch.Saved.insert state0031_0290 verified0031_0290 (
+    PriceSearch.Saved.insert state0031_0291 verified0031_0291 (
+    PriceSearch.Saved.insert state0031_0292 verified0031_0292 (
+    PriceSearch.Saved.insert state0031_0293 verified0031_0293 (
+    PriceSearch.Saved.insert state0031_0294 verified0031_0294 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)))))))
+
+theorem verified0031_0306 : state0031_0306.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0306 state0031_0306 (by kernel_check_true)
+
+def state0031_0307 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,4,2)],[0,2,4,5,6,7],402358272⟩
+
+theorem verified0031_0307 : state0031_0307.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0307 (by kernel_check_true)
+
+def state0031_0308 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,0,9)],[0,2,4,5,6,7],461586432⟩
+
+private def saved0031_0308 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0245 verified0031_0245 (
+    PriceSearch.Saved.insert state0031_0246 verified0031_0246 (
+    PriceSearch.Saved.insert state0031_0247 verified0031_0247 (
+    PriceSearch.Saved.insert state0031_0248 verified0031_0248 (
+    PriceSearch.Saved.insert state0031_0249 verified0031_0249 (
+    PriceSearch.Saved.insert state0031_0250 verified0031_0250 (
+    PriceSearch.Saved.insert state0031_0251 verified0031_0251 (
+    PriceSearch.Saved.insert state0031_0252 verified0031_0252 (
+    PriceSearch.Saved.empty ledger0031 ranks0031))))))))
+
+theorem verified0031_0308 : state0031_0308.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0308 state0031_0308 (by kernel_check_true)
+
+def state0031_0309 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,9,2)],[0,2,4,5,6,7],403709952⟩
+
+theorem verified0031_0309 : state0031_0309.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0309 (by kernel_check_true)
+
+def state0031_0310 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,3,2)],[0,2,4,5,6,7],402358272⟩
+
+theorem verified0031_0310 : state0031_0310.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0310 (by kernel_check_true)
+
+def state0031_0311 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,5,2)],[0,2,4,5,6,7],400023552⟩
+
+theorem verified0031_0311 : state0031_0311.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0311 (by kernel_check_true)
+
+def state0031_0312 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,0,5)],[0,2,4,5,6,7],459927552⟩
+
+private def saved0031_0312 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0267 verified0031_0267 (
+    PriceSearch.Saved.insert state0031_0268 verified0031_0268 (
+    PriceSearch.Saved.insert state0031_0269 verified0031_0269 (
+    PriceSearch.Saved.insert state0031_0270 verified0031_0270 (
+    PriceSearch.Saved.insert state0031_0271 verified0031_0271 (
+    PriceSearch.Saved.insert state0031_0272 verified0031_0272 (
+    PriceSearch.Saved.insert state0031_0273 verified0031_0273 (
+    PriceSearch.Saved.insert state0031_0274 verified0031_0274 (
+    PriceSearch.Saved.empty ledger0031 ranks0031))))))))
+
+theorem verified0031_0312 : state0031_0312.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0312 state0031_0312 (by kernel_check_true)
+
+def state0031_0313 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,0,6)],[0,2,4,5,6,7],459927552⟩
+
+private def saved0031_0313 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0279 verified0031_0279 (
+    PriceSearch.Saved.insert state0031_0280 verified0031_0280 (
+    PriceSearch.Saved.insert state0031_0281 verified0031_0281 (
+    PriceSearch.Saved.insert state0031_0282 verified0031_0282 (
+    PriceSearch.Saved.insert state0031_0283 verified0031_0283 (
+    PriceSearch.Saved.insert state0031_0284 verified0031_0284 (
+    PriceSearch.Saved.insert state0031_0285 verified0031_0285 (
+    PriceSearch.Saved.insert state0031_0286 verified0031_0286 (
+    PriceSearch.Saved.empty ledger0031 ranks0031))))))))
+
+theorem verified0031_0313 : state0031_0313.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0313 state0031_0313 (by kernel_check_true)
+
+def state0031_0314 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,6,2)],[0,2,4,5,6,7],400023552⟩
+
+theorem verified0031_0314 : state0031_0314.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0314 (by kernel_check_true)
+
+def state0031_0315 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,1),(1,0,10)],[0,2,4,5,6,7],464166912⟩
+
+private def saved0031_0315 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0202 verified0031_0202 (
+    PriceSearch.Saved.insert state0031_0203 verified0031_0203 (
+    PriceSearch.Saved.insert state0031_0204 verified0031_0204 (
+    PriceSearch.Saved.insert state0031_0205 verified0031_0205 (
+    PriceSearch.Saved.insert state0031_0206 verified0031_0206 (
+    PriceSearch.Saved.insert state0031_0207 verified0031_0207 (
+    PriceSearch.Saved.insert state0031_0208 verified0031_0208 (
+    PriceSearch.Saved.insert state0031_0209 verified0031_0209 (
+    PriceSearch.Saved.insert state0031_0210 verified0031_0210 (
+    PriceSearch.Saved.insert state0031_0211 verified0031_0211 (
+    PriceSearch.Saved.empty ledger0031 ranks0031))))))))))
+
+theorem verified0031_0315 : state0031_0315.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0315 state0031_0315 (by kernel_check_true)
+
+def state0031_0316 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,1,2)],[0,2,4,5,6,7],388718592⟩
+
+private def saved0031_0316 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0297 verified0031_0297 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0316 : state0031_0316.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0316 state0031_0316 (by kernel_check_true)
+
+def state0031_0317 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,1),(1,1,10)],[0,2,4,5,6,7],338337792⟩
+
+theorem verified0031_0317 : state0031_0317.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0317 (by kernel_check_true)
+
+def state0031_0318 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,1,9)],[0,2,4,5,6,7],334897152⟩
+
+theorem verified0031_0318 : state0031_0318.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0318 (by kernel_check_true)
+
+def state0031_0319 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,1,5)],[0,2,4,5,6,7],334098432⟩
+
+theorem verified0031_0319 : state0031_0319.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0319 (by kernel_check_true)
+
+end Levine.BookPair.PriceChecks.Subtrees
+
+namespace Levine.BookPair.PriceChecks.Subtrees
+
+open PriceData
+
+set_option Elab.async false
+set_option maxRecDepth 65536
+set_option maxHeartbeats 1000000000
+
+def state0031_0320 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,1,6)],[0,2,4,5,6,7],334098432⟩
+
+theorem verified0031_0320 : state0031_0320.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0320 (by kernel_check_true)
+
+def state0031_0321 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,1,8)],[0,2,4,5,6,7],334651392⟩
+
+theorem verified0031_0321 : state0031_0321.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0321 (by kernel_check_true)
+
+def state0031_0322 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,1,3)],[0,2,4,5,6,7],338276352⟩
+
+theorem verified0031_0322 : state0031_0322.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0322 (by kernel_check_true)
+
+def state0031_0323 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,1,4)],[0,2,4,5,6,7],338276352⟩
+
+theorem verified0031_0323 : state0031_0323.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0323 (by kernel_check_true)
+
+def state0031_0324 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,1,7)],[0,2,4,5,6,7],326909952⟩
+
+theorem verified0031_0324 : state0031_0324.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0324 (by kernel_check_true)
+
+def state0031_0325 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,4,3)],[0,2,4,5,6,7],351916032⟩
+
+theorem verified0031_0325 : state0031_0325.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0325 (by kernel_check_true)
+
+def state0031_0326 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,7,8)],[0,2,4,5,6,7],350134272⟩
+
+theorem verified0031_0326 : state0031_0326.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0326 (by kernel_check_true)
+
+def state0031_0327 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,7,9)],[0,2,4,5,6,7],350994432⟩
+
+theorem verified0031_0327 : state0031_0327.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0327 (by kernel_check_true)
+
+def state0031_0328 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,5,6)],[0,2,4,5,6,7],347369472⟩
+
+theorem verified0031_0328 : state0031_0328.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0328 (by kernel_check_true)
+
+def state0031_0329 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,6,5)],[0,2,4,5,6,7],347369472⟩
+
+theorem verified0031_0329 : state0031_0329.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0329 (by kernel_check_true)
+
+def state0031_0330 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,8,7)],[0,2,4,5,6,7],342515712⟩
+
+theorem verified0031_0330 : state0031_0330.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0330 (by kernel_check_true)
+
+def state0031_0331 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,8,3)],[0,2,4,5,6,7],347369472⟩
+
+theorem verified0031_0331 : state0031_0331.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0331 (by kernel_check_true)
+
+def state0031_0332 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,8,4)],[0,2,4,5,6,7],347369472⟩
+
+theorem verified0031_0332 : state0031_0332.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0332 (by kernel_check_true)
+
+def state0031_0333 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,1),(1,10,5)],[0,2,4,5,6,7],352960512⟩
+
+theorem verified0031_0333 : state0031_0333.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0333 (by kernel_check_true)
+
+def state0031_0334 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,1),(1,10,6)],[0,2,4,5,6,7],352960512⟩
+
+theorem verified0031_0334 : state0031_0334.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0334 (by kernel_check_true)
+
+def state0031_0335 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,1),(1,10,3)],[0,2,4,5,6,7],351301632⟩
+
+theorem verified0031_0335 : state0031_0335.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0335 (by kernel_check_true)
+
+def state0031_0336 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,1),(1,10,4)],[0,2,4,5,6,7],351301632⟩
+
+theorem verified0031_0336 : state0031_0336.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0336 (by kernel_check_true)
+
+def state0031_0337 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,8,9)],[0,2,4,5,6,7],340672512⟩
+
+theorem verified0031_0337 : state0031_0337.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0337 (by kernel_check_true)
+
+def state0031_0338 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,1),(1,7,10)],[0,2,4,5,6,7],349581312⟩
+
+theorem verified0031_0338 : state0031_0338.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0338 (by kernel_check_true)
+
+def state0031_0339 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,1),(1,10,9)],[0,2,4,5,6,7],349151232⟩
+
+theorem verified0031_0339 : state0031_0339.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0339 (by kernel_check_true)
+
+def state0031_0340 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,7,3)],[0,2,4,5,6,7],348659712⟩
+
+theorem verified0031_0340 : state0031_0340.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0340 (by kernel_check_true)
+
+def state0031_0341 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,7,4)],[0,2,4,5,6,7],348659712⟩
+
+theorem verified0031_0341 : state0031_0341.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0341 (by kernel_check_true)
+
+def state0031_0342 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,1),(1,8,10)],[0,2,4,5,6,7],345772032⟩
+
+theorem verified0031_0342 : state0031_0342.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0342 (by kernel_check_true)
+
+def state0031_0343 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,3,4)],[0,2,4,5,6,7],351916032⟩
+
+theorem verified0031_0343 : state0031_0343.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0343 (by kernel_check_true)
+
+def state0031_0344 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,9,7)],[0,2,4,5,6,7],349519872⟩
+
+theorem verified0031_0344 : state0031_0344.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0344 (by kernel_check_true)
+
+def state0031_0345 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,8,5)],[0,2,4,5,6,7],343805952⟩
+
+theorem verified0031_0345 : state0031_0345.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0345 (by kernel_check_true)
+
+def state0031_0346 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,8,6)],[0,2,4,5,6,7],343805952⟩
+
+theorem verified0031_0346 : state0031_0346.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0346 (by kernel_check_true)
+
+def state0031_0347 : PriceSearch.SearchPosition := ⟨6,12,[(3,0,1),(1,10,11)],[0,2,4,5,6,7],348997632⟩
+
+theorem verified0031_0347 : state0031_0347.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0347 (by kernel_check_true)
+
+def state0031_0348 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,1),(1,10,1)],[0,2,4,5,6,7],359657472⟩
+
+theorem verified0031_0348 : state0031_0348.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0348 (by kernel_check_true)
+
+def state0031_0349 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,1),(1,10,8)],[0,2,4,5,6,7],352223232⟩
+
+theorem verified0031_0349 : state0031_0349.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0349 (by kernel_check_true)
+
+def state0031_0350 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,1),(1,9,10)],[0,2,4,5,6,7],348844032⟩
+
+theorem verified0031_0350 : state0031_0350.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0350 (by kernel_check_true)
+
+def state0031_0351 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,1),(1,10,7)],[0,2,4,5,6,7],348413952⟩
+
+theorem verified0031_0351 : state0031_0351.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0351 (by kernel_check_true)
+
+def state0031_0352 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,1),(1,3,10)],[0,2,4,5,6,7],346693632⟩
+
+theorem verified0031_0352 : state0031_0352.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0352 (by kernel_check_true)
+
+def state0031_0353 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,1),(1,4,10)],[0,2,4,5,6,7],346693632⟩
+
+theorem verified0031_0353 : state0031_0353.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0353 (by kernel_check_true)
+
+def state0031_0354 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,7,5)],[0,2,4,5,6,7],345956352⟩
+
+theorem verified0031_0354 : state0031_0354.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0354 (by kernel_check_true)
+
+def state0031_0355 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,7,6)],[0,2,4,5,6,7],345956352⟩
+
+theorem verified0031_0355 : state0031_0355.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0355 (by kernel_check_true)
+
+def state0031_0356 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,1),(1,5,10)],[0,2,4,5,6,7],345034752⟩
+
+theorem verified0031_0356 : state0031_0356.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0356 (by kernel_check_true)
+
+def state0031_0357 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,1),(1,6,10)],[0,2,4,5,6,7],345034752⟩
+
+theorem verified0031_0357 : state0031_0357.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0357 (by kernel_check_true)
+
+def state0031_0358 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,9,5)],[0,2,4,5,6,7],351424512⟩
+
+theorem verified0031_0358 : state0031_0358.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0358 (by kernel_check_true)
+
+def state0031_0359 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,9,6)],[0,2,4,5,6,7],351424512⟩
+
+theorem verified0031_0359 : state0031_0359.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0359 (by kernel_check_true)
+
+def state0031_0360 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,3,5)],[0,2,4,5,6,7],350072832⟩
+
+theorem verified0031_0360 : state0031_0360.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0360 (by kernel_check_true)
+
+def state0031_0361 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,4,6)],[0,2,4,5,6,7],350072832⟩
+
+theorem verified0031_0361 : state0031_0361.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0361 (by kernel_check_true)
+
+def state0031_0362 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,9,3)],[0,2,4,5,6,7],350072832⟩
+
+theorem verified0031_0362 : state0031_0362.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0362 (by kernel_check_true)
+
+def state0031_0363 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,9,4)],[0,2,4,5,6,7],350072832⟩
+
+theorem verified0031_0363 : state0031_0363.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0363 (by kernel_check_true)
+
+def state0031_0364 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,4,8)],[0,2,4,5,6,7],349212672⟩
+
+theorem verified0031_0364 : state0031_0364.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0364 (by kernel_check_true)
+
+def state0031_0365 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,9,8)],[0,2,4,5,6,7],346816512⟩
+
+theorem verified0031_0365 : state0031_0365.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0365 (by kernel_check_true)
+
+def state0031_0366 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,5,3)],[0,2,4,5,6,7],346755072⟩
+
+theorem verified0031_0366 : state0031_0366.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0366 (by kernel_check_true)
+
+def state0031_0367 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,3,9)],[0,2,4,5,6,7],345772032⟩
+
+theorem verified0031_0367 : state0031_0367.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0367 (by kernel_check_true)
+
+def state0031_0368 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,4,9)],[0,2,4,5,6,7],345772032⟩
+
+theorem verified0031_0368 : state0031_0368.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0368 (by kernel_check_true)
+
+def state0031_0369 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,4,5)],[0,2,4,5,6,7],345710592⟩
+
+theorem verified0031_0369 : state0031_0369.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0369 (by kernel_check_true)
+
+def state0031_0370 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,5,9)],[0,2,4,5,6,7],343805952⟩
+
+theorem verified0031_0370 : state0031_0370.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0370 (by kernel_check_true)
+
+def state0031_0371 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,6,9)],[0,2,4,5,6,7],343805952⟩
+
+theorem verified0031_0371 : state0031_0371.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0371 (by kernel_check_true)
+
+def state0031_0372 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,6,3)],[0,2,4,5,6,7],342392832⟩
+
+theorem verified0031_0372 : state0031_0372.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0372 (by kernel_check_true)
+
+def state0031_0373 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,6,8)],[0,2,4,5,6,7],342331392⟩
+
+theorem verified0031_0373 : state0031_0373.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0373 (by kernel_check_true)
+
+def state0031_0374 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,3,8)],[0,2,4,5,6,7],349212672⟩
+
+theorem verified0031_0374 : state0031_0374.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0374 (by kernel_check_true)
+
+def state0031_0375 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,6,4)],[0,2,4,5,6,7],346755072⟩
+
+theorem verified0031_0375 : state0031_0375.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0375 (by kernel_check_true)
+
+def state0031_0376 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,3,6)],[0,2,4,5,6,7],345710592⟩
+
+theorem verified0031_0376 : state0031_0376.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0376 (by kernel_check_true)
+
+def state0031_0377 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,1),(1,5,4)],[0,2,4,5,6,7],342392832⟩
+
+theorem verified0031_0377 : state0031_0377.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0377 (by kernel_check_true)
+
+def state0031_0378 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,9),(1,0,2),(2,1,2)],[0,4,5,6,7],653647872⟩
+
+theorem verified0031_0378 : state0031_0378.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0378 (by kernel_check_true)
+
+def state0031_0379 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,9),(1,0,2)],[0,2,4,5,6,7],414892032⟩
+
+private def saved0031_0379 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0378 verified0031_0378 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0379 : state0031_0379.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0379 state0031_0379 (by kernel_check_true)
+
+def state0031_0380 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,9),(1,0,10)],[0,2,4,5,6,7],387274752⟩
+
+theorem verified0031_0380 : state0031_0380.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0380 (by kernel_check_true)
+
+def state0031_0381 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,9),(1,0,3)],[0,2,4,5,6,7],391974912⟩
+
+theorem verified0031_0381 : state0031_0381.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0381 (by kernel_check_true)
+
+def state0031_0382 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,9),(1,0,4)],[0,2,4,5,6,7],391974912⟩
+
+theorem verified0031_0382 : state0031_0382.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0382 (by kernel_check_true)
+
+def state0031_0383 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,9),(1,0,9)],[0,2,4,5,6,7],374157312⟩
+
+theorem verified0031_0383 : state0031_0383.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0383 (by kernel_check_true)
+
+end Levine.BookPair.PriceChecks.Subtrees
+
+namespace Levine.BookPair.PriceChecks.Subtrees
+
+open PriceData
+
+set_option Elab.async false
+set_option maxRecDepth 65536
+set_option maxHeartbeats 1000000000
+
+def state0031_0384 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,9),(1,0,5)],[0,2,4,5,6,7],384294912⟩
+
+theorem verified0031_0384 : state0031_0384.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0384 (by kernel_check_true)
+
+def state0031_0385 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,9),(1,0,6)],[0,2,4,5,6,7],384294912⟩
+
+theorem verified0031_0385 : state0031_0385.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0385 (by kernel_check_true)
+
+def state0031_0386 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,9),(1,0,8)],[0,2,4,5,6,7],385646592⟩
+
+theorem verified0031_0386 : state0031_0386.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0386 (by kernel_check_true)
+
+def state0031_0387 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,9),(1,0,7)],[0,2,4,5,6,7],375263232⟩
+
+theorem verified0031_0387 : state0031_0387.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0387 (by kernel_check_true)
+
+def state0031_0388 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,2),(1,0,2)],[0,2,4,5,6,7],398057472⟩
+
+theorem verified0031_0388 : state0031_0388.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0388 (by kernel_check_true)
+
+def state0031_0389 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,2),(1,0,10)],[0,2,4,5,6,7],377106432⟩
+
+theorem verified0031_0389 : state0031_0389.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0389 (by kernel_check_true)
+
+def state0031_0390 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,2),(1,0,3)],[0,2,4,5,6,7],381837312⟩
+
+theorem verified0031_0390 : state0031_0390.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0390 (by kernel_check_true)
+
+def state0031_0391 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,2),(1,0,4)],[0,2,4,5,6,7],381837312⟩
+
+theorem verified0031_0391 : state0031_0391.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0391 (by kernel_check_true)
+
+def state0031_0392 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,2),(1,0,5)],[0,2,4,5,6,7],374095872⟩
+
+theorem verified0031_0392 : state0031_0392.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0392 (by kernel_check_true)
+
+def state0031_0393 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,2),(1,0,6)],[0,2,4,5,6,7],374095872⟩
+
+theorem verified0031_0393 : state0031_0393.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0393 (by kernel_check_true)
+
+def state0031_0394 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,2),(1,0,9)],[0,2,4,5,6,7],370655232⟩
+
+theorem verified0031_0394 : state0031_0394.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0394 (by kernel_check_true)
+
+def state0031_0395 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,2),(1,0,8)],[0,2,4,5,6,7],376061952⟩
+
+theorem verified0031_0395 : state0031_0395.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0395 (by kernel_check_true)
+
+def state0031_0396 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,3),(1,0,2),(2,1,2)],[0,4,5,6,7],663232512⟩
+
+theorem verified0031_0396 : state0031_0396.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0396 (by kernel_check_true)
+
+def state0031_0397 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,3),(1,0,2)],[0,2,4,5,6,7],422879232⟩
+
+private def saved0031_0397 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0396 verified0031_0396 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0397 : state0031_0397.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0397 state0031_0397 (by kernel_check_true)
+
+def state0031_0398 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,3),(1,0,4)],[0,2,4,5,6,7],409018368⟩
+
+theorem verified0031_0398 : state0031_0398.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0398 (by kernel_check_true)
+
+def state0031_0399 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,3),(1,0,10)],[0,2,4,5,6,7],392804352⟩
+
+theorem verified0031_0399 : state0031_0399.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0399 (by kernel_check_true)
+
+def state0031_0400 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,3),(1,0,9)],[0,2,4,5,6,7],388780032⟩
+
+theorem verified0031_0400 : state0031_0400.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0400 (by kernel_check_true)
+
+def state0031_0401 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,3),(1,0,3)],[0,2,4,5,6,7],386654208⟩
+
+theorem verified0031_0401 : state0031_0401.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0401 (by kernel_check_true)
+
+def state0031_0402 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,3),(1,0,6)],[0,2,4,5,6,7],388165632⟩
+
+theorem verified0031_0402 : state0031_0402.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0402 (by kernel_check_true)
+
+def state0031_0403 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,3),(1,0,5)],[0,2,4,5,6,7],389210112⟩
+
+theorem verified0031_0403 : state0031_0403.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0403 (by kernel_check_true)
+
+def state0031_0404 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,3),(1,0,8)],[0,2,4,5,6,7],388595712⟩
+
+theorem verified0031_0404 : state0031_0404.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0404 (by kernel_check_true)
+
+def state0031_0405 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,3),(1,0,7)],[0,2,4,5,6,7],381124608⟩
+
+theorem verified0031_0405 : state0031_0405.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0405 (by kernel_check_true)
+
+def state0031_0406 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,4),(1,0,2),(2,1,2)],[0,4,5,6,7],663232512⟩
+
+theorem verified0031_0406 : state0031_0406.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0406 (by kernel_check_true)
+
+def state0031_0407 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,4),(1,0,2)],[0,2,4,5,6,7],422879232⟩
+
+private def saved0031_0407 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0406 verified0031_0406 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0407 : state0031_0407.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0407 state0031_0407 (by kernel_check_true)
+
+def state0031_0408 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,4),(1,0,10)],[0,2,4,5,6,7],392804352⟩
+
+theorem verified0031_0408 : state0031_0408.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0408 (by kernel_check_true)
+
+def state0031_0409 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,4),(1,0,3)],[0,2,4,5,6,7],409018368⟩
+
+theorem verified0031_0409 : state0031_0409.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0409 (by kernel_check_true)
+
+def state0031_0410 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,4),(1,0,9)],[0,2,4,5,6,7],388780032⟩
+
+theorem verified0031_0410 : state0031_0410.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0410 (by kernel_check_true)
+
+def state0031_0411 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,4),(1,0,4)],[0,2,4,5,6,7],386654208⟩
+
+theorem verified0031_0411 : state0031_0411.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0411 (by kernel_check_true)
+
+def state0031_0412 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,4),(1,0,5)],[0,2,4,5,6,7],388165632⟩
+
+theorem verified0031_0412 : state0031_0412.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0412 (by kernel_check_true)
+
+def state0031_0413 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,4),(1,0,6)],[0,2,4,5,6,7],389210112⟩
+
+theorem verified0031_0413 : state0031_0413.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0413 (by kernel_check_true)
+
+def state0031_0414 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,4),(1,0,8)],[0,2,4,5,6,7],388595712⟩
+
+theorem verified0031_0414 : state0031_0414.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0414 (by kernel_check_true)
+
+def state0031_0415 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,4),(1,0,7)],[0,2,4,5,6,7],381124608⟩
+
+theorem verified0031_0415 : state0031_0415.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0415 (by kernel_check_true)
+
+def state0031_0416 : PriceSearch.SearchPosition := ⟨5,11,[(3,0,10),(1,0,2),(2,1,2)],[0,4,5,6,7],650944512⟩
+
+theorem verified0031_0416 : state0031_0416.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0416 (by kernel_check_true)
+
+def state0031_0417 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,10),(1,0,2)],[0,2,4,5,6,7],412127232⟩
+
+private def saved0031_0417 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0416 verified0031_0416 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0417 : state0031_0417.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0417 state0031_0417 (by kernel_check_true)
+
+def state0031_0418 : PriceSearch.SearchPosition := ⟨6,12,[(3,0,10),(1,0,11)],[0,2,4,5,6,7],381868032⟩
+
+theorem verified0031_0418 : state0031_0418.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0418 (by kernel_check_true)
+
+def state0031_0419 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,10),(1,0,9)],[0,2,4,5,6,7],378058752⟩
+
+theorem verified0031_0419 : state0031_0419.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0419 (by kernel_check_true)
+
+def state0031_0420 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,10),(1,0,10)],[0,2,4,5,6,7],372559872⟩
+
+theorem verified0031_0420 : state0031_0420.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0420 (by kernel_check_true)
+
+def state0031_0421 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,10),(1,0,3)],[0,2,4,5,6,7],386783232⟩
+
+theorem verified0031_0421 : state0031_0421.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0421 (by kernel_check_true)
+
+def state0031_0422 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,10),(1,0,4)],[0,2,4,5,6,7],386783232⟩
+
+theorem verified0031_0422 : state0031_0422.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0422 (by kernel_check_true)
+
+def state0031_0423 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,10),(1,0,5)],[0,2,4,5,6,7],378365952⟩
+
+theorem verified0031_0423 : state0031_0423.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0423 (by kernel_check_true)
+
+def state0031_0424 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,10),(1,0,6)],[0,2,4,5,6,7],378365952⟩
+
+theorem verified0031_0424 : state0031_0424.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0424 (by kernel_check_true)
+
+def state0031_0425 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,10),(1,0,8)],[0,2,4,5,6,7],378488832⟩
+
+theorem verified0031_0425 : state0031_0425.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0425 (by kernel_check_true)
+
+def state0031_0426 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,10),(1,0,7)],[0,2,4,5,6,7],370532352⟩
+
+theorem verified0031_0426 : state0031_0426.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0426 (by kernel_check_true)
+
+def state0031_0427 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,5),(1,0,2),(5,0,4)],[0,2,4,6,7],625324032⟩
+
+theorem verified0031_0427 : state0031_0427.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0427 (by kernel_check_true)
+
+def state0031_0428 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,5),(1,0,2)],[0,2,4,5,6,7],410468352⟩
+
+private def saved0031_0428 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0427 verified0031_0427 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0428 : state0031_0428.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0428 state0031_0428 (by kernel_check_true)
+
+def state0031_0429 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,5),(1,0,10)],[0,2,4,5,6,7],379717632⟩
+
+theorem verified0031_0429 : state0031_0429.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0429 (by kernel_check_true)
+
+def state0031_0430 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,5),(1,0,9)],[0,2,4,5,6,7],376430592⟩
+
+theorem verified0031_0430 : state0031_0430.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0430 (by kernel_check_true)
+
+def state0031_0431 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,5),(1,0,3)],[0,2,4,5,6,7],384540672⟩
+
+theorem verified0031_0431 : state0031_0431.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0431 (by kernel_check_true)
+
+def state0031_0432 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,5),(1,0,4)],[0,2,4,5,6,7],383496192⟩
+
+theorem verified0031_0432 : state0031_0432.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0432 (by kernel_check_true)
+
+def state0031_0433 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,5),(1,0,5)],[0,2,4,5,6,7],366907392⟩
+
+theorem verified0031_0433 : state0031_0433.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0433 (by kernel_check_true)
+
+def state0031_0434 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,5),(1,0,8)],[0,2,4,5,6,7],375324672⟩
+
+theorem verified0031_0434 : state0031_0434.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0434 (by kernel_check_true)
+
+def state0031_0435 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,5),(1,0,6)],[0,2,4,5,6,7],376430592⟩
+
+theorem verified0031_0435 : state0031_0435.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0435 (by kernel_check_true)
+
+def state0031_0436 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,6),(1,0,2),(5,0,4)],[0,2,4,6,7],626614272⟩
+
+theorem verified0031_0436 : state0031_0436.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0436 (by kernel_check_true)
+
+def state0031_0437 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,6),(1,0,2)],[0,2,4,5,6,7],410468352⟩
+
+private def saved0031_0437 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0436 verified0031_0436 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0437 : state0031_0437.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0437 state0031_0437 (by kernel_check_true)
+
+def state0031_0438 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,6),(1,0,10)],[0,2,4,5,6,7],379717632⟩
+
+theorem verified0031_0438 : state0031_0438.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0438 (by kernel_check_true)
+
+def state0031_0439 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,6),(1,0,9)],[0,2,4,5,6,7],376430592⟩
+
+theorem verified0031_0439 : state0031_0439.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0439 (by kernel_check_true)
+
+def state0031_0440 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,6),(1,0,3)],[0,2,4,5,6,7],383496192⟩
+
+theorem verified0031_0440 : state0031_0440.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0440 (by kernel_check_true)
+
+def state0031_0441 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,6),(1,0,4)],[0,2,4,5,6,7],384540672⟩
+
+theorem verified0031_0441 : state0031_0441.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0441 (by kernel_check_true)
+
+def state0031_0442 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,6),(1,0,6)],[0,2,4,5,6,7],366907392⟩
+
+theorem verified0031_0442 : state0031_0442.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0442 (by kernel_check_true)
+
+def state0031_0443 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,6),(1,0,8)],[0,2,4,5,6,7],375324672⟩
+
+theorem verified0031_0443 : state0031_0443.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0443 (by kernel_check_true)
+
+def state0031_0444 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,6),(1,0,5)],[0,2,4,5,6,7],376430592⟩
+
+theorem verified0031_0444 : state0031_0444.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0444 (by kernel_check_true)
+
+def state0031_0445 : PriceSearch.SearchPosition := ⟨5,10,[(3,0,7),(1,0,2),(5,0,4)],[0,2,4,6,7],625324032⟩
+
+theorem verified0031_0445 : state0031_0445.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0445 (by kernel_check_true)
+
+def state0031_0446 : PriceSearch.SearchPosition := ⟨6,10,[(3,0,7),(1,0,2)],[0,2,4,5,6,7],407273472⟩
+
+private def saved0031_0446 : PriceSearch.Saved ledger0031 ranks0031 :=
+  PriceSearch.Saved.insert state0031_0445 verified0031_0445 (
+    PriceSearch.Saved.empty ledger0031 ranks0031)
+
+theorem verified0031_0446 : state0031_0446.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromSavedRack _ rack0031_ok saved0031_0446 state0031_0446 (by kernel_check_true)
+
+def state0031_0447 : PriceSearch.SearchPosition := ⟨6,11,[(3,0,7),(1,0,10)],[0,2,4,5,6,7],379502592⟩
+
+theorem verified0031_0447 : state0031_0447.Tested ledger0031 ranks0031 :=
+  PriceSearch.ProgramReplay.fromRack _ ledger0031 ranks0031 rack0031_ok state0031_0447 (by kernel_check_true)
+
+end Levine.BookPair.PriceChecks.Subtrees

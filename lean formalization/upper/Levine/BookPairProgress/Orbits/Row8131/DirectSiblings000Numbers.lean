@@ -1,0 +1,143 @@
+import Levine.BookPairClassNumbers.Part065
+import Levine.BookPairNumerals
+import Levine.BookPairPriceData.Part065
+import Levine.BookPairProgress.SiblingCandidates
+import Levine.BookPairSiblingKeyMachine
+import Levine.Quotient.CensusBoolean
+
+namespace Levine.BookPair.Verified.Orbit8131
+open PriceSearch
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+private def family0Prefix : List Projected.Edge := [(2,0,4)]
+private def family0Caps := book_nat% SiblingCandidates.propose 9 1 ClassNumbers.base8131 family0Prefix 2 9 1
+def family0 : Sibling.Group := ⟨family0Prefix,1,2,9,family0Caps⟩
+theorem family0Valid : family0.valid 9 1 ClassNumbers.base8131=true := by kernel_check_true
+def family0Shape0 : Sibling.KeyShape := ⟨[],[(2,0,4)],5251328,1⟩
+theorem family0Shape0Valid : family0Shape0.valid family0 9=true := by kernel_check_true
+def family0Shape0Rows : List Nat := [290052,290309,290823,291080,291337,291602,291859,292116,292373,292630,292887,293144,293401,293665,293923,294180,294437,294694,294951,295208,295465,295729,295986,296244,296501,296758,297015,297272,297529,297793,298050,298307,298565,298822,299079,299336,299593,299857,300114,300371,300628,300886,301143,301400,301657,301921,302178,302435,302692,302949,303207,303464,303721,303985,304242,304499,304756,305013,305270,305528,305785,306049,306306,306563,306820,307077,307334,307591,307849,308113,308370,308627,308884,309141,309398,309655,309912,310170]
+theorem family0Shape0Accepted : family0Shape0Rows.all (fun z=>family0Shape0.accept family0 PriceData.ledger8131 ((0+z/256)%PriceData.ledger8131.ticketCount) ((z/16)%16) (z%16))=true := by kernel_check_true
+private def family1Prefix : List Projected.Edge := [(2,0,2),(3,0,1),(4,0,4)]
+private def family1Caps := book_nat% SiblingCandidates.propose 9 1 ClassNumbers.base8131 family1Prefix 2 9 1
+def family1 : Sibling.Group := ⟨family1Prefix,1,2,9,family1Caps⟩
+theorem family1Valid : family1.valid 9 1 ClassNumbers.base8131=true := by kernel_check_true
+def family1Shape0 : Sibling.KeyShape := ⟨[],[(2,0,2),(3,0,1),(4,0,4)],26425865277696,1⟩
+theorem family1Shape0Valid : family1Shape0.valid family1 9=true := by kernel_check_true
+def family1Shape0Rows : List Nat := [8438273,8438530,8438787,8439044,8439301,8439558,8439815,8440072,8440329,8440609,8440867,8441124,8441381,8441638,8441895,8442152,8442409,8442673,8442930,8443188,8443445,8443702,8443959,8444216,8444473,8444737,8444994,8445251,8445509,8445766,8446023,8446280,8446537,8446801,8447058,8447315,8447572,8447830,8448087,8448344,8448601,8448865,8449122,8449379,8449636,8449893,8450151,8450408,8450665,8450929,8451186,8451443,8451700,8451957,8452214,8452472,8452729,8452993,8453250,8453507,8453764,8454021,8454278,8454535,8454793,8455057,8455314,8455571,8455828,8456085,8456342,8456599,8456856,8457114]
+theorem family1Shape0Accepted : family1Shape0Rows.all (fun z=>family1Shape0.accept family1 PriceData.ledger8131 ((0+z/256)%PriceData.ledger8131.ticketCount) ((z/16)%16) (z%16))=true := by kernel_check_true
+private def family2Prefix : List Projected.Edge := [(2,0,2),(3,0,3),(4,0,4),(5,0,2)]
+private def family2Caps := book_nat% SiblingCandidates.propose 9 1 ClassNumbers.base8131 family2Prefix 2 9 1
+def family2 : Sibling.Group := ⟨family2Prefix,1,2,9,family2Caps⟩
+theorem family2Valid : family2.valid 9 1 ClassNumbers.base8131=true := by kernel_check_true
+def family2Shape0 : Sibling.KeyShape := ⟨[],[(2,0,2),(3,0,3),(4,0,4),(5,0,2)],58590813215527168,1⟩
+theorem family2Shape0Valid : family2Shape0.valid family2 9=true := by kernel_check_true
+def family2Shape0Rows : List Nat := [14971905,14972162,14972419,14972676,14972933,14973190,14973447,14973704,14973961,14974241,14974499,14974756,14975013,14975270,14975527,14975784,14976041,14976305,14976562,14976820,14977077,14977334,14977591,14977848,14978105,14978369,14978626,14978883,14979141,14979398,14979655,14979912,14980169,14980433,14980690,14980947,14981204,14981462,14981719,14981976,14982233,14982497,14982754,14983011,14983268,14983525,14983783,14984040,14984297,14984561,14984818,14985075,14985332,14985589,14985846,14986104,14986361,14986625,14986882,14987139,14987396,14987653,14987910,14988167,14988425,14988689,14988946,14989203,14989460,14989717,14989974,14990231,14990488,14990746]
+theorem family2Shape0Accepted : family2Shape0Rows.all (fun z=>family2Shape0.accept family2 PriceData.ledger8131 ((0+z/256)%PriceData.ledger8131.ticketCount) ((z/16)%16) (z%16))=true := by kernel_check_true
+private def family3Prefix : List Projected.Edge := [(2,0,4),(3,0,1)]
+private def family3Caps := book_nat% SiblingCandidates.propose 9 1 ClassNumbers.base8131 family3Prefix 2 9 1
+def family3 : Sibling.Group := ⟨family3Prefix,1,2,9,family3Caps⟩
+theorem family3Valid : family3.valid 9 1 ClassNumbers.base8131=true := by kernel_check_true
+def family3Shape0 : Sibling.KeyShape := ⟨[],[(2,0,4),(3,0,1)],11816411392,1⟩
+theorem family3Shape0Valid : family3Shape0.valid family3 9=true := by kernel_check_true
+def family3Shape0Rows : List Nat := [1011969,1012483,1012997,1013254,1013511,1013768,1014025,1014305,1014563,1014820,1015077,1015334,1015591,1015848,1016105,1016369,1016626,1016884,1017141,1017398,1017655,1017912,1018169,1018433,1018690,1018947,1019205,1019462,1019719,1019976,1020233,1020497,1020754,1021011,1021268,1021526,1021783,1022040,1022297,1022561,1022818,1023075,1023332,1023589,1023847,1024104,1024361,1024625,1024882,1025139,1025396,1025653,1025910,1026168,1026425,1026689,1026946,1027203,1027460,1027717,1027974,1028231,1028489,1028753,1029010,1029267,1029524,1029781,1030038,1030295,1030552,1030810]
+theorem family3Shape0Accepted : family3Shape0Rows.all (fun z=>family3Shape0.accept family3 PriceData.ledger8131 ((0+z/256)%PriceData.ledger8131.ticketCount) ((z/16)%16) (z%16))=true := by kernel_check_true
+private def family4Prefix : List Projected.Edge := [(1,0,1),(3,0,3),(4,0,1)]
+private def family4Caps := book_nat% SiblingCandidates.propose 9 1 ClassNumbers.base8131 family4Prefix 2 9 2
+def family4 : Sibling.Group := ⟨family4Prefix,2,2,9,family4Caps⟩
+theorem family4Valid : family4.valid 9 1 ClassNumbers.base8131=true := by kernel_check_true
+def family4Shape0 : Sibling.KeyShape := ⟨[(1,0,1)],[(3,0,3),(4,0,1)],26400103858433,2048⟩
+theorem family4Shape0Valid : family4Shape0.valid family4 9=true := by kernel_check_true
+def family4Shape0Rows : List Nat := [7147010,7170308,7176453,7182598,7188743,7194888,7200521,7207954,7212051,7212308,7213333,7214358,7215383,7216408,7216665,7216945,7217202,7219764,7221557,7223350,7225143,7226936,7227449,7229249,7229506,7232067,7232325,7232582,7232839,7233096,7233353,7233617,7233874,7236435,7236692,7236950,7237207,7237464,7237721,7237985,7238242,7240803,7241060,7241317,7241575,7241832,7242089,7242353,7242610,7245171,7245428,7245685,7245942,7246200,7246457,7246721,7246978,7249283,7249540,7249797,7250054,7250311,7250569,7250833,7251090,7253651,7253908,7254165,7254422,7254679,7254936,7255194]
+theorem family4Shape0Accepted : family4Shape0Rows.all (fun z=>family4Shape0.accept family4 PriceData.ledger8131 ((0+z/256)%PriceData.ledger8131.ticketCount) ((z/16)%16) (z%16))=true := by kernel_check_true
+private def family5Prefix : List Projected.Edge := [(1,0,1),(3,0,3),(4,0,5)]
+private def family5Caps := book_nat% SiblingCandidates.propose 9 1 ClassNumbers.base8131 family5Prefix 2 9 2
+def family5 : Sibling.Group := ⟨family5Prefix,2,2,9,family5Caps⟩
+theorem family5Valid : family5.valid 9 1 ClassNumbers.base8131=true := by kernel_check_true
+def family5Shape0 : Sibling.KeyShape := ⟨[(1,0,1)],[(3,0,3),(4,0,5)],26434463596801,2048⟩
+theorem family5Shape0Valid : family5Shape0.valid family5 9=true := by kernel_check_true
+def family5Shape0Rows : List Nat := [10352130,10375428,10381573,10387718,10393863,10400008,10405641,10413074,10417171,10417428,10418453,10419478,10420503,10421528,10421785,10422065,10422322,10424884,10426677,10428470,10430263,10432056,10432569,10434369,10434626,10437187,10437445,10437702,10437959,10438216,10438473,10438737,10438994,10441555,10441812,10442070,10442327,10442584,10442841,10443105,10443362,10445923,10446180,10446437,10446695,10446952,10447209,10447473,10447730,10450291,10450548,10450805,10451062,10451320,10451577,10451841,10452098,10454403,10454660,10454917,10455174,10455431,10455689,10455953,10456210,10458771,10459028,10459285,10459542,10459799,10460056,10460314]
+theorem family5Shape0Accepted : family5Shape0Rows.all (fun z=>family5Shape0.accept family5 PriceData.ledger8131 ((0+z/256)%PriceData.ledger8131.ticketCount) ((z/16)%16) (z%16))=true := by kernel_check_true
+private def family6Prefix : List Projected.Edge := [(1,0,1),(3,0,3),(4,0,4),(5,0,1)]
+private def family6Caps := book_nat% SiblingCandidates.propose 9 1 ClassNumbers.base8131 family6Prefix 2 9 2
+def family6 : Sibling.Group := ⟨family6Prefix,2,2,9,family6Caps⟩
+theorem family6Valid : family6.valid 9 1 ClassNumbers.base8131=true := by kernel_check_true
+def family6Shape0 : Sibling.KeyShape := ⟨[(1,0,1)],[(3,0,3),(4,0,4),(5,0,1)],58573221029478657,2048⟩
+theorem family6Shape0Valid : family6Shape0.valid family6 9=true := by kernel_check_true
+def family6Shape0Rows : List Nat := [14242306,14265604,14269957,14274310,14278663,14283016,14287369,14292242,14295059,14295316,14295573,14295830,14296087,14296344,14296601,14296881,14297138,14299444,14299701,14299958,14300215,14300472,14300729,14300993,14301250,14303555,14303813,14304070,14304327,14304584,14304841,14305105,14305362,14307667,14307924,14308182,14308439,14308696,14308953,14309217,14309474,14312035,14312292,14312549,14312807,14313064,14313321,14313585,14313842,14316147,14316404,14316661,14316918,14317176,14317433,14317697,14317954,14320259,14320516,14320773,14321030,14321287,14321545,14321809,14322066,14324627,14324884,14325141,14325398,14325655,14325912,14326170]
+theorem family6Shape0Accepted : family6Shape0Rows.all (fun z=>family6Shape0.accept family6 PriceData.ledger8131 ((0+z/256)%PriceData.ledger8131.ticketCount) ((z/16)%16) (z%16))=true := by kernel_check_true
+private def family7Prefix : List Projected.Edge := [(1,0,1),(3,0,3),(4,0,4),(5,0,2)]
+private def family7Caps := book_nat% SiblingCandidates.propose 9 1 ClassNumbers.base8131 family7Prefix 2 9 2
+def family7 : Sibling.Group := ⟨family7Prefix,2,2,9,family7Caps⟩
+theorem family7Valid : family7.valid 9 1 ClassNumbers.base8131=true := by kernel_check_true
+def family7Shape0 : Sibling.KeyShape := ⟨[(1,0,1)],[(3,0,3),(4,0,4),(5,0,2)],58590813215523073,2048⟩
+theorem family7Shape0Valid : family7Shape0.valid family7 9=true := by kernel_check_true
+def family7Shape0Rows : List Nat := [14990851,14995204,14999557,15003910,15008263,15012616,15016969,15021842,15024659,15024916,15025173,15025430,15025687,15025944,15026201,15026481,15026738,15029044,15029301,15029558,15029815,15030072,15030329,15030593,15030850,15033155,15033413,15033670,15033927,15034184,15034441,15034705,15034962,15037267,15037524,15037782,15038039,15038296,15038553,15038817,15039074,15041635,15041892,15042149,15042407,15042664,15042921,15043185,15043442,15045747,15046004,15046261,15046518,15046776,15047033,15047297,15047554,15049859,15050116,15050373,15050630,15050887,15051145,15051409,15051666,15054227,15054484,15054741,15054998,15055255,15055512,15055770]
+theorem family7Shape0Accepted : family7Shape0Rows.all (fun z=>family7Shape0.accept family7 PriceData.ledger8131 ((0+z/256)%PriceData.ledger8131.ticketCount) ((z/16)%16) (z%16))=true := by kernel_check_true
+private def family8Prefix : List Projected.Edge := [(2,0,4),(3,0,3),(4,0,4)]
+private def family8Caps := book_nat% SiblingCandidates.propose 9 1 ClassNumbers.base8131 family8Prefix 2 9 1
+def family8 : Sibling.Group := ⟨family8Prefix,1,2,9,family8Caps⟩
+theorem family8Valid : family8.valid 9 1 ClassNumbers.base8131=true := by kernel_check_true
+def family8Shape0 : Sibling.KeyShape := ⟨[],[(2,0,4),(3,0,3),(4,0,4)],26425873670400,1⟩
+theorem family8Shape0Valid : family8Shape0.valid family8 9=true := by kernel_check_true
+def family8Shape0Rows : List Nat := [8666372,8666629,8666886,8667143,8667400,8667657,8667937,8668195,8668452,8668709,8668966,8669223,8669480,8669737,8670001,8670258,8670516,8670773,8671030,8671287,8671544,8671801,8672065,8672322,8672579,8672837,8673094,8673351,8673608,8673865,8674129,8674386,8674643,8674900,8675158,8675415,8675672,8675929,8676193,8676450,8676707,8676964,8677221,8677479,8677736,8677993,8678257,8678514,8678771,8679028,8679285,8679542,8679800,8680057,8680321,8680578,8680835,8681092,8681349,8681606,8681863,8682121,8682385,8682642,8682899,8683156,8683413,8683670,8683927,8684184,8684442]
+theorem family8Shape0Accepted : family8Shape0Rows.all (fun z=>family8Shape0.accept family8 PriceData.ledger8131 ((0+z/256)%PriceData.ledger8131.ticketCount) ((z/16)%16) (z%16))=true := by kernel_check_true
+private def family9Prefix : List Projected.Edge := [(1,0,1),(2,0,2),(4,0,4),(5,0,2)]
+private def family9Caps := book_nat% SiblingCandidates.propose 9 1 ClassNumbers.base8131 family9Prefix 2 9 3
+def family9 : Sibling.Group := ⟨family9Prefix,3,2,9,family9Caps⟩
+theorem family9Valid : family9.valid 9 1 ClassNumbers.base8131=true := by kernel_check_true
+def family9Shape0 : Sibling.KeyShape := ⟨[(1,0,1),(2,0,2)],[(4,0,4),(5,0,2)],58590813202944257,4194304⟩
+theorem family9Shape0Valid : family9Shape0.valid family9 9=true := by kernel_check_true
+def family9Shape0Rows : List Nat := [14953986,15057156,15099398,15120903,15139336,15160073,15186450,15186963,15191572,15191829,15192086,15192343,15192600,15192857,15193121,15193635,15198244,15198501,15198758,15199015,15199272,15199529,15199809,15200066,15200579,15204677,15204934,15205191,15205448,15205705,15205969,15206226,15206739,15210836,15211094,15211351,15211608,15211865,15212129,15212386,15212899,15216996,15217253,15217511,15217768,15218025,15218289,15218546,15219059,15223668,15223925,15224182,15224440,15224697,15224961,15225218,15225731,15229828,15230085,15230342,15230599,15230857,15231121,15231378,15231891,15236500,15236757,15237014,15237271,15237528,15237786]
+theorem family9Shape0Accepted : family9Shape0Rows.all (fun z=>family9Shape0.accept family9 PriceData.ledger8131 ((0+z/256)%PriceData.ledger8131.ticketCount) ((z/16)%16) (z%16))=true := by kernel_check_true
+private def family10Prefix : List Projected.Edge := [(2,0,4),(3,0,3)]
+private def family10Caps := book_nat% SiblingCandidates.propose 9 1 ClassNumbers.base8131 family10Prefix 2 9 1
+def family10 : Sibling.Group := ⟨family10Prefix,1,2,9,family10Caps⟩
+theorem family10Valid : family10.valid 9 1 ClassNumbers.base8131=true := by kernel_check_true
+def family10Shape0 : Sibling.KeyShape := ⟨[],[(2,0,4),(3,0,3)],11824800000,1⟩
+theorem family10Shape0Valid : family10Shape0.valid family10 9=true := by kernel_check_true
+def family10Shape0Rows : List Nat := [1764868,1765125,1765639,1765896,1766153,1766433,1766691,1766948,1767205,1767462,1767719,1767976,1768233,1768497,1768754,1769012,1769269,1769526,1769783,1770040,1770297,1770561,1770818,1771075,1771333,1771590,1771847,1772104,1772361,1772625,1772882,1773139,1773396,1773654,1773911,1774168,1774425,1774689,1774946,1775203,1775460,1775717,1775975,1776232,1776489,1776753,1777010,1777267,1777524,1777781,1778038,1778296,1778553,1778817,1779074,1779331,1779588,1779845,1780102,1780359,1780617,1780881,1781138,1781395,1781652,1781909,1782166,1782423,1782680,1782938]
+theorem family10Shape0Accepted : family10Shape0Rows.all (fun z=>family10Shape0.accept family10 PriceData.ledger8131 ((0+z/256)%PriceData.ledger8131.ticketCount) ((z/16)%16) (z%16))=true := by kernel_check_true
+private def family11Prefix : List Projected.Edge := [(2,0,5),(3,0,3),(4,0,4)]
+private def family11Caps := book_nat% SiblingCandidates.propose 9 1 ClassNumbers.base8131 family11Prefix 2 9 1
+def family11 : Sibling.Group := ⟨family11Prefix,1,2,9,family11Caps⟩
+theorem family11Valid : family11.valid 9 1 ClassNumbers.base8131=true := by kernel_check_true
+def family11Shape0 : Sibling.KeyShape := ⟨[],[(2,0,5),(3,0,3),(4,0,4)],26425873672448,1⟩
+theorem family11Shape0Valid : family11Shape0.valid family11 9=true := by kernel_check_true
+def family11Shape0Rows : List Nat := [8685573,8685830,8686087,8686344,8686601,8686881,8687139,8687396,8687653,8687910,8688167,8688424,8688681,8688945,8689202,8689460,8689717,8689974,8690231,8690488,8690745,8691009,8691266,8691523,8691781,8692038,8692295,8692552,8692809,8693073,8693330,8693587,8693844,8694102,8694359,8694616,8694873,8695137,8695394,8695651,8695908,8696165,8696423,8696680,8696937,8697201,8697458,8697715,8697972,8698229,8698486,8698744,8699001,8699265,8699522,8699779,8700036,8700293,8700550,8700807,8701065,8701329,8701586,8701843,8702100,8702357,8702614,8702871,8703128,8703386]
+theorem family11Shape0Accepted : family11Shape0Rows.all (fun z=>family11Shape0.accept family11 PriceData.ledger8131 ((0+z/256)%PriceData.ledger8131.ticketCount) ((z/16)%16) (z%16))=true := by kernel_check_true
+private def family12Prefix : List Projected.Edge := [(1,0,1),(3,0,3),(4,0,4),(5,0,4)]
+private def family12Caps := book_nat% SiblingCandidates.propose 9 1 ClassNumbers.base8131 family12Prefix 2 9 2
+def family12 : Sibling.Group := ⟨family12Prefix,2,2,9,family12Caps⟩
+theorem family12Valid : family12.valid 9 1 ClassNumbers.base8131=true := by kernel_check_true
+def family12Shape0 : Sibling.KeyShape := ⟨[(1,0,1)],[(3,0,3),(4,0,4),(5,0,4)],58625997587611905,2048⟩
+theorem family12Shape0Valid : family12Shape0.valid family12 9=true := by kernel_check_true
+def family12Shape0Rows : List Nat := [16431106,16463110,16467463,16471816,16476169,16481042,16483859,16484116,16484373,16484630,16484887,16485144,16485401,16485681,16485938,16488244,16488501,16488758,16489015,16489272,16489529,16489793,16490050,16492355,16492613,16492870,16493127,16493384,16493641,16493905,16494162,16496467,16496724,16496982,16497239,16497496,16497753,16498017,16498274,16500835,16501092,16501349,16501607,16501864,16502121,16502385,16502642,16504947,16505204,16505461,16505718,16505976,16506233,16506497,16506754,16509059,16509316,16509573,16509830,16510087,16510345,16510609,16510866,16513427,16513684,16513941,16514198,16514455,16514712,16514970]
+theorem family12Shape0Accepted : family12Shape0Rows.all (fun z=>family12Shape0.accept family12 PriceData.ledger8131 ((0+z/256)%PriceData.ledger8131.ticketCount) ((z/16)%16) (z%16))=true := by kernel_check_true
+private def family13Prefix : List Projected.Edge := [(2,0,6),(3,0,3),(4,0,4)]
+private def family13Caps := book_nat% SiblingCandidates.propose 9 1 ClassNumbers.base8131 family13Prefix 2 9 1
+def family13 : Sibling.Group := ⟨family13Prefix,1,2,9,family13Caps⟩
+theorem family13Valid : family13.valid 9 1 ClassNumbers.base8131=true := by kernel_check_true
+def family13Shape0 : Sibling.KeyShape := ⟨[],[(2,0,6),(3,0,3),(4,0,4)],26425873674496,1⟩
+theorem family13Shape0Valid : family13Shape0.valid family13 9=true := by kernel_check_true
+def family13Shape0Rows : List Nat := [8704517,8705031,8705288,8705545,8705825,8706083,8706340,8706597,8706854,8707111,8707368,8707625,8707889,8708146,8708404,8708661,8708918,8709175,8709432,8709689,8709953,8710210,8710467,8710725,8710982,8711239,8711496,8711753,8712017,8712274,8712531,8712788,8713046,8713303,8713560,8713817,8714081,8714338,8714595,8714852,8715109,8715367,8715624,8715881,8716145,8716402,8716659,8716916,8717173,8717430,8717688,8717945,8718209,8718466,8718723,8718980,8719237,8719494,8719751,8720009,8720273,8720530,8720787,8721044,8721301,8721558,8721815,8722072,8722330]
+theorem family13Shape0Accepted : family13Shape0Rows.all (fun z=>family13Shape0.accept family13 PriceData.ledger8131 ((0+z/256)%PriceData.ledger8131.ticketCount) ((z/16)%16) (z%16))=true := by kernel_check_true
+private def family14Prefix : List Projected.Edge := [(1,0,1),(2,0,2),(3,0,3),(5,0,2)]
+private def family14Caps := book_nat% SiblingCandidates.propose 9 1 ClassNumbers.base8131 family14Prefix 2 9 4
+def family14 : Sibling.Group := ⟨family14Prefix,4,2,9,family14Caps⟩
+theorem family14Valid : family14.valid 9 1 ClassNumbers.base8131=true := by kernel_check_true
+def family14Shape0 : Sibling.KeyShape := ⟨[(1,0,1),(2,0,2),(3,0,3)],[(5,0,2)],58590778855788801,8589934592⟩
+theorem family14Shape0Valid : family14Shape0.valid family14 9=true := by kernel_check_true
+def family14Shape0Rows : List Nat := [14840322,14893571,15240453,15273734,15307015,15342088,15386889,15449362,15449619,15449876,15454741,15454998,15455255,15455512,15455769,15456033,15456291,15456548,15461413,15461670,15461927,15462184,15462441,15462705,15462962,15463220,15468085,15468342,15468599,15468856,15469113,15469393,15469650,15469907,15470676,15477078,15477335,15477592,15477849,15478113,15478370,15478627,15479396,15485797,15486055,15486312,15486569,15486833,15487090,15487347,15488116,15494517,15494774,15495032,15495289,15495553,15495810,15496067,15496324,15501193,15501457,15501714,15501971,15502996,15510165,15510422,15510679,15510936,15511194]
+theorem family14Shape0Accepted : family14Shape0Rows.all (fun z=>family14Shape0.accept family14 PriceData.ledger8131 ((0+z/256)%PriceData.ledger8131.ticketCount) ((z/16)%16) (z%16))=true := by kernel_check_true
+private def family15Prefix : List Projected.Edge := [(2,0,7),(3,0,3),(4,0,4)]
+private def family15Caps := book_nat% SiblingCandidates.propose 9 1 ClassNumbers.base8131 family15Prefix 2 9 1
+def family15 : Sibling.Group := ⟨family15Prefix,1,2,9,family15Caps⟩
+theorem family15Valid : family15.valid 9 1 ClassNumbers.base8131=true := by kernel_check_true
+def family15Shape0 : Sibling.KeyShape := ⟨[],[(2,0,7),(3,0,3),(4,0,4)],26425873676544,1⟩
+theorem family15Shape0Valid : family15Shape0.valid family15 9=true := by kernel_check_true
+def family15Shape0Rows : List Nat := [8723975,8724232,8724489,8724769,8725027,8725284,8725541,8725798,8726055,8726312,8726569,8726833,8727090,8727348,8727605,8727862,8728119,8728376,8728633,8728897,8729154,8729411,8729669,8729926,8730183,8730440,8730697,8730961,8731218,8731475,8731732,8731990,8732247,8732504,8732761,8733025,8733282,8733539,8733796,8734053,8734311,8734568,8734825,8735089,8735346,8735603,8735860,8736117,8736374,8736632,8736889,8737153,8737410,8737667,8737924,8738181,8738438,8738695,8738953,8739217,8739474,8739731,8739988,8740245,8740502,8740759,8741016,8741274]
+theorem family15Shape0Accepted : family15Shape0Rows.all (fun z=>family15Shape0.accept family15 PriceData.ledger8131 ((0+z/256)%PriceData.ledger8131.ticketCount) ((z/16)%16) (z%16))=true := by kernel_check_true
+
+end Levine.BookPair.Verified.Orbit8131
