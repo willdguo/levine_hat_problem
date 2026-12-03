@@ -19,6 +19,6 @@ theorem remaining_implies_afterReceipts {r k : ℕ} (h : remaining r k=true) : a
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in
 theorem counts_after_receipts : [3,4,5,6,7].map (fun r => ((List.range (Archive.count r)).filter (afterReceipts r)).length)
-    = [1331,5644,2523,508,13] := by decide +kernel
+    = [1331,5480,2523,315,12] := by decide +kernel
 
 end Levine.CertifiedCensus

@@ -25,7 +25,7 @@ The upper-bound development has its own pinned Lean 4.24.0 and mathlib project. 
 | Lower bound for the real supremum | The finite witnesses approach `7/20`; the bridge from these counts to the probability model remains open. |
 | Transfer from finite upper bounds to measurable strategies | Proved for all almost-everywhere measurable selectors. [Game.lean](upper/Levine/Game.lean) |
 | Proof of completeness for the rank and physical-chart search | Verified in part. The exhaustive pruning to the 477 records remains open in Lean. |
-| Fixed-anchor reductions, family inequalities and certificate checks | Lean completes the physical graph classification in ranks one, two and eight, excludes 24 of the 37 rank-seven rows and 1,808 rank-five rows, and settles 7,952 of the 8,371 regular book diagrams. The unrestricted upper bound still requires the surviving graph cases, 29 book seatings and 419 diagram prices. [Theorem](upper/Levine/UpperBookRemainder.lean) · [Detailed proof status](upper/README.md) |
+| Fixed-anchor reductions, family inequalities and certificate checks | Lean completes the physical graph classification in ranks one, two and eight, excludes 25 of the 37 rank-seven rows and 1,808 rank-five rows, and settles 8,259 of the 8,371 regular book diagrams. The unrestricted upper bound still requires the surviving graph cases, 26 book seatings and 112 diagram prices. [Theorem](upper/Levine/UpperBookRemainder.lean) · [Detailed proof status](upper/README.md) |
 | End-to-end theorem (upper and lower bounds) | Open |
 
 ## Simplifications before formalization

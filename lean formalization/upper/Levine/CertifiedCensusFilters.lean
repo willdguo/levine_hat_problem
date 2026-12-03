@@ -14,7 +14,7 @@ def beforeIncidence (r k : ℕ) := r != 2 && PhysicalCuts.remaining r k && (r !=
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in
 theorem counts_before_incidence : [3,4,5,6,7].map (fun r => ((List.range (Archive.count r)).filter (beforeIncidence r)).length)
-    = [1480,5906,2523,508,13] := by decide +kernel
+    = [1480,5906,2523,508,12] := by decide +kernel
 
 def remaining (r k : ℕ) := r != 2 && IncidenceCensus.remaining r k && (r != 7 || !seven k)
 

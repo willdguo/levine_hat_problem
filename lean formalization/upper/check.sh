@@ -28,6 +28,9 @@ for file in Levine/TriangleBalance/*.lean Levine/Terminal/Group*.lean \
   Levine/LowSignedSheets/Part*.lean Levine/LowStarRows/Chart*.lean \
   Levine/LowUnsignedBudgetChecks/Part*.lean Levine/LowSignedRows/Part*.lean \
   Levine/RankFiveMass.lean Levine/SmallCutWeightTable.lean \
+  Levine/MarkedCutChecks/Range*.lean Levine/SingleCutMatrix4.lean \
+  Levine/RankThreeSingleMatrix.lean Levine/RankThreeSingleChecks/Range*.lean \
+  Levine/RankFourMarkedData/All.lean \
   Levine/RankSevenData/*.lean Levine/SmallCutData/*.lean Levine/WeightedStarData/*.lean
 do
   [ -f "$file" ] || continue
