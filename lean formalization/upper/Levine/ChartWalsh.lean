@@ -24,7 +24,7 @@ def minimum : (d : ℕ) → Table d → ℤ
   | 0, t => t
   | d+1, t => min (minimum d t.1) (minimum d t.2)
 
-private theorem minimum_le (d : ℕ) (t : Table d) (w : ℕ) :
+theorem minimum_le (d : ℕ) (t : Table d) (w : ℕ) :
     minimum d t ≤ entry d t w := by
   induction d generalizing w with
   | zero => exact le_rfl
