@@ -1,6 +1,6 @@
 import Levine.FullCutMass
 import Levine.RankFiveMass
-import Levine.PhysicalChartRanks
+import Levine.PhysicalChartPredicate
 
 /-! For rank five and quotient mass at least 110, the star bound rules
 out physical ranks five through eight. At rank nine, every shortest

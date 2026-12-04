@@ -7,11 +7,6 @@ namespace Levine.WeightedStarData
 open WeightedStarBudget
 set_option maxRecDepth 65536
 
-def ticket (w : ℕ) : Certificate where
-  scale := w%64
-  threshold := (w >>> 6)%64
-  edges := fun v => (w >>> (12+6*v.val))%64
-
 private def win3_0 (k : ℕ) : ℕ :=
   (if k.testBit 6 then (if k.testBit 5 then (if k.testBit 4 then (if k.testBit 3 then (if k.testBit 2 then (if k.testBit 1 then (if k.testBit 0 then 0x400410010410810410010040030c30810841041041440c1402 else 0) else 0) else 0) else 0) else (if k.testBit 3 then (if k.testBit 2 then 0 else (if k.testBit 1 then (if k.testBit 0 then 0 else 0x10410400410400410010440000840c30830420820400c4302) else 0)) else 0)) else (if k.testBit 4 then (if k.testBit 3 then (if k.testBit 2 then 0 else (if k.testBit 1 then (if k.testBit 0 then 0x410410410410800800000040030c30c30c30c2002000100302 else 0) else 0)) else (if k.testBit 2 then 0 else (if k.testBit 1 then (if k.testBit 0 then 0 else 0x400410010410400410010440050031011031040440c40c4402) else 0))) else (if k.testBit 3 then 0 else (if k.testBit 2 then (if k.testBit 1 then (if k.testBit 0 then 0 else 0x400410020400800810010440030031030c10c30c30420c4382) else 0) else 0)))) else 0)
 

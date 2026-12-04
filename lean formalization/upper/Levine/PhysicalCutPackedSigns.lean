@@ -1,4 +1,4 @@
-import Levine.SevenProductColumns
+import Levine.SevenProductPackedSupport
 
 /-! One guard bit records the sign of each signed 32-bit coefficient.
 Adding half the radix to every coefficient puts its sign in the high

@@ -1,0 +1,52 @@
+import Levine.GraphSpanKernelRoots
+import Levine.Quotient.CensusBoolean
+import Levine.RankThreeLowCharts.Data51
+import Levine.RankThreeLowData
+
+namespace Levine.RankThreeLowCharts
+open GraphCutSpan.Kernel
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+def terminal1281 (_ : Nat) (s : List Nat) := index1281.hits (RankThreeLowData.stars 1281) s
+
+theorem tags1281 : row1281.agrees = true := by kernel_check_true
+
+private theorem part1281_0 : Segment (row1281.slot terminal1281) 0 4 :=
+  @segment _ 0 4 (by kernel_check_true)
+private theorem part1281_4 : Segment (row1281.slot terminal1281) 4 8 :=
+  @segment _ 4 4 (by kernel_check_true)
+private theorem part1281_8 : Segment (row1281.slot terminal1281) 8 12 :=
+  @segment _ 8 4 (by kernel_check_true)
+private theorem part1281_12 : Segment (row1281.slot terminal1281) 12 16 :=
+  @segment _ 12 4 (by kernel_check_true)
+private theorem part1281_16 : Segment (row1281.slot terminal1281) 16 20 :=
+  @segment _ 16 4 (by kernel_check_true)
+private theorem part1281_20 : Segment (row1281.slot terminal1281) 20 24 :=
+  @segment _ 20 4 (by kernel_check_true)
+private theorem part1281_24 : Segment (row1281.slot terminal1281) 24 28 :=
+  @segment _ 24 4 (by kernel_check_true)
+private theorem part1281_28 : Segment (row1281.slot terminal1281) 28 32 :=
+  @segment _ 28 4 (by kernel_check_true)
+private theorem part1281_32 : Segment (row1281.slot terminal1281) 32 36 :=
+  @segment _ 32 4 (by kernel_check_true)
+private theorem part1281_36 : Segment (row1281.slot terminal1281) 36 40 :=
+  @segment _ 36 4 (by kernel_check_true)
+private theorem part1281_40 : Segment (row1281.slot terminal1281) 40 44 :=
+  @segment _ 40 4 (by kernel_check_true)
+private theorem part1281_44 : Segment (row1281.slot terminal1281) 44 48 :=
+  @segment _ 44 4 (by kernel_check_true)
+private theorem part1281_48 : Segment (row1281.slot terminal1281) 48 52 :=
+  @segment _ 48 4 (by kernel_check_true)
+private theorem part1281_52 : Segment (row1281.slot terminal1281) 52 56 :=
+  @segment _ 52 4 (by kernel_check_true)
+private theorem part1281_56 : Segment (row1281.slot terminal1281) 56 60 :=
+  @segment _ 56 4 (by kernel_check_true)
+private theorem part1281_60 : Segment (row1281.slot terminal1281) 60 64 :=
+  @segment _ 60 4 (by kernel_check_true)
+
+theorem replay1281 : row1281.run terminal1281 = true :=
+  row1281.run_of_segment terminal1281 (n:=64) (by decide) (combine (combine (combine (combine part1281_0 part1281_4) (combine part1281_8 part1281_12)) (combine (combine part1281_16 part1281_20) (combine part1281_24 part1281_28))) (combine (combine (combine part1281_32 part1281_36) (combine part1281_40 part1281_44)) (combine (combine part1281_48 part1281_52) (combine part1281_56 part1281_60))))
+
+end Levine.RankThreeLowCharts

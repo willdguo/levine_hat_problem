@@ -1,3 +1,4 @@
+import Levine.ShortCutNumerics
 import Levine.CutHyperplane
 import Levine.LowStarChart
 import Levine.RankSevenBitScores
@@ -14,12 +15,6 @@ open private coordinates_lift from Levine.LowStarChart
 open private encode_lt from Levine.Quotient.RankOne
 open scoped BigOperators Classical
 
-def rows (b : Basis) (j : Fin 11) : ℕ :=
-  if h : j.val < 4 then CensusStars.liftMask 0 ⟨2^j.val, by
-    have : ∀ t : Fin 4, 2^t.val < 16 := by decide
-    exact this ⟨j.val,h⟩⟩
-  else CensusStars.liftMask (if hj : j.val-4 < b.length then b[j.val-4] else 0) 0
-
 private theorem basis_mem (b : Basis) {q : Code} (h : q ∈ b) : vector q ∈ decode b := by
   rw [Ambient.decode_span]
   exact Submodule.subset_span ⟨q,h,rfl⟩
@@ -34,8 +29,6 @@ private theorem row_mem (b : Basis) (j : Fin 11) : coordinates (signBits (rows b
     split
     · exact basis_mem b (List.getElem_mem _)
     · rw [vector_zero]; exact Submodule.zero_mem _
-
-def word (b : Basis) (x : Code) : ℕ := GradientCutIndex.rowMask (rows b) x
 
 theorem expand (b : Basis) (x : Code) :
     signBits (word b x) = ∑ j : Fin 11, (vector x j) • signBits (rows b j) := by

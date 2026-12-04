@@ -1,0 +1,65 @@
+import Levine.RankThreeLowMoveChecks.From000000
+import Levine.RankThreeLowMoveChecks.From002048
+import Levine.RankThreeLowMoveChecks.From004096
+import Levine.RankThreeLowMoveChecks.From006144
+import Levine.RankThreeLowMoveChecks.From008192
+import Levine.RankThreeLowMoveChecks.From010240
+import Levine.RankThreeLowMoveChecks.From012288
+import Levine.RankThreeLowMoveChecks.From014336
+import Levine.RankThreeLowMoveChecks.From016384
+import Levine.RankThreeLowMoveChecks.From018432
+import Levine.RankThreeLowMoveChecks.From020480
+import Levine.RankThreeLowMoveChecks.From022528
+import Levine.RankThreeLowMoveChecks.From024576
+import Levine.RankThreeLowMoveChecks.From026624
+import Levine.RankThreeLowMoveChecks.From028672
+import Levine.RankThreeLowMoveChecks.From030720
+import Levine.RankThreeLowMoveChecks.From032768
+import Levine.RankThreeLowMoveChecks.From034816
+import Levine.RankThreeLowMoveChecks.From036864
+import Levine.RankThreeLowMoveChecks.From038912
+import Levine.RankThreeLowMoveChecks.From040960
+import Levine.RankThreeLowMoveChecks.From043008
+import Levine.RankThreeLowMoveChecks.From045056
+import Levine.RankThreeLowMoveChecks.From047104
+import Levine.RankThreeLowMoveChecks.From049152
+import Levine.RankThreeLowMoveChecks.From051200
+import Levine.RankThreeLowMoveChecks.From053248
+import Levine.RankThreeLowMoveChecks.From055296
+import Levine.RankThreeLowMoveChecks.From057344
+import Levine.RankThreeLowMoveChecks.From059392
+import Levine.RankThreeLowMoveChecks.From061440
+import Levine.RankThreeLowMoveChecks.From063488
+import Levine.RankThreeLowMoveChecks.From065536
+import Levine.RankThreeLowMoveChecks.From067584
+import Levine.RankThreeLowMoveChecks.From069632
+import Levine.RankThreeLowMoveChecks.From071680
+import Levine.RankThreeLowMoveChecks.From073728
+import Levine.RankThreeLowMoveChecks.From075776
+import Levine.RankThreeLowMoveChecks.From077824
+import Levine.RankThreeLowMoveChecks.From079872
+import Levine.RankThreeLowMoveChecks.From081920
+import Levine.RankThreeLowMoveChecks.From083968
+import Levine.RankThreeLowMoveChecks.From086016
+import Levine.RankThreeLowMoveChecks.From088064
+import Levine.RankThreeLowMoveChecks.From090112
+import Levine.RankThreeLowMoveChecks.From092160
+import Levine.RankThreeLowMoveChecks.From094208
+import Levine.RankThreeLowMoveChecks.From096256
+import Levine.RankThreeLowMoveChecks.From098304
+import Levine.RankThreeLowMoveChecks.From100352
+import Levine.RankThreeLowMoveChecks.From102400
+import Levine.RankThreeLowMoveChecks.From104448
+import Levine.RankThreeLowMoveChecks.From106496
+import Levine.RankThreeLowMoveChecks.From108544
+import Levine.RankThreeLowMoveChecks.From110592
+import Levine.RankThreeLowMoveChecks.From112640
+import Levine.RankThreeLowMoveChecks.From114688
+
+namespace Levine.RankThreeLowData
+open SpaceCensus.CensusTable
+
+theorem allRows : Holds moveTest 0 116067 :=
+  (join (join (join (join (join rows0 (join rows2048 rows4096)) (join (join rows6144 rows8192) (join rows10240 rows12288))) (join (join rows14336 (join rows16384 rows18432)) (join (join rows20480 rows22528) (join rows24576 rows26624)))) (join (join (join rows28672 (join rows30720 rows32768)) (join (join rows34816 rows36864) (join rows38912 rows40960))) (join (join rows43008 (join rows45056 rows47104)) (join (join rows49152 rows51200) (join rows53248 rows55296))))) (join (join (join (join rows57344 (join rows59392 rows61440)) (join (join rows63488 rows65536) (join rows67584 rows69632))) (join (join rows71680 (join rows73728 rows75776)) (join (join rows77824 rows79872) (join rows81920 rows83968)))) (join (join (join rows86016 (join rows88064 rows90112)) (join (join rows92160 rows94208) (join rows96256 rows98304))) (join (join (join rows100352 rows102400) (join rows104448 rows106496)) (join (join rows108544 rows110592) (join rows112640 rows114688))))))
+
+end Levine.RankThreeLowData

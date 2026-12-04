@@ -65,12 +65,12 @@ theorem deficit_bound {n : ℕ} (i j : Point → Fin n) (b : Basis)
   rw [eq,Nat.cast_sum]
   exact first.trans (second.trans last)
 
-theorem bound {n : ℕ} (i j : Point → Fin n) (distinct : ∀ v, i v ≠ j v)
-    (odd : ¬ ∃ s : Fin n → Bool, ∀ v, s (i v) ≠ s (j v)) (b : Basis)
-    (im : LinearMap.range (projected i j) = decode b) (a : Certificate) :
+theorem bound_with_loss {n : ℕ} (i j : Point → Fin n) (distinct : ∀ v, i v ≠ j v)
+    (odd : ¬ ∃ s : Fin n → Bool, ∀ v, s (i v) ≠ s (j v))
+    (a : Certificate) (L : ℤ) (lossBound : ∑ c∈stars i j, shortfall a c ≤ L) :
     let S := LinearMap.range (cutMap i j)
     (a.threshold:ℤ)*((Module.finrank Bit S:ℤ)+1) ≤
-      2*(∑ v, (a.edges v:ℤ)) + (a.scale:ℤ)*((∑ c:S,penalty (bits c.val))-8) + totalLoss a b := by
+      2*(∑ v, (a.edges v:ℤ)) + (a.scale:ℤ)*((∑ c:S,penalty (bits c.val))-8) + L := by
   classical
   let T := stars i j
   have per (c : Point → Bit) (hc : c∈T) :
@@ -84,15 +84,21 @@ theorem bound {n : ℕ} (i j : Point → Fin n) (distinct : ∀ v, i v ≠ j v)
     exact_mod_cast stars_card i j distinct odd
   have rankBound := mul_le_mul_of_nonneg_left card (Nat.cast_nonneg a.threshold)
   have deg := handshake i j distinct a.edges
-  have lossBound := deficit_bound i j b im a
   have sub := stars_cost i j
   dsimp only at sub ⊢
   have penalty : (∑ c∈T, RankSeven.penalty (bits c)) ≤
       (∑ c:LinearMap.range (cutMap i j), RankSeven.penalty (bits c.val))-8 := by linarith only [sub]
   have pen := mul_le_mul_of_nonneg_left penalty (Nat.cast_nonneg a.scale)
   change _ ≤ 2*_ at deg
-  change _ ≤ (totalLoss a b : ℤ) at lossBound
   dsimp only [T] at total rankBound pen
   linarith only [total,rankBound,deg,lossBound,pen]
+
+theorem bound {n : ℕ} (i j : Point → Fin n) (distinct : ∀ v, i v ≠ j v)
+    (odd : ¬ ∃ s : Fin n → Bool, ∀ v, s (i v) ≠ s (j v)) (b : Basis)
+    (im : LinearMap.range (projected i j) = decode b) (a : Certificate) :
+    let S := LinearMap.range (cutMap i j)
+    (a.threshold:ℤ)*((Module.finrank Bit S:ℤ)+1) ≤
+      2*(∑ v, (a.edges v:ℤ)) + (a.scale:ℤ)*((∑ c:S,penalty (bits c.val))-8) + totalLoss a b :=
+  bound_with_loss i j distinct odd a _ (deficit_bound i j b im a)
 
 end Levine.WeightedStarBudget

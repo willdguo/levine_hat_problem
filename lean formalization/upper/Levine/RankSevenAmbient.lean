@@ -1,5 +1,5 @@
 import Levine.FourCutLifts
-import Levine.RankEightFourier
+import Levine.CubeFourier
 import Levine.Quotient.Archive.Dims7
 
 /-! The packed cube has four simplex coordinates followed by the

@@ -1,0 +1,22 @@
+import Levine.BookPairCatalogue
+import Levine.BookPairClassModels.Part2
+import Levine.BookPairProgress.ResidualArithmetic0219
+import Levine.BookPairProjectedSound
+
+namespace Levine.BookPair.PriceArithmetic
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+set_option Elab.async false
+
+open PriceSearch
+
+theorem numeric0219 (i : Fin PriceData.ledger0219.ticketCount) :
+    Supported (catalogue 219) (PriceData.ledger0219.ticket i).terms
+      (PriceData.ledger0219.ticket i).price (PriceData.ledger0219.ticket i).ceiling := by
+  apply Arithmetic.supports_of_paid _ _ 96 198 (by decide) (by decide +kernel) _ i
+  intro k
+  simpa only [Nat.zero_add] using Projected.paidWindow_of_batch (catalogue 219) (PriceData.ledger0219) 9 0 ClassNumbers.base0219 ClassNumbers.cap0219
+    ClassModels.verified0219.1 ClassModels.verified0219.2.1 ClassModels.verified0219.2.2.1 ClassModels.verified0219.2.2.2 96 0 198 IntegerChecks.residualBatch0219 k
+
+end Levine.BookPair.PriceArithmetic

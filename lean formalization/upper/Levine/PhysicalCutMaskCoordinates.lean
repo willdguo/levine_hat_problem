@@ -1,5 +1,7 @@
+import Levine.CutChartWords
 import Levine.PhysicalCutMaskPrice
 import Levine.CensusStars
+import Levine.GradientMask
 
 /-! A cut in a quotient chart is specified by four character bits and
 one bit for each archive basis vector. Taking the XOR of the selected
@@ -7,19 +9,13 @@ basis words recovers its fifteen physical edge bits. -/
 namespace Levine.PhysicalCutMasks
 open Anchor CutSpace QuotientBridge SpaceCensus RankSeven.Ambient
 open scoped BigOperators
-
-private def combine : List SpaceCensus.Code → SpaceCensus.Code
-  | [] => 0
-  | v::vs => wordXor v (combine vs)
+open private combine from Levine.CutChartWords
 
 private theorem combine_eq (vs : List SpaceCensus.Code) :
     SpaceCensus.vector (combine vs)=(vs.map SpaceCensus.vector).sum := by
   induction vs with
   | nil => simpa [combine] using SpaceCensus.vector_zero
   | cons v vs ih => simp [combine,SpaceCensus.vector_xor,ih]
-
-def quotientWord {r : ℕ} (k : ℕ) (x : GraphicMinor.Codes.Code (r+4)) : SpaceCensus.Code :=
-  combine (List.ofFn fun j : Fin r => if x.val.testBit (4+j.val) then RankSeven.Ambient.column r k j else 0)
 
 private theorem quotient_read {r : ℕ} (k : ℕ) (x : GraphicMinor.Codes.Code (r+4)) :
     SpaceCensus.vector (quotientWord k x)=quotientMap r k (tail (GraphicMinor.Codes.vector x)) := by
@@ -31,8 +27,6 @@ private theorem quotient_read {r : ℕ} (k : ℕ) (x : GraphicMinor.Codes.Code (
     (if x.val.testBit (4+j.val) then (1:Bit) else 0) • _
   cases eq : x.val.testBit (4+j.val) <;> simp [eq,SpaceCensus.vector_zero]
 
-def axes {r : ℕ} (x : GraphicMinor.Codes.Code (r+4)) : Fin 16 := ⟨x.val%16,Nat.mod_lt _ (by decide)⟩
-
 private theorem axes_read {r : ℕ} (x : GraphicMinor.Codes.Code (r+4)) :
     pointOfNat (axes x).val=low (GraphicMinor.Codes.vector x) := by
   apply Prod.ext
@@ -43,8 +37,6 @@ private theorem axes_read {r : ℕ} (x : GraphicMinor.Codes.Code (r+4)) :
   · change (if (x.val%2^4).testBit 3 then (1:Bit) else 0)=_
     rw [Nat.testBit_mod_two_pow,decide_eq_true (by decide : 3<4),Bool.true_and]
     rfl
-
-def field {r : ℕ} (k : ℕ) (x : GraphicMinor.Codes.Code (r+4)) := CensusStars.liftMask (quotientWord k x) (axes x)
 
 private theorem lift_bits (q : SpaceCensus.Code) (a : Fin 16) :
     GradientMask.signBits (CensusStars.liftMask q a) =

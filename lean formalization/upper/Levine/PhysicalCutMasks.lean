@@ -1,5 +1,5 @@
 import Levine.RankSevenPacked
-import Levine.LowSigned
+import Levine.LowSignedBits
 
 /-! An entire physical cut space above a quotient chart can be stored as
 one membership mask. The possible masks are the same for every chart of a

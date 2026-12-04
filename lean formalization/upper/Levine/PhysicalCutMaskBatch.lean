@@ -1,5 +1,6 @@
 import Levine.PhysicalCutMaskPrice
 import Levine.PhysicalCutPackedSigns
+import Levine.SevenProductColumns
 
 /-! All membership masks in a batch use the same 128 cut costs in
 rank three. Pack the incidence of each cut across the batch in one
