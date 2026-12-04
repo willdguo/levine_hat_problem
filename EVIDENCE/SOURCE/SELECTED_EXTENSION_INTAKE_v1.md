@@ -1,7 +1,0 @@
-# Selected-extension source intake v1
-
-Root read the admitted P-SELECTED-ONE-001 CANDIDATE_PROOF_v2.md and listed its sealed EVIDENCE_ARCHIVE_v2.tar. Root then read exactly the archive members EVIDENCE/R-WALSH-MAX/wave19_uniform_edge_cover_v2.cpp, wave19_uniform_edge_cover_v3_filter.pl, and wave19_uniform_edge_cover_v3.run.log. This is source intake only: no mathematical executable, compiler, filter or replay was run. Historical source/audit/route names in the archive listing were not read as mathematical contents.
-
-The two text sources are copied byte-for-byte to this directory with SELECTED_ prefixes for a later explicitly allowlisted matured PREFIX_EXTENSION worker. They are design evidence for the admitted sharp-seed extension algorithm, not a proof of any nonsharp extension claim. The C++ source includes other archive sources and is not a standalone executable. No assumptions about its fixed array sizes may be transferred to a seven-class seed; original limits were six local and twenty-two global classes. A new implementation must establish its own domain/overflow/coverage and exact run certificate.
-
-Archive read/copy operations are bounded administrative intake, expected below one second, and do not evaluate a mathematical enumeration. No source replay or new mathematical run is authorized. The current nonsharp catalogue is self-audited and requires its own cadence before final use.

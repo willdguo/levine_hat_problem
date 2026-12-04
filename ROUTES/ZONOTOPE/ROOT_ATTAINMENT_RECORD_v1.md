@@ -1,7 +1,0 @@
-# Root attainment discovery and analytic candidate — v1
-
-Status: candidate. Source family ZONOTOPE, root contribution, zero independent-wave credit. Pre-registered source/runner/plan under EVIDENCE/ZONOTOPE/attainment_search_*_v1 ran successfully, reporting503482 exact score evaluations and0.0931216s. Both C5 and C6 best witnesses have exact sampled-script score171/16 and twelve numerically sharp restrictions; these are discovery results only, not target refutations or universal verification.
-
-The C6 witness decomposes into two independent three-class groups in its explicit labelled formula. Root renamed its classes and derived the complete paper proof frozen at CANDIDATES/ATTAINMENT_v1/CANDIDATE_PROOF_v1.md, with exact contract and pre-audit brief. The proof uses no numerical output as a mathematical premise. This new candidate would remove the missing unrestricted lower-bound witness needed by the eventual equality assembly, but is not yet verifier-backed or promoted and does not prove the remaining upper bound.
-
-Exact search output EVIDENCE/ZONOTOPE/attainment_search_v1.output.txt; compile/run logs with corresponding prefixes. No source or output was edited after execution. All verification must bind the renamed explicit partition in the contract, not assume that a reported score is a proof. FIRST_LEVEL is not authorized this result; other routes may receive only status-labelled material after their maturity gates and explicit allowlist amendments.

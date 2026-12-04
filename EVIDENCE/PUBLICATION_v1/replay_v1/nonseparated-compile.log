@@ -1,7 +1,0 @@
-/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/PUBLICATION_v1/replay_v1/nonseparated/source/universal_checker_v6.cpp:45:13: warning: variable 'mask' set but not used [-Wunused-but-set-variable]
-   45 |         int mask = 0;
-      |             ^
-/Users/williamguo/Documents/codex/Levine Hat Problem/EVIDENCE/PUBLICATION_v1/replay_v1/nonseparated/source/universal_checker_v6.cpp:46:13: warning: variable 'neg_idx' set but not used [-Wunused-but-set-variable]
-   46 |         int neg_idx = 0, mul = 1;
-      |             ^
-2 warnings generated.

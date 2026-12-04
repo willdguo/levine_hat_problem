@@ -1,7 +1,0 @@
-# FIRST_LEVEL independent W1 synthesis — v1
-
-Status: root synthesis, not mathematical promotion. SEARCH_DELIVERABLE_W1_v1.md is substantive, with exact seven-input manifest excluding other live families. It proves a four-cell inequality and complete two-class projection tests, and gives an explicit admissible obstruction to the proposed unshifted total-variation relaxation (relaxed43/4 versus physical81/8). Award ONE independent-wave credit. Family remains unmatured; its first-level upper bound is unresolved. No closed route or verifier-backed obstruction is asserted.
-
-The precise relaxation failure is loss of prescribed output masses. Separate scalar first-level feasibility does not include the specified means. The proved affine contractions and four-cell constraints exclude the displayed array, giving a materially distinct remaining assignment for a fresh second independent wave. Do not share any other live family's results or the root's later attainment construction with this route. The next test must find an effective quantified bound or a new exact feasible obstruction, not merely note that affine contractions are necessary.
-
-Baseline remains route-filtered AC-0001/F-0001/P-0001, with same-route W1 material allowed in W2. A fresh context and distinct brief are required for the second credit. Root records method failure of the unshifted relaxation but keeps the broader family active for its remaining independent assignment.

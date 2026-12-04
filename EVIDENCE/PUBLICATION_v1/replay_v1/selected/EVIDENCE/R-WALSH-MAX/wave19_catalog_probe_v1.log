@@ -1,9 +1,0 @@
-source=wave19_catalog_probe_v3.cpp
-status=complete
-internal_timeout_seconds=300
-outer_timeout_seconds=330
-closed_stdin=1
-declared_memory_bound_bytes=1073741824
-file_size_limit_bytes=16777216
-arithmetic=exact_integer
-sampling=none

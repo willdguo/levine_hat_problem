@@ -1,7 +1,0 @@
-# Interpolating native dual certificates
-
-This is an optional discovery experiment for harder score thresholds. A convex combination of admissible nonnegative inequality multipliers and signed equality multipliers remains admissible before rounding. The checkpoint's continuous upper-price function on the mixture is convex and piecewise affine: it is a sum of positive residuals plus a maximum over kernel groups and exterior high counts. Precompute the native matrix products once per donor, evaluate a supporting affine piece at a mixture, and minimize the current lower envelope approximation by a small epigraph LP. Each proposed certificate is rounded to the archived multiplier units and priced again by the unchanged exact native verifier. An inconclusive numerical search has no mathematical significance.
-
-If there are \(b\) donors, \(g\) groups and \(w\) local columns, evaluating one separating affine piece takes \(O(bgw)\) operations after the initial matrix products. The epigraph LP has \(b+1\) variables. This avoids rerunning the full primal LP at every mixture. The exact price after rounding is the acceptance criterion.
-
-At the representative pinned box identified in blend_test.json, five archived donor candidates reduced the exactly verified score upper from 0.6284199199746894 to 0.6284085859794288 under the 0.6284 premise. This reduces the dual residual but does not close this box on its own. The matched-row search closed the same box with a new certificate and can use mixtures as starting prices.

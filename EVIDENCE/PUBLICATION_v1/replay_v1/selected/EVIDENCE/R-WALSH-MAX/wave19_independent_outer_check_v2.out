@@ -1,8 +1,0 @@
-R-WALSH wave 19 independent selected-one outer check v1
-GL42=20160 fixed_normal_stabilizer=1344 local_catalog=3920 orbit_sizes=112,448,672,1344,1344
-skeletons=5 block_hist=4:2,5:2,6:1 selected_loss_hist=3:2,6:2,12:1
-proper_counts_recurrence_and_chromatic_inclusion_exclusion_match=1
-decisive_nodes=781019068 decisive_safe_nodes=767919851 unsafe_terminals=0
-ternary_words=14348907 row_checks=229582512 rho_sum=29852188 pair_sum=59704376 pair_max=11
-orientation_cases=4 dormant_cases=253 threshold_boundary_cases=506
-result=INDEPENDENT_SELECTED_ONE_RECONCILED

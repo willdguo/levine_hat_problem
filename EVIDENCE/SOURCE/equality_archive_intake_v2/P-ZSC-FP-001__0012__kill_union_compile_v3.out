@@ -1,4 +1,0 @@
-/Users/williamguo/Documents/codex/2026-08-21/EVIDENCE/R-ZEROSHARP-COMP/kill_union_census_v3.cpp:770:13: warning: unused function 'uint128_string' [-Wunused-function]
-  770 | std::string uint128_string(u128 value) {
-      |             ^~~~~~~~~~~~~~
-1 warning generated.

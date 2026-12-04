@@ -1,7 +1,0 @@
-# Dyadic multiplier precision for a near miss
-
-At \([8550,8600]/10000\), \(p\in[39/64,79/128]\), the preliminary full LP at the new premise had floating objective \(0.62812385597\), but the subsequent exact \(2^{-22}\)-multiplier pricing gave an upper strictly above \(201/320\). A numerical optimum below the target is insufficient.
-
-The inequality proved by the archived verifier permits arbitrary nonnegative rational inequality multipliers and arbitrary rational multipliers on equalities; the published dyadic denominator is solely the choice of integer encoding. Taking denominator \(Q=2^b\) in place of \(2^{22}\) changes the common exact residual scale from \(2^{25+22}\) to \(2^{25+b}\). The matrices, integer coefficients, caps and signs are identical. All units are changed coherently by passing the same denominator through the archived residual checker. An existing certificate whose integer multipliers are multiplied by \(2^{b-22}\) has exactly its original upper. Any newly discovered higher-precision certificate must be independently re-priced and must preserve the denominator in its receipt. No third-target receipt with a higher denominator is implicitly admissible in a \(2^{22}\) verifier.
-
-The independent helper \(\mathtt{rational\_prices.py}\) uses the archived exact code and restores the standard scale before running another case. The unmodified \(2^{22}\) mathematical system remains the production base unless the extra precision is explicitly enabled for a separately recorded witness.

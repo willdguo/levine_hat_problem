@@ -1,3 +1,0 @@
-command=perl EVIDENCE/R-WALSH-MAX/wave19_hash_inventory_v3.pl
-stdout_bytes=0
-success_record=EVIDENCE/R-WALSH-MAX/wave19_hash_inventory_v3.log

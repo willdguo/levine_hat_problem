@@ -1,5 +1,0 @@
-{"degree": [1, 1, 1, 1, 1, 2, 3, 4], "multiplicities": [1, 1, 1, 1, 1, 1, 1], "normals": [3, 5, 10, 12], "classes": ["361/112"]}
-{"degree": [1, 1, 1, 1, 1, 2, 3, 4], "multiplicities": [1, 1, 1, 1, 1, 2], "normals": [4, 11, 13], "classes": ["361/112"]}
-{"degree": [1, 1, 1, 1, 1, 2, 7], "multiplicities": [1, 1, 1, 1, 1, 2], "normals": [2], "classes": ["361/112"]}
-{"degree": [2, 2, 2, 4, 4], "multiplicities": [1, 1, 1, 1, 1, 1, 1], "normals": [1, 7, 8, 9, 14, 15], "classes": ["361/112", "727/224"]}
-{"degree": [2, 4, 4, 4], "multiplicities": [1, 1, 1, 2, 2], "normals": [6], "classes": ["361/112"]}

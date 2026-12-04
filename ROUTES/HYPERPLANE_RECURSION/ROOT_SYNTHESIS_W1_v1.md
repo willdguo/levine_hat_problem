@@ -1,5 +1,0 @@
-# HYPERPLANE_RECURSION W1 synthesis
-
-Root read the complete SEARCH_DELIVERABLE_W1_v1.md after its fresh isolated assignment with the exact original baseline and own kill only. It gives a substantive new complete sharing classification, sharp two-peak increment4, explicit valid all-nonsharp three-class counterexample to both fixed-split caps, direct fifteen-plane scores, exact full-score residual and same-pair special-case bound. All are self-audited only. This earns ONE independent-wave credit; kill remains zero. No live sibling content was shared.
-
-The full increment-cap mechanism fails, but the two-peak coupled full-score residual remains viable: A4=19/2+E Z/4, needing EZ<=19/4 for three/four endpoint patterns with arbitrary H sharing. This is only a special-family residual, not global completion. Before maturity the family is paused for this method failure and assigned a distinct fresh W2 targeting coefficient-conditioned range control; it is not blocked on one agent's result. Other unrestricted coset patterns remain outside this scope. The explicit cap counterexample is not a target counterexample.

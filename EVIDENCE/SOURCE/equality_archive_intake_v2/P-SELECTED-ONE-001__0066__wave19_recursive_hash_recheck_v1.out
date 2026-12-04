@@ -1,8 +1,0 @@
-wave=19
-source=EVIDENCE/R-WALSH-MAX/wave18_recursive_hash_check_v1.out
-expected_records=28568
-verified_records=28568
-duplicate_records=0
-digest_mismatches=0
-path_policy_violations=0
-result=VERIFIED

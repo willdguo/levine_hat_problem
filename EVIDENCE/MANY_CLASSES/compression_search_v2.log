@@ -1,9 +1,0 @@
-Named runner: run_compression_search_v2.py
-source SHA-256: 0a122e158bd1fc6b0940b423baaf4ea727d9defd6808f0e0f311c007164ad9ea
-runner SHA-256: 799b13713c669dd520bf0e825c213c2d960a5a689aa218e8029f8e60e7273d7a
-plan SHA-256: 7956e3e0514d3465aca46791453edf280f15cddf6b52b010d1412c4d42c8b667
-Compile timeout: 60 s; executable timeout: 180 s; internal discovery limit: 120 s.
-Derived exact checks passed: pi10, all 37 merges, pi11, 30 local restrictions.
-Completed discovery. Strict-loss witness: no; evaluated 4865 candidates in 0.188187 seconds.
-Runner completed successfully.
-Final status: completed; elapsed 1.575 s.

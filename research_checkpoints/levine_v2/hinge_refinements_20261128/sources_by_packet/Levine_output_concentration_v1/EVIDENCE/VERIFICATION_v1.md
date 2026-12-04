@@ -1,5 +1,0 @@
-# OUTPUT_CONCENTRATION v1 verification record
-
-**Review status — self-audited.** The producing team checked both cross terms when just one player restarts, absolute convergence of the trace on the countable output sets, the choice of distinct truncation lengths for the two players, and the conditional averaging on monochromatic heads. An empty retained set is allowed. The finite calculation uses Python standard-library rational arithmetic. It verifies both Taylor lower bounds, the strict slack in the adaptive cutoff, and the conversion from correlation to winning probability. [Exact calculation](../experiments/verify.py) · [Recorded replay](replay.log)
-
-The unrestricted hinge theorem and existence of an optimal pair enter as explicit premises from the earlier, self-audited Walsh packet. Independent review and promotion remain pending. [Dependency](https://github.com/willdguo/levine_hat_problem/tree/84cabd3ec86627f2874312dc6acb2e36d94af71b/research_checkpoints/levine_v2/walsh_hinge_20261128)

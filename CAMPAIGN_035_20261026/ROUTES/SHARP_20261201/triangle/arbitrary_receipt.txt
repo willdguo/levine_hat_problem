@@ -1,8 +1,0 @@
-88574 4075283 45882 90 3702 66 0 total 4213597
-aaabaacbcdcb 12 408/1024
-aababaccccbd 12 408/1024
-aabbaacdcdcb 12 408/1024
-aabcaabcbdbc 12 408/1024
-aabcaadcdbdc 6 200/512
-aabcaadcdedc 6 408/1024
-aabcbadcddbc 6 408/1024

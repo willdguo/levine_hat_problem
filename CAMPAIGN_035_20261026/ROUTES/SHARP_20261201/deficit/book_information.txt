@@ -1,1 +1,0 @@
-{'averaged_loss_rates': {0: '29/128', 1: '29/128', 2: '7/64', 3: '0', 4: '0'}, 'cut': '16/5', 'actual_budget': '51/640', 'information_per_step': '361/358400', 'max_steps': 2084, 'max_labels': 8336}

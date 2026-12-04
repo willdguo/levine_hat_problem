@@ -1,2 +1,0 @@
-operation=source text intake; timeout_seconds=45; max_member_bytes=2000000; max_total_text_bytes=10000000
-status=complete; files_and_members=187; total_text_bytes=1529482; keyword_matches=624; runtime_seconds=0.113324

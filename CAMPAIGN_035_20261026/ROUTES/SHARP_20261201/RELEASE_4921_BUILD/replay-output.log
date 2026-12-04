@@ -1,6 +1,0 @@
-Verified two native transcripts, all prices and all triangle structures
-Cycle tie rule (2, 4) at most 77861/195072
-Cycle tie rule (4, 4) at most 77221/195072
-Regenerating release_4921_standard.jsonl
-Regenerating release_4921_overlaps.jsonl
-Full replay passed. Probability upper 17113/48768 gap 221/243840

@@ -1,9 +1,0 @@
-# Root motivation for CUT_FOURIER — candidate v1
-
-Status: candidate, zero independent credit. NOT an input to the isolated kill checker or later unmatured independent agents. Root has seen matured LOCAL_STRUCTURE and ZONOTOPE work; those routes passed their mutual sharing gate before this combination. This file records the root's actual broader mathematical context rather than hiding it in conversation.
-
-Proposed direction: for a crossing-frequency subset D, the selected score range is at most M(D)=max_(z!=0)|D intersect {a:a dot z=1}|. This follows by taking the absolute count of changing affine endpoints between rows differing by z. For a class graph, uniform independent vertex bits give uniform D on the binary cut space, with component-root choices forming the kernel. Therefore A4<=15/2+(1/2)E_cut M(D). Fourier expansion on the full fifteen-coordinate subset cube would express this mean as the sum of Walsh coefficients of M indexed by the graph cycle space.
-
-No full-dimensional coefficient table or resulting universal inequality has been computed or proved here. For forest graphs the cycle space is trivial, suggesting a first exact coefficient test. For small cycle rank, a complete coefficient bound might cover an entire high-class-count family. The low-class/high-cycle case may still make the orientation-free envelope too large; the fresh kill checker must test that rather than assume success. This differs from the blocked state-dependent circuit-packing route, though both involve binary graphical spaces.
-
-A proposed exact transform has domain2^15=32768 and an O(15*2^15) Walsh transform after evaluating fifteen affine-half intersections per subset. It would be a bounded discovery/certificate computation, not universal proof by sampled sizes. No source is written or run by this motivation; any actual computation needs a separately registered plan/source/log/timeout and proof of how its complete certificate applies.

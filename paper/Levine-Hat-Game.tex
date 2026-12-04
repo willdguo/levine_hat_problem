@@ -1,0 +1,1976 @@
+% Build with: latexmk -pdf Levine-Hat-Game.tex
+% Place certificates.zip beside this file. It is also attached to the manuscript PDF.
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,tabularx,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{embedfile,needspace,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!35!black,citecolor=blue!35!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={The value of Levine's two-player hat problem},
+ pdfauthor={William Guo, Jonathan Pei, Vincent Zhang},
+ pdfsubject={Exact value for two independent infinite stacks of fair hats},
+ pdfkeywords={hat guessing games, extremal combinatorics, computer-assisted proof},
+ bookmarksnumbered=true}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\range}{\operatorname{range}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{The value of Levine's two-player hat problem}
+\author{William Guo\thanks{\href{mailto:willguo6@seas.upenn.edu}{\texttt{willguo6@seas.upenn.edu}}}
+ \and Jonathan Pei\thanks{\href{mailto:jonpei@sas.upenn.edu}{\texttt{jonpei@sas.upenn.edu}}}
+ \and Vincent Zhang\thanks{\href{mailto:vsyzhang@seas.upenn.edu}{\texttt{vsyzhang@seas.upenn.edu}}}}
+\date{University of Pennsylvania}
+\begin{document}
+\embedfile[filespec=certificates.zip,ucfilespec=certificates.zip,
+ mimetype=application/zip,afrelationship=Supplement,
+ desc={Exact certificates and offline verification programs}]{certificates.zip}
+\maketitle
+\begin{abstract}
+Two players each see the other player's infinite stack of independent fair
+black and white hats. Each chooses a position on their own stack.
+We prove that the maximum probability of choosing two white hats is
+\(7/20\), as conjectured by Buhler et al. The lower bound comes from
+a recursive strategy on triples. For the upper bound, we express the
+optimal response to one player's rule as a mean half-range and compare eight
+translates of an output sign vector. An exact finite classification
+restricts the configurations that can exceed the desired mean. Three
+families obey the bound by averaging over sign changes or products.
+In the remaining family, agreement among signs reduces any excess to at
+most one quarter of the excess for the unrestricted game. Taking the
+supremum proves the upper bound for arbitrary measurable strategies.
+\end{abstract}
+
+\section{The game and the value}\label{sec:game}
+
+Alice and Bob each wear a stack of hats indexed by the positive integers.
+The colours on the two stacks are independent fair signs, with \(+1\) denoting
+white. Each player sees the entirety of the other stack, then names the position
+of a hat on their own stack. They win if both named hats are white.
+
+Write \(X=(X_i)_{i\ge1}\) for Alice's stack and \(Y=(Y_j)_{j\ge1}\) for Bob's.
+A strategy is a pair of measurable maps \(f,g:\{\pm1\}^{\mathbb N}\to\mathbb N\),
+with the product \(\sigma\)-algebra on the domain. The selected signs are
+\(X_{f(Y)}\) and \(Y_{g(X)}\). Let \(V_2\) be the supremum of the win
+probability over all such strategies.
+
+\begin{theorem}\label{thm:hat-value}
+The value of Levine's two-player hat game is \(V_2=7/20\).
+The supremum is attained.
+\end{theorem}
+
+A recursive strategy on triples attains \(7/20\). Buhler et al.\ credit
+its independent discovery to Carter, Reyes, Rosenberg and Tiefenbruck and
+to Kariv and Yeroshkin. Buhler et al.\ proved the upper bound \(81/224\) and
+conjectured that the strategy was optimal
+\cite[Theorem~2, Conjecture~2 and Sect.~3]{buhler}. Heilman and Tamuz
+studied the game through the first Fourier coefficients of its selection rules
+\cite{heilman}. Bouquet et al.\ gave a five-hat construction attaining
+the same probability \cite{bouquet}. In his August 2 manuscript, Jonathan Pei
+used the rank-four affine matrix to improve the upper bound from
+\(81/224\) to \(809/2240\) \cite{pei}. Our contribution is the matching
+upper bound. It is computer-assisted. The finite inequalities and the
+programs that check them accompany the manuscript. The Lean formalization
+is in progress.
+
+\subsection{Signed payoff and an attaining strategy}
+
+Each selected sign has mean zero because the index depends only on the
+other stack. Expanding the product of the two white-hat indicators gives
+\begin{equation}\label{eq:signed-payoff}
+ W(f,g)=\E[X_{f(Y)}Y_{g(X)}],\qquad
+ U=\sup_{f,g}W(f,g),\qquad V_2=\frac{1+U}{4}.
+\end{equation}
+Conditioning on any shared or private random bits independent of the stacks
+gives a mixture of deterministic strategies. The same upper bound will
+therefore hold for randomized play.
+
+Partition each stack into consecutive triples. Bob scans Alice's stack
+until he sees a mixed triple. Within that triple he names the unique
+position \(a\) with \(X_a=+1\) and \(X_{a+1}=-1\), using indices modulo
+three. Alice uses the reverse cyclic order on Bob's stack, so she looks
+for \(Y_a=+1\) and \(Y_{a-1}=-1\). Each names the corresponding
+position in their own stack. The probability of skipping the first
+\(k\) triples is \(4^{-k}\). Naming position one if the scan never
+terminates makes each rule a total measurable map.
+
+For the first triple, write \(D_a=\{X_a=+1,\ X_{a+1}=-1\}\). These
+three disjoint events, each of probability \(1/4\), exhaust the mixed
+inputs. For a fixed triple \(y\) and a position \(i\),
+\[
+ \sum_a \E[X_i\ind_{D_a}]y_a=\frac{y_i-y_{i-1}}4.
+\]
+Indeed the two quarters fixing \(X_i\) contribute with opposite signs and
+the third leaves it fair. If \(y\) is mixed, Alice's choice makes this
+score \(1/2\). The two-mixed contribution to \(W\) is thus \(3/8\).
+If exactly one first triple is monochromatic, the player who skips it
+chooses a position in a later triple. The common sign of the
+monochromatic triple is fair and independent of the two tails and of
+the opposite first triple. Its product with the selected tail sign has
+mean zero. If both first triples are monochromatic, the players restart
+with independent fresh stacks. Their correlation \(u\) consequently
+satisfies \(u=3/8+u/16\), giving \(u=2/5\) and \(V_2\ge7/20\).
+
+\subsection{One selector suffices}
+
+Hold Bob's selector \(g\) fixed. Alice's conditional payoff at position
+\(i\), its half-range, and the mean half-range are respectively
+\[
+ s_i(y)=\E_X[X_i y_{g(X)}],\qquad
+ R_g(y)=\tfrac12\bigl(\sup_i s_i(y)-\inf_i s_i(y)\bigr),\qquad
+ w=\E_Y R_g(Y).
+\]
+Each score is measurable. For any \(\delta>0\), choosing the first index
+with score greater than \(\sup_i s_i(y)-\delta\) gives a measurable
+response. Since \(s_i(-y)=-s_i(y)\), the mean supremum equals the
+negative mean infimum. It follows that \(\sup_f W(f,g)=w\), so
+\(U=\sup_g w\). Also \(0\le R_g\le1/2\), since for distinct indices
+\(i,k\) one has \(|s_i-s_k|\le\E|X_i-X_k|=1\).
+
+\begin{lemma}\label{lem:finite}
+The supremum defining \(U\) can be taken over selectors \(g\) with finite
+output range that depend on finitely many input coordinates.
+\end{lemma}
+\begin{proof}
+Fix \(\varepsilon>0\). Redirecting outputs above a sufficiently large
+index to index one changes the selector on a set of probability less
+than \(\varepsilon/2\). Approximate the finitely many resulting label
+events in measure by cylinder sets with total error less than
+\(\varepsilon/2\). Such approximations exist because the class of
+events approximable in measure by the finite-coordinate algebra is
+closed under complements and finite unions, and under countable unions
+by approximation with increasing finite unions. On overlaps use the
+first available label, and use label one where none is available.
+Outside the union of the approximation errors all labels agree.
+The resulting rule \(g'\) depends on finitely many coordinates and
+\(\Prob(g'\ne g)<\varepsilon\). Thus
+\(\lvert s_i^{g'}(y)-s_i^g(y)\rvert\le 2\varepsilon\) uniformly in \(i,y\).
+The same bound holds for the half-range and its mean. Let
+\(\varepsilon\downarrow0\).
+\end{proof}
+
+\subsection{Seven fixed pairs of hats}
+
+Fix such a finite rule. The signs on its \(n\) possible output labels form
+the group \(\Gamma=\{\pm1\}^n\) under componentwise multiplication.
+The next construction compares eight translates of a single output word.
+Its purpose is to give those eight tests enough common structure for a
+finite classification while preserving their mean.
+
+Among all homomorphisms \(T:\F^3\to\Gamma\), choose one maximizing
+\[
+ I=\sum_{0\ne u\in\F^3}R_g(Tu).
+\]
+We call this map an \emph{anchor}. For each of its seven nonzero positions,
+fix an ordered pair of input hats attaining the largest and smallest
+scores, in that order. Extrema exist because every input coordinate
+outside the finite support of \(g\) has score zero. At a tie of all scores
+take two distinct unused coordinates. These seven pairs are fixed before
+any further choices.
+
+For an output word \(y\), let \(S_y(u,b)=(Tu)y^b\) on \(\F^4=\F^3\times\F\).
+Write \(w_v=R_g(S_yv)\). At each of the eight new positions take an ordered
+pair attaining the half-range, as above. The fifteen pairs, indexed by the
+nonzero four-bit vectors, form a \emph{chart}. Its vertices are actual input
+hats and its directed edges may repeat. For \(v\ne0\), write
+\(A_v(X)=(X_{i_v}-X_{j_v})/2\) for its edge. On each physical output
+label \(j\), the map \(v\mapsto(S_yv)_j\) is a character, hence equals
+\((-1)^{r_j\cdot v}\) for a unique \(r_j\in\F^4\). The same random
+frequency \(r(X)=r_{g(X)}\) then gives
+\[
+ w_v=\E_X[A_v(X)(-1)^{r(X)\cdot v}] \qquad (v\ne0).
+\]
+Across different extensions the three old bits of this frequency still
+refer to the same physical output label.
+
+Call \(H_a=\{v\in\F^4:a\cdot v=1\}\) the exterior of the hyperplane
+\(\ker a\), for \(a\ne0\). Restricting \(S_y\) to any such kernel, in
+any ordered basis, gives a candidate in the maximization defining \(I\).
+The fixed anchor attains \(I\). Subtracting its sum from the sum over all
+fifteen positions therefore gives the \emph{least} of the exterior sums:
+\begin{equation}\label{eq:interior-minimum}
+ B(y):=\sum_{u\in\F^3}R_g(yTu)
+      =\min_{a\ne0}\sum_{v\in H_a}w_v,\qquad
+ \E_Y B(Y)=8w .
+\end{equation}
+The last identity uses that each translate of a uniform word is uniform.
+The domain positions always count with multiplicity, including when
+\(T\) or \(S_y\) has a kernel.
+
+\subsection{How the bound closes}
+
+Set \(L=16/5\) and \(G=\{y:B(y)>L\}\). The choice of threshold is forced
+by \(L/8=2/5\). Individual words can exceed \(L\), so a pointwise
+bound would lose precisely the cases that matter. We instead classify
+the words in \(G\) and compare their contributions with those of other
+words for the \emph{same} selector and anchor.
+
+Section~\ref{sec:sharp-raw-census} first allows any common four-bit
+frequency at a given physical input and obtains 121 possible charts
+up to symmetry. Section~\ref{sec:competing-anchors} brings back the
+maximality of \(I\) to exclude nine. The remaining charts fall into four
+families. The seven fixed directed edges restrict which families can
+occur together. Section~\ref{sec:partition} combines these
+restrictions with the comparisons between pairs of extensions.
+
+Each family has its own averaging argument. In a repeated triangle,
+the output labels that represent the same preferred input edge tend to
+have agreeing signs. Conditioning on their agreement leaves a smaller
+instance of the original game, with a coefficient strictly below one
+on its excess payoff (Section~\ref{sec:sharp-triangle-balance}).
+On five hats we average over flips of groups of output signs
+(Section~\ref{sec:five-hat}). For the two remaining families a pair
+of high words forces a deficit at their product
+(Sections~\ref{sec:books} and~\ref{sec:sharp-seven}).
+Section~\ref{sec:conclusion} takes the supremum after these comparisons.
+Appendix~\ref{app:certificate} illustrates an exact finite inequality,
+and Appendix~\ref{app:data} identifies the checks used throughout.
+
+\section{Which charts can exceed the threshold?}\label{sec:sharp-raw-census}
+
+The fifteen arrows of a chart form a loopless multigraph. Its vertices
+are the input hats occurring as endpoints, and its edges are indexed by
+\(v\in\F^4\setminus\{0\}\). Several labels can describe the same
+ordered pair. Write \(H_a=\{v:a\cdot v=1\}\), \(\chi_t(v)=(-1)^{t\cdot v}\),
+and \(A_v=(X_{i_v}-X_{j_v})/2\). For a decoder \(t\), possibly random
+conditional on the endpoint signs, put
+\[
+ w_v=\E[A_v\chi_t(v)],\qquad
+ B=\min_{a\ne0}\sum_{v\in H_a}w_v .
+\]
+The \emph{raw value} is the maximum of \(B\) over these decoders.
+It exists because the conditional laws belong to a finite product
+of compact simplices. This relaxation retains one common frequency
+for the fifteen positions.
+
+\begin{proposition}[Finite catalogue]\label{prop:raw-catalogue}
+Up to relabeling the hats, an invertible linear change of formal
+coordinates, simultaneous reversal of the arrows, and reversal of the
+arrows in any \(H_a\), exactly 121 charts have raw value strictly
+greater than \(16/5\). They comprise 102 repeated-triangle charts,
+four charts on \(K_5\), fourteen two-hub variants, and one seven-hat
+chart with two universal hubs and an extra edge between leaves.
+The corresponding lists of ordered pairs are in the certificate
+archive of Appendix~\ref{app:data}.
+\end{proposition}
+
+We give the reduction to finite linear algebra, the exhaustive
+enumeration, and the separate exclusion of its last quotient rank.
+The counts refer to the raw relaxation. Whether a chart can actually
+extend a maximizing anchor is a further restriction.
+
+\subsection{From a graph to a subspace of the binary cube}
+
+Identify a set of formal positions with its indicator in \(\F^{15}\).
+The edges whose endpoints have opposite signs form a cut \(c\).
+The map from vertex bits to edge bits adds the two endpoint bits
+modulo two, so \(c\) is uniform on its image \(S\), the binary cut
+space of the graph. Let \(D=\{H_a:a\in\F^4\}\) be the four-dimensional
+simplex code, including \(H_0=\varnothing\). Write \(E=S+D\),
+\(p=\dim S\), and \(r=\dim(E/D)\), the \emph{quotient rank}. Thus
+\(r\le p\le r+4\).
+
+For a word \(x\) of endpoint signs, put \(M_t(x)=\sum_v A_v(x)\chi_t(v)\).
+On \(-x\) every contrast changes sign. Even if we optimize the decoder
+separately at \(x\) and \(-x\), their mean total is at most
+\(\tfrac12(\max_t M_t-\min_t M_t)\).
+For two frequencies \(t,t+a\), their difference divided by two is
+\(\sum_{v\in c\cap H_a} A_v(x)\chi_t(v)\). This proves
+\[
+ \sum_v w_v\le \E_{c\in S} h(c),\qquad
+ h(c)=\max_{a\ne0}|c\cap H_a|.
+\]
+Each position appears in eight exteriors, so \(B>16/5\) requires
+\(\sum_v w_v\ge15B/8>6\).
+Let \(d_*(c)=\min_{a\ne0}|c+H_a|\), with Hamming weight denoted by
+vertical bars. All nonzero simplex words have weight eight, hence
+\(2h(c)=|c|+8-d_*(c)\). Each edge crosses with probability \(1/2\).
+A necessary condition for survival is therefore
+\begin{equation}\label{eq:leader-cutoff}
+ \E_{c\in S}d_*(c)<7/2,\qquad
+ \E_{c\in E}\operatorname{dist}(c,D)<7/2 .
+\end{equation}
+The second inequality follows by adding an independent uniform word of
+\(D\). This leaves the distance to \(D\) unchanged and makes the sum
+uniform on \(E\).
+
+\begin{lemma}\label{lem:census-rank}
+A chart of raw value above \(16/5\) has \(1\le r\le8\).
+\end{lemma}
+\begin{proof}
+Put \(q(z)=(4-|z|)_+\). Distinct simplex words are at distance eight,
+so at most one term \(q(c+d)\), \(d\in D\), is positive. It follows that
+\(\operatorname{dist}(c,D)\ge4-\sum_{d\in D}q(c+d)\).
+The unnormalized Fourier coefficient of \(q\) at weight \(j\) is
+\[
+ F(j)=4+3t+(t^2-15)+(t^3-43t)/6,\qquad t=15-2j,
+\]
+by taking the coefficients of degrees zero through three in
+\((1-z)^j(1+z)^{15-j}\) with weights \(4,3,2,1\).
+If \(W=E^\perp\subseteq\F^{15}\), character orthogonality gives
+\(\E_E q=2^{-15}\sum_{z\in W}F(|z|)\). All sixteen translations
+by \(D\) have the same mean on \(E\).
+Since \(F(0)=714\), \eqref{eq:leader-cutoff} implies
+\[
+ \sum_{0\ne z\in W}F(|z|)>2^{10}-714=310.
+\]
+A word in \(D^\perp\) indexes formal labels whose sum in \(\F^4\)
+vanishes. A nonzero such word has weight at least three.
+The polynomial gives \(F(3)=154\), \(F(6)=-10\), and
+\(F(j)\le66\) for \(4\le j\le15\).
+
+If \(r\ge9\), then \(\dim W=11-r\le2\), leaving room for at most
+three nonzero words. Two must have weight three to exceed 310.
+Each triple consists of two independent labels and their sum.
+The triples meet: if disjoint, the third term has weight six and
+the total is \(298\). Distinct triples of this kind can share only
+one point. Taking the shared point and one other label from each as
+the first three basis vectors takes them to
+\(\{1,2,3\}\) and \(\{1,4,5\}\) in binary integer notation.
+They span \(W\). Representatives for \(W^\perp/D\) satisfy both
+triple parities and vanish at \(1,2,4,8\), since adding a unique
+simplex word clears those four bits. For each of these 512
+representatives take the least of its sixteen weights \(|c+H_a|\).
+The counts at weights zero through six are respectively
+\(1,10,47,144,203,102,5\). Their mean \(1888/512=59/16\)
+contradicts \eqref{eq:leader-cutoff}.
+At \(r=0\) every nonzero vertex star (the set of its incident labels)
+would be a simplex word of weight eight. The sum of the star sizes
+is thirty, which rules this out.
+\end{proof}
+
+\subsection{Enumerating quotient spaces and physical charts}
+
+Clearing coordinates \(1,2,4,8\) identifies \(\F^{15}/D\) with
+\(\F^{11}\). Tabulate the least weight of each coset. Starting with
+the zero space, extend each retained space by one new vector, keep a
+space when its mean least weight is less than \(7/2\), and identify
+bases up to the action of \(\mathrm{GL}(4,2)\) on the formal labels.
+This reaches every qualifying space. Indeed, in an \(r\)-space every
+nonzero element lies in \(2^{r-1}-1\) of the \(2^r-1\) hyperplanes,
+whereas zero belongs to all and has least weight zero. The average
+of the hyperplane means is at most the mean on the whole space,
+so there is always an eligible parent. The orbit counts are
+\[
+\begin{array}{c|rrrrrrrr}
+ r&1&2&3&4&5&6&7&8\\ \hline
+ \#&12&130&1522&5952&4349&648&37&1 .
+\end{array}
+\]
+
+For a retained quotient, \(E\) is its full preimage in \(\F^{15}\).
+There are two ways to reconstruct a graph. At ranks one through five,
+enumerate multisets of nonzero elements of \(E\) as possible vertex
+stars. At an unfinished edge, try all remaining choices of incident
+stars until the edge occurs twice. Allow identical stars on distinct
+vertices, require exactly two occurrences of each edge, and require
+that the span of the stars maps onto the given quotient. Each completed
+multiset specifies a graph, and conversely every graph yields such a
+multiset. Nondecreasing order for an unordered pair and symmetry under
+a stabilizer of the chosen edge and \(E\) only remove repetitions.
+
+Several quick tests shorten this search. If the all-ones word belongs
+to \(S\), pair each cut with its complement. For any two maximizing
+normals the union of their exteriors has at most twelve positions,
+giving \(h(c)+h(\bar c)\le12\). Such a space fails the strict total test.
+One can also improve the ordinary distance test in
+\eqref{eq:leader-cutoff}. Identify one vertex from each connected
+component with a common vertex. The cut space stays the same, since
+each component's coloring can be complemented before the identification.
+The resulting connected graph has \(p+1\) vertices because its cut map
+has as kernel the two constant colorings. If \(p\ge2\), all vertex
+stars are distinct, as equality of two nonempty stars would make
+those two vertices a component. At a star of size \(j\),
+\(d_*-\operatorname{dist}(\,\cdot\,,D)\ge(8-2j)_+\), and at the
+zero word the difference is eight. Since the star sizes sum to thirty,
+the summed correction on \(S\) is at least
+\(8+\max(0,8(p+1)-60)\) for \(p\ge2\). At \(p=1\) the zero word
+still contributes eight. A further incidence test discards a star
+pool if every star meets a seven-position formal hyperplane in a
+multiple of four, since the edge cover must supply fourteen incidences there.
+
+At ranks six and seven first enumerate \(S\) itself. Its annihilator
+\(A\) in \(E^*\) maps injectively into \(D^*\), since \(S+D=E\).
+Thus trying all 67 subspaces of \(D^*\) and all lifts of a basis
+includes every possibility. Discard a space on which an edge
+coordinate vanishes identically. Unsigned tests use
+\(\max_a\sum_{v\in c\cap H_a} b_v\) in place of \(h(c)\), with
+nonnegative position weights \(b_v\) induced by a sum of exteriors.
+They are valid by the same antipodal difference calculation.
+For any such function \(f:E\to\mathbb R\) we have
+\begin{equation}\label{eq:census-fourier}
+ \E_{c\in S} f(c)=|E|^{-1}\sum_{z\in A}\widehat f(z),
+ \qquad \widehat f(z)=\sum_{c\in E}(-1)^{z(c)}f(c).
+\end{equation}
+One may bound the terms of an unfinished lift by their separate
+maxima at the prescribed restrictions to \(D\). When only two new
+generators \(x,y\) remain, the final sum is the sum over the four
+cosets \(J,J+x,J+y,J+x+y\) of the existing span \(J\).
+These tests concern linear subspaces and require no independence
+of different cuts.
+
+We next use two consequences of a graph realization.
+First, matroid deletion and contraction of edge columns of its
+incidence matrix are graph deletion and contraction. After simplifying
+loops and parallel edges in a rank-\(k\) minor and joining components
+at a vertex, the graph has \(k+1\) vertices. Three basis axes cannot
+therefore support all seven nonzero binary columns, and on four axes
+the columns must be contained in a linear image of the columns of
+\(K_5\). The dual Fano matroid is simple of rank
+four and has no three-edge circuit. Indeed, each nonzero linear
+combination of the rows of the Fano representation evaluates a nonzero
+linear functional on the seven nonzero vectors in \(\F^3\), yielding
+a word of weight four. Hence every Fano cocircuit has size four. A triangle-free graph
+on five vertices has at most six edges, fewer than the seven required for the dual Fano matroid.
+At rank seven the search also uses the tetrahedron test proved below
+when its four triangles are forced. If opposite edge columns could
+coincide, the search allows the doubled triangle and skips that test. For a forced genuine
+tetrahedron, each of the three possible locations of the negative
+split is tested. The space is discarded by this criterion only if
+all three corrected means are at most six.
+
+Second, write a binary generator of \(S\) in systematic form
+\([I\mid Q]\). Its pivot edges in any realization form a spanning
+forest. The real oriented differences along these edges determine
+all other differences by sums along forest paths. The resulting
+matrix \([I\mid Q']\) has entries \(\pm1\) on the support of \(Q\)
+in its nonidentity block. All minors of \(Q'\) are \(0,\pm1\), since
+exchanging the corresponding forest columns identifies each minor
+up to sign with a determinant of a reduced incidence matrix,
+which is zero for a dependent edge set and otherwise is \(\pm1\)
+by leaf elimination. This determines the signs of \(Q'\) up to
+row and column switches. Indeed, the two terms on an induced
+\(2k\)-cycle in the bipartite support must cancel in its determinant,
+fixing their combined sign to \((-1)^k\). Splitting cycles along
+chords fixes all cycle products. Switching signs to agree on a
+spanning forest of the support then fixes the other entries.
+For each tested orientation and each binary cut, try all signs of
+the active pivot differences, set the other pivot differences to zero,
+and retain those lifts whose full gradient is in \(\{-1,0,1\}^{15}\)
+and has exactly the specified support. Every physical realization
+supplies one of these lifts. Optimizing over them separately at
+each cut can only increase an upper bound.
+
+\subsection{Pricing a chart}
+
+For nonnegative integer weights \(n_a\) on the exteriors with
+\(N=\sum_{a\ne0}n_a>0\), let \(b_v=\sum_{a:v\in H_a}n_a\).
+For every decoder we have
+\begin{equation}\label{eq:census-price}
+ NB\le \E_X\max_t\sum_v b_v A_v(X)\chi_t(v).
+\end{equation}
+At a cut \(c\), let \(k\subseteq c\) record the negative entries of a
+signed lift, including its orientation, and put
+\(J_t=\sum_{v\in c\cap(k+H_t)}b_v\), with \(+\) denoting symmetric
+difference. The score at \(t\) is \(\sum_{v\in c}b_v-2J_t\).
+Antipodal averaging therefore gives the upper bound
+\[
+ B\le \frac{1}{N|S|}\sum_{c\in S}
+       \max_{k}\bigl(\max_t J_t-\min_t J_t\bigr).
+\]
+The integer test for rejecting a chart multiplies this numerator by
+five and compares it with \(16N|S|\). Equality suffices.
+
+At rank six, 39,770,848 spaces pass the minor tests and 24,029
+require additional signed comparisons. The weighted tests leave
+537. On each of these, the star recursion enumerates all physical
+covers with the specified span and tests all orientations up to
+Walsh shifts and global reversal. Exactly 169 spaces in a single
+quotient admit a signed total strictly above six. At rank seven
+the corresponding counts are 6,070,099 and 3,599, and weighted
+comparisons dispose of every remaining orientation.
+
+To identify equivalent charts, minimize the sorted list of vertex
+stars over the 20,160 invertible changes of formal coordinates and
+then minimize the orientation over ties. Permuting equal stars
+relabels vertices. Reversing the arrows on \(H_a\) multiplies their
+contrasts by \(\chi_a\), which is absorbed by \(t\mapsto t+a\). Reversing every arrow is absorbed by \(X\mapsto-X\).
+For each terminal class the supplement gives both an integer upper
+certificate \eqref{eq:census-price} and a matching decoder. The latter
+assigns sixteen nonnegative integer masses of common total to each
+endpoint word. Summing these masses against each of the fifteen
+exterior scores verifies attainment without solving an optimization
+problem. The counts are
+\[
+\begin{array}{c|rrr}
+r&\text{signed records}&\text{terminal classes}&
+       \text{raw value}>16/5\\ \hline
+1\text{--}4&1466&334&111\\
+5&219&109&6\\
+6&1288&34&4\\
+7&0&0&0 .
+\end{array}
+\]
+The classes are disjoint across quotient ranks. The archive lists
+their arrows, allowing their graph families to be read directly.
+It remains to justify the empty contribution from rank eight.
+
+\subsection{The last quotient rank}
+
+The single rank-eight orbit has basis \((1,2,4,8,16,32,64,1920)\)
+in the eleven coordinates left after clearing \(1,2,4,8\), with
+remaining labels in increasing order and the first coordinate least
+significant. Its last four coordinates are equal. After restoring
+the simplex code, \(E\) is given by even parity on the four triples
+\[
+ (1,12,13),\quad(1,14,15),\quad(2,12,14),\quad(2,13,15).
+\]
+Indeed each equation holds on the displayed quotient representatives
+and on \(D\), and the four equations have rank three. Call the six
+positions in these triples \(C\), and order the other nine as
+\(O=(3,4,5,6,7,8,9,10,11)\).
+
+Each triple consists of three graph edges with even degree at every
+vertex, as we see by evaluating its parity on each vertex star.
+Three loopless edges with this property form an ordinary triangle.
+Let \(ab\) be edge 1, and \(c,d\) the third vertices of the triangles
+through it. If \(c\ne d\), edges 12 and 14 can meet only at a common
+endpoint of \(ab\), so edge 2 joins \(c\) to \(d\). The six edges
+thus form \(K_4\). If \(c=d\), edges 12 and 14 must be different
+sides through that vertex, so edge 2 is a second copy of \(ab\).
+The graph on \(C\) is then a triangle with every edge doubled.
+
+\paragraph{The tetrahedron.}
+Among the three cuts that split its vertices into two pairs, at least
+one has negative product of the four crossing contrasts. To see this,
+orient the edges in increasing order of the vertices \(0,1,2,3\).
+When vertices \(0,j\) carry the positive sign, exactly \(j-1\)
+crossing edges point towards the positive side. The three products
+therefore multiply to \(-1\). An arrow reversal changes two of them,
+and reversing the vertex signs changes none of the fourfold products.
+Represent the tetrahedron's vertices by \(0,1,12,14\), so that the
+edge labels are their pairwise differences. A permutation of these
+affinely independent vertices induces a linear change on differences
+extending to \(\F^4\). We may thus take the cut with negative product
+to be \(U_0=\{1,2,13,14\}\). These four labels sum to zero, so the
+product of their Walsh signs is \(+1\) at every frequency.
+In the antipodal difference calculation, whenever both the cut and
+the exterior have this restriction to \(C\), at least one of those
+four terms must contribute \(-1\). Thus \(h\) may be replaced by
+\[
+ f(c)=\max_{a\ne0}\bigl(|c\cap H_a|
+     -2\ind_{\{c\cap C=H_a\cap C=U_0\}}\bigr).
+\]
+
+Here are the small integer tables needed to average this bound.
+Write a member of \(E\) as \(i+8j\). The three low bits encode
+\(H_i\cap C\), \(0\le i<8\), and the nine bits of \(j\) encode the
+coordinates in \(O\) in the displayed order. For a dual frequency
+\(z\) write \(b(z)=\lfloor z/8\rfloor\) and let \(s(z)\) encode its
+values on \(H_1,H_2,H_4,H_8\), first bit least significant.
+Both are linear injections on the annihilator \(A\) of \(S\) in
+\(E^*\). For \(s\) this uses \(S+D=E\). For \(b\) it uses the
+surjectivity of \(S\) onto the eight core cuts, since the four
+physical vertex signs can be chosen freely.
+
+The transform in \eqref{eq:census-fourier}, obtained by summing
+\((-1)^{z\cdot(i+8j)}f(i+8j)\) over \(i,j\) in these binary
+coordinates, gives \(\widehat f(0)=24138\) and the following bounds
+when \(b\ne0\).
+\[
+\begin{array}{c|l}
+s&\text{upper bound for }\widehat f(z)\\ \hline
+1,2,13,14&112\ (b=1),\quad48\ (b=511),\quad36\ \text{otherwise}\\
+3&50\\
+12,15&46\\
+\text{other nonzero values}&12 .
+\end{array}
+\]
+The four entries at \(b=1\) in the first row equal 112.
+If \(\dim A\le3\), at most one term exceeds 50, by injectivity of \(b\),
+so the nonconstant sum is at most \(112+6\cdot50=412\). At dimension
+four every nonzero syndrome \(s\) occurs. Without a term 112 the
+sum is at most \(8\cdot12+50+2\cdot46+48+3\cdot36=394\).
+If \(z_*\) contributes 112, use the three \(z\in A\) with
+\(s(z)=3,12,15\). Directly summing the entries at \(z,z+z_*\) in
+the same transform gives respective upper bounds \(86,82,82\), and
+in each case a pair sum above 60 requires
+\(b(z)\in\{13,19,193,289,510\}\).
+The three \(z\)'s sum to zero since their syndromes do, and no two
+members of this five-element set have their binary sum in the set.
+At least one pair sum is therefore at most 60. The six paired terms
+and \(z_*\) exhaust the seven nonzero syndromes in the span of
+\(3,12,s(z_*)\). The other eight terms are at most 12 apiece.
+In all cases
+\[
+ \E_S f\le (24138+8\cdot12+112+86+82+60)/4096<6 .
+\]
+
+\paragraph{The doubled triangle.}
+Its core cuts are \(0,U_0,T_0,U_0+T_0\), where
+\(T_0=\{12,13,14,15\}\). Let \(E'\) allow these four core cuts
+and all nine outside bits. Then \(D'=D\cap E'\) has basis
+\(H_3,H_4,H_8\), as one checks on the core. Moreover \(S+D'=E'\), since
+in a decomposition \(e'=c+d\) in \(S+D\), both \(e'\) and \(c\)
+belong to \(E'\). Encode \(E'\) as \(i+4j\), with \(i=0,1,2,3\)
+indexing the four listed cuts in order. For the annihilator of \(S\)
+in \((E')^*\), the outside coordinate \(b=\lfloor z/4\rfloor\) and
+the syndrome \(s=z|_{D'}\) are again injective, by the same arguments.
+
+Now use the original \(h\). Its transform on these 2048 words has
+constant 12201. For \(b\ne0\) the coefficients with \(s=2,3,4,5\)
+are at most 9. Those with \(s=1,6,7\) are at most 11 outside the three exceptional values of \(b\).
+There the bounds are 25 at \(b=510\), 15 at \(b=511\), and \(-65\) at \(b=1\).
+If both exceptions exceeding 11 occur, they have distinct syndromes.
+Their sum has the third syndrome in \(\{1,6,7\}\) and has
+\(b=510+511=1\) in binary vector addition. Thus the contribution
+of this group is at most \(\max(25+15-65,25+2\cdot11)=47\),
+also covering missing syndromes. We obtain
+\(\E_S h\le(12201+4\cdot9+47)/2048<6\).
+Both core computations are independent of how the other edges meet
+the core. The script \texttt{catalogue/analytic/verify\_rank8.py}
+in the raw catalogue archive forms the two functions from the fifteen
+dot products and checks each coefficient and pair bound by integer
+Walsh transform. This excludes the last rank and completes
+Proposition~\ref{prop:raw-catalogue}.
+
+\section{What maximality of the anchor excludes}
+\label{sec:competing-anchors}
+
+The raw catalogue allows any choice of decoder on the fifteen arrows.
+An extension of the fixed anchor satisfies two further constraints.
+The seven original ranges have globally maximal sum \(I\), and each
+arrow points from an index of maximum score to an index of minimum
+score. We use these constraints to eliminate nine entries of the
+catalogue.
+
+\begin{lemma}\label{lem:competing-anchor}
+Fix an extension with frequencies \(r_j\) for the physical output
+labels \(j\), and put \(P=\sum_{v\ne0}w_v\). For \(d=2\) or \(3\),
+let \(k:\F^4\to\F^d\) be any map. At each \(0\ne t\in\F^d\)
+choose two input indices \(i'_t,j'_t\) and put
+\(A'_t=(X_{i'_t}-X_{j'_t})/2\). Then
+\[
+ B(y)\le P-
+ \E_X\sum_{0\ne t\in\F^d} A'_t(X)(-1)^{k(r_{g(X)})\cdot t}
+ -(8-2^d)w .
+\]
+\end{lemma}
+\begin{proof}
+Set \((T't)_j=(-1)^{k(r_j)\cdot t}\). The map \(t\mapsto T't\)
+is a homomorphism for every \(k\). The half-range at \(T't\) is at least
+the score witnessed by the chosen pair at \(t\). If \(d=3\), summing
+and applying maximality gives \(I\) as an upper bound for the sum of
+these witnessed scores. If \(d=2\), add a third generator \(Y'\)
+uniform on \(\Gamma\). Each of the four new words \(Y'T't\) is
+uniform on \(\Gamma\), hence its expected half-range is \(w\).
+Every completion has interior sum at most \(I\), so averaging gives
+the same bound with the additional term \(4w\).
+Equation~\eqref{eq:interior-minimum} gives \(B(y)=P-I\) in both cases,
+even if some generator images coincide.
+\end{proof}
+
+For the remainder of this section suppose \(w>2/5\). In the
+two-generator comparison we may use \(8/5\) in place of \(4w\).
+Here is the finite calculation. Each exterior sum is an upper bound
+for \(B(y)\), as is each comparison in Lemma~\ref{lem:competing-anchor}.
+Take the weighted average of the selected bounds, with nonnegative
+integer weights of positive total \(D\). To its numerator we may add
+any nonnegative multiple of either
+\[
+ \E[(X_{i_v}-X_\ell)(-1)^{r_{g(X)}\cdot v}]
+ \quad\text{or}\quad
+ \E[(X_\ell-X_{j_v})(-1)^{r_{g(X)}\cdot v}].
+\]
+Both quantities are nonnegative by the extremal choice of \(i_v,j_v\).
+After these operations the nonconstant part of the numerator is the
+expectation of an explicit function of the participating input signs
+and the single frequency \(r_{g(X)}\). For each sign word take the
+largest of its sixteen values, average over the fair words, and divide
+by \(D\), carrying along the constant from any two-generator comparison.
+This also bounds randomized decisions conditional on those hats.
+
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Quotient rank & Raw chart value & Upper bound on \(B(y)\)\\
+\midrule
+4 & \(205/64\)   & \(16/5\)\\
+4 & \(77/24\)    & \(811/256\)\\
+4 & \(77/24\)    & \(3265/1024\)\\
+5 & \(77/24\)    & \(1739/544\)\\
+5 & \(411/128\)  & \(136861813181/42949671680\)\\
+6 & \(6557/2048\)& \(106407/33280\)\\
+6 & \(2869/896\) & \(13677248489/4294967424\)\\
+6 & \(2869/896\) & \(54683147231/17179869184\)\\
+6 & \(4933/1536\)& \(109675154735/34359740416\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each row refers to a distinct representative in
+\texttt{anchors/certificates.json}. The raw value alone need not
+identify it. The \(411/128\) row uses a two-generator comparison.
+The first row follows from the exterior and endpoint inequalities
+alone and is worked out in Appendix~\ref{app:certificate}.
+The file \texttt{anchors/verify.py} evaluates the finite maxima for
+all nine. The comparisons transfer to equivalent representatives. A Walsh shift translates all \(r_j\) by a fixed frequency, which may
+be absorbed into \(k\) and reverses both the scores and the corresponding
+arrow orders at the affected positions. Simultaneous arrow reversal
+is absorbed by the measure-preserving change \(X\mapsto-X\).
+Every entry in the last column is at most \(16/5\), including equality
+in the first row. Thus any extension with \(B(y)>16/5\) belongs to one
+of the 102 repeated-triangle, three five-hat, six regular two-hub,
+or one exceptional seven-hat classes.
+
+\section{The repeated-triangle estimate}\label{sec:sharp-triangle-balance}
+
+Let $L=16/5$ and $M=13/4$. Fix a maximizing anchor for the finite
+rule $g$ and suppose that every $y\in G=\{B>L\}$ admits one of the
+102 repeated-triangle charts. Recall that $w=\E R_g$ and $U$ is the
+unrestricted supremum of the correlation. We will prove
+\begin{equation}\label{eq:triangle-alternatives}
+ w\le \frac25+\frac1{16}\left(U-\frac25\right)
+ \qquad\text{or}\qquad w\le\frac3{10}+\frac U4 .
+\end{equation}
+The empty case follows from $8w=\E B\le L$ and $U\ge2/5$.
+Suppose henceforth that $G\ne\varnothing$. The proof uses a feature
+special to this family. On mixed words of three fixed input hats, the
+anchor almost determines the restriction of the selected output label.
+We first quantify the error. We then identify the output signs of
+several labels in each prescribed class. On the event that those
+signs agree, the game resembles the three-hat strategy. Its loss
+there will pay for the positive excess of $B$ on the complement.
+
+\subsection{Errors on three fixed input hats}
+
+In each chart the twelve positions of the three repeated sides form
+the three nonzero cosets of a plane $Z\subset\F^4$. One side occupies
+each coset. Put unit weight on each of the twelve normals outside
+$Z^\perp$. For a word of the chart's input hats and a frequency $r$,
+its weighted score is the sum of the corresponding twelve exterior
+scores. The triangle certificate checks the following by evaluating all
+sixteen $r$ on each input word. The mean maximum is $12C$, where
+\[
+\begin{array}{c|ccc}
+ C&13/4&155/48&77/24\\ \hline
+ \text{number of charts}&11&48&43 .
+\end{array}
+\]
+On every mixed triangle word there is a unique maximizing frequency.
+It depends only on the three triangle signs and leads every other
+frequency by at least 16. Thus the probability $e$ of a wrong full
+frequency on a mixed triangle word satisfies $12 B+16e\le12 C$,
+including for a selector depending on other input hats. In particular
+$e\le3(C-B)/4<3/80$.
+
+The three maximizing frequencies have pairwise differences in
+$Z^\perp$. They divide the mixed words into three quarters of the
+cube, each specifying a positive and a negative head. Their
+prescription gives every repeated position score $1/2$ when averaged
+over all inputs, since on a monochromatic triangle its contrast is
+zero. Changing the frequency on mass $e$ lowers any such score by at
+most $2e$. If the anchor contained $Z$, all eight exterior positions
+would be repeated. Then $B>8(1/2-2\cdot3/80)=17/5>M$, contradicting
+$B\le C$. Otherwise its intersection with $Z$ has dimension one,
+and its seven nonzero positions include two copies of each repeated
+side. The seventh position lies in $Z$ and cannot carry one of these
+pairs, since each has multiplicity exactly four in the full chart.
+Thus the three unordered pairs occurring at least twice in the seven
+fixed witnesses recover precisely the triangle sides. In particular every
+high chart uses the same three physical heads.
+The three ideal frequencies have distinct restrictions to the anchor,
+since the kernel of restriction is generated by its normal, which is
+outside $Z^\perp$. If two charts prescribed different restrictions at even
+one of the six mixed words, their errors against the same physical
+old frequency would cover mass at least $1/8$, exceeding $2(3/80)$.
+So the prescription on these words is common to all high charts.
+
+List the heads cyclically so that the three quarters are
+$D_i=\{X_i=+1,\ X_{i+1}=-1\}$, with indices modulo three.
+Indeed each head appears once in each sign among the prescribed
+pairs, as checked by the same finite test. Let $J_i$ be the set of
+output labels with the prescribed restriction on $D_i$. These
+sets are disjoint. For $j\in J_i$ put $w_j=\Pr(D_i,\,g(X)=j)$.
+The mass of wrong restrictions is $\eta=3/4-\sum_j w_j$.
+At a particular $y\in G$, denote by $q=q(y)$ the mass with correct
+restriction and wrong fourth sign. Then $e=q+\eta$. We need both
+\begin{equation}\label{eq:triangle-sharp-prices}
+ q+\eta\le\tfrac34(M-B),\qquad
+ q+\tfrac14\eta\le\tfrac{13}{32}(M-B).
+\end{equation}
+For the second inequality, take nonnegative integer weights on the
+fifteen exterior normals, of sum $N$. Add $d$ to the score for the
+wrong lift of a correct restriction on a mixed word, and $d/4$ for
+each wrong restriction there. An upper bound $NC$ on the mean of
+the sixteen-way maximum now certifies
+$q+\eta/4\le(N/d)(C-B)$. The 132 choices of chart and admissible
+normal for $C=13/4$ have witnesses with $N/d\le13/32$. The 576 choices
+for $C=155/48$ have $N/d\le15/32$, and for $B\ge L$,
+\[
+ \tfrac{13}{32}(M-B)-\tfrac{15}{32}(155/48-B)\ge17/2560.
+\]
+For $C=77/24$ the first error estimate already gives
+$q+\eta/4\le3(C-B)/4<1/160<13(M-C)/32$. These are the integer score
+tests in \texttt{triangles/run.py} in the supplement.
+
+Put $s=\min\{3/80-\eta,\,13/640-\eta/4\}$. Subtracting the two
+inequalities in \eqref{eq:triangle-sharp-prices} from their values at
+the threshold gives $s-q\ge(13/32)(B-L)>0$. In particular $s>0$ and
+\begin{equation}\label{eq:triangle-excess-price}
+ B-L\le(32/13)(s-q)\qquad(y\in G).
+\end{equation}
+
+\subsection{Conditioning on agreements of output signs}
+
+For now let $s\le D\le1/8-\eta$. A choice of $D$ will be made below.
+Select every label with $w_j>s$ (a heavy label), then select positive
+remaining weights in descending order until the unselected mass $r$
+is at most $D$. At least one label is selected from each $J_i$, since
+its correct mass is at least $1/4-\eta>D$. Write $N$ for the number
+selected and $m$ for the number of selected nonheavy labels. If $m>0$,
+let $u$ be the last weight added. Then $0<u\le s$,
+$D-u<r\le D$, and every unselected weight is at most $u$. If $m=0$
+put $u=s$.
+
+Let $A$ be the event that all selected signs within each class agree.
+It has probability $2^{3-N}$. The anchor translates preserve $A$,
+since the labels in a given class have the same restriction. Given
+$A$, the common representative signs $z_i$ and all other output signs
+are independent and fair. Merging the selected labels in each class
+therefore gives an ordinary game. If $w_A$ is its best-response
+correlation against the resulting rule $g$, then
+$\E[B\mid A]=8w_A$ by translation invariance. We use the same letter
+$g$ for this merged rule in the next calculation.
+
+Choose a best response $f$ in the merged game. Define reference
+strategies $g_0,f_0$ as follows. On $D_i$, $g_0$ returns representative
+$i$. At mixed $z$, $f_0$ returns the input head $i$ for which
+$z_i=+$ and $z_{i-1}=-$. On a monochromatic input triple keep $g$,
+and on a monochromatic representative triple keep $f$. When both
+triples are mixed these rules contribute $3/8$ to the unconditional
+correlation, by the calculation in Section~\ref{sec:game}. Suppose, for example, that the input triple is monochromatic and
+$z$ is mixed. Then $f_0$ returns one of three identical signs. With
+the entire input stack fixed, $g_0$ names a fixed output position,
+whose sign has mean zero conditional on mixed $z$ by reversal of the
+entire output stack. The same argument with the stacks exchanged
+covers the other one-monochrome event. On two monochromatic triples, merging each into a
+single sign leaves a product game. Hence
+$W(f_0,g_0)\le3/8+U/16$.
+
+For fixed $z$, the mixed-input score of head $i$ against $g_0$ is
+$(z_i-z_{i-1})/4$, and every outside input hat has mixed-input
+score zero. The monochromatic-input contribution is the same on
+all heads. Its effect on a head--outside contrast is at most $1/4$,
+since the conditional mean absolute difference of the two signs is
+one. Thus at mixed $z$ the reference winner leads the other heads
+by at least $1/2$ and outside hats by at least $1/4$. The same margins
+hold on exchanging stacks and reversing the cyclic order. Restoring
+$g$ while keeping $f_0$ loses at least $(r+\eta)/4$. On mixed inputs
+the deviations are exactly the mass $r$ of unselected correct labels and the
+mass $\eta$ of wrong-class selections, all distinct in the merged
+game from the prescribed representative.
+
+\paragraph{How much can a new best response recover?}
+Condition on the signs outside the classes and the ratios of each
+unselected sign in $J_i$ to $z_i$. The three $z_i$ remain independent
+and fair. First make just the change from $g_0$ to the actual choices
+on the correct-class part of each $D_i$. Let $t_i$ be the conditional
+fraction of $D_i$ on which the resulting sign changes, and let
+$v_{ik}=\E[X_k\ind_{\rm change}\mid D_i]$, with the exposed signs fixed.
+Then $|v_{ik}|\le t_i$. With $I_j$ indicating a negative ratio for a
+residual label,
+\[
+ T=\sum_i t_i=4Z_0,\qquad
+ Z_0=\sum_{j\ {\rm unselected}}w_j I_j.
+\]
+Under the conditional law given $A$, the $I_j$ are independent fair
+bits. The change to score $k$ in this first step is
+$-\sum_b z_bv_{bk}/2$. Even after restoring all remaining wrong-class
+choices, the change in any two-hat contrast has absolute value at most
+$4(r+\eta)\le1/2$. Thus only an outside hat can give a positive gain
+over $f_0$ on a mixed output.
+
+For each fixed winning head $i$ there are two mixed patterns of $z$.
+On $D_i$ the head is positive, on $D_{i-1}$ it is negative, and on
+$D_a$ with $a=i+1$ it is free. Thus $\sum_b z_bv_{bi}$ takes the two
+values $T-t_a\pm v_{ai}$. For any outside competitor $k$ the
+corresponding sum has absolute value at most $T$. Including the
+original gap $1/4$, the two possible gains after the first change
+are bounded by the positive parts of
+$T-1/4-(t_a\pm v_{ai})/2$. Their sum is convex in $v_{ai}$ and hence
+is bounded by its value at $|v_{ai}|=t_a$. Summing over the three
+heads and dividing by eight bounds the mixed-output mean gain by
+\[
+ \tfrac18\left[3(T-1/4)_++\sum_a(T-t_a-1/4)_+\right]
+ \le\tfrac58(T-1/4)_+ .
+\]
+Indeed the chord from $0$ to $T$ majorizes $(x-1/4)_+$ there, and
+$\sum_a(T-t_a)=2T$. The assertion at $T=0$ follows directly.
+
+Restoring the wrong-class choices changes $z_a$ on $D_a$ to a fixed
+sign or to $\pm z_b$, $b\ne a$. On precisely half of the eight patterns
+these signs differ. If $h(z)$ is the mass of disagreements on the
+wrong-class part, then $0\le h(z)\le\eta$ and
+$\E_z[\ind_{z\ {\rm mixed}}h(z)]\le\eta/2$. Each contrast changes
+by at most $4h(z)$. The advantage of any outside competitor after
+the first change is at most $v=T-1/4$. For $c\ge0$, the incremental
+gain $(x+c)_+-x_+$ increases with $x$ and is convex in $c$.
+Consequently its mixed-output mean is at most
+$[(v+4\eta)_+-v_+]/2$, by the chord on $[0,4\eta]$, with zero gain
+if $\eta=0$. On monochromatic $z$ the final best response is already
+$f_0=f$. Combining both bounds with the preceding unilateral loss
+and multiplying by eight gives
+\[
+ \E[B\mid A]\le3+U/2-2(r+\eta)
+     +4\E(Z_0-1/16)_++16\E(Z_0-1/16+\eta)_+ .
+\]
+The expectations of functions of $Z_0$ here refer to the independent
+fair bits. Its mean is $r/2$ and its variance is at most $ur/4$.
+For any variable of mean $b$ and variance at most $v$, the identity
+$2x_+=x+|x|$ and Cauchy--Schwarz give $\E x_+\le
+H(b,v)=(b+\sqrt{b^2+v})/2$. We have proved
+\begin{align}
+ \E[B\mid A]&\le3+U/2-J(r,\eta,u),\label{eq:tri-on-agreement}\\
+ J(r,\eta,u)&=2(r+\eta)-16H(r/2-1/16+\eta,ur/4)
+                         -4H(r/2-1/16,ur/4).\nonumber
+\end{align}
+
+\subsection{Bounding the excess outside the agreement event}
+
+Two different estimates control the number and the total mass of the
+small selected labels. The first uses the original product law and
+does not condition on $A$. For $0<v\le1/4$ put
+$f_1(v)=v(1+\log(1/(4v)))$ and $g_1(v)=vf_1(v)$, with value zero
+at the origin. For $j\in J_i$ let $a_j=\E[X\ind_{D_i,\,g(X)=j}]$.
+This vector has finite support since $g$ is a cylinder rule. Its two
+fixed coordinates are $w_j,-w_j$. For $w_j>0$, the event $g(X)=j$
+has conditional probability $4w_j$ within $D_i$. On this quarter,
+the remaining coordinates are independent fair signs. If $c$ is a
+unit vector on those coordinates, their exponential moment satisfies
+$\E[e^{\lambda c\cdot X}\mid D_i]\le e^{\lambda^2/2}$, by multiplying
+$\cosh(\lambda c_k)\le e^{\lambda^2c_k^2/2}$. Conditioning further on
+$g(X)=j$ and applying Jensen bounds the conditional mean in direction
+$c$ by $\lambda/2+\log(1/(4w_j))/\lambda$ for $\lambda>0$. Taking the
+infimum and then the supremum over $c$ yields
+$\|a_j\|_2^2/2\le g_1(w_j)$, also valid for a zero column.
+
+A vector's half-range is bounded by its Euclidean norm divided by
+$\sqrt2$, by Cauchy--Schwarz against a difference of coordinate
+vectors. Thus the mean half-range of the correct contributions
+$\sum_j Y_j a_j$ is at most $\sqrt{\sum_jg_1(w_j)}$, using independence
+of the output signs before conditioning. Wrong-class mass contributes
+at most $\eta$. On the monochromatic quarter, merging the three equal
+input hats leaves a product game whose best response has correlation
+at most $U$. Subadditivity of half-range gives
+\[
+ w\le\eta+U/4+\sqrt{\sum_j g_1(w_j)} .
+\]
+For $m>0$ put $R_*=mu+r$. Each residual unit of mass contributes
+at most $f_1(u)$ to the sum of squares above, since $f_1$ increases
+on $[0,1/4]$. Charge the first $u$ units of each selected nonheavy
+weight at the same rate, and the rest at $1/4$. This is valid since
+$g_1'(v)=v(1+2\log(1/(4v)))<1/4$ on $0<v\le13/640$ (the derivative
+increases there). The heavy labels cost at most $f_1(1/4)=1/4$ per
+unit. Unless $w\le3/10+U/4$, already one of our conclusions, we
+may square with $3/10-\eta>0$ and obtain
+\begin{equation}\label{eq:tri-residual-mass}
+ R_*<R(\eta,u)=
+ \frac{(3/4-\eta)/4-(3/10-\eta)^2}{1/4-f_1(u)} .
+\end{equation}
+Here the denominator is positive since $u\le s\le13/640$.
+
+At every $y\in G$ a triple of target fourth signs is prescribed, one
+for each quarter. For that triple all heavy signs must match, since
+one heavy error alone would give $q>s$. When $m=0$ this already
+implies $G\subseteq A$. When $m>0$, fix a target triple and write $Q$
+for the total mismatched nonheavy weight. On a high output with that
+triple $q=Q$. For $a>0$, set $\lambda=a\log(2)/u$. The elementary
+bound $x_+\le e^{\lambda x-1}/\lambda$ gives an upper bound on
+$(s-Q)_+$. A selected nonheavy atom has weight at least $u$, so it
+contributes a factor at most $(1+2^{-a})/2$ to $\E e^{-\lambda Q}$.
+For a residual weight $v\le u$ the corresponding factor is
+$(1+e^{-\lambda v})/2$. Convexity of the logarithm of this expression
+as a function of $v$ bounds it by $((1+2^{-a})/2)^{v/u}$ after
+exponentiating its chord. All labels in this calculation are
+independent under the original output law. Each fixed target triple
+has probability $2^{-(N-m)}$ of matching its heavy signs. Summing over
+the eight triples, dividing by $\Pr(A)=8\,2^{-N}$, and using
+\eqref{eq:triangle-excess-price} and \eqref{eq:tri-residual-mass}
+therefore gives
+\begin{align}
+ \frac{\E[(B-L)_+\ind_{A^c}]}{\Pr(A)}
+ &\le P(r,\eta,u,a),\label{eq:tri-off-agreement}\\
+ P(r,\eta,u,a)
+ &=\frac{32u}{13e\,a\log 2}\,
+  2^{[a s+R(\eta,u)\log_2(1+2^{-a})-r]/u}.\nonumber
+\end{align}
+In this exponent the factor $2^m$ from division by $\Pr(A)$ cancels
+the selected-label factors of $1/2$, leaving $2^{-r/u}$ from the
+residual labels.
+
+\subsection{A finite interval estimate}
+
+It remains to compare the right sides of
+\eqref{eq:tri-on-agreement} and \eqref{eq:tri-off-agreement}.
+We give the domain and endpoint arguments because $u$ has no
+positive uniform lower bound. Partition $[0,3/80]$ into 512 equal
+closed intervals $[\alpha,\beta]$. With $n(\eta)=39/400+7\eta/20-\eta^2$
+(the numerator in \eqref{eq:tri-residual-mass}), set $s_+=s(\alpha)$
+and take the rational upper bounds $b_a\ge\log_2(1+2^{-a})$ described
+below. Throughout this interval choose the same cutoff
+\[
+ D=\max\left\{1/20,\,2^{-13}+
+          \min_{a=4,\ldots,9}\big(a s_++4 n(\beta)b_a\big)\right\}.
+\]
+The integer checks give $s_+\le D\le1/8-\beta$ on each interval.
+
+For fixed $\eta,u$, $J$ is concave in $r$. Indeed the square roots in
+$H$ have radicands $r^2/4+(c+u/4)r+c^2$ with $c=-1/16$ or
+$c=\eta-1/16$. Their square roots are convex, since
+$c^2-(c+u/4)^2\ge0$ throughout $0\le\eta\le3/80$, $0\le u\le13/640$.
+Also $P$ is convex in $r$ for fixed $\eta,u,a$. For $m>0$ it therefore
+suffices to verify $J\ge P$ at $r=D-u$ and $r=D$ using the same $a$
+at both endpoints. For $m=0$ one needs $J(r,\eta,s)\ge0$ on $[0,D]$.
+This follows from $J(0,\eta,s)=2\eta$ and the verified bound at $D$.
+
+Here are the inequalities checked by \texttt{triangles/balance.py}.
+Bisect $[0,s_+]$ into intervals $[v,v']$ for $u$. For the two endpoints
+of $r$ use the enclosures $[r_-,r_+]=[D-v',D-v]$ and $[D,D]$.
+A lower bound on $J$ is obtained from $2(r_-+\alpha)$ by subtracting
+the two upper bounds for $H$ at $r_+,\beta,v'$, since $H$ increases
+in its mean and variance. The numerator $n$ increases on the domain,
+so $\overline R=n(\beta)/(1/4-\overline f_1(v'))$ is an upper bound
+in \eqref{eq:tri-residual-mass} after checking a positive denominator.
+Put $K=a s_++\overline R b_a-r_-$. Use $v'$ in the prefactor of $P$.
+An upper bound for its exponent is $K/v'$ if $K\le0$ and $K/v$ if
+$K>0$ and $v>0$. Discard the proposed $a$ if $K>0$ and $v=0$.
+Thus boxes with $v=0$ cover arbitrarily small positive $u$ without
+evaluating $P$ at zero.
+
+For completeness, elementary outward bounds suffice for this finite
+calculation. Round upper estimates to the mesh $2^{-24}$. For
+$1\le z\le2$ put $t=(z-1)/(z+1)$. In the series
+$\log z=2\sum_{j\ge0}t^{2j+1}/(2j+1)$ truncate after degree nine.
+The tail is between zero and $2t^{11}/(11(1-t^2))$. Reduction by
+powers of two gives the estimate for $f_1$, extended continuously at
+zero. The cubic $x-x^2/2+x^3/3$ bounds $\log(1+x)$ from above for
+$x=2^{-a}$. Dividing by the preceding lower bound for $\log2$ gives
+$b_a$ after rounding up. The prefactor uses $1/(e\log2)\le8/15$,
+which follows from $e>163/60$ and $\log2>56/81$. Use an upward
+integer square root for each radical. To upper-bound $2^x$ round
+$x$ up to a multiple of $1/64$ and compare integral 64th powers,
+or use $2^{-30}$ directly for $x\le-30$. The resulting 4,129 boxes
+verify both endpoint inequalities, with $a=4,5,6$ on 2,383, 1,622
+and 124 boxes respectively. The deepest subdivision has depth nine.
+The separate endpoint check for $m=0$ uses $v'=s_+$ at $r=D$.
+
+If the spectral estimate has already given the second alternative
+of \eqref{eq:triangle-alternatives}, we are done. Otherwise split
+$\E B$ over $A$ and $A^c$. The discount $\Pr(A)J$ in
+\eqref{eq:tri-on-agreement} bounds the excess on $A^c$ by
+\eqref{eq:tri-off-agreement} when $m>0$. When $m=0$ this excess is
+zero and $J\ge0$. Hence
+\[
+ 8w\le L+\Pr(A)(3+U/2-L)
+    \le L+\tfrac12(U-2/5),
+\]
+where the last inequality uses $U\ge2/5$.
+Division by eight proves the first alternative.
+
+\section{The three five-hat charts}\label{sec:five-hat}
+
+Suppose every $y$ in $G=\{B>16/5\}$ admits one of the three surviving
+five-hat charts on our fixed anchor. We prove $\E B\le16/5$.
+The idea is to flip specified groups of output hats together. On an
+orbit meeting $G$, five independent flips provide a comparison with a
+five-label rule. The finite check has two parts. The first bounds the
+response averaged over the flips at a single point of $G$. The second
+shows that the output groups can be chosen once for the entire anchor.
+This distinction is necessary for averaging over orbits.
+
+\subsection{The comparison at one extension}
+
+Fix $y_0\in G$ and a chart for this extension. Let $a$ be the normal to
+its anchor in chart coordinates. The restrictions of two full
+frequencies to the anchor agree precisely when their difference belongs
+to $\{0,a\}$. Write $x\in\{-,+\}^5$ for the observed signs on the
+chart's five input hats. The comparison assigns every mixed word $x$
+a reference cell $c(x)\in\{0,\ldots,4\}$ and every cell $i$ a distinct
+full frequency $r_i$. The actual selector may choose any of the sixteen
+full frequencies at every word.
+
+For the first two charts, read $x$ in the cyclic order in the table.
+A cell is the index, starting at zero, of a falling arc $(+,-)$.
+If there are two falling arcs, the choices on $--+-+$ and $-+-++$,
+together with their rotations, determine the choice on all such words.
+Rotating the word left by $k$ subtracts $k$ from the indicated index
+modulo five. The numbers representing frequencies are binary vectors.
+\[
+\begin{array}{c|c|c|c}
+ &\text{cyclic order}&\text{two choices}&(r_0,r_1,r_2,r_3,r_4)\\ \hline
+ 1&(0,4,2,3,1)&(2,4)&(0,12,5,15,1)\\
+ 2&(0,4,1,3,2)&(4,4)&(0,12,6,8,1)
+\end{array}
+\]
+For the third chart the five frequencies in cell order are
+$(0,1,4,6,8)$. Give exterior normals $10,11,13,15$ weights $2,1,1,2$,
+respectively. Their weighted score has normalized mean maximum $103/32$.
+Use its unique maximizing frequency on 27 of the thirty mixed words.
+On $-+-+-$ use frequency $4$ for $a\in\{1,2,6,12\}$ and $1$ otherwise.
+On $+---+$ use $8$ for $a\in\{1,6,12\}$ and $0$ otherwise.
+On $+-+-+$ use $6$. These choices specify only the reference cells.
+All budgets below are computed from the assignment used at that normal.
+
+\paragraph{Linear constraints at the chosen extension.}
+For $s\ne0$ let
+\[
+ d_s(x,r)=\sum_{s\cdot v=1}\tfrac12(x_{i_v}-x_{j_v})(-1)^{r\cdot v},
+ \qquad b_s=\tfrac1{32}\sum_{x\ {\rm mixed}}d_s(x,r_{c(x)}).
+\]
+Moving mass from cell $i=c(x)$ to frequency $r$ reduces exterior $s$
+by its mass times $\Delta_s=d_s(x,r_i)-d_s(x,r)$. Write $D_s$ for the
+total reduction. Since the resulting exterior is $b_s-D_s$, the
+threshold and the minimality of exterior $a$ give
+\[
+ D_s\le b_s-16/5,\qquad D_s-D_a\le b_s-b_a.
+\]
+For each $v$ and each chart head $k$, the means of
+$(x_{i_v}-x_k)(-1)^{r\cdot v}$ and $(x_k-x_{j_v})(-1)^{r\cdot v}$
+are nonnegative at the actual decoder. Subtraction from their
+reference means gives another $150$ linear inequalities. All these
+contrasts vanish on monochromatic words. The mass used from each
+mixed word is at most $1/32$.
+
+\paragraph{Choosing the five flips.}
+First group physical output labels by their three-bit restriction.
+If the $r_i$ have five distinct restrictions, their five groups
+supply the flips. In the other feasible cases exactly two cells,
+say $A,B$, share a restriction. Split that group in two. Assign a
+physical label $j$ to the cell of the pair on which $g(X)=j$ has
+greater joint probability, with ties decided by a fixed ordering of
+the two cell sets. Keep every other restriction group intact. We
+justify shortly that these groups are the same at every point of $G$
+in the sense needed to define a single group action.
+
+Act on $y_0$ by independent flips of all groups and by a uniform
+anchor translate. Condition on the anchor translate and on the
+flips of groups unused by the five cells of this chart. Absorb the
+prescribed signs at $y_0$ into the five remaining flip variables
+$z_0,\ldots,z_4$. They are independent fair signs, with a dummy
+variable allowed for an empty group. The reference rule returns
+$z_i$ on cell $i$. A label assigned to group $j$ returns $z_j$ or
+$-z_j$, according to its sign at $y_0$ relative to the reference.
+A label in an unused group returns a fixed sign. These statements
+also hold after a change of chart basis, since translation by an
+anchor element multiplies all labels with the same restriction by
+the same sign.
+
+A move records its input word, actual frequency at $y_0$, and new
+sign as a function of $z$. With distinct restrictions, one move
+suffices for each erroneous full frequency. For a split group,
+consider a label assigned to $A$, with masses $h\ge l$ on $A,B$.
+The two target frequencies differ by $a$, so their fourth signs at
+$y_0$ are opposite. If the label agrees with $A$ at $y_0$, the
+$l$ units in $B$ move to $z_A$. If it agrees with $B$, pair those
+$l$ units with an equal mass in $A$. Both inputs in each pair now
+return $-z_A$, replacing $z_A$ and $z_B$, respectively. Only the
+input in $A$ changes its full frequency from its reference at $y_0$.
+The other $h-l$ units in $A$ undergo an ordinary self-flip. To form
+pairs for $l>0$, couple the two normalized word distributions by
+their product and scale by $l$. For $l=0$ no pairing is needed.
+The case of assignment to $B$ interchanges the names. Uses of the
+same label in the other cells are ordinary moves.
+
+Index these single and paired moves by $e$ and let $p_e$ be their
+masses. A pair consumes both word capacities but incurs the exterior
+and head-comparison cost of its one wrong full frequency. Thus the
+constraints just proved have the form $p\ge0$, $A p\le b$. They
+hold at $y_0$ even though its translates need not belong to $G$.
+
+\paragraph{Bounding the conditional response.}
+Let $V_{ki}=\sum_{c(x)=i}x_k$. The reference mixed-input scores at the
+five heads form the vector $Vz/32$. To obtain the actual vector
+$h(z)$, add $p_ex(u-z_i)$ for each move from $z_i$ to $u$, using
+both terms of every pair. Put $t(z)=\sum p_e|u-z_i|$ with the same
+convention. Outside the five heads the reference mixed-input score
+is zero by independence, so every actual outside mixed-input score
+has absolute value at most $t(z)$. On the two monochromatic words
+all five head scores receive the same contribution. A contrast
+involving a distinct outside hat has absolute contribution at most
+$1/16$, because the event has probability $1/16$, and the conditional mean
+absolute difference of the two input signs is one. Consequently the
+orbit average of $R_g$ under this conditioning is bounded by
+\[
+ F(p)=\tfrac12\E_z\max\{\max_k h_k-\min_k h_k,\
+                     \max_k|h_k|+t+1/16,\ 2t+1/16\}.
+\]
+This is convex in $p$, being an average of maxima of affine
+functions. To check a bound it suffices to find a nonnegative
+row vector $\lambda$ with $Q=\lambda b>0$ and $c_e=(\lambda A)_e>0$.
+Indeed $\sum_e c_e p_e\le Q$, so $p$ is a convex combination of
+zero and the vectors $(Q/c_e)\mathbf e_e$. Test $F$ at zero and at
+those vectors using the 32 patterns of $z$. A second kind of
+certificate, $\lambda A\ge0$ and $\lambda b<0$, rules out the
+normal. The following table summarizes all 45 cases. Every normal
+outside the excluded column has $F(p)\le2/5$.
+\[
+\begin{array}{c|l|l}
+ \text{chart}&\text{excluded normals}&\text{surviving normals with a split group}\\ \hline
+ 1&3,4,5,13,15&1,9,10,12,14\\
+ 2&4,6,7,8,13&1,9,10,12,14\\
+ 3&4,5,7,8,9,14&1,2,6,12
+\end{array}
+\]
+
+\subsection{Why the same groups work throughout the anchor}
+
+Count the distinct physical heads in the seven fixed arrows.
+The table of chart restrictions gives five heads for every surviving
+normal with distinct restrictions and four for every surviving normal
+with a split group. If there are five heads, the eight old-frequency
+groups themselves define all the flips, even if the five used by a
+particular chart vary. If there are four, it suffices to show that
+every high chart splits the same old frequency using the same
+unordered pair of mixed input cells. These data determine the
+assignment of labels, including ties.
+
+Fix a first chart and normal from the last column. Identify its
+four anchor heads with $0,1,2,3$ and its remaining head with $4$.
+Choose once a basis for its anchor. For a second chart try every
+ordered basis of its anchor, every permutation identifying the
+four old heads, both choices of global reversal and all eight
+translations of its restricted frequencies. Keep the instances
+that reproduce all seven directed arrows in order. The other head
+of the second chart is either $4$ or a new head $5$. Changing a fourth basis vector preserves the restriction to the anchor,
+so this exhausts the physical identifications.
+
+For a union word $x$ on these five or six heads, let $u_i(r)$ be the
+restriction of frequency $r$ in chart $i$, expressed in the common
+coordinates with its chosen translation. Both charts observe the
+same physical label $g(X)$. Its pair of reported frequencies must
+therefore satisfy $u_1(r)=u_2(r')$, leaving 32 choices at each word.
+Take a nonnegative integer combination of the exterior, minimality
+and extremizer inequalities for the two charts in their lower-bound
+form. If the mean over $x$ of the largest combined score on these
+32 choices is smaller than its required lower bound, the charts
+cannot coexist. This argument permits arbitrary dependence on input
+hats outside the displayed union.
+
+For charts 1 and 2 there are ten first chart-normal choices,
+twenty identifications per choice and two possibilities for the
+fifth head. Among these 400 comparisons, all pairs not excluded in
+this way have identical projected cell maps and identical unordered
+cell partitions on the same five heads. If chart 3 occurs, use it
+as the first chart and compare it to each of the three charts.
+There are 56 comparisons per first normal. In 36 of the 224 cases
+the shared restriction and its two cells agree directly. The support
+test excludes the other 188. The certificate archive enumerates
+these identifications and checks the integer multipliers. Equality
+of cells is tested as equality of subsets on the entire union of
+the heads. Hence in either case the same split is available everywhere
+on $G$.
+
+The resulting group of flips and anchor translations partitions the
+physical output cube into orbits. Uniform group elements give the
+uniform distribution on an orbit, even when some generators act
+trivially. In each orbit meeting $G$, the comparison based at any one
+such point gives $\E[R_g\mid\text{orbit}]\le2/5$. Every anchor
+translate preserves that orbit, hence
+$\E[B\mid\text{orbit}]=8\E[R_g\mid\text{orbit}]\le16/5$.
+In the remaining orbits $B\le16/5$ pointwise. This proves the
+five-hat bound.
+
+\section{Products of two-hub extensions}\label{sec:books}
+
+Fix the maximizing anchor and put \(L=16/5\). Let \(G_{\rm b}\) consist of
+the words \(y\) with \(B(y)>L\) whose chosen charts are among the six
+remaining two-hub charts. We will show
+\begin{equation}\label{eq:book-tail}
+ \E(L-B)_+\ \ge\ \tfrac74\E\big[\ind_{G_{\rm b}}(B-L)\big].
+\end{equation}
+The reason to compare two words is that their product tests the
+\emph{same} physical selector a third time. If both words have large
+exterior sums, this third sum must have a deficit.
+
+\subsection{A product comparison}
+Identify the anchor with a hyperplane \(H\) of a four-dimensional
+binary space \(W\). Write \(W^*\) for the linear functionals on \(W\).
+For an extension with directed contrasts \(A_v\), give the fifteen
+nonzero normals \(a\in W^*\) probabilities \(\mu(a)\). Define
+\[
+ \omega_v=\sum_{a(v)=1}\mu(a),\qquad
+ P_x(r)=\sum_{v\ne0}\omega_v A_v(x)(-1)^{r(v)},\qquad
+ C=\E_X\max_{r\in W^*}P_X(r).
+\]
+At the actual frequency \(r(X)\), \(\E P_X(r(X))\) is a convex
+combination of exterior sums. Every one is at least \(B(y)\), by
+maximality of the anchor. The loss
+\[
+ d_x(r)=\tfrac74\big(\max_{q\in W^*}P_x(q)-P_x(r)\big)
+ \quad\text{therefore satisfies}\quad
+ \E d_X(r(X))\le\tfrac74(C-B(y)).
+\]
+
+Consider two extensions at \(y,z\), with their interior coordinates
+and directions identified. Their frequencies \(r,s\) at the selected
+physical label agree on \(H\). For a common exterior basis vector
+\(e\notin H\), write \(\epsilon=(r+s)(e)\). At the eight positions
+of the product exterior the signs are
+\begin{equation}\label{eq:product-walsh}
+ \zeta_v(r,s)=(-1)^{r(v)+\epsilon},\qquad v\in H .
+\end{equation}
+Indeed the two fourth signs multiply, and the translation by an anchor
+element contributes the character of the common restriction. If the
+two charts use different exterior basis vectors, their difference lies
+in \(H\) and translates the index \(v\) in \eqref{eq:product-walsh}.
+A fixed sign at a position can be absorbed by reversing its directed
+test pair. Thus we may use \eqref{eq:product-walsh} whenever the
+interior has been aligned.
+
+For a pair of charts with ceilings \(C_1,C_2\), set
+\[
+ D_x(r,s)=d^{(1)}_x(r)+d^{(2)}_x(s),\qquad
+ t_0=\tfrac74(C_1+C_2-2L),\qquad
+ \mathcal R=\{(r,s)\in(W^*)^2:r|_H=s|_H\}.
+\]
+All expectations use one family of independent signs, one per
+distinct physical hat in the union. In particular a repeated hat
+always carries the same sign. For ordered test pairs at the eight
+product positions, let \(A'_v=(X_{i_v}-X_{j_v})/2\). For any
+nonempty \(I\subseteq H\) and \(\lambda\ge0\) define
+\begin{equation}\label{eq:product-cap}
+ Q(I,\lambda)=
+ \E\max_{(r,s)\in\mathcal R}
+ \left\{\sum_{v\in I} A'_v\zeta_v(r,s)-\lambda D_X(r,s)\right\}
+ +\lambda t_0 .
+\end{equation}
+
+\begin{lemma}\label{lem:product-deficit}
+Suppose \(B(y),B(z)>L\). Then \(\E\min_{\mathcal R}D_X<t_0\).
+If the maximizing pairs for \(B(yz)\) admit a partition \(\mathcal I\)
+of \(H\) and prices \(\lambda_I\ge0\) such that
+\[
+ \sum_{I\in\mathcal I} Q(I,\lambda_I)\le L,\qquad
+ \sum_{I\in\mathcal I}\lambda_I\ge\tfrac12 ,
+\]
+then
+\[
+ L-B(yz)\ \ge\ \tfrac78\big(B(y)-L+B(z)-L\big).
+\]
+If this holds for all \(y,z\) in a subset \(G\subseteq\{B>L\}\), then
+\(\E(L-B)_+\ge (7/4)\E[\ind_G(B-L)]\).
+\end{lemma}
+\begin{proof}
+The sum of the two single-chart estimates gives
+\[
+ t_0-\E D_X(r(X),s(X))\ \ge\ \tfrac74(B(y)+B(z)-2L)>0 .
+\]
+This proves the first assertion. In each group evaluate the maximum
+in \eqref{eq:product-cap} at the actual pair of frequencies. On adding
+the inequalities, the eight signed expectations sum to \(B(yz)\);
+the remaining term is
+\((\sum_I\lambda_I)(t_0-\E D_X(r(X),s(X)))\). This gives the
+claimed deficit.
+
+If \(p=\Prob(G)>0\), draw \(y,z\) independently and uniformly from
+\(G\). In the finite sign group \(\Gamma\), each product has at most
+\(|G|\) ordered representations in \(G^2\), since the first factor
+determines the second. The product distribution thus has density
+at most \(1/p\) relative to the uniform measure. Taking expectations
+in the deficit inequality and multiplying by \(p\) proves the last
+claim. For \(p=0\) its right-hand side vanishes.
+\end{proof}
+
+\subsection{The six charts and their common interiors}
+Write \(W=K\oplus\langle c\rangle\), where \(K\) has dimension three.
+At position \(c\) the arrow is \(h_0\to h_1\). A slot \(t\in K\setminus\{0\}\)
+has two arrows, \(h_1\to x_t\) at \(t\) and \(h_0\to z_t\) at
+\(t+c\). In the ordinary chart, \(x_t=z_t=p_t\) with all seven leaves
+distinct from one another and from the hubs. Each remaining chart
+changes just one slot \(t_*\), as displayed below. The slots
+\(t_*,u,v\) are distinct when used; \(b\) denotes a new leaf.
+\[
+\begin{array}{lll}
+\toprule
+\text{Chart}&\text{Change to the ordinary chart}&C\\
+\midrule
+\text{Ordinary}&\text{none}&727/224\\
+\text{Identified leaf}&x_{t_*}=z_{t_*}=p_u&361/112\\
+\text{Split leaf}&z_{t_*}=b&825/256\\
+\text{First half folded}&x_{t_*}=p_u&411/128\\
+\text{Second half folded}&z_{t_*}=p_u&411/128\\
+\text{Both halves folded}&x_{t_*}=p_u,\ z_{t_*}=p_v,\quad t_*=u+v&617/192\\
+\bottomrule
+\end{array}
+\]
+To obtain \(C\), use only normals annihilating \(c\), so the hub edge
+has weight zero. In the first two rows use the uniform measure on
+the seven nonzero such normals. Each leaf edge then has weight
+\(4/7\). In the next three rows use the four normals taking value
+one at \(t_*\). The weight on this slot is one and on each other
+slot it is \(1/2\). For the last row use the six normals nonzero on
+\(\langle u,v\rangle\). Their weights are \(2/3\) on its three slots
+and \(1/2\) outside. The entries in the last column are obtained by
+summing \(\max_r P_x(r)\) over the equally likely sign words of each
+chart. The supplement checks the fifteen directed edges of each
+model against its catalogue representative.
+
+To enumerate pairs one must recover from the seven fixed witnesses
+which incidences of the two charts are already identified. There are
+three cases.
+\begin{enumerate}
+\item If \(c\in H\), then \(H=D\oplus\langle c\rangle\) for a
+plane \(D\le K\). At least two of the three interior slots have
+\(x_t=z_t\), so the interior contains a triangle. Each hub has at
+least three distinct neighbors, including the opposite hub. Each
+leaf has at most two. The two hubs and the position \(c\) are thus
+determined. The three leaf positions at \(h_1\) sum to zero, while
+the three at \(h_0\) sum to \(c\), which orders the hubs.
+\item If \(H=K\), the seven interior witnesses form a star with
+center \(h_1\). Only the leaves \(x_t\) appear with it.
+\item In the remaining case \(H\) is the graph of a nonzero linear
+functional on \(K\), along \(c\). Its kernel is a plane \(D\).
+The interior uses the three edges at \(h_1\) indexed by
+\(D\setminus\{0\}\) and the four at \(h_0\) indexed by \(K\setminus D\).
+Counting occurrences, the two hubs have degrees three and four.
+Each leaf occurs at most twice, and the interior is bipartite.
+\end{enumerate}
+These descriptions distinguish the three cases even under the leaf
+identifications in the table. In common coordinates the identified
+hubs send their old leaf edges outward. Thus a relative orientation
+change \((-1)^{b+u(v)}\), where \(u\in H^*\), is positive on at
+least six of the seven nonzero positions. A nonconstant affine
+function on \(H\) vanishes at just four points, so \(u=b=0\).
+A common reversal of both charts is absorbed by \(X\mapsto-X\);
+a common character shift changes the names of the frequencies
+and fixed signs in the product tests. This justifies using the same
+old restriction on both sides of \eqref{eq:product-walsh}.
+
+\subsection{Exhausting the product tests}
+Fix a standard plane when \(D\) occurs. For each of the six models,
+take every image under the 168 elements of \(\mathrm{GL}(K)\). This
+allows all placements of the modified slots, since distinct nonzero
+vectors are independent and the last row prescribes their sum.
+Name the vertices first in order of their interior incidences, then
+in order of their remaining incidences. A pair of charts can be
+placed together precisely when the labeled interior lists described
+above coincide. The unused vertices of the two charts can be matched
+by any partial injection, with all unmatched vertices given distinct
+new names. If their respective counts are \(m,n\), this gives
+\(\sum_{k=0}^{\min(m,n)}\binom mk\binom nk k!\) choices.
+In particular an unobserved hub of one chart can be a leaf of the other.
+
+The checker identifies placements under simultaneous changes of basis
+of \(K\) preserving \(D\) when marked (24 choices), or under all 168
+changes for \(H=K\). When \(c\in H\), a second-chart change fixing
+\(D\) pointwise may send \(e'\in K\setminus D\) to \(e'+b'\) for
+\(b'\in D\). This fixes \(H\) pointwise and merely translates the
+product tests, as in \eqref{eq:product-walsh}. One can therefore
+fix a first chart up to the common basis action, use its stabilizer
+for the second, and retain one order of each pair of model names.
+The multiplicities of the resulting orbits sum to the partial-injection
+count for each pair of models and each interior type.
+
+For each placement, the first test computes \(\E\min_{\mathcal R}D_X\).
+If this is at least \(t_0\), Lemma~\ref{lem:product-deficit} excludes
+a pair of strict upper exteriors. Otherwise the verifier proves the
+hypothesis on the group prices in that lemma for \emph{every}
+assignment of eight ordered product pairs. The following recursion
+describes the finite check.
+\begin{enumerate}
+\item For each physical sign word and each of the eight restrictions
+to \(H\), minimize \(D_x\) among the two pairs of lifts with a
+specified parity \(\epsilon\). This gives sixteen entries. Each
+\(\zeta_v\) depends only on their restriction and parity, so these
+entries suffice for the maximum in \eqref{eq:product-cap}.
+\item Given the test pairs for a group, evaluate
+\(Q(I,\lambda)\) at the eleven prices
+\[
+   \lambda\in\tfrac14\{2,3,4,6,8,12,16,24,32,64,128\}.
+\]
+Each price is fixed for the whole expectation. For a still unspecified
+slot or pair of adjacent slots, maximize the resulting bound over
+the choices of its tests. Adding bounds for disjoint groups gives an
+upper bound for every completion, including completions that reuse
+hats across groups.
+\item Starting from the empty prefix, extend by two distinct known
+labels, one known and one new in either order, or two new labels
+named in order of appearance. Retain all used labels for further
+extensions. For a given prefix one may use its joint price together
+with the disjoint suffix bounds and stop as soon as the sum is at
+most \(L\). Otherwise extend the prefix. At length eight the test
+uses the full joint sum. Every newly named label is averaged as an
+independent sign. Every nonempty group has price at least \(1/2\).
+\end{enumerate}
+The slot coefficients in \((7/4)P_x\) are integers divided by 24,
+with nonzero numerators \(21,24,28,42\). After denominators are
+cleared the test consists of integer sums, maxima and comparisons.
+The resulting counts, recomputed by \texttt{books/replay.py} in the
+supplement, are
+\[
+\begin{array}{lrrrr}
+\toprule
+ &\text{Placements}&\text{Orbits}&\text{Excluded by loss}&\text{Product bound}\\
+\midrule
+c\in H &100748&8131&7498&633\\
+H=K &402&94&45&49\\
+c\notin H,\ H\ne K &327&146&49&97\\
+\bottomrule
+\end{array}
+\]
+Thus every actual pair from \(G_{\rm b}\) satisfies the product
+deficit bound, and Lemma~\ref{lem:product-deficit} gives
+\eqref{eq:book-tail}. In particular \(\E B\le L\) whenever the
+two-hub charts account for the whole event \(\{B>L\}\).
+
+\section{The exceptional seven-hat chart}\label{sec:sharp-seven}
+
+The catalogue leaves one other chart on the nontriangle side. Its
+raw ceiling is \(C=205/64\), only \(1/320\) above \(L=16/5\).
+Consequently an extension above \(L\) has a very small loss at its
+actual frequency. We compare this loss with that of a second chart
+sharing the same seven interior witnesses.
+
+Label the physical hats \(0,\ldots,6\), and write \(ij\) for the
+ordered pair from \(i\) to \(j\). Number formal positions and normals
+by their four-bit words written as integers. One representative and
+its integer normal weights \(n_a\) are
+\[
+\begin{aligned}
+(e_1,\ldots,e_8)&=(12,03,04,13,14,01,02,12),\\
+(e_9,\ldots,e_{15})&=(35,06,05,16,15,02,01),\\
+(n_1,\ldots,n_{15})&=(1,0,0,0,2,0,1,1,0,0,0,2,0,1,0).
+\end{aligned}
+\]
+Use \(\mu(a)=n_a/8\) in the weighted sum \(P_x(r)\) of
+Section~\ref{sec:books}. Maximizing over the sixteen frequencies and
+averaging over the \(2^7\) equally likely words gives \(C=205/64\).
+For any priced chart put \(\delta_x(r)=\max_qP_x(q)-P_x(r)\).
+If two such charts extend the same anchor at \(y,z\), their aligned
+frequencies must have a common restriction to \(H\). Thus
+\begin{equation}\label{eq:seven-test}
+ J_{12}:=\E\min_{r|_H=s|_H}
+          \big(\delta_X^{(1)}(r)+\delta_X^{(2)}(s)\big)
+ \ \le\ C_1+C_2-B(y)-B(z).
+\end{equation}
+In particular equality with \(C_1+C_2-2L\) already excludes a pair
+with both sums strictly greater than \(L\).
+
+\subsection{Realizing a common interior}
+Fix the exceptional chart as the first chart. For each of its fifteen
+possible interior normals, choose one ordered basis of its kernel
+and one exterior lift. For the second chart enumerate its normals
+and all \(7\cdot6\cdot4=168\) ordered kernel bases. At each physical
+hat record its \emph{star}, the subset of the seven indexed interior
+positions incident to it. A matching of the old vertices has to send
+each star to the identical star. Try every bijection among the hats
+with a given nonempty star. This includes the interchange of equal
+stars. Record a matching only if its edge orientations agree at all
+seven positions after a relative sign change
+\((-1)^{b+u(v)}\), with \(b\in\mathbb F_2\), \(u\in H^*\). Apply this
+same change throughout the second chart, extending \(u\) by zero on
+its chosen exterior lift. A different extension of \(u\) changes the
+fourth phase by a constant. A different choice of lift permutes the
+product slots as in \eqref{eq:product-walsh}. These choices leave
+the collection of all product tests invariant.
+
+Complete each matching by a partial injection between the vertices
+with empty interior stars in the two charts. The other vertices
+receive new, distinct labels. Every possible equality of physical
+hats in the union now appears, and the two charts have identical
+directed witnesses on \(H\). For each sign assignment to this union,
+compute \eqref{eq:seven-test} by fixing one of the eight old
+restrictions, minimizing the loss over its two lifts separately on
+each side, and taking the smallest resulting sum. In this calculation
+the selected label may depend on any additional physical signs:
+minimization over all compatible frequencies is a pointwise lower
+bound for its loss.
+
+For the six two-hub and three five-hat representatives, the only
+matching interiors have the exceptional-chart normals shown below.
+The checker first verifies the directed-edge and normal-weight data
+for the ten priced representatives (including the exceptional chart)
+against the catalogue. It enumerates \(13{,}776\) cross-family
+placements. The last row gives the smallest margin in the exclusion
+test for each normal.
+\[
+\begin{array}{lccccc}
+\toprule
+\text{Second family}&\multicolumn{4}{c}{\text{Two-hub}}&\text{Five-hat}\\
+\text{Exceptional-chart normal}&1&7&8&14&9\\
+\midrule
+\min(J_{12}-C_1-C_2+2L)&79/8960&23/1120&79/8960&23/1120&1/3840\\
+\bottomrule
+\end{array}
+\]
+All five margins are positive, so \eqref{eq:seven-test} rules out
+every such pair of strict upper exteriors. A repeated triangle has
+one possible common interior, at normal 6. Its exclusion uses the
+mixed-triangle prescription and is proved in Section~\ref{sec:partition}.
+
+\subsection{Pairs of exceptional charts}
+Two exceptional charts give 960 aligned placements. Of these, 930
+satisfy \(J_{12}\ge 2C-2L\). The remaining 30 consist of two at
+each of the fifteen first normals. For these placements apply the
+product comparison of Section~\ref{sec:books} with
+\[
+ D=\tfrac74(\delta^{(1)}+\delta^{(2)}),\qquad
+ t_0=\tfrac74(2C-2L)=\tfrac7{640}.
+\]
+For each assignment of the eight directed product pairs, the finite
+test proves that the sum of the group bounds in
+\eqref{eq:product-cap} is at most \(16/5\), with total price at least
+\(1/2\). Here the suffix bounds use individual positions. The
+recursion retains all labels used earlier in the prefix, and also
+tries both orders of a known and a new hat and the case of two
+previously unused hats. Thus its conclusion applies to the actual
+maximizing pairs at \(yz\), regardless of the size of the original
+stacks. The largest upper bound returned over the 30 placements is
+exactly \(16/5\). The enumeration of alignments, the loss sums,
+and these last product bounds are reproduced by
+\texttt{seven/verify.py} in the supplement.
+
+Let \(G_7\) be the set of strict upper exteriors assigned to this
+chart. No pair in \(G_7^2\) passes the loss exclusion. Each therefore
+satisfies the product deficit in Lemma~\ref{lem:product-deficit}, and
+\[
+ \E(L-B)_+\ge\tfrac74\E[\ind_{G_7}(B-L)].
+\]
+In particular \(\E B\le L\) if \(G_7=\{B>L\}\), including the case
+in which this set is empty.
+
+\section{Which families can share an anchor?}\label{sec:partition}
+
+Fix a finite rule with \(w>2/5\), a maximizing anchor, and one
+choice of its seven directed witnesses. Write \(L=16/5\) and
+\(G=\{y:B(y)>L\}\). By Sections~\ref{sec:sharp-raw-census}
+and~\ref{sec:competing-anchors}, each member of \(G\) has a chart in
+one of four families. To apply the family bounds to \(\E B\), we need
+a statement about \emph{all} members of \(G\) at once.
+
+\begin{proposition}\label{prop:one-family}
+If \(G\) is nonempty, the charts of its members all belong to one
+family for the given seven witnesses.
+\end{proposition}
+
+\begin{proof}
+We first record a necessary condition for two charts to arise at the
+same anchor. For each possible interior hyperplane \(H\), record the
+seven directed pairs indexed by \(H\setminus\{0\}\). Choose an ordered
+basis \((a,b,c)\) of \(H\), and order the positions as
+\[
+ a,\ b,\ a+b,\ c,\ a+c,\ b+c,\ a+b+c.
+\]
+Associate to each incident physical hat its seven-bit mask of positions
+at which it is an endpoint. Sorting the masks gives a tuple. Minimize
+this tuple lexicographically over the \(7\cdot6\cdot4=168\) bases.
+Retain every basis attaining the minimum.
+
+For each retained basis order the hats by their masks, breaking ties
+in every possible way. A mask can occur at most twice, since an edge
+has two endpoints. Record the orientations in a seven-bit word, with
+a one when the tail follows the head in this order. Take the least such
+word after allowing also the changes of orientation
+\((-1)^{b_0+\ell(v)}\), with \(b_0\in\F\) and \(\ell\in H^*\).
+The pair consisting of the minimum mask tuple and this minimum word
+is an invariant of the seven witnesses. Indeed physical relabelling
+preserves the masks, changes of basis permute the bases tested, and
+the allowed orientation changes form a group. Thus any two charts at
+our fixed anchor have the same invariant. Equal invariants still
+require us to test whether the two extensions can both be high.
+
+For a repeated triangle the twelve repeated positions form the three
+nonzero cosets of a plane \(Z\). Let \(q\) be the probability of an
+incorrect full frequency on a mixed triangle input for this one
+chart. The single-chart estimate of Section~\ref{sec:sharp-triangle-balance}
+gives
+\[
+ q\le\tfrac34(13/4-B(y))<3/80.
+\]
+At each repeated position the prescribed frequency yields mean score
+\(1/2\) and the score can change by at most two on an error. If
+\(H\supset Z\), all eight exterior positions are repeated, giving
+\(B(y)\ge8(1/2-2q)>17/5>13/4\), which exceeds the raw ceiling.
+Otherwise \(H\cap Z\) is a line and each nonzero coset of \(Z\)
+meets \(H\) in two points. The interior must therefore have two
+copies of each triangle side and one further edge. Keeping the
+normals allowed by this condition gives the following finite list.
+\[
+\begin{array}{lrr}
+\toprule
+ \text{family} & \text{classes after pointwise exclusions}
+              & \text{class--normal pairs}\\ \midrule
+ \text{repeated triangle} & 102 & 1{,}224\\
+ \text{two hubs} & 6 & 90\\
+ \text{five hats} & 3 & 45\\
+ \text{exceptional seven hats} & 1 & 15\\ \bottomrule
+\end{array}
+\]
+Each normal is counted even if another normal gives an equivalent
+restriction. Computing the invariant above on these pairs leaves just
+one occurrence of a nontriangle chart in a group containing triangles.
+It is the exceptional chart with normal \(6\) in the numbering of
+Section~\ref{sec:sharp-seven}.
+
+Suppose this exceptional chart and some high triangle coexist. In
+the exceptional chart the six old positions lying on repeated
+triangle edges are \(J=\{1,6,7,8,14,15\}\). Set
+\[
+ I_x(r)=\ind\{A_j(x)(-1)^{r\cdot j}<0\text{ for some }j\in J\}.
+\]
+The two charts use the same directed pairs and the same old signs of
+the selected label at these positions. A correct full frequency on a
+mixed triangle makes all six products nonnegative. On a monochromatic
+triangle all six vanish. Hence the actual exceptional frequency
+\(r_7(X)\) satisfies \(\E I_X(r_7(X))\le q\), where \(q\) is the
+triangle's error probability. This implication can be read in the
+original physical coordinates. In passing to the displayed exceptional
+representative, a Walsh shift reverses both factors of an affected
+product. A global reversal replaces \(X\) by \(-X\) and reverses
+every arrow, preserving the products and the fair measure.
+
+Take the weights \(n_a\) of Section~\ref{sec:sharp-seven}, of total
+eight, and put \(b_j=\sum_{a:a\cdot j=1}n_a\). For the exceptional
+chart with signs \(x\) set \(S_x(r)=\sum_{j=1}^{15}b_j
+A_j(x)(-1)^{r\cdot j}\). The integer certificate is
+\[
+ \sum_{x\in\{\pm1\}^7}\max_{r\in\F^4}\{S_x(r)-12I_x(r)\}=3208.
+\]
+Here the displayed list of fifteen arrows and weights in
+Section~\ref{sec:sharp-seven} specifies every summand. Since each
+exterior sum dominates the minimum for the exceptional extension
+\(y_7\), its weighted score gives
+\[
+ 8B(y_7)\le\E S_X(r_7(X))\le3208/128+12q.
+\]
+Thus \(B(y_7)<2041/640<16/5\), contradicting \(y_7\in G\).
+
+We may now separate the triangle and exceptional incidences within
+their shared group. There are then 32 groups. Of these, 2 contain
+only triangles, 11 only two-hub charts, 10 only five-hat charts, and
+7 only exceptional charts. The two mixed groups are as follows.
+Mask tuples and orientation words are written as integers, using
+the first position as the low bit.
+\[
+\begin{array}{lcccr}
+\toprule
+\text{other family} & \text{mask tuple} & \text{word}
+ &\text{exceptional normals}&\text{other class--normal pairs}\\ \midrule
+\text{two hubs} &(3,29,48,72,102)&1&1,7,8,14&29\\
+\text{five hats}&(11,21,102,120)&0&9&15\\ \bottomrule
+\end{array}
+\]
+This gives \(4\cdot29+15=131\) combinations of an exceptional normal
+with another class and its normal. Section~\ref{sec:sharp-seven}
+rules them out by checking the joint loss on all 13,776 physical
+alignments. The calculation of the invariant and the triangle
+comparison are reproduced in \path{partition/verify.py} in the
+supplement. Every pair of high extensions at the fixed anchor must
+therefore come from the same family. The conclusion allows different
+representatives, different exterior hats and ties among the
+maximizing pairs at exterior positions.
+\end{proof}
+
+\section{From the four families to the value}\label{sec:conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hat-value}]
+Fix a finite selector and let \(w=\E R_g(Y)\). We claim that
+\begin{equation}\label{eq:contraction}
+ w\le\frac25+\frac14\left(U-\frac25\right).
+\end{equation}
+Since \(U\ge2/5\), it suffices to consider \(w>2/5\).
+Fix a maximizing anchor and its seven directed pairs. By
+\eqref{eq:interior-minimum}, \(\E B=8w>L\), so at least one word
+has \(B>L\). The finite classification, the competing-anchor
+exclusions and the separation at the fixed anchor leave exactly
+the four alternatives of Proposition~\ref{prop:one-family}.
+
+If all high words have five-hat charts, Section~\ref{sec:five-hat}
+gives \(w\le2/5\). If they have regular two-hub charts or exceptional
+seven-hat charts, Sections~\ref{sec:books} and~\ref{sec:sharp-seven}
+give \(\E (L-B)_+\ge\E (B-L)_+\). Subtracting the two positive
+parts gives \(8w=\E B\le L\). These three alternatives contradict
+\(w>2/5\).
+
+For repeated triangles, \eqref{eq:triangle-alternatives} bounds
+\(w-2/5\) by either \((U-2/5)/16\) or \((U-2/5)/4\).
+Both imply \eqref{eq:contraction}. The same bound now holds for every
+finite selector, regardless of which anchor or maximizing pairs were
+chosen. Lemma~\ref{lem:finite} allows us to take the supremum on its
+left. Thus \(0\le U-2/5\le(U-2/5)/4\), forcing \(U=2/5\).
+Equation~\eqref{eq:signed-payoff} gives \(V_2=7/20\), attained by
+the strategy in Section~\ref{sec:game}.
+\end{proof}
+
+\section*{AI Acknowledgements}
+This note, its proofs, analysis and writeup were obtained fully using GPT-6.2 Astra and some earlier models. The authors take full responsibility for the writing and correctness of this manuscript.
+
+\appendix
+
+\section{A five-hat certificate by direct summation}\label{app:certificate}
+
+The five-hat chart of raw value \(205/64\) illustrates why a chart
+allowed by the raw test can fail the test at a maximizing anchor.
+We give the entire certificate, including the endpoint comparison
+that improves the raw bound.
+
+Index the physical hats by \(0,\ldots,4\). In the order of the nonzero
+four-bit words \(v=1,\ldots,15\), the directed pairs \(e_v\) are
+\[
+ (01,32,31,34,04,42,01,14,04,12,02,13,03,12,02).
+\]
+Here \(ij\) has contrast \(A_{ij}(x)=(x_i-x_j)/2\), and
+\(\chi_v(r)=(-1)^{v\cdot r}\). Give exterior normals \(4,12,13\)
+weights \(2,2,1\), respectively. The coefficient of the score at
+position \(v\) in this weighted sum is
+\(b_v=2\ind_{4\cdot v=1}+2\ind_{12\cdot v=1}+\ind_{13\cdot v=1}\).
+In order these coefficients are
+\[
+ (1,0,1,5,4,5,4,3,2,3,2,2,3,2,3).
+\]
+The sum bounds \(5B\) from above because each exterior sum is at
+least \(B\). At position \(5\), the pair \(04\) witnesses a
+maximum at hat \(0\) and a minimum at hat \(4\). In particular hat
+\(0\) scores at least as highly as hat \(3\), so for the actual
+frequency \(r(X)\),
+\(\E[A_{03}(X)\chi_5(r(X))]\ge0\). Add this expectation to the
+bound and maximize over the frequency separately for each five-bit
+input. This gives
+\[
+ 5B\le2^{-5}\sum_{x\in\{\pm1\}^5}m(x),\qquad
+ m(x)=\max_{r\in\F^4}\left(
+       A_{03}(x)\chi_5(r)+\sum_{v=1}^{15}b_v A_{e_v}(x)\chi_v(r)
+       \right).
+\]
+The pointwise maximum also bounds every conditional mixture of
+frequencies given \(x\). Taking the largest of the sixteen integers
+for each word gives the following distribution.
+\[
+\begin{array}{c|rrrrrrrrrrrrr}
+ k &0&10&11&14&15&16&17&19&20&21&22&24&25\\
+ \#\{x:m(x)=k\}&2&2&2&3&5&3&2&5&3&1&1&2&1
+\end{array}
+\]
+The multiplicities sum to 32 and their first moment sum is 512.
+It follows that \(B\le512/(32\cdot5)=16/5\), as required for
+exclusion from the strict upper set.
+
+\section{Reproducing the finite proof}\label{app:data}
+
+The computational supplement is the file \path{certificates.zip}
+beside the LaTeX source. An identical copy is embedded in the PDF.
+Its SHA-256 digest is
+\begin{center}\footnotesize\ttfamily
+caed2a3e878b96b31c4974a3ed62f8abdcd5a6fd72cec1a586b91438c4264e19
+\end{center}
+The archive contains the programs, their inputs, and the source
+objects needed to rebuild the census offline.
+
+\subsection*{What the verifier checks}
+The input to the family proofs is a list of directed physical charts.
+An abstract quotient, an orientation, and the actual list of directed
+pairs carry different information. The verifier therefore checks both
+the finite inequalities and the identifications that connect successive
+parts of the proof. All paths below are relative to the extracted
+\path{certificates/} directory.
+\begin{table}[htbp]
+\centering\small
+\caption{Finite inputs and their roles in the upper bound.}
+\label{tab:data}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Files & Verification \\ \midrule
+\path{census/raw-16-5.zip} &
+Reconstruct quotient orbits, screen physical realizations, and check
+integer upper bounds and attaining laws for 477 terminal classes.
+Of these, 121 have value strictly above \(16/5\).\\
+\path{census_join.py} &
+Match the 169 surviving bases, with their multiplicities, to
+1,288 physical orientations in the rank-six recovery.\\
+\path{anchors/} &
+Check the nine upper bounds at a maximizing anchor, including
+the example of Appendix~\ref{app:certificate}.\\
+\path{triangles/} &
+Verify the mixed-word prescriptions and error bounds for all
+102 repeated-triangle classes and the rational cover of 4,129
+boxes in the averaging argument.\\
+\path{cycles/three-cycle-proof.zip} &
+Check the orbit and loss bounds for the three five-hat classes,
+including 400 comparisons for the first two classes and 224
+involving the third.\\
+\path{books/} &
+Enumerate 101,477 placements of the two-hub charts in 8,371
+orbits and verify the loss or product bound in each orbit.\\
+\path{seven/} &
+Enumerate 14,736 alignments. The joint loss excludes 14,706,
+and the other 30 admit a product bound.\\
+\path{partition/} &
+Compute the oriented interior invariants, price the mixed
+triangle and seven-hat case, and enumerate the 131 cross-family
+class--normal combinations for the paired loss test.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In the full computation, the census is generated from source.
+The verifier reprices its terminal classes, identifies the actual
+directed charts supplied to the four family calculations, and checks
+the competing-anchor and separation hypotheses on this same list.
+The totals in Table~\ref{tab:data} report the sizes of those
+computations. The covering arguments in the text explain why they
+suffice uniformly in the number of physical hats.
+
+\Needspace{8\baselineskip}
+\subsection*{How to run it}
+Use a writable directory, Python 3.10 or newer with NumPy, Git, and
+a C++17 compiler supporting signed 128-bit integers. If starting
+from the PDF alone, save the attachment with a PDF reader or with
+Poppler.
+\begin{verbatim}
+pdfdetach -savefile certificates.zip -o certificates.zip Levine-Hat-Game.pdf
+\end{verbatim}
+Unpack the archive once, then run the following command to regenerate
+the native census and verify the remaining comparisons.
+\begin{verbatim}
+unzip -q certificates.zip
+python3 -B certificates/run_sharp.py --jobs 4 --receipt full.json
+\end{verbatim}
+To start from the stored census instead, run
+\begin{verbatim}
+python3 -B certificates/run_sharp.py --stored --receipt stored.json
+\end{verbatim}
+Use Python with assertions enabled in both modes. Each command checks
+the indexed inputs and writes a receipt only after the finite tests
+pass. The field \path{native_inputs_regenerated} distinguishes the
+two modes. The directory \path{audit/} contains reference receipts
+and transcripts for comparison. The Lean development is separate.
+It formalizes, among other results, the measurable lower bound and
+the transfer of a finite upper bound to measurable strategies. Its
+proof of the unrestricted upper bound is still incomplete.
+
+\begin{thebibliography}{9}
+\bibitem{buhler}
+J. Buhler, C. Freiling, R. Graham, J. Kariv, J. R. Roche,
+M. Tiefenbruck, C. Van Alten and D. Yeroshkin.
+On Levine's notorious hat puzzle.
+\emph{Integers} \textbf{21A} (2021), Paper A8.
+\href{https://math.colgate.edu/~integers/graham8/graham8.pdf}{Journal article}.
+
+\bibitem{heilman}
+S. Heilman and O. Tamuz.
+A Fourier approach to Levine's hat puzzle. 2025.
+\href{https://arxiv.org/abs/2503.09042}{arXiv:2503.09042}.
+
+\bibitem{bouquet}
+C. Bouquet, S. Chikhi, T. Charles, Y. Zhou and E. Wang.
+An analytical framework for the Levine hats problem: new strategies,
+bounds and generalizations. 2025, revised 2026.
+\href{https://arxiv.org/abs/2508.01737v2}{arXiv:2508.01737v2}.
+
+\bibitem{pei}
+Jonathan Pei. A strict improvement to the upper bound for the two-player
+infinite Levine hat problem: an exact computer-assisted proof.
+Manuscript, August 2, 2026.
+\end{thebibliography}
+\end{document}

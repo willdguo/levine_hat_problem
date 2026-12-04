@@ -750,7 +750,10 @@ void check_orbit(const std::vector<int> &quotient, int leader_sum, int active) {
             if (reduce(index, next)) {
                 insert(next, index);
                 ++nr;
+                // The published rank-four survey counts branches before this rank-five pruning step.
+#ifndef LEVINE_RANK4_UNPRUNED
                 if (!viable(viable, next, nr)) continue;
+#endif
             }
             int lower = ((remaining >> pivot) & 1) ? index : 0;
             graph.push_back(word);

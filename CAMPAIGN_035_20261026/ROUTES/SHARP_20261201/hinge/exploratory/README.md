@@ -1,3 +1,0 @@
-# Superseded exploratory checks
-
-These programs collapse exterior witness signs to one representative. Such a collapse allows a fixed common price after averaging. For an adaptive price depending on the conditioned ratios, the resulting term does not automatically use the unconditional decoder-loss budget. The evidence for the book-elimination theorem is the separate [unconditional physical expectation verifier](../physical_book_check.py). It keeps all relevant distinct exterior hats and integrates their independent signs before choosing each price. Neither this folder's prototype nor its log is a certificate for that theorem.

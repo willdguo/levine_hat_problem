@@ -1,5 +1,0 @@
-# Central band at signed score 201/320
-
-Start with the immutable 921-leaf proof-only cover at signed score 1571/2500. Rebuild the native physical systems at the new strict premise \(t=201/320\), so a historical pass has no force until its multipliers have been re-priced. The requested band is \([.85,.865]\) in the physical maximum and \([.5,1]\) in exterior density. A complete finite-game argument must also use the pinned sparse/crossed-plane reduction and cover all other coefficient bands.
-
-Use one serialized computation. Accept immediately when the paid analytic estimate reaches the new target. Scan all other leaves at the new premise with actual certified arithmetic before costly repair. Record an exact weak upper even when it misses the target, together with a reproducible reference to its exact old donor (or save the adapted integer multipliers if their layout changed). Try the native+matched+kernel+lex+raw row system and existing donors before introducing a new Fano object. Search/discovery choices never determine whether a rectangle passes. The terminal condition is a closed rational rectangle cover, independently reconstructable at the new premise.

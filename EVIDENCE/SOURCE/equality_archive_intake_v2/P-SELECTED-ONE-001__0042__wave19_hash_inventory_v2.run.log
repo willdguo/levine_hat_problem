@@ -1,3 +1,0 @@
-process_exit=2
-stderr=missing explicit inventory entry: EVIDENCE/R-WALSH-MAX/alarm_with_heartbeat_v1.pl
-result=FAILED_CLOSED_BEFORE_MANIFEST_WRITE

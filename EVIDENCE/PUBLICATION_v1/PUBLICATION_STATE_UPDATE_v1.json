@@ -1,9 +1,0 @@
-{
-  "operation": "publication completion and supplied human audit status",
-  "proof_bodies_changed": false,
-  "status_lines_advanced": 14,
-  "previous_ledger_sha256": "73697e714514ded85050f630a8af28972bf7fb6a61ca78fa8dcc17ec5f6b3e48",
-  "new_ledger_sha256": "37c19254747429fba417ba71b90da011dda64dfe2a98109c8b90d195cd4e4412",
-  "new_state_sha256": "e077131a052c6ffb0eebc00a8b96217594eb07b1fa897a1b932b0a3830c7430b",
-  "package_manifest_sha256": "4e341e5e9f5e4f325761467db63b836e05b54d75ebdc6a50b04e0e001c137e65"
-}

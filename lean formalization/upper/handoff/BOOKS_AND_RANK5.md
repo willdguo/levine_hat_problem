@@ -72,8 +72,9 @@ For an independent full native witness run, use the following commands from the 
 ```sh
 repo=$(pwd)
 work=$(mktemp -d)
-catdir="$repo/CAMPAIGN_035_20261026/ROUTES/SHARP_20261201/catalogue_16_5"
-weights="$repo/research_checkpoints/levine_v2/physical_extensions_20261128/sources_by_packet/Levine_physical_extensions_v1/experiments/catalogue_reference/raw_weights.txt"
-c++ -O3 -std=c++17 "$repo/lean formalization/upper/handoff/rank5/capture.cpp" -o "$work/capture"
-(cd "$work" && ./capture "$catdir/quotients/quotient-rank-5.data" "$weights" 0 4348 15)
+handoff="$repo/lean formalization/upper/handoff"
+unzip -p "$repo/paper/certificates.zip" certificates/census/raw-16-5.zip > "$work/census.zip"
+unzip -p "$work/census.zip" catalogue_16_5/quotients/quotient-rank-5.data > "$work/quotients.data"
+c++ -O3 -std=c++17 "$handoff/rank5/capture.cpp" -o "$work/capture"
+(cd "$work" && ./capture quotients.data "$handoff/raw_weights.txt" 0 4348 15)
 ```

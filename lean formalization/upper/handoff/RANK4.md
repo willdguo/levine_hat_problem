@@ -23,7 +23,7 @@ The starting GitHub revision was `ff6695017a1df72fe1ed3e7b68f41ea97cc57b5d`. The
 
 ## Reproduction on a fresh checkout
 
-The checked Lean sources themselves contain all needed witness data. From the repository root, the following commands regenerate the numerical discoveries in scratch space. The helpers require C++17, Python 3.11, NumPy and SciPy. `capture.py` reads the same pinned C++ source and price bank as the release. Run these commands **only after resumption**.
+The checked Lean sources themselves contain all needed witness data. From the repository root, the following commands regenerate the numerical discoveries in scratch space. The helpers require C++17, Python 3.11, NumPy and SciPy. `capture.py` takes the quotient table from the [manuscript certificates](../../../paper/certificates.zip) and uses the shared recorder in `rank5/capture.cpp` with rank-five pruning disabled. Both surveys use the release price bank in `raw_weights.txt`.
 
 ```sh
 export LEVINE_RANK4_WORK="${TMPDIR:-/tmp}/levine-r4-signed"

@@ -1,5 +1,0 @@
-{"layout": [2, 4, 6, 8], "normal": 1, "result": "pass", "ceiling": "155/48", "nodes": 2258, "leaves": 1}
-{"layout": [2, 4, 6, 9], "normal": 1, "result": "pass", "ceiling": "155/48", "nodes": 2803, "leaves": 49}
-{"layout": [0], "normal": 2, "result": "pass", "ceiling": "155/48", "nodes": 758, "leaves": 0}
-{"layout": [9], "normal": 2, "result": "pass", "ceiling": "2257/1024", "nodes": 1, "leaves": 0}
-{"layout": [], "normal": 3, "result": "pass", "ceiling": "155/48", "nodes": 797, "leaves": 0}

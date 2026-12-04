@@ -1,9 +1,0 @@
-# MANY_CLASSES adversarial continuation v1
-
-Continue the same fresh preliminary kill context after frozen KILL_DELIVERABLE_v1.md. This is adversarial mechanism testing, not an independent search wave. User explicitly requests this worker in parallel with a constructive worker.
-
-Allowed inputs remain exactly S-0001, KILL_BRIEF_v1, the three original baseline snapshots, your own kill artifacts, this continuation and your personally created adversarial artifacts. Do not read the constructive brief/deliverable or another live route. No child agents, public web or mathematical execution. Named-source/runtime/timeout/log/output/root-preregistration rules remain in force for any subsequently proposed computation.
-
-Attack the actual proposed high-class reduction. Determine whether scores near171/16 can survive inflation to ten or more classes, or whether a plausible existential merge/compression or independent-bit bound has a precise counterexample. Test the reverse monotonicity assertion separately and record its exact scope. Prefer explicit parametric constructions and exact calculations over generic inability. Distinguish C from graphic rank and retain all original fair bits; verify every nonsharp restriction whenever claiming an admissible counterexample. If no counterexample to the high-class theorem is found, isolate the strongest plausible obstruction to the proposed proof mechanisms, with a decisive test. A strong high-class example below171/16 is not evidence against S-0001.
-
-Write early arguments and freeze ADVERSARIAL_DELIVERABLE_v1.md. Every assertion at most self-audited. No route closure before the full cadence for an exact obstruction. Send the root substantive version-bound findings; the constructive worker receives none until its independent deliverable is frozen and root grants a same-family synthesis amendment.

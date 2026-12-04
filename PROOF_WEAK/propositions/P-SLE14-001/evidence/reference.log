@@ -1,6 +1,0 @@
-source=wave3_universal_checker_v6.cpp
-status=complete
-timeout_seconds=900
-arithmetic=integer
-signed_vectors=2187
-loopless_rgs_partitions=65766991

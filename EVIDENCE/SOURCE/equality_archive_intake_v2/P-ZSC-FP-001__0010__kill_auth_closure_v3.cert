@@ -1,8 +1,0 @@
-{
-  "authenticated_unique_paths": 221,
-  "manifest_v3_sha256": "91ab4f44aa970464f49d6fbc0b2f715d8b878e87f93e0186eda9187b2e111586",
-  "output_sha256": "f1e898c9f14e563e89a53b07db49eb6b52ba0ca1e906007c92d5d1141b9edbf6",
-  "result": "PASS",
-  "source": "EVIDENCE/R-ZEROSHARP-COMP/kill_check_v3.py",
-  "source_sha256": "4b03a78e77c322e5bb07a76e3397aab674332477fbc87f42ab2a77213b31ce66"
-}

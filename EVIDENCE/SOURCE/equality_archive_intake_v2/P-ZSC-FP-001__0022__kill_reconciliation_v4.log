@@ -1,7 +1,0 @@
-mode=INDEPENDENT-RECONCILIATION-V4
-status=PASS
-stdin=DEVNULL
-network=not_used
-command=python3 EVIDENCE/R-ZEROSHARP-COMP/kill_reconcile_v4.py
-elapsed_seconds=1.723905
-cpu_seconds=1.692576

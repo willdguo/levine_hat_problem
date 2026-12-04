@@ -1,8 +1,0 @@
-{
-  "expected.json": "a7d478609f3d3382e2c4b3d6b156d29b17aa6ce0796d14f422168a12ac0e122b",
-  "geometry.py": "b1ff70044be15c7dc6b70a4c518dbd71320adcdc1e1435ca21aa9910d2c53a90",
-  "models.json": "47768b8937274c97bf9a94873427c6bcd83be8721daf1345cfb14f4a9da6ba6d",
-  "seven.tex": "98981e44c9a6f71120698e7f3561befa7d8e49be0f280ab6bca5b3a5eb2f6852",
-  "verify.py": "178a2d13e003efc05975e5653a96f66d428dd66f6b1ba6c5e97324bfc28c6cc9",
-  "weighted_product.py": "54e76a5e4be6befbf1622ea91cae8afc385c3d1d992a2da70f82f8b6042abf7d"
-}

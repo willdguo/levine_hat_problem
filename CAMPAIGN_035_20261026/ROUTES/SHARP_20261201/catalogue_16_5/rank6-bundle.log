@@ -1,3 +1,0 @@
-/Users/williamguo/Documents/codex/Levine Hat Problem/CAMPAIGN_035_20261026/ROUTES/SHARP_20261201/catalogue_16_5/rank6_bundle.py:68: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
-  opt=linprog([0.]*15+[1.],A_ub=np.column_stack((A,-np.ones(len(A)))),b_ub=np.zeros(len(A)),A_eq=[[1]*15+[0]],b_eq=[1.],bounds=[(0,1)]*15+[(0,None)],method='highs',options={'threads':1})
-r6-00064-00079 85 78 {'gradient-intrinsic': 78, 'certified': 7}
