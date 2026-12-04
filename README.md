@@ -30,7 +30,7 @@ The conjecture was $\max_\pi A_4(\pi)=171/16$. The remaining case consisted of p
 
 ## August 2026 · The original outside improvement
 
-Buhler et al. had proved $7/20\le V_2\le81/224$ and proposed studying the rank-four matrix. In his **2 August** manuscript, Jonathan Pei improved their upper bound to $809/2240$, a gain of $1/2240$. Pei showed that at least three of the fifteen rank-three restrictions fall strictly below the local maximum. On **24 August**, a further analysis of the rank-four cases brought the upper bound down to $805/2240=23/64$, the starting point for the September project. [Buhler et al., *On Levine’s Notorious Hat Puzzle*][buhler] · [August results and source details][august]
+Buhler et al. had proved $7/20\le V_2\le81/224$ and proposed studying the rank-four matrix. In his **2 August** manuscript, Pei improved their upper bound to $809/2240$, a gain of $1/2240$, by showing that at least three of the fifteen rank-three restrictions fall strictly below the local maximum. On **24 August**, a further analysis of the rank-four cases brought the upper bound down to $805/2240=23/64$, the starting point for the September project. [Buhler et al., *On Levine’s Notorious Hat Puzzle*][buhler] · [August results and source details][august]
 
 [affine]: https://github.com/willdguo/levine_hat_problem/tree/2f0f9311a93b446906a613671faf3f6adcb443e4/research_checkpoints/levine_v2/affine_20261119
 [walsh]: https://github.com/willdguo/levine_hat_problem/tree/2f0f9311a93b446906a613671faf3f6adcb443e4/research_checkpoints/levine_v2/walsh_hinge_20261128

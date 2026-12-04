@@ -27,10 +27,10 @@
 \setlength{\emergencystretch}{1.5em}
 \raggedbottom
 \title{The value of Levine's two-player hat problem}
-\author{William Guo\thanks{\href{mailto:willguo6@seas.upenn.edu}{\texttt{willguo6@seas.upenn.edu}}}
- \and Jonathan Pei\thanks{\href{mailto:jonpei@sas.upenn.edu}{\texttt{jonpei@sas.upenn.edu}}}
- \and Vincent Zhang\thanks{\href{mailto:vsyzhang@seas.upenn.edu}{\texttt{vsyzhang@seas.upenn.edu}}}}
-\date{University of Pennsylvania}
+\author{William Guo\thanks{University of California San Diego. \href{mailto:wig001@ucsd.edu}{\texttt{wig001@ucsd.edu}}}
+ \and Jonathan Pei\thanks{University of Pennsylvania. \href{mailto:jonpei@sas.upenn.edu}{\texttt{jonpei@sas.upenn.edu}}}
+ \and Vincent Zhang\thanks{University of Pennsylvania. \href{mailto:vsyzhang@seas.upenn.edu}{\texttt{vsyzhang@seas.upenn.edu}}}}
+\date{}
 \begin{document}
 \embedfile[filespec=certificates.zip,ucfilespec=certificates.zip,
  mimetype=application/zip,afrelationship=Supplement,
@@ -51,37 +51,51 @@ most one quarter of the excess for the unrestricted game. Taking the
 supremum proves the upper bound for arbitrary measurable strategies.
 \end{abstract}
 
-\section{The game and the value}\label{sec:game}
+\section{Background}
 
 Alice and Bob each wear a stack of hats indexed by the positive integers.
-The colours on the two stacks are independent fair signs, with \(+1\) denoting
-white. Each player sees the entirety of the other stack, then names the position
-of a hat on their own stack. They win if both named hats are white.
+Each hat is independently white or black with equal probability.
+The players agree on their strategy in advance. Each sees only the other
+stack, and they simultaneously name positions on their own stacks.
+They win if both named hats are white.
 
-Write \(X=(X_i)_{i\ge1}\) for Alice's stack and \(Y=(Y_j)_{j\ge1}\) for Bob's.
+Write \(X=(X_i)_{i\ge1}\) for Alice's stack and \(Y=(Y_j)_{j\ge1}\) for Bob's,
+with \(+1\) denoting white.
 A strategy is a pair of measurable maps \(f,g:\{\pm1\}^{\mathbb N}\to\mathbb N\),
 with the product \(\sigma\)-algebra on the domain. The selected signs are
 \(X_{f(Y)}\) and \(Y_{g(X)}\). Let \(V_2\) be the supremum of the win
 probability over all such strategies.
+
+Khovanova presented the puzzle for a hundred players in April 2011 and
+credited Lionel Levine with its invention. In the discussion, Levine
+recalled writing to Peter Winkler about the problem in 2010
+\cite{khovanova,levine-comment}. The thread also gives a two-player
+strategy. Each player names the position of the first white hat they see.
+They win precisely when the two first white hats occupy the same position,
+an event of probability \(\sum_{k\ge1}4^{-k}=1/3\).
+
+In 2014, Carter, Reyes, Rosenberg and Tiefenbruck found a recursive strategy
+on triples attaining \(7/20\). Kariv and Yeroshkin found it independently.
+Buhler et al.\ described the strategy, proved the upper bound
+\(81/224\) and conjectured that \(V_2=7/20\)
+\cite[Theorem~2, Conjecture~2 and Sect.~3]{buhler}.
+Heilman and Tamuz derived an upper bound using the first Fourier
+coefficients of a selection rule \cite{heilman}. Bouquet et al.\ gave a
+strategy on blocks of five attaining \(7/20\) \cite{bouquet}.
+The second author used a rank-four affine matrix to sharpen the
+\(81/224\) upper bound to \(809/2240\) \cite{pei}.
+
+\section{The two-player value}\label{sec:game}
 
 \begin{theorem}\label{thm:hat-value}
 The value of Levine's two-player hat game is \(V_2=7/20\).
 The supremum is attained.
 \end{theorem}
 
-A recursive strategy on triples attains \(7/20\). Buhler et al.\ credit
-its independent discovery to Carter, Reyes, Rosenberg and Tiefenbruck and
-to Kariv and Yeroshkin. Buhler et al.\ proved the upper bound \(81/224\) and
-conjectured that the strategy was optimal
-\cite[Theorem~2, Conjecture~2 and Sect.~3]{buhler}. Heilman and Tamuz
-studied the game through the first Fourier coefficients of its selection rules
-\cite{heilman}. Bouquet et al.\ gave a five-hat construction attaining
-the same probability \cite{bouquet}. In his August 2 manuscript, Jonathan Pei
-used the rank-four affine matrix to improve the upper bound from
-\(81/224\) to \(809/2240\) \cite{pei}. Our contribution is the matching
-upper bound. It is computer-assisted. The finite inequalities and the
-programs that check them accompany the manuscript. The Lean formalization
-is in progress.
+The recursive strategy on triples gives the lower bound. Our contribution
+is the matching upper bound for all measurable strategies. The proof
+uses finite computations, with the certificates and verification programs
+described in Appendix~\ref{app:data}. The Lean formalization is in progress.
 
 \subsection{Signed payoff and an attaining strategy}
 
@@ -766,7 +780,8 @@ $e\le3(C-B)/4<3/80$.
 
 The three maximizing frequencies have pairwise differences in
 $Z^\perp$. They divide the mixed words into three quarters of the
-cube, each specifying a positive and a negative head. Their
+cube. We call the three input hats at the triangle's vertices its
+heads. Each quarter specifies one positive and one negative head. Their
 prescription gives every repeated position score $1/2$ when averaged
 over all inputs, since on a monochromatic triangle its contrast is
 zero. Changing the frequency on mass $e$ lowers any such score by at
@@ -1097,8 +1112,8 @@ frequencies to the anchor agree precisely when their difference belongs
 to $\{0,a\}$. Write $x\in\{-,+\}^5$ for the observed signs on the
 chart's five input hats. The comparison assigns every mixed word $x$
 a reference cell $c(x)\in\{0,\ldots,4\}$ and every cell $i$ a distinct
-full frequency $r_i$. The actual selector may choose any of the sixteen
-full frequencies at every word.
+full frequency $r_i$. The comparison allows all sixteen frequencies
+at each word, including every frequency available to the actual selector.
 
 For the first two charts, read $x$ in the cyclic order in the table.
 A cell is the index, starting at zero, of a falling arc $(+,-)$.
@@ -1950,6 +1965,16 @@ the transfer of a finite upper bound to measurable strategies. Its
 proof of the unrestricted upper bound is still incomplete.
 
 \begin{thebibliography}{9}
+\bibitem{khovanova}
+T. Khovanova.
+\href{https://blog.tanyakhovanova.com/2011/04/how-many-hats-can-fit-on-your-head/}{How many hats can fit on your head?}
+\emph{Tanya Khovanova's Math Blog}, April 8, 2011.
+
+\bibitem{levine-comment}
+L. Levine. Comment 10 on T. Khovanova, \emph{How many hats can fit on your head?}
+April 23, 2011.
+\href{https://blog.tanyakhovanova.com/2011/04/how-many-hats-can-fit-on-your-head/#:~:text=When%20I%20wrote%20to%20Peter%20Winkler}{Comment in the original discussion}.
+
 \bibitem{buhler}
 J. Buhler, C. Freiling, R. Graham, J. Kariv, J. R. Roche,
 M. Tiefenbruck, C. Van Alten and D. Yeroshkin.
@@ -1969,7 +1994,7 @@ bounds and generalizations. 2025, revised 2026.
 \href{https://arxiv.org/abs/2508.01737v2}{arXiv:2508.01737v2}.
 
 \bibitem{pei}
-Jonathan Pei. A strict improvement to the upper bound for the two-player
+J. Pei. A strict improvement to the upper bound for the two-player
 infinite Levine hat problem: an exact computer-assisted proof.
 Manuscript, August 2, 2026.
 \end{thebibliography}

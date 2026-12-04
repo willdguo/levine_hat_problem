@@ -1,0 +1,21 @@
+# Local credentials and environment configuration
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+.netrc
+.git-credentials
+.pypirc
+.aws/
+.ssh/
+id_rsa
+id_ed25519
+id_ecdsa
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Finder metadata can contain local file and folder names.
+.DS_Store
