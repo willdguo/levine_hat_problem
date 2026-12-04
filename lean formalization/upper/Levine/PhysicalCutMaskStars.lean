@@ -1,5 +1,6 @@
 import Levine.PhysicalCutMaskPrice
 import Levine.LowStarChart
+import Levine.GradientMask
 
 /-! Reconstruction can enumerate only the stars which belong to the
 actual cut space. Isolated ambient hats are harmless because the chosen

@@ -78,16 +78,17 @@ private theorem neither_unit_nor_zero : ∀ a : Fin 4,
 
 /-- All columns of any four systematic physical rows lie in one of the
 25 maximal masks. The four pivot columns give the coordinate units. -/
-theorem physical_masks {n m : ℕ} (i j : Point → Fin n) (piv : Fin m → Point)
-    (b : Module.Basis (Fin m) Bit (LinearMap.range (cutMap i j)))
-    (sys : ∀ t a, (b t).val (piv a) = if t = a then 1 else 0) (select : Fin 4 ↪ Fin m) :
+theorem masks_of_pivots {n m : ℕ} (i j : Point → Fin n) (piv : Fin m → Point)
+    (determines : Determines i j piv) (select : Fin 4 ↪ Fin m) (row : Fin 4 → Point → Bit)
+    (physical : ∀ t, row t ∈ LinearMap.range (cutMap i j))
+    (sys : ∀ t a, row t (piv a) = if select t = a then 1 else 0) :
     ∃ M ∈ roster, Forbidden.units M = true ∧
-      ∀ v, M.testBit (word (fun t => (b (select t)).val v)).val = true := by
-  obtain ⟨c, edges⟩ := four_axes i j piv b sys select
+      ∀ v, M.testBit (word (fun t => row t v)).val = true := by
+  obtain ⟨c, edges⟩ := physical_minor i j piv determines select row physical sys all_placements
   let M := mask (word (c 0)) (word (c 1)) (word (c 2)) (word (c 3))
   have units (a : Fin 4) : M.testBit (unit a).val = true := by
     have h := mask_pair c _ (edges (piv (select a)))
-    have he : (fun t => (b (select t)).val (piv (select a))) = coordinate a := by
+    have he : (fun t => row t (piv (select a))) = coordinate a := by
       funext t
       simp [sys, coordinate, Pi.single_apply, eq_comm]
     simpa only [he, word_coordinate, M] using h
@@ -95,6 +96,16 @@ theorem physical_masks {n m : ℕ} (i j : Point → Fin n) (piv : Fin m → Poin
     simp only [Forbidden.units, Bool.and_eq_true]
     exact ⟨⟨⟨units 0, units 1⟩, units 2⟩, units 3⟩
   exact ⟨M, Forbidden.covers _ _ _ _ hu, hu, fun v => mask_pair c _ (edges v)⟩
+
+/-- All columns of any four systematic physical rows lie in one of the
+25 maximal masks. The four pivot columns give the coordinate units. -/
+theorem physical_masks {n m : ℕ} (i j : Point → Fin n) (piv : Fin m → Point)
+    (b : Module.Basis (Fin m) Bit (LinearMap.range (cutMap i j)))
+    (sys : ∀ t a, (b t).val (piv a) = if t = a then 1 else 0) (select : Fin 4 ↪ Fin m) :
+    ∃ M ∈ roster, Forbidden.units M = true ∧
+      ∀ v, M.testBit (word (fun t => (b (select t)).val v)).val = true :=
+  masks_of_pivots i j piv (determines_of_systematic i j piv b sys) select
+    (fun t => (b (select t)).val) (fun t => (b (select t)).property) (fun t a => sys (select t) a)
 
 theorem forbidden_chords {n m : ℕ} (i j : Point → Fin n) (piv : Fin m → Point)
     (b : Module.Basis (Fin m) Bit (LinearMap.range (cutMap i j)))

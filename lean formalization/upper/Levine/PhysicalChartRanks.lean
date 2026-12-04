@@ -1,4 +1,5 @@
 import Levine.UpperSeven
+import Levine.PhysicalChartPredicate
 
 /-! A proof on the normalized graphs can test the actual player's rule
 on any number of hats. An invertible change of the four formal coordinates
@@ -11,10 +12,6 @@ open Anchor CutSpace FiniteGame GraphRelabel QuotientBridge SpaceCensus ArchiveP
 open private admissible from Levine.CensusStars
 open private compose from Levine.CensusPruning
 open private odd_change distinct_change from Levine.ArchivePhysicalBase
-
-def Checked (b : Basis) : Prop := ∀ {n : ℕ} (i j : Point → Fin n), (∀ v,i v≠j v) → IsOdd i j →
-  LinearMap.range (projected i j)=decode b → ∀ f : Word n → Four →ₗ[Bit] Bit,
-    High i j f → VisibleCensus.Listed i j
 
 theorem undo {n : ℕ} (i j : Point → Fin n) (c : Change)
     (listed : VisibleCensus.Listed (c.head i j) (c.head j i)) : VisibleCensus.Listed i j := by

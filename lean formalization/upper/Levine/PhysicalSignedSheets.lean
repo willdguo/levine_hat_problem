@@ -6,7 +6,7 @@ can consequently occur on distinct local words and on distinct graphs. -/
 namespace Levine.LowSigned.WordFields
 open Anchor CutSpace FiniteGame GradientMask GradientMixture GradientPacked GradientPackedTable
 open GradientOrientation QuotientBridge SpaceCensus SpaceCensus.Packed Finset
-open private balanced balanced_value from Levine.LowSignedUniform
+open private balanced balanced_value from Levine.LowSignedUniformArithmetic
 open private bits_xor from Levine.GradientCutIndex
 open private encode_lt from Levine.Quotient.RankOne
 open scoped BigOperators

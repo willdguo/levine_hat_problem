@@ -1,0 +1,52 @@
+import Levine.GraphSpanKernelRoots
+import Levine.Quotient.CensusBoolean
+import Levine.RankThreeLowCharts.Data29
+import Levine.RankThreeLowData
+
+namespace Levine.RankThreeLowCharts
+open GraphCutSpan.Kernel
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+def terminal504 (_ : Nat) (s : List Nat) := index504.hits (RankThreeLowData.stars 504) s
+
+theorem tags504 : row504.agrees = true := by kernel_check_true
+
+private theorem part504_0 : Segment (row504.slot terminal504) 0 4 :=
+  @segment _ 0 4 (by kernel_check_true)
+private theorem part504_4 : Segment (row504.slot terminal504) 4 8 :=
+  @segment _ 4 4 (by kernel_check_true)
+private theorem part504_8 : Segment (row504.slot terminal504) 8 12 :=
+  @segment _ 8 4 (by kernel_check_true)
+private theorem part504_12 : Segment (row504.slot terminal504) 12 16 :=
+  @segment _ 12 4 (by kernel_check_true)
+private theorem part504_16 : Segment (row504.slot terminal504) 16 20 :=
+  @segment _ 16 4 (by kernel_check_true)
+private theorem part504_20 : Segment (row504.slot terminal504) 20 24 :=
+  @segment _ 20 4 (by kernel_check_true)
+private theorem part504_24 : Segment (row504.slot terminal504) 24 28 :=
+  @segment _ 24 4 (by kernel_check_true)
+private theorem part504_28 : Segment (row504.slot terminal504) 28 32 :=
+  @segment _ 28 4 (by kernel_check_true)
+private theorem part504_32 : Segment (row504.slot terminal504) 32 36 :=
+  @segment _ 32 4 (by kernel_check_true)
+private theorem part504_36 : Segment (row504.slot terminal504) 36 40 :=
+  @segment _ 36 4 (by kernel_check_true)
+private theorem part504_40 : Segment (row504.slot terminal504) 40 44 :=
+  @segment _ 40 4 (by kernel_check_true)
+private theorem part504_44 : Segment (row504.slot terminal504) 44 48 :=
+  @segment _ 44 4 (by kernel_check_true)
+private theorem part504_48 : Segment (row504.slot terminal504) 48 52 :=
+  @segment _ 48 4 (by kernel_check_true)
+private theorem part504_52 : Segment (row504.slot terminal504) 52 56 :=
+  @segment _ 52 4 (by kernel_check_true)
+private theorem part504_56 : Segment (row504.slot terminal504) 56 60 :=
+  @segment _ 56 4 (by kernel_check_true)
+private theorem part504_60 : Segment (row504.slot terminal504) 60 64 :=
+  @segment _ 60 4 (by kernel_check_true)
+
+theorem replay504 : row504.run terminal504 = true :=
+  row504.run_of_segment terminal504 (n:=64) (by decide) (combine (combine (combine (combine part504_0 part504_4) (combine part504_8 part504_12)) (combine (combine part504_16 part504_20) (combine part504_24 part504_28))) (combine (combine (combine part504_32 part504_36) (combine part504_40 part504_44)) (combine (combine part504_48 part504_52) (combine part504_56 part504_60))))
+
+end Levine.RankThreeLowCharts

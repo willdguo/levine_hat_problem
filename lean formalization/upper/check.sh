@@ -32,7 +32,16 @@ for file in Levine/TriangleBalance/*.lean Levine/Terminal/Group*.lean \
   Levine/RankThreeSingleMatrix.lean Levine/RankThreeSingleChecks/Range*.lean \
   Levine/RankFourMarkedData/Range*.lean Levine/RankFourMarkedData/All.lean \
   Levine/BookJoint/PackedTable*.lean Levine/BookJoint/PackedRight*.lean \
-  Levine/BookPairProgress/EndpointGroup*.lean Levine/RankThreeMass26Prices/Part*.lean \
+  Levine/BookPairProgress/EndpointGroup*.lean \
+  Levine/BookPairProgress/ResidualTree*.lean Levine/BookPairProgress/ResidualEndpoint*.lean \
+  Levine/BookPriceWindows/Row*.lean \
+  Levine/BookPairProgress/ResidualArithmetic*.lean Levine/BookPairProgress/ResidualSupport*.lean \
+  Levine/ResidualTransfers/Data*.lean Levine/ResidualTransfers/Tree*.lean \
+  Levine/ResidualTransfers/Check*.lean Levine/ResidualTransfers/Row*.lean \
+  Levine/RankFiveSigned/Cuts*.lean Levine/RankFiveSigned/ExtraCuts*.lean \
+  Levine/RankFiveSigned/Terminals*.lean Levine/RankFiveSigned/Priced*.lean \
+  Levine/RankFiveSigned/Leaf[0-9]*.lean \
+  Levine/RankThreeMass26Prices/Part*.lean \
   Levine/SingleCutMatrix5.lean Levine/RankFourDoubleMarkedBounds.lean \
   Levine/RankFiveDoubleMarkedBounds.lean \
   Levine/RankSevenData/*.lean Levine/SmallCutData/*.lean Levine/WeightedStarData/*.lean

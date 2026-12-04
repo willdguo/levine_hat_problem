@@ -1,0 +1,60 @@
+# Rank four at pause
+
+The starting GitHub revision was `ff6695017a1df72fe1ed3e7b68f41ea97cc57b5d`. The rank-four graph obligation remains open. The three evidence levels below matter when resuming.
+
+## Checked in Lean
+
+- Lean 4.24.0 accepted `Levine.GraphSpanRoot.visit_of_branches` and `run_of_first` against the `withNat` version of `GraphSpanSearch.visit`. These are generic ways to split a proof of exhaustive graph traversal. There is also a bare-core splitter in `GraphSpanKernelRoots.lean`.
+- Lean compiled `Levine.RankFourSigned.Chart1028.Chart` and `Membership` with a 500 MiB memory cap. The kernel proved `Chart1028.table_agrees`, which checks the optimized vertex/address buckets against the chart’s vertex lists and address function. This does **not** prove acceptance of the traversal.
+
+## Replayed outside Lean
+
+- The native rank-four physical census reproduced the exact 273 signed records in the sealed release. Its output SHA-256 is `77dca0baad0eb8a57a365611c62f5f233580f298c79a21f1defe7043dbe219f0`. The search considered 2,874,551 undirected candidates after its root symmetry and unsigned screens. The uniform signed test left 4,704 orientations on 3,046 layouts across 87 chart representatives. After the weighted tests, the 273 records occupy 38 charts and 266 distinct unordered star multisets. They exactly match Lean’s raw indices 1193 through 1465, with published indices 166 through 333.
+- Among these 168 published signatures there are 165 distinct ordered star lists. Of the 1,024 normalized orientations per list, 208 pass the uniform price. The published list accounts for 168 of these. Exact integer evaluation excludes the other 40, including four new nonnegative price vectors obtained by LP discovery. Those vectors can be recovered from `extra.py`. The source in `Levine/RankFourSigned` represents all these checks. The full `PositiveLayouts.listed` proof was awaiting its Lean build at pause.
+- The independent `scan_chart.cpp` uses the least uncovered edge, counts both incidences including equal star masks, and records every reachable binary cut space. For all 5,952 chart representatives it visited 2,772,215,835 nodes and 323,861,725 finished layouts. Surjectivity of the projected cut space, the odd-graph condition and the 16 marked bounds leave 5,601,926 layouts on 2,133 charts. This enumeration does not divide by chart symmetries. The per-chart results are in `rank4/cutclasses.tsv`, with columns `chart mass nodes completed residual partial_spaces`. The native release replay before and after weighted pricing is in `rank4/uniform.tsv` and `rank4/signed.tsv` respectively. In the former, the columns are chart, number of uniform-positive orientations, then vertex stars. In the latter they are chart, normalized orientation, then vertex stars.
+- Chart 1028 has basis `[1,10,80,640]` and mass 48. Its 453,537 nodes yield 65,888 completed layouts. The marked screens leave 11,688 layouts representing 1,044 cut masks. Four exterior prices cover 1,014 masks. The remaining 30 give 960 layouts in 52 unsigned orbits under a stabilizer of size 24. Eight orbits reach published positive layouts (96 occurrences); all 1,024 orientations of each of the other 44 orbits pass the uniform upper bound. These counts were checked outside Lean.
+
+## Outstanding Lean work
+
+1. Build `Levine.SignedStarTerminal`, then `Levine.RankFourSigned.PositiveLayouts`. The latter’s hypothesis identifies an unsigned leaf with one of the actual 266 archived layouts. It does not claim that every physical graph occurs among them. The sources include 2,275 cut profiles for the terminal checks, reusing 507 existing profiles.
+2. Build the chart-1028 submodules `MaskPrices` and `Routes`. The former uses `PhysicalCutMasks.Exterior.Certificate.rejects` with `ChartPackedColumns.columns_read`. The latter uses transport to a signed terminal or one of the 44 uniformly excluded layouts. These physical wrapper modules, including their placement certificates, were not yet typechecked. The last edit of these modules separates the kernel traversal’s integer/list lookup from the proofs for each returned record. Repair any elaboration failures before counting the row.
+3. Prove `Chart1028.table.run Chart1028.accepts = true`. No such theorem is currently in the source. A whole-tree Lean `#eval` was interrupted for resource coordination and produced no result. Use `Kernel.Table.slot` and `Kernel.Table.run_of_segment` in `GraphSpanKernelRoots` to certify independent first-star subtrees. There are 128 first-star choices here. Prove chart field correctness `chart.valid 1028 = true` and the rank using `Archive.dim_of_rank (Archive.dims4 ...)`. Apply `Kernel.Table.sound`, then `GraphCutSpan.chart`; its mask/leaf callback splits the accepted disjunction and uses `paid_sound` or `route_sound`. Export `PhysicalChartRanks.Checked (Archive.basis 4 1028)` and integrate it with the current graph remainder. No end-to-end rank-four representative was reported kernel-closed by this lane.
+4. Scale the reductions to the remaining representatives that the other graph and LP lanes have not closed. Even a complete check for row 1028 would cover only that row. The `cutclasses.tsv` file can prioritize the next few. In particular, only 172 mass-54 charts have any residual after the native marked tests (1,906 layouts in total); many of these overlap the separate LP lane.
+
+## Reproduction on a fresh checkout
+
+The checked Lean sources themselves contain all needed witness data. From the repository root, the following commands regenerate the numerical discoveries in scratch space. The helpers require C++17, Python 3.11, NumPy and SciPy. `capture.py` reads the same pinned C++ source and price bank as the release. Run these commands **only after resumption**.
+
+```sh
+export LEVINE_RANK4_WORK="${TMPDIR:-/tmp}/levine-r4-signed"
+export OPENBLAS_NUM_THREADS=1
+scripts="lean formalization/upper/handoff/rank4"
+python3 "$scripts/capture.py"
+c++ -O3 -std=c++17 "$scripts/scan_chart.cpp" -o "$LEVINE_RANK4_WORK/scan_chart"
+"$LEVINE_RANK4_WORK/scan_chart" "$LEVINE_RANK4_WORK/quotients.data" 0 5951 > "$LEVINE_RANK4_WORK/cutclasses.tsv"
+"$LEVINE_RANK4_WORK/scan_chart" "$LEVINE_RANK4_WORK/quotients.data" 1028 1028 "$LEVINE_RANK4_WORK/layout1028.tsv"
+python3 "$scripts/termanalyze.py"
+python3 "$scripts/extra.py"
+python3 "$scripts/chartprices.py" 1028
+python3 "$scripts/rowlinks.py" 1028
+python3 "$scripts/prepare1028.py"
+```
+
+The three following generators rewrite their corresponding Lean witnesses in the checkout. Review a diff afterwards. The portable wrappers were assembled from the working discovery scripts at pause; they have not been rerun end to end in this new location.
+
+```sh
+python3 "$scripts/lean_data.py"
+python3 "$scripts/build1028.py"
+python3 "$scripts/replay1028.py"
+```
+
+For verification, use the project’s pinned Lake environment from `lean formalization/upper`. Coordinate process limits with the central build so the large book, graph and mathlib tasks fit in memory.
+
+```sh
+lake build Levine.SignedStarTerminal
+lake build Levine.RankFourSigned.PositiveLayouts
+lake build Levine.RankFourSigned.Chart1028.MaskPrices
+lake build Levine.RankFourSigned.Chart1028.Routes
+```
+
+The active workers for this lane were stopped at the user’s pause. No background watcher is required.

@@ -1,0 +1,17 @@
+import Levine.ResidualTransfers.Tree0011
+import Levine.ResidualTransfers.Windows
+import Levine.BookPairProgress.EndpointChecks
+
+namespace Levine.BookPair.ResidualTransfers.Row0011
+
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+-- Each of the 1,892 numerical tickets is checked in a bounded window.
+check_projected_windows arithmetic (9, 0, base, ledger) 16 119
+
+-- Sorted singleton caps prune the pair and eight-arrow searches.
+check_book_search_with coverage (ledger, ranks, rootChecked)
+
+end Levine.BookPair.ResidualTransfers.Row0011

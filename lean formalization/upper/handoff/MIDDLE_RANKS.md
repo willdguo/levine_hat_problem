@@ -1,0 +1,66 @@
+# Physical graphs in ranks four through six
+
+Work paused on 3 December 2026. The source baseline was GitHub main at `ff6695017a1df72fe1ed3e7b68f41ea97cc57b5d`. The middle-rank searches stopped. The environment owner controls the separate shared Lean replay queue. No individual middle-rank Lean process was active at pause.
+
+## Kernel-checked results
+
+* `GraphicMinor.Dual.masks_of_pivots` in `Levine/GraphicMinorDual.lean` proves that four physical cuts with the stated systematic entries on a determining list of pivots have their edge-column patterns in one of the 25 verified masks. The original `physical_masks` theorem now applies this result.
+* `PhysicalMinorReceipt.Witness.excludes` and `Witness.Receipt.verified_of_accepts` in `Levine/PhysicalMinorReceipt.lean` passed the normal Lake build with Lean 4.24.0. A receipt specifies four required cut words, the edges used as pivots, and a mask of forbidden words. Lean verifies that any proposed cut space satisfying the receipt cannot be realized by a physical graph.
+* These theorems verify a method for rejecting cut spaces. At pause, this lane had no successful end-to-end kernel replay of an archived row using its new pricing methods. Preserve the published bounds on the number of remaining graph rows until a corresponding new theorem builds.
+
+## Source and numerical data
+
+`MiddleRankTest.lean`, `MiddleRankCosts.lean`, and `MiddleRankReceipts.lean` combine three estimates by physical rank. They use the baseline star penalty, an explicit sum of short-cut penalties in full rank or codimension one, and an edge-weighted vertex bound. Every individual penalty is even, which strengthens the rounded weighted inequality. Arithmetic shards in `MiddleRankData/` contain 155 rank-four, three rank-five and three rank-six candidate rows. The arithmetic definitions were separated into `ShortCutNumerics.lean` and `StarNumerics.lean` near pause. Check their imports first. The existing declarations remain under their original namespaces.
+
+`LocalStarPrice.lean` bounds the total vertex deficit on the proposed physical cut space. The earlier bound used all candidate stars above the quotient. `RankFourLocalData/Complete.lean` contains 188 further rank-four candidate rows of mass 54, with separate choices of price for different hyperplanes. Its arithmetic and soundness proofs still need replay. `WeightedStarBudget.bound_with_loss` exposes the common vertex inequality used by both kinds of estimate.
+
+`LocalDoubleCut.lean` combines short cuts, marked-edge prices, local vertex prices and forbidden four-axis minors for intersections of up to two hyperplanes. `DoubleMarkedCharts.twice_total` exposes the existing intersection identity for a general integer-valued price. `LocalDoubleRouting.lean` lets a pair of normals point directly to one price or minor. The three initial complete-row replay targets are `LocalDoubleData/R4K52.lean`, `R5K17.lean` and `R6K7.lean`. The rank-six incidence matrix is generated recursively in `SingleCutMatrix6.lean`. All three targets are pending.
+
+`FullChartMinor.lean` applies a numerical witness to the full lift of rank-four representative 188. It uses the published bases through `CutChartWords.lean`. Its build was queued. `LocalDoubleFast.lean` is a lightweight numerical checker awaiting its first build and an equivalence proof connecting it to `LocalDoubleRouting.lean`. Current pilot targets use the latter directly.
+
+The native searches produced the following distinct candidate row indices. Counts exclude overlaps between the three searches shown here. Other lanes may independently cover some of the same rows.
+
+| Rank | Mixed-rank costs | Local hyperplane prices | Prices and minors | Distinct indices |
+| --- | ---: | ---: | ---: | ---: |
+| 4 | 155 | 188 | 579 | 922 |
+| 5 | 3 | 0 | 522 | 525 |
+| 6 | 3 | 0 | 25 | 28 |
+
+The last search covers masses 52 and 54 at rank four, 108 at rank five and 218 at rank six. Its archived JSONL files contain the chosen prices for each admissible dimension and the cut words and pivots of each graph-minor witness. Only the three pilot rows have been emitted as Lean files. Lower-mass charts can admit three or four independent defining normals and remain outside this particular checker. Signed terminal lifts are handled by separate lanes.
+
+## Resuming
+
+The following commands are for resumption only. From `lean formalization/upper` with the pinned toolchain and populated mathlib cache, replay the small targets before scheduling the larger shards. On the 16 GB shared machine the environment owner should sequence these commands through the existing scheduler.
+
+```sh
+lake build Levine.FullChartMinor
+lake build Levine.MiddleRankTest
+lake build Levine.MiddleRankData.Rows6_0
+lake build Levine.MiddleRankReceipts
+lake build Levine.RankFourLocalData.Rows0
+lake build Levine.RankFourLocalData.Complete
+lake build Levine.SingleCutMatrix6
+lake build Levine.LocalDoubleData.R4K52
+lake build Levine.LocalDoubleData.R5K17
+lake build Levine.LocalDoubleData.R6K7
+```
+
+1. Repair any diagnostics in the generic geometric proof and each imported arithmetic module. Check that the prospective `LocalDoubleFast` tables and routing have a proved correspondence with the geometric checker before changing the build targets to use them.
+2. Measure kernel time and peak memory on all three pilots. Then emit further hybrid rows in measured batches, join their row proofs, and integrate successfully replayed rows into the top-level remainder. The hybrid generator currently has a three-row pilot loop. Extend it by iterating saved JSONL records and calling `mk(r,k,L,record)`. Select a compact witness if another lane already proves the same chart.
+3. Join `MiddleRankCosts.checked_of_selected`, `RankFourLocal.checked_of_selected`, and the new complete-row results to the remaining-graph theorem. Replay the resulting top-level theorem, inspect its axiom dependencies, and recompute counts from the actual combined predicate.
+4. For unresolved rows, continue the graph-search and signed-lift work with the other lanes. Passing native pricing checks alone does not prove completeness of that search.
+
+## Replay archive
+
+`middle-rank-replay.tar.gz` contains the candidate data, the exact native search and Lean-emission scripts, and short search summaries. Its SHA-256 is `aaf519c382661547089e920533e76128283e922f816ae524b848fcb366cf9078`. It contains no executable binaries or Lean caches.
+
+The saved scripts use the repository root as their working directory and `/private/tmp` for intermediate files. On this host the following setup restores that layout. On another host, update the scratch paths in a temporary copy of the scripts. Python 3.11, NumPy, and SciPy were used. The archive is sufficient to emit the stored certificates without re-running the optimizer.
+
+```sh
+tar -xzf 'lean formalization/upper/handoff/middle-rank-replay.tar.gz' -C /private/tmp
+python3 /private/tmp/levine_middle_emit.py
+python3 /private/tmp/levine_middle_emitlocal.py
+OPENBLAS_NUM_THREADS=1 python3 /private/tmp/levine_middle_emitdouble.py
+```
+
+The emitters rewrite their generated Lean sources. Compare output against the retained sources before applying it, especially if the interfaces have been edited after the pause.

@@ -1,4 +1,4 @@
-import Levine.LowSignedMachine
+import Levine.LowSignedBits
 import Levine.GradientMixture
 import Levine.BookPairTransport
 import Levine.SevenProductLinear
@@ -18,15 +18,6 @@ open scoped BigOperators
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 2400000
-
-theorem bits_read {k : ℕ} (f : Fin k → Bool) (j : Fin k) : (bits f).testBit j.val=f j := by
-  have eq : bits f=Quotient.encode (fun t => if f t then (1:Bit) else 0) := by
-    simp only [bits,Quotient.encode,List.sum_ofFn]
-    apply Finset.sum_congr rfl
-    intro t _
-    by_cases h : f t=true <;> simp [h]
-  rw [eq,encode_testBit]
-  cases f j <;> decide
 
 theorem orientation_eq (z : Fin 1024) : orientation z.val=pack (CensusOrientation.bitRepresentative z) := by
   unfold orientation bits pack Quotient.encode
