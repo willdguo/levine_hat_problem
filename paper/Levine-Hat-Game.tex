@@ -82,8 +82,6 @@ Buhler et al.\ described the strategy, proved the upper bound
 Heilman and Tamuz derived an upper bound using the first Fourier
 coefficients of a selection rule \cite{heilman}. Bouquet et al.\ gave a
 strategy on blocks of five attaining \(7/20\) \cite{bouquet}.
-The second author used a rank-four affine matrix to sharpen the
-\(81/224\) upper bound to \(809/2240\) \cite{pei}.
 
 \section{The two-player value}\label{sec:game}
 
@@ -95,7 +93,7 @@ The supremum is attained.
 The recursive strategy on triples gives the lower bound. Our contribution
 is the matching upper bound for all measurable strategies. The proof
 uses finite computations, with the certificates and verification programs
-described in Appendix~\ref{app:data}. The Lean formalization is in progress.
+described in Appendix~\ref{app:data}.
 
 \subsection{Signed payoff and an attaining strategy}
 
@@ -1818,7 +1816,9 @@ Equation~\eqref{eq:signed-payoff} gives \(V_2=7/20\), attained by
 the strategy in Section~\ref{sec:game}.
 \end{proof}
 
-\section*{AI Acknowledgements}
+\section*{Acknowledgements}
+We thank Adam Zweiger for bringing this problem to our attention.
+
 This note, its proofs, analysis and writeup were obtained fully using GPT-6.2 Astra and some earlier models. The authors take full responsibility for the writing and correctness of this manuscript.
 
 \appendix
@@ -1959,10 +1959,10 @@ Use Python with assertions enabled in both modes. Each command checks
 the indexed inputs and writes a receipt only after the finite tests
 pass. The field \path{native_inputs_regenerated} distinguishes the
 two modes. The directory \path{audit/} contains reference receipts
-and transcripts for comparison. The Lean development is separate.
-It formalizes, among other results, the measurable lower bound and
-the transfer of a finite upper bound to measurable strategies. Its
-proof of the unrestricted upper bound is still incomplete.
+and transcripts for comparison.
+
+We will publish the completed Lean formalization in the
+\href{https://github.com/willdguo/levine_hat_problem}{project's GitHub repository}.
 
 \begin{thebibliography}{9}
 \bibitem{khovanova}
@@ -1993,9 +1993,5 @@ An analytical framework for the Levine hats problem: new strategies,
 bounds and generalizations. 2025, revised 2026.
 \href{https://arxiv.org/abs/2508.01737v2}{arXiv:2508.01737v2}.
 
-\bibitem{pei}
-J. Pei. A strict improvement to the upper bound for the two-player
-infinite Levine hat problem: an exact computer-assisted proof.
-Manuscript, August 2, 2026.
 \end{thebibliography}
 \end{document}
