@@ -132,6 +132,38 @@ def sparse(xs):
     return f"(.fork {mid.bit_length()-1}\n{sparse(xs[:mid])}\n{sparse(xs[mid:])})"
 
 
+def split_tree(name, typ, value):
+    """Name subtrees so Lean elaborates only a few hundred nodes at a time."""
+    source = iter(value.splitlines())
+    definitions = []
+
+    def node():
+        line = next(source).strip()
+        if line.startswith("(.leaf "):
+            return line.rstrip(")") + ")"
+        assert line.startswith("(.fork ")
+        bit = int(line[7:])
+        sub = f"{line}\n{node()}\n{node()})"
+        if bit != 7:
+            return sub
+        ref = f"{name}Group{len(definitions)}"
+        definitions.append(f"private def {ref} : CensusTable.Tree {typ} :=\n{sub}")
+        return ref
+
+    top = node()
+    assert next(source, None) is None
+    definitions.append(f"private def {name} : CensusTable.Tree {typ} :=\n{top}")
+    return "\n\n".join(definitions)
+
+
+def page_trees(p, positions, proposals):
+    if p == 66:
+        return (split_tree("positions", "(List ℕ)", positions) + "\n\n" +
+                split_tree("proposals", "ℕ", proposals))
+    return (f"private def positions : CensusTable.Tree (List ℕ) :=\n{positions}\n\n"
+            f"private def proposals : CensusTable.Tree ℕ :=\n{proposals}")
+
+
 def page_data(p,data):
     depth,positions,seeds,entries,residual=data
     masks = ",\n    ".join(map(hex,residual))
@@ -144,11 +176,7 @@ set_option maxRecDepth 65536
 set_option maxHeartbeats 0
 set_option Elab.async false
 
-private def positions : CensusTable.Tree (List ℕ) :=
-{sparse(positions)}
-
-private def proposals : CensusTable.Tree ℕ :=
-{tree(entries,96)}
+{page_trees(p, sparse(positions), tree(entries,96))}
 
 def page{p} : Page where
   positions := positions

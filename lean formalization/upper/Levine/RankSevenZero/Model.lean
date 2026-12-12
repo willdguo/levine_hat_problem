@@ -21,9 +21,9 @@ def cost (u : Fin 7) (m : ℕ) : ℕ :=
   ∑ v : Fin 15, if m.testBit v.val then edges (index u) v else 0
 
 private theorem cost_eq (j : Fin 7) (m : ℕ) (t : Fin 16) :
-    raw (weight j) (cutBits m) (pointOfNat t.val) =
+    SignedCorePrice.raw (weight j) (cutBits m) (pointOfNat t.val) =
       (cost j (m &&& simplexMask t.val) : ℤ) := by
-  unfold raw cost
+  unfold SignedCorePrice.raw cost
   rw [← Equiv.sum_comp numbered (fun v =>
     edgeWeight (weight j) v * indicator (cutBits m v && member (pointOfNat t.val) v)), Nat.cast_sum]
   apply sum_congr rfl
