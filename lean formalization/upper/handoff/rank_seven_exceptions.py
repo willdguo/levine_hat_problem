@@ -237,25 +237,49 @@ theorem numeric{p} : page{p}.numeric {p} {depth} = true := by kernel_check_true
 
 end Levine.RankSeven.Sixteen
 """)
+    residual_proof(p, depth)
+
+
+def conjunction(names):
+    acc = 'rfl'
+    for name in reversed(names):
+        acc = f"⟨{name}, {acc}⟩"
+    return acc
+
+
+def residual_proof(p, depth):
+    count = 11 - depth
+    extra = ""
     if depth == 3:
+        extra = "\nimport Levine.RankSevenSixteen.Quick"
         outer = directions(constants()[0][p])
-        predicates = f"(Exceptions.residual {p} (page{p}.exceptional {p}) (atLeaf {p} (page{p}.check {count})) 4)"
-        slices = "\n\n".join(f"private theorem step{i} : Exceptions.blocks {p} {predicates} 2 [{a}] = true := by\n  kernel_check_true" for i,a in enumerate(outer))
-        combine = ""
-        for i in reversed(range(len(outer))):
-            combine = f"⟨step{i}, {combine or 'rfl'}⟩"
+        predicates = f"(Exceptions.residual {p} (page{p}.exceptional {p}) (atLeaf {p} (page{p}.quick {count})) 4)"
+        splits = []
+        for i,a in enumerate(outer):
+            for j,b in enumerate(outer):
+                splits.append(f"""private theorem leaf{i}_{j} : Exceptions.blocks {p} {predicates} 1 [{b},{a}] = true := by
+  kernel_check_true""")
+            proof = conjunction([f"leaf{i}_{j}" for j in range(len(outer))])
+            splits.append(f"""private theorem step{i} : Exceptions.blocks {p} {predicates} 2 [{a}] = true := by
+  rw [Exceptions.blocks, directions]
+  simp only [List.all_cons, Bool.and_eq_true]
+  exact {proof}""")
+        slices = "\n\n".join(splits)
+        combine = conjunction([f"step{i}" for i in range(len(outer))])
         proof = f"""open LiftBatch ChartWalsh
+
+private theorem directions : choices {p} = {outer} := by decide +kernel
 
 {slices}
 
 theorem residual{p} : page{p}.residual {p} {count} {depth} = true := by
-  change (choices {p}).all (fun a => Exceptions.blocks {p} {predicates} 2 [a]) = true
-  rw [show choices {p} = {outer} by decide +kernel]
+  apply Page.from_blocks
+  rw [Exceptions.blocks, directions]
   simp only [List.all_cons, Bool.and_eq_true]
   exact {combine}"""
     else:
         proof = f"theorem residual{p} : page{p}.residual {p} {count} {depth} = true := by kernel_check_true"
-    (OUT / f"Residual{p}.lean").write_text(f"""import Levine.RankSevenSixteen.Page{p}
+    (OUT / f"Residual{p}.lean").write_text(f"""import Levine.RankSevenSixteen.Page{p}{extra}
 
 namespace Levine.RankSeven.Sixteen
 
@@ -267,6 +291,29 @@ set_option Elab.async false
 
 end Levine.RankSeven.Sixteen
 """)
+
+
+def full_proofs():
+    labels = directions(constants()[0][66])
+    assert len(labels) == 16
+    for src in (ROOT / "RankSevenThirteen").glob("Full*.lean"):
+        txt = src.read_text().replace("RankSevenThirteen","RankSevenSixteen")
+        txt = txt.replace("RankSeven.Thirteen","RankSeven.Sixteen").replace("prices 66", "(prices true) 66")
+        def split_slice(match):
+            i = int(match[1])
+            a = labels[i]
+            assert a == int(match[2])
+            parts = "\n\n".join(f"""private theorem part{i}_{j} :
+    LiftBatch.part (prices true) 66 {a} {v} = true := by kernel_check_true""" for j,v in enumerate(labels))
+            terms = conjunction([f"part{i}_{j}" for j in range(16)])
+            return f"""{parts}
+
+theorem full{i} : LiftBatch.slice (prices true) 66 {a} = true := by
+  rw [LiftBatch.slice, show ChartWalsh.choices 66 = {labels} by decide +kernel]
+  simp only [List.all_cons, Bool.and_eq_true]
+  exact {terms}"""
+        txt = re.sub(r"theorem full(\d+) : LiftBatch.slice \(prices true\) 66 (\d+) = true := by kernel_check_true",split_slice,txt)
+        (OUT / src.name).write_text(txt)
 
 
 def assemble(pages):
@@ -378,10 +425,7 @@ theorem proper (p : FourSubspaces.Index) (small : p.val < 66) :
 
 end Levine.RankSeven.Sixteen
 """)
-    for src in (ROOT / "RankSevenThirteen").glob("Full*.lean"):
-        txt = src.read_text().replace("RankSevenThirteen","RankSevenSixteen")
-        txt = txt.replace("RankSeven.Thirteen","RankSeven.Sixteen").replace("prices 66", "(prices true) 66")
-        (OUT / src.name).write_text(txt)
+    full_proofs()
 
 
 if __name__ == "__main__":
