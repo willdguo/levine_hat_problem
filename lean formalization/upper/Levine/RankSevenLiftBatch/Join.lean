@@ -1,8 +1,9 @@
-import Levine.RankSevenFifteen.Batch
+import Levine.RankSevenLiftBatch.Bank
 
 /-! The integer operations for concatenating lift results preserve every
 price flag. All bounds here are on ordinary natural numbers. -/
-namespace Levine.RankSeven.Fifteen.Batch
+namespace Levine.RankSeven.LiftBatch
+open Fifteen (meter)
 
 theorem join_add (w : ℕ) (as : List ℕ) (f g : ℕ → ℕ) :
     join w (fun a => f a + g a) as = join w f as + join w g as := by
@@ -103,12 +104,12 @@ private theorem flag_bit (x b : ℕ) (h : (flags x).testBit b = true) :
   · exact ⟨5, by change x.testBit (b+160) = true; rwa [show b+160 = 32+(128+b) by omega]⟩
   · exact ⟨6, by change x.testBit (b+192) = true; rwa [Nat.add_comm]⟩
 
-theorem good_of_test (p : FourSubspaces.Index) (n : ℕ) (path : List ℕ)
-    (h : test p n path = true) : Good ((ChartWalsh.choices p).length^n) (total p n path) := by
+theorem good_of_test (bank : PriceBank) (p : FourSubspaces.Index) (n : ℕ) (path : List ℕ)
+    (h : test bank p n path = true) : Good ((ChartWalsh.choices p).length^n) (total bank p n path) := by
   intro i hi
   apply flag_bit
   have eq := congrArg (fun x : ℕ => x.testBit (256*i+31)) (beq_iff_eq.mp h)
   dsimp only at eq
   simpa only [Nat.testBit_and, (repeated _ n).2 i hi, Bool.and_true] using eq
 
-end Levine.RankSeven.Fifteen.Batch
+end Levine.RankSeven.LiftBatch

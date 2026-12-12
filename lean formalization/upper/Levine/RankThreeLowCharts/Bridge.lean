@@ -25,10 +25,10 @@ theorem of_replay (k : ℕ) (bound : k < Archive.count 3) (t : Kernel.Table 3)
     (table : Option LayoutIndex) (valid : t.chart.valid k = true)
     (tags : t.agrees = true) (replayed : t.run (accept k table) = true) :
     Row k := by
-  intro signed
+  intro signed n₀ i₀ j₀
   have rank := Archive.dim_of_rank (Archive.dims3 k (Nat.zero_le _) bound)
   refine GraphCutSpan.chart (by decide : 3+4 ≤ 11) t.chart MarkedCutTable.all_words rank
-    valid _ (t.sound (by decide) tags _ replayed) ?_
+    valid _ (t.sound (by decide) tags _ replayed) ?_ i₀ j₀
   intro m s accepted n i j _ _ pattern f high
   cases table with
   | none => simp [accept] at accepted
