@@ -72,7 +72,7 @@ sixteen prefix bounds is a lower bound on the physical sum after normalization. 
 theorem nonnegative_at {r : ℕ} (T : Submodule Bit (Cube (r+4)))
     (cover : T ⊔ LinearMap.range (formal r) = ⊤)
     (p : FourSubspaces.Index) (image : PhysicalFourierBounds.Image T p)
-    (path : List ℕ) (matches : Matches T path) (g : ℕ → ℤ)
+    (path : List ℕ) (hpath : Matches T path) (g : ℕ → ℤ)
     (paid : 0 ≤ ∑ s ∈ Spectrum.syndromes p, floorAt r (spectrum r g) path s) :
     0 ≤ ∑ x : T, g (encode x.val) := by
   apply PhysicalFourierBounds.nonnegative_on T cover p image _ _ _ paid
@@ -82,6 +82,6 @@ theorem nonnegative_at {r : ℕ} (T : Submodule Bit (Cube (r+4)))
       (hz.trans (show syndrome (r:=r) (0 : Cube (r+4)) = 0 from rfl).symm)
     subst z
     exact floor_zero _ _
-  · exact floorAt_le _ _ _ hz _ _ (matches z)
+  · exact floorAt_le _ _ _ hz _ _ (hpath z)
 
 end Levine.ChartWalsh
