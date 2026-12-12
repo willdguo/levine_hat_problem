@@ -86,7 +86,7 @@ private theorem step0_0 : out0_0 = transform 11 raw := by
   rfl
 
 theorem verified : cacheOK 7 (gain 1) (lower 1) = true := by
-  unfold cacheOK spectrum
+  unfold cacheOK ChartWalsh.spectrum
   rw [←input, ←step0_0]
   kernel_check_true
 

@@ -59,6 +59,7 @@ def cache(j, gains):
     # Use the same sequence of checked butterfly identities as row 15.
     text = (ROOT / "RankSevenFifteen" / f"Cache{j}.lean").read_text()
     text = text.replace("RankSevenFifteen", "RankSevenThirteen").replace("RankSeven.Fifteen", "RankSeven.Thirteen")
+    text = text.replace("unfold cacheOK spectrum", "unfold cacheOK ChartWalsh.spectrum")
     text = re.sub(r"(private def raw : Table 11 := ).*", lambda m: m[1] + pairs(gains), text)
 
     def table(m):
