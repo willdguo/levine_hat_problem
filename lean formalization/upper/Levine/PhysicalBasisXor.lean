@@ -36,4 +36,31 @@ theorem linear_of_xor (p : Move) (ok : xorTest p = true) : linear p = true := by
       (List.mem_finRange _))
   rw [← add_point, map_point, h, add_point, map_point, map_point]
 
+def expansion (p : Move) (a : Fin 16) : ℕ :=
+  (if a.val.testBit 0 then (act p 1).val else 0) ^^^
+  (if a.val.testBit 1 then (act p 2).val else 0) ^^^
+  (if a.val.testBit 2 then (act p 4).val else 0) ^^^
+  (if a.val.testBit 3 then (act p 8).val else 0)
+
+private theorem component (u v : Bool) (n : ℕ) :
+    (if u != v then n else 0) = ((if u then n else 0) ^^^ (if v then n else 0)) := by
+  cases u <;> cases v <;> simp
+
+private theorem expands (p : Move) (a b : Fin 16) :
+    expansion p (add a b) = expansion p a ^^^ expansion p b := by
+  simp only [expansion, add, Nat.testBit_xor, component]
+  ac_rfl
+
+def basic (p : Move) : Bool :=
+  (List.finRange 16).all fun a => (act p a).val == expansion p a
+
+theorem linear_of_basic (p : Move) (ok : basic p = true) : linear p = true := by
+  have eq (a : Fin 16) : (act p a).val = expansion p a :=
+    beq_iff_eq.mp (List.all_eq_true.mp ok _ (List.mem_finRange a))
+  apply linear_of_xor
+  refine List.all_eq_true.mpr fun a _ => List.all_eq_true.mpr fun b _ => beq_iff_eq.mpr ?_
+  apply Fin.ext
+  change (act p (add a b)).val = (act p a).val ^^^ (act p b).val
+  rw [eq,eq,eq,expands]
+
 end Levine.PhysicalBasis
