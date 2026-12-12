@@ -1,3 +1,4 @@
+import Levine.GraphSpanIndex
 import Levine.GraphSpanKernelSound
 import Levine.GraphSpanChart
 import Levine.MarkedCutTests
@@ -17,7 +18,7 @@ def Signed : Prop := ∀ k id : ℕ, ∀ {n : ℕ} {i j : Point → Fin n},
 
 def accept (k : ℕ) : Option LayoutIndex → ℕ → List ℕ → Bool
   | none, _, _ => false
-  | some table, _, s => table.hits (RankThreeLowData.stars k) s
+  | some table, _, s => table.lookupStars (RankThreeLowData.stars k) s
 
 def Row (k : ℕ) : Prop := Signed → Checked (Archive.basis 3 k)
 
@@ -33,7 +34,9 @@ theorem of_replay (k : ℕ) (bound : k < Archive.count 3) (t : Kernel.Table 3)
   cases table with
   | none => simp [accept] at accepted
   | some index =>
-    have hit : index.hits (RankThreeLowData.stars k) s = true := accepted
+    have hit : index.hits (RankThreeLowData.stars k) s = true := by
+      rw [← LayoutIndex.lookupStars_eq]
+      exact accepted
     obtain ⟨id, ⟨ordered⟩⟩ := index.found hit pattern
     exact signed k id ordered f high
 

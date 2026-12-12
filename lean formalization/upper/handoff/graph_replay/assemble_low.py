@@ -49,7 +49,7 @@ def main():
                 source += (ROOT / "First17.lean").read_text()
             imports.append(name)
             indexed = f"def index{k} :" in data
-            if indexed != (f"index{k}.hits" in source):
+            if indexed != (f"index{k}.lookupStars" in source):
                 raise ValueError(f"mismatched leaf test for row {k}")
             signed += indexed
             index = f"(some index{k})" if indexed else "none"
