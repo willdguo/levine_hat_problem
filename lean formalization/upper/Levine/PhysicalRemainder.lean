@@ -1,6 +1,8 @@
 import Levine.UpperMarkedCensus
 import Levine.RankFourDoubleMarkedBounds
 import Levine.RankFiveDoubleMarkedBounds
+import Levine.RankSevenThirteen.Checked
+import Levine.RankSevenFifteen.Checked
 
 /-! In the two indicated mass ranges a physical cut space has at most two
 independent defining equations. Their three nonzero linear combinations
@@ -16,15 +18,29 @@ def twoNormals (r k : ℕ) : Bool :=
   | 5 => RankFiveDoubleMarked.selected k && RankFiveDoubleMarked.quickTest k
   | _ => false
 
-def remaining (r k : ℕ) := MarkedCensus.remaining r k && !twoNormals r k
+/-- Rows 13 and 15 are paid by the Walsh sums on their physical cut spaces.
+In the other ranks use the marked-edge checks with at most two normals. -/
+def discharged (r k : ℕ) : Bool :=
+  if r = 7 then k == 13 || k == 15 else twoNormals r k
+
+def remaining (r k : ℕ) := MarkedCensus.remaining r k && !discharged r k
 
 def Required : Prop := ∀ r, 3 ≤ r → r ≤ 7 → ∀ k : Fin (Archive.count r),
   remaining r k.val = true → Checked (Archive.basis r k.val)
 
 theorem marked (rest : Required) : MarkedCensus.Required := by
   intro r lo hi k old
-  by_cases pass : twoNormals r k.val = true
-  · by_cases four : r = 4
+  by_cases pass : discharged r k.val = true
+  · by_cases seven : r = 7
+    · subst r
+      have row : k.val = 13 ∨ k.val = 15 := by simpa [discharged] using pass
+      rcases row with h | h
+      · rw [h]
+        exact RankSeven.Thirteen.checked
+      · rw [h]
+        exact RankSeven.Fifteen.checked
+    rw [discharged, if_neg seven] at pass
+    by_cases four : r = 4
     · subst r
       obtain ⟨used, ok⟩ := Bool.and_eq_true_iff.mp pass
       exact RankFourDoubleMarked.checked_of_quickTest k MarkedCutTable.all_words used ok
@@ -40,7 +56,7 @@ theorem count_le (r : ℕ) :
     ((List.range (Archive.count r)).filter (remaining r)).length ≤
       ((List.range (Archive.count r)).filter (MarkedCensus.remaining r)).length := by
   have eq : (List.range (Archive.count r)).filter (remaining r) =
-      ((List.range (Archive.count r)).filter (MarkedCensus.remaining r)).filter (!twoNormals r ·) := by
+      ((List.range (Archive.count r)).filter (MarkedCensus.remaining r)).filter (!discharged r ·) := by
     simp only [List.filter_filter]
     apply List.filter_congr
     intro k _

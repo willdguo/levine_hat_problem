@@ -79,6 +79,6 @@ theorem columns_read (r k : ℕ) (e : Fin 15) :
   apply congrArg indicator
   rw [edgeColumn_read (normal r) (normal_reads r) (field k) (field_read k), ←field_read k x]
   cases h : (field (r:=r) k x).testBit e.val <;>
-    simp [GradientMask.signBits, GradientMask.cutBits, numbered.symm_apply_apply, h]
+    simp [GradientMask.signBits, GradientMask.cutBits, h]
 
 end Levine.ChartPackedColumns

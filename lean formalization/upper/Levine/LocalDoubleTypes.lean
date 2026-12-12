@@ -1,4 +1,5 @@
 import Levine.LocalStarTest
+import Levine.FourSubspaceData
 import Levine.PhysicalMinorReceipt
 
 namespace Levine.LocalDoubleCut

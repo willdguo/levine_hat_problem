@@ -16,7 +16,7 @@ open private memberEquiv from Levine.PhysicalCutMaskPrice
 open private total_members from Levine.PhysicalCutMaskBatch
 open private image_exists from Levine.PhysicalFourierBounds
 open private high_allowed from Levine.PhysicalMaskRanks
-open scoped BigOperators
+open scoped BigOperators Classical
 
 def profit (c : Certificate) (u : ℕ) : ℤ := 16 * (c.mass : ℤ) - 5 * Packed.digit c.upper u
 
@@ -31,7 +31,7 @@ private theorem syndrome_code {r : ℕ} (z : Cube (r+4)) :
   simpa only [axes, word_val, syndrome] using congrArg Fin.val h
 
 private theorem floors (r : ℕ) (c : Certificate) :
-    PhysicalFourierBounds.Lower (fun x => profit c (encode x))
+    PhysicalFourierBounds.Lower (r:=r) (fun x => profit c (encode x))
       (ChartWalsh.floor r (ChartWalsh.spectrum r (profit c))) := by
   exact ⟨ChartWalsh.floor_zero r _, fun z hz =>
     ChartWalsh.floor_le r _ _ hz z (syndrome_code z)⟩
@@ -66,7 +66,7 @@ theorem admissible_image {n r k : ℕ} {i j : Point → Fin n}
   have distance := high_allowed i j distinct odd image rank lower cost f high
   have pass : PhysicalMaskRanks.allowed r lower (r+4-d) = true := by
     rwa [show r+4-d = a by omega]
-  change PhysicalMaskRanks.allowed r lower (r+4-d) && _ = true
+  unfold allowed
   rw [pass, Bool.true_and]
   by_cases full : d = 0
   · have eq : a = r+4 := by omega
@@ -100,10 +100,11 @@ theorem rejects_of_sum {r k n : ℕ} {i j : Point → Fin n}
     rw [← word_val, GraphicMinor.Codes.word_vector]
   simp only [word_eq] at sum_eq
   have gain : 0 ≤ c.gain (r:=r) m := by
-    rw [← sum_eq, ← total_members] at nonnegative
+    rw [← sum_eq, ← total_members m (fun x : Cells r => profit c x.val)] at nonnegative
     unfold Certificate.gain
     rw [List.sum_ofFn]
-    convert nonnegative using 1
+    refine nonnegative.trans_eq ?_
+    unfold total
     apply Finset.sum_congr rfl
     intro x _
     cases h : m.testBit x.val <;> simp [Certificate.top,profit,switch,h]

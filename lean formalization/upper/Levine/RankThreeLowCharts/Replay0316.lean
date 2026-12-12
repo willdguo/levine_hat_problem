@@ -1,4 +1,4 @@
-import Levine.GraphSpanKernelRoots
+import Levine.GraphSpanDeferred
 import Levine.Quotient.CensusBoolean
 import Levine.RankThreeLowCharts.Data18
 
@@ -12,40 +12,40 @@ def terminal316 (_ : Nat) (_ : List Nat) := false
 
 theorem tags316 : row316.agrees = true := by kernel_check_true
 
-private theorem part316_0 : Segment (row316.slot terminal316) 0 4 :=
+private theorem part316_0 : Segment (row316.quickSlot terminal316) 0 4 :=
   @segment _ 0 4 (by kernel_check_true)
-private theorem part316_4 : Segment (row316.slot terminal316) 4 8 :=
+private theorem part316_4 : Segment (row316.quickSlot terminal316) 4 8 :=
   @segment _ 4 4 (by kernel_check_true)
-private theorem part316_8 : Segment (row316.slot terminal316) 8 12 :=
+private theorem part316_8 : Segment (row316.quickSlot terminal316) 8 12 :=
   @segment _ 8 4 (by kernel_check_true)
-private theorem part316_12 : Segment (row316.slot terminal316) 12 16 :=
+private theorem part316_12 : Segment (row316.quickSlot terminal316) 12 16 :=
   @segment _ 12 4 (by kernel_check_true)
-private theorem part316_16 : Segment (row316.slot terminal316) 16 20 :=
+private theorem part316_16 : Segment (row316.quickSlot terminal316) 16 20 :=
   @segment _ 16 4 (by kernel_check_true)
-private theorem part316_20 : Segment (row316.slot terminal316) 20 24 :=
+private theorem part316_20 : Segment (row316.quickSlot terminal316) 20 24 :=
   @segment _ 20 4 (by kernel_check_true)
-private theorem part316_24 : Segment (row316.slot terminal316) 24 28 :=
+private theorem part316_24 : Segment (row316.quickSlot terminal316) 24 28 :=
   @segment _ 24 4 (by kernel_check_true)
-private theorem part316_28 : Segment (row316.slot terminal316) 28 32 :=
+private theorem part316_28 : Segment (row316.quickSlot terminal316) 28 32 :=
   @segment _ 28 4 (by kernel_check_true)
-private theorem part316_32 : Segment (row316.slot terminal316) 32 36 :=
+private theorem part316_32 : Segment (row316.quickSlot terminal316) 32 36 :=
   @segment _ 32 4 (by kernel_check_true)
-private theorem part316_36 : Segment (row316.slot terminal316) 36 40 :=
+private theorem part316_36 : Segment (row316.quickSlot terminal316) 36 40 :=
   @segment _ 36 4 (by kernel_check_true)
-private theorem part316_40 : Segment (row316.slot terminal316) 40 44 :=
+private theorem part316_40 : Segment (row316.quickSlot terminal316) 40 44 :=
   @segment _ 40 4 (by kernel_check_true)
-private theorem part316_44 : Segment (row316.slot terminal316) 44 48 :=
+private theorem part316_44 : Segment (row316.quickSlot terminal316) 44 48 :=
   @segment _ 44 4 (by kernel_check_true)
-private theorem part316_48 : Segment (row316.slot terminal316) 48 52 :=
+private theorem part316_48 : Segment (row316.quickSlot terminal316) 48 52 :=
   @segment _ 48 4 (by kernel_check_true)
-private theorem part316_52 : Segment (row316.slot terminal316) 52 56 :=
+private theorem part316_52 : Segment (row316.quickSlot terminal316) 52 56 :=
   @segment _ 52 4 (by kernel_check_true)
-private theorem part316_56 : Segment (row316.slot terminal316) 56 60 :=
+private theorem part316_56 : Segment (row316.quickSlot terminal316) 56 60 :=
   @segment _ 56 4 (by kernel_check_true)
-private theorem part316_60 : Segment (row316.slot terminal316) 60 64 :=
+private theorem part316_60 : Segment (row316.quickSlot terminal316) 60 64 :=
   @segment _ 60 4 (by kernel_check_true)
 
 theorem replay316 : row316.run terminal316 = true :=
-  row316.run_of_segment terminal316 (n:=64) (by decide) (combine (combine (combine (combine part316_0 part316_4) (combine part316_8 part316_12)) (combine (combine part316_16 part316_20) (combine part316_24 part316_28))) (combine (combine (combine part316_32 part316_36) (combine part316_40 part316_44)) (combine (combine part316_48 part316_52) (combine part316_56 part316_60))))
+  row316.run_of_quick_segment terminal316 (n:=64) (by decide) (combine (combine (combine (combine part316_0 part316_4) (combine part316_8 part316_12)) (combine (combine part316_16 part316_20) (combine part316_24 part316_28))) (combine (combine (combine part316_32 part316_36) (combine part316_40 part316_44)) (combine (combine part316_48 part316_52) (combine part316_56 part316_60))))
 
 end Levine.RankThreeLowCharts

@@ -45,8 +45,7 @@ private theorem fiber_mem {r k n m : ℕ} {i j : Point → Fin n}
   have xv : vector x = v := GraphicMinor.Codes.vector_word _
   have addr := congrArg Fin.val (GraphicMinor.Codes.vector_injective ((tail_code (r:=r) x).trans ((congrArg RankSeven.Ambient.tail xv).trans ht)))
   have low : x.val >>> 4 < 2^r := by
-    have bound := x.isLt
-    rw [pow_add] at bound
+    have bound : x.val < 2^r * 2^4 := lt_of_lt_of_eq x.isLt (pow_add 2 r 4)
     rw [Nat.shiftRight_eq_div_pow]
     omega
   change (x.val >>> 4) % 2^r = q at addr
@@ -60,6 +59,7 @@ private theorem fiber_mem {r k n m : ℕ} {i j : Point → Fin n}
   have loc : x.val%16 + 16*q = x.val := by omega
   simp only [Nat.testBit_and, Nat.testBit_shiftRight, range, Bool.and_true, Nat.zero_testBit,
     Nat.add_comm (16*q) _, loc, active] at flag
+  contradiction
 
 private theorem bipartite_false {r k n m : ℕ} {i j : Point → Fin n} (rep : Represents r k m i j)
     (odd : ArchivePhysical.IsOdd i j) (x : Cells r) (active : m.testBit x.val = true)
@@ -89,7 +89,8 @@ private theorem chart_paid {r k m : ℕ} (c : Chart r) (a : Fin 16) (extra : ℕ
     (cost : ∀ x : Cells r, c.peaks.atCut x.val + bit extra x.val = MarkedCutPrice.upper a (field k x))
     (yes : pays c.peaks (2^(r+1)) m extra (if a.val = 0 then 30 else 32) = true) :
     0 ≤ total m (fun x : Cells r => MarkedMaskBudget.digit a (field k x)) := by
-  have count : 8*2^(r+1) = 2^(r+4) := by rw [show r+4=(r+1)+3 by omega, pow_add]; omega
+  have count : 8*2^(r+1) = 2^(r+4) := by
+    exact (Nat.mul_comm 8 _).trans (pow_add 2 (r+1) 3).symm
   have h := pays_sum yes
   rw [count] at h
   change 5*(∑ x : Cells r, bit m x.val * (c.peaks.atCut x.val + bit extra x.val)) ≤
@@ -100,8 +101,9 @@ private theorem chart_paid {r k m : ℕ} (c : Chart r) (a : Fin 16) (extra : ℕ
   have hs (x : Cells r) : ((bit m x.val : ℕ) : ℤ) = switch m x.val := by
     cases hm : m.testBit x.val <;> simp [bit, switch, hm]
   have cast := Int.ofNat_le.mpr h
+  rw [Nat.cast_mul, Nat.cast_mul, ht] at cast
   push_cast at cast
-  simp only [ht, hs] at cast
+  simp only [hs] at cast
   simp only [total, MarkedMaskBudget.digit, sub_mul, Finset.sum_sub_distrib, ←Finset.mul_sum,
     mul_assoc, mul_comm (switch m _)] at *
   linarith only [cast]
@@ -129,7 +131,7 @@ theorem chart {r k : ℕ} (small : r+4 ≤ 11) (c : Chart r)
     intro t ht
     have eq := beq_iff_eq.mp (List.all_eq_true.mp tags t (inside t ht))
     change GradientMask.signBits t = _
-    rw [←eq, field_read])
+    exact (congrArg GradientMask.signBits eq.symm).trans (field_read k _))
   have fibersOK := fiber_mem image rank rep
   have oddOK : c.bipartite m = false := by
     cases h : c.full with

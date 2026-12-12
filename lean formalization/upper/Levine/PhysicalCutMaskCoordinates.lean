@@ -25,7 +25,8 @@ private theorem quotient_read {r : ℕ} (k : ℕ) (x : GraphicMinor.Codes.Code (
   intro j _
   change SpaceCensus.vector (if x.val.testBit (4+j.val) then _ else _) =
     (if x.val.testBit (4+j.val) then (1:Bit) else 0) • _
-  cases eq : x.val.testBit (4+j.val) <;> simp [eq,SpaceCensus.vector_zero]
+  cases eq : x.val.testBit (4+j.val) <;>
+    simp [eq, SpaceCensus.vector_zero, RankSeven.Ambient.column]
 
 private theorem axes_read {r : ℕ} (x : GraphicMinor.Codes.Code (r+4)) :
     pointOfNat (axes x).val=low (GraphicMinor.Codes.vector x) := by
