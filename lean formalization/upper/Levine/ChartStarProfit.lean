@@ -41,7 +41,7 @@ theorem excludes {r k n : ℕ} (i j : Point → Fin n) (distinct : ∀ v, i v �
     exact Nat.mod_eq_of_lt x.val.isLt
   simp only [encoded_word, score, from_word] at sum_eqv
   change 0 ≤ ∑ x : T, score r k p a (encode x.val) at pays
-  have paid : 0 ≤ total m (LocalStarPrice.adjusted p 10 (.star a) (field k)) := by
+  have paid : 0 ≤ total m (LocalStarPrice.adjusted p 10 (.star a) (field (r:=r) k)) := by
     rw [total_members]
     exact pays.trans_eq sum_eqv.symm
   have inside : m.testBit 0 = true := (rep 0).mpr (by

@@ -10,7 +10,12 @@ Use Lean 4.24.0 and the pinned dependencies in this directory. The previous buil
 * `RankSevenFifteen.Cache0` through `Cache6`, including all seven Walsh transforms and their lower bounds
 * `ChartWalshPrice`, `ChartEdgeColumns`, `ChartWalshBank` and `MiddleRankCosts`
 
-The new `ChartWalshVerified` connects a successful lift search with a nonnegative sum on the actual cut space. `RankSevenFifteen.Reduction` assembles this argument for row 15. These modules, the numerical lift searches, the model identifications and the assembled book proof are still in progress. The digit bounds have their own module so routine edits to the sum proof do not recompute them. If regenerating `RankSevenFifteen.Values` with the archived generator, retain its scoped numeral and negation instances for `Quotient.Table 0`.
+* `ChartWalshVerified`, `LocalStarPrice`, `LocalDoubleCut`, and `ChartStarProfit`
+* `RankSevenFifteen.Digits`, `Sound`, `SmallImages`, `Batch`, `BatchJoin` and `BatchSound`
+
+`ChartWalshVerified.nonnegative_of_visit` connects a successful lift search with a nonnegative sum on the actual cut space. `RankSevenFifteen.Reduction` assembles this argument for row 15. The model checks and the assembly are still in progress. If regenerating `RankSevenFifteen.Values` with the archived generator, retain its scoped numeral and negation instances for `Quotient.Table 0`.
+
+The kernel checked all 51 images of dimension at most two. The other 15 images each have 2,097,152 lifts. `BatchSound` proves that checking a block of lifts at once suffices. A 256-bit slot contains the seven 32-bit price fields for one lift. The spare bits prevent carry between slots. `BatchJoin` proves the arithmetic bounds and the decoding of the seven flags. This is ordinary kernel arithmetic, with no native evaluation axiom. The first tests of the block checker passed on subtrees of 4,096 and 32,768 lifts.
 
 To replay the book certificates and the integration target with a single worker, run
 

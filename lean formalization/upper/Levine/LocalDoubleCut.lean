@@ -10,7 +10,8 @@ two hyperplanes. Different intersections can use different prices or carry
 a forbidden graphic minor. -/
 namespace Levine.LocalDoubleCut
 open Anchor CutSpace FiniteGame QuotientBridge SpaceCensus PhysicalChartRanks PhysicalCutMasks RankSeven
-open LocalStarPrice GraphicMinor.Codes (xor vector)
+open LocalStarPrice
+open GraphicMinor.Codes (xor vector)
 open private covers from Levine.DoubleCutMasks
 open private high_allowed from Levine.PhysicalMaskRanks
 open private total_adjusted from Levine.LocalStarPrice
@@ -106,7 +107,8 @@ theorem checked {r k L : ℕ} (g : Geometry r) (rk : Archive.rankTest r k=true)
     change 2*total (DoubleCutMasks.pairMask g.normal v) u =
       total (ms v.1) u + total (ms v.2) u + total (ms (xor v.1 v.2)) u - total (ms 0) u at twice
     have atZero : (DoubleCutMasks.pairMask g.normal v).testBit 0=true := by
-      simp [DoubleCutMasks.pairMask, Nat.testBit_and, g.includesZero, Nat.testBit_two_pow_sub_one]
+      simp only [DoubleCutMasks.pairMask, Nat.testBit_and, g.includesZero, Nat.testBit_two_pow_sub_one,
+        decide_eq_true (Nat.two_pow_pos _), Bool.and_self]
     have price : 0≤total (DoubleCutMasks.pairMask g.normal v) (adjusted p q z (field (r:=r) k)) := by
       rw [total_adjusted atZero]
       change 0 ≤ total _ u - _
