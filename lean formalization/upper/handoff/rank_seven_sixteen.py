@@ -12,19 +12,19 @@ WEIGHTS = [[1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
            [2, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 2, 2, 1, 1]]
 
 
-def words():
+def words(index=16, mass=424):
     with tarfile.open(HERE / "rank-seven-replay.tar.gz") as archive:
         raw = archive.extractfile("levine-sharp-catalogue-16-5/quotients.data").read().decode()
-    row = [list(map(int, line.split())) for line in raw.splitlines() if line.startswith("7 ")][16]
-    assert row[:2] == [7, 424]
+    row = [list(map(int, line.split())) for line in raw.splitlines() if line.startswith("7 ")][index]
+    assert row[:2] == [7, mass]
     basic = [21845, 26214, 30840, 32640]
     return span(basic + list(map(section, row[2:])))
 
 
-def table(cuts):
+def table(cuts, exteriors=WEIGHTS):
     prices = []
     gains = []
-    for j, weights in enumerate(WEIGHTS):
+    for j, weights in enumerate(exteriors):
         edges = [sum(w for s, w in zip(cuts[1:16], weights) if (s >> e) & 1) for e in range(15)]
         def cost(c):
             return sum(w for e, w in enumerate(edges) if (c >> e) & 1)
@@ -37,12 +37,12 @@ def table(cuts):
     return prices, gains
 
 
-def main():
-    OUT.mkdir(exist_ok=True)
-    certificates, gains = table(words())
+def generate(index=16, name="Sixteen", out=OUT, exteriors=WEIGHTS, mass=424):
+    out.mkdir(exist_ok=True)
+    certificates, gains = table(words(index, mass), exteriors)
     spectra = [walsh(g) for g in gains]
     for j, g in enumerate(gains):
-        cache(j, g, OUT)
+        cache(j, g, out)
     values = [0]
     for depth in range(12):
         for start in range(1 << depth):
@@ -50,10 +50,10 @@ def main():
             assert all(0 <= x <= 524288 for x in minima)
             values.append(pack(minima, 32))
     assert len(values) == 4096
-    (OUT / "Bank.lean").write_text(f"""import Levine.RankSevenLiftBatch.Bank
+    (out / "Bank.lean").write_text(f"""import Levine.RankSevenLiftBatch.Bank
 import Levine.SevenProductPacked
 
-namespace Levine.RankSeven.Sixteen
+namespace Levine.RankSeven.{name}
 open SevenProduct
 
 private def blocks : SpaceCensus.CensusTable.Tree ℕ :=
@@ -78,14 +78,14 @@ def lane (full : Bool) (j : Fin 7) : Fin 7 :=
 def lower (j : Fin 7) (i : ℕ) : ℤ :=
   (Packed.digit (raw ⟨i % 4096, Nat.mod_lt _ (by decide)⟩) j.val : ℤ) - Fifteen.bias
 
-end Levine.RankSeven.Sixteen
+end Levine.RankSeven.{name}
 """)
     star = pack([v+8 for v in gains[2]],4)
-    (OUT / "Values.lean").write_text(f"""import Levine.RankSevenSixteen.Bank
+    (out / "Values.lean").write_text(f"""import Levine.RankSeven{name}.Bank
 import Levine.ChartWalshPrice
 import Levine.ChartWalshCache
 
-namespace Levine.RankSeven.Sixteen
+namespace Levine.RankSeven.{name}
 open PhysicalCutMasks.Exterior
 
 scoped instance (n : ℕ) : OfNat (Quotient.Table 0) n := ⟨(n : ℤ)⟩
@@ -102,17 +102,17 @@ def gain (j : Fin 7) (x : ℕ) : ℤ :=
   else if j = 1 then ChartWalshPrice.profit ext1 x
   else if j = 3 ∧ x = 0 then 3 else (((stars >>> (4*x)) % 16 : ℕ) : ℤ) - 8
 
-end Levine.RankSeven.Sixteen
+end Levine.RankSeven.{name}
 """)
     model = (ROOT / "RankSevenFifteen" / "Model4.lean").read_text()
     for j, rank in [(2,8), (3,7)]:
         body = model[model.index("private theorem segment"):].split("end Levine.")[0]
         body = body.replace("segment4_", f"segment{j}_").replace("equalAt 4 ", f"equalAt {j} ")
         body = body.replace("agrees4", f"agrees{j}").replace("gain 4 ", f"gain {j} ")
-        body = body.replace("7 15 8 star4", f"7 16 {rank} star")
-        (OUT / f"Model{j}.lean").write_text(f"""import Levine.RankSevenSixteen.Model
+        body = body.replace("7 15 8 star4", f"7 {index} {rank} star")
+        (out / f"Model{j}.lean").write_text(f"""import Levine.RankSeven{name}.Model
 
-namespace Levine.RankSeven.Sixteen
+namespace Levine.RankSeven.{name}
 open SpaceCensus.CensusTable
 
 set_option maxHeartbeats 12000000
@@ -121,9 +121,9 @@ set_option Elab.async false
 
 {body.strip()}
 
-end Levine.RankSeven.Sixteen
+end Levine.RankSeven.{name}
 """)
 
 
 if __name__ == "__main__":
-    main()
+    generate()

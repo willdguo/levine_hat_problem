@@ -80,11 +80,11 @@ def estimates(rows, special):
     return pack(list(map(int,raw)),11), selected, len(excess) != 0
 
 
-def emit(i, rows, special=False):
+def emit(i, rows, special=False, out=OUT, family="Sixteen"):
     d = len(rows)
     n = 1 << d
     plain, chosen, skip = estimates(rows, special)
-    assert skip == (i == 3 and not special)
+    assert skip == (family == "Sixteen" and i == 3 and not special)
     mask = sum(1 << t for t in chosen)
     cases = "\n".join(f"  | {t} => ({(t & -t).bit_length()-1}, {hex(w)})"
                       for t,w in sorted(chosen.items()))
@@ -97,14 +97,41 @@ def emit(i, rows, special=False):
                           for j in range(0, n, size))
     glue = "\n".join(f"  apply append_checks _ trial {j} {size} block{j}"
                      for j in range(0, n, size))
+    # The range lemmas evaluate each small interval independently.
+    if family != "Sixteen":
+        blocks = "\n\n".join(f"""private theorem block{j} :
+    SpaceCensus.CensusTable.Holds scan {j} {j+size} :=
+  @SpaceCensus.CensusTable.tile _ {j} {size} (by kernel_check_true)"""
+                          for j in range(0,n,size))
+        parts = [f"block{j}" for j in range(0,n,size)]
+        while len(parts)>1:
+            parts = [f"(SpaceCensus.CensusTable.join {x} {y})"
+                     for x,y in zip(parts[::2],parts[1::2])]
+        checked = f"""private def scan (j : ℕ) : Bool :=
+  if h : j < {n} then trial ⟨j,h⟩ else false
+
+{blocks}
+
+private theorem tested : ∀ u, trial u = true := by
+  intro u
+  have ht := {parts[0]} u.val (Nat.zero_le _) u.isLt
+  simpa only [scan,dif_pos u.isLt] using ht"""
+    else:
+        checked = f"""{blocks}
+
+private theorem tested : ∀ u, trial u = true := by
+  apply checks_of_list
+  change ((List.finRange {n}).drop 0).all trial = true
+{glue}
+  kernel_check_true"""
     arg = "" if special else " (z : Fin 1024)" + (" (hz : z ≠ 4)" if skip else "")
     z = "4" if special else "z"
     idx = "0" if special else "z"
     neq = "(fun h => hz (Option.some.inj h.symm))" if skip else "(by simp)"
-    (OUT / f"{name}.lean").write_text(f"""import Levine.GradientBatches
-import Levine.RankSevenSixteen.Sign{i}
+    (out / f"{name}.lean").write_text(f"""import Levine.GradientBatches
+import Levine.RankSeven{family}.Sign{i}
 
-namespace Levine.RankSeven.Sixteen.{name}
+namespace Levine.RankSeven.{family}.{name}
 
 open GradientLanes Sign{i}
 set_option maxHeartbeats 0
@@ -119,20 +146,14 @@ private def plan : GradientLanes.Page {d} := ⟨{hex(plain)}, {hex(mask)}, selec
 
 private def trial := plan.check {price} a n form.rows
 
-{blocks}
-
-private theorem tested : ∀ u, trial u = true := by
-  apply checks_of_list
-  change ((List.finRange {n}).drop 0).all trial = true
-{glue}
-  kernel_check_true
+{checked}
 
 private theorem total : plan.total {price} {hole} = true := by kernel_check_true
 
 theorem paid (active : Active form){arg} : Paid form a n {z} :=
   plan.paid {price} form (by decide) tested {hole} total {idx} {neq} active
 
-end Levine.RankSeven.Sixteen.{name}
+end Levine.RankSeven.{family}.{name}
 """)
     print(name, n, len(chosen), flush=True)
 

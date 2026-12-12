@@ -52,7 +52,7 @@ def vec(xs):
     return "![" + ", ".join(map(str, xs)) + "]"
 
 
-def signing(i, rows):
+def signing(i, rows, name="Sixteen"):
     a, n, paths, cycles = forest(rows)
     d, k = len(rows), len(cycles)
     links = {}
@@ -79,9 +79,9 @@ def signing(i, rows):
         branch = f"if t == {t} && v == {v} then [{j}] else {branch}"
     lines = "\n".join(data)
     return f"""import Levine.GradientSigning
-import Levine.RankSevenSixteen.Orbits
+import Levine.RankSeven{name}.Orbits
 
-namespace Levine.RankSeven.Sixteen.Sign{i}
+namespace Levine.RankSeven.{name}.Sign{i}
 
 open Anchor CutSpace QuotientBridge GradientSigning GraphicGradient
 set_option maxHeartbeats 0
@@ -109,7 +109,7 @@ theorem signed : Certified (binary form) a n := by
   · decide +kernel
   · decide +kernel
 
-end Levine.RankSeven.Sixteen.Sign{i}
+end Levine.RankSeven.{name}.Sign{i}
 """
 
 

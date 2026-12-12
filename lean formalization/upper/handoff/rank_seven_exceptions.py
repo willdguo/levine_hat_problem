@@ -247,7 +247,7 @@ def conjunction(names):
     return acc
 
 
-def residual_proof(p, depth):
+def residual_proof(p, depth, out=OUT):
     count = 11 - depth
     extra = ""
     if depth == 3:
@@ -279,7 +279,7 @@ theorem residual{p} : page{p}.residual {p} {count} {depth} = true := by
   exact {combine}"""
     else:
         proof = f"theorem residual{p} : page{p}.residual {p} {count} {depth} = true := by kernel_check_true"
-    (OUT / f"Residual{p}.lean").write_text(f"""import Levine.RankSevenSixteen.Page{p}{extra}
+    source = f"""import Levine.RankSevenSixteen.Page{p}{extra}
 
 namespace Levine.RankSeven.Sixteen
 
@@ -290,7 +290,8 @@ set_option Elab.async false
 {proof}
 
 end Levine.RankSeven.Sixteen
-""")
+"""
+    (out / f"Residual{p}.lean").write_text(source.replace("Sixteen",out.name.removeprefix("RankSeven")))
 
 
 def full_proofs():
@@ -316,11 +317,17 @@ theorem full{i} : LiftBatch.slice (prices true) 66 {a} = true := by
         (OUT / src.name).write_text(txt)
 
 
-def assemble(pages):
+def assemble(pages, out=OUT):
+    def write(name, source):
+        if out.name == "RankSevenTwo":
+            source = (source.replace("Sixteen", "Two").replace("7 16","7 2")
+                      .replace("= 194 :=", "= 77 :=").replace("intro p _ m ok","intro p m ok"))
+        (out / f"{name}.lean").write_text(source)
+
     imports = "\n".join(f"import Levine.RankSevenSixteen.Page{p}" for p in pages)
     routes = "\n".join(f"  | {p} => some (page{p}, {11-pages[p]})" for p in pages)
     residuals = ", ".join(f"page{p}.remaining" for p in pages)
-    (OUT / "Route.lean").write_text(f"""{imports}
+    write("Route", f"""{imports}
 import Levine.RankSevenSixteen.Reduction
 
 namespace Levine.RankSeven.Sixteen
@@ -391,11 +398,11 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 65536
 set_option Elab.async false
 """
-    (OUT / "Plain.lean").write_text("""import Levine.RankSevenSixteen.Bank
+    write("Plain", """import Levine.RankSevenSixteen.Bank
 import Levine.RankSevenLiftBatch.Fast
 
 """ + header + "\n" + "\n\n".join(ordinary) + "\n\nend Levine.RankSeven.Sixteen\n")
-    (OUT / "Proper.lean").write_text("\n".join(imports) + """
+    write("Proper", "\n".join(imports) + """
 import Levine.RankSevenSixteen.Route
 import Levine.RankSevenSixteen.Plain
 
@@ -425,7 +432,8 @@ theorem proper (p : FourSubspaces.Index) (small : p.val < 66) :
 
 end Levine.RankSeven.Sixteen
 """)
-    full_proofs()
+    if out == OUT:
+        full_proofs()
 
 
 if __name__ == "__main__":

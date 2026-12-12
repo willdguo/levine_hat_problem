@@ -10,8 +10,8 @@ from rank_seven_thirteen import span, pack
 from rank_seven_sixteen import OUT, words
 
 
-def retained():
-    pages = sorted(OUT.glob("Page[0-9]*.lean"))
+def retained(out=OUT):
+    pages = sorted(out.glob("Page[0-9]*.lean"))
     return [int(m,16) for page in pages for m in re.findall("0x[0-9a-f]+",page.read_text().split("remaining :=")[1])]
 
 
@@ -63,13 +63,13 @@ def systematic(cuts, m):
     return best[1:]
 
 
-def classify():
-    cuts = words()
+def classify(out=OUT, chart=words, sizes=(194,48,10)):
+    cuts = chart()
     index = {x:i for i,x in enumerate(cuts)}
-    ms = retained()
-    assert len(ms) == len(set(ms)) == 194
+    ms = retained(out)
+    assert len(ms) == len(set(ms)) == sizes[0]
     group = list(stabilizer(cuts))
-    assert len(group) == 48
+    assert len(group) == sizes[1]
     labels = {}
     bases = []
     for m in ms:
@@ -85,7 +85,7 @@ def classify():
                 labels[target] = (k,j,pack(addresses,11))
         print("case",k,"rank",len(rows),"masks",sum(a[0] == k for a in labels.values()),
               "cycles",sum(t.bit_count() for t in rows)-len(rows)-14,flush=True)
-    assert len(bases) == 10
+    assert len(bases) == sizes[2]
     return group,bases,[labels[m] for m in ms]
 
 
@@ -93,30 +93,30 @@ def vector(items):
     return "![" + ", ".join(map(str, items)) + "]"
 
 
-def emit(group,bases,labels):
+def emit(group,bases,labels,out=OUT,name="Sixteen"):
     moves = ",\n  ".join(vector(p) for p in group)
     forms = ",\n  ".join(f"⟨{len(rows)}, ⟨{vector(pivs)}, {vector(rows)}⟩⟩" for pivs,rows in bases)
     records = ",\n  ".join(f"({a},{b},{hex(v)})" for a,b,v in labels)
-    (OUT / "Orbits.lean").write_text(f"""import Levine.PhysicalBasisMove
-import Levine.RankSevenSixteen.Route
+    (out / "Orbits.lean").write_text(f"""import Levine.PhysicalBasisMove
+import Levine.RankSeven{name}.Route
 
-namespace Levine.RankSeven.Sixteen
+namespace Levine.RankSeven.{name}
 open PhysicalBasis
 
 structure Case where
   dim : ℕ
   form : Form dim
 
-def forms : Fin 10 → Case := ![
+def forms : Fin {len(bases)} → Case := ![
   {forms}]
 
-def moves : Fin 48 → Move := ![
+def moves : Fin {len(group)} → Move := ![
   {moves}]
 
-def records : List (Fin 10 × Fin 48 × ℕ) := [
+def records : List (Fin {len(bases)} × Fin {len(group)} × ℕ) := [
   {records}]
 
-end Levine.RankSeven.Sixteen
+end Levine.RankSeven.{name}
 """)
 
 
