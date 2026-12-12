@@ -48,17 +48,17 @@ def pairs(xs):
     return "(" + pairs(xs[::2]) + "," + pairs(xs[1::2]) + ")"
 
 
-def tree(xs):
+def tree(xs, bits=64):
     if len(xs) == 16:
-        return f"  (.leaf {hex(pack(xs, 64))})"
+        return f"  (.leaf {hex(pack(xs, bits))})"
     mid = len(xs) // 2
-    return f"  (.fork {len(xs).bit_length()-6}\n{tree(xs[:mid])}\n{tree(xs[mid:])})"
+    return f"  (.fork {len(xs).bit_length()-6}\n{tree(xs[:mid], bits)}\n{tree(xs[mid:], bits)})"
 
 
-def cache(j, gains):
+def cache(j, gains, out=OUT):
     # Use the same sequence of checked butterfly identities as row 15.
     text = (ROOT / "RankSevenFifteen" / f"Cache{j}.lean").read_text()
-    text = text.replace("RankSevenFifteen", "RankSevenThirteen").replace("RankSeven.Fifteen", "RankSeven.Thirteen")
+    text = text.replace("RankSevenFifteen", out.name).replace("RankSeven.Fifteen", "RankSeven." + out.name.removeprefix("RankSeven"))
     text = text.replace("unfold cacheOK spectrum", "unfold cacheOK ChartWalsh.spectrum")
     text = re.sub(r"(private def raw : Table 11 := ).*", lambda m: m[1] + pairs(gains), text)
 
@@ -68,7 +68,7 @@ def cache(j, gains):
 
     text, count = re.subn(r"(private def out(\d+)_(\d+) : Table \d+ := ).*", table, text)
     assert count == 15
-    (OUT / f"Cache{j}.lean").write_text(text)
+    (out / f"Cache{j}.lean").write_text(text)
 
 
 def main():
