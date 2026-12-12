@@ -22,7 +22,8 @@ theorem checked : PhysicalChartRanks.Checked (SpaceCensus.Archive.basis 7 13) :=
   intro p
   by_cases h : p.val < 66
   · exact proper p h
-  · have eq : p = 66 := Fin.ext (by change p.val = 66; omega)
+  · have bound : p.val < 67 := p.isLt
+    have eq : p = 66 := Fin.ext (by change p.val = 66; omega)
     rw [eq]
     exact full
 

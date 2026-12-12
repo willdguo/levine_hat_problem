@@ -13,8 +13,28 @@ open PhysicalCutMasks.Exterior ChartWalshPrice
 open scoped BigOperators Classical
 
 set_option maxRecDepth 65536
-set_option maxHeartbeats 12000000
+set_option maxHeartbeats 800000
+set_option Elab.async false
 set_option exponentiation.threshold 66000
+
+/-- Separate the finite identification of each entry from the argument
+on a physical space. No case split on the ambient sum is required. -/
+private inductive Price (g : ℕ → ℤ) : Prop
+  | exterior (c : PhysicalCutMasks.Exterior.Certificate)
+      (valid : shape 7 (ChartPackedColumns.columns 7 15) c = true)
+      (eq : ∀ x : Fin 2048, g x.val = profit c x.val)
+  | star (c : WeightedStarBudget.Certificate) (zero : c.scale = 0)
+      (eq : ∀ x : Fin 2048, g x.val = ChartStarProfit.score 7 15 8 c x.val)
+
+private theorem price (a : Fin 7) : Price (gain a) := by
+  fin_cases a
+  · exact .exterior ext0 shape0 agrees0
+  · exact .exterior ext1 shape1 agrees1
+  · exact .exterior ext2 shape2 agrees2
+  · exact .exterior ext3 shape3 agrees3
+  · exact .star star4 rfl agrees4
+  · exact .exterior ext5 shape5 agrees5
+  · exact .star star6 rfl agrees6
 
 theorem excludes {n : ℕ} (i j : Point → Fin n) (distinct : ∀ v, i v ≠ j v)
     (odd : ArchivePhysical.IsOdd i j)
@@ -28,20 +48,16 @@ theorem excludes {n : ℕ} (i j : Point → Fin n) (distinct : ∀ v, i v ≠ j 
     apply small.trans_eq
     apply Finset.sum_congr rfl
     intro x _
-    exact word_val x.val ▸ eq (GraphicMinor.Codes.word x.val)
-  have rk := Ambient.seven_rank (15 : Fin (Archive.count 7))
-  fin_cases a
-  · exact rejects_of_sum image rk ext0 (ChartPackedColumns.columns 7 15)
-      (ChartPackedColumns.columns_read 7 15) shape0 (aligned (gain 0) (profit ext0) agrees0 pays) f
-  · exact rejects_of_sum image rk ext1 (ChartPackedColumns.columns 7 15)
-      (ChartPackedColumns.columns_read 7 15) shape1 (aligned (gain 1) (profit ext1) agrees1 pays) f
-  · exact rejects_of_sum image rk ext2 (ChartPackedColumns.columns 7 15)
-      (ChartPackedColumns.columns_read 7 15) shape2 (aligned (gain 2) (profit ext2) agrees2 pays) f
-  · exact rejects_of_sum image rk ext3 (ChartPackedColumns.columns 7 15)
-      (ChartPackedColumns.columns_read 7 15) shape3 (aligned (gain 3) (profit ext3) agrees3 pays) f
-  · exact (ChartStarProfit.excludes i j distinct odd image rk 8 dim star4 rfl (aligned (gain 4) (ChartStarProfit.score 7 15 8 star4) agrees4 pays)).elim
-  · exact rejects_of_sum image rk ext5 (ChartPackedColumns.columns 7 15)
-      (ChartPackedColumns.columns_read 7 15) shape5 (aligned (gain 5) (profit ext5) agrees5 pays) f
-  · exact (ChartStarProfit.excludes i j distinct odd image rk 8 dim star6 rfl (aligned (gain 6) (ChartStarProfit.score 7 15 8 star6) agrees6 pays)).elim
+    have e := eq (GraphicMinor.Codes.word x.val)
+    rw [word_val] at e
+    exact e
+  have rk := Archive.dim_of_rank (Archive.dims7 15 (Nat.zero_le _) (by decide))
+  cases price a with
+  | exterior c valid eq =>
+    exact rejects_of_sum image rk c _ (ChartPackedColumns.columns_read 7 15)
+      valid (aligned (gain a) (profit c) eq pays) f
+  | star c zero eq =>
+    exact (ChartStarProfit.excludes i j distinct odd image rk 8 dim c zero
+      (aligned (gain a) (ChartStarProfit.score 7 15 8 c) eq pays)).elim
 
 end Levine.RankSeven.Fifteen.Models

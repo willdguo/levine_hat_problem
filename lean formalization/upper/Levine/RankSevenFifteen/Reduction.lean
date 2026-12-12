@@ -13,6 +13,10 @@ import Levine.RankSevenFifteen.Cache6
 
 namespace Levine.RankSeven.Fifteen
 
+set_option maxHeartbeats 1600000
+set_option maxRecDepth 65536
+set_option Elab.async false
+
 open Anchor CutSpace QuotientBridge SpaceCensus ChartWalsh
 open private high_allowed from Levine.PhysicalMaskRanks
 open private lookupCost lookup_eq from Levine.RankFiveMass
@@ -45,11 +49,12 @@ theorem checked_of_planes
     PhysicalChartRanks.Checked (Archive.basis 7 15) := by
   intro n i j distinct odd image f high
   have rank : Module.finrank Bit (decode (Archive.basis 7 15)) = 7 :=
-    Ambient.seven_rank (15 : Fin (Archive.count 7))
+    Archive.dim_of_rank (Archive.dims7 15 (Nat.zero_le _) (by decide))
   have dim := cut_rank _ (high_allowed i j distinct odd image rank 436 cost f high)
   obtain ⟨p, hp, allowed⟩ := ChartWalshPrice.admissible_image distinct odd image rank 436 cost high
   have valid : p.val < 66 := by
     by_contra! bad
+    have bound : p.val < 67 := p.isLt
     have top : p = 66 := Fin.ext (by change p.val = 66; omega)
     subst p
     revert allowed
