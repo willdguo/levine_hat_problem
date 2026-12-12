@@ -162,6 +162,90 @@ end Levine.RankSeven.Two
 """)
 
 
+def full_pages(positions):
+    """Produce bounded-size checks, splitting dense residual nodes further."""
+    dirs = minor.directions(65535)
+    assert len(positions) == 16**4
+    header = """namespace Levine.RankSeven.Two.Full
+open ChartWalsh LiftBatch LiftBatch.Exceptions
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+set_option Elab.async false
+"""
+    premises = "\n".join(f"    (h{i} : blocks 66 test n ({v} :: path) = true)"
+                         for i,v in enumerate(dirs))
+    (OUT / "FullTree.lean").write_text(f"""import Levine.RankSevenLiftBatch.Pruned
+import Levine.RankSevenTwo.Quick
+import Levine.RankSevenTwo.Page66
+
+{header}
+def pricePath := Exceptions.pruned (prices true) 66 (page66.exceptional 66) 3
+
+def graphPath := Exceptions.residual 66 (page66.exceptional 66)
+  (atLeaf 66 (page66.quick 7)) 3
+
+theorem merge (test : List ℕ → Bool) (n : ℕ) (path : List ℕ)
+{premises} :
+    blocks 66 test (n+1) path = true := by
+  rw [blocks, show choices 66 = {dirs} by decide +kernel]
+  simp only [List.all_cons, Bool.and_eq_true]
+  exact {minor.conjunction([f"h{i}" for i in range(16)])}
+
+theorem combine
+    (lower : blocks 66 pricePath 4 [] = true)
+    (extra : blocks 66 graphPath 4 [] = true) :
+    hybrid (prices true) 66 (page66.check 7) = true :=
+  split_pruned (prices true) 66 (page66.exceptional 66) (atLeaf 66 (page66.check 7))
+    3 4 [] lower (Page.from_blocks page66 66 7 4 extra)
+
+end Levine.RankSeven.Two.Full
+""")
+    imports = []
+    roots = []
+    for label, f in [("Score","pricePath"), ("Graph","graphPath")]:
+        def emit_node(digits, xs, lines):
+            levels = 4-len(digits)
+            name = "branch" + label + "".join(f"_{t}" for t in digits)
+            path = [dirs[i] for i in reversed(digits)]
+            if label=="Score":
+                split = levels > 2
+            else:
+                split = levels > 0 and (sum(map(len,xs))>38 or levels>2)
+            if split:
+                size = len(xs)//16
+                children = [emit_node(digits+[i],xs[i*size:(i+1)*size],lines)
+                            for i in range(16)]
+                body = f"merge {f} {levels-1} {path}\n    " + "\n    ".join(
+                    " ".join(children[j:j+4]) for j in range(0,16,4))
+            else:
+                body = "by kernel_check_true"
+            vis = "private " if len(digits)>1 else ""
+            lines.append(f"""{vis}theorem {name} :
+    blocks 66 {f} {levels} {path} = true :=
+  {body}""")
+            return name
+        for i in range(16):
+            lines = []
+            emit_node([i],positions[i*4096:(i+1)*4096],lines)
+            name = f"Full{label}{i}"
+            imports.append(f"import Levine.RankSevenTwo.{name}")
+            (OUT / (name+".lean")).write_text("import Levine.RankSevenTwo.FullTree\n\n" +
+                header + "\n" + "\n\n".join(lines) + "\n\nend Levine.RankSeven.Two.Full\n")
+        children = [f"branch{label}_{i}" for i in range(16)]
+        roots.append(f"""theorem all{label} : blocks 66 {f} 4 [] = true :=
+  merge {f} 3 []
+    """ + "\n    ".join(" ".join(children[j:j+4]) for j in range(0,16,4)))
+    (OUT / "Full.lean").write_text("\n".join(imports) + "\n\n" + header + "\n" +
+        "\n\n".join(roots) + """
+
+theorem all : hybrid (prices true) 66 (page66.check 7) = true :=
+  combine allScore allGraph
+
+end Levine.RankSeven.Two.Full
+""")
+
+
 def produce_cases(pages):
     from rank_seven_orbits import classify, emit
     import gradient_signs
@@ -219,5 +303,7 @@ if __name__ == "__main__":
     pages = {}
     for p, data in search():
         page_data(p,data)
+        if p == 66:
+            full_pages(data[1])
         pages[p] = data[0]
     produce_cases(pages)
