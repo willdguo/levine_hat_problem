@@ -9,13 +9,14 @@ Use Lean 4.24.0 and the pinned dependencies in this directory. The previous buil
 * `ChartWalshBranch`, `PhysicalCutMaskCoordinates`, `GraphSpanKernelSound` and `GraphSpanChart`
 * `RankSevenFifteen.Cache0` through `Cache6`, including all seven Walsh transforms and their lower bounds
 * `ChartWalshPrice`, `ChartEdgeColumns`, `ChartWalshBank` and `MiddleRankCosts`
-
 * `ChartWalshVerified`, `LocalStarPrice`, `LocalDoubleCut`, and `ChartStarProfit`
 * `RankSevenFifteen.Digits`, `Sound`, `SmallImages`, `Batch`, `BatchJoin` and `BatchSound`
 
 `ChartWalshVerified.nonnegative_of_visit` connects a successful lift search with a nonnegative sum on the actual cut space. `RankSevenFifteen.Reduction` assembles this argument for row 15. The model checks and the assembly are still in progress. If regenerating `RankSevenFifteen.Values` with the archived generator, retain its scoped numeral and negation instances for `Quotient.Table 0`.
 
-The kernel checked all 51 images of dimension at most two. The other 15 images each have 2,097,152 lifts. `BatchSound` proves that checking a block of lifts at once suffices. A 256-bit slot contains the seven 32-bit price fields for one lift. The spare bits prevent carry between slots. `BatchJoin` proves the arithmetic bounds and the decoding of the seven flags. This is ordinary kernel arithmetic, with no native evaluation axiom. The first tests of the block checker passed on subtrees of 4,096 and 32,768 lifts.
+The kernel checked all 51 images of dimension at most two and all 15 images of dimension three. The latter have 2,097,152 lifts apiece. `RankSevenFifteen.Planes` exports `all_planes`. `BatchSound` proves that checking a block of lifts at once suffices. A 256-bit slot contains the seven 32-bit price fields for one lift. The spare bits prevent carry between slots. `BatchJoin` proves the arithmetic bounds and the decoding of the seven flags. `Fast` shares eight possible stripes per syndrome, so the kernel needs just 512 block tests per image. The first full image took 7.84 seconds and the following fourteen together took 78 seconds. The calculation uses ordinary kernel arithmetic, with no native evaluation axiom.
+
+The rank-three assembly now has a source entry point in `Levine.RankThreeComplete`. The new `RankThreeLowCharts.Bridge` and registry apply the existing unsigned replay proofs to the signed classification. Run `python3 handoff/graph_replay/assemble_low.py` from this directory to regenerate the 55 pages and registry. This checks the generator inputs for 656 rows, 419 with indexed leaves. Lean must separately check every replay, signed table and chart, and the equality of the resulting list with the archive filter. These builds are pending.
 
 To replay the book certificates and the integration target with a single worker, run
 
