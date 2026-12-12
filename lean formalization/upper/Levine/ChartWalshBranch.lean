@@ -6,7 +6,7 @@ simplex bits: modulo the physical cut space its unit vector is a simplex
 vector. A branch chooses this linear function on the current syndrome image. -/
 namespace Levine.ChartWalsh
 open Anchor Quotient QuotientBridge RankSeven RankSeven.Ambient RankEight.Fourier
-open scoped BigOperators
+open scoped BigOperators Classical
 
 theorem syndrome_code {r : ℕ} (z : Cube (r+4)) : encode z % 16 = (syndrome (r:=r) z).val := by
   let s : Fin 16 := ⟨encode z % 16, Nat.mod_lt _ (by decide)⟩
@@ -75,8 +75,8 @@ theorem nonnegative_at {r : ℕ} (T : Submodule Bit (Cube (r+4)))
     (path : List ℕ) (hpath : Matches T path) (g : ℕ → ℤ)
     (paid : 0 ≤ ∑ s ∈ Spectrum.syndromes p, floorAt r (spectrum r g) path s) :
     0 ≤ ∑ x : T, g (encode x.val) := by
-  apply PhysicalFourierBounds.nonnegative_on T cover p image _ _ _ paid
-  intro z
+  refine PhysicalFourierBounds.nonnegative_on T cover p image (fun x => g (encode x))
+    (floorAt r (spectrum r g) path) (fun z => ?_) paid
   by_cases hz : syndrome (r:=r) z.val = 0
   · have trivial : z = 0 := Ambient.syndrome_injective T cover
       (hz.trans (show syndrome (r:=r) (0 : Cube (r+4)) = 0 from rfl).symm)

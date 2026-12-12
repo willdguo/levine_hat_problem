@@ -115,7 +115,7 @@ theorem checked {r k : ℕ} (rk : Archive.rankTest r k = true) (a : Receipt)
     simp only [starPays, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at hs
     obtain ⟨⟨⟨_, minimum⟩, num⟩, rec⟩ := hs
     apply finish _ num
-    rcases Bool.or_eq_true.mp rec with base | improved
+    rcases Bool.or_eq_true_iff.mp rec with base | improved
     · exact paid i j distinct odd _ image s.certificate s.credit minimum base
     · exact rounded i j distinct odd _ image s.certificate s.credit improved
 

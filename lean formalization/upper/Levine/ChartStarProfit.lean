@@ -14,7 +14,7 @@ open private memberEquiv from Levine.PhysicalCutMaskPrice
 open private total_members from Levine.PhysicalCutMaskBatch
 open private total_adjusted localLoss from Levine.LocalStarPrice
 open private sum_eq from Levine.WeightedStarCriteria
-open scoped BigOperators
+open scoped BigOperators Classical
 
 def score (r k p : ℕ) (a : WeightedStarBudget.Certificate) (x : ℕ) : ℤ :=
   LocalStarPrice.adjusted p 10 (.star a) (field k) (fromNat (r+4) x)

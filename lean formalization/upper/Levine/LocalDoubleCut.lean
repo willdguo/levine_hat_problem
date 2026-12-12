@@ -90,7 +90,7 @@ theorem checked {r k L : ℕ} (g : Geometry r) (rk : Archive.rankTest r k=true)
   change (!PhysicalMaskRanks.allowed r L p || _) = true at seen
   simp only [allowed, Bool.not_true, Bool.false_or] at seen
   have h := List.all_eq_true.mp seen v belongs
-  rcases Bool.or_eq_true.mp h with fast|graphic
+  rcases Bool.or_eq_true_iff.mp h with fast|graphic
   · obtain ⟨t, ht, paid⟩ := List.any_eq_true.mp fast
     obtain ⟨ok, priceEq⟩ := Bool.and_eq_true_iff.mp (List.all_eq_true.mp prices t ht)
     let z := t.1

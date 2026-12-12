@@ -72,7 +72,7 @@ private theorem localLoss {r k m n : ℕ} {i j : Point → Fin n} (h : Represent
   have sub : stars i j ⊆ all := fun c hc => mem_filter.mpr ⟨mem_univ _, star_in_range i j hc⟩
   have first := sum_le_sum_of_subset_of_nonneg (f:=shortfall a) sub (fun c _ _ => shortfall_nonneg a c)
   have eq : (∑ c∈all, shortfall a c) = ∑ y : S, shortfall a y.val :=
-    sum_subtype all (fun c => by simp [all]) _
+    sum_subtype all (fun c => by simp [all, S]) _
   rw [eq, ← across h image rank (shortfall a)] at first
   rw [total_members] at first ⊢
   apply first.trans
@@ -97,7 +97,8 @@ theorem sound {r k m n : ℕ} {i j : Point → Fin n} (rep : Represents r k m i 
   rw [total_adjusted inside] at paid
   cases z with
   | marked e =>
-    have got : 0 ≤ total m (fun x => MarkedMaskBudget.digit e (field x)) := by simpa [value,fee] using paid
+    have got : 0 ≤ total m (fun x => MarkedMaskBudget.digit e (field x)) := by
+      simpa only [fee, sub_zero] using paid
     exact (MarkedMaskBudget.rejects rep image rank allWords field read small e got f high).elim
   | short =>
     rw [← across rep image rank (fun c => penalty (bits c)), total_members]
