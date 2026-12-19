@@ -197,6 +197,16 @@ A reference to a packet must reproduce the actual mask of the lift.
 Consequently the grouping and the choice of prices can be made by
 Python without trusting the search.
 
+The option `--small-sections` first looks for a proof using three
+auxiliary cuts. Every target in that proof is a binary sum of these
+cuts. A linear section on the full cut space preserves all those sums,
+so the three cuts need only span the targets used in the argument.
+The cycles in the endpoint equations must still meet every cut of the
+full space evenly. Lean checks that condition against the full mask
+and uses that same mask for the score total. If
+[the three-cut search](small_sections.py) finds no such proof, the
+generator tries the original search on the full space.
+
 To reproduce three examples from the upper project, run
 
 ```sh

@@ -71,6 +71,8 @@ def commands(names):
             sections += " --share"
         if "import Levine.ChartWalshSymmetry\n" in text:
             sections += " --orbit"
+        if "-- Generated with --small-sections." in text:
+            sections += " --small-sections"
         if text.startswith("import Levine.ChartWalshPageChoice\n"):
             calls["paged_walsh"].append(key)
         elif text.startswith("import Levine.ChartWalshPageEither\n"):

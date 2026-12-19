@@ -344,12 +344,13 @@ private theorem resolved{p} : Star.Resolved 4 {k} (pool.extend plan {p}) guard {
 def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
          frames=False, five=False, packed=False, six=False, six_pages=False,
          packed_rates=False, fast_packets=False, priced_packets=False, fixed=False,
-         sparse_occupancy=False, stacked_occupancy=False, share=False, orbit=False):
+         sparse_occupancy=False, stacked_occupancy=False, share=False, orbit=False,
+         small_sections=False):
     import batch_polar
     sparse_occupancy = sparse_occupancy or stacked_occupancy
     fast_packets = fast_packets or priced_packets
     packed_rates = packed_rates or fast_packets
-    packed = packed or packed_rates or fixed
+    packed = packed or packed_rates or fixed or small_sections
     pages = len(rows[r,k][2]) == 67
     if six and (r != 5 or len(rows[r,k][2]) < 66):
         raise ValueError("expected rank five with three-dimensional images")
@@ -384,7 +385,8 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
         import fixed_space
         import section_batch
         evidence = fixed_space.guard(r, k, words, misses, packed_rates=packed_rates,
-                                     fast_packets=fast_packets, priced_packets=priced_packets)
+                                     fast_packets=fast_packets, priced_packets=priced_packets,
+                                     small_sections=small_sections)
     elif misses:
         try:
             evidence = batch_polar.produce(r, k, words, list(misses))
@@ -393,7 +395,7 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
                 import section_batch
                 evidence = section_batch.signed_cases(
                     r, k, words, misses, packed_rates=packed_rates, fast_packets=fast_packets,
-                    priced_packets=priced_packets)
+                    priced_packets=priced_packets, small_sections=small_sections)
             else:
                 evidence = batch_polar.signed_cases(r, k, words, misses)
     else:
@@ -406,6 +408,8 @@ private theorem guard_ok : Pivot.Spaces.Safe {r} {k} guard := by
 """
     if orbit:
         misses, evidence = orbit_walsh.expand(r, k, misses, actions, links, evidence)
+    if small_sections and " : Section.Packet :=" in evidence:
+        evidence = "-- Generated with --small-sections.\n" + evidence
     rot, ok = f"grid{r}.rotate", f"layout{r}.rotate"
     if r == 6:
         rot, ok = "rotation6", "rotation6_ok"
@@ -597,6 +601,8 @@ if __name__ == "__main__":
                         help="verify adjacent images together to share repeated computations")
     parser.add_argument("--orbit", action="store_true",
                         help="transport residual cut masks to representatives under chart symmetries")
+    parser.add_argument("--small-sections", action="store_true",
+                        help="look for signed proofs using only three auxiliary cuts")
     args = parser.parse_args()
     rows, weights = data()
     for key in args.keys:
@@ -606,4 +612,4 @@ if __name__ == "__main__":
              packed_rates=args.packed_rates, fast_packets=args.fast_packets,
              priced_packets=args.priced_packets, fixed=args.fixed,
              sparse_occupancy=args.sparse_occupancy, stacked_occupancy=args.stacked_occupancy,
-             share=args.share, orbit=args.orbit)
+             share=args.share, orbit=args.orbit, small_sections=args.small_sections)

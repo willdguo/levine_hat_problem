@@ -152,11 +152,16 @@ def _weighted(words, compact=False):
     return choose
 
 
-def _record(words, dual, weighted=None, shared=False):
+def _record(words, dual, weighted=None, shared=False, small_sections=False):
     """Choose the basis once per mask, and express every target in it."""
     address = {v: a for a, v in enumerate(words)
                if all((a & z).bit_count() % 2 == 0 for z in dual)}
     mask = sum(1 << a for a in address.values())
+    if small_sections:
+        from small_sections import search
+        short = search(address)
+        if short is not None:
+            return mask, short
     cuts = list(address)
     hit = weighted(address, short=True) if shared else None
     if hit is None:
@@ -331,7 +336,7 @@ private theorem {name}_ok : Pivot.Spaces.Safe {r} {k} {name} := by
 
 
 def signed_cases(r, k, words, exceptions, max_lanes=256, packed_rates=False,
-                 fast_packets=False, priced_packets=False):
+                 fast_packets=False, priced_packets=False, small_sections=False):
     """Drop-in alternative to batch_polar.signed_cases, including tickets."""
     words = list(map(int, words))
     impossible, records, tickets = [], {}, {}
@@ -342,7 +347,8 @@ def signed_cases(r, k, words, exceptions, max_lanes=256, packed_rates=False,
             exceptions[dual] = 4 * len(impossible)
             impossible.append(dual)
             continue
-        mask, record = _record(words, dual, weighted, compact or (r, k) in ((4, 0), (4, 1)))
+        mask, record = _record(words, dual, weighted, compact or (r, k) in ((4, 0), (4, 1)),
+                               small_sections)
         if record is not None:
             records[dual] = record
             continue
