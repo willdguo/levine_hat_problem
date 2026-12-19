@@ -54,9 +54,9 @@ theorem listed_of_profile (bank : ℕ → LowSigned.Profile)
       have reads := decide_eq_true (reads_of_shape shapeFacts)
       have size : q.tags.size = 2^q.layout.count :=
         (cuts_size q.stars).trans (congrArg (fun n => 2^n) shapeFacts.length)
-      rw [RankThreeSparse.scan_eq _ _ _ _ _ size] at sparse
+      have checked := RankThreeSparse.paired_sound _ _ _ _ _ size sparse
       exact ⟨⟨⟨reads, RankThreeSparse.sound q.layout bank q.tags
-        (RankThreeSparse.mask (target v)) q.exception (cut_word shapeFacts) sparse
+        (RankThreeSparse.mask (target v)) q.exception (cut_word shapeFacts) checked
         caps⟩, individual⟩, terminal⟩
     obtain ⟨transport⟩ := PackedMoves.sound moveOK
     obtain ⟨z, c, real⟩ := LowUnsigned.normalize_of_transport transport

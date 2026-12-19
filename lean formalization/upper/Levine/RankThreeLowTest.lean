@@ -1,5 +1,5 @@
 import Levine.LowSignedMatrixRows
-import Levine.RankThreeSparseScan
+import Levine.RankThreeSparsePairs
 import Levine.RankThreeCutWords
 import Levine.RankThreeLowTargets.Prices
 import Levine.RankThreeLowTargetData
@@ -16,7 +16,7 @@ def row (i : ℕ) : LowSigned.Row :=
 def testWith (bank : ℕ → Profile) (i : ℕ) :=
   let r := row i
   LowUnsigned.shapeOK r.layout r.stars &&
-    ((RankThreeSparse.scan r.layout bank r.tags (RankThreeSparse.mask i) r.exception &&
+    ((RankThreeSparse.paired r.layout bank r.tags (RankThreeSparse.mask i) r.exception &&
       r.special.all (fun v => (cost v.2).raw.fits r.layout v.1)) &&
       r.terminal.all (fun z => decide ((r.number,z.val) ∈ links)))
 
