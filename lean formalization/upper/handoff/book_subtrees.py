@@ -172,7 +172,103 @@ def regroup(row, root, minimum):
     return result, dependencies, count(result)
 
 
-def proofs(row, root, limit, cap=None, dependencies=None):
+def guidance(row, root, dependencies, path):
+    """Give the checker a proposed ticket and child address per expensive extension."""
+    import re
+    from book_orbits import tree as packets
+    from book_symmetry import LEAN, endpoints
+
+    n, root_slot, fees, tails, cells = ledger(row)
+    edges = endpoints(n)
+    width = len(edges)
+    single_index = {t: i for i, t in enumerate(edges)}
+    joint_index = {tag: i for i, tag in enumerate(cells, 8 * width)}
+    by_edge = [{edge: data for data, edge in slot} for slot in fees]
+    text = (LEAN / "ResidualTransfers" / f"Data{row:04d}.lean").read_text()
+    section = text.split("def ranks", 1)[1].split("#[", 1)[1].split("]", 1)[0]
+    data = [int(x, 16) for x in re.findall("0x[0-9a-f]+", section)]
+    offset = (8 * width + 63) // 64
+
+    def ranks(u):
+        for k in range(u * width, (u + 1) * width):
+            if len(data) > offset:
+                word = (data[offset + k // 64] >> (32 * (k % 64))) % 2**32
+                edge = (word >> 4) % 16, word % 16
+                fee = (word >> 8) - 2097152
+                assert by_edge[u][edge][0] == fee
+            else:
+                edge = edges[(data[k // 64] >> (16 * (k % 64))) % 256]
+                fee = by_edge[u][edge][0]
+            yield fee, edge
+
+    ordering = [list(ranks(u)) for u in range(8)]
+    cursors = {}
+    words = []
+
+    def tag(pre):
+        value = 1
+        for u, a, b in reversed(pre):
+            value = 2048 * value + 256 * u + 16 * a + b
+        return value
+
+    def visit(node):
+        pre = node.pre
+        if pre in cursors:
+            return cursors[pre]
+        if node.spent + tails[node.todo] <= TARGET:
+            cursors[pre] = 0
+            return 0
+        pos = cursors[pre] = len(words)
+        words.append(0)
+        if not pre:
+            u = root_slot
+        elif len(pre) == 1:
+            slot, a, b = pre[0]
+            u = by_edge[slot][a, b][1]
+        else:
+            u = cells[tag(pre)][1]
+        word = u
+        cutoff = TARGET - tails[node.todo ^ (1 << u)] - node.spent
+        pending = {child.pre: child for child in node.children}
+        skipped = {child for _, child, _ in node.moves}
+        shift = 3
+        for cost, name in ordering[u]:
+            if cost <= cutoff:
+                break
+            for a, b, _ in expand(n, node.m, name):
+                step = pre + ((u, a, b),)
+                j = joint_index[tag(step)] if pre else u * width + single_index[a, b]
+                if step in skipped:
+                    skipped.remove(step)
+                    child = 0
+                else:
+                    child = visit(pending.pop(step))
+                assert max(child, j) < 2**18
+                word |= (j + (child << 18)) << shift
+                shift += 36
+        assert not pending and not skipped
+        words[pos] = word
+        return pos
+
+    visit(root)
+    for node in (dependencies or {}).values():
+        visit(node)
+    ns = f"Levine.BookPair.ResidualTransfers.Row{row:04d}"
+    path.write_text(f"""import Levine.BookPairPacketTree
+
+namespace {ns}
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+
+def guidedBook : PriceSearch.PacketTree :=
+  {packets([hex(word) for word in words])}
+
+end {ns}
+""")
+    return cursors
+
+
+def proofs(row, root, limit, cap=None, dependencies=None, cursors=None):
     mover = "movePerm" if dependencies is not None else "move"
     dependencies = dependencies or {}
     live = {pre[:k] for pre in dependencies for k in range(len(pre)+1)}
@@ -248,6 +344,7 @@ def proofs(row, root, limit, cap=None, dependencies=None):
         known[node.pre] = (label, node.m)
         keys[label] = key(node.pre)
         saved = saved_set(sorted(bookmarks, key=keys.get) if cap else bookmarks)
+        guide = f" guidedBook {cursors[node.pre]}" if cursors is not None else ""
         emitted.append(f"""private def entry{j} : SearchPosition :=
   ⟨{len(remaining)}, {node.m}, {show(node.pre)}, {remaining}, {128 * node.spent}⟩
 
@@ -255,7 +352,7 @@ private def earlier{j} : Notebook {table} :=
   {saved}
 
 private theorem {label} : Receipt {table} entry{j}.count entry{j}.edges :=
-  earlier{j}.check entry{j} (by kernel_check_true) (by kernel_check_true)
+  earlier{j}.check entry{j}{guide} (by kernel_check_true) (by kernel_check_true)
 """)
         return 1, [label]
 
@@ -263,7 +360,8 @@ private theorem {label} : Receipt {table} entry{j}.count entry{j}.edges :=
     return emitted, len(known), len(shifts), final
 
 
-def complete(row):
+def complete(row, guided=False):
+    proof = "(completeSearch verifiedPrices)" if guided else "completeSearch"
     ns = f"Levine.BookPair.ResidualTransfers.Row{row:04d}"
     lines = [f"""import Levine.ResidualTransfers.OrbitPrices{row:04d}
 import Levine.ResidualTransfers.OrbitSearch{row:04d}
@@ -292,7 +390,7 @@ set_option Elab.async false
       tail0 tail1 tail2 tail3 tail4 tail5 tail6 tail7 tail8 tail9 tail10 tail11 tail12 tail13 tail14 tail15)
 
 theorem priced : (catalogue {row}).Priced :=
-  Receipt.root completeSearch (Ready.make (by decide +kernel) readyHeader verifiedPrices)
+  Receipt.root {proof} (Ready.make (by decide +kernel) readyHeader verifiedPrices)
 
 #print axioms priced
 end {ns}
@@ -307,6 +405,7 @@ def main():
     parser.add_argument("--limit", type=int, default=600, help="size threshold for a new proof")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--reorder", action="store_true", help="share prefixes across different slot orders")
+    parser.add_argument("--guided", type=Path, help="write GuideDataXXXX.lean with proposed ticket indices")
     parser.add_argument("--cap", type=int, help="hard node limit per proof, with binary prefix lookup")
     parser.add_argument("--row-proof", type=Path)
     args = parser.parse_args()
@@ -314,14 +413,17 @@ def main():
         parser.error("require both parameters to be at least two")
     if args.cap is not None and args.cap < args.limit:
         parser.error("--cap must be at least --limit")
+    if args.guided and not args.reorder:
+        parser.error("--guided requires --reorder")
     root = tree(args.row, 1 << 60 if args.reorder else args.minimum)
     dependencies, retained = None, root.keep
     if args.reorder:
         root, dependencies, retained = regroup(args.row, root, args.minimum)
-    body, checks, moves, final = proofs(args.row, root, args.limit, args.cap, dependencies)
+    guides = guidance(args.row, root, dependencies, args.guided) if args.guided else None
+    body, checks, moves, final = proofs(args.row, root, args.limit, args.cap, dependencies, guides)
     print(f"{args.row:4d} {root.size} nodes, {retained} retained, {checks} checks, {moves} transfers")
     if args.row_proof:
-        args.row_proof.write_text(complete(args.row))
+        args.row_proof.write_text(complete(args.row, bool(args.guided)))
     if not args.out:
         return
     ns = f"Levine.BookPair.ResidualTransfers.Row{args.row:04d}"
@@ -342,7 +444,12 @@ theorem completeSearch : Receipt (catalogue {args.row}) ledger ranks (catalogue 
 #print axioms completeSearch
 end {ns}
 """
-    if args.reorder:
+    if args.guided:
+        result = result.replace("import Levine.BookPairSymmetryNotebook",
+                                f"import Levine.ResidualTransfers.GuideData{args.row:04d}\n"
+                                "import Levine.BookPairGuidedSound")
+        result = result.replace("open PriceSearch PriceSearch.Symmetry", "open PriceSearch PriceSearch.Guided")
+    elif args.reorder:
         result = result.replace("import Levine.BookPairSymmetryNotebook",
                                 "import Levine.BookPairSymmetryPerm")
     elif args.cap:

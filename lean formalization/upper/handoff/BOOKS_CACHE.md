@@ -194,3 +194,23 @@ do
 done
 python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.Row8131
 ```
+
+## Guided endpoint search
+
+A packet supplies a slot followed by one proposed ticket index and child address for each expensive extension. Lean itself generates the extensions in rank order. `BookPairGuidedSound.lean` proves that each expensive physical placement occurs in this list. The checker requires the proposed index to be in range and the full ordered list of edges to agree with the chosen ticket. It also checks the remaining slots, the stopping inequality and any previously solved subtrees. A child address can select a different search order, but cannot remove a required case.
+
+The following example replays the 901 retained nodes of row 9 with guided ticket lookup. It prints the axioms of the resulting endpoint theorem.
+
+```sh
+scratch=$(mktemp -d)
+python3 handoff/book_subtrees.py 9 --reorder --minimum 128 --limit 600 --cap 1100 \
+  --guided "$scratch/GuideData0009.lean" --out "$scratch/OrbitSearch0009.lean"
+python3 handoff/serial_lean.py --memory 2100 Levine.BookPairGuidedSound
+python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.OrbitData0009
+{
+  echo 'import Levine.BookPairGuidedSound'
+  echo 'import Levine.ResidualTransfers.OrbitData0009'
+  sed '/^import /d' "$scratch/GuideData0009.lean" "$scratch/OrbitSearch0009.lean"
+} > "$scratch/Test.lean"
+lake env lean "$scratch/Test.lean"
+```
