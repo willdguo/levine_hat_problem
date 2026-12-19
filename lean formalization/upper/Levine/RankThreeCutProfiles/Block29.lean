@@ -1,8 +1,8 @@
-import Levine.LowSignedBracketMachine
+import Levine.RankThreeFastBracket
 import Levine.Quotient.CensusBoolean
 
 namespace Levine.RankThreeSigned
-open LowSigned.Sheets
+open LowSigned.FastSheets
 
 set_option Elab.async false
 set_option maxHeartbeats 0

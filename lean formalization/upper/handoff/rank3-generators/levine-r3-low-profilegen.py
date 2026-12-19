@@ -31,7 +31,7 @@ N='Levine.RankThreeLowProfiles'
 settings=['set_option Elab.async false','set_option maxHeartbeats 0','set_option maxRecDepth 65536','set_option exponentiation.threshold 32768']
 for st in range(0,len(new),96):
     n=st//96;chunk=new[st:st+96]
-    out=['import Levine.LowSignedBracketMachine','import Levine.Quotient.CensusBoolean','',f'namespace {N}','open LowSigned.Sheets','',*settings,'']
+    out=['import Levine.RankThreeFastBracket','import Levine.Quotient.CensusBoolean','',f'namespace {N}','open LowSigned.FastSheets','',*settings,'']
     for k in chunk:
         v=pop[S&k]
         a=v.min(axis=1);b=v.max(axis=1)
@@ -44,11 +44,11 @@ assert max(codes)<65536
 fold=lambda l:sum(v<<(16*i) for i,v in enumerate(l))
 ps=range((len(new)+95)//96)
 out=['import Levine.RankThreeCutProfiles',*[f'import Levine.RankThreeLowProfiles.Block{n:02d}' for n in ps],'',f'namespace {N}','open LowSigned','',
-     'private def groups : Array (Array Sheets.Bracket) := #'+seq('brackets'+str(n) for n in ps),'',
+     'private def groups : Array (Array FastSheets.Bracket) := #'+seq('brackets'+str(n) for n in ps),'',
      'private def keys : Array Nat := #[']
 for i in range(0,32768,32):out += [f'  {hex(fold(codes[i:i+32]))},']
 out[-1]=out[-1][:-1]+']'
 out+=['','def profile (cut : Nat) : Profile :=','  let id := ((keys[cut/32]?.getD 0) >>> (16*(cut%32)))%65536',
       '  if id < 8192 then RankThreeSigned.profileAt id else','    let n := id-8192','    let row := do',
-      '      let group ← groups[n/96]?','      group[n%96]?', '    (row.map Sheets.Bracket.profile).getD (LowSigned.profile 0)','',f'end {N}']
+      '      let group ← groups[n/96]?','      group[n%96]?', '    (row.map (fun b => b.original.profile)).getD (LowSigned.profile 0)','',f'end {N}']
 write(P/'RankThreeLowProfiles.lean',out)

@@ -35,7 +35,7 @@ def planes(ys):
 for start in range(0,len(new),48):
     part=start//48
     xs=new[start:start+48]
-    out=['import Levine.LowSignedBracketMachine','import Levine.Quotient.CensusBoolean','',f'namespace {ns}','open LowSigned.Sheets','',*settings]
+    out=['import Levine.RankThreeFastBracket','import Levine.Quotient.CensusBoolean','',f'namespace {ns}','open LowSigned.FastSheets','',*settings]
     for c in xs:
         a,b,d=data[str(c)]
         out+=[f'private def cut{c} : Bracket :=',f'  ⟨{c}, {planes(a)}, {planes(b)}, {planes(d)}, by kernel_check_true⟩','']
@@ -43,10 +43,10 @@ for start in range(0,len(new),48):
     file(P/f'RankThreeCutProfiles/Block{part:02d}.lean',out)
 parts=range((len(new)+47)//48)
 out=['import Levine.LowSignedProfiles',*[f'import Levine.RankThreeCutProfiles.Block{i:02d}' for i in parts],'',f'namespace {ns}','open LowSigned','',
-      'private def blocks : Array (Array Sheets.Bracket) := #'+seq(f'brackets{i}' for i in parts),'',
+      'private def blocks : Array (Array FastSheets.Bracket) := #'+seq(f'brackets{i}' for i in parts),'',
       'def profileAt (i : ℕ) : Profile :=','  if i < 2048 then profile i else',
       '    let n := i-2048','    let row := do','      let block ← blocks[n/48]?','      block[n%48]?',
-      '    (row.map Sheets.Bracket.profile).getD (profile 0)','',f'end {ns}']
+      '    (row.map (fun b => b.original.profile)).getD (profile 0)','',f'end {ns}']
 file(P/'RankThreeCutProfiles.lean',out)
 for start in range(0,len(layouts),12):
     part=start//12;xs=range(start,min(start+12,len(layouts)))

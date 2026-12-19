@@ -84,7 +84,7 @@ import Levine.RankThreeLowProfiles.Block80
 namespace Levine.RankThreeLowProfiles
 open LowSigned
 
-private def groups : Array (Array Sheets.Bracket) := #[brackets0, brackets1, brackets2, brackets3, brackets4, brackets5, brackets6, brackets7, brackets8, brackets9, brackets10, brackets11, brackets12, brackets13, brackets14, brackets15, brackets16, brackets17, brackets18, brackets19, brackets20, brackets21, brackets22, brackets23, brackets24, brackets25, brackets26, brackets27, brackets28, brackets29, brackets30, brackets31, brackets32, brackets33, brackets34, brackets35, brackets36, brackets37, brackets38, brackets39, brackets40, brackets41, brackets42, brackets43, brackets44, brackets45, brackets46, brackets47, brackets48, brackets49, brackets50, brackets51, brackets52, brackets53, brackets54, brackets55, brackets56, brackets57, brackets58, brackets59, brackets60, brackets61, brackets62, brackets63, brackets64, brackets65, brackets66, brackets67, brackets68, brackets69, brackets70, brackets71, brackets72, brackets73, brackets74, brackets75, brackets76, brackets77, brackets78, brackets79, brackets80]
+private def groups : Array (Array FastSheets.Bracket) := #[brackets0, brackets1, brackets2, brackets3, brackets4, brackets5, brackets6, brackets7, brackets8, brackets9, brackets10, brackets11, brackets12, brackets13, brackets14, brackets15, brackets16, brackets17, brackets18, brackets19, brackets20, brackets21, brackets22, brackets23, brackets24, brackets25, brackets26, brackets27, brackets28, brackets29, brackets30, brackets31, brackets32, brackets33, brackets34, brackets35, brackets36, brackets37, brackets38, brackets39, brackets40, brackets41, brackets42, brackets43, brackets44, brackets45, brackets46, brackets47, brackets48, brackets49, brackets50, brackets51, brackets52, brackets53, brackets54, brackets55, brackets56, brackets57, brackets58, brackets59, brackets60, brackets61, brackets62, brackets63, brackets64, brackets65, brackets66, brackets67, brackets68, brackets69, brackets70, brackets71, brackets72, brackets73, brackets74, brackets75, brackets76, brackets77, brackets78, brackets79, brackets80]
 
 private def keys : Array Nat := #[
   0x200a0004200900000000000320080000200720060000000208002005000020040000200320020000200120000000000000000000000000010000000000000000,
@@ -1119,6 +1119,6 @@ def profile (cut : Nat) : Profile :=
     let row := do
       let group ← groups[n/96]?
       group[n%96]?
-    (row.map Sheets.Bracket.profile).getD (LowSigned.profile 0)
+    (row.map (fun b => b.original.profile)).getD (LowSigned.profile 0)
 
 end Levine.RankThreeLowProfiles
