@@ -258,8 +258,30 @@ end Levine.RankSeven.Two.Full
             emit_node([i],positions[i*4096:(i+1)*4096],lines)
             name = f"Full{label}{i}"
             imports.append(f"import Levine.RankSevenTwo.{name}")
-            (OUT / (name+".lean")).write_text("import Levine.RankSevenTwo.FullTree\n\n" +
-                header + "\n" + "\n\n".join(lines) + "\n\nend Levine.RankSeven.Two.Full\n")
+            def write_module(stem, deps, body):
+                pre = "".join(f"import Levine.RankSevenTwo.{dep}\n" for dep in deps)
+                (OUT / (stem+".lean")).write_text(pre+"\n"+header+"\n"+"\n\n".join(body)+
+                    "\n\nend Levine.RankSeven.Two.Full\n")
+
+            # Large exception sets are split into two imports so checks can
+            # run concurrently. The final proof still inspects all 16 children.
+            if label == "Graph" and sum(map(len, positions[i*4096:(i+1)*4096])) > 1000:
+                halves = [[], []]
+                side = 0
+                for claim in lines[:-1]:
+                    if claim.startswith(f"private theorem branchGraph_{i}_8_") or claim.startswith(
+                            f"private theorem branchGraph_{i}_8 :"):
+                        side = 1
+                    if claim.splitlines()[0].count("_") == 2:
+                        claim = claim.removeprefix("private ")
+                    halves[side].append(claim.replace("graphPath", "quickPath"))
+                names = [name+"Left",name+"Right"]
+                for stem, body in zip(names, halves):
+                    write_module(stem, ["QuickColumns"], body)
+                final = lines[-1].replace("merge graphPath", "graph_of_quick <| merge quickPath")
+                write_module(name, names, [final])
+            else:
+                write_module(name, ["FullTree"], lines)
         children = [f"branch{label}_{i}" for i in range(16)]
         roots.append(f"""theorem all{label} : blocks 66 {f} 4 [] = true :=
   merge {f} 3 []
