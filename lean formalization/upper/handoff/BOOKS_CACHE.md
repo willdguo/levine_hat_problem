@@ -163,3 +163,19 @@ python3 handoff/serial_lean.py --memory 2100 Levine.BookPairSymmetryPerm
 python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.OrbitData0009
 lake env lean "$scratch/Permuted.lean"
 ```
+
+## Keeping the joint arithmetic lightweight
+
+`BookPairPackedMachine.lean` checks intervals of joint tickets using integers, lists and the ledger data. An interval containing a singleton is rejected, so the first page still uses the full test. Subsequent pages can use the `--integer-pages` option. The generated `OrbitRoute` file provides the same route tree and packed permutations in a smaller import environment.
+
+`BookPairPackedBridge.lean` proves that every accepted interval gives the original ticket condition. The bridge is applied at the final join with the actual diagram, baseline, ledger, route tree, packed action words and action count. If one copy disagrees with the other, the two types no longer match. Lean checks that match before using the result.
+
+The first two pages of row 8131 illustrate the two calculation paths.
+
+```sh
+scratch=$(mktemp -d)
+python3 handoff/book_orbits.py 8131 --directory "$scratch" --compact --fast --integer-pages --page-size 8192
+cmp "$scratch/OrbitRoute8131.lean" Levine/ResidualTransfers/OrbitRoute8131.lean
+cmp "$scratch/OrbitWindow8131Part001.lean" Levine/ResidualTransfers/OrbitWindow8131Part001.lean
+python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.OrbitWindow8131Part001
+```

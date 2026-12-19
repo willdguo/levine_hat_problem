@@ -9,7 +9,7 @@ import argparse
 from collections import deque
 from pathlib import Path
 
-from book_symmetry import actions, ledger, endpoints
+from book_symmetry import actions, catalogue, ledger, endpoints
 
 
 def inverse(p):
@@ -180,11 +180,14 @@ end {ns}
     return intro, data, f"\nend {ns}\n"
 
 
-def check_clauses(start, stop, chunk, fast=False):
+def check_clauses(start, stop, chunk, fast=False, integer=False):
     add = "Fast.add dictionary" if fast else "Plan.add"
     claim = "orbitPlan.Approved base ledger"
+    initial = "Plan.initial"
+    if integer:
+        claim, add, initial = "routing.Approved", "Packed.add", "Packed.initial"
     previous = f"start{start}"
-    code = f"private theorem {previous} : {claim} {start} {start} := Plan.initial\n"
+    code = f"private theorem {previous} : {claim} {start} {start} := {initial}\n"
     for i in range(start, stop, chunk):
         j = min(stop, i + chunk)
         name = f"to{j}"
@@ -211,6 +214,39 @@ theorem verifiedPrices (i : Fin ledger.ticketCount) :
 """
 
 
+def raw_route(row, n, bound, data):
+    """Repeat the literal arrays for the lighter import path.
+
+    Fast.pack unifies this copy with the original route and dictionary.
+    Changing a literal in only one place makes the final join fail.
+    """
+    routes = data.split("  routes := ", 1)[1].split("\n\nend ", 1)[0]
+    words = data.split("def orbitWords : PacketTree := ", 1)[1].split("\n\ntheorem dictionary", 1)[0]
+    axis = catalogue()[row // 16] >> (4 + 250 * (row % 16)) & 3
+    ns = f"Levine.BookPair.ResidualTransfers.Row{row:04d}"
+    return f"""import Levine.ResidualTransfers.Data{row:04d}
+import Levine.BookPairPackedMachine
+
+namespace {ns}
+
+open PriceSearch
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+set_option Elab.async false
+
+def routing : Packed.Route where
+  n := {n}
+  axis := {axis}
+  base := base
+  ledger := ledger
+  bound := {bound}
+  words := {words}
+  routes := {routes}
+
+end {ns}
+"""
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("row", type=int)
@@ -221,6 +257,8 @@ def main():
     parser.add_argument("--chunk", type=int)
     parser.add_argument("--fast", action="store_true", help="compare packed edge digits on joint transfers")
     parser.add_argument("--page-size", type=int, help="split price checks into small independent modules")
+    parser.add_argument("--integer-pages", action="store_true",
+                        help="use only integer imports for the joint pages after the first")
     parser.add_argument("--compact", action="store_true", help="prefer fewer generator checks")
     args = parser.parse_args()
     n, group, gens, words, routes = reduce(args.row, args.compact)
@@ -230,6 +268,9 @@ def main():
         parser.error("expected a positive chunk length")
     if args.page_size is not None and (not args.directory or args.page_size < 1):
         parser.error("a positive --page-size requires --directory")
+    if args.integer_pages and not (args.fast and args.page_size and
+                                   8 * len(endpoints(n)) <= args.page_size < len(routes)):
+        parser.error("--integer-pages requires --fast and at least two pages with all singletons on page one")
     if args.directory and args.limit:
         parser.error("use --limit only for a standalone test")
     if args.out is None and args.directory is None:
@@ -252,11 +293,21 @@ def main():
                 _, start, end = pages[lo]
                 return f"paid{start}to{end}"
             mid = (lo + hi) // 2
-            return (f"(Plan.join (mid := {pages[mid][1]}) {combine(lo, mid)}\n"
+            join = "Packed.join" if args.integer_pages else "Plan.join"
+            return (f"({join} (mid := {pages[mid][1]}) {combine(lo, mid)}\n"
                     f"    {combine(mid, hi)})")
 
-        tests = (f"theorem paid0to{total} : orbitPlan.Approved base ledger 0 {total} :=\n"
-                 f"  {combine(0, len(pages))}\n")
+        if args.integer_pages:
+            imports = "import Levine.BookPairPackedBridge\n" + imports
+            mid = pages[0][2]
+            tests = (f"private theorem rest : routing.Approved {mid} {total} :=\n"
+                     f"  {combine(1, len(pages))}\n\n")
+            conclusion = f"Plan.join (mid := {mid}) paid0to{mid} (Fast.pack dictionary rest)"
+        else:
+            tests = ""
+            conclusion = combine(0, len(pages))
+        tests += (f"theorem paid0to{total} : orbitPlan.Approved base ledger 0 {total} :=\n"
+                  f"  {conclusion}\n")
     else:
         tests = check_clauses(0, stop, chunk, args.fast)
     if stop == total:
@@ -267,11 +318,17 @@ def main():
         name = f"OrbitData{args.row:04d}"
         args.directory.mkdir(parents=True, exist_ok=True)
         (args.directory / f"{name}.lean").write_text(data)
+        if args.integer_pages:
+            route = f"OrbitRoute{args.row:04d}"
+            (args.directory / f"{route}.lean").write_text(raw_route(args.row, n, len(group), data))
         if imports:
             for module, start, end in pages:
+                integer = args.integer_pages and start > 0
+                source = route if integer else name
+                head = intro.replace(" PriceSearch.Symmetry", "") if integer else intro
                 (args.directory / f"{module}.lean").write_text(
-                    f"import Levine.ResidualTransfers.{name}\n\n" + intro +
-                    check_clauses(start, end, chunk, args.fast) + closing)
+                    f"import Levine.ResidualTransfers.{source}\n\n" + head +
+                    check_clauses(start, end, chunk, args.fast, integer) + closing)
         (args.directory / f"OrbitPrices{args.row:04d}.lean").write_text(imports +
             f"import Levine.ResidualTransfers.{name}\nimport Levine.BookPairProjectedSound\n\n" +
             intro + tests + closing)
