@@ -1,5 +1,5 @@
 import Levine.ResidualTransfers.Data0001
-import Levine.ResidualTransfers.CachedWindows
+import Levine.ResidualTransfers.TaggedWindows
 
 namespace Levine.BookPair.ResidualTransfers.Row0001
 
@@ -7,6 +7,6 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 65536
 set_option Elab.async false
 
-check_cached_range batch0001Part048 (10, 0, base, ledger) 16 12288 250
+check_tagged_range batch0001Part048 (10, 0, base, ledger) 16 12288 250
 
 end Levine.BookPair.ResidualTransfers.Row0001

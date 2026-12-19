@@ -25,7 +25,7 @@ def join_batch(file):
     parts = []
     for part in re.findall(r"^import Levine\.BookPriceWindows\.(\w+)$", text, re.M):
         source = (RANGES / (part + ".lean")).read_text()
-        source = re.sub(r"check_cached_range (\w+) \(", r"check_ledger_range \1 (Projected, ", source)
+        source = re.sub(r"check_(?:cached|tagged)_range (\w+) \(", r"check_ledger_range \1 (Projected, ", source)
         command = re.search(
             r"check_ledger_range (\w+) \((\w+), (\d+), (\d+), base, ledger\) (\d+) (\d+) (\d+)",
             source
