@@ -2,11 +2,17 @@ import Levine.BookPairProgress.CurrentCases
 import Levine.BookPairProgress.ResidualPricesExistingArithmetic
 import Levine.BookPairProgress.ResidualPricesNewArithmetic
 import Levine.ResidualTransfers.Row0002
+import Levine.ResidualTransfers.Row0010
 import Levine.ResidualTransfers.Row0011
 import Levine.ResidualTransfers.Row0012
+import Levine.ResidualTransfers.Row0013
 import Levine.ResidualTransfers.Row0014
 import Levine.ResidualTransfers.Row0019
+import Levine.ResidualTransfers.Row0037
+import Levine.ResidualTransfers.Row0038
+import Levine.ResidualTransfers.Row0039
 import Levine.ResidualTransfers.Row0040
+import Levine.ResidualTransfers.Row0042
 import Levine.ResidualTransfers.Row0044
 
 /-! Remove a catalogue index only after proving that its price covers
@@ -17,15 +23,21 @@ namespace Levine.BookPair.Verified
 set_option maxRecDepth 65536
 set_option maxHeartbeats 0
 
-private def transfers : List (Fin 8371) := [2, 11, 12, 14, 19, 40, 44]
+private def transfers : List (Fin 8371) := [2, 10, 11, 12, 13, 14, 19, 37, 38, 39, 40, 42, 44]
 
 private theorem transferred : AllPriced transfers :=
   ⟨ResidualTransfers.Row0002.priced,
+    ResidualTransfers.Row0010.priced,
     ResidualTransfers.Row0011.priced,
     ResidualTransfers.Row0012.priced,
+    ResidualTransfers.Row0013.priced,
     ResidualTransfers.Row0014.priced,
     ResidualTransfers.Row0019.priced,
+    ResidualTransfers.Row0037.priced,
+    ResidualTransfers.Row0038.priced,
+    ResidualTransfers.Row0039.priced,
     ResidualTransfers.Row0040.priced,
+    ResidualTransfers.Row0042.priced,
     ResidualTransfers.Row0044.priced,
     True.intro⟩
 
@@ -38,7 +50,7 @@ private theorem coveredPrices : AllPriced coveredRows :=
 
 def outstanding := currentDiagrams.filter (fun j => j ∉ coveredRows)
 
-theorem outstanding_count : outstanding.length = 36 := by decide +kernel
+theorem outstanding_count : outstanding.length = 30 := by decide +kernel
 
 theorem outstanding_distinct : outstanding.Nodup := current_diagrams_distinct.filter _
 

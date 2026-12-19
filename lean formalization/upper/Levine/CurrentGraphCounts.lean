@@ -58,15 +58,15 @@ private theorem receipt_bound (r : ℕ) (lo : 4 ≤ r) (hi : r ≤ 6) :
 theorem four_count_le : count 4 ≤ 4143 :=
   (receipt_bound 4 (by decide) (by decide)).trans (by decide +kernel)
 
-theorem five_count_le : count 5 ≤ 2510 :=
+theorem five_count_le : count 5 ≤ 2493 :=
   (receipt_bound 5 (by decide) (by decide)).trans (by decide +kernel)
 
-theorem six_count_le : count 6 ≤ 298 :=
+theorem six_count_le : count 6 ≤ 296 :=
   (receipt_bound 6 (by decide) (by decide)).trans (by decide +kernel)
 
-theorem seven_rows : (List.range (Archive.count 7)).filter (remaining 7) = [0,2] := by
+theorem seven_rows : (List.range (Archive.count 7)).filter (remaining 7) = [2] := by
   decide +kernel
 
-theorem seven_count : count 7 = 2 := congrArg List.length seven_rows
+theorem seven_count : count 7 = 1 := congrArg List.length seven_rows
 
 end Levine.PhysicalRemainder

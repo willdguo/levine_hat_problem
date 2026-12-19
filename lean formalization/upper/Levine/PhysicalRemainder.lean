@@ -2,6 +2,7 @@ import Levine.UpperMarkedCensus
 import Levine.RankFourDoubleMarkedBounds
 import Levine.RankFiveDoubleMarkedBounds
 import Levine.MiddleRankVerified
+import Levine.RankSevenZero.Checked
 import Levine.RankSevenFour.Checked
 import Levine.RankSevenThirteen.Checked
 import Levine.RankSevenFifteen.Checked
@@ -21,8 +22,11 @@ def twoNormals (r k : ℕ) : Bool :=
 
 open MiddleRankIndex (Verified)
 
+open MiddleRankIndex (Verified)
+
 /-- Rows verified in rank seven use bounds on the entire physical cut space. -/
 def seven : Verified 7 := Verified.ofList [
+  Verified.single RankSeven.Zero.checked,
   Verified.single RankSeven.Fourth.checked,
   Verified.single RankSeven.Thirteen.checked,
   Verified.single RankSeven.Fifteen.checked,
