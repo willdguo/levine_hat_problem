@@ -263,32 +263,66 @@ def vertex_planes(text, r, k):
     return text.replace(header + proof, header + f"Pivot.Vertex.plane_tests ({proof})")
 
 
-def optimize_vertex(text, r, k, planes, vertex_prices, vertex_split):
+def widen_intervals(text, r):
+    """Share reduction of identical prices across adjacent syndrome images."""
+    import re
+    from pivot_intervals import combine
+
+    if "private def testImage" not in text:
+        return text
+    a = text.index("private theorem part0 : Segment testImage")
+    b = text.index("private theorem covered", a)
+    intervals = [(int(i), int(j)) for i, j in re.findall(
+        r"Segment testImage (\d+) (\d+)", text[a:b])]
+    if (not intervals or intervals[0][0] != 0 or intervals[-1][1] != 67
+            or any(y != z for (_, y), (z, _) in zip(intervals, intervals[1:]))):
+        raise ValueError("expected a complete partition of 67 images")
+
+    # The last sixteen images can have very large tables. Keep their
+    # original boundaries. Bound the memory of the rank-six case as well.
+    boundaries = [0, 16] + ([28, 40] if r == 6 else []) + [51]
+    boundaries += [j for _, j in intervals if j > 51]
+    proof, parts = [], []
+    for i, j in zip(boundaries, boundaries[1:]):
+        parts.append(f"wide{i}")
+        proof.extend([f"private theorem wide{i} : Segment testImage {i} {j} :=",
+                      f"  @segment _ {i} {j-i} (by kernel_check_true)"])
+
+    rest, n = re.subn(r"  ChartWalsh.Intervals.all .* p\n",
+                      f"  ChartWalsh.Intervals.all {combine(parts)} p\n", text[b:], count=1)
+    if n != 1:
+        raise ValueError("missing interval aggregation")
+    return text[:a] + "\n".join(proof) + "\n\n" + rest
+
+
+def optimize_vertex(text, r, k, planes, vertex_prices, vertex_split, wide_intervals=False):
     vertex_prices = vertex_prices or vertex_split
     if planes or vertex_prices:
         text = vertex_planes(text, r, k)
     if vertex_prices:
         from vertex_prices import convert
         text = convert(text, r, k, split=vertex_split)
+    if wide_intervals:
+        text = widen_intervals(text, r)
     return text
 
 
 def emit(rows, weights, r, k, out=None, signed=False, vertex=False, planes=False,
-         vertex_prices=False, vertex_split=False):
+         vertex_prices=False, vertex_split=False, wide_intervals=False):
     from adaptive_walsh import OUT
     name, text = render(rows, weights, r, k, signed=signed, vertex=vertex)
-    text = optimize_vertex(text, r, k, planes, vertex_prices, vertex_split)
+    text = optimize_vertex(text, r, k, planes, vertex_prices, vertex_split, wide_intervals)
     ((out or OUT) / (name + ".lean")).write_text(text)
 
 
-def vertex_group(r, charts, planes=False, vertex_prices=False, vertex_split=False):
+def vertex_group(r, charts, planes=False, vertex_prices=False, vertex_split=False, wide_intervals=False):
     """Keep each original checked declaration and share identical imports."""
     header, bodies, seen = None, [], set()
     for k, text in charts:
         if k in seen:
             raise ValueError(f"duplicate chart {r}/{k}")
         seen.add(k)
-        text = optimize_vertex(text, r, k, planes, vertex_prices, vertex_split)
+        text = optimize_vertex(text, r, k, planes, vertex_prices, vertex_split, wide_intervals)
         name = f"SignedPivot{r}_{k}"
         namespace = f"Levine.ChartWalshPrice.{name}"
         imports, _, body = text.partition("\n\n")
@@ -323,7 +357,11 @@ if __name__ == "__main__":
                         help="include the vertex planes in the Walsh price test")
     parser.add_argument("--vertex-split", action="store_true",
                         help="use separate price tables on two- and three-dimensional images")
+    parser.add_argument("--wide-intervals", action="store_true",
+                        help="share packed price calculations across adjacent images")
     args = parser.parse_args()
+    if args.wide_intervals and not (args.vertex_prices or args.vertex_split):
+        parser.error("--wide-intervals requires --vertex-prices or --vertex-split")
     if args.vertex_split and not args.vertex:
         parser.error("--vertex-split requires --vertex")
     if args.vertex_prices and not args.vertex:
@@ -338,11 +376,11 @@ if __name__ == "__main__":
         if len(indices) == 1:
             emit(rows, weights, r, indices[0], args.out, signed=args.signed,
                  vertex=args.vertex, planes=args.planes, vertex_prices=args.vertex_prices,
-                 vertex_split=args.vertex_split)
+                 vertex_split=args.vertex_split, wide_intervals=args.wide_intervals)
         elif args.vertex:
             charts = ((k, render(rows, weights, r, k, vertex=True)[1]) for k in indices)
             name, source = vertex_group(r, charts, planes=args.planes,
-                                        vertex_prices=args.vertex_prices, vertex_split=args.vertex_split)
+                                        vertex_prices=args.vertex_prices, vertex_split=args.vertex_split, wide_intervals=args.wide_intervals)
             (args.out / (name + ".lean")).write_text(source)
         else:
             parser.error("grouped indices require --vertex")
