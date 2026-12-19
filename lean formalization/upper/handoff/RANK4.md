@@ -8,7 +8,7 @@ The kernel accepted `Levine.RankFourUnsigned.Chart5674.Checked`. The `Data` and 
 
 The generators in `handoff/fixed_space.py` and `handoff/fixed_signed.py` start with an exact cut space passed to them by a price tree. [FixedSpaceRoutes](../Levine/FixedSpaceRoutes.lean) verifies an explicit transport to a signed layout for each terminal. [SignedStarPairs](../Levine/SignedStarPairs.lean) reduces the cost of its orientation check. Complementing the local hats preserves every cut and the normalized orientation key. Lean checks both the list of cuts and the pairing before replacing the sum by twice the sum on one half.
 
-The shared [cut tables](../Levine/RankFourSigned/Bank.lean), [individual prices](../Levine/RankFourSigned/Prices.lean) and [terminals in block 08](../Levine/RankFourSigned/Terminals08.lean) have passed the kernel. The remaining sections below describe the earlier search and its original status.
+Lean has checked all 21 blocks of signed layouts using the [cut tables](../Levine/RankFourSigned/Bank.lean) and [individual prices](../Levine/RankFourSigned/Prices.lean). The [combined proof](../Levine/RankFourSigned/PositiveLayouts.lean) covers all orientations of the 273 archived unsigned records whenever the recorded stars occur in the physical graph. For each quotient representative, a separate argument must still prove that every high graph reaches a covered layout.
 
 ### Reusing a search under a change of coordinates
 
