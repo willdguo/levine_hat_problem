@@ -1,5 +1,7 @@
 import Levine.LocalDoubleData.R5Batch1
 import Levine.LocalDoubleData.R6Batch1
+import Levine.LocalDoubleData.R5Batch2
+import Levine.LocalDoubleData.R5Batch3
 import Levine.LocalDoubleData.R4K52
 import Levine.LocalDoubleData.R4K1949
 import Levine.LocalDoubleData.R5K17
@@ -35,15 +37,49 @@ private def entries : CensusTable.Tree Row :=
   (.fork 10
   (.fork 9
   (.fork 8
+  (.fork 6
   (.leaf ⟨5, 17, R5K17.result⟩)
-  (.leaf ⟨5, 372, R5K372.result⟩))
-  (.leaf ⟨5, 702, R5K702.result⟩))
+  (.leaf ⟨5, 91, R5K91.result⟩))
+  (.fork 4
+  (.leaf ⟨5, 354, R5K354.result⟩)
+  (.leaf ⟨5, 372, R5K372.result⟩)))
+  (.fork 7
+  (.leaf ⟨5, 576, R5K576.result⟩)
+  (.leaf ⟨5, 702, R5K702.result⟩)))
+  (.fork 9
+  (.fork 8
+  (.fork 7
+  (.fork 6
+  (.leaf ⟨5, 1082, R5K1082.result⟩)
+  (.leaf ⟨5, 1148, R5K1148.result⟩))
   (.leaf ⟨5, 1185, R5K1185.result⟩))
+  (.leaf ⟨5, 1327, R5K1327.result⟩))
+  (.fork 5
+  (.leaf ⟨5, 1797, R5K1797.result⟩)
+  (.leaf ⟨5, 1829, R5K1829.result⟩))))
   (.fork 10
   (.fork 9
   (.leaf ⟨5, 2548, R5K2548.result⟩)
-  (.leaf ⟨5, 2920, R5K2920.result⟩))
-  (.leaf ⟨5, 3507, R5K3507.result⟩)))
+  (.fork 8
+  (.fork 4
+  (.leaf ⟨5, 2638, R5K2638.result⟩)
+  (.leaf ⟨5, 2653, R5K2653.result⟩))
+  (.fork 7
+  (.fork 6
+  (.leaf ⟨5, 2822, R5K2822.result⟩)
+  (.fork 5
+  (.leaf ⟨5, 2896, R5K2896.result⟩)
+  (.leaf ⟨5, 2920, R5K2920.result⟩)))
+  (.leaf ⟨5, 3046, R5K3046.result⟩))))
+  (.fork 9
+  (.fork 7
+  (.leaf ⟨5, 3423, R5K3423.result⟩)
+  (.leaf ⟨5, 3507, R5K3507.result⟩))
+  (.fork 8
+  (.fork 7
+  (.leaf ⟨5, 3624, R5K3624.result⟩)
+  (.leaf ⟨5, 3734, R5K3734.result⟩))
+  (.leaf ⟨5, 3893, R5K3893.result⟩)))))
   (.fork 6
   (.leaf ⟨5, 4108, R5K4108.result⟩)
   (.leaf ⟨5, 4171, R5K4171.result⟩))))
