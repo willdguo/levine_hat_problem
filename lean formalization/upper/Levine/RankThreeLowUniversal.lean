@@ -22,6 +22,7 @@ private def linkSignature (u : ℕ × ℕ) : Terminal.Signature :=
 /- The low table and the relabeling certificates list exactly the same
 193 terminal signatures in the same order. -/
 set_option maxRecDepth 65536 in
+set_option exponentiation.threshold 4096 in
 set_option maxHeartbeats 0 in
 private theorem terminalLinks : links.map linkSignature = RankThreeTerminal.signatures := by
   rfl
@@ -45,16 +46,18 @@ theorem listed_of_profile (bank : ℕ → LowSigned.Profile)
     let q := RankThreeLowModel.row (target v)
     have tested := targets (target v) (Nat.zero_le _) (of_decide_eq_true bound)
     obtain ⟨shape, checks⟩ := Bool.and_eq_true_iff.mp tested
+    have shapeFacts : LowUnsigned.ShapeFacts q.layout q.stars := LowUnsigned.facts_of_check shape
     have prices : q.matrixChecked bank cost links = true := by
       simp only [LowSigned.Row.matrixChecked, Bool.and_eq_true]
       simp only [Bool.and_eq_true] at checks
-      obtain ⟨⟨⟨reads, sparse⟩, individual⟩, terminal⟩ := checks
+      obtain ⟨⟨sparse, individual⟩, terminal⟩ := checks
+      have reads := decide_eq_true (reads_of_shape shapeFacts)
       exact ⟨⟨⟨reads, RankThreeSparse.sound q.layout bank q.tags
-        (RankThreeSparse.mask (target v)) q.exception sparse
+        (RankThreeSparse.mask (target v)) q.exception (cut_word shapeFacts) sparse
         caps⟩, individual⟩, terminal⟩
     obtain ⟨transport⟩ := PackedMoves.sound moveOK
     obtain ⟨z, c, real⟩ := LowUnsigned.normalize_of_transport transport
-      q.layout (LowUnsigned.facts_of_check shape) i j carried
+      q.layout shapeFacts i j carried
     have mem := q.terminal_of_matrix bank cost links prices z real (c.selector f)
       (GraphRelabel.high_change c i j f high)
     have hit : linkSignature (q.number, z.val) ∈ RankThreeTerminal.signatures := by

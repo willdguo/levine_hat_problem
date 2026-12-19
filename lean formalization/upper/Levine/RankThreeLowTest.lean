@@ -1,15 +1,11 @@
 import Levine.LowSignedMatrixRows
 import Levine.RankThreeSparseUniform
-import Levine.LowUnsignedShapeMachine
+import Levine.RankThreeCutWords
 import Levine.RankThreeLowTargets.Prices
 import Levine.RankThreeLowTargetData
 
 namespace Levine.RankThreeLowModel
 open LowSigned
-
-/-- Doubling the local word table appends the cuts with the next vertex selected. -/
-private def cuts (s : List ℕ) : Array ℕ :=
-  (s.foldl (fun cs v => cs ++ cs.map (fun c => c ^^^ v)) [0]).toArray
 
 def row (i : ℕ) : LowSigned.Row :=
   let v := code i
@@ -20,8 +16,7 @@ def row (i : ℕ) : LowSigned.Row :=
 def testWith (bank : ℕ → Profile) (i : ℕ) :=
   let r := row i
   LowUnsigned.shapeOK r.layout r.stars &&
-    (((decide (r.layout.Reads r.stars) && RankThreeSparse.check r.layout bank
-      r.tags (RankThreeSparse.mask i) r.exception) &&
+    ((RankThreeSparse.check r.layout bank r.tags (RankThreeSparse.mask i) r.exception &&
       r.special.all (fun v => (cost v.2).raw.fits r.layout v.1)) &&
       r.terminal.all (fun z => decide ((r.number,z.val) ∈ links)))
 
