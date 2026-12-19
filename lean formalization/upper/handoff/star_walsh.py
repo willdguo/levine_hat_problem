@@ -3,7 +3,7 @@ from argparse import ArgumentParser
 
 import numpy as np
 
-from adaptive_walsh import OUT, caps, cuts, data, packed, tables
+from adaptive_walsh import OUT, caps, cuts, data, packed as pack, tables
 from bundle_walsh import addresses, routes
 from middle_rows import bases
 from pivot_intervals import combine
@@ -164,7 +164,7 @@ def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=
             else:
                 place(p, d, frequencies(r, ss), f, reused)
         default = reused[:len(weights)].copy()
-    certs = [f"⟨{packed(weights[j], 16)}, {packed(upper[:,j], 32)}⟩" for j in ext]
+    certs = [f"⟨{pack(weights[j], 16)}, {pack(upper[:,j], 32)}⟩" for j in ext]
     star_rows = []
     for d, group in stars.items():
         for j in group:
@@ -173,7 +173,7 @@ def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=
             # 16 * 80 = 5 * 256. Subtracting five times the upper
             # table therefore gives the desired signed profit.
             e = list(map(int,edge[j]))
-            star_rows.append(f"⟨{d}, ⟨⟨0, {threshold[j]}, !{e}⟩, ⟨80, {packed(top,32)}⟩⟩⟩")
+            star_rows.append(f"⟨{d}, ⟨⟨0, {threshold[j]}, !{e}⟩, ⟨80, {pack(top,32)}⟩⟩⟩")
     indices = {p:[j+len(ext) if is_star else j for is_star,j in xs]
                for p,xs in choices.items()}
     print(f"{r}/{k} exterior {len(ext)}, stars {len(star_rows)}, "
@@ -308,7 +308,7 @@ private theorem resolved{p} : Star.Resolved 4 {k} (pool.extend plan {p}) guard {
     return text, proof
 
 
-def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False, frames=False, five=False):
+def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False, frames=False, five=False, packed=False):
     import batch_polar
     pages = len(rows[r,k][2]) == 67
     if five and (r != 5 or not pages):
@@ -329,7 +329,11 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False, frames=F
         try:
             evidence = batch_polar.produce(r, k, words, list(misses))
         except ValueError:
-            evidence = batch_polar.signed_cases(r, k, words, misses)
+            if packed:
+                import section_batch
+                evidence = section_batch.signed_cases(r, k, words, misses)
+            else:
+                evidence = batch_polar.signed_cases(r, k, words, misses)
     else:
         evidence = f"""private def guard (_ _ : ℕ) := false
 
@@ -369,6 +373,9 @@ private theorem valid : fastValid {r} {k} plan = true := by kernel_check_true
 private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
 
 {evidence}"""
+    if packed and "Section.Packet" in evidence:
+        text = text.replace("import Levine.PolarSectionColumns\n",
+                            "import Levine.PolarSectionBatch\n")
     if pages:
         text = "import Levine.ChartWalshStarPages\n" + text
         if graphic:
@@ -416,7 +423,7 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
         text += more
     text += "private def bank : Star.Bank := fun p =>\n  match p.val with\n"
     text += "\n".join(patterns) + "\n  | _ => ⟨0, none⟩\n\n"
-    text += f"private def hints : Guide := #[{packed(hints,32)}]\n\n"
+    text += f"private def hints : Guide := #[{pack(hints,32)}]\n\n"
     check = f"Star.test {rot} plan pool guard hints bank"
     if frames:
         text += f"""private theorem finished : Star.Tail (fun p =>
@@ -472,7 +479,9 @@ if __name__ == "__main__":
     parser.add_argument("--contracted", action="store_true")
     parser.add_argument("--frames", action="store_true")
     parser.add_argument("--five", action="store_true")
+    parser.add_argument("--packed", action="store_true",
+                        help="check linear-section losses for many masks per packet")
     args = parser.parse_args()
     rows, weights = data()
     for key in args.keys:
-        emit(rows, weights, *map(int, key.split("/")), graphic=args.graphic, contracted=args.contracted, frames=args.frames, five=args.five)
+        emit(rows, weights, *map(int, key.split("/")), graphic=args.graphic, contracted=args.contracted, frames=args.frames, five=args.five, packed=args.packed)

@@ -54,20 +54,21 @@ def commands(names):
         stream = kind.startswith("Stream")
         kind = kind.removeprefix("Stream")
         suffix = " --stream" if stream else ""
+        sections = " --packed" if "import Levine.PolarSectionBatch\n" in text else ""
         if text.startswith("import Levine.ChartWalshPageChoice\n"):
             calls["paged_walsh"].append(key)
         elif text.startswith("import Levine.ChartWalshPageEither\n"):
             calls["paged_walsh --guarded"].append(key)
         elif text.startswith("import Levine.LocalDoubleFrameSearch\n"):
-            calls["star_walsh --frames"].append(key)
+            calls["star_walsh --frames" + sections].append(key)
         elif text.startswith("import Levine.LocalDoubleFivePage\n"):
-            calls["star_walsh --five"].append(key)
+            calls["star_walsh --five" + sections].append(key)
         elif text.startswith("import Levine.LocalDoubleFive\n"):
-            calls["star_walsh --contracted"].append(key)
+            calls["star_walsh --contracted" + sections].append(key)
         elif text.startswith("import Levine.LocalDoubleFull\n"):
-            calls["star_walsh --graphic"].append(key)
+            calls["star_walsh --graphic" + sections].append(key)
         elif text.startswith(("import Levine.ChartWalshStarPacked\n", "import Levine.ChartWalshStarPages\n")):
-            calls["star_walsh"].append(key)
+            calls["star_walsh" + sections].append(key)
         elif text.startswith("import Levine.PolarBatchData\n"):
             if "import Levine.ChartWalshVertex" in text:
                 calls["batch_polar --vertex"].append(key)
