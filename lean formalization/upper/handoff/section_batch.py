@@ -82,7 +82,7 @@ private def ledger{ix} : Section.Ledger {r} {k} :=
 """
 
 
-def _weighted(words):
+def _weighted(words, compact=False):
     """Search a few shared prices first, then the cheapest archival ones.
 
     Rank candidates by excess per unit mass. Their costs and proposed
@@ -118,22 +118,36 @@ def _weighted(words):
         return top, options
 
     def choose(address, short=False):
-        weights, tops, _, mass = archive()
+        weights, tops, edges, mass = archive()
         cost = 5 * tops[list(address.values())].sum(axis=0) - 16 * mass * len(address)
         initial = len(polar_price.PRICES)
         if short:
-            # On the two largest rank-four cases, these shared prices
-            # avoid hundreds of longer uniform parity groups.
+            # These shared prices avoid hundreds of longer uniform
+            # parity groups on some of the larger rank-four charts.
             order = [3, 4, initial + 145, initial + 6, initial + 320]
         else:
             order = [*range(initial), *(int(j) for j in np.argsort(cost / mass, kind="stable")
                                          if j >= initial)]
+        best = answer = None
         for j in order[:50]:
-            result = polar_linear.extend(list(address), [], (int(cost[j]) + 4) // 5,
-                                         lambda x: penalty(j, x))
-            if result is not None and result[0] <= 0:
-                return tuple(map(int, weights[j])), result[1]
-        return None
+            required = (int(cost[j]) + 4) // 5
+            if best is not None and 2 * int(max(edges[j])) * best[0] < required:
+                # No group can save more than twice any edge it uses.
+                continue
+            result = polar_linear.extend(list(address), [], required, lambda x: penalty(j, x))
+            if result is None or result[0] > 0:
+                continue
+            groups = result[1]
+            if not (short and compact) or (best is None and len(groups) <= 1):
+                return tuple(map(int, weights[j])), groups
+            # Each group and each target adds another set of kernel
+            # reductions. Prefer a shorter parity proof at a shared price.
+            key = len(groups), sum(len(g) for _, g in groups), -sum(v for v, _ in groups)
+            if best is None or key < best:
+                best, answer = key, (tuple(map(int, weights[j])), groups)
+            if best[0] == 1 and best[1] <= 2:
+                break
+        return answer
 
     return choose
 
@@ -321,13 +335,14 @@ def signed_cases(r, k, words, exceptions, max_lanes=256, packed_rates=False,
     """Drop-in alternative to batch_polar.signed_cases, including tickets."""
     words = list(map(int, words))
     impossible, records, tickets = [], {}, {}
-    weighted = _weighted(words)
+    compact = (r, k) == (4, 10)
+    weighted = _weighted(words, compact)
     for dual in exceptions:
         if batch_polar.conflict(words, dual) is not None:
             exceptions[dual] = 4 * len(impossible)
             impossible.append(dual)
             continue
-        mask, record = _record(words, dual, weighted, (r, k) in ((4, 0), (4, 1)))
+        mask, record = _record(words, dual, weighted, compact or (r, k) in ((4, 0), (4, 1)))
         if record is not None:
             records[dual] = record
             continue
