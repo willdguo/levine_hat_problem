@@ -140,3 +140,12 @@ cmp "$scratch/OrbitData8131.lean" Levine/ResidualTransfers/OrbitData8131.lean
 cmp "$scratch/OrbitWindow8131Part000.lean" Levine/ResidualTransfers/OrbitWindow8131Part000.lean
 python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.OrbitWindow8131Part000
 ```
+
+The full endpoint search of row 8131 uses 134 checks and 83 explicit transfers. Its generated search retains 38,308 of the 93,467 nodes, counting references as one node each. The theorem `completeSearch` supplies the solved root once the price table and its header have been verified.
+
+```sh
+scratch=$(mktemp -d)
+python3 handoff/book_subtrees.py 8131 --limit 320 --cap 1100 --out "$scratch/OrbitSearch8131.lean"
+cmp "$scratch/OrbitSearch8131.lean" Levine/ResidualTransfers/OrbitSearch8131.lean
+python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.OrbitSearch8131
+```
