@@ -98,6 +98,18 @@ price. Each remaining pair must pass a graphic-minor test. The theorem
 `Outer.checked` requires a verified lower bound on the chart's mass and a
 check that every admissible restriction has dimension at most two.
 
+A separate [signed parity check](POLAR_SECTIONS.md) applies to another
+88 rank-four charts of mass 54. To reproduce them, run
+`python3 -B handoff/polar_rows.py` and
+`lake build Levine.LocalDoublePolarData.Selection`. Each line of
+`middle-polar.jsonl` has the same exterior and minor data as the
+previous calculation, together with a list of normals requiring signed
+losses. The generator derives the parity witnesses using binary
+elimination. For each admissible pair, `Polar.checked` verifies a
+weighted exterior, a forbidden minor, or one of the signed proofs for
+that exact physical mask. The separate selection module uses the same
+verified index interface.
+
 `LocalDoublePackedMinor.lean` accelerates newer receipts. The generator
 chooses a small subset of the column patterns in each proposed minor.
 Lean checks that those patterns really occur and that together they
