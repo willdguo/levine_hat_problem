@@ -27,7 +27,7 @@ The 25 original multi-module ledger checks use `Projected.append_exact` to join 
 
 ## Checking independent parts
 
-The 43 regenerated ledgers have 279 independent targets once their shared dependencies are available. The partitioner assigns each arithmetic page, large endpoint tree or small combined check to exactly one worker. It estimates cost from the dimension, ticket count and number of saved search positions. The assignments depend only on the source files.
+The 43 regenerated ledgers have 271 independent targets once their shared dependencies are available. The partitioner assigns each arithmetic page, large endpoint tree or small combined check to exactly one worker. It estimates cost from the dimension, ticket count and number of saved search positions. The assignments depend only on the source files.
 
 ```sh
 python3 handoff/book_jobs.py --parts 8
@@ -249,14 +249,20 @@ done
 python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.Row0032
 ```
 
-For a large table, `--group-size 48` names subtrees of up to 48 packets before assembling the root packet tree. This lets Lean elaborate many small definitions independently. It leaves the packet order, child addresses and price assertions unchanged. The following example regenerates the data and price checks for row 31.
+For a large table, `--group-size 48` names subtrees of up to 48 packets before assembling the root packet tree. This lets Lean elaborate many small definitions independently. It leaves the packet order, child addresses and price assertions unchanged. The following example regenerates the entire proof of row 31.
 
 ```sh
 scratch=$(mktemp -d)
 python3 handoff/book_guided.py 31 --group-size 48 --directory "$scratch"
-for file in "$scratch"/{CutData,GuideData,OrbitData,OrbitRoute,OrbitWindow,OrbitPrices}*.lean
+for file in "$scratch"/*.lean
 do
   cmp "$file" "Levine/ResidualTransfers/$(basename "$file")"
 done
-python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.OrbitPrices0031
+python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.Row0031
 ```
+
+The same commands work for the other grouped rows listed below. Substitute the row number in the generator and use the four-digit row number in the Lean module name.
+
+| Row | Joint entries checked | Direct joint prices | Endpoint nodes retained |
+|---|---|---|---|
+| 31 | 30,121 | 24,571 | 28,246 |
