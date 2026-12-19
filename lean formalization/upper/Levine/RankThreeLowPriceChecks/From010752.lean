@@ -148,8 +148,17 @@ private theorem tile10928 : Holds test 10928 10932 :=
 private theorem tile10932 : Holds test 10932 10936 :=
   @tile test 10932 4 (by kernel_check_true)
 
-private theorem tile10936 : Holds test 10936 10940 :=
-  @tile test 10936 4 (by kernel_check_true)
+private theorem tile10936 : Holds test 10936 10937 :=
+  @tile test 10936 1 (by kernel_check_true)
+
+private theorem tile10937 : Holds test 10937 10938 :=
+  @tile test 10937 1 (by kernel_check_true)
+
+private theorem tile10938 : Holds test 10938 10939 :=
+  @tile test 10938 1 (by kernel_check_true)
+
+private theorem tile10939 : Holds test 10939 10940 :=
+  @tile test 10939 1 (by kernel_check_true)
 
 private theorem tile10940 : Holds test 10940 10944 :=
   @tile test 10940 4 (by kernel_check_true)
@@ -203,6 +212,6 @@ private theorem tile11004 : Holds test 11004 11008 :=
   @tile test 11004 4 (by kernel_check_true)
 
 theorem rows10752 : Holds test 10752 11008 :=
-  (join (join (join (join (join (join tile10752 tile10756) (join tile10760 tile10764)) (join (join tile10768 tile10772) (join tile10776 tile10780))) (join (join (join tile10784 tile10788) (join tile10792 tile10796)) (join (join tile10800 tile10804) (join tile10808 tile10812)))) (join (join (join (join tile10816 tile10820) (join tile10824 tile10828)) (join (join tile10832 tile10836) (join tile10840 tile10844))) (join (join (join tile10848 tile10852) (join tile10856 tile10860)) (join (join tile10864 tile10868) (join tile10872 tile10876))))) (join (join (join (join (join tile10880 tile10884) (join tile10888 tile10892)) (join (join tile10896 tile10900) (join tile10904 tile10908))) (join (join (join tile10912 tile10916) (join tile10920 tile10924)) (join (join tile10928 tile10932) (join tile10936 tile10940)))) (join (join (join (join tile10944 tile10948) (join tile10952 tile10956)) (join (join tile10960 tile10964) (join tile10968 tile10972))) (join (join (join tile10976 tile10980) (join tile10984 tile10988)) (join (join tile10992 tile10996) (join tile11000 tile11004))))))
+  (join (join (join (join (join (join tile10752 tile10756) (join tile10760 tile10764)) (join (join tile10768 tile10772) (join tile10776 tile10780))) (join (join (join tile10784 tile10788) (join tile10792 tile10796)) (join (join tile10800 tile10804) (join tile10808 tile10812)))) (join (join (join (join tile10816 tile10820) (join tile10824 tile10828)) (join (join tile10832 tile10836) (join tile10840 tile10844))) (join (join (join tile10848 tile10852) (join tile10856 tile10860)) (join (join tile10864 tile10868) (join tile10872 (join tile10876 tile10880)))))) (join (join (join (join (join tile10884 tile10888) (join tile10892 tile10896)) (join (join tile10900 tile10904) (join tile10908 tile10912))) (join (join (join tile10916 tile10920) (join tile10924 tile10928)) (join (join tile10932 tile10936) (join tile10937 (join tile10938 tile10939))))) (join (join (join (join tile10940 tile10944) (join tile10948 tile10952)) (join (join tile10956 tile10960) (join tile10964 tile10968))) (join (join (join tile10972 tile10976) (join tile10980 tile10984)) (join (join tile10988 tile10992) (join tile10996 (join tile11000 tile11004)))))))
 
 end Levine.RankThreeLowModel

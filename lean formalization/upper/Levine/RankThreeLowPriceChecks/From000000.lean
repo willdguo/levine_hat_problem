@@ -10,14 +10,41 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 65536
 set_option exponentiation.threshold 65536
 
-private theorem tile0 : Holds test 0 4 :=
-  @tile test 0 4 (by kernel_check_true)
+private theorem tile0 : Holds test 0 1 :=
+  @tile test 0 1 (by kernel_check_true)
 
-private theorem tile4 : Holds test 4 8 :=
-  @tile test 4 4 (by kernel_check_true)
+private theorem tile1 : Holds test 1 2 :=
+  @tile test 1 1 (by kernel_check_true)
 
-private theorem tile8 : Holds test 8 12 :=
-  @tile test 8 4 (by kernel_check_true)
+private theorem tile2 : Holds test 2 3 :=
+  @tile test 2 1 (by kernel_check_true)
+
+private theorem tile3 : Holds test 3 4 :=
+  @tile test 3 1 (by kernel_check_true)
+
+private theorem tile4 : Holds test 4 5 :=
+  @tile test 4 1 (by kernel_check_true)
+
+private theorem tile5 : Holds test 5 6 :=
+  @tile test 5 1 (by kernel_check_true)
+
+private theorem tile6 : Holds test 6 7 :=
+  @tile test 6 1 (by kernel_check_true)
+
+private theorem tile7 : Holds test 7 8 :=
+  @tile test 7 1 (by kernel_check_true)
+
+private theorem tile8 : Holds test 8 9 :=
+  @tile test 8 1 (by kernel_check_true)
+
+private theorem tile9 : Holds test 9 10 :=
+  @tile test 9 1 (by kernel_check_true)
+
+private theorem tile10 : Holds test 10 11 :=
+  @tile test 10 1 (by kernel_check_true)
+
+private theorem tile11 : Holds test 11 12 :=
+  @tile test 11 1 (by kernel_check_true)
 
 private theorem tile12 : Holds test 12 16 :=
   @tile test 12 4 (by kernel_check_true)
@@ -103,8 +130,17 @@ private theorem tile116 : Holds test 116 120 :=
 private theorem tile120 : Holds test 120 124 :=
   @tile test 120 4 (by kernel_check_true)
 
-private theorem tile124 : Holds test 124 128 :=
-  @tile test 124 4 (by kernel_check_true)
+private theorem tile124 : Holds test 124 125 :=
+  @tile test 124 1 (by kernel_check_true)
+
+private theorem tile125 : Holds test 125 126 :=
+  @tile test 125 1 (by kernel_check_true)
+
+private theorem tile126 : Holds test 126 127 :=
+  @tile test 126 1 (by kernel_check_true)
+
+private theorem tile127 : Holds test 127 128 :=
+  @tile test 127 1 (by kernel_check_true)
 
 private theorem tile128 : Holds test 128 132 :=
   @tile test 128 4 (by kernel_check_true)
@@ -203,6 +239,6 @@ private theorem tile252 : Holds test 252 256 :=
   @tile test 252 4 (by kernel_check_true)
 
 theorem rows0 : Holds test 0 256 :=
-  (join (join (join (join (join (join tile0 tile4) (join tile8 tile12)) (join (join tile16 tile20) (join tile24 tile28))) (join (join (join tile32 tile36) (join tile40 tile44)) (join (join tile48 tile52) (join tile56 tile60)))) (join (join (join (join tile64 tile68) (join tile72 tile76)) (join (join tile80 tile84) (join tile88 tile92))) (join (join (join tile96 tile100) (join tile104 tile108)) (join (join tile112 tile116) (join tile120 tile124))))) (join (join (join (join (join tile128 tile132) (join tile136 tile140)) (join (join tile144 tile148) (join tile152 tile156))) (join (join (join tile160 tile164) (join tile168 tile172)) (join (join tile176 tile180) (join tile184 tile188)))) (join (join (join (join tile192 tile196) (join tile200 tile204)) (join (join tile208 tile212) (join tile216 tile220))) (join (join (join tile224 tile228) (join tile232 tile236)) (join (join tile240 tile244) (join tile248 tile252))))))
+  (join (join (join (join (join (join tile0 tile1) (join tile2 tile3)) (join (join tile4 tile5) (join tile6 (join tile7 tile8)))) (join (join (join tile9 tile10) (join tile11 (join tile12 tile16))) (join (join tile20 tile24) (join tile28 (join tile32 tile36))))) (join (join (join (join tile40 tile44) (join tile48 tile52)) (join (join tile56 tile60) (join tile64 (join tile68 tile72)))) (join (join (join tile76 tile80) (join tile84 (join tile88 tile92))) (join (join tile96 tile100) (join tile104 (join tile108 tile112)))))) (join (join (join (join (join tile116 tile120) (join tile124 tile125)) (join (join tile126 tile127) (join tile128 (join tile132 tile136)))) (join (join (join tile140 tile144) (join tile148 (join tile152 tile156))) (join (join tile160 tile164) (join tile168 (join tile172 tile176))))) (join (join (join (join tile180 tile184) (join tile188 tile192)) (join (join tile196 tile200) (join tile204 (join tile208 tile212)))) (join (join (join tile216 tile220) (join tile224 (join tile228 tile232))) (join (join tile236 tile240) (join tile244 (join tile248 tile252)))))))
 
 end Levine.RankThreeLowModel

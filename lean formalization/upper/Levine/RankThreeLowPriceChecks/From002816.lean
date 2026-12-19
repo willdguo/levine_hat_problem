@@ -85,8 +85,17 @@ private theorem tile2908 : Holds test 2908 2912 :=
 private theorem tile2912 : Holds test 2912 2916 :=
   @tile test 2912 4 (by kernel_check_true)
 
-private theorem tile2916 : Holds test 2916 2920 :=
-  @tile test 2916 4 (by kernel_check_true)
+private theorem tile2916 : Holds test 2916 2917 :=
+  @tile test 2916 1 (by kernel_check_true)
+
+private theorem tile2917 : Holds test 2917 2918 :=
+  @tile test 2917 1 (by kernel_check_true)
+
+private theorem tile2918 : Holds test 2918 2919 :=
+  @tile test 2918 1 (by kernel_check_true)
+
+private theorem tile2919 : Holds test 2919 2920 :=
+  @tile test 2919 1 (by kernel_check_true)
 
 private theorem tile2920 : Holds test 2920 2924 :=
   @tile test 2920 4 (by kernel_check_true)
@@ -187,8 +196,17 @@ private theorem tile3044 : Holds test 3044 3048 :=
 private theorem tile3048 : Holds test 3048 3052 :=
   @tile test 3048 4 (by kernel_check_true)
 
-private theorem tile3052 : Holds test 3052 3056 :=
-  @tile test 3052 4 (by kernel_check_true)
+private theorem tile3052 : Holds test 3052 3053 :=
+  @tile test 3052 1 (by kernel_check_true)
+
+private theorem tile3053 : Holds test 3053 3054 :=
+  @tile test 3053 1 (by kernel_check_true)
+
+private theorem tile3054 : Holds test 3054 3055 :=
+  @tile test 3054 1 (by kernel_check_true)
+
+private theorem tile3055 : Holds test 3055 3056 :=
+  @tile test 3055 1 (by kernel_check_true)
 
 private theorem tile3056 : Holds test 3056 3060 :=
   @tile test 3056 4 (by kernel_check_true)
@@ -203,6 +221,6 @@ private theorem tile3068 : Holds test 3068 3072 :=
   @tile test 3068 4 (by kernel_check_true)
 
 theorem rows2816 : Holds test 2816 3072 :=
-  (join (join (join (join (join (join tile2816 tile2820) (join tile2824 tile2828)) (join (join tile2832 tile2836) (join tile2840 tile2844))) (join (join (join tile2848 tile2852) (join tile2856 tile2860)) (join (join tile2864 tile2868) (join tile2872 tile2876)))) (join (join (join (join tile2880 tile2884) (join tile2888 tile2892)) (join (join tile2896 tile2900) (join tile2904 tile2908))) (join (join (join tile2912 tile2916) (join tile2920 tile2924)) (join (join tile2928 tile2932) (join tile2936 tile2940))))) (join (join (join (join (join tile2944 tile2948) (join tile2952 tile2956)) (join (join tile2960 tile2964) (join tile2968 tile2972))) (join (join (join tile2976 tile2980) (join tile2984 tile2988)) (join (join tile2992 tile2996) (join tile3000 tile3004)))) (join (join (join (join tile3008 tile3012) (join tile3016 tile3020)) (join (join tile3024 tile3028) (join tile3032 tile3036))) (join (join (join tile3040 tile3044) (join tile3048 tile3052)) (join (join tile3056 tile3060) (join tile3064 tile3068))))))
+  (join (join (join (join (join (join tile2816 tile2820) (join tile2824 tile2828)) (join (join tile2832 tile2836) (join tile2840 tile2844))) (join (join (join tile2848 tile2852) (join tile2856 tile2860)) (join (join tile2864 tile2868) (join tile2872 (join tile2876 tile2880))))) (join (join (join (join tile2884 tile2888) (join tile2892 tile2896)) (join (join tile2900 tile2904) (join tile2908 (join tile2912 tile2916)))) (join (join (join tile2917 tile2918) (join tile2919 tile2920)) (join (join tile2924 tile2928) (join tile2932 (join tile2936 tile2940)))))) (join (join (join (join (join tile2944 tile2948) (join tile2952 tile2956)) (join (join tile2960 tile2964) (join tile2968 tile2972))) (join (join (join tile2976 tile2980) (join tile2984 tile2988)) (join (join tile2992 tile2996) (join tile3000 (join tile3004 tile3008))))) (join (join (join (join tile3012 tile3016) (join tile3020 tile3024)) (join (join tile3028 tile3032) (join tile3036 (join tile3040 tile3044)))) (join (join (join tile3048 tile3052) (join tile3053 tile3054)) (join (join tile3055 tile3056) (join tile3060 (join tile3064 tile3068)))))))
 
 end Levine.RankThreeLowModel

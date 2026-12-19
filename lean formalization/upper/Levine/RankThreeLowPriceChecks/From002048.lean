@@ -76,11 +76,29 @@ private theorem tile2128 : Holds test 2128 2132 :=
 private theorem tile2132 : Holds test 2132 2136 :=
   @tile test 2132 4 (by kernel_check_true)
 
-private theorem tile2136 : Holds test 2136 2140 :=
-  @tile test 2136 4 (by kernel_check_true)
+private theorem tile2136 : Holds test 2136 2137 :=
+  @tile test 2136 1 (by kernel_check_true)
 
-private theorem tile2140 : Holds test 2140 2144 :=
-  @tile test 2140 4 (by kernel_check_true)
+private theorem tile2137 : Holds test 2137 2138 :=
+  @tile test 2137 1 (by kernel_check_true)
+
+private theorem tile2138 : Holds test 2138 2139 :=
+  @tile test 2138 1 (by kernel_check_true)
+
+private theorem tile2139 : Holds test 2139 2140 :=
+  @tile test 2139 1 (by kernel_check_true)
+
+private theorem tile2140 : Holds test 2140 2141 :=
+  @tile test 2140 1 (by kernel_check_true)
+
+private theorem tile2141 : Holds test 2141 2142 :=
+  @tile test 2141 1 (by kernel_check_true)
+
+private theorem tile2142 : Holds test 2142 2143 :=
+  @tile test 2142 1 (by kernel_check_true)
+
+private theorem tile2143 : Holds test 2143 2144 :=
+  @tile test 2143 1 (by kernel_check_true)
 
 private theorem tile2144 : Holds test 2144 2148 :=
   @tile test 2144 4 (by kernel_check_true)
@@ -94,8 +112,17 @@ private theorem tile2152 : Holds test 2152 2156 :=
 private theorem tile2156 : Holds test 2156 2160 :=
   @tile test 2156 4 (by kernel_check_true)
 
-private theorem tile2160 : Holds test 2160 2164 :=
-  @tile test 2160 4 (by kernel_check_true)
+private theorem tile2160 : Holds test 2160 2161 :=
+  @tile test 2160 1 (by kernel_check_true)
+
+private theorem tile2161 : Holds test 2161 2162 :=
+  @tile test 2161 1 (by kernel_check_true)
+
+private theorem tile2162 : Holds test 2162 2163 :=
+  @tile test 2162 1 (by kernel_check_true)
+
+private theorem tile2163 : Holds test 2163 2164 :=
+  @tile test 2163 1 (by kernel_check_true)
 
 private theorem tile2164 : Holds test 2164 2168 :=
   @tile test 2164 4 (by kernel_check_true)
@@ -203,6 +230,6 @@ private theorem tile2300 : Holds test 2300 2304 :=
   @tile test 2300 4 (by kernel_check_true)
 
 theorem rows2048 : Holds test 2048 2304 :=
-  (join (join (join (join (join (join tile2048 tile2052) (join tile2056 tile2060)) (join (join tile2064 tile2068) (join tile2072 tile2076))) (join (join (join tile2080 tile2084) (join tile2088 tile2092)) (join (join tile2096 tile2100) (join tile2104 tile2108)))) (join (join (join (join tile2112 tile2116) (join tile2120 tile2124)) (join (join tile2128 tile2132) (join tile2136 tile2140))) (join (join (join tile2144 tile2148) (join tile2152 tile2156)) (join (join tile2160 tile2164) (join tile2168 tile2172))))) (join (join (join (join (join tile2176 tile2180) (join tile2184 tile2188)) (join (join tile2192 tile2196) (join tile2200 tile2204))) (join (join (join tile2208 tile2212) (join tile2216 tile2220)) (join (join tile2224 tile2228) (join tile2232 tile2236)))) (join (join (join (join tile2240 tile2244) (join tile2248 tile2252)) (join (join tile2256 tile2260) (join tile2264 tile2268))) (join (join (join tile2272 tile2276) (join tile2280 tile2284)) (join (join tile2288 tile2292) (join tile2296 tile2300))))))
+  (join (join (join (join (join (join tile2048 tile2052) (join tile2056 tile2060)) (join (join tile2064 tile2068) (join tile2072 (join tile2076 tile2080)))) (join (join (join tile2084 tile2088) (join tile2092 tile2096)) (join (join tile2100 tile2104) (join tile2108 (join tile2112 tile2116))))) (join (join (join (join tile2120 tile2124) (join tile2128 tile2132)) (join (join tile2136 tile2137) (join tile2138 (join tile2139 tile2140)))) (join (join (join tile2141 tile2142) (join tile2143 tile2144)) (join (join tile2148 tile2152) (join tile2156 (join tile2160 tile2161)))))) (join (join (join (join (join tile2162 tile2163) (join tile2164 tile2168)) (join (join tile2172 tile2176) (join tile2180 (join tile2184 tile2188)))) (join (join (join tile2192 tile2196) (join tile2200 tile2204)) (join (join tile2208 tile2212) (join tile2216 (join tile2220 tile2224))))) (join (join (join (join tile2228 tile2232) (join tile2236 tile2240)) (join (join tile2244 tile2248) (join tile2252 (join tile2256 tile2260)))) (join (join (join tile2264 tile2268) (join tile2272 (join tile2276 tile2280))) (join (join tile2284 tile2288) (join tile2292 (join tile2296 tile2300)))))))
 
 end Levine.RankThreeLowModel
