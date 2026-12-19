@@ -1,0 +1,14 @@
+import Levine.RankSixSigned.EnvelopeBank
+
+namespace Levine.RankSixSigned.Envelopes
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+set_option exponentiation.threshold 4096
+set_option Elab.async false
+
+def target52 : Nat := 0xf0ff0f0f0f00f0f0f0ff0f0f0f00f0f0f0ff0f0f0f00f0f0f0ff0f0f0f00f0f0f0ff0f0f0f00f0f0f0ff0f0f0f00f0f0f0ff0f0f0f00f0f0f0ff0f0f0f00f0f0f0ff0f0f0f00f0f0f0ff0f0f0f00f0f0f0ff0f0f0f00f0f0f0ff0f0f0f00f0f0f0ff0f0f0f00f0f0f0ff0f0f0f00f0f0f0ff0f0f0f00f0f0f0ff0f0f0f00f0f
+
+theorem keys52 : keyCheck sheets target52 = true := by kernel_check_true
+
+end Levine.RankSixSigned.Envelopes

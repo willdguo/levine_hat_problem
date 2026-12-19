@@ -1,4 +1,12 @@
-# Physical graph replay at the pause
+# Low-mass graph verification
+
+See [the current handoff](RESUME.md) for the full build status. The generator uses `GraphSpanFlatGrow` directly for 151 charts, including chart 17. The other 505 use `GraphSpanFlatLock`. Both variants prove the same graph search with the same terminal condition. A complete replay is pending.
+
+The second variant verifies the full 32,768-bit set of admissible closed-edge masks once per chart. All sixteen intervals of root choices then reuse that result. At a leaf the packed population count sums the eight columns of the sixteen bytes separately. Each byte holds a count of at most eight, so no carry enters a neighboring byte. Reduction modulo 255 sums the bytes exactly because 256 is congruent to 1 and the total is at most 128. The Lean proofs `ByteSum.pop128_eq` and `Table.lightSlot_eq` identify these computations with the original count and traversal. The chart data and signed endpoint criterion stay unchanged.
+
+The 360 signed replays with archive indices at least 128 use `GraphSpanIndexCore` for the endpoint lookup. It compares the full list of recovered stars, preserving multiplicity. `RankThreeLowCharts.findStars_eq` proves equality with the existing insertion-sort lookup on every input. The import of the general sorting library is deferred to the assembly, which still proves `Row k` for each chart.
+
+## Historical graph replay notes
 
 The work starts from `ff6695017a1df72fe1ed3e7b68f41ea97cc57b5d`. This lane owns the exhaustive unsigned star search for the 656 rank-three representatives of quotient mass below 26 that remained in `PhysicalRemainder.Required`. The higher-mass rank-three charts and the signed endpoint catalogue are separate lanes. The main theorem still has open hypotheses.
 

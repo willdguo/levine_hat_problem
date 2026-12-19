@@ -56,7 +56,7 @@ private theorem part1_15 :
     LiftBatch.EveryPrice.part bank 66 43690 27030 = true := by kernel_check_true
 
 theorem full1 : LiftBatch.EveryPrice.slice bank 66 43690 = true := by
-  rw [LiftBatch.slice, show ChartWalsh.choices 66 = [0, 43690, 52428, 26214, 61680, 23130, 15420, 38550, 65280, 21930, 13260, 39270, 4080, 42330, 49980, 27030] by decide +kernel]
+  rw [LiftBatch.EveryPrice.slice, show ChartWalsh.choices 66 = [0, 43690, 52428, 26214, 61680, 23130, 15420, 38550, 65280, 21930, 13260, 39270, 4080, 42330, 49980, 27030] by decide +kernel]
   simp only [List.all_cons, Bool.and_eq_true]
   exact ⟨part1_0, ⟨part1_1, ⟨part1_2, ⟨part1_3, ⟨part1_4, ⟨part1_5, ⟨part1_6, ⟨part1_7, ⟨part1_8, ⟨part1_9, ⟨part1_10, ⟨part1_11, ⟨part1_12, ⟨part1_13, ⟨part1_14, ⟨part1_15, rfl⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
 
@@ -109,7 +109,7 @@ private theorem part2_15 :
     LiftBatch.EveryPrice.part bank 66 52428 27030 = true := by kernel_check_true
 
 theorem full2 : LiftBatch.EveryPrice.slice bank 66 52428 = true := by
-  rw [LiftBatch.slice, show ChartWalsh.choices 66 = [0, 43690, 52428, 26214, 61680, 23130, 15420, 38550, 65280, 21930, 13260, 39270, 4080, 42330, 49980, 27030] by decide +kernel]
+  rw [LiftBatch.EveryPrice.slice, show ChartWalsh.choices 66 = [0, 43690, 52428, 26214, 61680, 23130, 15420, 38550, 65280, 21930, 13260, 39270, 4080, 42330, 49980, 27030] by decide +kernel]
   simp only [List.all_cons, Bool.and_eq_true]
   exact ⟨part2_0, ⟨part2_1, ⟨part2_2, ⟨part2_3, ⟨part2_4, ⟨part2_5, ⟨part2_6, ⟨part2_7, ⟨part2_8, ⟨part2_9, ⟨part2_10, ⟨part2_11, ⟨part2_12, ⟨part2_13, ⟨part2_14, ⟨part2_15, rfl⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
 
@@ -162,7 +162,7 @@ private theorem part3_15 :
     LiftBatch.EveryPrice.part bank 66 26214 27030 = true := by kernel_check_true
 
 theorem full3 : LiftBatch.EveryPrice.slice bank 66 26214 = true := by
-  rw [LiftBatch.slice, show ChartWalsh.choices 66 = [0, 43690, 52428, 26214, 61680, 23130, 15420, 38550, 65280, 21930, 13260, 39270, 4080, 42330, 49980, 27030] by decide +kernel]
+  rw [LiftBatch.EveryPrice.slice, show ChartWalsh.choices 66 = [0, 43690, 52428, 26214, 61680, 23130, 15420, 38550, 65280, 21930, 13260, 39270, 4080, 42330, 49980, 27030] by decide +kernel]
   simp only [List.all_cons, Bool.and_eq_true]
   exact ⟨part3_0, ⟨part3_1, ⟨part3_2, ⟨part3_3, ⟨part3_4, ⟨part3_5, ⟨part3_6, ⟨part3_7, ⟨part3_8, ⟨part3_9, ⟨part3_10, ⟨part3_11, ⟨part3_12, ⟨part3_13, ⟨part3_14, ⟨part3_15, rfl⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
 
@@ -215,7 +215,7 @@ private theorem part4_15 :
     LiftBatch.EveryPrice.part bank 66 61680 27030 = true := by kernel_check_true
 
 theorem full4 : LiftBatch.EveryPrice.slice bank 66 61680 = true := by
-  rw [LiftBatch.slice, show ChartWalsh.choices 66 = [0, 43690, 52428, 26214, 61680, 23130, 15420, 38550, 65280, 21930, 13260, 39270, 4080, 42330, 49980, 27030] by decide +kernel]
+  rw [LiftBatch.EveryPrice.slice, show ChartWalsh.choices 66 = [0, 43690, 52428, 26214, 61680, 23130, 15420, 38550, 65280, 21930, 13260, 39270, 4080, 42330, 49980, 27030] by decide +kernel]
   simp only [List.all_cons, Bool.and_eq_true]
   exact ⟨part4_0, ⟨part4_1, ⟨part4_2, ⟨part4_3, ⟨part4_4, ⟨part4_5, ⟨part4_6, ⟨part4_7, ⟨part4_8, ⟨part4_9, ⟨part4_10, ⟨part4_11, ⟨part4_12, ⟨part4_13, ⟨part4_14, ⟨part4_15, rfl⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
 

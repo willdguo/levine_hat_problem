@@ -51,7 +51,7 @@ import Levine.RankThreeCutProfiles.Block47
 namespace Levine.RankThreeSigned
 open LowSigned
 
-private def blocks : Array (Array Sheets.Bracket) := #[brackets0, brackets1, brackets2, brackets3, brackets4, brackets5, brackets6, brackets7, brackets8, brackets9, brackets10, brackets11, brackets12, brackets13, brackets14, brackets15, brackets16, brackets17, brackets18, brackets19, brackets20, brackets21, brackets22, brackets23, brackets24, brackets25, brackets26, brackets27, brackets28, brackets29, brackets30, brackets31, brackets32, brackets33, brackets34, brackets35, brackets36, brackets37, brackets38, brackets39, brackets40, brackets41, brackets42, brackets43, brackets44, brackets45, brackets46, brackets47]
+private def blocks : Array (Array FastSheets.Bracket) := #[brackets0, brackets1, brackets2, brackets3, brackets4, brackets5, brackets6, brackets7, brackets8, brackets9, brackets10, brackets11, brackets12, brackets13, brackets14, brackets15, brackets16, brackets17, brackets18, brackets19, brackets20, brackets21, brackets22, brackets23, brackets24, brackets25, brackets26, brackets27, brackets28, brackets29, brackets30, brackets31, brackets32, brackets33, brackets34, brackets35, brackets36, brackets37, brackets38, brackets39, brackets40, brackets41, brackets42, brackets43, brackets44, brackets45, brackets46, brackets47]
 
 def profileAt (i : ℕ) : Profile :=
   if i < 2048 then profile i else
@@ -59,6 +59,6 @@ def profileAt (i : ℕ) : Profile :=
     let row := do
       let block ← blocks[n/48]?
       block[n%48]?
-    (row.map Sheets.Bracket.profile).getD (profile 0)
+    (row.map (fun b => b.original.profile)).getD (profile 0)
 
 end Levine.RankThreeSigned

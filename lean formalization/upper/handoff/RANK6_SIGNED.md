@@ -1,46 +1,111 @@
-# Rank-six signed orientations at the pause
+# Signed orientations in rank six
 
-## What Lean has checked
+The theorem `Levine.RankSixSigned.listed` in
+`Levine/RankSixSigned/PositiveLayouts.lean` covers all 1,288 archived
+rank-six layouts. It takes a physical star pattern and an index
+`q : Fin 1288`. Its key hypothesis says that every star in
+`RawPhysical.source (1685 + q.val)` occurs in the pattern. The hats in
+these stars can be numbered in any order. The selector can depend on
+other hats.
 
-All paths below are relative to `lean formalization/upper`. The source modules are in `Levine/RankSixSigned/`.
+This theorem settles the signed calculation once we have identified an
+unsigned layout. Graph coverage requires a separate proof that a high
+graph reaches a listed layout or is excluded by another bound. The
+theorem alone does not establish the unrestricted upper bound.
 
-- `PageGeometry.lean` and `ChartPages.lean` establish `Levine.RankSixSigned.chart_pages`. Every physical graph on archived rank-six quotient 251 contains five triangular pages sharing edge 2. Their formal triples are ((2,4,6),(2,8,10),(2,9,11),(2,12,14),(2,13,15)), with one-based formal labels. Distinct pages may share their third vertex. The four edges at labels 1, 3, 5 and 7 are outside these triangles. There is no signed-score premise in this theorem.
-- `Cuts00.lean` through `Cuts13.lean` contain 14 independently checked groups of 64 rank-six character bounds. The 896 new cut profiles and 128 existing profiles give a common bank of 1,024 cuts for the 34 normalized layouts. `Bank.lean` checked successfully. Each profile supplies an upper bound at all 1,024 normalized orientations.
-- `Numeric.lean` proves the semantics of the integer sums. `Score.lean` proves `Certificate.distance_total`. For a certificate whose input passes its Boolean test, the sum of the sixteen-character ranges over all local words is at most six times the word count at every orientation other than the recorded exception.
-- `Segments.lean` proves `checked_of_steps`. A sequence of checked consecutive intervals verifies the full word sum. Each layout uses `eval%` to suggest prefix tables. The checker verifies all transitions and the final upper bound in the kernel. This module passed a direct local Lean replay.
-- `Glue.lean` proves `sum_glue` in a normal Lake build. If a partition of the vertices has no crossing edges, identifying a vertex from one side with a vertex from the other expresses the original scalar score as the mean of two glued scores. The second reverses every arrow in one side. The lemma applies to any integer observable of the crossing mask and signed mask.
+## Why the calculation covers every orientation
 
-## Candidate instances and exact verification boundary
+1. `UnsignedOrbits.lean` verifies a change of coordinates and a
+   relabeling of hats from each of the 1,288 lists of stars to one of
+   34 canonical layouts. We normalize the orientation **after** this
+   change, since relabeling can change the orientation.
+2. `Cuts00.lean` through `Cuts13.lean` verify 896 profiles, each giving
+   a bound at all 1,024 normalized orientations. Together with 128
+   profiles from the earlier tables they form the bank of 1,024 cuts
+   in `Bank.lean`.
+3. `Paired.lean` proves that pairing a word with its complement gives
+   the full sum in `Numeric.lean`. The checker verifies the cut labels
+   and the pairing itself. The two words have the same crossing edges.
+   The checker accounts for the reversal of signs.
+4. `Terminal443.lean` through `Terminal476.lean` verify the resulting
+   Boolean checks by kernel reduction. `Score.lean` converts each
+   result to a bound on the sum of the ranges over the sixteen
+   characters. For every orientation except the recorded one, this
+   sum is at most six times the number of words.
+5. `Terminal.lean` proves that the bound excludes a high selector at
+   those orientations. In the remaining orientation it verifies the
+   signature against the published list. `PositiveLayouts.lean`
+   assembles the unsigned transports and these 34 proofs.
 
-- `Terminal443.lean` through `Terminal476.lean` contain the 34 complete proposed layout certificates. No full one of these 34 modules was confirmed by this lane before the pause. A diagnostic for `Terminal469` successfully checked all 512 cut tags and the first four of its 64 eight-word intervals. The diagnostic was temporary and adds no hypothesis or dependency to the source.
-- `Terminal.lean` contains the physical interpretation of a completed certificate. `UnsignedOrbits.lean` checks that an archived unsigned layout transports to the corresponding normalized shape. `PositiveLayouts.lean` assembles the 34 instances and the 1,288 unsigned transports into `Levine.RankSixSigned.listed`. These three modules await Lean validation.
-- The intended theorem accepts a star pattern and an index `q : Fin 1288`. It requires the masks of `RawPhysical.source (1685 + q.val)` to occur in the pattern. It allows every normalized orientation, arbitrary ordering of the actual vertices, and arbitrary dependence of the selector on other hats. This membership premise is substantive. Even a successful build of `PositiveLayouts` leaves the exhaustive physical cover of quotient 251 and the other ranks open.
+## Chart 251
 
-## Integer evidence and its source
+`PageGeometry.lean` and `ChartPages.lean` show that a physical graph
+in this chart contains five triangles sharing edge 2. Using one-based
+labels, their triples are (2,4,6), (2,8,10), (2,9,11), (2,12,14) and
+(2,13,15). Two triangles can have the same third vertex. Edges 1, 3,
+5 and 7 are outside the triangles.
 
-The archived sources of row 251 are the 1,288 records numbered 1685–2972 in `Levine/RawPhysical/Tables.lean`. Their release file is `catalogue_16_5/shards/r6-00240-00255/recovered.data` inside `certificates/census/raw-16-5.zip` in the [manuscript certificates](../../../paper/certificates.zip). The raw records have distinct unsigned star lists. Their checked signed relabelings target exactly published indices 443–476. Independent integer calculations recovered a single orientation with uniform total greater than six per word on each of those 34 canonical layouts. An independent mask check accepted all 1,288 unsigned transports.
+`HubSigns.lean`, `CoreSigns.lean` and `PageScore.lean` reduce the signs
+on the eleven triangle edges to a choice of 64 keys for each value of
+the central cut bit. The four other signs remain free. `PageTotals.lean`
+bounds the resulting scores on the actual cut space. `Screen.lean`
+handles a relative endpoint colour in each cut fibre. Either that
+colour is determined by the cut or the two possible colours occur
+equally often.
 
-The 1,288 positive layouts are connected. On each canonical layout, the two highest normalized scores together lie strictly below twelve times the number of words. The smallest integer margin was 66. Every nontrivial articulation split of each canonical shape induces a nonzero orientation shift modulo the affine gauge. These last numeric facts were checked by Python. A complete Lean argument excluding disconnected graphs would still need to certify the two-score bounds, articulation masks, normalize the shifted orientations, and apply the gluing identity.
+## Checking the four remaining cut spaces on chart 251
 
-`handoff/rank6_signed_data.py` preserves the data-generation and independent audit code. Run it from any directory using Python 3. The `verify` and `splits` options inspect exact integer values. The `generate` option rewrites the 14 cut blocks, bank, and 34 candidate certificate sources. Normal builds only need the committed Lean sources.
+For each of the four masks, the `Keys` modules compare all 4,096 pairs
+of keys. At most four survive. The `Ledger` modules transpose the
+1,024 cut words, so one integer holds the value of one bit at every
+cut. `LedgerPlanes.lean` proves that comparing these integers in binary
+bounds the score at each cut separately.
 
-## Resume
+The `Colour` modules then test the relative colour of an endpoint of
+an off-page edge. In the linear case the total is a Walsh coefficient
+plus a constant. If a high selector exists, the linear part must
+vanish on cuts missing both that edge and the central edge. If the
+two edges were disjoint, we could toggle the two endpoints of just
+the chosen edge. This leaves both cut bits zero but changes the
+relative colour. The independent-colour case is excluded by averaging
+the two scores. `Endpoint.lean` proves this implication. A
+`Contact` module combines the tests for all four edges of a mask.
 
-Use the pinned Lean 4.24.0 toolchain. Run the following commands from `lean formalization/upper`, or give the named modules to the existing build queue. On the 16 GiB development Mac, concurrent cold builds produced serious swap pressure. Resume under the existing coordinated resource limit.
+Once every edge touches a hub, `HubPatterns.lean` recovers the other
+vertex stars and gives 640 choices of first-hub star over the four
+masks. For such a choice, the orientations for the two values of the
+central cut differ by a fixed mask. The edges outside the first star
+are precisely the ones whose signs change relative to the first hub.
+`HubTurn.lean` proves this identity on active edges, where the signs
+matter. `HubTotals.lean` adds the two tables of scores with the
+corresponding translation. Each `HubList` proof checks every choice.
+The generated lists use the score comparison for 620 choices and give
+transports to the signed terminals for the other 20.
+
+The generators are `rank6_pages.py`, `rank6_colours.py`,
+`hub_patterns.py` and `hub_routes.py` in `handoff/`. The numerical
+certificates have to be combined with the contact and cut-space
+coverage proofs before they establish the chart theorem.
+
+## Replay
+
+Run from `lean formalization/upper` with the pinned Lean 4.24.0 toolchain.
 
 ```sh
-lake build Levine.RankSixSigned.Terminal469
-lake build Levine.RankSixSigned.UnsignedOrbits
 lake build Levine.RankSixSigned.PositiveLayouts
+printf '%s\n' 'import Levine.RankSixSigned.PositiveLayouts' \
+  '#print axioms Levine.RankSixSigned.listed' | lake env lean --stdin
 ```
 
-For a serial replay of individual arithmetic instances, run the eight 512-word layouts (469–476), the 23 1,024-word layouts (446–468), then the three 2,048-word layouts (443–445).
+The local incremental replay checked all 34 layouts and the combined
+theorem. The axiom report for `listed` contains only `propext`,
+`Classical.choice` and `Quot.sound`.
 
-```sh
-for i in $(seq 469 476) $(seq 446 468) $(seq 443 445)
-do
-  lake build "Levine.RankSixSigned.Terminal$i" || exit 1
-done
-```
-
-After all dependencies build, inspect `#print axioms Levine.RankSixSigned.listed` after importing `Levine.RankSixSigned.PositiveLayouts`. For atlas coverage, a word-search leaf with an actual `LowStarChart.Pattern i j s` can cite the theorem using the raw index and the containment proof. The release's rank-six physical replay reaches 537 spaces after its gradient and additional price filters, of which 169 have a positive physical record, all in row 251. The filters and exhaustive leaves still require a sound coverage argument in Lean.
+`handoff/rank6_signed_data.py` regenerates the 14 cut blocks, the bank
+and the 34 canonical inputs with `generate`. Its `verify` and `splits`
+commands inspect the integer data independently. Lean builds from the
+committed sources without running Python. The original records are
+numbered 1685–2972 in `Levine/RawPhysical/Tables.lean`. Their source is
+`catalogue_16_5/shards/r6-00240-00255/recovered.data` in
+`certificates/census/raw-16-5.zip` inside the
+[manuscript certificates](../../../paper/certificates.zip).

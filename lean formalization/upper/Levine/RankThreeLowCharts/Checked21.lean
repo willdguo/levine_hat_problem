@@ -1,4 +1,4 @@
-import Levine.RankThreeLowCharts.Bridge
+import Levine.RankThreeLowCharts.Insert
 import Levine.RankThreeLowCharts.Replay0355
 import Levine.RankThreeLowCharts.Replay0356
 import Levine.RankThreeLowCharts.Replay0357
@@ -28,10 +28,10 @@ private theorem result357 : Row 357 :=
   of_replay 357 (by decide) row357 none (by kernel_check_true) tags357 replay357
 
 private theorem result358 : Row 358 :=
-  of_replay 358 (by decide) row358 (some index358) (by kernel_check_true) tags358 replay358
+  of_insert 358 (by decide) row358 index358 (by kernel_check_true) tags358 replay358
 
 private theorem result359 : Row 359 :=
-  of_replay 359 (by decide) row359 (some index359) (by kernel_check_true) tags359 replay359
+  of_insert 359 (by decide) row359 index359 (by kernel_check_true) tags359 replay359
 
 private theorem result361 : Row 361 :=
   of_replay 361 (by decide) row361 none (by kernel_check_true) tags361 replay361
@@ -43,10 +43,10 @@ private theorem result363 : Row 363 :=
   of_replay 363 (by decide) row363 none (by kernel_check_true) tags363 replay363
 
 private theorem result364 : Row 364 :=
-  of_replay 364 (by decide) row364 (some index364) (by kernel_check_true) tags364 replay364
+  of_insert 364 (by decide) row364 index364 (by kernel_check_true) tags364 replay364
 
 private theorem result365 : Row 365 :=
-  of_replay 365 (by decide) row365 (some index365) (by kernel_check_true) tags365 replay365
+  of_insert 365 (by decide) row365 index365 (by kernel_check_true) tags365 replay365
 
 private theorem result366 : Row 366 :=
   of_replay 366 (by decide) row366 none (by kernel_check_true) tags366 replay366

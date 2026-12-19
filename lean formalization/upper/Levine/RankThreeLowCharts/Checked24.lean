@@ -1,4 +1,4 @@
-import Levine.RankThreeLowCharts.Bridge
+import Levine.RankThreeLowCharts.Insert
 import Levine.RankThreeLowCharts.Replay0399
 import Levine.RankThreeLowCharts.Replay0402
 import Levine.RankThreeLowCharts.Replay0403
@@ -19,22 +19,22 @@ set_option maxRecDepth 65536
 set_option Elab.async false
 
 private theorem result399 : Row 399 :=
-  of_replay 399 (by decide) row399 (some index399) (by kernel_check_true) tags399 replay399
+  of_insert 399 (by decide) row399 index399 (by kernel_check_true) tags399 replay399
 
 private theorem result402 : Row 402 :=
-  of_replay 402 (by decide) row402 (some index402) (by kernel_check_true) tags402 replay402
+  of_insert 402 (by decide) row402 index402 (by kernel_check_true) tags402 replay402
 
 private theorem result403 : Row 403 :=
-  of_replay 403 (by decide) row403 (some index403) (by kernel_check_true) tags403 replay403
+  of_insert 403 (by decide) row403 index403 (by kernel_check_true) tags403 replay403
 
 private theorem result404 : Row 404 :=
   of_replay 404 (by decide) row404 none (by kernel_check_true) tags404 replay404
 
 private theorem result405 : Row 405 :=
-  of_replay 405 (by decide) row405 (some index405) (by kernel_check_true) tags405 replay405
+  of_insert 405 (by decide) row405 index405 (by kernel_check_true) tags405 replay405
 
 private theorem result406 : Row 406 :=
-  of_replay 406 (by decide) row406 (some index406) (by kernel_check_true) tags406 replay406
+  of_insert 406 (by decide) row406 index406 (by kernel_check_true) tags406 replay406
 
 private theorem result410 : Row 410 :=
   of_replay 410 (by decide) row410 none (by kernel_check_true) tags410 replay410
@@ -49,7 +49,7 @@ private theorem result413 : Row 413 :=
   of_replay 413 (by decide) row413 none (by kernel_check_true) tags413 replay413
 
 private theorem result414 : Row 414 :=
-  of_replay 414 (by decide) row414 (some index414) (by kernel_check_true) tags414 replay414
+  of_insert 414 (by decide) row414 index414 (by kernel_check_true) tags414 replay414
 
 private theorem result420 : Row 420 :=
   of_replay 420 (by decide) row420 none (by kernel_check_true) tags420 replay420

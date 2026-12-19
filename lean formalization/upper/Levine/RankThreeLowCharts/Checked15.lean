@@ -1,4 +1,4 @@
-import Levine.RankThreeLowCharts.Bridge
+import Levine.RankThreeLowCharts.Insert
 import Levine.RankThreeLowCharts.Replay0264
 import Levine.RankThreeLowCharts.Replay0265
 import Levine.RankThreeLowCharts.Replay0266
@@ -19,16 +19,16 @@ set_option maxRecDepth 65536
 set_option Elab.async false
 
 private theorem result264 : Row 264 :=
-  of_replay 264 (by decide) row264 (some index264) (by kernel_check_true) tags264 replay264
+  of_insert 264 (by decide) row264 index264 (by kernel_check_true) tags264 replay264
 
 private theorem result265 : Row 265 :=
-  of_replay 265 (by decide) row265 (some index265) (by kernel_check_true) tags265 replay265
+  of_insert 265 (by decide) row265 index265 (by kernel_check_true) tags265 replay265
 
 private theorem result266 : Row 266 :=
-  of_replay 266 (by decide) row266 (some index266) (by kernel_check_true) tags266 replay266
+  of_insert 266 (by decide) row266 index266 (by kernel_check_true) tags266 replay266
 
 private theorem result267 : Row 267 :=
-  of_replay 267 (by decide) row267 (some index267) (by kernel_check_true) tags267 replay267
+  of_insert 267 (by decide) row267 index267 (by kernel_check_true) tags267 replay267
 
 private theorem result268 : Row 268 :=
   of_replay 268 (by decide) row268 none (by kernel_check_true) tags268 replay268
@@ -46,13 +46,13 @@ private theorem result272 : Row 272 :=
   of_replay 272 (by decide) row272 none (by kernel_check_true) tags272 replay272
 
 private theorem result274 : Row 274 :=
-  of_replay 274 (by decide) row274 (some index274) (by kernel_check_true) tags274 replay274
+  of_insert 274 (by decide) row274 index274 (by kernel_check_true) tags274 replay274
 
 private theorem result275 : Row 275 :=
-  of_replay 275 (by decide) row275 (some index275) (by kernel_check_true) tags275 replay275
+  of_insert 275 (by decide) row275 index275 (by kernel_check_true) tags275 replay275
 
 private theorem result276 : Row 276 :=
-  of_replay 276 (by decide) row276 (some index276) (by kernel_check_true) tags276 replay276
+  of_insert 276 (by decide) row276 index276 (by kernel_check_true) tags276 replay276
 
 def keys15 : List ℕ := [264, 265, 266, 267, 268, 269, 270, 271, 272, 274, 275, 276]
 

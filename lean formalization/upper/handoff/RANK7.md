@@ -1,4 +1,8 @@
-# Rank-seven handoff, 3 December 2026
+# Rank seven is complete
+
+Lean has checked `Levine.PhysicalRemainder.seven_complete` for all 37 quotient representatives. The [current handoff](RESUME.md) records the individual proofs. Run `lake build Levine.PhysicalRemainder` to check their assembly.
+
+## Historical handoff, 3 December 2026
 
 ## Checked in Lean
 

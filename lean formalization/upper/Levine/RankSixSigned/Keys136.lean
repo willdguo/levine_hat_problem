@@ -1,0 +1,14 @@
+import Levine.RankSixSigned.EnvelopeBank
+
+namespace Levine.RankSixSigned.Envelopes
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+set_option exponentiation.threshold 4096
+set_option Elab.async false
+
+def target136 : Nat := 0xff00ff00ff00ff00ff00ff00ff00ff0000ff00ff00ff00ff00ff00ff00ff00ffff00ff00ff00ff00ff00ff00ff00ff0000ff00ff00ff00ff00ff00ff00ff00ffff00ff00ff00ff00ff00ff00ff00ff0000ff00ff00ff00ff00ff00ff00ff00ffff00ff00ff00ff00ff00ff00ff00ff0000ff00ff00ff00ff00ff00ff00ff00ff
+
+theorem keys136 : keyCheck sheets target136 = true := by kernel_check_true
+
+end Levine.RankSixSigned.Envelopes

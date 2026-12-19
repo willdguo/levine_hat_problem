@@ -1,4 +1,4 @@
-import Levine.RankThreeLowCharts.Bridge
+import Levine.RankThreeLowCharts.Insert
 import Levine.RankThreeLowCharts.Replay0380
 import Levine.RankThreeLowCharts.Replay0381
 import Levine.RankThreeLowCharts.Replay0382
@@ -46,13 +46,13 @@ private theorem result390 : Row 390 :=
   of_replay 390 (by decide) row390 none (by kernel_check_true) tags390 replay390
 
 private theorem result391 : Row 391 :=
-  of_replay 391 (by decide) row391 (some index391) (by kernel_check_true) tags391 replay391
+  of_insert 391 (by decide) row391 index391 (by kernel_check_true) tags391 replay391
 
 private theorem result394 : Row 394 :=
-  of_replay 394 (by decide) row394 (some index394) (by kernel_check_true) tags394 replay394
+  of_insert 394 (by decide) row394 index394 (by kernel_check_true) tags394 replay394
 
 private theorem result395 : Row 395 :=
-  of_replay 395 (by decide) row395 (some index395) (by kernel_check_true) tags395 replay395
+  of_insert 395 (by decide) row395 index395 (by kernel_check_true) tags395 replay395
 
 def keys23 : List ℕ := [380, 381, 382, 383, 384, 387, 388, 389, 390, 391, 394, 395]
 

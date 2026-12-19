@@ -3,6 +3,7 @@ import Levine.LowSigned
 import Levine.LowUnsignedGeometry
 import Levine.LowStarChart
 import Levine.RawPhysical.Tables
+import Levine.VisibleCensus
 
 /-! Each of the surviving unsigned layouts in rank six has a single normalized
 orientation whose uniform signed total exceeds six. Relabeling the hats may
@@ -32,6 +33,7 @@ def Certificate.terminal (c : Certificate) (k : Fin 477)
     unfold Layout.Paid
     simp only [spread, orientation_eq, ← Finset.mul_sum, Nat.cast_one, Finset.sum_const,
       Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
+    norm_num only [Nat.cast_ofNat]
     linarith only [bound]⟩
 
 /-- A physical pattern in the unsigned orbit of this terminal layout can be

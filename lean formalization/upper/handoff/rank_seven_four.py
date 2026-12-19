@@ -35,7 +35,7 @@ def tables():
     return charges, gains
 
 
-def bank(gains):
+def bank(gains, out=OUT, ns=NS):
     spectra = [walsh(g) for g in gains]
     rows = [0]
     for depth in range(12):
@@ -45,10 +45,10 @@ def bank(gains):
             assert all(0 <= x <= 524288 for x in minima)
             rows.append(pack(minima + minima[:2], 32))
     assert len(rows) == 4096
-    (OUT / "Bank.lean").write_text(f"""import Levine.RankSevenLiftBatch.Bank
+    (out / "Bank.lean").write_text(f"""import Levine.RankSevenLiftBatch.Bank
 import Levine.SevenProductPacked
 
-namespace {NS}
+namespace {ns}
 open SevenProduct
 
 private def blocks : SpaceCensus.CensusTable.Tree ℕ :=
@@ -65,7 +65,7 @@ def lane (j : Fin 7) : Fin 7 := ⟨j.val % 5,by omega⟩
 def lower (j : Fin 7) (i : ℕ) : ℤ :=
   (Packed.digit (bank.word i) j.val : ℤ) - Fifteen.bias
 
-end {NS}
+end {ns}
 """)
 
 
@@ -95,35 +95,40 @@ end {NS}
         f.write_text(f.read_text().replace("RankSeven.Four.", "RankSeven.Fourth."))
 
 
-def lifts():
+def lifts(out=OUT, ns=NS):
     # The choice order is the same for the whole four-dimensional image.
     for suffix in ["First", "1", "5", "9", "13", ""]:
         name = "Full" + suffix + ".lean"
         s = (ROOT / "RankSevenSixteen" / name).read_text()
-        s = (s.replace("RankSevenSixteen", "RankSevenFour")
-             .replace("RankSeven.Sixteen", "RankSeven.Fourth")
+        s = (s.replace("RankSevenSixteen", out.name)
+             .replace("RankSeven.Sixteen", ns.removeprefix("Levine."))
              .replace("import Levine.RankSevenLiftBatch.Full", "import Levine.RankSevenLiftBatch.EveryPrice")
              .replace("LiftBatch.part ", "LiftBatch.EveryPrice.part ")
-             .replace("LiftBatch.slice ", "LiftBatch.EveryPrice.slice ")
+             .replace("LiftBatch.slice", "LiftBatch.EveryPrice.slice")
              .replace("open ChartWalsh LiftBatch", "open ChartWalsh LiftBatch.EveryPrice")
              .replace("(prices true)", "bank"))
-        (OUT / name).write_text(s)
-    lines = ["import Levine.RankSevenFour.Bank", "import Levine.RankSevenLiftBatch.EveryPrice",
-             "", "namespace " + NS, "open LiftBatch.EveryPrice ChartWalsh", "",
+        (out / name).write_text(s)
+    # Even the first direction needs separate declarations for all its parts.
+    sample = (out / "Full1.lean").read_text().split("private theorem part2_0")[0]
+    sample = (sample.replace("part1_", "part0_").replace("theorem full1 ", "theorem first ")
+              .replace("bank 66 43690", "bank 66 0"))
+    (out / "FullFirst.lean").write_text(sample + "end " + ns + "\n")
+    lines = [f"import Levine.{out.name}.Bank", "import Levine.RankSevenLiftBatch.EveryPrice",
+             "", "namespace " + ns, "open LiftBatch.EveryPrice ChartWalsh", "",
              "set_option maxHeartbeats 0", "set_option maxRecDepth 65536", "set_option Elab.async false", ""]
     for i in range(66):
         proof = "by kernel_check_true" if i < 51 else f"covered_of_planes bank {i} (by kernel_check_true)"
         lines.extend([f"theorem proper{i} : covered bank {i} = true := {proof}", ""])
-    lines.extend(["end " + NS, ""])
-    (OUT / "Proper.lean").write_text("\n".join(lines))
+    lines.extend(["end " + ns, ""])
+    (out / "Proper.lean").write_text("\n".join(lines))
 
 
-def charge_proofs():
+def charge_proofs(out=OUT, ns=NS):
     loads = []
     for j in range(5):
         module = f"Charges{j}"
-        loads.append("import Levine.RankSevenFour." + module)
-        lines = ["import Levine.RankSevenFour.FastCharge", "", "namespace " + NS, "",
+        loads.append(f"import Levine.{out.name}." + module)
+        lines = [f"import Levine.{out.name}.FastCharge", "", "namespace " + ns, "",
                  "set_option maxHeartbeats 0", "set_option maxRecDepth 65536",
                  "set_option Elab.async false", ""]
         for b in range(16):
@@ -131,13 +136,13 @@ def charge_proofs():
         lines += ["", f"theorem bounds{j} : Accurate {j} := by", "  apply all_of_fast",
                   "  intro b", "  fin_cases b"]
         lines += [f"  · exact group{b}" for b in range(16)]
-        lines += ["", "end " + NS, ""]
-        (OUT / (module + ".lean")).write_text("\n".join(lines))
-    lines = loads + ["", "namespace " + NS, "", "theorem bounds : ∀ j, Accurate j := by",
+        lines += ["", "end " + ns, ""]
+        (out / (module + ".lean")).write_text("\n".join(lines))
+    lines = loads + ["", "namespace " + ns, "", "theorem bounds : ∀ j, Accurate j := by",
                      "  intro j", "  fin_cases j"]
     lines += [f"  · exact bounds{j%5}" for j in range(7)]
-    lines += ["", "end " + NS, ""]
-    (OUT / "Charges.lean").write_text("\n".join(lines))
+    lines += ["", "end " + ns, ""]
+    (out / "Charges.lean").write_text("\n".join(lines))
 
 
 def main():

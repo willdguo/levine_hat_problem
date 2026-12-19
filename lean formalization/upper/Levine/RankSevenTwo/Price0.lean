@@ -173,7 +173,7 @@ private theorem block496 :
 private theorem tested : ∀ u, trial u = true := by
   intro u
   have ht := (SpaceCensus.CensusTable.join (SpaceCensus.CensusTable.join (SpaceCensus.CensusTable.join (SpaceCensus.CensusTable.join (SpaceCensus.CensusTable.join block0 block16) (SpaceCensus.CensusTable.join block32 block48)) (SpaceCensus.CensusTable.join (SpaceCensus.CensusTable.join block64 block80) (SpaceCensus.CensusTable.join block96 block112))) (SpaceCensus.CensusTable.join (SpaceCensus.CensusTable.join (SpaceCensus.CensusTable.join block128 block144) (SpaceCensus.CensusTable.join block160 block176)) (SpaceCensus.CensusTable.join (SpaceCensus.CensusTable.join block192 block208) (SpaceCensus.CensusTable.join block224 block240)))) (SpaceCensus.CensusTable.join (SpaceCensus.CensusTable.join (SpaceCensus.CensusTable.join (SpaceCensus.CensusTable.join block256 block272) (SpaceCensus.CensusTable.join block288 block304)) (SpaceCensus.CensusTable.join (SpaceCensus.CensusTable.join block320 block336) (SpaceCensus.CensusTable.join block352 block368))) (SpaceCensus.CensusTable.join (SpaceCensus.CensusTable.join (SpaceCensus.CensusTable.join block384 block400) (SpaceCensus.CensusTable.join block416 block432)) (SpaceCensus.CensusTable.join (SpaceCensus.CensusTable.join block448 block464) (SpaceCensus.CensusTable.join block480 block496))))) u.val (Nat.zero_le _) u.isLt
-  simpa only [scan,dif_pos u.isLt] using ht
+  simpa only [scan,dif_pos (show u.val < 512 from u.isLt)] using ht
 
 private theorem total : plan.total uniform none = true := by kernel_check_true
 

@@ -1,22 +1,7 @@
 from termanalyze import *
 import sys
 j=int(sys.argv[1])
-def gl():
- base=tuple(1<<i for i in range(15));generators=[(19660,4369,8738,1),(25057,1542,6168,2),(30727,120,1920,4),(6553,8738,17476,1)]
- elements=[base];words=[[]];seen={base}
- for q,w in zip(elements,words):
-  for g,(f,l,h,step) in enumerate(generators):
-   mv=tuple((x&f)|((x&l)<<step)|((x&h)>>step) for x in q)
-   if mv not in seen:seen.add(mv);elements.append(mv);words.append(w+[g])
- def table(i):
-  v=np.zeros((len(elements),32),np.int32);a=np.array(elements,np.int32)
-  for s in range(1,32):
-   b=s&-s;v[:,s]=v[:,s^b]^a[:,i+b.bit_length()-1]
-  return v
- return [table(i) for i in [0,5,10]],words
-tabs,rot=gl()
-def move(stars,indices):
- star=np.array(stars,np.int32);return tabs[0][indices[:,None],star&31]^tabs[1][indices[:,None],star>>5&31]^tabs[2][indices[:,None],star>>10]
+from rotations import move, rot
 basis=list(map(int,(d/'quotients.data').read_text().splitlines()[j].split()))[2:]
 def section(c):return sum((c>>u&1)<<(v-1) for u,v in enumerate(v for v in range(1,16) if v&(v-1)))
 def span(B):

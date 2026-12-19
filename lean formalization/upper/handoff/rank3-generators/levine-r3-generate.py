@@ -41,6 +41,7 @@ out+=['','private def rowAt (k : ℕ) : Option Verified := do',
       '  | some row =>',
       '    have eq : row.val.chart = k.val := by simpa [selected, entry] using h',
       '    rw [← eq]',
-      '    exact row.val.checked (eq ▸ k.isLt) row.property','',
+      '    intro n i j',
+      '    exact row.val.checked (by rw [eq]; exact k.isLt) row.property i j','',
       'end Levine.RankThreeExteriorCharts','']
 (P/'RankThreeExteriorRows.lean').write_text('\n'.join(out))

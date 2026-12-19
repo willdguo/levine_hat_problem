@@ -25,7 +25,7 @@ for j in range(0,len(new),64):
  emit('Cuts'+no,s)
 s='import Levine.LowSignedProfiles\n'+''.join(f'import Levine.RankFourSigned.Cuts{k}\n' for k in cutblocks)+'\nnamespace Levine.RankFourSigned\nopen LowSigned\n\n'
 s+='private def cuts : Array (Array Sheets.Bracket) := #['+', '.join('Cuts.part'+k for k in cutblocks)+']\n\n'
-s+='''def bank (i : ℕ) : Profile :=
+s+='''def bank (i : Nat) : Profile :=
   if i < 2048 then profile i else
     let n := i - 2048
     let result := do
@@ -48,12 +48,12 @@ s='import Levine.LowSignedMatrixProfile\nimport Levine.Quotient.CensusBoolean\n\
 for i,w in enumerate(allw):
  e=np.array(w)@M
  s+=f'private def price{i} : MatrixProfile :=\n  ⟨⟨{hex(packed(w,32))}, {hex(packed(e,32))}⟩, by kernel_check_true⟩\n\n'
-s+='def prices : ℕ → MatrixProfile\n'+''.join(f'  | {i} => price{i}\n' for i in range(len(allw)-1))+f'  | _ => price{len(allw)-1}\n\nend Levine.RankFourSigned\n'
+s+='def prices : Nat → MatrixProfile\n'+''.join(f'  | {i} => price{i}\n' for i in range(len(allw)-1))+f'  | _ => price{len(allw)-1}\n\nend Levine.RankFourSigned\n'
 emit('Prices',s)
 rblocks=[]; names={};target2name={}
 for j in range(0,len(rows),8):
  no=f'{j//8:02d}';rblocks.append(no);rr=rows[j:j+8];sn=[]
- s='import Levine.SignedStarTerminal\nimport Levine.RankFourSigned.Bank\nimport Levine.RankFourSigned.Prices\n\nnamespace Levine.RankFourSigned\nopen SignedStarTerminal\n'+settings+'\n'
+ s='import Levine.SignedStarPairs\nimport Levine.RankFourSigned.Bank\nimport Levine.RankFourSigned.Prices\n\nnamespace Levine.RankFourSigned\nopen SignedStarTerminal\n'+settings+'\n'
  for r in rr:
   tgts={int(z):k for z,k in r['targets'].items()}
   first=min(tgts.values());sn.append(first)
@@ -62,7 +62,7 @@ for j in range(0,len(rows),8):
   pr=', '.join(f'({z}, {allw.index(w)})' for z,w in sorted(prices_for(r).items()))
   tt=', '.join(f'({z}, {k})' for z,k in sorted(tgts.items()))
   s+=f'private def data{first} : Data :=\n  ⟨⟨{first}, {nums(ss)}, ⟨{len(ss)-1}, {hex(packed(a,4))}, {hex(packed(b,4))}⟩,\n    #{nums(ids[int(c)] for c in cut)}, [{pr}], {nums(sorted(tgts))}⟩, [{tt}]⟩\n\n'
-  s+=f'def terminal{first} : Certificate bank prices := ⟨data{first}, by kernel_check_true⟩\n\n'
+  s+=f'def terminal{first} : Certificate bank prices := ⟨data{first}, Data.checked (by kernel_check_true)⟩\n\n'
  s+='end Levine.RankFourSigned\n'
  emit('Terminals'+no,s)
 s='import Levine.PhysicalWideMoves\n'+''.join(f'import Levine.RankFourSigned.Terminals{k}\n' for k in rblocks)+'\nnamespace Levine.RankFourSigned\nopen Anchor CutSpace FiniteGame GraphRelabel GraphRankOne SignedStarTerminal\n'+settings+'\n'

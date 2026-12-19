@@ -63,19 +63,18 @@ def write_data():
  size=64
  for start in range(0,len(new),size):
   part=f'{start//size:02d}';cs=new[start:start+size]
-  ss=['import Levine.LowSignedBracketMachine','import Levine.Quotient.CensusBoolean','','/-! Character bounds for the active cuts of the rank-six terminal graphs. -/','namespace Levine.RankSixSigned.Data','open LowSigned.Sheets','set_option maxRecDepth 65536','set_option exponentiation.threshold 32768','set_option maxHeartbeats 0','set_option Elab.async false','']
+  ss=['import Levine.RankThreeFastBracket','import Levine.Quotient.CensusBoolean','','/-! Character bounds for the active cuts of the rank-six terminal graphs. -/','namespace Levine.RankSixSigned.Data','open LowSigned.FastSheets','set_option maxRecDepth 65536','set_option exponentiation.threshold 32768','set_option maxHeartbeats 0','set_option Elab.async false','']
   for c in cs:
    lo,hi,width=limits(c)
    ss.append(f'private def cut{c} : Bracket := ⟨{c},{pl(lo)},{pl(hi)},{pl(width)},by kernel_check_true⟩')
   ss+=['',f'def block{part} : Array Bracket := #[','  '+', '.join(f'cut{c}' for c in cs)+']','','end Levine.RankSixSigned.Data','']
   (out/f'Cuts{part}.lean').write_text('\n'.join(ss))
   print('wrote cut block',part,flush=True)
- ss=['import Levine.LowSignedProfiles']+[f'import Levine.RankSixSigned.Cuts{k//size:02d}' for k in range(0,len(new),size)]+['','namespace Levine.RankSixSigned','','open LowSigned','','def bank (i : ℕ) : Profile :=','  if i < 2048 then profile i else','    let j := i - 2048','    let item := match j / 64 with']+[f'      | {k//size} => Data.block{k//size:02d}[j%64]?' for k in range(0,len(new),size)]+['      | _ => none','    (item.map Sheets.Bracket.profile).getD (profile 0)','','end Levine.RankSixSigned','']
+ ss=['import Levine.LowSignedProfiles']+[f'import Levine.RankSixSigned.Cuts{k//size:02d}' for k in range(0,len(new),size)]+['','namespace Levine.RankSixSigned','','open LowSigned','','def bank (i : ℕ) : Profile :=','  if i < 2048 then profile i else','    let j := i - 2048','    let item := match j / 64 with']+[f'      | {k//size} => Data.block{k//size:02d}[j%64]?' for k in range(0,len(new),size)]+['      | _ => none','    (item.map (fun b => b.original.profile)).getD (profile 0)','','end Levine.RankSixSigned','']
  (out/'Bank.lean').write_text('\n'.join(ss))
  for i,(z,s) in enumerate(targets,443):
   w=list(words(s));a,b=w[0][2:];taglist=[tags[c] for c,n,_,_ in w]
-  blocks=2**len(s)//8
-  ss=['import Levine.RankSixSigned.Segments','',f'namespace Levine.RankSixSigned','set_option maxRecDepth 65536','set_option exponentiation.threshold 32768','set_option maxHeartbeats 0','set_option Elab.async false','',f'private def stars := {fmt(s)}',f'private def layout : LowSigned.Layout := ⟨{len(s)-1},{hex(a)},{hex(b)}⟩',f'private def tags : Array ℕ := #{fmt(taglist)}','',f'private def input : Input := ⟨stars, layout, {z}, tags⟩',f'private def states : Array (List ℕ) := eval% checkpoints input 8 {blocks}','',f'def certificate{i} : Certificate := ⟨input,',f'  checked_of_steps input 8 {blocks} states (by decide) (by decide +kernel)','    (by kernel_check_true) (by kernel_check_true) (by kernel_check_true)⟩','','end Levine.RankSixSigned','']
+  ss=['import Levine.RankSixSigned.Paired','',f'namespace Levine.RankSixSigned','set_option maxRecDepth 65536','set_option exponentiation.threshold 32768','set_option maxHeartbeats 0','set_option Elab.async false','',f'private def stars := {fmt(s)}',f'private def layout : LowSigned.Layout := ⟨{len(s)-1},{hex(a)},{hex(b)}⟩',f'private def tags : Array ℕ := #{fmt(taglist)}','',f'private def input : Input := ⟨stars, layout, {z}, tags⟩','',f'def certificate{i} : Certificate := ⟨input, input.checked_of_pairs (by kernel_check_true)⟩','','end Levine.RankSixSigned','']
   (out/f'Terminal{i}.lean').write_text('\n'.join(ss))
 
 

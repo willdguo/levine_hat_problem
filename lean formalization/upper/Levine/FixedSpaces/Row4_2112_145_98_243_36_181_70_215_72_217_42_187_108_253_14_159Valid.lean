@@ -1,0 +1,11 @@
+import Levine.ChartWalshFixed
+import Levine.FixedSpaces.Row4_2112_145_98_243_36_181_70_215_72_217_42_187_108_253_14_159
+
+namespace Levine.FixedSpaces.Row4_2112_145_98_243_36_181_70_215_72_217_42_187_108_253_14_159
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+
+theorem valid : GraphCutSpan.Fixed.valid table.chart 2112 target = true := by
+  kernel_check_true
+
+end Levine.FixedSpaces.Row4_2112_145_98_243_36_181_70_215_72_217_42_187_108_253_14_159

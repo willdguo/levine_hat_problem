@@ -27,7 +27,10 @@ for z,o in enumerate(O):
   Z[o^c]=z
   Z[o^c^32767]=z
 pop=np.array([i.bit_count() for i in range(32768)],dtype=np.int16)
-weights=np.loadtxt(d/'raw_weights.txt',dtype=np.int64)
+weights_path = d/'raw_weights.txt'
+if not weights_path.is_file():
+    weights_path = Path(__file__).resolve().parents[1]/'raw_weights.txt'
+weights=np.loadtxt(weights_path,dtype=np.int64)
 M=np.array([[(v&a).bit_count()%2 for v in range(1,16)] for a in range(1,16)],dtype=np.int64)
 def bits(x,n):return (x[...,None]>>np.arange(n))%2
 @lru_cache(None)

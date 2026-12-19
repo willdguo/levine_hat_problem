@@ -29,6 +29,7 @@ theorem checked_of_selected (k : Fin (Archive.count 4)) (h : selected k.val=true
   have index : w.1 = k.val := beq_iff_eq.mp eq
   have pass := List.all_eq_true.mp allChecked w mem
   rw [index] at pass
-  exact checked (Archive.dims4 k.val (Nat.zero_le _) k.isLt) w.2 pass
+  intro n
+  exact @checked k.val (Archive.dims4 k.val (Nat.zero_le _) k.isLt) w.2 pass n
 
 end Levine.RankFourLocal

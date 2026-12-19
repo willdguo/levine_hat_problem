@@ -1,9 +1,9 @@
-import Levine.RankThreeLowModel
-import Levine.Quotient.CensusTable
+import Levine.RankThreePriceMachine
 import Levine.Quotient.CensusBoolean
 
 namespace Levine.RankThreeLowModel
-open SpaceCensus.CensusTable
+open RankThreePriceMachine (test)
+open GraphCutSpan.Kernel renaming Segment → Holds, segment → tile, combine → join
 
 set_option Elab.async false
 set_option maxHeartbeats 0
@@ -40,11 +40,29 @@ private theorem tile8480 : Holds test 8480 8484 :=
 private theorem tile8484 : Holds test 8484 8488 :=
   @tile test 8484 4 (by kernel_check_true)
 
-private theorem tile8488 : Holds test 8488 8492 :=
-  @tile test 8488 4 (by kernel_check_true)
+private theorem tile8488 : Holds test 8488 8489 :=
+  @tile test 8488 1 (by kernel_check_true)
 
-private theorem tile8492 : Holds test 8492 8496 :=
-  @tile test 8492 4 (by kernel_check_true)
+private theorem tile8489 : Holds test 8489 8490 :=
+  @tile test 8489 1 (by kernel_check_true)
+
+private theorem tile8490 : Holds test 8490 8491 :=
+  @tile test 8490 1 (by kernel_check_true)
+
+private theorem tile8491 : Holds test 8491 8492 :=
+  @tile test 8491 1 (by kernel_check_true)
+
+private theorem tile8492 : Holds test 8492 8493 :=
+  @tile test 8492 1 (by kernel_check_true)
+
+private theorem tile8493 : Holds test 8493 8494 :=
+  @tile test 8493 1 (by kernel_check_true)
+
+private theorem tile8494 : Holds test 8494 8495 :=
+  @tile test 8494 1 (by kernel_check_true)
+
+private theorem tile8495 : Holds test 8495 8496 :=
+  @tile test 8495 1 (by kernel_check_true)
 
 private theorem tile8496 : Holds test 8496 8500 :=
   @tile test 8496 4 (by kernel_check_true)
@@ -203,6 +221,6 @@ private theorem tile8700 : Holds test 8700 8704 :=
   @tile test 8700 4 (by kernel_check_true)
 
 theorem rows8448 : Holds test 8448 8704 :=
-  (join (join (join (join (join (join tile8448 tile8452) (join tile8456 tile8460)) (join (join tile8464 tile8468) (join tile8472 tile8476))) (join (join (join tile8480 tile8484) (join tile8488 tile8492)) (join (join tile8496 tile8500) (join tile8504 tile8508)))) (join (join (join (join tile8512 tile8516) (join tile8520 tile8524)) (join (join tile8528 tile8532) (join tile8536 tile8540))) (join (join (join tile8544 tile8548) (join tile8552 tile8556)) (join (join tile8560 tile8564) (join tile8568 tile8572))))) (join (join (join (join (join tile8576 tile8580) (join tile8584 tile8588)) (join (join tile8592 tile8596) (join tile8600 tile8604))) (join (join (join tile8608 tile8612) (join tile8616 tile8620)) (join (join tile8624 tile8628) (join tile8632 tile8636)))) (join (join (join (join tile8640 tile8644) (join tile8648 tile8652)) (join (join tile8656 tile8660) (join tile8664 tile8668))) (join (join (join tile8672 tile8676) (join tile8680 tile8684)) (join (join tile8688 tile8692) (join tile8696 tile8700))))))
+  (join (join (join (join (join (join tile8448 tile8452) (join tile8456 tile8460)) (join (join tile8464 tile8468) (join tile8472 tile8476))) (join (join (join tile8480 tile8484) (join tile8488 tile8489)) (join (join tile8490 tile8491) (join tile8492 (join tile8493 tile8494))))) (join (join (join (join tile8495 tile8496) (join tile8500 tile8504)) (join (join tile8508 tile8512) (join tile8516 (join tile8520 tile8524)))) (join (join (join tile8528 tile8532) (join tile8536 tile8540)) (join (join tile8544 tile8548) (join tile8552 (join tile8556 tile8560)))))) (join (join (join (join (join tile8564 tile8568) (join tile8572 tile8576)) (join (join tile8580 tile8584) (join tile8588 tile8592))) (join (join (join tile8596 tile8600) (join tile8604 tile8608)) (join (join tile8612 tile8616) (join tile8620 (join tile8624 tile8628))))) (join (join (join (join tile8632 tile8636) (join tile8640 tile8644)) (join (join tile8648 tile8652) (join tile8656 (join tile8660 tile8664)))) (join (join (join tile8668 tile8672) (join tile8676 tile8680)) (join (join tile8684 tile8688) (join tile8692 (join tile8696 tile8700)))))))
 
 end Levine.RankThreeLowModel

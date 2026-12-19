@@ -1,4 +1,4 @@
-import Levine.RankThreeLowCharts.Bridge
+import Levine.RankThreeLowCharts.Insert
 import Levine.RankThreeLowCharts.Replay0579
 import Levine.RankThreeLowCharts.Replay0580
 import Levine.RankThreeLowCharts.Replay0584
@@ -19,10 +19,10 @@ set_option maxRecDepth 65536
 set_option Elab.async false
 
 private theorem result579 : Row 579 :=
-  of_replay 579 (by decide) row579 (some index579) (by kernel_check_true) tags579 replay579
+  of_insert 579 (by decide) row579 index579 (by kernel_check_true) tags579 replay579
 
 private theorem result580 : Row 580 :=
-  of_replay 580 (by decide) row580 (some index580) (by kernel_check_true) tags580 replay580
+  of_insert 580 (by decide) row580 index580 (by kernel_check_true) tags580 replay580
 
 private theorem result584 : Row 584 :=
   of_replay 584 (by decide) row584 none (by kernel_check_true) tags584 replay584
@@ -34,13 +34,13 @@ private theorem result586 : Row 586 :=
   of_replay 586 (by decide) row586 none (by kernel_check_true) tags586 replay586
 
 private theorem result588 : Row 588 :=
-  of_replay 588 (by decide) row588 (some index588) (by kernel_check_true) tags588 replay588
+  of_insert 588 (by decide) row588 index588 (by kernel_check_true) tags588 replay588
 
 private theorem result592 : Row 592 :=
-  of_replay 592 (by decide) row592 (some index592) (by kernel_check_true) tags592 replay592
+  of_insert 592 (by decide) row592 index592 (by kernel_check_true) tags592 replay592
 
 private theorem result593 : Row 593 :=
-  of_replay 593 (by decide) row593 (some index593) (by kernel_check_true) tags593 replay593
+  of_insert 593 (by decide) row593 index593 (by kernel_check_true) tags593 replay593
 
 private theorem result594 : Row 594 :=
   of_replay 594 (by decide) row594 none (by kernel_check_true) tags594 replay594

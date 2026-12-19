@@ -37,6 +37,6 @@ def bank (i : ℕ) : Profile :=
       | 12 => Data.block12[j%64]?
       | 13 => Data.block13[j%64]?
       | _ => none
-    (item.map Sheets.Bracket.profile).getD (profile 0)
+    (item.map (fun b => b.original.profile)).getD (profile 0)
 
 end Levine.RankSixSigned
