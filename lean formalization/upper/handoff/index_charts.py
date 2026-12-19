@@ -65,6 +65,8 @@ def commands(names):
             sections += " --fixed"
         if "import Levine.LocalDoubleFiveFrame\n" in text:
             sections += " --five-frames"
+        if "import Levine.ChartWalshPartialPrices\n" in text:
+            sections += " --partial-prices"
         if "import Levine.LocalDoubleRosterSearch\n" in text:
             sections += " --sparse-occupancy"
         if "import Levine.LocalDoubleStackedSearch\n" in text:

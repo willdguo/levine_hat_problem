@@ -243,3 +243,23 @@ The dimension calculation in that theorem allows arbitrary proposed
 edges. A zero pivot bit leaves the lift in the search. Any lift that
 survives the contractions must still pass a price or its own guard
 before the chart is certified.
+
+## Splitting large rank-six price tables
+
+A three-dimensional syndrome image at rank six has $2^{18}$ possible
+lifts. The option `--partial-prices` assigns each successful lift to one
+of the prices that pays for it. The [checker](../Levine/ChartWalshPartialPrices.lean)
+verifies groups of up to three prices using packed arithmetic. For a
+price with only a few assigned lifts, it reads the Walsh coefficients
+at those lifts directly. Both tests prove the same nonnegative bound
+on the physical sum.
+
+The masks proposed for the groups can overlap. Lean takes their union
+and runs the guard on its entire complement, so omitting an address
+from a price mask leaves that address to be proved another way.
+The following example uses both kinds of price test.
+
+```sh
+python3 -B handoff/star_walsh.py --partial-prices --image-orbits --orbit 6/440
+lake build Levine.ChartWalshData.SignedPivot6_440
+```

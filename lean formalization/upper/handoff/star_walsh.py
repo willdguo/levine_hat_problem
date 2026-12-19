@@ -358,13 +358,22 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
          frames=False, five=False, packed=False, six=False, six_pages=False,
          packed_rates=False, fast_packets=False, priced_packets=False, fixed=False,
          sparse_occupancy=False, stacked_occupancy=False, share=False, orbit=False,
-         small_sections=False, image_orbits=False, lift_orbits=False, five_frames=False):
+         small_sections=False, image_orbits=False, lift_orbits=False, five_frames=False,
+         partial_prices=False):
     import batch_polar
     sparse_occupancy = sparse_occupancy or stacked_occupancy
     fast_packets = fast_packets or priced_packets
     packed_rates = packed_rates or fast_packets
     packed = packed or packed_rates or fixed or small_sections
     pages = len(rows[r,k][2]) == 67
+    portions = {}
+    selector = None
+    if partial_prices:
+        if r != 6 or len(rows[r,k][2]) < 66:
+            raise ValueError("partial prices need rank-six charts with three-dimensional images")
+        import payment_walsh
+        selector = payment_walsh.collect(select, portions)
+        image_orbits = True
     if five_frames:
         six = image_orbits = True
     if six and (r != 5 or len(rows[r,k][2]) < 66):
@@ -404,7 +413,7 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
         omitted = image_walsh.schedule(r, k, len(rows[r,k][2]), pinned)
     cost, words, certs, prices, choices, misses = propose(
         rows, weights, r, k, 4 if pages else 3, graphic, filters, chosen, page_pivots,
-        graphic_payments, omitted)
+        graphic_payments, omitted, selector=selector)
     if orbit:
         import orbit_walsh
         pinned = ()
@@ -569,12 +578,19 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
         text = text.replace("import Levine.PolarBatchData\n",
                             "import Levine.ChartWalshImageCases\nimport Levine.PolarBatchData\n")
         resolved = {p: f"resolved{p}" for p in (chosen or {}) if chosen[p]}
+        checked = {}
+        if partial_prices:
+            text = text.replace("import Levine.PolarBatchData\n",
+                                "import Levine.ChartWalshPartialPrices\nimport Levine.PolarBatchData\n")
+            proofs, checked = payment_walsh.certificates(k, choices, portions, resolved)
+            text += proofs
         if contracted or six:
             resolved.update({p: f"resolved{p}" for p in range(51, 66) if p in choices})
         if pages:
             resolved[66] = ("full" if graphic or five or six_pages
                             else "(Star.resolved_of_pages full)")
-        text += image_walsh.finish(r, k, words, omitted, resolved, rot, ok, bool(full_plan))
+        text += image_walsh.finish(r, k, words, omitted, resolved, rot, ok, bool(full_plan),
+                                   checked=checked)
         if share:
             from walsh_groups import contractions
             merged = contractions(text, r)
@@ -641,6 +657,8 @@ if __name__ == "__main__":
     parser.add_argument("--graphic", action="store_true")
     parser.add_argument("--contracted", action="store_true")
     parser.add_argument("--frames", action="store_true")
+    parser.add_argument("--partial-prices", action="store_true",
+                        help="split rank-six price tests, using direct lookups for short lists")
     parser.add_argument("--five-frames", action="store_true",
                         help="contract to five dimensions before a final pivot on rank-five charts")
     parser.add_argument("--five", action="store_true")
@@ -674,7 +692,7 @@ if __name__ == "__main__":
     for key in args.keys:
         emit(rows, weights, *map(int, key.split("/")), graphic=args.graphic,
              contracted=args.contracted, frames=args.frames, five=args.five,
-             five_frames=args.five_frames,
+             five_frames=args.five_frames, partial_prices=args.partial_prices,
              packed=args.packed, six=args.six, six_pages=args.six_pages,
              packed_rates=args.packed_rates, fast_packets=args.fast_packets,
              priced_packets=args.priced_packets, fixed=args.fixed,
