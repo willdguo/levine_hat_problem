@@ -13,7 +13,7 @@ Here a rule takes an entire infinite sequence of bits as input and returns a nat
 
 ## Proof status
 
-**The unrestricted upper bound is still incomplete in Lean.** The theorem `Levine.unrestrictedUpperBound_of_remaining` reduces it to two finite checks. Lean has verified [all the book seatings](Levine/BookPairProgress/CurrentSeatingProof.lean). Its conclusion covers every pair of almost-everywhere measurable rules on independent fair stacks, including two different rules that each use the entire observed stack. [Combined theorem](Levine/UpperRemaining.lean) · [Measurable specialization](Levine/UpperProgress.lean)
+**The unrestricted upper bound is still incomplete in Lean.** The theorem `Levine.unrestrictedUpperBound_of_remaining_graphs_and_diagrams` reduces it to two finite checks. Lean has verified [all the book seatings](Levine/BookPairProgress/CurrentSeatingProof.lean). Its conclusion covers every pair of almost-everywhere measurable rules on independent fair stacks, including two different rules that each use the entire observed stack. [Combined theorem](Levine/UpperRemaining.lean) · [Measurable specialization](Levine/UpperProgress.lean)
 
 | Remaining hypothesis | What it asks us to prove |
 | --- | --- |
@@ -77,7 +77,7 @@ The script checks the larger numerical tables in sequence to limit memory use. T
 lake env lean --stdin <<'LEAN'
 import Levine
 #print Levine.UnrestrictedUpperBound
-#check Levine.unrestrictedUpperBound_of_remaining
+#check Levine.unrestrictedUpperBound_of_remaining_graphs_and_diagrams
 #check Levine.winProbability_le_of_current_cases
 #print axioms Levine.unrestrictedUpperBound_of_finite
 #print axioms Levine.FiveHats.upper_of_three_five_hat_graphs
@@ -97,6 +97,6 @@ import Levine
 #print axioms Levine.BookPair.Verified.outstanding_count
 #print axioms Levine.AffinePrefixEleven.excludes
 #print axioms Levine.BookPair.Verified.distinct_pairs_of_current
-#print axioms Levine.unrestrictedUpperBound_of_remaining
+#print axioms Levine.unrestrictedUpperBound_of_remaining_graphs_and_diagrams
 LEAN
 ```
