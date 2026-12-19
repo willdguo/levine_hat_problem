@@ -53,6 +53,40 @@ handles a relative endpoint colour in each cut fibre. Either that
 colour is determined by the cut or the two possible colours occur
 equally often.
 
+## Checking the four remaining cut spaces on chart 251
+
+For each of the four masks, the `Keys` modules compare all 4,096 pairs
+of keys. At most four survive. The `Ledger` modules transpose the
+1,024 cut words, so one integer holds the value of one bit at every
+cut. `LedgerPlanes.lean` proves that comparing these integers in binary
+bounds the score at each cut separately.
+
+The `Colour` modules then test the relative colour of an endpoint of
+an off-page edge. In the linear case the total is a Walsh coefficient
+plus a constant. If a high selector exists, the linear part must
+vanish on cuts missing both that edge and the central edge. If the
+two edges were disjoint, we could toggle the two endpoints of just
+the chosen edge. This leaves both cut bits zero but changes the
+relative colour. The independent-colour case is excluded by averaging
+the two scores. `Endpoint.lean` proves this implication. A
+`Contact` module combines the tests for all four edges of a mask.
+
+Once every edge touches a hub, `HubPatterns.lean` recovers the other
+vertex stars and gives 640 choices of first-hub star over the four
+masks. For such a choice, the orientations for the two values of the
+central cut differ by a fixed mask. The edges outside the first star
+are precisely the ones whose signs change relative to the first hub.
+`HubTurn.lean` proves this identity on active edges, where the signs
+matter. `HubTotals.lean` adds the two tables of scores with the
+corresponding translation. Each `HubList` proof checks every choice.
+The generated lists use the score comparison for 620 choices and give
+transports to the signed terminals for the other 20.
+
+The generators are `rank6_pages.py`, `rank6_colours.py`,
+`hub_patterns.py` and `hub_routes.py` in `handoff/`. The numerical
+certificates have to be combined with the contact and cut-space
+coverage proofs before they establish the chart theorem.
+
 ## Replay
 
 Run from `lean formalization/upper` with the pinned Lean 4.24.0 toolchain.
