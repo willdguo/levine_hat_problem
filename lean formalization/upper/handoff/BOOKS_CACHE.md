@@ -53,3 +53,33 @@ python3 handoff/serial_lean.py --memory 2100 Levine.BookPairEndpointLedger
 python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.Data0000
 lake env lean handoff/book_family_smoke.lean
 ```
+
+## Using symmetries of a book diagram
+
+`BookPairDiagramSymmetry.lean` verifies a permutation of the named hats, a permutation of the eight slots, and a map on the 32 states. The tests compare every slot sign and the raw scores on words with a single bit set. The theorem `raw_expansion` extends the raw comparisons to every word by linearity. All fresh hats can be held fixed.
+
+Two consequences are useful.
+
+* The theorem `Symmetry.transport` transfers a solution of an entire subtree. The theorem `Symmetry.stabilize` specializes this argument to an action fixing all previous edges and the next slot. Different subtrees can choose different price partitions. `BookPairSymmetrySearch.lean` proves that it suffices to handle children whose singleton fee exceeds the available budget.
+* The theorem `Symmetry.transfer` in `BookPairTicketSymmetry.lean` transfers an individual numerical ticket. It checks the dimension and the full list of renamed terms up to permutation. The proof extends the hat permutation to a bijection of words, compares support on each word, then sums over that bijection. `BookPairSymmetryGroup.lean` proves closure under composition so that a small generating set suffices.
+
+`BookPairTicketBatch.lean` checks the proposed representatives. A zero route triggers the original numerical calculation. A nonzero route specifies the representative index and a verified action. It must point to an in-range index with a zero route, so chains and cycles are rejected. The checker also requires the exact price and ceiling to agree. The conclusion of `Plan.paid` covers every index of the original ledger.
+
+The small example below checks an explicit symmetry of catalogue row 0 and transfers a subtree at depth two. The second command lists potential subtree savings on two rows. Python only proposes witnesses and counts the opportunities for reuse.
+
+```sh
+lake env lean handoff/book_symmetry_smoke.lean
+python3 handoff/book_symmetry.py 0 1
+```
+
+`OrbitData0009.lean` and `OrbitPrices0009.lean` are a complete arithmetic example. On row 9 the group has 192 elements. The checker verifies seven generators, then pays 50 of 1,464 singletons and 165 of 2,762 joint tickets directly. Every other price is obtained by an individually verified transfer. The theorem `Row0009.verifiedPrices` quantifies over all 4,226 tickets. The listed file imports are the only inputs to Lean.
+
+To reproduce the files in a temporary directory and compare them against the checked sources, run from the upper project.
+
+```sh
+scratch=$(mktemp -d)
+python3 handoff/book_orbits.py 9 --directory "$scratch"
+cmp "$scratch/OrbitData0009.lean" Levine/ResidualTransfers/OrbitData0009.lean
+cmp "$scratch/OrbitPrices0009.lean" Levine/ResidualTransfers/OrbitPrices0009.lean
+python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.OrbitPrices0009
+```
