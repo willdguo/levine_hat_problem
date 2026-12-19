@@ -4,10 +4,12 @@ from functools import cache
 
 if __package__:
     from . import middle_rows as m, polar, polar_linear
+    from .signed_hints import SIGNED
 else:
     import middle_rows as m
     import polar
     import polar_linear
+    from signed_hints import SIGNED
 
 
 # A small set of prices sufficient for the remaining parity exceptions.
@@ -74,14 +76,26 @@ def ticket(words, mask):
         return found
     # The final exception in chart 4/194 admits this price. Recompute
     # the disjoint parity groups and the score for the supplied mask.
-    return _ticket(words, mask, [(0, 4, 1, 4, 1, 1, 0, 1, 0, 4, 1, 4, 1, 1, 0)])
+    found = _ticket(words, mask, [(0, 4, 1, 4, 1, 1, 0, 1, 0, 4, 1, 4, 1, 1, 0)])
+    if found is not None:
+        return found
+    basis, _ = polar.standard([int(w) for i, w in enumerate(words) if mask >> i & 1])
+    hint = SIGNED.get(tuple(basis))
+    if hint is None:
+        return None
+    weights, order = hint
+    return _ticket(words, mask, [weights], first=[basis[i] for i in order])
 
 
-def _ticket(words, mask, candidates, even_first=False):
+def _ticket(words, mask, candidates, even_first=False, first=()):
     words = list(map(int, words))
     subset = [w for i, w in enumerate(words) if mask >> i & 1]
     if even_first:
         subset.sort(key=lambda w: w & 1)
+    if first:
+        # Only the elimination order changes. Keep every cut exactly once.
+        assert len(set(first)) == len(first) and set(first) <= set(subset)
+        subset = list(first) + [w for w in subset if w not in first]
     best = None
     for weights in candidates:
         def penalty(w):
