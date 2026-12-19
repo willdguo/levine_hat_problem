@@ -75,7 +75,7 @@ def tree(row, minimum):
     return descend(root, 255, 0, n, 1, 1, range(len(group)), ())
 
 
-def proofs(row, root, limit):
+def proofs(row, root, limit, cap=None):
     table = f"(catalogue {row}) ledger ranks"
 
     def show(pre):
@@ -84,38 +84,65 @@ def proofs(row, root, limit):
     emitted = []
     shifts = []
     known = {}
+    keys = {}
 
     def visit(node, forced):
         # A cheap subtree with no transfers can be checked by its ancestor.
         if not forced and node.size == node.keep and node.keep < limit:
             return node.keep, []
-        branch = 1
-        bookmarks = []
         required = {best for _, _, best in node.moves}
-        for child in node.children:
-            amount, references = visit(child, child.pre in required)
-            branch += amount
-            bookmarks.extend(references)
+        choices = [visit(child, child.pre in required) for child in node.children]
+        branch = 1 + len(node.moves) + sum(amount for amount, _ in choices)
+        if cap and branch > cap:
+            # Largest surviving children are checked separately until the enclosing
+            # proof has room. One lookup replaces each delegated verification.
+            for i in sorted(range(len(choices)), key=lambda j: -choices[j][0]):
+                amount, references = choices[i]
+                if branch <= cap or amount == 1:
+                    break
+                choices[i] = emit(node.children[i], references)
+                branch -= amount - 1
+            if branch > cap:
+                raise ValueError(f"cap too small for a node with {branch} children")
+        bookmarks = [ref for _, refs in choices for ref in refs]
         # A move always refers to a completed sibling, never to another move.
         for i, child, best in node.moves:
             label = f"moved{len(shifts)}"
             shifts.append(label)
+            keys[label] = key(child)
             name, m = known[best]
             emitted.append(f"""private theorem {label} : Receipt {table} {m} {show(child)} :=
   Receipt.move (orbitPlan.actions[{i}]'(by decide +kernel))
     (by decide +kernel) (by decide +kernel) {name}
 """)
             bookmarks.append(label)
-            branch += 1
         if not forced and branch < limit and len(bookmarks) < 10:
             return branch, bookmarks
+        return emit(node, bookmarks)
+
+    def key(pre):
+        value = 1
+        for u, a, b in reversed(pre):
+            value = 2048 * value + 256 * u + 16 * a + b
+        return value
+
+    def saved_set(marks):
+        if cap and len(marks) > 4:
+            mid = len(marks) // 2
+            return (f"Notebook.split {keys[marks[mid]]} ({saved_set(marks[:mid])})\n"
+                    f"    ({saved_set(marks[mid:])})")
+        saved = f"Notebook.empty {table}"
+        for mark in marks:
+            saved = f"({saved}).add {mark}"
+        return saved
+
+    def emit(node, bookmarks):
         remaining = [i for i in range(8) if (node.todo >> i) & 1]
         j = len(known)
         label = f"solved{j}"
         known[node.pre] = (label, node.m)
-        saved = f"Notebook.empty {table}"
-        for mark in bookmarks:
-            saved = f"({saved}).add {mark}"
+        keys[label] = key(node.pre)
+        saved = saved_set(sorted(bookmarks, key=keys.get) if cap else bookmarks)
         emitted.append(f"""private def entry{j} : SearchPosition :=
   ⟨{len(remaining)}, {node.m}, {show(node.pre)}, {remaining}, {128 * node.spent}⟩
 
@@ -174,12 +201,15 @@ def main():
     parser.add_argument("--minimum", type=int, default=128, help="minimum subtree size to transfer")
     parser.add_argument("--limit", type=int, default=600, help="size threshold for a new proof")
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--cap", type=int, help="hard node limit per proof, with binary prefix lookup")
     parser.add_argument("--row-proof", type=Path)
     args = parser.parse_args()
     if args.minimum < 2 or args.limit < 2:
         parser.error("require both parameters to be at least two")
+    if args.cap is not None and args.cap < args.limit:
+        parser.error("--cap must be at least --limit")
     root = tree(args.row, args.minimum)
-    body, checks, moves, final = proofs(args.row, root, args.limit)
+    body, checks, moves, final = proofs(args.row, root, args.limit, args.cap)
     print(f"{args.row:4d} {root.size} nodes, {root.keep} retained, {checks} checks, {moves} transfers")
     if args.row_proof:
         args.row_proof.write_text(complete(args.row))
@@ -203,6 +233,9 @@ theorem completeSearch : Receipt (catalogue {args.row}) ledger ranks (catalogue 
 #print axioms completeSearch
 end {ns}
 """
+    if args.cap:
+        result = result.replace("import Levine.BookPairSymmetryNotebook",
+                                "import Levine.BookPairSymmetrySplit")
     args.out.write_text(result)
 
 

@@ -116,3 +116,27 @@ do
 done
 python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.Row0008
 ```
+
+## Limiting the size of a search replay
+
+`book_subtrees.py` accepts an optional `--cap` argument for large searches. When many small branches survive the `--limit` threshold, their parent could still be expensive. The generator lets the largest children obtain separate proofs until the parent fits the cap. It also sorts saved solutions by a numerical encoding of their prefixes and uses `BookPairSymmetrySplit.lean` to dispatch each lookup. The dispatch hint only selects which proofs to try. Each leaf still checks the dimension and the entire edge list.
+
+The following variant of the row 9 endpoint proof exercises the cap and the binary lookup without replacing the regular row 9 file.
+
+```sh
+scratch=$(mktemp -d)
+python3 handoff/book_subtrees.py 9 --limit 300 --cap 800 --out "$scratch/Example.lean"
+python3 handoff/serial_lean.py --memory 2100 Levine.BookPairSymmetrySplit
+python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.OrbitData0009
+lake env lean "$scratch/Example.lean"
+```
+
+Row 8131's first interval is independently reproducible with the following commands. Each additional interval needs its own proof before it contributes to the complete row.
+
+```sh
+scratch=$(mktemp -d)
+python3 handoff/book_orbits.py 8131 --directory "$scratch" --compact --fast --page-size 8192
+cmp "$scratch/OrbitData8131.lean" Levine/ResidualTransfers/OrbitData8131.lean
+cmp "$scratch/OrbitWindow8131Part000.lean" Levine/ResidualTransfers/OrbitWindow8131Part000.lean
+python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.OrbitWindow8131Part000
+```
