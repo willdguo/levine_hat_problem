@@ -27,7 +27,7 @@ The 25 original multi-module ledger checks use `Projected.append_exact` to join 
 
 ## Checking independent parts
 
-The 43 regenerated ledgers have 196 independent targets once their shared dependencies are available. The partitioner assigns each arithmetic page, large endpoint tree or small combined check to exactly one worker. It estimates cost from the dimension, ticket count and number of saved search positions. The assignments depend only on the source files.
+The 43 regenerated ledgers have 159 independent targets once their shared dependencies are available. The partitioner assigns each arithmetic page, large endpoint tree or small combined check to exactly one worker. It estimates cost from the dimension, ticket count and number of saved search positions. The assignments depend only on the source files.
 
 ```sh
 python3 handoff/book_jobs.py --parts 8
@@ -271,3 +271,4 @@ The same commands work for the other grouped rows listed below. Substitute the r
 | 4 | 30,337 | 19,000 | 29,105 |
 | 15 | 43,680 | 41,478 | 43,101 |
 | 8227 | 50,202 | 37,452 | 49,583 |
+| 1 | 90,232 | 67,669 | 87,634 |
