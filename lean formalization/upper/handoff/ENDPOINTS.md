@@ -68,6 +68,12 @@ The [weighted price checker](../Levine/ChartWalshTickets.lean) permits a separat
 
 A controlled flip exchanges the entries whose addresses differ at one bit when a second bit is set. The lemma [`run_any`](../Levine/ChartWalshWide.lean) tracks a sequence of such operations for any number of address bits. The [table construction](../Levine/ChartWalshPlane.lean) places a chosen syndrome on the low bits, repeats its entries and permutes them. The theorem `plane_read` identifies each resulting entry with a coefficient from the original table.
 
+## Checking all triples of lifts
+
+Consider a rank-five chart with a three-dimensional syndrome image. Choose three independent syndromes. Each has 32 possible lifts, so a table with 32,768 entries can test every triple. [The indexing proof](../Levine/ChartWalshModels.lean) supplies an entry for the annihilator of each actual cut space. It also proves that sums of the chosen lifts belong to the same annihilator.
+
+For a given price, [the table checker](../Levine/ChartWalshTotal.lean) adds the relevant Walsh coefficients in parallel. The available bits in each entry suffice because Lean checks the coefficient bounds before adding. A set high bit certifies that this price pays for the entire cut space. [The coverage proof](../Levine/ChartWalshCombined.lean) checks that the union of the proposed prices sets every required bit. The same chart can use the branching proof for smaller images. Lean checks the choice for each of the 67 possible images.
+
 ## Reproduction
 
 The following examples run from the upper project. The Python generators use NumPy and propose witnesses. Each Lean module contains all the data needed to verify its theorem with the pinned toolchain.
@@ -76,6 +82,7 @@ The following examples run from the upper project. The Python generators use Num
 python3 -B handoff/polar_walsh.py 5/2941
 python3 -B handoff/polar_walsh.py --signed 4/2930
 python3 -B handoff/compact_walsh.py 4/2676
+python3 -B handoff/bundle_walsh.py 5/1095
 python3 -B handoff/index_charts.py --commands
 lake build Levine.ChartWalshData.PivotSelection
 ```

@@ -54,7 +54,9 @@ def commands(names):
         stream = kind.startswith("Stream")
         kind = kind.removeprefix("Stream")
         suffix = " --stream" if stream else ""
-        if "Batch" in name or "import Levine.ChartWalshIntervals" in text:
+        if text.startswith("import Levine.ChartWalshCombined\n"):
+            calls["bundle_walsh"].append(key)
+        elif "Batch" in name or "import Levine.ChartWalshIntervals" in text:
             cmd = "pivot_groups" if "Batch" in name else "pivot_intervals"
             calls[cmd + suffix].append({"Mixed": "m", "Compact": "c", "LinearPivot": "l", "WeightedPivot": "w", "Pivot": ""}[kind] + key)
         elif kind == "WeightedPivot":
