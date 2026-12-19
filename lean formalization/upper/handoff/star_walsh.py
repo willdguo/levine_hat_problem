@@ -1,0 +1,348 @@
+"""Propose prices for entire tables of lifts, including vertex shortfalls."""
+from argparse import ArgumentParser
+
+import numpy as np
+
+from adaptive_walsh import OUT, caps, cuts, data, packed, tables
+from bundle_walsh import addresses, routes
+from middle_rows import bases
+from pivot_intervals import combine
+from vertex_walsh import pool, spectrum
+
+
+def frequencies(r, ss):
+    """List each linear lifting of a basis, with the first row varying fastest."""
+    ids = np.arange(1 << (r*len(ss)), dtype=np.int32)
+    cols = [np.zeros_like(ids)]
+    for j, s in enumerate(ss):
+        normal = (((ids >> (r*j)) & ((1 << r)-1)) << 4) + s
+        cols.extend([a ^ normal for a in cols])
+    return np.array(cols, dtype=np.int32)
+
+
+def page_frequencies(r, page):
+    xs = frequencies(4, [1,2,4,8])
+    for j in range(4):
+        high = (page >> ((r-4)*j)) & ((1 << (r-4))-1)
+        for label in range(16):
+            if (label >> j) & 1:
+                xs[label] ^= high << 8
+    return xs
+
+
+def select(f, xs, reused):
+    """Greedily cover the lifts. Sampling affects only the choice of prices."""
+    keep = []
+    left = np.arange(xs.shape[1], dtype=np.int32)
+    while left.size:
+        sample = left if left.size <= 384 else left[(np.arange(384) * left.size)//384]
+        scores = f[xs[0, sample]]
+        for a in xs[1:]:
+            scores += f[a[sample]]
+        passers = scores >= 0
+        gain = passers.sum(axis=0)
+        if not gain.any():
+            # Remaining successes, if any, could be outside the sample.
+            if len(sample) == len(left):
+                break
+            rest = np.setdiff1d(left, sample, assume_unique=True)
+            for i in range(0, len(rest), 384):
+                chunk = rest[i:i+384]
+                test = f[xs[0, chunk]]
+                for a in xs[1:]:
+                    test += f[a[chunk]]
+                avail = test >= 0
+                if avail.any():
+                    passers = avail
+                    break
+            else:
+                break
+            gain = passers.sum(axis=0)
+        gain = 5*gain + np.where(reused, 2*gain, 0)
+        new = []
+        while gain.max() > 0:
+            j = int(gain.argmax())
+            new.append(j)
+            passers = passers[~passers[:, j]]
+            if not len(passers):
+                break
+            gain = passers.sum(axis=0)
+            gain = 5*gain + np.where(reused, 2*gain, 0)
+        for j in new:
+            keep.append(j)
+            reused[j] = True
+            ok = f[xs[0, left], j]
+            for a in xs[1:]:
+                ok += f[a[left], j]
+            left = left[ok < 0]
+    return keep, left
+
+
+def propose(rows, weights, r, k, max_dim=3, graphic=False):
+    cost, bs, masks = rows[r, k]
+    masks = sorted(masks, key=lambda m: (m.bit_count(),m))
+    if len(masks) > 66 and max_dim < 4:
+        raise ValueError("four-dimensional image requires pages")
+    weights = weights[weights.sum(axis=1) <= 8192]
+    words = cuts(bs)
+    upper = caps(words, weights)
+    _, spec = tables(upper, weights)
+    normal = spec[len(words):]
+    entries = pool()
+    deg = ((words[:, None] >> np.arange(15)) & 1).astype(np.int32)
+    edge, threshold = entries[:, :15], entries[:, 15]
+    loss = np.maximum(0, threshold - deg @ edge.T)
+    loss[0] = 0
+    fees = 2*edge.sum(axis=1, dtype=np.int32) + 1
+    summed = spectrum(-loss)
+    default = np.zeros(len(weights), dtype=bool)
+    ext, stars, choices, exceptions = {}, {}, {}, {}
+    def place(key, d, xs, f, reused):
+        if graphic and d == 4:
+            import full_walsh
+            xs = xs[:, full_walsh.permitted(words, xs)]
+        sel, missing = select(f, xs, reused)
+        # The basis order determines the input slot, and the label
+        # order determines how the mask is represented in the guard.
+        for ix in missing:
+            dual = tuple(sorted(map(int, xs[1:, ix]), key=lambda a:a % 16))
+            exceptions[dual] = len(exceptions)
+        placements = []
+        for j in sel:
+            if j < len(weights):
+                ext.setdefault(j, len(ext))
+                placements.append((False, ext[j]))
+            else:
+                j -= len(weights)
+                by_dim = stars.setdefault(d, {})
+                by_dim.setdefault(j, len(by_dim))
+                placements.append((True, by_dim[j]))
+        choices[key] = placements
+
+    for d in range(max_dim, -1, -1):
+        fee = fees - (r+5-d)*threshold
+        f = np.concatenate((normal, 5*(summed-fee)), axis=1)
+        reused = np.zeros(len(weights)+len(entries), dtype=bool)
+        reused[:len(weights)] = default
+        for p, ss in enumerate(bases()):
+            if len(ss) != d or p >= len(masks):
+                continue
+            assert d == 0 or all((masks[p] >> x)&1 for x in ss)
+            if d == 4:
+                for page in range(1 << (4*(r-4))):
+                    place((p,page), d, page_frequencies(r, page), f, reused)
+            else:
+                place(p, d, frequencies(r, ss), f, reused)
+        default = reused[:len(weights)].copy()
+    certs = [f"⟨{packed(weights[j], 16)}, {packed(upper[:,j], 32)}⟩" for j in ext]
+    star_rows = []
+    for d, group in stars.items():
+        for j in group:
+            top = loss[:, j] + 256
+            top[0] += int(fees[j] - (r+5-d)*threshold[j])
+            # 16 * 80 = 5 * 256. Subtracting five times the upper
+            # table therefore gives the desired signed profit.
+            e = list(map(int,edge[j]))
+            star_rows.append(f"⟨{d}, ⟨⟨0, {threshold[j]}, !{e}⟩, ⟨80, {packed(top,32)}⟩⟩⟩")
+    indices = {p:[j+len(ext) if is_star else j for is_star,j in xs]
+               for p,xs in choices.items()}
+    print(f"{r}/{k} exterior {len(ext)}, stars {len(star_rows)}, "
+          f"uses {sum(map(len, indices.values()))}, left {len(exceptions)}", flush=True)
+    return cost, list(map(int, words)), certs, star_rows, indices, exceptions
+
+
+HEADER = "import Levine.ChartWalshStarPacked\n"
+
+
+def page_proof(r, choices, misses):
+    from itertools import combinations
+    from bundle_walsh import route
+    from paged_walsh import rearrange, segments
+
+    q = 4*(r-4)
+    count = 1 << q
+    small = "\n".join(f"  | {list(v)} => {route(4,v)}" for n in range(5)
+                      for v in combinations(range(4),n))
+    cases = []
+    for dual, code in misses.items():
+        if len(dual) != 15 or not code:
+            continue
+        tails = [dual[(1 << i)-1] >> 4 for i in range(4)]
+        y = sum((t >> 4) << ((r-4)*j) for j,t in enumerate(tails))
+        x = sum((t & 15) << (4*j) for j,t in enumerate(tails))
+        cases.append(f"  | {y}, {x} => {code}")
+    addr = "\n".join(cases)
+    entry = "\n".join(f"  | {j} => {choices[66,j]}" for j in range(count))
+    pages, completed = segments("page", "checkPage", [(i,i+1) for i in range(count)])
+    return f"""private def scheme : Scheme {4*r} := {routes(r,[1,2,4,8])}
+
+private def localRoute : List ℕ → Route 16
+{small}
+  | _ => ⟨[], []⟩
+
+private def layout : Pages.Layout {4*r} 16 := ⟨{rearrange(r)}, localRoute⟩
+private theorem order : scheme.valid {r} 66 = true := by kernel_check_true
+private theorem split_ok : Pages.valid {r} 4 {q} layout scheme = true := by kernel_check_true
+private theorem inverse : layout.invertible = true := by kernel_check_true
+
+private def pagePrices : ℕ → List ℕ
+{entry}
+  | _ => []
+
+private def address : ℕ → ℕ → ℕ
+{addr}
+  | _, _ => 0
+
+private def lastPlan := pool.extend plan 66
+private def checkPage :=
+  Pages.checkOrGuard {r} {q} grid4.rotate layout scheme lastPlan pagePrices guard address
+
+{pages}
+
+private theorem full : Pages.Covered {r} lastPlan guard 66 :=
+  Pages.covered (rot:=grid4.rotate) layout4.rotate patterns{r} layout scheme lastPlan pagePrices guard
+    address order split_ok rfl inverse
+    {completed}
+
+"""
+
+
+def graphic_proof(k, words, choices, misses):
+    import full_walsh
+    ss = [1,2,4,8]
+    addr = addresses(4, ss, misses, True)
+    return f"""private def columns : LocalDoubleCut.Full.Table 4 16 := {full_walsh.table(words)}
+
+private def complete : Sparse.Entry 16 := ⟨{routes(4,ss)}, {choices[66,0]}, {addr}⟩
+
+private theorem graphics :
+    LocalDoubleCut.Full.test grid4.rotate {k} columns complete (pool.extend plan 66) guard 66 = true :=
+  by kernel_check_true
+
+private theorem full : Star.Resolved 4 {k} (pool.extend plan 66) guard 66 :=
+  LocalDoubleCut.Full.resolved (rot:=grid4.rotate) layout4.rotate patterns4 columns complete
+    (pool.extend plan 66) guard 66 graphics
+
+"""
+
+
+def emit(rows, weights, r, k, out=OUT, graphic=False):
+    import batch_polar
+    pages = len(rows[r,k][2]) == 67
+    if graphic and (r != 4 or not pages):
+        raise ValueError("expected rank four with the full image")
+    cost, words, certs, prices, choices, misses = propose(rows, weights, r, k, 4 if pages else 3, graphic)
+    if misses:
+        try:
+            evidence = batch_polar.produce(r, k, words, list(misses))
+        except ValueError:
+            evidence = batch_polar.signed_cases(r, k, words, misses)
+    else:
+        evidence = f"""private def guard (_ _ : ℕ) := false
+
+private theorem guard_ok : Pivot.Spaces.Safe {r} {k} guard := by
+  intro n i j _ _ _ _ a m _ h
+  contradiction
+
+"""
+    rot, ok = f"grid{r}.rotate", f"layout{r}.rotate"
+    if r == 6:
+        rot, ok = "rotation6", "rotation6_ok"
+    name = f"SignedPivot{r}_{k}"
+    main = ",\n  ".join(certs)
+    vert = ",\n  ".join(prices)
+    text = HEADER + f"""import Levine.PolarBatchData
+import Levine.PolarSectionColumns
+import Levine.ChartWalshTickets
+import Levine.ChartWalshRotation
+import Levine.ChartWalshIntervals
+import Levine.Quotient.Archive.Dims{r}
+
+namespace Levine.ChartWalshPrice.{name}
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+private def plan : Plan := ⟨{cost}, [
+  {main}]⟩
+
+private def pool : Star.Pool := ⟨[
+  {vert}]⟩
+
+private theorem valid : fastValid {r} {k} plan = true := by kernel_check_true
+private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
+
+{evidence}"""
+    if pages:
+        text = "import Levine.ChartWalshStarPages\n" + text
+        if graphic:
+            text = "import Levine.LocalDoubleFull\n" + text
+            text += graphic_proof(k, words, choices, misses)
+        else:
+            text += page_proof(r, choices, misses)
+    hints = [0]*67
+    patterns = []
+    for p, ss in enumerate(bases()):
+        if p not in choices:
+            continue
+        ds = choices[p]
+        if not p:
+            if ds:
+                hints[0] = ds[0]
+            else:
+                i = 0
+                for bit in reversed(range(r)):
+                    hints[i] = (1 << bit) + 256*len(hints)
+                    i = len(hints)
+                    hints.append(0)
+                hints[i] = 256*(1+misses[()])
+            continue
+        addr = addresses(r, ss, misses, True)
+        dim = r*len(ss)
+        text += f"private def scheme{p} : Scheme {dim} := {routes(r, ss)}\n"
+        text += f"private def addr{p} : ℕ → ℕ := {addr}\n\n"
+        patterns.append(f"  | {p} => ⟨{dim}, some ⟨scheme{p}, {ds}, addr{p}⟩⟩")
+    text += "private def bank : Star.Bank := fun p =>\n  match p.val with\n"
+    text += "\n".join(patterns) + "\n  | _ => ⟨0, none⟩\n\n"
+    text += f"private def hints : Guide := #[{packed(hints,32)}]\n\n"
+    check = f"Star.test {rot} plan pool guard hints bank"
+    text += f"private def testImage := atIndex ({check})\n\n"
+    groups = [(0,16)] + [(i, min(i+5,51)) for i in range(16,51,5)]
+    step = 1 if r >= 5 else 3
+    end = 66 if pages else 67
+    groups += [(i,min(i+step,end)) for i in range(51,end,step)]
+    parts = []
+    for i,j in groups:
+        parts.append(f"part{i}")
+        text += f"private theorem part{i} : Segment testImage {i} {j} :=\n  @segment _ {i} {j-i} (by kernel_check_true)\n"
+    text += f"""
+private theorem covered (p : FourSubspaces.Index) : {check} p = true :=
+  ChartWalsh.Intervals.all {combine(parts)} p
+
+theorem checked : PhysicalChartRanks.Checked (Archive.basis {r} {k}) :=
+  Star.checked_of_tests (Archive.dims{r} {k} (by decide) (by decide))
+    patterns{r} plan pool guard hints (by decide +kernel) (Star.Pool.of_fast star_ok) valid guard_ok
+    (rot:={rot}) {ok} bank covered
+
+end Levine.ChartWalshPrice.{name}
+"""
+    if pages:
+        text = text[:text.index("private theorem covered")] + text[text.index("theorem checked :"):]
+        text = text.replace("Star.checked_of_tests", "Star.checked_of_resolved").replace(
+            "bank covered", f"bank {combine(parts)} (Star.resolved_of_pages full)")
+    if graphic:
+        text = text.replace("(Star.resolved_of_pages full)", "full")
+    (out / (name + ".lean")).write_text(text)
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("keys", nargs="+", metavar="rank/index")
+    parser.add_argument("--graphic", action="store_true")
+    args = parser.parse_args()
+    rows, weights = data()
+    for key in args.keys:
+        emit(rows, weights, *map(int, key.split("/")), graphic=args.graphic)

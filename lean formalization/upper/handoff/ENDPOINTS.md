@@ -110,6 +110,20 @@ Indeed, in a loopless nonbipartite graph there are at least $p+1$ distinct nonem
 
 [The checker](../Levine/ChartWalshVertex.lean) verifies a table of deficits for all cuts in a chart. For any mask it recovers $p$ from the cardinality $2^p$ of the represented space. Intersecting the mask with each of four bit planes then adds precisely the deficits of the cuts in the mask. A strict violation of the displayed inequality rules out that mask. Neither the choice of weights nor the proposed mask assignments need to be trusted.
 
+## Applying vertex prices to entire tables
+
+For a fixed image dimension $d$ the rank of the cut space is $h=r+4-d$.
+The proof of [this identity](../Levine/ChartWalshStar.lean) uses the cardinalities of the space and its annihilator. This lets the search charge the fixed fee
+$2\sum_e w_e+1-(h+1)t$ at the zero cut. Every space contains that cut once. The additional unit makes nonnegative profit imply a strict violation of the vertex inequality.
+
+The proposed table has mass 80. Its entry at each cut equals 256 plus the shortfall and, at the zero cut alone, the fee. Since $16\cdot80=5\cdot256$, subtracting five times the entry from sixteen times the mass gives the desired profit up to a positive factor of five. [The packed check](../Levine/ChartWalshStarPacked.lean) verifies the entire table as an integer equality and proves that the entries fit without carries.
+
+[The combined check](../Levine/ChartWalshStarSearch.lean) appends only those vertex tables that were checked for the actual image dimension. For each possible lift, either an ordinary price succeeds, a vertex price succeeds, or a separate proof is required for that cut space. The Python search samples candidate prices to reduce the size of the proposed list. Lean checks coverage on all lifts.
+
+The [last image](../Levine/ChartWalshStarPages.lean) can have a separate proof. In rank five the search splits its $2^{20}$ lifts into sixteen pages. Each page fixes the high bits of the four basis lifts. The proof checks the permutation of bits, every page, and the separate tests for any uncovered lifts. In chart 5/1191 one lift needs the additional test.
+
+Chart 4/2809 uses a [graphic test](../Levine/LocalDoubleFull.lean) on the last image. For a graph of cut rank four, each edge column must be a nonzero difference of two of at most five vertex labels. The check forms a mask recording the columns that occur. It requires a price or a separate test at every address that the graph condition permits.
+
 ## Checking four independent lifts in pages
 
 For a four-dimensional image in rank five, each of four syndromes has 32 possible lifts. Fix the top bit of each lift. This leaves 16 pages with 65,536 choices apiece. [The address calculation](../Levine/ChartWalshPages.lean) separates the page number from the address in that page. It checks the calculation on unit vectors and proves that it holds on every input by linearity.
@@ -132,6 +146,8 @@ python3 -B handoff/bundle_walsh.py 5/1095 6/230 c5/3065
 python3 -B handoff/batch_polar.py 4/62
 python3 -B handoff/batch_polar.py --signed 4/5395 5/1478 4/4400 4/5870 4/3118
 python3 -B handoff/batch_polar.py --vertex 4/607 4/3307
+python3 -B handoff/star_walsh.py 4/848 5/22 5/1191 5/1836 5/1592
+python3 -B handoff/star_walsh.py --graphic 4/2809
 python3 -B handoff/paged_walsh.py 5/3307 6/253
 python3 -B handoff/paged_walsh.py --guarded 5/519
 python3 -B handoff/index_charts.py --commands

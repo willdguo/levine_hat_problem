@@ -58,6 +58,10 @@ def commands(names):
             calls["paged_walsh"].append(key)
         elif text.startswith("import Levine.ChartWalshPageEither\n"):
             calls["paged_walsh --guarded"].append(key)
+        elif text.startswith("import Levine.LocalDoubleFull\n"):
+            calls["star_walsh --graphic"].append(key)
+        elif text.startswith(("import Levine.ChartWalshStarPacked\n", "import Levine.ChartWalshStarPages\n")):
+            calls["star_walsh"].append(key)
         elif text.startswith("import Levine.PolarBatchData\n"):
             if "import Levine.ChartWalshVertex" in text:
                 calls["batch_polar --vertex"].append(key)
