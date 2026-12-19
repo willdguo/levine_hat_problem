@@ -80,7 +80,8 @@ def select(f, xs, reused):
 
 
 def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=None, page_pivots=None,
-            graphic_payments=None, omitted=(), page_subset=None, selector=None):
+            graphic_payments=None, omitted=(), page_subset=None, selector=None,
+            page_scores=None):
     cost, bs, masks = rows[r, k]
     masks = sorted(masks, key=lambda m: (m.bit_count(),m))
     if len(masks) > 66 and max_dim < 4:
@@ -129,6 +130,8 @@ def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=
             sel, missing = selector(key, f, xs, reused)
         else:
             sel, missing = select(f, xs, reused)
+        if page_scores is not None and d == 4:
+            page_scores[key[1]] = np.array([f[xs, j].sum(axis=0) >= 0 for j in sel])
         if graphic and d == 4 and graphic_payments is not None and len(sel) > 6:
             # Include all addresses, even the nongraphic ones. The kernel
             # checks each group before intersecting with the permitted set.

@@ -173,13 +173,14 @@ def selection(actions, pinned, receipts):
     return choose
 
 
-def proposal(rows, weights, k, pinned):
+def proposal(rows, weights, k, pinned, page_scores=None):
     actions = list(_actions(k, star.cuts(rows[6,k][1])))
     pages, moves = _pages(actions)
     omitted = image_walsh.schedule(6, k, 67, pinned)
     receipts, pivots = {}, {}
     data = star.propose(rows, weights, 6, k, 4, page_pivots=pivots, omitted=omitted,
-                        page_subset=pages, selector=selection(actions, pinned, receipts))
+                        page_subset=pages, selector=selection(actions, pinned, receipts),
+                        page_scores=page_scores)
     for p, ids in CORE.items():
         data[4][p] = [data[4][p][i] for i in ids]
     return data, pages, moves, omitted, receipts, pivots
@@ -434,9 +435,9 @@ end {SPACE}.Image{p}
     return "".join(output)
 
 
-def page_texts(data, pages, moves, pivots):
+def page_texts(data, pages, moves, pivots, scores):
     """One checked page per interval. Other pages descend by transport."""
-    from paged_walsh import segments
+    import orbit_pages
     space = SPACE + ".Image66"
     words, choices = data[1], dict(data[4])
     misses = {d:i for i,d in enumerate(_image_misses(data, 66))}
@@ -472,36 +473,37 @@ theorem redirect_of_pages (yes : Segment checkPage 0 256) :
 end {space}
 """
     yield "Pages", base
-    assert pages[0] == 0
-    groups, load = [[]], 0
-    for a,b in zip(pages, pages[1:]+[256], strict=True):
-        cost = len(choices[66, a])
-        if load and load + cost > 98:
-            groups.append([])
-            load = 0
-        groups[-1].append((a, b))
-        load += cost
+    yield from orbit_pages.pieces(data, pages, moves, pivots, scores)
+
+
+def _bundle(ps):
+    """Share the large import header across several independent small images."""
+    ps = tuple(ps)
+    if ps == (4, 8):
+        return "FixedLines"
+    if ps == (17, 18, 23, 24, 29):
+        return "Planes"
+    if len(ps) == 1:
+        return f"Image{ps[0]}"
+    raise ValueError(f"unexpected image group {ps}")
+
+
+def _groups(d):
+    return {1: [(1,), (2,), (4, 8)],
+            2: [(16,), (17, 18, 23, 24, 29)],
+            3: [(51,), (52,), (53,), (55,)],
+            4: [(66,)]}[d]
+
+
+def _join(texts):
     imports = []
-    for j,group in enumerate(groups):
-        start, end = group[0][0], group[-1][1]
-        proofs, done = segments("page", "checkPage", group)
-        text = header(PACKAGE+"Pages", space=space)
-        text += f"""{proofs}
-
-theorem part{j} : Segment checkPage {start} {end} :=
-  {done}
-
-end {space}
-"""
-        imports.append(PACKAGE + f"Pages{j}")
-        yield f"Pages{j}", text
-    joined = star.combine([f"part{j}" for j in range(len(groups))])
-    yield "Image66", header(*imports, space=space) + f"""theorem passed :
-    Star.Redirect 6 251 (pool.extend plan 66) 66 :=
-  redirect_of_pages {joined}
-
-end {space}
-"""
+    chunks = []
+    for text in texts:
+        header, body = text.split("\n\nnamespace ", 1)
+        if header not in imports:
+            imports.append(header)
+        chunks.append("namespace " + body)
+    return "\n".join(imports) + "\n\n" + "\n".join(chunks)
 
 
 def chart_text(data, omitted):
@@ -509,7 +511,9 @@ def chart_text(data, omitted):
     zero image is a single fixed-space proof.
     """
     kept = [p for p in range(1, 67) if p not in omitted]
-    imports = [PACKAGE+f"Image{p}" for p in kept] + [
+    groups = [group for d in range(1, 5) for group in _groups(d)]
+    assert kept == [p for group in groups for p in group]
+    imports = [PACKAGE+_bundle(group) for group in groups] + [
         "Levine.ChartWalshImageCases", "Levine.FixedSpaces.Chart6_251Relabel"]
     text = header(*imports, space="Levine.ChartWalshPrice.SignedPivot6_251")
     assert not data[4][0] and () in data[5]
@@ -540,16 +544,17 @@ def sources(rows, weights):
     pinned = [(), (36,), (52,), (136,)]
     if set(fixed_space.FIXED.get((6, 251), pinned)) != set(pinned):
         raise ValueError("different fixed-space list for 6/251")
-    data, pages, moves, omitted, receipts, pivots = proposal(rows, weights, 251, pinned)
+    scores = {}
+    data, pages, moves, omitted, receipts, pivots = proposal(rows, weights, 251, pinned, scores)
     prefix = "ChartWalshPieces/R6K251"
     yield prefix+"Plan.lean", plan_text(data)
     for d in range(1,4):
         text, pointers = signed_text(data, d, pinned)
         yield prefix+f"Rates{d}.lean", text
-        for p in sorted(receipts):
-            if len(bases()[p]) == d:
-                yield prefix+f"Image{p}.lean", image_text(data, p, receipts[p], pinned, pointers)
-    for name, text in page_texts(data, pages, moves, pivots):
+        for group in _groups(d):
+            text = _join(image_text(data, p, receipts[p], pinned, pointers) for p in group)
+            yield prefix+_bundle(group)+".lean", text
+    for name, text in page_texts(data, pages, moves, pivots, scores):
         yield prefix+name+".lean", text
     yield "ChartWalshData/SignedPivot6_251.lean", chart_text(data, omitted)
 
