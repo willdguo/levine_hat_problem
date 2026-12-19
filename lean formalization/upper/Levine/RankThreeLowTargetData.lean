@@ -31,7 +31,7 @@ private def blocks : Array (Array Nat) := #[page0, page1, page2, page3, page4, p
 
 def code (i : Nat) : Nat :=
   let p := blocks[i/2048]?.getD #[]
-  ((p[i%2048/8]?.getD 0) >>> (288*(i%8))) % 2^288
+  ((p[i%2048/64]?.getD 0) >>> (288*(i%64))) % 2^288
 
 def stars (i : Nat) := RankThreeLowData.unpackStars (code i)
 

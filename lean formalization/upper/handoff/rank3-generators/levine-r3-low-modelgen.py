@@ -34,7 +34,7 @@ for j,stars in enumerate(base['targets']):
 for st in range(0,len(codes),2048):
     num=st//2048
     out=[f'namespace {ns}','','set_option exponentiation.threshold 65536','',f'def page{num} : Array Nat := #[']
-    for i in range(st,min(st+2048,len(codes)),8):out.append('  '+hex(packed(codes[i:i+8],288))+',')
+    for i in range(st,min(st+2048,len(codes)),64):out.append('  '+hex(packed(codes[i:i+64],288))+',')
     out[-1]=out[-1][:-1]+']';out+=['',f'end {ns}']
     write(P/f'RankThreeLowTargets/Page{num:02d}.lean',out)
 out=['import Levine.LowSignedMatrixProfile','import Levine.Quotient.CensusBoolean','',f'namespace {ns}','open LowSigned','','set_option maxRecDepth 65536','set_option maxHeartbeats 0','']
@@ -58,7 +58,7 @@ out=['import Levine.RankThreeLowData',
      f'namespace {ns}','',
      'private def blocks : Array (Array Nat) := #'+seq(f'page{i}' for i in range(num)),'',
      'def code (i : Nat) : Nat :=','  let p := blocks[i/2048]?.getD #[]',
-     '  ((p[i%2048/8]?.getD 0) >>> (288*(i%8))) % 2^288','',
+     '  ((p[i%2048/64]?.getD 0) >>> (288*(i%64))) % 2^288','',
      'def stars (i : Nat) := RankThreeLowData.unpackStars (code i)','',
      f'end {ns}']
 write(P/'RankThreeLowTargetData.lean',out)

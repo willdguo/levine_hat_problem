@@ -35,17 +35,25 @@ ns='Levine.RankThreeLowData';outdir=P/'RankThreeLowData'
 for lo in range(0,len(codes),2048):
     part=lo//2048; raw=codes[lo:lo+2048]
     out=[f'namespace {ns}','','set_option exponentiation.threshold 65536','',f'def page{part} : Array Nat := #[']
-    for i in range(0,len(raw),8):out.append(f'  {hex(packed(raw[i:i+8],256))},')
+    for i in range(0,len(raw),64):out.append(f'  {hex(packed(raw[i:i+64],256))},')
     out[-1]=out[-1][:-1]+']'
     out+=['',f'end {ns}']
     write(outdir/f'Page{part:02d}.lean',out)
 count=(len(codes)+2047)//2048
-out=[*[f'import Levine.RankThreeLowData.Page{i:02d}' for i in range(count)],'',f'namespace {ns}','','private def blocks : Array (Array Nat) := #'+seq(f'page{i}' for i in range(count)),'','private def offsets : Array Nat := #[']
+out=[*[f'import Levine.RankThreeLowData.Page{i:02d}' for i in range(count)],'',f'namespace {ns}','','private def blocks : Array (Array Nat) := #'+seq(f'page{i}' for i in range(count)),'','private def offsets : Nat :=']
 ks=[len(codes)]*1523
 for k in range(1521,-1,-1):ks[k]=indices.get(k,(ks[k+1],))[0]
-for i in range(0,len(ks),24):out.append('  '+', '.join(map(str,ks[i:i+24]))+',')
-out[-1]=out[-1][:-1]+']'
-out+=['','def record (k i : Nat) : Nat :=','  let start := offsets[k]?.getD 0','  let loc := start + i','  if loc < offsets[k+1]?.getD 0 then','    let words := blocks[loc/2048]?.getD #[]','    ((words[loc%2048/8]?.getD 0) >>> (256*(loc%8))) % 2^256','  else 0','',
+assert all(0 <= k < 131072 for k in ks)
+out += ['  '+hex(packed(ks,17)), '',
+      'private def offset (k : Nat) := (offsets >>> (17*k)) % 131072','',
+      'def flat (loc : Nat) : Nat :=',
+      '  let words := blocks[loc/2048]?.getD #[]',
+      '  ((words[loc%2048/64]?.getD 0) >>> (256*(loc%64))) % 2^256','',
+      'def address (k i : Nat) := offset k + i','',
+      'def upper (k : Nat) := offset (k+1)','',
+      'def record (k i : Nat) : Nat :=',
+      '  let loc := address k i',
+      f'  if loc < {len(codes)} ∧ loc < upper k then flat loc else 0','',
       'def unpackStars (v : Nat) : List Nat :=','  (List.range (v%16)).map (fun j => (v >>> (4+15*j)) % 32768)','',
       'def stars (k i : Nat) := unpackStars (record k i)','',
       'def target (v : Nat) := (v >>> 154) % 65536','','def hats (v : Nat) := (v >>> 170) % 2^40','',

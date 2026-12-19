@@ -15,8 +15,8 @@ def price_sizes():
     sizes=[]
     for page in sorted((P/'RankThreeLowTargets').glob('Page*.lean')):
         words=literal_eval(page.read_text().split('#',1)[1].split('end',1)[0].strip())
-        sizes.extend(1 << ((word >> (288*i)) & 15) for word in words for i in range(8))
-    assert 50489 <= len(sizes) < 50489 + 8
+        sizes.extend(1 << ((word >> (288*i)) & 15) for word in words for i in range(64))
+    assert 50489 <= len(sizes) < 50489 + 64
     return sizes[:50489]
 
 def intervals(start,stop,lines,sizes):
