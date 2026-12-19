@@ -179,7 +179,7 @@ def normals(r):
     return [sum(1 << j for j in range(n) if (j & a).bit_count() % 2 == 0) for a in range(n)]
 
 
-def router(r, mass, levels, prices, minors):
+def router(r, mass, levels, prices, minors, skipped=()):
     # Even indices select a price. Odd indices select a minor.
     width = max(1, max(2 * len(prices) - 2, 2 * len(minors) - 1).bit_length())
     table = normals(r)
@@ -205,6 +205,8 @@ def router(r, mass, levels, prices, minors):
         for a in first:
             for b in second:
                 mask = table[a] & table[b]
+                if mask in skipped:
+                    continue
                 for code, v, w in choices:
                     if code & 1:
                         if mask & v != v or mask & w:
@@ -481,7 +483,7 @@ def outer_ticket(weights, words):
     return f"⟨⟨{hex(packed)}, {hex(upper)}⟩, {hex(table)}⟩", totals
 
 
-def exterior_module(src):
+def exterior_inputs(src, skipped=()):
     r, k, mass = src["r"], src["k"], src["m"]
     words = chart(r, k, mass)
     prices, minors = {}, {}
@@ -495,8 +497,14 @@ def exterior_module(src):
         witnesses.append(text)
         minors[tag] = i, req, exc
     levels = {str(p): list(prices) + list(minors) for p in range(r + 2, r + 5)}
-    path = router(r, mass, levels, prices, minors)
+    path = router(r, mass, levels, prices, minors, skipped)
     _, checks = precheck(src, [], witnesses, "table")
+    return path, checks, tickets
+
+
+def exterior_module(src):
+    r, k, mass = src["r"], src["k"], src["m"]
+    path, checks, tickets = exterior_inputs(src)
     name = f"R{r}K{k}"
     geometry = "LocalDoubleFastSix" if r == 6 else "LocalDoubleFastTables"
     descriptions = ",\n    ".join(tickets)
@@ -666,11 +674,11 @@ def emit(group, rows, direct=False):
     return "\n".join(headers) + "\n\n" + "\n".join(bodies)
 
 
-def selection(keys, modules=None):
+def selection(keys, modules=None, data="LocalDoubleData", namespace="Levine.LocalDoubleCut"):
     """An index bit is set by the checked theorem for that rank and key."""
     if modules is None:
         modules = bundles(keys)
-    imports = "\n".join(f"import Levine.LocalDoubleData.{name}" for name, _ in modules)
+    imports = "\n".join(f"import Levine.{data}.{name}" for name, _ in modules)
     definitions, cases = [], []
     for r in sorted({r for r, _ in keys}):
         rows = [f"Verified.single R{r}K{k}.result" for rank, k in keys if rank == r]
@@ -690,7 +698,7 @@ def selection(keys, modules=None):
 
 /-! Union of the verified singleton indices for each rank. Only the
 corresponding proof can introduce a bit into this lookup table. -/
-namespace Levine.LocalDoubleCut
+namespace {namespace}
 
 open MiddleRankIndex PhysicalChartRanks SpaceCensus
 
@@ -704,7 +712,7 @@ theorem checked_of_selected {{r : ℕ}} (k : Fin (Archive.count r)) (h : selecte
     Checked (Archive.basis r k.val) :=
   (index r).sound k h
 
-end Levine.LocalDoubleCut
+end {namespace}
 """
 
 
