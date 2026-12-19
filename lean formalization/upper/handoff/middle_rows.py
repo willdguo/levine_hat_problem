@@ -25,6 +25,10 @@ BATCHES = {
     "R5Batch3": (5, [1327, 2638, 3893, 3734, 91, 2653, 3423, 3046, 354]),
     "R5Batch4": (5, [151, 262, 86, 77, 1741, 2222, 1180, 2710]),
     "R5Batch5": (5, [517, 3226, 1468, 3244, 2171, 568, 1087, 2466]),
+    "R4Batch1": (4, [5571, 1854, 1294, 1133]),
+    "R4Batch2": (4, [3481, 4286, 5927, 2474, 2625, 3400, 1134, 1147, 2716, 2746, 3746, 4112]),
+    "R4Batch3": (4, [1338, 1631, 1696, 2470, 2721, 4115, 4137, 5594, 377, 1170, 1192, 1394, 1687, 1724, 5856, 1179, 1694, 2553, 2633, 188]),
+    "R4Batch4": (4, [682, 1040, 1985, 2000, 671, 529, 1255, 1544, 1714, 2663, 5704, 5582, 4583, 1057, 4563, 621, 1905, 1931, 2636, 3274]),
 }
 GEOMETRY = {4: "four", 5: "five", 6: "six"}
 
@@ -333,13 +337,32 @@ def bundles(keys):
         yield f"R{r}K{k}", [(r, k)]
 
 
+def plan(keys, rows, size):
+    """Keep registered modules stable. Group additional rows by rank and mass."""
+    pending = {}
+    for name, group in bundles(keys):
+        if size == 1 or len(group) > 1 or group[0] in SINGLES:
+            yield name, group
+            continue
+        key = group[0]
+        pending.setdefault((key[0], rows[key]["m"]), []).append(key)
+    for (rank, mass), group in pending.items():
+        for start in range(0, len(group), size):
+            part = group[start:start + size]
+            yield f"R{rank}M{mass}From{part[0][1]}", part
+
+
 def uniform_four(group, rows):
-    """At mass 54 only the empty and singleton projections require tests."""
+    """Small blocks share the price-independent checks for one mass."""
+    mass = rows[group[0]]["m"]
+    # At mass 54 only the empty and singleton projections need tests.
+    # A mass-52 row also covers every pair of normal lifts, so check one
+    # candidate at a time to bound peak memory.
+    size = (2 if len(group) > 12 else 4) if mass == 54 else 1
     entries, conclusions = [], []
     for i, (r, k) in enumerate(group):
-        assert r == 4 and rows[r, k]["m"] == 54
+        assert r == 4 and rows[r, k]["m"] == mass
         offers, witnesses, path, early = inputs(rows[r, k])
-        assert not early
         prices = ",\n      ".join(offers)
         minors = ",\n      ".join(witnesses)
         entries.append(f"""private def e{i} : Fast.Entry 4 where
@@ -348,24 +371,24 @@ def uniform_four(group, rows):
       {prices}], [
       {minors}]⟩
   path := {path}
-  early := []""")
+  early := {early}""")
         conclusions.append(f"""theorem R4K{k}.result : PhysicalChartRanks.Checked (Archive.basis 4 {k}) := by
   intro n
   exact @checkedAt {i} (by decide) n""")
     ids = [f"e{i}" for i in range(len(group))]
-    if len(ids) <= 4:
+    if len(ids) <= size:
         validations = f"""private def rows : List (Fast.Entry 4) := [{", ".join(ids)}]
-private theorem passed : rows.all (Fast.accepts 54) = true := by kernel_check_true"""
+private theorem passed : rows.all (Fast.accepts {mass}) = true := by kernel_check_true"""
     else:
         blocks, passes, parts = [], [], []
-        for i in range(0, len(ids), 4):
+        for i in range(0, len(ids), size):
             name, test = f"block{i}", f"passed{i}"
             blocks.append(name)
             passes.append(test)
-            parts.append(f"""private def {name} : List (Fast.Entry 4) := [{", ".join(ids[i:i+4])}]
-private theorem {test} : {name}.all (Fast.accepts 54) = true := by kernel_check_true""")
+            parts.append(f"""private def {name} : List (Fast.Entry 4) := [{", ".join(ids[i:i+size])}]
+private theorem {test} : {name}.all (Fast.accepts {mass}) = true := by kernel_check_true""")
         parts.append(f"""private def rows : List (Fast.Entry 4) := {" ++ ".join(blocks)}
-private theorem passed : rows.all (Fast.accepts 54) = true := by
+private theorem passed : rows.all (Fast.accepts {mass}) = true := by
   simp only [rows, List.all_append, {", ".join(passes)}, Bool.and_true]""")
         validations = "\n\n".join(parts)
     defs = "\n\n".join(entries)
@@ -389,8 +412,8 @@ set_option Elab.async false
 private theorem checkedAt (i : ℕ) (inside : i < rows.length) :
     PhysicalChartRanks.Checked (Archive.basis 4 rows[i].key) := by
   intro n
-  exact @Fast.checked_in_list 4 54 _ Fast.agrees_four Archive.dims4 (by decide)
-    (show conditions 4 54 = true by kernel_check_true)
+  exact @Fast.checked_in_list 4 {mass} _ Fast.agrees_four Archive.dims4 (by decide)
+    (show conditions 4 {mass} = true by kernel_check_true)
     MarkedCutTable.all_words rows passed i inside n
 
 {results}
@@ -400,7 +423,9 @@ end Levine.LocalDoubleCut
 
 
 def emit(group, rows, direct=False):
-    if len(group) > 1 and not direct and all(r == 4 and rows[r, k]["m"] == 54 for r, k in group):
+    if len(group) > 1 and not direct and all(
+            r == 4 and (rows[r, k]["m"] == 54 or len(rows[r, k]["geos"]) <= 8)
+            for r, k in group):
         return uniform_four(group, rows)
     headers, bodies = {}, []
     for key in group:
@@ -410,65 +435,43 @@ def emit(group, rows, direct=False):
     return "\n".join(headers) + "\n\n" + "\n".join(bodies)
 
 
-def selection(keys):
-    """Only the queried key and proof matter for soundness, not the tree shape."""
-    imports = "\n".join(f"import Levine.LocalDoubleData.{name}" for name, _ in bundles(keys))
+def selection(keys, modules=None):
+    """An index bit is set by the checked theorem for that rank and key."""
+    if modules is None:
+        modules = bundles(keys)
+    imports = "\n".join(f"import Levine.LocalDoubleData.{name}" for name, _ in modules)
+    definitions, cases = [], []
+    for r in sorted({r for r, _ in keys}):
+        rows = [f"Verified.single R{r}K{k}.result" for rank, k in keys if rank == r]
+        if len(rows) > 64:
+            pieces = []
+            for i in range(0, len(rows), 64):
+                name = f"group{r}_{i}"
+                body = ",\n    ".join(rows[i:i+64])
+                definitions.append(f"private def {name} : Verified {r} := Verified.ofList [\n    {body}]\n\n")
+                pieces.append(name)
+            rows = pieces
+        body = ",\n      ".join(rows)
+        cases.append(f"  | {r} => Verified.ofList [\n      {body}]")
+    branches = "\n".join(cases)
+    return f"""import Levine.MiddleRankIndex
+{imports}
 
-    def code(key):
-        r, k = key
-        assert k < 8192
-        return 8192 * r + k
-
-    groups = []
-
-    def tree(xs):
-        if len(xs) == 1:
-            r, k = xs[0]
-            return f"(.leaf ⟨{r}, {k}, R{r}K{k}.result⟩)"
-        bit = (code(xs[0]) ^ code(xs[-1])).bit_length() - 1
-        mid = next(i for i, x in enumerate(xs) if code(x) >> bit & 1)
-        return f"(.fork {bit}\n  {node(xs[:mid])}\n  {node(xs[mid:])})"
-
-    def node(xs):
-        body = tree(xs)
-        if len(xs) > 96 or len(xs) < 48:
-            return body
-        name = f"group{len(groups)}"
-        groups.append(f"private def {name} : CensusTable.Tree Row :=\n  {body}\n\n")
-        return name
-
-    entries = tree(keys)
-    # Most small subtrees can be inlined. Keep groups separate for large registries.
-    return f"""{imports}
-
-/-! Each leaf couples the exact rank and index to a theorem. A failed
-lookup can only leave that row for another part of the graph proof. -/
+/-! Union of the verified singleton indices for each rank. Only the
+corresponding proof can introduce a bit into this lookup table. -/
 namespace Levine.LocalDoubleCut
 
-open PhysicalChartRanks SpaceCensus
+open MiddleRankIndex PhysicalChartRanks SpaceCensus
 
-private structure Row where
-  r : ℕ
-  k : ℕ
-  proof : Checked (Archive.basis r k)
+{''.join(definitions)}private def index : (r : ℕ) → Verified r
+{branches}
+  | r => Verified.empty r
 
-{''.join(groups)}private def entries : CensusTable.Tree Row :=
-  {entries}
-
-private def lookup (r k : ℕ) : Row := entries.get (8192*r+k)
-
-def selected (r k : ℕ) : Bool :=
-  let w := lookup r k
-  w.r == r && w.k == k
+def selected (r k : ℕ) : Bool := (index r).bits.testBit k
 
 theorem checked_of_selected {{r : ℕ}} (k : Fin (Archive.count r)) (h : selected r k.val = true) :
-    Checked (Archive.basis r k.val) := by
-  let w := lookup r k.val
-  have hr : w.r = r := beq_iff_eq.mp (Bool.and_eq_true_iff.mp h).1
-  have hk : w.k = k.val := beq_iff_eq.mp (Bool.and_eq_true_iff.mp h).2
-  have ok : Checked (Archive.basis w.r w.k) := w.proof
-  rw [hr,hk] at ok
-  exact @ok
+    Checked (Archive.basis r k.val) :=
+  (index r).sound k h
 
 end Levine.LocalDoubleCut
 """
@@ -483,9 +486,13 @@ def main():
     action.add_argument("--write", action="store_true", help="emit Lean instead of comparing")
     action.add_argument("--audit", action="store_true", help="test integer proposals only")
     cli.add_argument("--direct", action="store_true", help="skip the prefix optimization")
+    cli.add_argument("--per-module", type=int, default=1, metavar="N",
+                     help="combine up to N extra rows of one rank and mass per source")
     cli.add_argument("--registry", action="store_true", help="include the exact selection module")
     cli.add_argument("--out", type=Path, default=ROOT / "LocalDoubleData")
     args = cli.parse_args()
+    if args.per_module < 1:
+        cli.error("--per-module must be positive")
     if not __debug__:
         cli.error("assertions are required, run Python without -O")
     rows = archive()
@@ -502,7 +509,8 @@ def main():
     if args.write:
         args.out.mkdir(parents=True, exist_ok=True)
     n = 0
-    for name, group in bundles(keys):
+    modules = list(plan(keys, rows, args.per_module))
+    for name, group in modules:
         n += len(group)
         dest = args.out / f"{name}.lean"
         try:
@@ -518,7 +526,7 @@ def main():
             print(f"{n} of {len(keys)} rows", flush=True)
     if args.registry:
         dest = args.out / "Selection.lean"
-        text = selection(keys)
+        text = selection(keys, modules)
         if args.write:
             dest.write_text(text)
         elif not args.audit and dest.read_text() != text:

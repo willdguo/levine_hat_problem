@@ -16,17 +16,22 @@ The first command compares the committed row modules and their registry
 byte for byte. The second recomputes integer witnesses for all 1,126
 candidate rows. It checks each proposed normal pair against the chosen
 price or minor. Only the third command checks the registered proofs in Lean.
-The theorem `LocalDoubleCut.checked_of_selected` requires an exact match
-of both rank and index. Missing rows still require their own proof.
+Each registered theorem contributes a single bit to its rank's index
+through `MiddleRankIndex.Verified.single`. The theorem
+`LocalDoubleCut.checked_of_selected` applies the proof for the queried
+rank and index. Missing rows still require their own proof.
 
 To stage a larger batch outside the source tree, run
 
 ```sh
-python3 handoff/middle_rows.py --all --write --registry --out /tmp/LocalDoubleData
+python3 handoff/middle_rows.py --all --write --registry --per-module 12 --out /tmp/LocalDoubleData
 ```
 
-To select individual rows, replace `--all` with repeated `--row R K`
-options. Include every desired row when regenerating the registry. Copy
+The `--per-module` option groups up to that many additional rows of one
+rank and mass into the same source. This saves repeated imports. Existing
+registered modules keep their names and grouping. To select individual
+rows, replace `--all` with repeated `--row R K` options. Include every
+desired row when regenerating the registry. Copy
 the staged modules to `Levine/LocalDoubleData` and rebuild the selection
 target before using a larger set. The archive's older
 `levine_middle_emitdouble.py` targets the original checker and would
@@ -53,6 +58,13 @@ lists of prices and minors can be concatenated in order. The generator
 divides these lists before validation. Indices in the routing table still
 refer to the combined lists. Some source files also group several rows
 to share import time. Each row retains its own theorem.
+
+`LocalDoubleUniform.lean` lets several rows share one proof of the
+dimension restrictions. The four `R4Batch1` through `R4Batch4`
+modules cover all 56 archived rows of mass 54 in this search. At that
+mass the possible dimensions require only the empty projection and
+the fifteen one-dimensional projections. These give 241 lifts, one
+for the empty projection and sixteen for each of the other fifteen.
 
 The generator uses this shortcut whenever an archived price is available
 for these pairs. With `--direct` it emits the original exhaustive route

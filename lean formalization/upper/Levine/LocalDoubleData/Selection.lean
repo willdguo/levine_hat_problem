@@ -1,9 +1,14 @@
+import Levine.MiddleRankIndex
 import Levine.LocalDoubleData.R5Batch1
 import Levine.LocalDoubleData.R6Batch1
 import Levine.LocalDoubleData.R5Batch2
 import Levine.LocalDoubleData.R5Batch3
 import Levine.LocalDoubleData.R5Batch4
 import Levine.LocalDoubleData.R5Batch5
+import Levine.LocalDoubleData.R4Batch1
+import Levine.LocalDoubleData.R4Batch2
+import Levine.LocalDoubleData.R4Batch3
+import Levine.LocalDoubleData.R4Batch4
 import Levine.LocalDoubleData.R4K52
 import Levine.LocalDoubleData.R4K1949
 import Levine.LocalDoubleData.R5K17
@@ -19,151 +24,138 @@ import Levine.LocalDoubleData.R6K436
 import Levine.LocalDoubleData.R6K474
 import Levine.LocalDoubleData.R6K479
 
-/-! Each leaf couples the exact rank and index to a theorem. A failed
-lookup can only leave that row for another part of the graph proof. -/
+/-! Union of the verified singleton indices for each rank. Only the
+corresponding proof can introduce a bit into this lookup table. -/
 namespace Levine.LocalDoubleCut
 
-open PhysicalChartRanks SpaceCensus
+open MiddleRankIndex PhysicalChartRanks SpaceCensus
 
-private structure Row where
-  r : ℕ
-  k : ℕ
-  proof : Checked (Archive.basis r k)
+private def index : (r : ℕ) → Verified r
+  | 4 => Verified.ofList [
+      Verified.single R4K52.result,
+      Verified.single R4K188.result,
+      Verified.single R4K377.result,
+      Verified.single R4K529.result,
+      Verified.single R4K621.result,
+      Verified.single R4K671.result,
+      Verified.single R4K682.result,
+      Verified.single R4K1040.result,
+      Verified.single R4K1057.result,
+      Verified.single R4K1133.result,
+      Verified.single R4K1134.result,
+      Verified.single R4K1147.result,
+      Verified.single R4K1170.result,
+      Verified.single R4K1179.result,
+      Verified.single R4K1192.result,
+      Verified.single R4K1255.result,
+      Verified.single R4K1294.result,
+      Verified.single R4K1338.result,
+      Verified.single R4K1394.result,
+      Verified.single R4K1544.result,
+      Verified.single R4K1631.result,
+      Verified.single R4K1687.result,
+      Verified.single R4K1694.result,
+      Verified.single R4K1696.result,
+      Verified.single R4K1714.result,
+      Verified.single R4K1724.result,
+      Verified.single R4K1854.result,
+      Verified.single R4K1905.result,
+      Verified.single R4K1931.result,
+      Verified.single R4K1949.result,
+      Verified.single R4K1985.result,
+      Verified.single R4K2000.result,
+      Verified.single R4K2470.result,
+      Verified.single R4K2474.result,
+      Verified.single R4K2553.result,
+      Verified.single R4K2625.result,
+      Verified.single R4K2633.result,
+      Verified.single R4K2636.result,
+      Verified.single R4K2663.result,
+      Verified.single R4K2716.result,
+      Verified.single R4K2721.result,
+      Verified.single R4K2746.result,
+      Verified.single R4K3274.result,
+      Verified.single R4K3400.result,
+      Verified.single R4K3481.result,
+      Verified.single R4K3746.result,
+      Verified.single R4K4112.result,
+      Verified.single R4K4115.result,
+      Verified.single R4K4137.result,
+      Verified.single R4K4286.result,
+      Verified.single R4K4563.result,
+      Verified.single R4K4583.result,
+      Verified.single R4K5571.result,
+      Verified.single R4K5582.result,
+      Verified.single R4K5594.result,
+      Verified.single R4K5704.result,
+      Verified.single R4K5856.result,
+      Verified.single R4K5927.result]
+  | 5 => Verified.ofList [
+      Verified.single R5K17.result,
+      Verified.single R5K77.result,
+      Verified.single R5K86.result,
+      Verified.single R5K91.result,
+      Verified.single R5K151.result,
+      Verified.single R5K262.result,
+      Verified.single R5K354.result,
+      Verified.single R5K372.result,
+      Verified.single R5K517.result,
+      Verified.single R5K568.result,
+      Verified.single R5K576.result,
+      Verified.single R5K702.result,
+      Verified.single R5K1082.result,
+      Verified.single R5K1087.result,
+      Verified.single R5K1148.result,
+      Verified.single R5K1180.result,
+      Verified.single R5K1185.result,
+      Verified.single R5K1327.result,
+      Verified.single R5K1468.result,
+      Verified.single R5K1741.result,
+      Verified.single R5K1797.result,
+      Verified.single R5K1829.result,
+      Verified.single R5K2171.result,
+      Verified.single R5K2222.result,
+      Verified.single R5K2466.result,
+      Verified.single R5K2548.result,
+      Verified.single R5K2638.result,
+      Verified.single R5K2653.result,
+      Verified.single R5K2710.result,
+      Verified.single R5K2822.result,
+      Verified.single R5K2896.result,
+      Verified.single R5K2920.result,
+      Verified.single R5K3046.result,
+      Verified.single R5K3226.result,
+      Verified.single R5K3244.result,
+      Verified.single R5K3423.result,
+      Verified.single R5K3507.result,
+      Verified.single R5K3624.result,
+      Verified.single R5K3734.result,
+      Verified.single R5K3893.result,
+      Verified.single R5K4108.result,
+      Verified.single R5K4171.result]
+  | 6 => Verified.ofList [
+      Verified.single R6K7.result,
+      Verified.single R6K12.result,
+      Verified.single R6K50.result,
+      Verified.single R6K94.result,
+      Verified.single R6K103.result,
+      Verified.single R6K107.result,
+      Verified.single R6K125.result,
+      Verified.single R6K146.result,
+      Verified.single R6K290.result,
+      Verified.single R6K297.result,
+      Verified.single R6K390.result,
+      Verified.single R6K436.result,
+      Verified.single R6K474.result,
+      Verified.single R6K479.result,
+      Verified.single R6K521.result,
+      Verified.single R6K641.result]
+  | r => Verified.empty r
 
-private def entries : CensusTable.Tree Row :=
-  (.fork 14
-  (.fork 13
-  (.fork 10
-  (.leaf ⟨4, 52, R4K52.result⟩)
-  (.leaf ⟨4, 1949, R4K1949.result⟩))
-  (.fork 12
-  (.fork 11
-  (.fork 10
-  (.fork 9
-  (.fork 8
-  (.fork 7
-  (.fork 6
-  (.leaf ⟨5, 17, R5K17.result⟩)
-  (.fork 4
-  (.leaf ⟨5, 77, R5K77.result⟩)
-  (.fork 3
-  (.leaf ⟨5, 86, R5K86.result⟩)
-  (.leaf ⟨5, 91, R5K91.result⟩))))
-  (.leaf ⟨5, 151, R5K151.result⟩))
-  (.fork 6
-  (.leaf ⟨5, 262, R5K262.result⟩)
-  (.fork 4
-  (.leaf ⟨5, 354, R5K354.result⟩)
-  (.leaf ⟨5, 372, R5K372.result⟩))))
-  (.fork 7
-  (.fork 6
-  (.fork 5
-  (.leaf ⟨5, 517, R5K517.result⟩)
-  (.leaf ⟨5, 568, R5K568.result⟩))
-  (.leaf ⟨5, 576, R5K576.result⟩))
-  (.leaf ⟨5, 702, R5K702.result⟩)))
-  (.fork 9
-  (.fork 8
-  (.fork 7
-  (.fork 6
-  (.fork 2
-  (.leaf ⟨5, 1082, R5K1082.result⟩)
-  (.leaf ⟨5, 1087, R5K1087.result⟩))
-  (.leaf ⟨5, 1148, R5K1148.result⟩))
-  (.fork 5
-  (.leaf ⟨5, 1180, R5K1180.result⟩)
-  (.leaf ⟨5, 1185, R5K1185.result⟩)))
-  (.fork 7
-  (.leaf ⟨5, 1327, R5K1327.result⟩)
-  (.leaf ⟨5, 1468, R5K1468.result⟩)))
-  (.fork 8
-  (.leaf ⟨5, 1741, R5K1741.result⟩)
-  (.fork 5
-  (.leaf ⟨5, 1797, R5K1797.result⟩)
-  (.leaf ⟨5, 1829, R5K1829.result⟩)))))
-  (.fork 10
-  (.fork 9
-  (.fork 8
-  (.fork 7
-  (.leaf ⟨5, 2171, R5K2171.result⟩)
-  (.leaf ⟨5, 2222, R5K2222.result⟩))
-  (.fork 6
-  (.leaf ⟨5, 2466, R5K2466.result⟩)
-  (.leaf ⟨5, 2548, R5K2548.result⟩)))
-  (.fork 8
-  (.fork 7
-  (.fork 4
-  (.leaf ⟨5, 2638, R5K2638.result⟩)
-  (.leaf ⟨5, 2653, R5K2653.result⟩))
-  (.leaf ⟨5, 2710, R5K2710.result⟩))
-  (.fork 7
-  (.fork 6
-  (.leaf ⟨5, 2822, R5K2822.result⟩)
-  (.fork 5
-  (.leaf ⟨5, 2896, R5K2896.result⟩)
-  (.leaf ⟨5, 2920, R5K2920.result⟩)))
-  (.leaf ⟨5, 3046, R5K3046.result⟩))))
-  (.fork 9
-  (.fork 8
-  (.fork 5
-  (.leaf ⟨5, 3226, R5K3226.result⟩)
-  (.leaf ⟨5, 3244, R5K3244.result⟩))
-  (.fork 7
-  (.leaf ⟨5, 3423, R5K3423.result⟩)
-  (.leaf ⟨5, 3507, R5K3507.result⟩)))
-  (.fork 8
-  (.fork 7
-  (.leaf ⟨5, 3624, R5K3624.result⟩)
-  (.leaf ⟨5, 3734, R5K3734.result⟩))
-  (.leaf ⟨5, 3893, R5K3893.result⟩)))))
-  (.fork 6
-  (.leaf ⟨5, 4108, R5K4108.result⟩)
-  (.leaf ⟨5, 4171, R5K4171.result⟩))))
-  (.fork 9
-  (.fork 8
-  (.fork 7
-  (.fork 6
-  (.fork 5
-  (.fork 3
-  (.leaf ⟨6, 7, R6K7.result⟩)
-  (.leaf ⟨6, 12, R6K12.result⟩))
-  (.leaf ⟨6, 50, R6K50.result⟩))
-  (.fork 5
-  (.leaf ⟨6, 94, R6K94.result⟩)
-  (.fork 4
-  (.fork 3
-  (.leaf ⟨6, 103, R6K103.result⟩)
-  (.leaf ⟨6, 107, R6K107.result⟩))
-  (.leaf ⟨6, 125, R6K125.result⟩))))
-  (.leaf ⟨6, 146, R6K146.result⟩))
-  (.fork 7
-  (.fork 3
-  (.leaf ⟨6, 290, R6K290.result⟩)
-  (.leaf ⟨6, 297, R6K297.result⟩))
-  (.fork 6
-  (.fork 5
-  (.leaf ⟨6, 390, R6K390.result⟩)
-  (.leaf ⟨6, 436, R6K436.result⟩))
-  (.fork 2
-  (.leaf ⟨6, 474, R6K474.result⟩)
-  (.leaf ⟨6, 479, R6K479.result⟩)))))
-  (.fork 7
-  (.leaf ⟨6, 521, R6K521.result⟩)
-  (.leaf ⟨6, 641, R6K641.result⟩))))
-
-private def lookup (r k : ℕ) : Row := entries.get (8192*r+k)
-
-def selected (r k : ℕ) : Bool :=
-  let w := lookup r k
-  w.r == r && w.k == k
+def selected (r k : ℕ) : Bool := (index r).bits.testBit k
 
 theorem checked_of_selected {r : ℕ} (k : Fin (Archive.count r)) (h : selected r k.val = true) :
-    Checked (Archive.basis r k.val) := by
-  let w := lookup r k.val
-  have hr : w.r = r := beq_iff_eq.mp (Bool.and_eq_true_iff.mp h).1
-  have hk : w.k = k.val := beq_iff_eq.mp (Bool.and_eq_true_iff.mp h).2
-  have ok : Checked (Archive.basis w.r w.k) := w.proof
-  rw [hr,hk] at ok
-  exact @ok
+    Checked (Archive.basis r k.val) :=
+  (index r).sound k h
 
 end Levine.LocalDoubleCut
