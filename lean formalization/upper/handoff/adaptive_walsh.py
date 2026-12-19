@@ -111,13 +111,31 @@ def packed(xs, bits):
     return hex(sum(int(x) << (bits*i) for i, x in enumerate(xs)))
 
 
-def emit(r, k, row, weights):
+def certificate(r, k, row, weights):
     lower, basis, masks = row
     top = caps(cuts(basis), weights)
     ids = choose(top, weights, masks)
     certs = ",\n  ".join(f"⟨{packed(weights[j], 16)}, {packed(top[:, j], 32)}⟩" for j in ids)
     name = f"Adaptive{r}_{k}"
-    src = f"""import Levine.ChartWalshAdaptive
+    print(name, len(ids), ids, flush=True)
+    return f"""private def plan{k} : Plan := ⟨{lower}, [
+  {certs}]⟩
+
+private theorem quick{k} : fastValid {r} {k} plan{k} = true := by kernel_check_true
+private theorem valid_plan{k} : valid {r} {k} plan{k} = true := valid_of_fast patterns{r} quick{k}
+private theorem covers{k} : complete {r} plan{k} = true := by kernel_check_true
+
+theorem checked{r}_{k} : PhysicalChartRanks.Checked (SpaceCensus.Archive.basis {r} {k}) :=
+  checked (SpaceCensus.Archive.dims{r} {k} (by decide) (by decide)) plan{k} valid_plan{k} covers{k}
+"""
+
+
+def emit(r, ks, name, rows, weights):
+    claims = "\n".join(certificate(r, k, rows[r, k], weights) for k in ks)
+    if len(ks) == 1:
+        for label in ["plan","quick","covers"]:
+            claims = claims.replace(label+str(ks[0]), label)
+    src = f"""import Levine.ChartWalshColumns
 import Levine.Quotient.Archive.Dims{r}
 
 namespace Levine.ChartWalshPrice.Adaptive
@@ -126,29 +144,24 @@ set_option maxRecDepth 65536
 set_option maxHeartbeats 0
 set_option Elab.async false
 
-private def plan : Plan := ⟨{lower}, [
-  {certs}]⟩
-
-private theorem valid_plan : valid {r} {k} plan = true := by kernel_check_true
-private theorem covers : complete {r} plan = true := by kernel_check_true
-
-theorem checked{r}_{k} : PhysicalChartRanks.Checked (SpaceCensus.Archive.basis {r} {k}) :=
-  checked (SpaceCensus.Archive.dims{r} {k} (by decide) (by decide)) plan valid_plan covers
-
+{claims}
 end Levine.ChartWalshPrice.Adaptive
 """
     OUT.mkdir(exist_ok=True)
     (OUT / (name + ".lean")).write_text(src)
-    print(name, len(ids), ids, flush=True)
 
 
-def registry(keys):
+def registry(keys, batches=()):
     """Include only theorems with the required basis at their exact index."""
     imports = ["import Levine.MiddleRankIndex", "import Levine.ChartWalshData.Row4_3498"]
     groups = {4: ["ChartWalshPrice.checked4_3498"]}
     for r, k in sorted(set(keys)):
         imports.append(f"import Levine.ChartWalshData.Adaptive{r}_{k}")
         groups.setdefault(r, []).append(f"ChartWalshPrice.Adaptive.checked{r}_{k}")
+    for name, batch in batches:
+        imports.append(f"import Levine.ChartWalshData.{name}")
+        for r, k in batch:
+            groups.setdefault(r, []).append(f"ChartWalshPrice.Adaptive.checked{r}_{k}")
     branches = []
     for r, names in sorted(groups.items()):
         checks = ",\n      ".join(f"Verified.single {name}" for name in names)
@@ -168,15 +181,24 @@ end Levine.MiddleRankIndex
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("rows", nargs="+", metavar="rank/index")
+    parser.add_argument("rows", nargs="*", metavar="rank/index")
+    parser.add_argument("--batch", action="append", default=[], metavar="rank/i,j,k",
+                        help="combine rows from one rank in a single Lean module")
     parser.add_argument("--registry", action="store_true")
     args = parser.parse_args()
     rows, weights = data()
     keys = [tuple(map(int, pair.split("/"))) for pair in args.rows]
+    batches = []
     for r, k in keys:
-        emit(r, k, rows[r, k], weights)
+        emit(r, [k], f"Adaptive{r}_{k}", rows, weights)
+    for batch in args.batch:
+        rank, indices = batch.split("/")
+        r, ks = int(rank), list(map(int, indices.split(",")))
+        name = f"Group{r}_{ks[0]}"
+        emit(r, ks, name, rows, weights)
+        batches.append((name, [(r, k) for k in ks]))
     if args.registry:
-        registry(keys)
+        registry(keys, batches)
 
 
 if __name__ == "__main__":
