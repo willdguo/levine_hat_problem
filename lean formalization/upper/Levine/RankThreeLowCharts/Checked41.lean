@@ -1,4 +1,4 @@
-import Levine.RankThreeLowCharts.Bridge
+import Levine.RankThreeLowCharts.Insert
 import Levine.RankThreeLowCharts.Replay0819
 import Levine.RankThreeLowCharts.Replay0820
 import Levine.RankThreeLowCharts.Replay0822
@@ -22,13 +22,13 @@ private theorem result819 : Row 819 :=
   of_replay 819 (by decide) row819 none (by kernel_check_true) tags819 replay819
 
 private theorem result820 : Row 820 :=
-  of_replay 820 (by decide) row820 (some index820) (by kernel_check_true) tags820 replay820
+  of_insert 820 (by decide) row820 index820 (by kernel_check_true) tags820 replay820
 
 private theorem result822 : Row 822 :=
   of_replay 822 (by decide) row822 none (by kernel_check_true) tags822 replay822
 
 private theorem result823 : Row 823 :=
-  of_replay 823 (by decide) row823 (some index823) (by kernel_check_true) tags823 replay823
+  of_insert 823 (by decide) row823 index823 (by kernel_check_true) tags823 replay823
 
 private theorem result824 : Row 824 :=
   of_replay 824 (by decide) row824 none (by kernel_check_true) tags824 replay824
@@ -37,7 +37,7 @@ private theorem result825 : Row 825 :=
   of_replay 825 (by decide) row825 none (by kernel_check_true) tags825 replay825
 
 private theorem result826 : Row 826 :=
-  of_replay 826 (by decide) row826 (some index826) (by kernel_check_true) tags826 replay826
+  of_insert 826 (by decide) row826 index826 (by kernel_check_true) tags826 replay826
 
 private theorem result828 : Row 828 :=
   of_replay 828 (by decide) row828 none (by kernel_check_true) tags828 replay828
@@ -46,13 +46,13 @@ private theorem result829 : Row 829 :=
   of_replay 829 (by decide) row829 none (by kernel_check_true) tags829 replay829
 
 private theorem result830 : Row 830 :=
-  of_replay 830 (by decide) row830 (some index830) (by kernel_check_true) tags830 replay830
+  of_insert 830 (by decide) row830 index830 (by kernel_check_true) tags830 replay830
 
 private theorem result832 : Row 832 :=
   of_replay 832 (by decide) row832 none (by kernel_check_true) tags832 replay832
 
 private theorem result834 : Row 834 :=
-  of_replay 834 (by decide) row834 (some index834) (by kernel_check_true) tags834 replay834
+  of_insert 834 (by decide) row834 index834 (by kernel_check_true) tags834 replay834
 
 def keys41 : List ℕ := [819, 820, 822, 823, 824, 825, 826, 828, 829, 830, 832, 834]
 

@@ -2,7 +2,7 @@ import Levine.GraphSpanFlatLock
 import Levine.Quotient.CensusBoolean
 import Levine.RankThreeLowCharts.Data35
 import Levine.RankThreeLowData
-import Levine.GraphSpanIndex
+import Levine.GraphSpanIndexCore
 
 namespace Levine.RankThreeLowCharts
 open GraphCutSpan.Kernel
@@ -10,7 +10,7 @@ set_option maxRecDepth 65536
 set_option maxHeartbeats 0
 set_option Elab.async false
 
-def terminal625 (_ : Nat) (s : List Nat) := index625.lookupStars (RankThreeLowData.stars 625) s
+def terminal625 (_ : Nat) (s : List Nat) := index625.findStars (RankThreeLowData.stars 625) s
 
 theorem tags625 : row625.agrees = true := by kernel_check_true
 

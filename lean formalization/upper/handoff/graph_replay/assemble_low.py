@@ -26,7 +26,10 @@ def write(module, imports, body):
     lines += ["", f"namespace {NAMESPACE}", "", "set_option maxHeartbeats 0",
               "set_option maxRecDepth 65536", "set_option Elab.async false", ""]
     lines += body + ["", f"end {NAMESPACE}", ""]
-    (ROOT / f"{module}.lean").write_text("\n".join(lines))
+    target = ROOT / f"{module}.lean"
+    text = "\n".join(lines)
+    if not target.exists() or target.read_text() != text:
+        target.write_text(text)
 
 
 def main():
@@ -49,13 +52,21 @@ def main():
                 source += (ROOT / "First17.lean").read_text()
             imports.append(name)
             indexed = f"def index{k} :" in data
-            if indexed != (f"index{k}.lookupStars" in source):
+            direct = f"index{k}.lookupStars" in source
+            smaller = f"index{k}.findStars" in source
+            if indexed != (direct or smaller) or (direct and smaller):
                 raise ValueError(f"mismatched leaf test for row {k}")
             signed += indexed
-            index = f"(some index{k})" if indexed else "none"
+            if smaller:
+                imports[0] = "Insert"
+                bridge = "of_insert"
+                index = f"index{k}"
+            else:
+                bridge = "of_replay"
+                index = f"(some index{k})" if indexed else "none"
             proofs.extend([
                 f"private theorem result{k} : Row {k} :=",
-                f"  of_replay {k} (by decide) row{k} {index} (by kernel_check_true) tags{k} replay{k}",
+                f"  {bridge} {k} (by decide) row{k} {index} (by kernel_check_true) tags{k} replay{k}",
                 "",
             ])
         cases = "empty"

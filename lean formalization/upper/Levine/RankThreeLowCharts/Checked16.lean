@@ -1,4 +1,4 @@
-import Levine.RankThreeLowCharts.Bridge
+import Levine.RankThreeLowCharts.Insert
 import Levine.RankThreeLowCharts.Replay0277
 import Levine.RankThreeLowCharts.Replay0278
 import Levine.RankThreeLowCharts.Replay0280
@@ -19,25 +19,25 @@ set_option maxRecDepth 65536
 set_option Elab.async false
 
 private theorem result277 : Row 277 :=
-  of_replay 277 (by decide) row277 (some index277) (by kernel_check_true) tags277 replay277
+  of_insert 277 (by decide) row277 index277 (by kernel_check_true) tags277 replay277
 
 private theorem result278 : Row 278 :=
-  of_replay 278 (by decide) row278 (some index278) (by kernel_check_true) tags278 replay278
+  of_insert 278 (by decide) row278 index278 (by kernel_check_true) tags278 replay278
 
 private theorem result280 : Row 280 :=
   of_replay 280 (by decide) row280 none (by kernel_check_true) tags280 replay280
 
 private theorem result284 : Row 284 :=
-  of_replay 284 (by decide) row284 (some index284) (by kernel_check_true) tags284 replay284
+  of_insert 284 (by decide) row284 index284 (by kernel_check_true) tags284 replay284
 
 private theorem result285 : Row 285 :=
-  of_replay 285 (by decide) row285 (some index285) (by kernel_check_true) tags285 replay285
+  of_insert 285 (by decide) row285 index285 (by kernel_check_true) tags285 replay285
 
 private theorem result286 : Row 286 :=
-  of_replay 286 (by decide) row286 (some index286) (by kernel_check_true) tags286 replay286
+  of_insert 286 (by decide) row286 index286 (by kernel_check_true) tags286 replay286
 
 private theorem result287 : Row 287 :=
-  of_replay 287 (by decide) row287 (some index287) (by kernel_check_true) tags287 replay287
+  of_insert 287 (by decide) row287 index287 (by kernel_check_true) tags287 replay287
 
 private theorem result288 : Row 288 :=
   of_replay 288 (by decide) row288 none (by kernel_check_true) tags288 replay288
@@ -46,7 +46,7 @@ private theorem result289 : Row 289 :=
   of_replay 289 (by decide) row289 none (by kernel_check_true) tags289 replay289
 
 private theorem result290 : Row 290 :=
-  of_replay 290 (by decide) row290 (some index290) (by kernel_check_true) tags290 replay290
+  of_insert 290 (by decide) row290 index290 (by kernel_check_true) tags290 replay290
 
 private theorem result291 : Row 291 :=
   of_replay 291 (by decide) row291 none (by kernel_check_true) tags291 replay291

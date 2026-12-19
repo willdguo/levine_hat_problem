@@ -80,8 +80,14 @@ def generate(k, page, indexed):
     imports = [f"import Levine.{evaluator}", "import Levine.Quotient.CensusBoolean",
                f"import {NAMESPACE}.{page}"]
     if indexed:
-        imports.extend(["import Levine.RankThreeLowData", "import Levine.GraphSpanIndex"])
-        terminal = f"(s : List Nat) := index{k}.lookupStars (RankThreeLowData.stars {k}) s"
+        imports.append("import Levine.RankThreeLowData")
+        if k < 128:
+            imports.append("import Levine.GraphSpanIndex")
+            lookup = "lookupStars"
+        else:
+            imports.append("import Levine.GraphSpanIndexCore")
+            lookup = "findStars"
+        terminal = f"(s : List Nat) := index{k}.{lookup} (RankThreeLowData.stars {k}) s"
     else:
         terminal = "(_ : List Nat) := false"
     lines = imports + [""] + OPTIONS + [

@@ -1,4 +1,4 @@
-import Levine.RankThreeLowCharts.Bridge
+import Levine.RankThreeLowCharts.Insert
 import Levine.RankThreeLowCharts.Replay0125
 import Levine.RankThreeLowCharts.Replay0126
 import Levine.RankThreeLowCharts.Replay0128
@@ -31,7 +31,7 @@ private theorem result129 : Row 129 :=
   of_replay 129 (by decide) row129 none (by kernel_check_true) tags129 replay129
 
 private theorem result130 : Row 130 :=
-  of_replay 130 (by decide) row130 (some index130) (by kernel_check_true) tags130 replay130
+  of_insert 130 (by decide) row130 index130 (by kernel_check_true) tags130 replay130
 
 private theorem result132 : Row 132 :=
   of_replay 132 (by decide) row132 none (by kernel_check_true) tags132 replay132
@@ -40,19 +40,19 @@ private theorem result134 : Row 134 :=
   of_replay 134 (by decide) row134 none (by kernel_check_true) tags134 replay134
 
 private theorem result136 : Row 136 :=
-  of_replay 136 (by decide) row136 (some index136) (by kernel_check_true) tags136 replay136
+  of_insert 136 (by decide) row136 index136 (by kernel_check_true) tags136 replay136
 
 private theorem result137 : Row 137 :=
-  of_replay 137 (by decide) row137 (some index137) (by kernel_check_true) tags137 replay137
+  of_insert 137 (by decide) row137 index137 (by kernel_check_true) tags137 replay137
 
 private theorem result138 : Row 138 :=
-  of_replay 138 (by decide) row138 (some index138) (by kernel_check_true) tags138 replay138
+  of_insert 138 (by decide) row138 index138 (by kernel_check_true) tags138 replay138
 
 private theorem result140 : Row 140 :=
-  of_replay 140 (by decide) row140 (some index140) (by kernel_check_true) tags140 replay140
+  of_insert 140 (by decide) row140 index140 (by kernel_check_true) tags140 replay140
 
 private theorem result141 : Row 141 :=
-  of_replay 141 (by decide) row141 (some index141) (by kernel_check_true) tags141 replay141
+  of_insert 141 (by decide) row141 index141 (by kernel_check_true) tags141 replay141
 
 def keys09 : List ℕ := [125, 126, 128, 129, 130, 132, 134, 136, 137, 138, 140, 141]
 
