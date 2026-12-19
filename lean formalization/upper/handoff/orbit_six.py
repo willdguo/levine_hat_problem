@@ -483,6 +483,8 @@ def _bundle(ps):
         return "FixedLines"
     if ps == (17, 18, 23, 24, 29):
         return "Planes"
+    if ps == (52, 53, 55):
+        return "Hyperplanes"
     if len(ps) == 1:
         return f"Image{ps[0]}"
     raise ValueError(f"unexpected image group {ps}")
@@ -491,7 +493,7 @@ def _bundle(ps):
 def _groups(d):
     return {1: [(1,), (2,), (4, 8)],
             2: [(16,), (17, 18, 23, 24, 29)],
-            3: [(51,), (52,), (53,), (55,)],
+            3: [(51,), (52, 53, 55)],
             4: [(66,)]}[d]
 
 

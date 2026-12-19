@@ -5,7 +5,6 @@ import numpy as np
 import orbit_six as six
 import six_walsh
 from orbit_walsh import _moves
-from paged_walsh import segments
 
 
 def _low(v):
@@ -137,6 +136,59 @@ end {ns}
 """
 
 
+def _segments(data, paths, scores, group):
+    """Split large sums into three-price checks and join the marker bits."""
+    code = [f"""open private scheme columns layout lastPlan pivots guard address steps from {six.PACKAGE}Pages
+open private inside short path from {six.PACKAGE}Within
+open LocalDoubleCut.Six.Page
+
+"""]
+    proofs = []
+
+    def segment(a, b):
+        code.append(f"""private theorem page{a} : Segment checkLocal {a} {b} :=
+  @segment _ {a} {b-a} (by kernel_check_true)
+
+""")
+        proofs.append(f"page{a}")
+
+    for a,b in group:
+        ids = paths[a][0]
+        if len(ids) <= 3:
+            segment(a, b)
+            continue
+        table = dict(zip(data[4][66,a], scores[a], strict=True))
+        amount = paid = None
+        for j in range(0, len(ids), 3):
+            subset = ids[j:j+3]
+            z = six._bits(np.logical_or.reduce([table[k] for k in subset]))
+            n = f"{a}_{j}"
+            code.append(f"""private def cash{n} : ℕ := {hex(z)}
+private theorem earned{n} :
+    Prices.ready grid4.rotate layout scheme lastPlan {a} {subset} cash{n} = true :=
+  by kernel_check_true
+
+""")
+            amount = f"({amount} ||| cash{n})" if j else "cash"+n
+            paid = f"(Prices.append {paid} earned{n})" if j else "earned"+n
+        code.append(f"""private theorem ready{a} :
+    Prices.ready grid4.rotate layout scheme lastPlan {a} (short {a}) {amount} = true :=
+  Prices.reindex {paid} (short {a}) rfl
+
+private theorem balance{a} :
+    Prices.balance columns layout scheme pivots guard address inside path {a} {amount} = true :=
+  by kernel_check_true
+
+private theorem page{a} : Segment checkLocal {a} {a+1} :=
+  Prices.checked (steps:=steps) (bank:=short) (by decide) ready{a} balance{a}
+
+""")
+        proofs.append(f"page{a}")
+        if b>a+1:
+            segment(a+1,b)
+    return "".join(code).rstrip(), six.star.combine(proofs)
+
+
 def pieces(data, pages, moves, pivots, scores):
     actions, paths = entries(data, pages, moves, pivots, scores)
     print(f"6/251: {sum(len(bank) for bank, _ in paths.values())} page prices, "
@@ -155,8 +207,8 @@ def pieces(data, pages, moves, pivots, scores):
     imports = []
     for j,group in enumerate(groups):
         start, end = group[0][0], group[-1][1]
-        proofs, done = segments("page", "checkLocal", group)
-        text = six.header(six.PACKAGE+"Within", space=ns)
+        proofs, done = _segments(data, paths, scores, group)
+        text = six.header(six.PACKAGE+"Within", "Levine.ChartWalshPagePrices", space=ns)
         text += f"""{proofs}
 
 theorem part{j} : Segment checkLocal {start} {end} :=
