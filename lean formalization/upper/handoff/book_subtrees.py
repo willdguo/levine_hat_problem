@@ -172,7 +172,7 @@ def regroup(row, root, minimum):
     return result, dependencies, count(result)
 
 
-def guidance(row, root, dependencies, path):
+def guidance(row, root, dependencies, path, retained_keys=None):
     """Give the checker a proposed ticket and child address per expensive extension."""
     import re
     from book_orbits import tree as packets
@@ -182,7 +182,8 @@ def guidance(row, root, dependencies, path):
     edges = endpoints(n)
     width = len(edges)
     single_index = {t: i for i, t in enumerate(edges)}
-    joint_index = {tag: i for i, tag in enumerate(cells, 8 * width)}
+    active = (k for k in cells if retained_keys is None or k in retained_keys)
+    joint_index = {tag: i for i, tag in enumerate(active, 8 * width)}
     by_edge = [{edge: data for data, edge in slot} for slot in fees]
     text = (LEAN / "ResidualTransfers" / f"Data{row:04d}.lean").read_text()
     section = text.split("def ranks", 1)[1].split("#[", 1)[1].split("]", 1)[0]
@@ -398,7 +399,7 @@ end {ns}
     return "\n".join(lines)
 
 
-def main():
+def main(argv=None, replay=None, retained_keys=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("row", type=int)
     parser.add_argument("--minimum", type=int, default=128, help="minimum subtree size to transfer")
@@ -408,18 +409,21 @@ def main():
     parser.add_argument("--guided", type=Path, help="write GuideDataXXXX.lean with proposed ticket indices")
     parser.add_argument("--cap", type=int, help="hard node limit per proof, with binary prefix lookup")
     parser.add_argument("--row-proof", type=Path)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.minimum < 2 or args.limit < 2:
         parser.error("require both parameters to be at least two")
     if args.cap is not None and args.cap < args.limit:
         parser.error("--cap must be at least --limit")
     if args.guided and not args.reorder:
         parser.error("--guided requires --reorder")
-    root = tree(args.row, 1 << 60 if args.reorder else args.minimum)
-    dependencies, retained = None, root.keep
-    if args.reorder:
-        root, dependencies, retained = regroup(args.row, root, args.minimum)
-    guides = guidance(args.row, root, dependencies, args.guided) if args.guided else None
+    if replay is None:
+        root = tree(args.row, 1 << 60 if args.reorder else args.minimum)
+        dependencies, retained = None, root.keep
+        if args.reorder:
+            root, dependencies, retained = regroup(args.row, root, args.minimum)
+    else:
+        root, dependencies, retained = replay
+    guides = guidance(args.row, root, dependencies, args.guided, retained_keys) if args.guided else None
     body, checks, moves, final = proofs(args.row, root, args.limit, args.cap, dependencies, guides)
     print(f"{args.row:4d} {root.size} nodes, {retained} retained, {checks} checks, {moves} transfers")
     if args.row_proof:

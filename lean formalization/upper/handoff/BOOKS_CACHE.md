@@ -214,3 +214,25 @@ python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.OrbitData0
 } > "$scratch/Test.lean"
 lake env lean "$scratch/Test.lean"
 ```
+
+## Checking a smaller ledger
+
+`book_guided.py` keeps all singletons and pairs, then includes the longer tickets used by the retained subtrees. It builds a new `PriceLedger` with a sorted table of those entries. The proof checks every price in the new table, the sorted singleton ranks, the pair and suffix bounds, and the guided search. The old table serves only as input to the generator. A missing price can make a proposed certificate fail. It cannot remove a placement from the theorem.
+
+To test the entire construction in one file without changing row 9, run these commands from the upper project. This example retains 1,440 of 2,762 joint tickets and uses 157 direct joint price calculations.
+
+```sh
+scratch=$(mktemp -d)
+python3 handoff/book_guided.py 9 --minimum 32 --page-size 1536 --directory "$scratch"
+python3 handoff/serial_lean.py --memory 2100 Levine.BookPairGuidedSound
+python3 handoff/serial_lean.py --memory 2100 Levine.BookPairPackedBridge
+python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.OrbitData0009
+python3 handoff/serial_lean.py --memory 2100 Levine.BookPairProjectedSound
+(
+  cd "$scratch"
+  grep -h '^import ' *.lean | grep -Ev '^import Levine.ResidualTransfers.(Cut|Guide|Orbit)' | sort -u
+  cat CutData*.lean GuideData*.lean OrbitData*.lean OrbitRoute*.lean OrbitWindow*.lean \
+    OrbitPrices*.lean OrbitSearch*.lean Row*.lean | sed '/^import /d'
+) > "$scratch/Test.lean"
+lake env lean "$scratch/Test.lean"
+```

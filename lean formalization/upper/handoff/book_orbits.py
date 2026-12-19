@@ -68,8 +68,10 @@ def encode(action):
             for d in range(2048)]
 
 
-def reduce(row, compact=False):
+def reduce(row, compact=False, retained=None):
     n, singles, joints = ledger(row, raw_tickets=True)
+    if retained is not None:
+        joints = {key: cell for key, cell in joints.items() if key in retained}
     group = actions(row)
     assert len(group) <= 256
     gens, words = generators(group, compact)
@@ -267,7 +269,7 @@ end {ns}
 """
 
 
-def main():
+def main(argv=None, retained=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("row", type=int)
     output = parser.add_mutually_exclusive_group()
@@ -280,8 +282,8 @@ def main():
     parser.add_argument("--integer-pages", action="store_true",
                         help="use only integer imports for the joint pages after the first")
     parser.add_argument("--compact", action="store_true", help="prefer fewer generator checks")
-    args = parser.parse_args()
-    n, group, gens, words, routes = reduce(args.row, args.compact)
+    args = parser.parse_args(argv)
+    n, group, gens, words, routes = reduce(args.row, args.compact, retained)
     if args.limit is not None and args.limit < 1:
         parser.error("expected a positive test length")
     if args.chunk is not None and args.chunk < 1:
