@@ -75,9 +75,11 @@ def table(words, pat):
             f"⟨!{base_words(words, pat).tolist()}, ![{routes}]⟩⟩")
 
 
-def certificates(words, k, choices, frames, tail):
+def certificates(words, k, choices, frames, tail, sparse=False):
     """Generate a proof per image, with the tail passed in by the caller."""
     text = ""
+    tactic = ("by\n  apply LocalDoubleCut.Contraction.test_of_sparse\n  kernel_check_true"
+              if sparse else "by kernel_check_true")
     for p in reversed(range(51)):
         if not frames.get(p):
             one = "(Or.inl (by kernel_check_true))"
@@ -92,7 +94,7 @@ private def entry{p} : Sparse.Entry {dim} := ⟨scheme{p}, {choices[p]}, addr{p}
 
 private theorem ok{p} :
     LocalDoubleCut.Contraction.test grid4.rotate {k} frames{p} entry{p}
-      (pool.extend plan {p}) guard {p} = true := by kernel_check_true
+      (pool.extend plan {p}) guard {p} = true := {tactic}
 
 private theorem resolved{p} : Star.Resolved 4 {k} (pool.extend plan {p}) guard {p} :=
   LocalDoubleCut.Contraction.resolved (rot:=grid4.rotate) layout4.rotate patterns4

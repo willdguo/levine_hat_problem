@@ -91,8 +91,10 @@ def pivots(words, ss, freqs, active):
     return chosen
 
 
-def certificates(words, k, choices, filters, last):
+def certificates(words, k, choices, filters, last, sparse=False):
     from middle_rows import bases
+    tactic = ("by\n  apply LocalDoubleCut.Six.test_of_sparse\n  kernel_check_true"
+              if sparse else "by kernel_check_true")
     text = ""
     proof = f"(Star.Tail.step (a:=66) (by decide) {last} Star.Tail.done)"
     for p in reversed(range(51, 66)):
@@ -102,7 +104,7 @@ private def ps{p} : List LocalDoubleCut.Six.Pivot := {filters[p]}
 private def entry{p} : Sparse.Entry 15 := ⟨scheme{p}, {choices[p]}, addr{p}⟩
 private theorem ok{p} :
     LocalDoubleCut.Six.test grid5.rotate {k} six{p} ps{p} entry{p}
-      (pool.extend plan {p}) guard {p} = true := by kernel_check_true
+      (pool.extend plan {p}) guard {p} = true := {tactic}
 
 private theorem resolved{p} : Star.Resolved 5 {k} (pool.extend plan {p}) guard {p} :=
   LocalDoubleCut.Six.resolved (rot:=grid5.rotate) layout5.rotate patterns5 six{p} ps{p}

@@ -78,7 +78,8 @@ def select(f, xs, reused):
     return keep, left
 
 
-def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=None, page_pivots=None):
+def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=None, page_pivots=None,
+            graphic_payments=None):
     cost, bs, masks = rows[r, k]
     masks = sorted(masks, key=lambda m: (m.bit_count(),m))
     if len(masks) > 66 and max_dim < 4:
@@ -105,7 +106,8 @@ def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=
             xs = full[:, five_walsh.permitted(words, ss, full)]
         if graphic and d == 4:
             import full_walsh
-            xs = xs[:, full_walsh.permitted(words, xs)]
+            full = xs
+            xs = full[:, full_walsh.permitted(words, full)]
         if filters is not None and d == 3:
             if r == 4:
                 import five_walsh as minor
@@ -120,6 +122,16 @@ def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=
             visible, bad = frame_walsh.obstruction(words, bases()[key], xs)
             xs = xs[:,visible]
         sel, missing = select(f, xs, reused)
+        if graphic and d == 4 and graphic_payments is not None and len(sel) > 6:
+            # Include all addresses, even the nongraphic ones. The kernel
+            # checks each group before intersecting with the permitted set.
+            for start in range(0, len(sel), 5):
+                paid = np.zeros(full.shape[1], dtype=bool)
+                stop = min(start + 5, len(sel))
+                for j in sel[start:stop]:
+                    paid |= f[full, j].sum(axis=0) >= 0
+                bits = np.packbits(paid, bitorder="little").tobytes()
+                graphic_payments.append((start, stop, int.from_bytes(bits, "little")))
         if page_pivots is not None and d == 4 and r == 6:
             import six_walsh
             # At rank six a price often covers an entire page. Seek
@@ -197,7 +209,7 @@ def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=
 HEADER = "import Levine.ChartWalshStarPacked\n"
 
 
-def page_proof(r, choices, misses, page_pivots=None, words=None, k=None):
+def page_proof(r, choices, misses, page_pivots=None, words=None, k=None, sparse=False):
     from itertools import combinations
     from bundle_walsh import route
     from paged_walsh import rearrange, segments
@@ -241,6 +253,9 @@ private def lastPlan := pool.extend plan 66
     if page_pivots is not None:
         assert r in (5, 6)
         method = 'Five' if r == 5 else 'Six'
+        test = "sparseTest" if sparse else "test"
+        if sparse:
+            completed = f"(LocalDoubleCut.{method}.Page.covered_of_sparse {completed})"
         base = [sum(((int(words[16 << j]) >> e) & 1) << j for j in range(r))
                 for e in range(15)]
         columns = ",\n  ".join(route(r, [j for j in range(4) if (v >> j) & 1])
@@ -256,7 +271,7 @@ private theorem columns_ok : columns.valid {k} scheme.basis = true := by kernel_
 private theorem routes_ok : LocalDoubleCut.{method}.Page.routesOk columns layout = true :=
   by kernel_check_true
 private def checkPage :=
-  LocalDoubleCut.{method}.Page.test grid4.rotate columns layout scheme lastPlan
+  LocalDoubleCut.{method}.Page.{test} grid4.rotate columns layout scheme lastPlan
     pagePrices pivots guard address
 
 {pages}
@@ -300,8 +315,10 @@ private theorem full : Star.Resolved 4 {k} (pool.extend plan 66) guard 66 :=
 """
 
 
-def contracted_proofs(words, k, choices, filters, last):
+def contracted_proofs(words, k, choices, filters, last, sparse=False):
     import five_walsh
+    tactic = ("by\n    apply LocalDoubleCut.Five.test_of_sparse\n    kernel_check_true"
+              if sparse else "by kernel_check_true")
     text = ""
     proof = f"(Star.Tail.step (a:=66) (by decide) {last} Star.Tail.done)"
     for p in reversed(range(51,66)):
@@ -311,7 +328,7 @@ def contracted_proofs(words, k, choices, filters, last):
 private def entry{p} : Sparse.Entry 12 := ⟨scheme{p}, {choices[p]}, addr{p}⟩
 private theorem ok{p} :
     LocalDoubleCut.Five.test grid4.rotate {k} five{p} entry{p} (pool.extend plan {p}) guard {p} = true :=
-  by kernel_check_true
+  {tactic}
 
 private theorem resolved{p} : Star.Resolved 4 {k} (pool.extend plan {p}) guard {p} :=
   LocalDoubleCut.Five.resolved (rot:=grid4.rotate) layout4.rotate patterns4 five{p}
@@ -324,7 +341,8 @@ private theorem resolved{p} : Star.Resolved 4 {k} (pool.extend plan {p}) guard {
 
 def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
          frames=False, five=False, packed=False, six=False, six_pages=False,
-         packed_rates=False, fast_packets=False, priced_packets=False, fixed=False):
+         packed_rates=False, fast_packets=False, priced_packets=False, fixed=False,
+         sparse_occupancy=False):
     import batch_polar
     fast_packets = fast_packets or priced_packets
     packed_rates = packed_rates or fast_packets
@@ -348,7 +366,10 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
     graphic = graphic or (contracted and pages)
     if graphic and (r != 4 or not pages):
         raise ValueError("expected rank four with the full image")
-    cost, words, certs, prices, choices, misses = propose(rows, weights, r, k, 4 if pages else 3, graphic, filters, chosen, page_pivots)
+    graphic_payments = [] if sparse_occupancy else None
+    cost, words, certs, prices, choices, misses = propose(
+        rows, weights, r, k, 4 if pages else 3, graphic, filters, chosen, page_pivots,
+        graphic_payments)
     if fixed:
         import fixed_space
         import section_batch
@@ -408,6 +429,9 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
         imports = "".join("import Levine.FixedSpaces." + fixed_space.module(r, k, d) +
                           "Routes\n" for d in fixed_space.FIXED[r, k])
         text = text.replace("import Levine.PolarBatchData\n", imports + "import Levine.PolarBatchData\n")
+    if sparse_occupancy:
+        text = text.replace("import Levine.PolarBatchData\n",
+                            "import Levine.LocalDoubleRosterSearch\nimport Levine.PolarBatchData\n")
     if packed and "Section.Packet" in evidence:
         base = "PolarSectionRates" if packed_rates else "PolarSectionBatch"
         if fast_packets:
@@ -420,14 +444,15 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
         if graphic:
             text = "import Levine.LocalDoubleFull\n" + text
             text += graphic_proof(k, words, choices, misses)
-            if packed and "Section.Packet" in evidence:
-                text = section_batch.split_graphics(text, k, misses)
+            if (packed and "Section.Packet" in evidence) or graphic_payments:
+                import section_batch
+                text = section_batch.split_graphics(text, k, misses, choices[66, 0], graphic_payments)
         else:
             if five:
                 text = "import Levine.LocalDoubleFivePage\n" + text
             if six_pages:
                 text = "import Levine.LocalDoubleSixPage\n" + text
-            text += page_proof(r, choices, misses, page_pivots, words, k)
+            text += page_proof(r, choices, misses, page_pivots, words, k, sparse_occupancy)
     hints = [0]*67
     patterns = []
     for p, ss in enumerate(bases()):
@@ -453,13 +478,13 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
     if contracted:
         text = "import Levine.LocalDoubleFive\nimport Levine.ChartWalshStarTail\n" + text
         last = "(Or.inr full)" if pages else "(Or.inl (by kernel_check_true))"
-        more, tail = contracted_proofs(words, k, choices, filters, last)
+        more, tail = contracted_proofs(words, k, choices, filters, last, sparse_occupancy)
         text += more
     if six:
         import six_walsh
         text = "import Levine.LocalDoubleSix\nimport Levine.ChartWalshStarTail\n" + text
         last = "(Or.inr full)" if pages else "(Or.inl (by kernel_check_true))"
-        more, tail = six_walsh.certificates(words, k, choices, filters, last)
+        more, tail = six_walsh.certificates(words, k, choices, filters, last, sparse_occupancy)
         text += more
     if frames:
         import frame_walsh
@@ -468,7 +493,7 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
             tail = "Star.Tail.done"
             for p in reversed(range(51,67)):
                 tail = f"(Star.Tail.step (a:={p}) (by decide) (Or.inl (by kernel_check_true))\n      {tail})"
-        more, tail = frame_walsh.certificates(words, k, choices, chosen, tail)
+        more, tail = frame_walsh.certificates(words, k, choices, chosen, tail, sparse_occupancy)
         text += more
     text += "private def bank : Star.Bank := fun p =>\n  match p.val with\n"
     text += "\n".join(patterns) + "\n  | _ => ⟨0, none⟩\n\n"
@@ -539,6 +564,8 @@ if __name__ == "__main__":
     parser.add_argument("--six", action="store_true")
     parser.add_argument("--six-pages", action="store_true")
     parser.add_argument("--fixed", action="store_true")
+    parser.add_argument("--sparse-occupancy", action="store_true",
+                        help="check only the forbidden column labels in each roster entry")
     args = parser.parse_args()
     rows, weights = data()
     for key in args.keys:
@@ -546,4 +573,5 @@ if __name__ == "__main__":
              contracted=args.contracted, frames=args.frames, five=args.five,
              packed=args.packed, six=args.six, six_pages=args.six_pages,
              packed_rates=args.packed_rates, fast_packets=args.fast_packets,
-             priced_packets=args.priced_packets, fixed=args.fixed)
+             priced_packets=args.priced_packets, fixed=args.fixed,
+             sparse_occupancy=args.sparse_occupancy)

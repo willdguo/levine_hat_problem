@@ -365,7 +365,7 @@ private theorem guard_ok : Pivot.Spaces.Safe {r} {k} guard :=
 """
 
 
-def split_graphics(text, k, misses):
+def split_graphics(text, k, misses, indices=None, payments=None):
     """Check the residual mask once, with smaller independent scan proofs."""
     mask = 0
     for dual in misses:
@@ -374,16 +374,41 @@ def split_graphics(text, k, misses):
         tails = {v % 16: v >> 4 for v in dual}
         address = sum(tails[1 << j] << (4*j) for j in range(4))
         mask |= 1 << address
-    if mask.bit_count() <= 300:
+    if mask.bit_count() <= 300 and not payments:
         return text
-    checks = [f"""section
+    imports = "import Levine.LocalDoubleFull\nimport Levine.LocalDoubleFullSplit\n"
+    checks = ["""section
 set_option exponentiation.threshold 32768
 
-private theorem graphicMask :
-    LocalDoubleCut.Full.residual grid4.rotate {k} columns complete (pool.extend plan 66)
-      66 {hex(mask)} = true := by kernel_check_true
-
 """]
+    proof = "by kernel_check_true"
+    if payments:
+        imports += "import Levine.LocalDoublePriceUnion\n"
+        amount, earned = "cash0", "earned0"
+        for j, (start, stop, bits) in enumerate(payments):
+            checks.append(f"""private def cash{j} : ℕ := {hex(bits)}
+
+private theorem earned{j} :
+    LocalDoubleCut.Full.Prices.ready grid4.rotate complete.scheme (pool.extend plan 66)
+      {indices[start:stop]} cash{j} = true := by kernel_check_true
+
+""")
+            if j:
+                amount = f"({amount} ||| cash{j})"
+                earned = f"(LocalDoubleCut.Full.Prices.append {earned} earned{j})"
+        checks.append(f"""private theorem allEarned :
+    LocalDoubleCut.Full.Prices.ready grid4.rotate complete.scheme (pool.extend plan 66)
+      complete.indices {amount} = true :=
+  LocalDoubleCut.Full.Prices.reindex {earned} complete.indices rfl
+
+""")
+        proof = ("by\n  refine LocalDoubleCut.Full.Prices.residual_of_balance allEarned ?_"
+                 "\n  kernel_check_true")
+    checks.append(f"""private theorem graphicMask :
+    LocalDoubleCut.Full.residual grid4.rotate {k} columns complete (pool.extend plan 66)
+      66 {hex(mask)} = true := {proof}
+
+""")
 
     def prove(depth, offset, value):
         name = f"region{depth}_{offset}"
@@ -407,5 +432,4 @@ private theorem graphicMask :
     return (text[:start] + "".join(checks) + "end\n\n"
             + text[start:end].replace("by kernel_check_true",
                 f"LocalDoubleCut.Full.test_of_parts graphicMask {root}")
-            + text[end:]).replace("import Levine.LocalDoubleFull\n",
-                                 "import Levine.LocalDoubleFull\nimport Levine.LocalDoubleFullSplit\n")
+            + text[end:]).replace("import Levine.LocalDoubleFull\n", imports)
