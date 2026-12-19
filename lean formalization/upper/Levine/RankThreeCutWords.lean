@@ -22,6 +22,8 @@ private theorem count (s : List ℕ) : (words s).length = 2^s.length := by
   | nil => rfl
   | append_singleton s v ih => simp [append_vertex, ih, pow_succ, Nat.mul_two]
 
+theorem cuts_size (s : List ℕ) : (cuts s).size = 2^s.length := by simp [cuts, count]
+
 private theorem next_mod (x k : ℕ) : x % 2^(k+1) =
     x % 2^k + (if x.testBit k then 2^k else 0) := by
   rw [Nat.mod_pow_succ, Nat.testBit_eq_decide_div_mod_eq]

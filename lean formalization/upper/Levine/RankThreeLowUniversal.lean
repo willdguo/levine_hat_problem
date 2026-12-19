@@ -52,6 +52,9 @@ theorem listed_of_profile (bank : ℕ → LowSigned.Profile)
       simp only [Bool.and_eq_true] at checks
       obtain ⟨⟨sparse, individual⟩, terminal⟩ := checks
       have reads := decide_eq_true (reads_of_shape shapeFacts)
+      have size : q.tags.size = 2^q.layout.count :=
+        (cuts_size q.stars).trans (congrArg (fun n => 2^n) shapeFacts.length)
+      rw [RankThreeSparse.scan_eq _ _ _ _ _ size] at sparse
       exact ⟨⟨⟨reads, RankThreeSparse.sound q.layout bank q.tags
         (RankThreeSparse.mask (target v)) q.exception (cut_word shapeFacts) sparse
         caps⟩, individual⟩, terminal⟩
