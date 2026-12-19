@@ -54,9 +54,9 @@ required payment, one comparison covers every continuation. Otherwise
 the checker splits both prefixes by their next bits. At full depth it
 checks the proposed price or forbidden minor on that individual pair.
 
-The generator uses this shortcut whenever an archived price is available
-for these pairs. With `--direct` it emits the original exhaustive route
-instead. Both variants proved the same three pilot statements. On one
+The prefix checker uses this shortcut when the archive supplies a price
+for these pairs. The `--direct` option emits the exhaustive route.
+Both variants proved the same three pilot statements. On one
 shared machine the rank-six pilot took 466 seconds by direct routing
 and 26 seconds using the prefix bound. These timings are illustrative.
 No elapsed-time assumption enters the proof.
@@ -127,6 +127,32 @@ columns and the obstruction to a graphic representation.
 sixteen lifts. `LocalDoubleReuse.lean` shares lower halves of incidence
 rows whose addresses have matching low bits. Both files prove equality
 with the original arithmetic before the smaller calculations are used.
+
+The first packed batches are listed in `FIRST_SPECTRUM_BATCH` in
+`middle_rows.py`. Earlier modules keep the validators used when they
+were checked. For a price $f$, let $H(q)$ be its sum over the
+hyperplane $q\cdot x=0$ and let $W(q)$ be its Walsh coefficient.
+Then $2H(q)=W(0)+W(q)$ because
+$2\mathbf 1_{q\cdot x=0}=1+(-1)^{q\cdot x}$. At $q=0$ this gives the
+sum over the whole cube. `LocalDoubleSpectrum.lean` proves this identity
+for the packed hyperplane table. One transform computes all of its
+entries. For marked prices, `LocalDoubleSpectrumWords.lean` extracts
+the peak and a chosen winner bit from one table of 19-bit records.
+For zero-scale star prices, `LocalDoubleSpectrumStar.lean` sums weighted
+edge columns and truncates the deficits at zero in parallel. The zero
+cut is treated separately. `LocalDoubleSpectrumTest.lean` proves that
+the resulting check implies `Fast.data`. Unsupported prices fall back
+to the original calculation.
+
+`FIRST_XOR_BATCH` enables packed comparisons in the later rank-four
+batches. Ranks five and six keep the prefix checker. For a fixed first
+normal $x$, `LocalDoubleSpectrumRoute.lean` permutes
+the table by $y\mapsto x+y$ and tests a price for all second normals $y$
+at once. A high bit records each successful comparison. The proof
+bounds the summands so the digits cannot carry into the next field.
+`LocalDoubleSpectrumXor.lean` restricts these masks to the specified
+four low bits and checks each remaining pair against the original
+certificate. The fallback also covers a failed numerical range test.
 
 For a large row, `LocalDoubleBatch.lean` proves that separately validated
 lists of prices and minors can be concatenated in order. The generator

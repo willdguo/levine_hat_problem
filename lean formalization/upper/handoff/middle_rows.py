@@ -339,12 +339,16 @@ def patterns(words, example):
 
 # The first groups were checked before later validators were available.
 # Keep their source stable while applying the latest validator to new rows.
+FIRST_SPECTRUM_BATCH = {4: 21, 5: 20, 6: 2}
+FIRST_XOR_BATCH = {4: 21}
 VALIDATORS = {
     "plain": ("", "", (12, 12, 4)),
     "compact": ("LocalDoublePackedMinor", "Fast.data_of_concise", (6, 6, 1)),
     "cached": ("LocalDoubleCached", "Fast.data_of_cached", (24, 10, 1)),
     "shared": ("LocalDoubleReuse", "Fast.data_of_shared", (24, 10, 1)),
     "table": ("LocalDoubleMinorTable", "MinorTable.data", (24, 10, 1)),
+    "spectrum": ("LocalDoubleSpectrumTest", "Spectrum.data", (24, 10, 1)),
+    "xor": ("LocalDoubleSpectrumTest", "Spectrum.data", (24, 10, 1)),
 }
 
 
@@ -360,6 +364,13 @@ def versions():
         for name in names:
             rank, indices = BATCHES[name]
             known.update({(rank, k): method for k in indices})
+    # Earlier certificates retain the validators used in their original checks.
+    for name, (rank, indices) in BATCHES.items():
+        match = re.fullmatch(r"R[456]Batch([0-9]+)", name)
+        if match and int(match[1]) >= FIRST_SPECTRUM_BATCH[rank]:
+            use_xor = rank in FIRST_XOR_BATCH and int(match[1]) >= FIRST_XOR_BATCH[rank]
+            method = "xor" if use_xor else "spectrum"
+            known.update({(rank, k): method for k in indices})
     return known
 
 
@@ -368,6 +379,9 @@ def precheck(src, offers, witnesses, method):
     # leaves the indices used by the routing table unchanged.
     r, k, mass = src["r"], src["k"], src["m"]
     dependency, validator, _ = VALIDATORS[method]
+    if method in ("spectrum", "xor"):
+        validator += (f" ChartWalshPrice.Adaptive.patterns{r} (by decide)"
+                      f" (Archive.dims{r} {k} (by decide) (by decide))")
     price_limit, minor_limit = (8 << (6 - r)), 128
     proof, import_path = "precheck", ""
     if validator:
@@ -414,23 +428,28 @@ private theorem valid : Fast.{proof} {mass} {k} cert = true :=
 def module(src, direct=False):
     r, k, mass = src["r"], src["k"], src["m"]
     method = versions().get((r, k), "table")
-    directed = method == "table" and r >= 5 and not direct
+    directed = method in ("table", "spectrum") and r >= 5 and not direct
     offers, witnesses, path, directions, early = inputs(src, directed)
     _, validator, steps = VALIDATORS[method]
     batch, checks = precheck(src, offers, witnesses, method)
     validity = "valid" if validator else "(Fast.data_of_precheck cert valid)"
     prune = early and not direct
-    check = "trimmed" if prune else "routed"
+    check = "Fast.trimmed" if prune else "Fast.routed"
     initial = f" {early}" if prune else ""
-    checked = f"Fast.checked_of_{check}"
+    checked = "Fast.checked_of_trimmed" if prune else "Fast.checked_of_routed"
     extra = ""
     proof = "import Levine.LocalDoublePruned\n" if prune else ""
     if directions:
         proof = "import Levine.LocalDoubleDirections\n"
-        check = "Directions.test"
+        check = "Fast.Directions.test"
         checked = "Fast.Directions.checked_of_test"
         initial += f" {directions}"
         extra = " (by kernel_check_true)"
+    if method == "xor" and prune:
+        proof = "import Levine.LocalDoubleSpectrumXor\n"
+        check = "Spectrum.Route.test"
+        checked = "Spectrum.Route.checked_of_test"
+        extra = " (by decide)"
     name = f"R{r}K{k}"
     geometry = "LocalDoubleFastSix" if r == 6 else "LocalDoubleFastTables"
     step = steps[r - 4]
@@ -460,7 +479,7 @@ set_option Elab.async false
 
 private def path : Routing := {path}
 
-private def atRow (a : ℕ) := Fast.{check} {mass} cert path{initial} (Fin.ofNat 67 a)
+private def atRow (a : ℕ) := {check} {mass} cert path{initial} (Fin.ofNat 67 a)
 {theorems}
 
 private theorem allRows : Holds atRow 0 67 := {join(parts)}
