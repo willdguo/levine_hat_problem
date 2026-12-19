@@ -144,15 +144,37 @@ cut is treated separately. `LocalDoubleSpectrumTest.lean` proves that
 the resulting check implies `Fast.data`. Unsupported prices fall back
 to the original calculation.
 
-`FIRST_XOR_BATCH` enables packed comparisons in the later rank-four
-batches. Ranks five and six keep the prefix checker. For a fixed first
-normal $x$, `LocalDoubleSpectrumRoute.lean` permutes
-the table by $y\mapsto x+y$ and tests a price for all second normals $y$
-at once. A high bit records each successful comparison. The proof
-bounds the summands so the digits cannot carry into the next field.
-`LocalDoubleSpectrumXor.lean` restricts these masks to the specified
-four low bits and checks each remaining pair against the original
-certificate. The fallback also covers a failed numerical range test.
+Two rank-four batches use `LocalDoubleSpectrumRoute.lean` and
+`LocalDoubleSpectrumXor.lean`. For each fixed first normal $x$, they
+permute the table by $y\mapsto x+y$ and test a price for every second
+normal $y$ in parallel.
+
+For later batches, `FIRST_GRID_BATCH` selects the matrix proof. Fix two
+four-bit labels $s,t$ and let $i,j$ be their lifts. Write $H_s(i)$ for
+the hyperplane sum at address $s+16i$. The entry for this pair is
+
+$$H_s(i)+H_t(j)+H_{s\oplus t}(i\oplus j).$$
+
+For a fee $c$ the required total is $H(0)+2c$, where $H(0)$ is the
+sum over the whole cube. Store each of the three summands with an
+offset of $2^{29}$ and add $2^{29}-H(0)-2c$. The resulting sum
+is at least $2^{31}$ exactly when the price covers that pair.
+
+`LocalDoubleGrid.lean` produces the three matrices by permuting packed
+digits. Each step flips one address bit when another bit is set.
+`LocalDoubleGridLayouts.lean` checks the action on addresses once for
+each rank. `LocalDoubleGridBasis.lean` also proves that for any such
+linear permutation, equality on unit addresses implies equality
+everywhere.
+
+`LocalDoubleGridPrice.lean` checks that the four stored summands are
+nonnegative integers of at most thirty bits. Four such integers
+fit in one 32-bit digit. Its high bit records a successful comparison.
+`LocalDoubleGridTest.lean` checks each remaining pair individually.
+`LocalDoubleGridSingles.lean` chooses prices separately for each set
+of labels and handles a single normal using $H_s(i)\geq\mathrm{fee}$.
+When a range or coverage test fails, Lean still requires the original
+individual price or minor certificate.
 
 For a large row, `LocalDoubleBatch.lean` proves that separately validated
 lists of prices and minors can be concatenated in order. The generator

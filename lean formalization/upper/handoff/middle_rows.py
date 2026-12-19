@@ -198,12 +198,15 @@ def normals(r):
     return [sum(1 << j for j in range(n) if (j & a).bit_count() % 2 == 0) for a in range(n)]
 
 
-def router(r, mass, levels, prices, minors, skipped=()):
+def router(r, mass, levels, prices, minors, skipped=(), groups=None):
     # Even indices select a price. Odd indices select a minor.
     width = max(1, max(2 * len(prices) - 2, 2 * len(minors) - 1).bit_length())
     table = normals(r)
     encoded = []
     for ss in bases():
+        if groups is not None:
+            groups.append([])
+        counts = {}
         p = r + 4 - len(ss)
         q = (7 * (1 << (r - 1)) - mass) << (p - r)
         if q <= 8 + max(0, 8 * (p + 1) - 60):
@@ -234,9 +237,18 @@ def router(r, mass, levels, prices, minors, skipped=()):
                         continue
                     idx = ((a >> 4) << r) + (b >> 4)
                     packed |= code << (width * idx)
+                    if groups is not None and ss and code % 2 == 0:
+                        j = code // 2
+                        counts[j] = counts.get(j, 0) + 1
                     break
                 else:
                     raise ValueError(f"uncovered normal pair {a}, {b}")
+        if groups is not None:
+            # A parallel comparison is useful when several entries share
+            # the price. The threshold only affects the running time.
+            threshold = 8 if len(ss) == 2 else 2
+            groups[-1] = [j for j in sorted(counts, key=counts.get, reverse=True)
+                          if counts[j] >= threshold]
         encoded.append(packed)
     codes = ", ".join(hex(e) if e else "0" for e in encoded)
     return f"⟨{width}, fun a => #[{codes}][a.val]?.getD 0⟩"
@@ -282,7 +294,7 @@ def lift_directions(r, offers, early):
     return directions[::-1]
 
 
-def inputs(src, directed=False):
+def inputs(src, directed=False, groups=None):
     r, k, mass = src["r"], src["k"], src["m"]
     words = chart(r, k, mass)
     peaks = [exterior(m) for m in words]
@@ -301,7 +313,7 @@ def inputs(src, directed=False):
         text, req, exc = minor(v, words)
         minors[tag] = len(witnesses), req, exc
         witnesses.append(text)
-    path = router(r, mass, src["levels"], prices, minors)
+    path = router(r, mass, src["levels"], prices, minors, groups=groups)
     # The first two prices are chosen by the archive's greedy covering search.
     # Their prefix minima often pay for most complete pairs.
     p = r + 2
@@ -346,6 +358,7 @@ def patterns(words, example):
 # Keep their source stable while applying the latest validator to new rows.
 FIRST_SPECTRUM_BATCH = {4: 21, 5: 20, 6: 2}
 FIRST_XOR_BATCH = {4: 21}
+FIRST_GRID_BATCH = {4: 23, 5: 23}
 VALIDATORS = {
     "plain": ("", "", (12, 12, 4)),
     "compact": ("LocalDoublePackedMinor", "Fast.data_of_concise", (6, 6, 1)),
@@ -354,6 +367,7 @@ VALIDATORS = {
     "table": ("LocalDoubleMinorTable", "MinorTable.data", (24, 10, 1)),
     "spectrum": ("LocalDoubleSpectrumTest", "Spectrum.data", (24, 10, 1)),
     "xor": ("LocalDoubleSpectrumTest", "Spectrum.data", (24, 10, 1)),
+    "grid": ("LocalDoubleSpectrumTest", "Spectrum.data", (24, 10, 1)),
 }
 
 
@@ -373,8 +387,11 @@ def versions():
     for name, (rank, indices) in BATCHES.items():
         match = re.fullmatch(r"R[456]Batch([0-9]+)", name)
         if match and int(match[1]) >= FIRST_SPECTRUM_BATCH[rank]:
-            use_xor = rank in FIRST_XOR_BATCH and int(match[1]) >= FIRST_XOR_BATCH[rank]
-            method = "xor" if use_xor else "spectrum"
+            method = "spectrum"
+            if rank in FIRST_XOR_BATCH and int(match[1]) >= FIRST_XOR_BATCH[rank]:
+                method = "xor"
+            if rank in FIRST_GRID_BATCH and int(match[1]) >= FIRST_GRID_BATCH[rank]:
+                method = "grid"
             known.update({(rank, k): method for k in indices})
     return known
 
@@ -384,7 +401,7 @@ def precheck(src, offers, witnesses, method):
     # leaves the indices used by the routing table unchanged.
     r, k, mass = src["r"], src["k"], src["m"]
     dependency, validator, _ = VALIDATORS[method]
-    if method in ("spectrum", "xor"):
+    if method in ("spectrum", "xor", "grid"):
         validator += (f" ChartWalshPrice.Adaptive.patterns{r} (by decide)"
                       f" (Archive.dims{r} {k} (by decide) (by decide))")
     price_limit, minor_limit = (8 << (6 - r)), 128
@@ -434,7 +451,8 @@ def module(src, direct=False):
     r, k, mass = src["r"], src["k"], src["m"]
     method = versions().get((r, k), "table")
     directed = method in ("table", "spectrum") and r >= 5 and not direct
-    offers, witnesses, path, directions, early = inputs(src, directed)
+    groups = [] if method == "grid" and not direct else None
+    offers, witnesses, path, directions, early = inputs(src, directed, groups)
     _, validator, steps = VALIDATORS[method]
     batch, checks = precheck(src, offers, witnesses, method)
     validity = "valid" if validator else "(Fast.data_of_precheck cert valid)"
@@ -450,7 +468,15 @@ def module(src, direct=False):
         checked = "Fast.Directions.checked_of_test"
         initial += f" {directions}"
         extra = " (by kernel_check_true)"
-    if method == "xor" and prune:
+    if method == "grid" and prune:
+        proof = "import Levine.LocalDoubleGridSingles\n"
+        check = f"Grid.Mixed.test Grid.grid{r}"
+        checked = "Grid.Mixed.checked_of_test"
+        path += (f"\n\nprivate def bank : Grid.Mixed.Choices := "
+                 f"fun a => #{groups}[a.val]?.getD []")
+        initial = " bank"
+        extra = f" Grid.layout{r}"
+    elif method == "xor" and prune:
         proof = "import Levine.LocalDoubleSpectrumXor\n"
         check = "Spectrum.Route.test"
         checked = "Spectrum.Route.checked_of_test"
