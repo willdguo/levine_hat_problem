@@ -36,7 +36,7 @@ def chart_data():
 
 
 def generate(k, page, indexed):
-    imports = ["import Levine.GraphSpanFlat", "import Levine.Quotient.CensusBoolean",
+    imports = ["import Levine.GraphSpanFlatGrow", "import Levine.Quotient.CensusBoolean",
                f"import {NAMESPACE}.{page}"]
     if indexed:
         imports.extend(["import Levine.RankThreeLowData", "import Levine.GraphSpanIndex"])
@@ -53,7 +53,7 @@ def generate(k, page, indexed):
         parts.append(name)
         visibility = "" if (k, start) == (17, 0) else "private "
         lines.extend([
-            f"{visibility}theorem {name} : Segment (row{k}.flatSlot terminal{k}) {start} {start+4} :=",
+            f"{visibility}theorem {name} : Segment (row{k}.fastSlot terminal{k}) {start} {start+4} :=",
             f"  @segment _ {start} 4 (by kernel_check_true)"
         ])
         # Retain this small target to measure the first four root choices.
@@ -62,7 +62,7 @@ def generate(k, page, indexed):
             lines = [f"import {NAMESPACE}.First17", ""] + OPTIONS
     lines.extend([
         "", f"theorem replay{k} : row{k}.run terminal{k} = true :=",
-        f"  row{k}.run_of_flat_segment terminal{k} (n:=64) (by decide) (by kernel_check_true) {combined(parts)}",
+        f"  row{k}.run_of_fast_segment (by decide) terminal{k} (n:=64) (by decide) (by kernel_check_true) {combined(parts)}",
         "", f"end {NAMESPACE}", ""
     ])
     (ROOT / f"Replay{k:04}.lean").write_text("\n".join(lines))

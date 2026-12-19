@@ -1,4 +1,8 @@
-# Physical graph replay at the pause
+# Low-mass graph verification
+
+For the active version see [the current handoff](RESUME.md). The current generator uses `GraphSpanFlatGrow` and the same terminal condition for each chart. Its proof transfers the result back to `GraphSpanFlat` before applying the original graph theorem. A complete replay of all charts is pending.
+
+## Historical graph replay notes
 
 The work starts from `ff6695017a1df72fe1ed3e7b68f41ea97cc57b5d`. This lane owns the exhaustive unsigned star search for the 656 rank-three representatives of quotient mass below 26 that remained in `PhysicalRemainder.Required`. The higher-mass rank-three charts and the signed endpoint catalogue are separate lanes. The main theorem still has open hypotheses.
 

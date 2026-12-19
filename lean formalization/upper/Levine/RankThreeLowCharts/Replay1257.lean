@@ -1,4 +1,4 @@
-import Levine.GraphSpanFlat
+import Levine.GraphSpanFlatGrow
 import Levine.Quotient.CensusBoolean
 import Levine.RankThreeLowCharts.Data51
 import Levine.RankThreeLowData
@@ -14,40 +14,40 @@ def terminal1257 (_ : Nat) (s : List Nat) := index1257.lookupStars (RankThreeLow
 
 theorem tags1257 : row1257.agrees = true := by kernel_check_true
 
-private theorem part1257_0 : Segment (row1257.flatSlot terminal1257) 0 4 :=
+private theorem part1257_0 : Segment (row1257.fastSlot terminal1257) 0 4 :=
   @segment _ 0 4 (by kernel_check_true)
-private theorem part1257_4 : Segment (row1257.flatSlot terminal1257) 4 8 :=
+private theorem part1257_4 : Segment (row1257.fastSlot terminal1257) 4 8 :=
   @segment _ 4 4 (by kernel_check_true)
-private theorem part1257_8 : Segment (row1257.flatSlot terminal1257) 8 12 :=
+private theorem part1257_8 : Segment (row1257.fastSlot terminal1257) 8 12 :=
   @segment _ 8 4 (by kernel_check_true)
-private theorem part1257_12 : Segment (row1257.flatSlot terminal1257) 12 16 :=
+private theorem part1257_12 : Segment (row1257.fastSlot terminal1257) 12 16 :=
   @segment _ 12 4 (by kernel_check_true)
-private theorem part1257_16 : Segment (row1257.flatSlot terminal1257) 16 20 :=
+private theorem part1257_16 : Segment (row1257.fastSlot terminal1257) 16 20 :=
   @segment _ 16 4 (by kernel_check_true)
-private theorem part1257_20 : Segment (row1257.flatSlot terminal1257) 20 24 :=
+private theorem part1257_20 : Segment (row1257.fastSlot terminal1257) 20 24 :=
   @segment _ 20 4 (by kernel_check_true)
-private theorem part1257_24 : Segment (row1257.flatSlot terminal1257) 24 28 :=
+private theorem part1257_24 : Segment (row1257.fastSlot terminal1257) 24 28 :=
   @segment _ 24 4 (by kernel_check_true)
-private theorem part1257_28 : Segment (row1257.flatSlot terminal1257) 28 32 :=
+private theorem part1257_28 : Segment (row1257.fastSlot terminal1257) 28 32 :=
   @segment _ 28 4 (by kernel_check_true)
-private theorem part1257_32 : Segment (row1257.flatSlot terminal1257) 32 36 :=
+private theorem part1257_32 : Segment (row1257.fastSlot terminal1257) 32 36 :=
   @segment _ 32 4 (by kernel_check_true)
-private theorem part1257_36 : Segment (row1257.flatSlot terminal1257) 36 40 :=
+private theorem part1257_36 : Segment (row1257.fastSlot terminal1257) 36 40 :=
   @segment _ 36 4 (by kernel_check_true)
-private theorem part1257_40 : Segment (row1257.flatSlot terminal1257) 40 44 :=
+private theorem part1257_40 : Segment (row1257.fastSlot terminal1257) 40 44 :=
   @segment _ 40 4 (by kernel_check_true)
-private theorem part1257_44 : Segment (row1257.flatSlot terminal1257) 44 48 :=
+private theorem part1257_44 : Segment (row1257.fastSlot terminal1257) 44 48 :=
   @segment _ 44 4 (by kernel_check_true)
-private theorem part1257_48 : Segment (row1257.flatSlot terminal1257) 48 52 :=
+private theorem part1257_48 : Segment (row1257.fastSlot terminal1257) 48 52 :=
   @segment _ 48 4 (by kernel_check_true)
-private theorem part1257_52 : Segment (row1257.flatSlot terminal1257) 52 56 :=
+private theorem part1257_52 : Segment (row1257.fastSlot terminal1257) 52 56 :=
   @segment _ 52 4 (by kernel_check_true)
-private theorem part1257_56 : Segment (row1257.flatSlot terminal1257) 56 60 :=
+private theorem part1257_56 : Segment (row1257.fastSlot terminal1257) 56 60 :=
   @segment _ 56 4 (by kernel_check_true)
-private theorem part1257_60 : Segment (row1257.flatSlot terminal1257) 60 64 :=
+private theorem part1257_60 : Segment (row1257.fastSlot terminal1257) 60 64 :=
   @segment _ 60 4 (by kernel_check_true)
 
 theorem replay1257 : row1257.run terminal1257 = true :=
-  row1257.run_of_flat_segment terminal1257 (n:=64) (by decide) (by kernel_check_true) (combine (combine (combine (combine part1257_0 part1257_4) (combine part1257_8 part1257_12)) (combine (combine part1257_16 part1257_20) (combine part1257_24 part1257_28))) (combine (combine (combine part1257_32 part1257_36) (combine part1257_40 part1257_44)) (combine (combine part1257_48 part1257_52) (combine part1257_56 part1257_60))))
+  row1257.run_of_fast_segment (by decide) terminal1257 (n:=64) (by decide) (by kernel_check_true) (combine (combine (combine (combine part1257_0 part1257_4) (combine part1257_8 part1257_12)) (combine (combine part1257_16 part1257_20) (combine part1257_24 part1257_28))) (combine (combine (combine part1257_32 part1257_36) (combine part1257_40 part1257_44)) (combine (combine part1257_48 part1257_52) (combine part1257_56 part1257_60))))
 
 end Levine.RankThreeLowCharts

@@ -1,4 +1,4 @@
-import Levine.GraphSpanFlat
+import Levine.GraphSpanFlatGrow
 import Levine.Quotient.CensusBoolean
 import Levine.RankThreeLowCharts.Data01
 
@@ -12,7 +12,7 @@ def terminal17 (_ : Nat) (_ : List Nat) := false
 
 theorem tags17 : row17.agrees = true := by kernel_check_true
 
-theorem part17_0 : Segment (row17.flatSlot terminal17) 0 4 :=
+theorem part17_0 : Segment (row17.fastSlot terminal17) 0 4 :=
   @segment _ 0 4 (by kernel_check_true)
 
 end Levine.RankThreeLowCharts
