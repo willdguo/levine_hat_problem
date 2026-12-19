@@ -31,6 +31,7 @@ import Levine.ChartWalshData.Parallel4_2383
 import Levine.ChartWalshData.Parallel6_60
 import Levine.ChartWalshData.Selection
 import Levine.LocalDoubleData.Selection
+import Levine.LocalDoublePolarData.Selection
 import Levine.MiddleRankReceipts
 import Levine.RankFourLocalData.Complete
 
@@ -90,12 +91,14 @@ def index (r : ℕ) : Verified r :=
   Verified.ofList [walsh r, costs r, localPrices r, parallel r, guided r, pivot r]
 
 def selected (r k : ℕ) : Bool :=
-  (index r).bits.testBit k || LocalDoubleCut.selected r k
+  (index r).bits.testBit k || LocalDoubleCut.selected r k || LocalDoubleCut.Polar.selected r k
 
 theorem checked_of_selected {r : ℕ} (k : Fin (Archive.count r))
     (h : selected r k.val = true) : Checked (Archive.basis r k.val) := by
   rcases Bool.or_eq_true_iff.mp h with h | h
-  · exact (index r).sound k h
-  · exact LocalDoubleCut.checked_of_selected k h
+  · rcases Bool.or_eq_true_iff.mp h with h | h
+    · exact (index r).sound k h
+    · exact LocalDoubleCut.checked_of_selected k h
+  · exact LocalDoubleCut.Polar.checked_of_selected k h
 
 end Levine.MiddleRankIndex
