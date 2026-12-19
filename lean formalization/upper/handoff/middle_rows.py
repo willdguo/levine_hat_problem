@@ -210,7 +210,47 @@ def router(r, mass, levels, prices, minors):
     return f"⟨{width}, fun a => #[{codes}][a.val]?.getD 0⟩"
 
 
-def inputs(src):
+def lift_directions(r, offers, early):
+    """Choose the last split first. Keep the direction that leaves the
+    fewest pairs still unpaid after grouping the two coset representatives.
+    The next round uses representatives with that pivot bit cleared.
+    """
+    assert early
+    first, *rest = early
+    a, threshold = offers[first]
+    b, target = offers[rest[0]] if rest else (a, threshold)
+    pairs = [ss for ss in bases() if len(ss) == 2]
+    reps = list(range(0, 16 << r, 16))
+    directions = []
+    while len(reps) > 1:
+        best = None
+        for d in reps[1:]:
+            leaders = [i for i in reps if i < (i ^ d)]
+            lo = [min(val, a[i ^ d]) for i, val in enumerate(a)]
+            hi = [min(val, b[i ^ d]) for i, val in enumerate(b)]
+            failed = 0
+            for s, t in pairs:
+                for i in leaders:
+                    x = i + s
+                    ca, cb = threshold - lo[x], target - hi[x]
+                    for j in leaders:
+                        y = j + t
+                        z = x ^ y
+                        if lo[y] + lo[z] < ca and hi[y] + hi[z] < cb:
+                            failed += 1
+                if best is not None and failed >= best:
+                    break
+            if best is None or failed < best:
+                best, pick, keep = failed, d, (leaders, lo, hi)
+                if not failed:
+                    break
+        directions.append(pick)
+        reps, a, b = keep
+    assert len(set(span(directions))) == 1 << r
+    return directions[::-1]
+
+
+def inputs(src, directed=False):
     r, k, mass = src["r"], src["k"], src["m"]
     words = chart(r, k, mass)
     peaks = [exterior(m) for m in words]
@@ -232,8 +272,18 @@ def inputs(src):
     path = router(r, mass, src["levels"], prices, minors)
     # The first two prices are chosen by the archive's greedy covering search.
     # Their prefix minima often pay for most complete pairs.
-    early = [prices[tag][0] for tag in src["levels"].get(str(r + 2), []) if tag in prices][:2]
-    return offers, witnesses, path, early
+    p = r + 2
+    tags = [tag for tag in src["levels"].get(str(p), []) if tag in prices][:2]
+    early = [prices[tag][0] for tag in tags]
+    directions = []
+    if directed and tags:
+        q = 4 * (7 * (1 << (r - 1)) - mass)
+        bounds = {}
+        for tag in tags:
+            i, table = prices[tag]
+            bounds[i] = (table, table[0] + 2 * fee(tag, p, q))
+        directions = lift_directions(r, bounds, early)
+    return offers, witnesses, path, directions, early
 
 
 @cache
@@ -267,6 +317,7 @@ VALIDATORS = {
     "compact": ("LocalDoublePackedMinor", "Fast.data_of_concise", (6, 6, 1)),
     "cached": ("LocalDoubleCached", "Fast.data_of_cached", (24, 10, 1)),
     "shared": ("LocalDoubleReuse", "Fast.data_of_shared", (24, 10, 1)),
+    "table": ("LocalDoubleMinorTable", "MinorTable.data", (24, 10, 1)),
 }
 
 
@@ -276,6 +327,7 @@ def versions():
     for method, names in [
         ("plain", ("R5Batch1", "R5Batch2", "R5Batch3", "R5Batch4", "R5Batch5", "R6Batch1")),
         ("compact", ("R4Batch6", "R5Batch6")),
+        ("shared", ("R4Batch12", "R4Batch13", "R5Batch8")),
         ("cached", ("R4Batch7", "R4Batch8", "R4Batch9", "R4Batch10", "R4Batch11", "R5Batch7")),
     ]:
         for name in names:
@@ -334,15 +386,24 @@ private theorem valid : Fast.{proof} {mass} {k} cert = true :=
 
 def module(src, direct=False):
     r, k, mass = src["r"], src["k"], src["m"]
-    offers, witnesses, path, early = inputs(src)
-    method = versions().get((r, k), "shared")
+    method = versions().get((r, k), "table")
+    directed = method == "table" and r >= 5 and not direct
+    offers, witnesses, path, directions, early = inputs(src, directed)
     _, validator, steps = VALIDATORS[method]
     batch, checks = precheck(src, offers, witnesses, method)
     validity = "valid" if validator else "(Fast.data_of_precheck cert valid)"
     prune = early and not direct
     check = "trimmed" if prune else "routed"
     initial = f" {early}" if prune else ""
+    checked = f"Fast.checked_of_{check}"
+    extra = ""
     proof = "import Levine.LocalDoublePruned\n" if prune else ""
+    if directions:
+        proof = "import Levine.LocalDoubleDirections\n"
+        check = "Directions.test"
+        checked = "Fast.Directions.checked_of_test"
+        initial += f" {directions}"
+        extra = " (by kernel_check_true)"
     name = f"R{r}K{k}"
     geometry = "LocalDoubleFastSix" if r == 6 else "LocalDoubleFastTables"
     step = steps[r - 4]
@@ -378,8 +439,8 @@ private def atRow (a : ℕ) := Fast.{check} {mass} cert path{initial} (Fin.ofNat
 private theorem allRows : Holds atRow 0 67 := {join(parts)}
 
 theorem result : PhysicalChartRanks.Checked (Archive.basis {r} {k}) := by
-  apply Fast.checked_of_{check} Fast.agrees_{GEOMETRY[r]} (Archive.dims{r} {k} (by decide) (by decide)) (by decide)
-    (show conditions {r} {mass}=true by kernel_check_true) MarkedCutTable.all_words cert path{initial} {validity}
+  apply {checked} Fast.agrees_{GEOMETRY[r]} (Archive.dims{r} {k} (by decide) (by decide)) (by decide)
+    (show conditions {r} {mass}=true by kernel_check_true) MarkedCutTable.all_words cert path{initial}{extra} {validity}
   intro a
   simpa only [atRow, Fin.ofNat, Nat.mod_eq_of_lt a.isLt, Fin.eta] using allRows a.val (Nat.zero_le _) a.isLt
 
@@ -438,7 +499,7 @@ def uniform_four(group, rows):
     entries, conclusions = [], []
     for i, (r, k) in enumerate(group):
         assert r == 4 and rows[r, k]["m"] == mass
-        offers, witnesses, path, early = inputs(rows[r, k])
+        offers, witnesses, path, _, early = inputs(rows[r, k])
         prices = ",\n      ".join(offers)
         minors = ",\n      ".join(witnesses)
         entries.append(f"""private def e{i} : Fast.Entry 4 where

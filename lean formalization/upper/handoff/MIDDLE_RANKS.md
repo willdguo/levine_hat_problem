@@ -53,12 +53,40 @@ required payment, one comparison covers every continuation. Otherwise
 the checker splits both prefixes by their next bits. At full depth it
 checks the proposed price or forbidden minor on that individual pair.
 
+The generator uses this shortcut whenever an archived price is available
+for these pairs. With `--direct` it emits the original exhaustive route
+instead. Both variants proved the same three pilot statements. On one
+shared machine the rank-six pilot took 466 seconds by direct routing
+and 26 seconds using the prefix bound. These timings are illustrative.
+No elapsed-time assumption enters the proof.
+
+In ranks five and six, `LocalDoubleDirections.lean` also allows a change
+of basis in the lift coordinates. The generator tries directions in
+reverse order, grouping lifts in pairs and keeping the choice that leaves
+the fewest unpaid classes. Lean verifies that the proposed directions
+span every lift. The proof shows that both a pair of lifts and their sum
+stay in the corresponding classes at every split.
+
+In detail, write $H$ for the span of the unused directions and
+$x,y$ for the current partial choices. Each pair of lifts has the
+form $(x+u,y+v)$ with $u,v\in H$. Its sum lies in $x+y+H$
+because $u+v\in H$. Thus the three minima over $x+H$, $y+H$
+and $x+y+H$ give a lower bound for the payment of every pair in the
+class. Theorem `Fast.Directions.checked_of_test` combines this argument
+with the price and minor checks at the leaves.
+
 `LocalDoublePackedMinor.lean` accelerates newer receipts. The generator
 chooses a small subset of the column patterns in each proposed minor.
 Lean checks that those patterns really occur and that together they
 exclude every mask on the graphic roster. A single bitwise intersection
 checks the zero columns. Weighted vertex prices also reuse the proved
 five-edge calculation from `WeightedStarFast.lean`.
+
+`LocalDoubleMinorTable.lean` packs all sixteen possible four-bit column
+patterns into a single integer. Each pattern has fifteen bits, one per
+edge. Lean proves that each slot contains exactly the edges matching
+that pattern. This lets the same table check the unit columns, the zero
+columns and the obstruction to a graphic representation.
 
 `LocalDoubleCached.lean` shares a quotient representative across its
 sixteen lifts. `LocalDoubleReuse.lean` shares lower halves of incidence
@@ -77,13 +105,6 @@ modules cover all 56 archived rows of mass 54 in this search. At that
 mass the possible dimensions require only the empty projection and
 the fifteen one-dimensional projections. These give 241 lifts, one
 for the empty projection and sixteen for each of the other fifteen.
-
-The generator uses this shortcut whenever an archived price is available
-for these pairs. With `--direct` it emits the original exhaustive route
-instead. Both variants proved the same three pilot statements. On one
-shared machine the rank-six pilot took 466 seconds by direct routing
-and 26 seconds using the prefix bound. These timings are illustrative.
-No elapsed-time assumption enters the proof.
 
 ## Historical notes from 3 December 2026
 
