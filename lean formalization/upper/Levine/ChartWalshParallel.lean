@@ -30,7 +30,7 @@ def paid (bs : List Bank) (p : FourSubspaces.Index) (path : List ℕ) :=
 /-- A single test of the last n directions covers all their combinations.
 The bank paying a prefix can vary across the search. -/
 def run (bs : List Bank) (p : FourSubspaces.Index) (n : ℕ) : ℕ → List ℕ → Bool
-  | 0, path => bs.any fun b => LiftBatch.test b.words p n path
+  | 0, path => paid bs p path || bs.any fun b => LiftBatch.test b.words p n path
   | m+1, path => paid bs p path || (choices p).all (fun a => run bs p n m (a::path))
 
 private theorem of_bank (bs : List Bank) (b : Bank) (hb : b ∈ bs) (p : FourSubspaces.Index)
@@ -50,7 +50,9 @@ theorem visit_of_run (bs : List Bank) (p : FourSubspaces.Index)
     visit p (paid bs p) (n+m) path = true := by
   induction m generalizing path with
   | zero =>
-    obtain ⟨b,hb,good⟩ := List.any_eq_true.mp ok
+    rcases Bool.or_eq_true_iff.mp ok with early | last
+    · cases n <;> simp [visit, early]
+    obtain ⟨b,hb,good⟩ := List.any_eq_true.mp last
     exact of_bank bs b hb p n path (LiftBatch.visit_of_check b.words p n 0 path good)
   | succ m ih =>
     rw [run, Bool.or_eq_true] at ok

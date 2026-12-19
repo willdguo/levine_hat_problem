@@ -35,3 +35,19 @@ python3 handoff/book_jobs.py --parts 8 --part 3 --run
 ```
 
 The first command lists all assignments without building. The second runs the third assignment through the serial Lake driver. Use separate checkouts for concurrent workers. Partition reports help locate failures. To establish the theorem in one environment, build `CurrentDiagramProof` and inspect the axiom report as above.
+
+## Sharing the three maxima across a family
+
+`BookPairEndpointFamily.lean`, `BookPairEndpointPacked.lean` and `BookPairEndpointGroup.lean` prove an alternative arithmetic check for tickets that differ in the endpoints of one slot. The existing generated ledger pages use their original ticket order and the cached checkers above. The family check is independently available for ledgers organized by common prefix.
+
+Fix a price, a slot, and all the other edges. For each input word, the only quantity still depending on the final endpoints is the difference of two Boolean indicators. It takes one of the three values −1, 0 and +1. Compute three upper bounds, one for each possibility. `bounds_of_checked` proves these are valid from three packed integer comparisons. `select_peak` proves that bit masks select the appropriate bound separately for each word. `supported_of_approved` turns the sum of the selected bounds into the physical ticket inequality.
+
+The Boolean function `PriceSearch.EndpointFamily.checkFamily` accepts a list of offers for the same final slot and price. The endpoints must lie inside the dimension of the common prefix. `supports_group` proves `PriceSearch.Supported` for each offer in any accepted list. To use this route for the entire ledger, one also needs a coverage proof matching each original ticket to its offer or an ordinary ticket check.
+
+The smoke test uses 91 offers from catalogue row 0. It checks the family comparison and prints the axioms of the general theorem and the example.
+
+```sh
+python3 handoff/serial_lean.py --memory 2100 Levine.BookPairEndpointGroup
+python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.Data0000
+lake env lean handoff/book_family_smoke.lean
+```
