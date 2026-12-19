@@ -235,12 +235,33 @@ def certificates(stem, targets, minimum):
         imports.append("Levine.FixedSpaces."+file)
     return outputs, imports, destinations
 
+
+def separate(k, dual):
+    """Greedily find a family of cuts distinguishing every nonparallel label."""
+    words = fixed.space(4, k, dual)
+    colors = [0]*15
+    witnesses = []
+    while True:
+        def gain(w):
+            return len({(colors[i], (w >> i) & 1) for i in range(15)})
+
+        best = max(words, key=gain)
+        if gain(best) == len(set(colors)):
+            break
+        colors = [2*c + ((best >> i) & 1) for i, c in enumerate(colors)]
+        witnesses.append(words[best])
+    return sum(1 << colors.index(c) for c in set(colors)), witnesses
+
+
 def generate(k, duals, minimum):
     """Return the ordinary fixed-space searches with a mixed destination index."""
     stem = f"Chart4_{k}"
-    files, groups = {}, []
+    files, groups, separated = {}, [], {}
     for dual in duals:
-        name, body, leaves = fixed.generate(4, k, dual)
+        keep, cuts = separate(k, dual) if len(dual) <= 1 else (None, [])
+        name, body, leaves = fixed.generate(4, k, dual, keep=keep)
+        if keep is not None:
+            separated[name] = keep, cuts
         if not leaves:
             raise ValueError("empty fixed search, use an empty-search proof")
         files[name] = body
@@ -281,8 +302,12 @@ def generate(k, duals, minimum):
   @segment _ {i} {stop-i} (by kernel_check_true)
 
 """
+        theorem = "safe"
+        if name in separated:
+            keep, cuts = separated[name]
+            theorem = f"safeSimple {keep} {cuts} (by kernel_check_true)"
         body += f"""theorem safe : Spaces.Safe 4 {k} (GraphCutSpan.Fixed.gate target) :=
-  FixedSpaces.safe (by decide) table tags valid leaf run rows locate exact_row
+  FixedSpaces.{theorem} (by decide) table tags valid leaf run rows locate exact_row
     route {stem}.select {fixed.REPLAY['combined'](parts)}
 """
         files[name+"Routes"] = fs.source(["Levine.FixedSpaces." + name + "Valid",
@@ -290,16 +315,73 @@ def generate(k, duals, minimum):
     return files
 
 
+def combine(files, k):
+    """Merge short pages to amortize importing their common Lean dependencies."""
+    import re
+    result = files.copy()
+    stem = f"Chart4_{k}"
+    shared = stem + "Profiles"
+    extra = stem + "BridgeBankProfiles"
+    redundant = (extra in files and shared in files and
+                 files[extra].replace(stem+"BridgeBank", stem) == files[shared])
+    if redundant:
+        result.pop(extra)
+    replacements = {}
+    for typ, pattern, count in [
+        ("Prices", r"(?:Profiles|Prices)", 2),
+        ("Bridge", r"Bridge\d+_\d+", 3),
+        ("Attached", r"Attached\d+", 4),
+        ("Local", r"Local\d+", 3),
+    ]:
+        pending = sorted(n for n in result if re.fullmatch(stem+pattern, n))
+        for j in range(0, len(pending), count):
+            members = pending[j:j+count]
+            if len(members) == 1:
+                continue
+            name = stem+f"{typ}Group{j//count:03}"
+            imports, bodies = set(), []
+            for member in members:
+                head, body = result.pop(member).split("\n\n", 1)
+                imports.update(head.splitlines())
+                bodies.append(body.rstrip())
+                replacements[member] = name
+            result[name] = "\n".join(sorted(imports))+"\n\n"+"\n\n".join(bodies)+"\n"
+    for name, text in result.items():
+        if redundant:
+            text = text.replace(stem+"BridgeBank", stem)
+        head, body = text.split("\n\n", 1)
+        imports = set()
+        for line in head.splitlines():
+            start = "import Levine.FixedSpaces."
+            old = line.removeprefix(start)
+            imports.add(start+replacements[old] if old in replacements else line)
+        result[name] = "\n".join(sorted(imports))+"\n\n"+body
+    return result
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("chart", type=int)
-    parser.add_argument("duals", type=Path, help="JSON array of lists of dual normals")
+    parser.add_argument("duals", type=Path, nargs="?", help="optional JSON array of dual normal lists")
     parser.add_argument("--minimum", type=int, default=3)
+    parser.add_argument("--combine", action="store_true", help="merge short certificate modules")
+    parser.add_argument("--grouped", action="store_true", help="combine the fixed searches under one import")
+    parser.add_argument("--check", action="store_true", help="compare against the checked-in sources")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
-    selected = [tuple(xs) for xs in json.loads(args.duals.read_text())]
+    selected = ([tuple(xs) for xs in json.loads(args.duals.read_text())]
+                if args.duals else fixed.FIXED[4, args.chart])
     result = generate(args.chart, selected, args.minimum)
-    if args.out:
+    if args.grouped:
+        result = fs.grouped(result, 4, args.chart)
+    if args.combine:
+        result = combine(result, args.chart)
+    if args.check:
+        folder = args.out or fixed.OUT
+        for name, source in result.items():
+            if (folder / (name + ".lean")).read_text() != source:
+                raise SystemExit(f"Mismatch at {name}")
+    elif args.out:
         args.out.mkdir(exist_ok=True, parents=True)
         for name, source in result.items():
             (args.out / (name + ".lean")).write_text(source)

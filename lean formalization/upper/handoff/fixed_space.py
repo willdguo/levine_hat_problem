@@ -99,7 +99,40 @@ def module(r, k, dual):
     return f"Row{r}_{k}_" + "_".join(map(str, dual))
 
 
-def generate(r, k, dual):
+def split_ranges(slots, allowed, keep, first):
+    """Estimate the search cost below each surviving four-star prefix."""
+    def visit(once, done, last, lower, stars):
+        if done == 32767:
+            result = 1
+        else:
+            e = ((done + 1) & ~done).bit_length() - 1
+            result = 1
+            for w, _ in slots[e]:
+                if w & done or (last == e and w < lower):
+                    continue
+                closed = done | (once & w)
+                if not (allowed >> closed) & 1:
+                    continue
+                if any((keep & w & x).bit_count() > 1 for x in stars):
+                    continue
+                result += visit(once ^ w, closed, e, w, [w] + stars)
+        if len(stars) == 4 or (done == 32767 and len(stars) < 4):
+            costs.append(result)
+        return result
+
+    costs = []
+    if visit(first, 0, 0, first, [first]) < 600:
+        return []
+    ranges, start, total = [], 0, 0
+    for i, cost in enumerate(costs):
+        if i > start and total + cost > 500:
+            ranges.append((start, i))
+            start, total = i, 0
+        total += cost
+    return ranges + [(start, len(costs))]
+
+
+def generate(r, k, dual, *, keep=None):
     name = module(r, k, dual)
     address = space(r, k, dual)
     mask = sum(1 << a for a in address.values())
@@ -124,13 +157,39 @@ theorem exact_row (s : List Nat) (pass : leaf s = true) : record (locate s) = s 
     parts = []
     proofs = []
     count = len(slots[0])
-    for j in range(0, count, 4):
+    if keep is None:
+        span = "GraphSpanTarget"
+        width = 4
+        slot = "table.targetSlot allowed terminal"
+        terminal = f"private def terminal := Table.onSpan {r} target leaf"
+        final = "leaf"
+        run = "target_segment (by decide) allowed possible terminal"
+    else:
+        span = "GraphSpanSimpleSplit"
+        width = 1
+        slot = f"table.simpleSlot {keep} allowed target leaf"
+        terminal = "-- The selected edge labels are separated by cuts in this space."
+        final = f"(Table.guarded {keep} leaf)"
+        run = f"simple_segment (by decide) allowed possible {keep} target leaf"
+    for j in range(0, count, width):
         parts.append(f"part{j}")
-        proofs.append(f"""private theorem part{j} : Segment (table.targetSlot allowed terminal) {j} {min(j+4,count)} :=
-  @segment _ {j} {min(4,count-j)} (by kernel_check_true)""")
+        ranges = split_ranges(slots, flats, keep, slots[0][j][0]) if keep is not None else []
+        if ranges:
+            segments = []
+            prefix_slot = f"table.prefixSlot {keep} allowed target leaf 3 {j}"
+            for a, b in ranges:
+                segments.append(f"piece{j}_{a}")
+                proofs.append(f"""private theorem piece{j}_{a} : Segment ({prefix_slot}) {a} {b} :=
+  @segment _ {a} {b-a} (by kernel_check_true)""")
+            proofs.append(f"""private theorem part{j} : Segment ({slot}) {j} {j+1} :=
+  table.simple_of_prefixes {keep} allowed target leaf 3 {j} {ranges[-1][1]}
+    (by kernel_check_true) {REPLAY['combined'](segments)}""")
+            continue
+        proofs.append(f"""private theorem part{j} : Segment ({slot}) {j} {min(j+width,count)} :=
+  @segment _ {j} {min(width,count-j)} (by kernel_check_true)""")
     assert count > 0
     checks = "\n".join(proofs)
-    body = f"""import Levine.GraphSpanTarget
+    body = f"""import Levine.{span}
 import Levine.Quotient.CensusBoolean
 
 namespace Levine.FixedSpaces.{name}
@@ -154,7 +213,7 @@ def table : Table {r} where
     marks := [] }}
 
 {leaf}
-private def terminal := Table.onSpan {r} target leaf
+{terminal}
 
 theorem tags : table.agrees = true := by kernel_check_true
 
@@ -163,8 +222,8 @@ private theorem possible : (table.flats == allowed) = true := by kernel_check_tr
 
 {checks}
 
-theorem run : table.run (Table.onSpan {r} target leaf) = true :=
-  table.run_of_target_segment (by decide) allowed possible terminal (n := {count})
+theorem run : table.run (Table.onSpan {r} target {final}) = true :=
+  table.run_of_{run} (n := {count})
     (by decide) (by kernel_check_true) {REPLAY['combined'](parts)}
 
 end Levine.FixedSpaces.{name}
@@ -173,6 +232,34 @@ end Levine.FixedSpaces.{name}
 
 
 FIXED = {
+    (4, 16): [
+        (193, 34, 227, 36, 229, 6, 199, 24, 217, 58, 251, 60, 253, 30, 223),
+        (241, 34, 211, 36, 213, 6, 247, 24, 233, 58, 203, 60, 205, 30, 239),
+        (193, 130, 67, 36, 229, 166, 103, 56, 249, 186, 123, 28, 221, 158, 95),
+        (193, 18, 211, 36, 229, 54, 247),
+        (17, 82, 67, 36, 53, 118, 103),
+        (193, 18, 211, 40, 233, 58, 251),
+        (98, 53, 87, 41, 75, 28, 126),
+        (33, 18, 51),
+        (193, 50, 243),
+        (17, 82, 67),
+        (17, 98, 115),
+        (33, 226, 195),
+        (17, 40, 57),
+        (18, 40, 58),
+        (98, 40, 74),
+        (84, 120, 44),
+        (21, 217, 204),
+        (17,),
+        (113,),
+        (18,),
+        (98,),
+        (35,),
+        (40,),
+        (56,),
+        (28,),
+        (),
+    ],
     (4, 234): [(146, 29, 143), (18, 157, 143), (145, 30, 143), (17, 158, 143)],
     (4, 307): [(137,), (143,)],
     (4, 1028): [(5,), (7,), (9,), (11,), (12,), (14,)],
