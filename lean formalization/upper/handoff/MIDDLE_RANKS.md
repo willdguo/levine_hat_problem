@@ -3,7 +3,7 @@
 ## Current replay
 
 From `lean formalization/upper`, the following commands use the checked-in
-archive directly. The Python generator uses the standard library, reads
+archives directly. The Python generator uses the standard library, reads
 the published Lean chart and mask data, and needs no search solver.
 
 ```sh
@@ -13,9 +13,10 @@ lake build Levine.LocalDoubleData.Selection
 ```
 
 The first command compares the committed row modules and their registry
-byte for byte. The second recomputes integer witnesses for all 1,126
-candidate rows. It checks each proposed normal pair against the chosen
-price or minor. Only the third command checks the registered proofs in Lean.
+byte for byte. The second recomputes integer witnesses for the 1,126
+rows in `middle-rank-replay.tar.gz` and the 72 extra candidates in
+`middle-exterior.jsonl`. It checks each required pair of normals against
+a price or minor. Only the third command checks the registered proofs in Lean.
 Each registered theorem contributes a single bit to its rank's index
 through `MiddleRankIndex.Verified.single`. The theorem
 `LocalDoubleCut.checked_of_selected` applies the proof for the queried
@@ -74,6 +75,28 @@ because $u+v\in H$. Thus the three minima over $x+H$, $y+H$
 and $x+y+H$ give a lower bound for the payment of every pair in the
 class. Theorem `Fast.Directions.checked_of_test` combines this argument
 with the price and minor checks at the leaves.
+
+The 72 extra rank-four cases use `LocalDoubleExterior.lean`. Each line
+of `middle-exterior.jsonl` specifies the rank, chart index, mass, one or
+more lists of fifteen nonnegative exterior weights and any minor witnesses.
+The generator computes the score of each cut by maximizing over all
+sixteen simplex characters. Lean verifies the proposed upper bounds
+on the scores using `ChartWalshPrice.shape`.
+
+Write $U$ for the score bound on a cut and $W$ for the sum of the weights.
+The profit of the cut is $16W-5U$. If $H(a)$ sums this profit over cuts
+annihilated by the normal $a$, then twice the sum over the intersection
+for normals $a,b$ is
+
+$$H(a)+H(b)+H(a+b)-H(0).$$
+
+This identity follows by considering the two bits obtained on each cut.
+It includes a single normal when $b=0$ and the whole space when both
+are zero. The generator supplies packed hyperplane sums. Lean recomputes
+them and verifies the sign of this expression for each pair assigned a
+price. Each remaining pair must pass a graphic-minor test. The theorem
+`Outer.checked` requires a verified lower bound on the chart's mass and a
+check that every admissible restriction has dimension at most two.
 
 `LocalDoublePackedMinor.lean` accelerates newer receipts. The generator
 chooses a small subset of the column patterns in each proposed minor.

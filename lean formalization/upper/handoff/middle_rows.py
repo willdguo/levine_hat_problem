@@ -2,7 +2,7 @@
 
 Use Python 3.11+ with no third-party packages. Run without options to
 compare the committed rows, or --all --audit to check every
-archived proposal with integer arithmetic. Use --write to emit Lean.
+proposal with integer arithmetic. Use --write to emit Lean.
 A row is a theorem only after Lean checks the corresponding source.
 """
 
@@ -44,6 +44,15 @@ BATCHES = {
     "R5Batch8": (5, [1358, 1396, 1152, 1266, 1653, 1745, 2024, 2084, 2198, 2207, 2752, 3503]),
     "R4Batch14": (4, [2592, 2798, 2881, 3557, 3580, 3772, 4354, 5098, 126, 143, 310]),
     "R5Batch9": (5, [3519, 3525, 3971, 4010, 4315, 19, 281, 639, 1017, 1078, 1101, 1465]),
+    "R4Batch15": (4, [323, 349, 360, 857, 1431, 2391, 2756, 2878, 3044, 4295]),
+    "R5Batch10": (5, [2290, 2296, 2347, 2745, 2786, 3309, 3484, 3605, 3660, 3675, 3811, 3873]),
+    "R4Outer1": (4, [5329, 3293, 4028, 4364, 5536]),
+    "R4Outer2": (4, [5907, 1417, 3005, 3267, 5172, 5603, 1344, 1792, 3123, 3853, 5314, 1833]),
+    "R4Outer3": (4, [2278, 5932, 1911, 5268, 5580, 5798, 1790, 5532, 5540, 1864, 3114, 3724]),
+    "R4Outer4": (4, [1034, 1878, 4362, 5884, 5284, 2520, 4513, 3330, 4567, 5522, 4723, 5615]),
+    "R4Outer5": (4, [1271, 1278, 3834, 4417, 4151, 3401, 4240, 4385, 4640, 5799, 5925, 3684]),
+    "R4Outer6": (4, [5066, 5613, 1489, 1866, 4253, 4422, 4694, 185, 1127, 4711, 3945, 4282]),
+    "R4Outer7": (4, [4618, 4254, 5620, 5850, 1249, 4280, 5410]),
 }
 GEOMETRY = {4: "four", 5: "five", 6: "six"}
 
@@ -142,7 +151,7 @@ def price(tag, words, peaks, short):
 def fee(tag, p, q):
     if tag == "C":
         return q
-    if tag.startswith("M"):
+    if tag.startswith(("M", "E")):
         return 0
     *cost, threshold, scale = map(int, tag[1:].split(","))
     return 2 * sum(cost) + scale * (q - 10) + 1 - threshold * (p + 1)
@@ -450,6 +459,88 @@ end Levine.LocalDoubleCut.{name}
 """
 
 
+def outer_ticket(weights, words):
+    """Pack the exact character maxima and the sums over each hyperplane."""
+    assert len(weights) == 15 and all(0 <= w < 65536 for w in weights)
+    assert sum(weights) > 0
+    # The fifteen nonzero characters index both the edges and the weights.
+    edges = [sum(w for w, v in zip(weights, SIMPLEX[1:], strict=True) if v >> j & 1)
+             for j in range(15)]
+    scores = [0]
+    for cost in edges:
+        scores += [s + cost for s in scores]
+    top = [max(scores[x & y] for y in SIMPLEX) for x in words]
+    gain = [16 * sum(weights) - 5 * a for a in top]
+    assert max(map(abs, gain)) <= 1048576
+    totals = hyperplanes(gain)
+    assert all(0 <= a < 1 << 31 for a in top)
+    assert all(-(1 << 31) <= a < 1 << 31 for a in totals)
+    packed = sum(w << (16 * j) for j, w in enumerate(weights))
+    upper = sum(a << (32 * j) for j, a in enumerate(top))
+    table = sum(((1 << 31) + a) << (32 * j) for j, a in enumerate(totals))
+    return f"⟨⟨{hex(packed)}, {hex(upper)}⟩, {hex(table)}⟩", totals
+
+
+def exterior_module(src):
+    r, k, mass = src["r"], src["k"], src["m"]
+    words = chart(r, k, mass)
+    prices, minors = {}, {}
+    tickets, witnesses = [], []
+    for i, weights in enumerate(src["weights"]):
+        ticket, values = outer_ticket(weights, words)
+        tickets.append(ticket)
+        prices[f"E{i}"] = i, values
+    for i, (tag, v) in enumerate(src["geos"].items()):
+        text, req, exc = minor(v, words)
+        witnesses.append(text)
+        minors[tag] = i, req, exc
+    levels = {str(p): list(prices) + list(minors) for p in range(r + 2, r + 5)}
+    path = router(r, mass, levels, prices, minors)
+    _, checks = precheck(src, [], witnesses, "table")
+    name = f"R{r}K{k}"
+    geometry = "LocalDoubleFastSix" if r == 6 else "LocalDoubleFastTables"
+    descriptions = ",\n    ".join(tickets)
+    return f"""import Levine.{geometry}
+import Levine.LocalDoubleExterior
+
+namespace Levine.LocalDoubleCut.{name}
+open SpaceCensus
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+set_option Elab.async false
+
+{checks}
+
+private def tickets : List Outer.Ticket := [
+    {descriptions}]
+
+private def path : Routing := {path}
+
+private theorem pricesOK : tickets.all (Outer.valid {r} {k}) = true := by kernel_check_true
+
+private theorem complete : (List.finRange 67).all (Outer.test {mass} cert tickets path) = true :=
+  by kernel_check_true
+
+theorem result : PhysicalChartRanks.Checked (Archive.basis {r} {k}) := by
+  apply Outer.checked Fast.agrees_{GEOMETRY[r]} ChartWalshPrice.Adaptive.patterns{r}
+    (Archive.dims{r} {k} (by decide) (by decide)) (by decide) cert tickets path valid pricesOK
+  exact fun a => List.all_eq_true.mp complete a (List.mem_finRange a)
+
+end Levine.LocalDoubleCut.{name}
+"""
+
+
+def exterior_rows():
+    rows = {}
+    for line in (HERE / "middle-exterior.jsonl").read_text().splitlines():
+        src = json.loads(line)
+        key = src["r"], src["k"]
+        assert key not in rows
+        rows[key] = src
+    return rows
+
+
 def archive():
     rows = {}
     with tarfile.open(HERE / "middle-rank-replay.tar.gz") as data:
@@ -562,12 +653,14 @@ end Levine.LocalDoubleCut
 
 
 def emit(group, rows, direct=False):
-    if len(group) > 1 and not direct and all(r == 4 for r, _ in group):
+    if len(group) > 1 and not direct and all(r == 4 and "weights" not in rows[r, k] for r, k in group):
         if rows[group[0]]["m"] == 54 or group == [(4, k) for k in BATCHES["R4Batch5"][1]]:
             return uniform_four(group, rows)
     headers, bodies = {}, []
     for key in group:
-        header, body = module(rows[key], direct).split("\n\n", 1)
+        src = rows[key]
+        text = exterior_module(src) if "weights" in src else module(src, direct)
+        header, body = text.split("\n\n", 1)
         headers.update(dict.fromkeys(header.splitlines()))
         bodies.append(body)
     return "\n".join(headers) + "\n\n" + "\n".join(bodies)
@@ -618,7 +711,7 @@ end Levine.LocalDoubleCut
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     group = cli.add_mutually_exclusive_group()
-    group.add_argument("--all", action="store_true", help="use all 1,126 rows")
+    group.add_argument("--all", action="store_true", help="use all archived and exterior rows")
     group.add_argument("--row", type=int, nargs=2, action="append", metavar=("R", "K"))
     action = cli.add_mutually_exclusive_group()
     action.add_argument("--write", action="store_true", help="emit Lean instead of comparing")
@@ -634,6 +727,9 @@ def main():
     if not __debug__:
         cli.error("assertions are required, run Python without -O")
     rows = archive()
+    extra = exterior_rows()
+    assert not (rows.keys() & extra.keys())
+    rows.update(extra)
     keys = SINGLES + [(r, k) for r, ids in BATCHES.values() for k in ids]
     assert len(set(keys)) == len(keys)
     if args.all:
