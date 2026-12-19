@@ -53,7 +53,12 @@ namespace Levine.RankThreeSparse
 
 private def blocks : Array (Array Nat) := #[masks0, masks1, masks2, masks3, masks4, masks5, masks6, masks7, masks8, masks9, masks10, masks11, masks12, masks13, masks14, masks15, masks16, masks17, masks18, masks19, masks20, masks21, masks22, masks23, masks24, masks25, masks26, masks27, masks28, masks29, masks30, masks31, masks32, masks33, masks34, masks35, masks36, masks37, masks38, masks39, masks40, masks41, masks42, masks43, masks44, masks45, masks46, masks47, masks48, masks49]
 
-def mask (k : Nat) := (blocks[k/1024]?.getD #[])[k%1024]?.getD 0
+/-- A block stores up to 32 masks of equal width. Its low eleven bits
+give the width, which can vary between blocks. -/
+def mask (k : Nat) :=
+  let b := (blocks[k/1024]?.getD #[])[k%1024/32]?.getD 0
+  let width := b%2048
+  (b >>> (11+width*(k%32))) % 2^width
 
 /-- Width 15 marks a cut outside the bank. Every used cut must have a
 smaller width and a certificate for that precise mask. -/

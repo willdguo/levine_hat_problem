@@ -21,10 +21,20 @@ for l in open(str(_R3WORK / 'levine-r3-sparse-list')):
  k,j,W,need,n,*selected=map(int,l.split());assert n==len(selected)
  mask=sum((1<<x)|(1<<(2*W-1-x)) for x in selected)
  d[ids[f'{k},{j}']]=mask
+def packMasks(xs):
+ blocks=[]
+ for j in range(0,len(xs),32):
+  group=xs[j:j+32]
+  width=max(1,max(m.bit_length() for m in group))
+  assert width<2048
+  packed=width+sum(m<<(11+width*i) for i,m in enumerate(group))
+  assert all((packed>>(11+width*i))%(1<<width)==m for i,m in enumerate(group))
+  blocks.append(packed)
+ return blocks
 for st in range(0,len(d),1024):
  part=st//1024
  out=['namespace Levine.RankThreeSparse','',f'def masks{part} : Array Nat := #[']
- for i in range(st,min(st+1024,len(d)),8):out.append('  '+', '.join(hex(n) for n in d[i:i+8])+',')
+ for n in packMasks(d[st:st+1024]):out.append('  '+hex(n)+',')
  out[-1]=out[-1][:-1]+']'
  out+=['','end Levine.RankThreeSparse']
  write(P/f'RankThreeSparseData/Masks{part:02d}.lean',out)
@@ -39,7 +49,12 @@ for k in range(32768):
 ps=range((len(d)+1023)//1024)
 out=[*[f'import Levine.RankThreeSparseData.Masks{i:02d}' for i in ps],'','namespace Levine.RankThreeSparse','',
   'private def blocks : Array (Array Nat) := #['+', '.join(f'masks{i}' for i in ps)+']','',
-  'def mask (k : Nat) := (blocks[k/1024]?.getD #[])[k%1024]?.getD 0','',
+  '/-- A block stores up to 32 masks of equal width. Its low eleven bits',
+  'give the width, which can vary between blocks. -/',
+  'def mask (k : Nat) :=',
+  '  let b := (blocks[k/1024]?.getD #[])[k%1024/32]?.getD 0',
+  '  let width := b%2048',
+  '  (b >>> (11+width*(k%32))) % 2^width','',
   '/-- Width 15 marks a cut outside the bank. Every used cut must have a',
   'smaller width and a certificate for that precise mask. -/',
   'private def caps : Nat :=']
