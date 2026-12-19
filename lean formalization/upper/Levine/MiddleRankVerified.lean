@@ -1,6 +1,7 @@
 import Levine.ChartWalshData.Selection
 import Levine.LocalDoubleData.Selection
 import Levine.MiddleRankReceipts
+import Levine.RankFourLocalData.Complete
 
 /-! Collect the independent tests for dimensions four to six. In each
 test the rank and index are tied to the quotient basis in its conclusion. -/
@@ -11,8 +12,12 @@ open SpaceCensus PhysicalChartRanks
 def costs (r : ℕ) : Verified r :=
   Verified.ofReceipts (MiddleRankCosts.receipts r) (MiddleRankCosts.checked_of_selected (r := r))
 
+def localPrices : (r : ℕ) → Verified r
+  | 4 => Verified.ofReceipts RankFourLocal.receipts RankFourLocal.checked_of_selected
+  | r => Verified.empty r
+
 def index (r : ℕ) : Verified r :=
-  Verified.ofList [walsh r, costs r]
+  Verified.ofList [walsh r, costs r, localPrices r]
 
 def selected (r k : ℕ) : Bool :=
   (index r).bits.testBit k || LocalDoubleCut.selected r k
