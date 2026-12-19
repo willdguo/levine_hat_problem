@@ -14,7 +14,7 @@ set_option maxHeartbeats 0
 
 def count (r : ℕ) := ((List.range (Archive.count r)).filter (remaining r)).length
 
-theorem three_count : count 3 = 819 := RankThreeVerified.count
+theorem three_count : count 3 = 783 := RankThreeVerified.count
 
 open private short4 short6 from Levine.IncidenceReceipts
 
@@ -59,8 +59,8 @@ private theorem exact_count {r n : ℕ} (test : ℕ → Bool)
   rw [same]
   exact h
 
-theorem four_count : count 4 = 2516 := exact_count four four_eq (by decide +kernel)
-theorem four_count_le : count 4 ≤ 2516 := four_count.le
+theorem four_count : count 4 = 2471 := exact_count four four_eq (by decide +kernel)
+theorem four_count_le : count 4 ≤ 2471 := four_count.le
 
 theorem six_count : count 6 = 280 := exact_count six six_eq (by decide +kernel)
 theorem six_count_le : count 6 ≤ 280 := six_count.le
@@ -82,8 +82,8 @@ theorem five_eq (k : ℕ) (hk : k < Archive.count 5) :
     CertifiedCensus.remaining, IncidenceCensus.remaining, IncidenceCensus.shortCut,
     IncidenceCensus.weightedStar, discharged, twoNormals, dm]
 
-theorem five_count : count 5 = 2178 := exact_count five five_eq (by decide +kernel)
-theorem five_count_le : count 5 ≤ 2178 := five_count.le
+theorem five_count : count 5 = 2168 := exact_count five five_eq (by decide +kernel)
+theorem five_count_le : count 5 ≤ 2168 := five_count.le
 
 theorem seven_rows : (List.range (Archive.count 7)).filter (remaining 7) = [] := by
   decide +kernel

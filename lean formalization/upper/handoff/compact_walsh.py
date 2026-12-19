@@ -21,12 +21,12 @@ def encode(pair):
     return (result << 8) | len(equations)
 
 
-def emit(rows, weights, r, k, out=OUT):
+def emit(rows, weights, r, k, out=OUT, linear=False):
     cost, basis, masks = rows[r, k]
     raw = cuts(basis)
     words = list(map(int, raw))
     top = caps(raw, weights)
-    exceptions, codes, losses = {}, {}, {}
+    exceptions, codes, losses, sections = {}, {}, {}, {}
 
     def handle(dual):
         pair = conflict(words, dual)
@@ -34,12 +34,18 @@ def emit(rows, weights, r, k, out=OUT):
             mask = sum(1 << i for i in range(len(words))
                        if all((i & v).bit_count() % 2 == 0 for v in dual))
             witness = groups(words, mask)
+            if witness is None and linear:
+                import polar_linear
+                certificate = polar_linear.groups(words, mask)
+                if certificate is not None:
+                    exceptions[dual] = 2 * sections.setdefault(certificate, len(sections)) + 1
+                    return
             if witness is None:
                 raise ValueError(f"unpaid lift {dual} in chart {r}/{k}")
             code = 256 * losses.setdefault(witness, len(losses))
         else:
             code = encode(pair)
-        exceptions[dual] = codes.setdefault(code, len(codes))
+        exceptions[dual] = (2 if linear else 1) * codes.setdefault(code, len(codes))
 
     ids = choose(top, weights, masks, on_missing=handle) or [0]
     code = plan_tree(top[:, ids], weights[ids], masks, exceptions)
@@ -50,9 +56,24 @@ def emit(rows, weights, r, k, out=OUT):
     certs = ",\n  ".join(f"⟨{packed(weights[j], 16)}, {packed(top[:, j], 32)}⟩" for j in ids)
     values = ",\n  ".join(hex(v) for v in codes)
     checks = ",\n  ".join(losses)
-    name = f"Compact{r}_{k}"
+    kind = "LinearPivot" if linear else "Compact"
+    name = f"{kind}{r}_{k}"
+    module = "ChartWalshLinear" if linear else "ChartWalshCompact"
+    cert = f"(Pivot.Compact.safe patterns{r} evidence)"
+    guard = f"(evidence.accept {k})"
+    extra = ""
+    if linear:
+        lines = ",\n  ".join(sections)
+        extra = f"""private def sections : Array (List (LocalDoubleCut.Polar.LinearGroup {r})) := #[
+  {lines}]
+
+private def route := Pivot.Spaces.alternate (evidence.accept {k}) (Pivot.linearCheck {k} sections)
+
+"""
+        guard = "route"
+        cert = f"({cert}.alternate (Pivot.linear_safe patterns{r} sections))"
     print(name, len(ids), len(codes), len(losses), len(code), flush=True)
-    text = f"""import Levine.ChartWalshCompact
+    text = f"""import Levine.{module}
 import Levine.Quotient.Archive.Dims{r}
 
 namespace Levine.ChartWalshPrice.{name}
@@ -69,16 +90,16 @@ private def evidence : Pivot.Compact {r} := ⟨#[
   {values}], #[
   {checks}]⟩
 
-private def hints : Guide := #[
+{extra}private def hints : Guide := #[
   {blocks}]
 
 private theorem valid_prices : fastValid {r} {k} plan = true := by kernel_check_true
-private theorem all_lifts : Pivot.Spaces.check {r} plan (evidence.accept {k}) hints = true := by kernel_check_true
+private theorem all_lifts : Pivot.Spaces.check {r} plan {guard} hints = true := by kernel_check_true
 
 theorem checked : PhysicalChartRanks.Checked (Archive.basis {r} {k}) :=
   Pivot.Spaces.checked (Archive.dims{r} {k} (by decide) (by decide))
-    patterns{r} plan (evidence.accept {k}) hints valid_prices
-    (Pivot.Compact.safe patterns{r} evidence) all_lifts
+    patterns{r} plan {guard} hints valid_prices
+    {cert} all_lifts
 
 end Levine.ChartWalshPrice.{name}
 """
@@ -88,7 +109,8 @@ end Levine.ChartWalshPrice.{name}
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("keys", nargs="+", metavar="rank/index")
+    parser.add_argument("--linear", action="store_true")
     args = parser.parse_args()
     rows, weights = data()
     for key in args.keys:
-        emit(rows, weights, *map(int, key.split("/")))
+        emit(rows, weights, *map(int, key.split("/")), linear=args.linear)

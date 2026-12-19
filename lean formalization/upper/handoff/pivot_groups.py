@@ -1,7 +1,8 @@
 """Group Walsh pilot proofs without changing their individual statements.
 
 Run python3 -B handoff/pivot_groups.py 5/4106,3453,3979 from the upper
-project. Prefix a group with m to include forbidden minor witnesses.
+project. Prefix a group with m to include forbidden minor witnesses, or c for
+compact binary equations and signed losses.
 """
 from argparse import ArgumentParser
 from pathlib import Path
@@ -9,18 +10,20 @@ from tempfile import TemporaryDirectory
 
 from adaptive_walsh import OUT, data
 import mixed_walsh
+import compact_walsh
 import pivot_walsh
 
 
 def combine(rows, weights, group, out=OUT):
-    mixed = group.startswith("m")
-    rank, keys = group.removeprefix("m").split("/")
+    tag = group[:1] if group.startswith(("m", "c")) else ""
+    rank, keys = group.removeprefix(tag).split("/")
     rank = int(rank)
     keys = list(map(int, keys.split(",")))
     if len(set(keys)) != len(keys) or rank not in (4, 5, 6):
         raise ValueError(group)
-    kind = "Mixed" if mixed else "Pivot"
-    generate = mixed_walsh.emit if mixed else pivot_walsh.emit
+    kind, generate = {"m": ("Mixed", mixed_walsh.emit),
+                      "c": ("Compact", compact_walsh.emit),
+                      "": ("Pivot", pivot_walsh.emit)}[tag]
     imports, entries = [], []
     with TemporaryDirectory() as tmp:
         for k in keys:
@@ -38,7 +41,7 @@ def combine(rows, weights, group, out=OUT):
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("groups", nargs="+", metavar="[m]rank/id,id,...")
+    parser.add_argument("groups", nargs="+", metavar="[m|c]rank/id,id,...")
     args = parser.parse_args()
     rows, weights = data()
     for group in args.groups:
