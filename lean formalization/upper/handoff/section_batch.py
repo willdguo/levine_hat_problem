@@ -148,6 +148,10 @@ def _record(words, dual, weighted=None, shared=False):
             hit = UNIFORM, [(8 * loss, group) for loss, group in proof[1]]
         elif weighted is not None and proof is not None:
             hit = weighted(address)
+            if hit is None:
+                # The first contradiction selected by elimination depends
+                # on row order. Retry the deterministic shuffle above.
+                hit = weighted({v: address[v] for v in cuts})
     if hit is None:
         return mask, None
     weights, selected = hit
