@@ -69,7 +69,12 @@ def ticket(words, mask):
     # the basis among cuts missing the first edge first also changes
     # which disjoint groups the greedy elimination finds.
     mirror = (19, 6, 0, 12, 0, 19, 13, 0, 8, 4, 6, 4, 6, 6, 0)
-    return _ticket(words, mask, [mirror], even_first=True)
+    found = _ticket(words, mask, [mirror], even_first=True)
+    if found is not None:
+        return found
+    # The final exception in chart 4/194 admits this price. Recompute
+    # the disjoint parity groups and the score for the supplied mask.
+    return _ticket(words, mask, [(0, 4, 1, 4, 1, 1, 0, 1, 0, 4, 1, 4, 1, 1, 0)])
 
 
 def _ticket(words, mask, candidates, even_first=False):
