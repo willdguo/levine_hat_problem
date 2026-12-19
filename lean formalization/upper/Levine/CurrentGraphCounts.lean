@@ -55,13 +55,13 @@ private theorem receipt_bound (r : ℕ) (lo : 4 ≤ r) (hi : r ≤ 6) :
   rw [← eq]
   exact List.length_filter_le ..
 
-theorem four_count_le : count 4 ≤ 4143 :=
+theorem four_count_le : count 4 ≤ 3955 :=
   (receipt_bound 4 (by decide) (by decide)).trans (by decide +kernel)
 
-theorem five_count_le : count 5 ≤ 2493 :=
+theorem five_count_le : count 5 ≤ 2468 :=
   (receipt_bound 5 (by decide) (by decide)).trans (by decide +kernel)
 
-theorem six_count_le : count 6 ≤ 296 :=
+theorem six_count_le : count 6 ≤ 287 :=
   (receipt_bound 6 (by decide) (by decide)).trans (by decide +kernel)
 
 theorem seven_rows : (List.range (Archive.count 7)).filter (remaining 7) = [2] := by
