@@ -5,6 +5,7 @@ import numpy as np
 
 from adaptive_walsh import OUT, caps, cuts, data, packed as pack, tables
 from bundle_walsh import addresses, routes
+from exterior_hints import EXTRA
 from middle_rows import bases
 from pivot_intervals import combine
 from vertex_walsh import pool, spectrum
@@ -371,6 +372,9 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
     if graphic and (r != 4 or not pages):
         raise ValueError("expected rank four with the full image")
     graphic_payments = [] if sparse_occupancy else None
+    # Fixed-space replays retain their original exception lists.
+    if not fixed and (r, k) in EXTRA:
+        weights = np.vstack((weights, np.asarray(EXTRA[r, k], dtype=np.int32)))
     cost, words, certs, prices, choices, misses = propose(
         rows, weights, r, k, 4 if pages else 3, graphic, filters, chosen, page_pivots,
         graphic_payments)
