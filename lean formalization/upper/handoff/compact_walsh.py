@@ -43,6 +43,41 @@ def paginate(codes, exceptions, stride):
     return pages
 
 
+def certified_tickets(tickets, rank, k):
+    """Prove each weighted parity group in a separate kernel reduction."""
+    lines, records = [], []
+    for j, ((price, groups), mask) in enumerate(tickets):
+        tag = f"entry{j}"
+        p = f"{tag}Price"
+        xs = f"{tag}Groups"
+        valid = f"LocalDoubleCut.Polar.Price.valid {k} {hex(mask)} {p}"
+        kind = f"LocalDoubleCut.Polar.LinearGroup {rank}"
+        lines.append(f"private def {p} : PhysicalCutMasks.Exterior.Certificate := {price}")
+        names = []
+        for i, group in enumerate(groups):
+            g = f"{tag}Group{i}"
+            names.append(g)
+            lines.append(f"private def {g} : {kind} := {group}")
+            lines.append(f"private theorem {g}Ok : {valid} {g} = true := by kernel_check_true")
+        lines.append(f"private def {xs} := ([{', '.join(names)}] : List ({kind}))")
+        lines.append(f"private theorem {tag}Balance : Pivot.balance {hex(mask)} {p} {xs} "
+                     "= true := by kernel_check_true")
+        lines.append(f"private theorem {tag}Shape : ChartWalshPrice.shape {rank} "
+                     f"(fastColumn {rank} {k}) {p} = true := by kernel_check_true")
+        proof = [f"private theorem {tag}Valid : {xs}.all ({valid}) = true := by",
+                 f"  unfold {xs}"]
+        proof.extend(f"  refine Pivot.valid_cons {g}Ok ?_" for g in names)
+        proof.append("  rfl")
+        lines.append("\n".join(proof))
+        lines.append(f"private def {tag} : Pivot.Ticket {rank} {k} :=\n"
+                     f"  ⟨{hex(mask)}, {p}, {xs}, Pivot.paid_of_groups {p} {xs} "
+                     f"{tag}Shape {tag}Valid {tag}Balance⟩")
+        records.append(tag)
+    lines.append(f"private def tickets : Array (Pivot.Ticket {rank} {k}) := #[{', '.join(records)}]")
+    lines.append("private def prices := Pivot.Spaces.alternate route (Pivot.paidMask tickets)")
+    return "\n\n".join(lines) + "\n\n"
+
+
 def emit(rows, weights, r, k, out=OUT, linear=False, weighted=False, stream=False):
     linear = linear or weighted
     star = (r, k) == (4, 4406)
@@ -82,7 +117,7 @@ def emit(rows, weights, r, k, out=OUT, linear=False, weighted=False, stream=Fals
                 import polar_price
                 ticket = polar_price.ticket(words, mask)
                 if ticket is not None:
-                    exceptions[dual] = 2 * tickets.setdefault(ticket, len(tickets)) + 1
+                    exceptions[dual] = 2 * tickets.setdefault((ticket, mask), len(tickets)) + 1
                     return
             if witness is None:
                 raise ValueError(f"unpaid lift {dual} in chart {r}/{k}")
@@ -136,16 +171,10 @@ private def route := Pivot.Spaces.alternate {guard} (Pivot.linearCheck {k} secti
         guard = "route"
         cert = f"(Pivot.Spaces.Safe.alternate {cert} (Pivot.linear_safe patterns{r} sections))"
     if weighted:
-        module = "ChartWalshWeighted"
-        lines = ",\n  ".join(f"({p}, {ws})" for p, ws in tickets)
-        extra += f"""private def tickets : Array (Pivot.WeightedEntry {r}) := #[
-  {lines}]
-
-private def prices := Pivot.Spaces.alternate route (Pivot.weightedCheck {k} tickets)
-
-"""
+        module = "ChartWalshTickets"
+        extra += certified_tickets(tickets, r, k)
         guard = "prices"
-        cert = f"(Pivot.Spaces.Safe.alternate {cert} (Pivot.weighted_safe patterns{r} tickets))"
+        cert = f"(Pivot.Spaces.Safe.alternate {cert} (Pivot.paidMask_safe patterns{r} tickets))"
     if stream:
         module += "\nimport Levine.ChartWalshPeak"
     if star:

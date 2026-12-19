@@ -56,6 +56,18 @@ Comparing the two halves of the table and repeating this operation [leaves sixte
 
 To try this calculation on an ordinary generated chart, run `python3 -B handoff/parallel_pivot.py` with the module stem. Its stricter size test can reject a price accepted by the scalar checker. The proof then needs the ordinary generator or a different price.
 
+## Reusing parity checks
+
+A frequency mask with just one bit set has the form $2^j$. Its residue modulo 1,061 gives a convenient address in a [table of proposed indices](../Levine/ChartWalshSingleton.lean). The checker raises two to the proposed power and compares it with the original mask. If the comparison fails, it uses the original logarithm. Thus the proof works for any table, even one with collisions.
+
+To check a cycle, [split its fifteen bits](../Levine/ChartWalshStripes.lean) into three consecutive groups of five. Each group selects one of 32 sums of incidence columns. Taking the XOR of the three selected sums recovers the calculation on all fifteen edges. The theorem `cachedScan_eq` proves equality for every sequence of endpoint equations.
+
+The [weighted price checker](../Levine/ChartWalshTickets.lean) permits a separate Lean theorem for each group of equations. It checks the price bound, disjointness and combined loss for that same cut space. The search can use the resulting proof only if the cut mask agrees exactly. For interval proofs, `python3 -B handoff/quick_pivot.py` applies the two lookup optimizations after `parallel_pivot.py`.
+
+## Permuting larger tables
+
+A controlled flip exchanges the entries whose addresses differ at one bit when a second bit is set. The lemma [`run_any`](../Levine/ChartWalshWide.lean) tracks a sequence of such operations for any number of address bits. The [table construction](../Levine/ChartWalshPlane.lean) places a chosen syndrome on the low bits, repeats its entries and permutes them. The theorem `plane_read` identifies each resulting entry with a coefficient from the original table.
+
 ## Reproduction
 
 The following examples run from the upper project. The Python generators use NumPy and propose witnesses. Each Lean module contains all the data needed to verify its theorem with the pinned toolchain.

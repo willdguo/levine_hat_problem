@@ -68,8 +68,8 @@ def probe(cuts):
     return extend(words, base[1], base[0])
 
 
-def groups(words, mask, selected=None):
-    """Return a Lean literal of type List (Polar.LinearGroup r).
+def group_entries(words, mask, selected=None):
+    """Return the Lean literals of the individual parity groups.
 
     Each non-basis target is added as a separate row with a checked
     relation to the basis, so Lean can use an arbitrary linear section.
@@ -107,4 +107,11 @@ def groups(words, mask, selected=None):
         eqs = ", ".join(f"⟨{a}, {b}, {h}⟩" for a, b, h in eq)
         rels = ", ".join(relations)
         out.append(f"⟨⟨{len(rows)}, !{ids}, !{targets}, [{eqs}], {loss}, {hex(support)}⟩, [{rels}]⟩")
+    return tuple(out)
+
+
+def groups(words, mask, selected=None):
+    out = group_entries(words, mask, selected)
+    if out is None:
+        return None
     return "[" + ",\n    ".join(out) + "]"

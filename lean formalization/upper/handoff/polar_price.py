@@ -66,8 +66,8 @@ def ticket(words, mask):
         answer = polar_linear.extend(subset, [], (excess + 4) // 5, penalty)
         if answer is None or answer[0] > 0:
             continue
-        groups = polar_linear.groups(words, mask, answer[1])
-        if best is not None and len(best[1]) <= len(groups):
+        groups = polar_linear.group_entries(words, mask, answer[1])
+        if best is not None and len(",\n    ".join(best[1])) <= len(",\n    ".join(groups)):
             continue
         upper = [penalty(w)[0] for w in words]
         assert all(0 <= a < 1 << 31 for a in upper)
