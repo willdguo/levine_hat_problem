@@ -2,7 +2,20 @@
 
 Work resumed on December 11 from main at `61bc6134`. The unrestricted upper bound is open in Lean.
 
-`Levine.UpperGraphCases` applies the combined book price theorem to the upper bound and to the game value. Its hypothesis is `Levine.PhysicalRemainder.Required`. The seating certificates and `UpperProgress` passed. The combined book ledgers and the new entry point still need a full build. The additional checks have passed through `BookPairProgress.ResidualSupport0027`. When joining ranges, `ResidualTransfers.ExactAppend` makes the absolute indices explicit so the kernel only has to reduce two short sums. `ResidualArithmetic0025` and `ResidualArithmetic0027` each passed in under two seconds after this change. The graph obligation covers quotient ranks three through seven. The kernel checked `Levine.PhysicalRemainder.seven_rows` in `CurrentGraphCounts.lean`. Its remaining list is now exactly `[0, 2]`. Both `seven_rows` and the transfer `PhysicalRemainder.marked` use only `propext`, `Classical.choice` and `Quot.sound`.
+The entry point for the current proof is [UpperRemaining](../Levine/UpperRemaining.lean). Its two inputs are the classification of the remaining physical graphs and the price or low-score alternative for 36 more book diagrams. The 86 original diagrams are filtered using two verified collections of 21 and 22 prices, followed by seven individual transfer proofs. Lean checks the length of the resulting list and proves that it has no repeats. For the price checker and its replay instructions see [BOOKS_CACHE.md](BOOKS_CACHE.md). The source target `Levine.UpperGraphCases` still needs the entire transfer collection before it can supply the book hypothesis.
+
+In rank seven, `RankSevenTwo.Proper` now covers every proper image. The full image has separate score and graph checks. The price and exception calculations for row 0 are independent of row 2. [CurrentGraphCounts](../Levine/CurrentGraphCounts.lean) states exactly which indices remain in rank seven.
+
+The [middle-rank index](../Levine/MiddleRankIndex.lean) requires a proof about the precise quotient attached to each set bit. The mixed cost checks have passed for 155 representatives in rank four, three in rank five and three in rank six. The first 25 certified rows combining two normals and forbidden minors are also connected. See [MIDDLE_RANKS.md](MIDDLE_RANKS.md) for discovery and replay instructions. In rank four, the marked-edge table now covers all 5,952 indices, with 413 selected prices.
+
+The adaptive checker compares the incidence masks once per rank. `ChartWalshColumns.fastColumn_eq` proves that doubling the column at each step gives the same answer as reading every entry. Use the command below to regenerate the adaptive rows and their selection theorem. The original row 4/3498 is read from its checked source.
+
+```sh
+python3 -B handoff/adaptive_walsh.py --registry 4/1102 4/3270 4/4648 4/5278 5/460 \
+  --batch 4/2043,2135,2744,2828,3136,3279,3753,3777,3878,4790 \
+  --batch 4/4818,4825,4853,4915,4955,4986,5116,5368,5474,5912 \
+  --batch 4/2700,3100,640,4267,3131,3836,5400
+```
 
 Use Lean 4.24.0 and the pinned dependencies in this directory. The previous build notes are in [BUILD.md](BUILD.md). The following targeted builds passed with local dependency caches.
 
