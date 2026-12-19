@@ -1,3 +1,5 @@
+import Levine.ChartWalshData.Parallel4_2383
+import Levine.ChartWalshData.Parallel6_60
 import Levine.ChartWalshData.Selection
 import Levine.LocalDoubleData.Selection
 import Levine.MiddleRankReceipts
@@ -16,8 +18,15 @@ def localPrices : (r : ℕ) → Verified r
   | 4 => Verified.ofReceipts RankFourLocal.receipts RankFourLocal.checked_of_selected
   | r => Verified.empty r
 
+def parallel : (r : ℕ) → Verified r
+  | 4 => Verified.ofList [
+      Verified.single ChartWalshPrice.Parallel4_2383.checked]
+  | 6 => Verified.ofList [
+      Verified.single ChartWalshPrice.Parallel6_60.checked]
+  | r => Verified.empty r
+
 def index (r : ℕ) : Verified r :=
-  Verified.ofList [walsh r, costs r, localPrices r]
+  Verified.ofList [walsh r, costs r, localPrices r, parallel r]
 
 def selected (r k : ℕ) : Bool :=
   (index r).bits.testBit k || LocalDoubleCut.selected r k
