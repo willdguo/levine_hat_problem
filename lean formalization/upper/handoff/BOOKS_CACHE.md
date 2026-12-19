@@ -27,7 +27,7 @@ The 25 original multi-module ledger checks use `Projected.append_exact` to join 
 
 ## Checking independent parts
 
-The 43 regenerated ledgers have 302 independent targets once their shared dependencies are available. The partitioner assigns each arithmetic page, large endpoint tree or small combined check to exactly one worker. It estimates cost from the dimension, ticket count and number of saved search positions. The assignments depend only on the source files.
+The 43 regenerated ledgers have 299 independent targets once their shared dependencies are available. The partitioner assigns each arithmetic page, large endpoint tree or small combined check to exactly one worker. It estimates cost from the dimension, ticket count and number of saved search positions. The assignments depend only on the source files.
 
 ```sh
 python3 handoff/book_jobs.py --parts 8
@@ -38,7 +38,7 @@ The first command lists all assignments without building. The second runs the th
 
 ## Sharing the three maxima across a family
 
-`BookPairEndpointFamily.lean`, `BookPairEndpointPacked.lean`, `BookPairEndpointGroup.lean` and `BookPairEndpointLedger.lean` prove an alternative arithmetic check for tickets that differ in the endpoints of one slot. The direct ledger pages use their original ticket order and the cached checkers above. Row 9 uses the symmetry argument described below. The family check is independently available for ledgers organized by common prefix.
+`BookPairEndpointFamily.lean`, `BookPairEndpointPacked.lean`, `BookPairEndpointGroup.lean` and `BookPairEndpointLedger.lean` prove an alternative arithmetic check for tickets that differ in the endpoints of one slot. The direct ledger pages use their original ticket order and the cached checkers above. Rows 8 and 9 use the symmetry argument described below. The family check is independently available for ledgers organized by common prefix.
 
 Fix a price, a slot, and all the other edges. For each input word, the only quantity still depending on the final endpoints is the difference of two Boolean indicators. It takes one of the three values −1, 0 and +1. Compute three upper bounds, one for each possibility. `bounds_of_checked` proves these are valid from three packed integer comparisons. `select_peak` proves that bit masks select the appropriate bound separately for each word. `supported_of_approved` turns the sum of the selected bounds into the physical ticket inequality.
 
@@ -103,3 +103,16 @@ python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.Row0009
 `BookPairFastTransfer.lean` proves a shorter calculation of the same ticket condition for joint entries. Each action comes with a word holding the images of 16 possible hat labels and eight slots. `Fast.valid` checks that word against the verified action. For a joint ticket the checker converts each base-2048 digit into the renamed slot and endpoints. It compares the resulting list with the representative's digits up to permutation. The theorem `Fast.inspect_ok` proves that this implies the original condition, including dimension, price and ceiling.
 
 The optional generator flags `--compact`, `--fast` and `--page-size` select a smaller generating set, the packed test, and the size of each independent arithmetic file. The original proof of every action remains a Lean kernel check. Generated windows are joined using exact interval endpoints.
+
+Row 8 uses the packed checker. Two generators suffice for the twelve-element group. It requires 206 direct singleton prices and 4,556 direct joint prices for the 10,647 original tickets. The endpoint proof verifies nine subtrees and transports twelve solutions. To reproduce and compare all six generated orbit files and the final theorem, run the following commands from the upper project.
+
+```sh
+scratch=$(mktemp -d)
+python3 handoff/book_orbits.py 8 --directory "$scratch" --compact --fast --page-size 4096
+python3 handoff/book_subtrees.py 8 --out "$scratch/OrbitSearch0008.lean" --row-proof "$scratch/Row0008.lean"
+for file in "$scratch"/*.lean
+do
+  cmp "$file" "Levine/ResidualTransfers/$(basename "$file")"
+done
+python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.Row0008
+```
