@@ -1,0 +1,67 @@
+"""Skip a syndrome image only after proving descent by a chart symmetry."""
+import numpy as np
+
+from fixed_signed import stabilizer
+from middle_rows import bases, span
+from orbit_walsh import _moves
+from rank4.rotations import move, rot
+
+
+def schedule(r, k, count, pinned=()):
+    """Choose a short list of moves decreasing all nonminimal image masks."""
+    group = stabilizer(r, k)
+    masks = np.array([sum((1 << x) >> 1 for x in span(ss)) for ss in bases()[:count]])
+    # Every separately imported graph search must keep its image.
+    keep = {sum(1 << ((x % 16) - 1) for x in dual) for dual in pinned}
+    covered = move(masks, group) < masks
+    covered[:, np.isin(masks, list(keep))] = False
+    omitted = {}
+    while covered.any():
+        counts = covered.sum(axis=1)
+        j = min(np.flatnonzero(counts == counts.max()), key=lambda i: len(rot[group[i]]))
+        for p in np.flatnonzero(covered[j]):
+            omitted[int(p)] = int(group[j])
+        covered[:, covered[j].copy()] = False
+    print(f"{r}/{k} image descent: kept {count - len(omitted)} of {count} "
+          f"with {len(set(omitted.values()))} moves", flush=True)
+    return omitted
+
+
+def finish(r, k, words, omitted, resolved, rotation, layout):
+    """Use a checked move or a checked numerical proof at each of 67 indices."""
+    address = {x: j for j, x in enumerate(words)}
+    units = [words[1 << j] for j in range(r + 4)]
+    text = ""
+    names = {}
+    for g in sorted(set(omitted.values())):
+        row = move(units, np.array([g]))[0]
+        steps = _moves([address[x] for x in row])
+        name = f"descent{len(names)}"
+        names[g] = name
+        text += f"""private def {name} : GraphCutSpan.Fixed.Symmetry.Action {r} :=
+  ⟨{rot[g]}, {steps}⟩
+private theorem {name}_ok : {name}.valid {k} = true := by kernel_check_true
+
+"""
+    tail = "Star.Tail.done"
+    for p in reversed(range(67)):
+        if p in omitted:
+            name = names[omitted[p]]
+            first = f"Or.inr (Star.smaller {name}_ok (by kernel_check_true))"
+        elif p in resolved:
+            first = f"Or.inl (Or.inr {resolved[p]})"
+        else:
+            first = "Or.inl (Or.inl (by kernel_check_true))"
+        tail = f"(Star.Tail.step (a:={p}) (by decide) ({first})\n      {tail})"
+    return text + f"""private theorem finished : Star.Tail (fun p =>
+    (Star.test {rotation} plan pool guard hints bank p = true ∨
+      Star.Resolved {r} {k} (pool.extend plan p) guard p) ∨ Star.Redirect {r} {k} (pool.extend plan p) p) 0 :=
+    {tail}
+
+theorem checked : PhysicalChartRanks.Checked (Archive.basis {r} {k}) :=
+  Star.checked_of_descent (Archive.dims{r} {k} (by decide) (by decide))
+    patterns{r} plan pool guard hints (by decide +kernel) (Star.Pool.of_fast star_ok) valid guard_ok
+    (rot:={rotation}) {layout} bank (fun p => finished p (Nat.zero_le _))
+
+end Levine.ChartWalshPrice.SignedPivot{r}_{k}
+"""

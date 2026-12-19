@@ -96,6 +96,8 @@ def certificates(words, k, choices, filters, last, sparse=False, stacked=False):
     text = ""
     proof = f"(Star.Tail.step (a:=66) (by decide) {last} Star.Tail.done)"
     for p in reversed(range(51, 66)):
+        if p not in choices:
+            continue
         algorithm = "stacked" if stacked and len(filters[p]) > 1 else "sparse"
         tactic = (f"by\n  apply LocalDoubleCut.Six.test_of_{algorithm}\n  kernel_check_true"
                   if sparse else "by kernel_check_true")

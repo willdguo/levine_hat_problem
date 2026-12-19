@@ -80,7 +80,7 @@ def select(f, xs, reused):
 
 
 def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=None, page_pivots=None,
-            graphic_payments=None):
+            graphic_payments=None, omitted=()):
     cost, bs, masks = rows[r, k]
     masks = sorted(masks, key=lambda m: (m.bit_count(),m))
     if len(masks) > 66 and max_dim < 4:
@@ -181,7 +181,7 @@ def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=
         reused = np.zeros(len(weights)+len(entries), dtype=bool)
         reused[:len(weights)] = default
         for p, ss in enumerate(bases()):
-            if len(ss) != d or p >= len(masks):
+            if len(ss) != d or p >= len(masks) or p in omitted:
                 continue
             assert d == 0 or all((masks[p] >> x)&1 for x in ss)
             if d == 4:
@@ -322,6 +322,8 @@ def contracted_proofs(words, k, choices, filters, last, sparse=False, stacked=Fa
     text = ""
     proof = f"(Star.Tail.step (a:=66) (by decide) {last} Star.Tail.done)"
     for p in reversed(range(51,66)):
+        if p not in choices:
+            continue
         algorithm = "stacked" if stacked and len(filters[p]) > 1 else "sparse"
         tactic = (f"by\n    apply LocalDoubleCut.Five.test_of_{algorithm}\n    kernel_check_true"
                   if sparse else "by kernel_check_true")
@@ -346,7 +348,7 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
          frames=False, five=False, packed=False, six=False, six_pages=False,
          packed_rates=False, fast_packets=False, priced_packets=False, fixed=False,
          sparse_occupancy=False, stacked_occupancy=False, share=False, orbit=False,
-         small_sections=False):
+         small_sections=False, image_orbits=False):
     import batch_polar
     sparse_occupancy = sparse_occupancy or stacked_occupancy
     fast_packets = fast_packets or priced_packets
@@ -375,9 +377,17 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
     # Fixed-space replays retain their original exception lists.
     if not fixed and (r, k) in EXTRA:
         weights = np.vstack((weights, np.asarray(EXTRA[r, k], dtype=np.int32)))
+    omitted = {}
+    if image_orbits:
+        import image_walsh
+        pinned = ()
+        if fixed:
+            import fixed_space
+            pinned = fixed_space.FIXED[r, k]
+        omitted = image_walsh.schedule(r, k, len(rows[r,k][2]), pinned)
     cost, words, certs, prices, choices, misses = propose(
         rows, weights, r, k, 4 if pages else 3, graphic, filters, chosen, page_pivots,
-        graphic_payments)
+        graphic_payments, omitted)
     if orbit:
         import orbit_walsh
         pinned = ()
@@ -526,6 +536,21 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
     text += "\n".join(patterns) + "\n  | _ => ⟨0, none⟩\n\n"
     text += f"private def hints : Guide := #[{pack(hints,32)}]\n\n"
     check = f"Star.test {rot} plan pool guard hints bank"
+    if image_orbits:
+        text = text.replace("import Levine.PolarBatchData\n",
+                            "import Levine.ChartWalshImageCases\nimport Levine.PolarBatchData\n")
+        resolved = {p: f"resolved{p}" for p in (chosen or {}) if chosen[p]}
+        if contracted or six:
+            resolved.update({p: f"resolved{p}" for p in range(51, 66) if p in choices})
+        if pages:
+            resolved[66] = ("full" if graphic or five or six_pages
+                            else "(Star.resolved_of_pages full)")
+        text += image_walsh.finish(r, k, words, omitted, resolved, rot, ok)
+        if share:
+            from walsh_groups import contractions
+            text = contractions(text, r)
+        (out / (name + ".lean")).write_text(text)
+        return
     if frames:
         text += f"""private theorem finished : Star.Tail (fun p =>
     {check} p = true ∨ Star.Resolved 4 {k} (pool.extend plan p) guard p) 0 :=
@@ -607,6 +632,8 @@ if __name__ == "__main__":
                         help="transport residual cut masks to representatives under chart symmetries")
     parser.add_argument("--small-sections", action="store_true",
                         help="look for signed proofs using only three auxiliary cuts")
+    parser.add_argument("--image-orbits", action="store_true",
+                        help="use strict descent on syndrome images under chart symmetries")
     args = parser.parse_args()
     rows, weights = data()
     for key in args.keys:
@@ -616,4 +643,5 @@ if __name__ == "__main__":
              packed_rates=args.packed_rates, fast_packets=args.fast_packets,
              priced_packets=args.priced_packets, fixed=args.fixed,
              sparse_occupancy=args.sparse_occupancy, stacked_occupancy=args.stacked_occupancy,
-             share=args.share, orbit=args.orbit, small_sections=args.small_sections)
+             share=args.share, orbit=args.orbit, small_sections=args.small_sections,
+             image_orbits=args.image_orbits)
