@@ -32,6 +32,12 @@ Every vertex determines a cut, its star. For a proposed nonzero star, one can ch
 
 If the equations rule out some stars, a [signed degree bound](../Levine/LocalDoublePolarVertex.lean) can finish the proof. Suppose the physical cut space has dimension at least $d$ and each remaining nonzero star has weighted degree at least $b \ge 0$. An odd graph has at least $d+1$ vertices incident to edges. Sum their weighted degrees, counting vertices with equal stars separately. Every edge contributes its weight twice, even for negative weights. Therefore $b(d+1) \le 2\sum_e w_e$. A strict reverse inequality excludes the graph.
 
+## Choosing a certificate
+
+In a [linear section](POLAR_SECTIONS.md) every linear relation among cuts also holds among their lifted vertex words. The [weighted check](../Levine/ChartWalshWeighted.lean) can combine these relations with a different price for each cut space. The first test checks the price on every cut. The second checks the loss forced by the proposed groups of parity equations.
+
+For large files, `pivot_intervals.py` divides the test into consecutive ranges of the 67 possible images of the space of equations. The [joining theorem](../Levine/ChartWalshIntervals.lean) needs a proof from 0 up to 67. An omitted interval leaves the theorem inapplicable. Use `c` before the rank for the compact representation, `l` for linear sections and `w` to permit weighted prices. The optional `--stream` flag packs equations into pages and uses the binary score masks when several scores are needed.
+
 ## Reproduction
 
 The following examples run from the upper project. The Python generators use NumPy and propose witnesses. Each Lean module contains all the data needed to verify its theorem with the pinned toolchain.

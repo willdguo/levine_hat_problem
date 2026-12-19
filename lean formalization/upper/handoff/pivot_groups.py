@@ -14,7 +14,7 @@ import compact_walsh
 import pivot_walsh
 
 
-def combine(rows, weights, group, out=OUT):
+def combine(rows, weights, group, out=OUT, stream=False):
     tag = group[:1] if group.startswith(("m", "c")) else ""
     rank, keys = group.removeprefix(tag).split("/")
     rank = int(rank)
@@ -24,10 +24,15 @@ def combine(rows, weights, group, out=OUT):
     kind, generate = {"m": ("Mixed", mixed_walsh.emit),
                       "c": ("Compact", compact_walsh.emit),
                       "": ("Pivot", pivot_walsh.emit)}[tag]
+    if stream:
+        if tag != "c":
+            raise ValueError("only compact groups can use --stream")
+        kind = "Stream" + kind
+    options = {"stream": True} if stream else {}
     imports, entries = [], []
     with TemporaryDirectory() as tmp:
         for k in keys:
-            generate(rows, weights, rank, k, Path(tmp))
+            generate(rows, weights, rank, k, Path(tmp), **options)
             src = (Path(tmp) / f"{kind}{rank}_{k}.lean").read_text()
             header, body = src.split("\n\n", 1)
             if not imports:
@@ -42,7 +47,8 @@ def combine(rows, weights, group, out=OUT):
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("groups", nargs="+", metavar="[m|c]rank/id,id,...")
+    parser.add_argument("--stream", action="store_true")
     args = parser.parse_args()
     rows, weights = data()
     for group in args.groups:
-        combine(rows, weights, group)
+        combine(rows, weights, group, stream=args.stream)

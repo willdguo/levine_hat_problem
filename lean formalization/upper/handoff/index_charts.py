@@ -18,7 +18,7 @@ FILE = ROOT / "ChartWalshData" / "PivotSelection.lean"
 def source(name):
     if re.fullmatch(r"Chart[0-9]+", name):
         return f"RankFourUnsigned.{name}.Checked"
-    if not re.fullmatch(r"(?:Pivot|Mixed|Polar|SignedPivot|Compact|LinearPivot)(?:Batch)?[456]_[0-9]+", name):
+    if not re.fullmatch(r"(?:Pivot|Mixed|Polar|SignedPivot|(?:Stream)?(?:Compact|LinearPivot|WeightedPivot))(?:Batch)?[456]_[0-9]+", name):
         raise ValueError(f"unknown module {name}")
     return f"ChartWalshData.{name}"
 
@@ -38,18 +38,23 @@ def commands(names):
             calls["unsigned_charts"].append(name.removeprefix("Chart"))
             continue
         text = ROOT.joinpath(*src.split(".")).with_suffix(".lean").read_text()
-        rows = re.findall(r"^namespace Levine\.ChartWalshPrice\.(Pivot|Mixed|Polar|SignedPivot|Compact|LinearPivot)([456])_(\d+)$", text, re.M)
+        rows = re.findall(r"^namespace Levine\.ChartWalshPrice\.(Pivot|Mixed|Polar|SignedPivot|(?:Stream)?(?:Compact|LinearPivot|WeightedPivot))([456])_(\d+)$", text, re.M)
         kind, rank, _ = rows[0]
         key = rank + "/" + ",".join(k for _, _, k in rows)
+        stream = kind.startswith("Stream")
+        kind = kind.removeprefix("Stream")
+        suffix = " --stream" if stream else ""
         if "Batch" in name or "import Levine.ChartWalshIntervals" in text:
             cmd = "pivot_groups" if "Batch" in name else "pivot_intervals"
-            calls[cmd].append({"Mixed": "m", "Compact": "c", "Pivot": ""}[kind] + key)
+            calls[cmd + suffix].append({"Mixed": "m", "Compact": "c", "LinearPivot": "l", "WeightedPivot": "w", "Pivot": ""}[kind] + key)
+        elif kind == "WeightedPivot":
+            calls["compact_walsh --weighted" + suffix].append(key)
         elif kind == "LinearPivot":
-            calls["compact_walsh --linear"].append(key)
+            calls["compact_walsh --linear" + suffix].append(key)
         elif kind == "SignedPivot":
             calls["polar_walsh --signed"].append(key)
         else:
-            calls[kind.lower() + "_walsh"].append(key)
+            calls[kind.lower() + "_walsh" + suffix].append(key)
     for cmd, keys in sorted(calls.items()):
         script, *arguments = cmd.split()
         print(f"python3 -B handoff/{script}.py", *arguments, *keys)
@@ -67,7 +72,7 @@ def generate(names):
         if path.startswith("RankFourUnsigned."):
             proofs[4].append(path.removesuffix("Checked") + "checked")
             continue
-        rows = re.findall(r"^namespace Levine\.ChartWalshPrice\.((?:Pivot|Mixed|Polar|SignedPivot|Compact|LinearPivot)([456])_\d+)$",
+        rows = re.findall(r"^namespace Levine\.ChartWalshPrice\.((?:Pivot|Mixed|Polar|SignedPivot|(?:Stream)?(?:Compact|LinearPivot|WeightedPivot))([456])_\d+)$",
                           body, re.M)
         if not rows:
             raise ValueError(f"no checked charts in {path}")

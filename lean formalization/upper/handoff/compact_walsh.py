@@ -21,7 +21,33 @@ def encode(pair):
     return (result << 8) | len(equations)
 
 
-def emit(rows, weights, r, k, out=OUT, linear=False):
+def paginate(codes, exceptions, stride):
+    """Give each equation list one contiguous address in an 8192-bit page."""
+    offsets, pages, pos = [], [0], 0
+    for code in codes:
+        size = 8 + 35*(code % 256) if code % 256 else 24
+        assert code.bit_length() <= size <= 8192
+        if pos + size > 8192:
+            pages.append(0)
+            pos = 0
+        offsets.append(8192*(len(pages)-1) + pos)
+        pages[-1] |= code << pos
+        pos += size
+    for key, z in exceptions.items():
+        if z % stride == 0:
+            exceptions[key] = stride * offsets[z//stride]
+            assert exceptions[key] + 1 < 1 << 24
+    for code, index in zip(codes, offsets, strict=True):
+        v = pages[index//8192] >> (index % 8192)
+        assert code == v % (1 << (8 + 35*(v % 256) if v % 256 else 24))
+    return pages
+
+
+def emit(rows, weights, r, k, out=OUT, linear=False, weighted=False, stream=False):
+    linear = linear or weighted
+    star = (r, k) == (4, 4406)
+    tickets = {}
+    stride = 4 if weighted else 2 if linear else 1
     cost, basis, masks = rows[r, k]
     raw = cuts(basis)
     words = list(map(int, raw))
@@ -29,6 +55,10 @@ def emit(rows, weights, r, k, out=OUT, linear=False):
     exceptions, codes, losses, sections = {}, {}, {}, {}
 
     def handle(dual):
+        if star and dual == (70,):
+            # The guard checks the actual mask before ignoring the pointer.
+            exceptions[dual] = 0
+            return
         pair = conflict(words, dual)
         if pair is None:
             mask = sum(1 << i for i in range(len(words))
@@ -37,41 +67,91 @@ def emit(rows, weights, r, k, out=OUT, linear=False):
             if witness is None and linear:
                 import polar_linear
                 certificate = polar_linear.groups(words, mask)
+                if certificate is None:
+                    from random import Random
+                    subset = [w for i, w in enumerate(words) if mask >> i & 1]
+                    Random(0).shuffle(subset)
+                    answer = polar_linear.probe(subset)
+                    if answer is not None and answer[0] <= 0:
+                        certificate = polar_linear.groups(words, mask, selected=answer[1])
                 if certificate is not None:
-                    exceptions[dual] = 2 * sections.setdefault(certificate, len(sections)) + 1
+                    code = 2 * sections.setdefault(certificate, len(sections)) + 1
+                    exceptions[dual] = 2 * code if weighted else code
+                    return
+            if witness is None and weighted:
+                import polar_price
+                ticket = polar_price.ticket(words, mask)
+                if ticket is not None:
+                    exceptions[dual] = 2 * tickets.setdefault(ticket, len(tickets)) + 1
                     return
             if witness is None:
                 raise ValueError(f"unpaid lift {dual} in chart {r}/{k}")
             code = 256 * losses.setdefault(witness, len(losses))
         else:
             code = encode(pair)
-        exceptions[dual] = (2 if linear else 1) * codes.setdefault(code, len(codes))
+        exceptions[dual] = stride * codes.setdefault(code, len(codes))
 
     ids = choose(top, weights, masks, on_missing=handle) or [0]
+    records = paginate(codes, exceptions, stride) if stream else codes
     code = plan_tree(top[:, ids], weights[ids], masks, exceptions)
     used = sorted({j for j in code if j < 256})
     ids = [ids[j] for j in used]
     code = [used.index(j) if j < 256 else j for j in code]
     blocks = ",\n  ".join(packed(code[i:i+256], 32) for i in range(0, len(code), 256))
     certs = ",\n  ".join(f"⟨{packed(weights[j], 16)}, {packed(top[:, j], 32)}⟩" for j in ids)
-    values = ",\n  ".join(hex(v) for v in codes)
+    values = ",\n  ".join(hex(v) for v in records)
     checks = ",\n  ".join(losses)
     kind = "LinearPivot" if linear else "Compact"
+    if weighted:
+        kind = "WeightedPivot"
+    if stream:
+        kind = "Stream" + kind
     name = f"{kind}{r}_{k}"
     module = "ChartWalshLinear" if linear else "ChartWalshCompact"
-    cert = f"(Pivot.Compact.safe patterns{r} evidence)"
+    bank = "Stream" if stream else "Compact"
+    cert = f"(Pivot.{bank}.safe patterns{r} evidence)"
     guard = f"(evidence.accept {k})"
     extra = ""
+    if stream and len(losses) >= 4:
+        from middle_rows import exterior
+        peaks = [exterior(w)[0] for w in words]
+        planes = [sum(((value >> b) & 1) << i for i, value in enumerate(peaks))
+                  for b in range(4)]
+        fields = ", ".join(map(hex, planes))
+        extra = f"""private def scores : GraphCutSpan.Peaks := ⟨{fields}⟩
+
+private theorem scores_ok : Pivot.peakTable {r} {k} scores = true := by kernel_check_true
+
+"""
+        guard = f"(evidence.fast scores {k})"
+        cert = f"(Pivot.Stream.fast_safe patterns{r} evidence scores scores_ok)"
     if linear:
         lines = ",\n  ".join(sections)
-        extra = f"""private def sections : Array (List (LocalDoubleCut.Polar.LinearGroup {r})) := #[
+        extra += f"""private def sections : Array (List (LocalDoubleCut.Polar.LinearGroup {r})) := #[
   {lines}]
 
-private def route := Pivot.Spaces.alternate (evidence.accept {k}) (Pivot.linearCheck {k} sections)
+private def route := Pivot.Spaces.alternate {guard} (Pivot.linearCheck {k} sections)
 
 """
         guard = "route"
         cert = f"({cert}.alternate (Pivot.linear_safe patterns{r} sections))"
+    if weighted:
+        module = "ChartWalshWeighted"
+        lines = ",\n  ".join(f"({p}, {ws})" for p, ws in tickets)
+        extra += f"""private def tickets : Array (Pivot.WeightedEntry {r}) := #[
+  {lines}]
+
+private def prices := Pivot.Spaces.alternate route (Pivot.weightedCheck {k} tickets)
+
+"""
+        guard = "prices"
+        cert = f"({cert}.alternate (Pivot.weighted_safe patterns{r} tickets))"
+    if stream:
+        module += "\nimport Levine.ChartWalshPeak"
+    if star:
+        module += "\nimport Levine.LocalDoublePolarData.Star4406"
+        guard = f"(LocalDoubleCut.Polar.Star4406.guard {guard})"
+        cert = f"(LocalDoubleCut.Polar.Star4406.safe {cert})"
     print(name, len(ids), len(codes), len(losses), len(code), flush=True)
     text = f"""import Levine.{module}
 import Levine.Quotient.Archive.Dims{r}
@@ -86,7 +166,7 @@ set_option Elab.async false
 private def plan : Plan := ⟨{cost}, [
   {certs}]⟩
 
-private def evidence : Pivot.Compact {r} := ⟨#[
+private def evidence : Pivot.{bank} {r} := ⟨#[
   {values}], #[
   {checks}]⟩
 
@@ -110,7 +190,10 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("keys", nargs="+", metavar="rank/index")
     parser.add_argument("--linear", action="store_true")
+    parser.add_argument("--weighted", action="store_true")
+    parser.add_argument("--stream", action="store_true")
     args = parser.parse_args()
     rows, weights = data()
     for key in args.keys:
-        emit(rows, weights, *map(int, key.split("/")), linear=args.linear)
+        emit(rows, weights, *map(int, key.split("/")), linear=args.linear, weighted=args.weighted,
+             stream=args.stream)
