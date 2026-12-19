@@ -91,6 +91,10 @@ def emit(rows, weights, r, k, out=None):
     import parallel_pivot
     import pivot_intervals
     import quick_pivot
+    # Parallel.ready checks the total weight before the Walsh transform.
+    # In rank six the largest admissible sum is 8192.
+    if r == 6:
+        weights = weights[weights.sum(axis=1) <= 8192]
     cost, bs, masks = rows[r,k]
     raw = cuts(bs)
     top = caps(raw, weights)
