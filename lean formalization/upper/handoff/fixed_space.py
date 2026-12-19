@@ -1,0 +1,227 @@
+"""Generate the arithmetic part of a search at one fixed physical cut space.
+
+Lean checks the buckets, the span restriction and the lookup at every leaf.
+The stored layouts are proposed inputs to the separate signed check.
+"""
+
+from argparse import ArgumentParser
+from itertools import combinations
+from pathlib import Path
+import runpy
+
+import middle_rows as m
+
+HERE = Path(__file__).resolve().parent
+REPLAY = runpy.run_path(str(HERE / "graph_replay" / "levine-emit-low-proofs.py"))
+OUT = HERE.parent / "Levine" / "FixedSpaces"
+
+
+def space(r, k, dual):
+    words = [m.section(w) ^ c for w in m.span(m.entries(r)[k]) for c in m.SIMPLEX]
+    return {w: a for a, w in enumerate(words)
+            if all((a & u).bit_count() % 2 == 0 for u in dual)}
+
+
+def search(address):
+    """A proposal may be incomplete. Lean's independent traversal checks it."""
+    buckets = [[] for _ in range(15)]
+    for w, a in address.items():
+        if w:
+            buckets[(w & -w).bit_length() - 1].append((w, a))
+    allowed = REPLAY["closed_masks"](buckets)
+    layouts = []
+
+    def visit(once, done, last, lower, span, stars):
+        if done == 32767:
+            if len(span) == len(address):
+                layouts.append(stars)
+            return
+        e = ((done + 1) & ~done).bit_length() - 1
+        for w, a in buckets[e]:
+            if w & done or (last == e and w < lower):
+                continue
+            closed = done | (once & w)
+            if (allowed >> closed) & 1:
+                child = span if a in span else span | {z ^ a for z in span}
+                visit(once ^ w, closed, e, w, child, [w] + stars)
+
+    visit(0, 0, 15, 0, {0}, [])
+    return buckets, allowed, layouts
+
+
+def pack(values, width):
+    return sum(x << (width * i) for i, x in enumerate(values))
+
+
+def layout_index(rows):
+    """The index is only a hint. The test compares the full ordered list."""
+    keys = [len(xs) + 16 * pack(xs, 15) for xs in rows]
+    bins, size = len(keys) // 3 + 1, 2 * len(keys) + 1
+    groups, slots, seeds = [[] for _ in range(bins)], {}, [0] * bins
+    for i, key in enumerate(keys):
+        groups[key % 2305843009213693951 % bins].append((i, key))
+    for j, items in sorted(enumerate(groups), key=lambda p: -len(p[1])):
+        for seed in range(65536):
+            loc = [(key % 2305843009213693921 + seed * (1 + key % 2305843009213693907
+                    % (size - 1))) % size for _, key in items]
+            if len(set(loc)) == len(loc) and not slots.keys() & set(loc):
+                seeds[j] = seed
+                slots.update((pos, i) for pos, (i, _) in zip(loc, items, strict=True))
+                break
+        else:
+            raise ValueError("No lookup table found")
+    ids = pack((slots.get(j, 0) for j in range(size)), 16)
+    return f"⟨{bins}, {size}, {hex(pack(seeds, 16))}, {hex(ids)}⟩"
+
+
+def lookup(address, width):
+    """Choose coordinate bits that separate all allowed vertex stars."""
+    for cols in combinations(range(15), len(address).bit_length() - 1):
+        pos = {sum(((w >> e) & 1) << j for j, e in enumerate(cols)): a
+               for w, a in address.items()}
+        if len(pos) == len(address):
+            values = hex(pack((pos[i] for i in range(len(pos))), width))
+            key = " + ".join(f"(((w >>> {e}) % 2) <<< {j})" for j, e in enumerate(cols)) or "0"
+            return f"⟨({values} >>> ({width} * ({key}))) % {1 << width}, Nat.mod_lt _ (by decide)⟩"
+    raise ValueError("Chart addresses are not injective")
+
+
+def module(r, k, dual):
+    return f"Row{r}_{k}_" + "_".join(map(str, dual))
+
+
+def generate(r, k, dual):
+    name = module(r, k, dual)
+    address = space(r, k, dual)
+    mask = sum(1 << a for a in address.values())
+    slots, flats, layouts = search(address)
+    assert 3 <= r <= 4 and len(layouts) < 65536
+    buckets = ",\n  ".join(str(row) for row in slots)
+    data = ",\n  ".join(str(row) for row in layouts)
+    leaf = f"""private def index : LayoutIndex := {layout_index(layouts)}
+
+def rows : Array (List Nat) := #[
+  {data}]
+
+def record (i : Nat) := rows[i]?.getD []
+
+def leaf (s : List Nat) := record (index.find s) == s
+
+def locate (s : List Nat) := index.find s
+
+theorem exact_row (s : List Nat) (pass : leaf s = true) : record (locate s) = s :=
+  beq_iff_eq.mp pass
+""" if layouts else "def leaf (_ : List Nat) := false\n"
+    parts = []
+    proofs = []
+    count = len(slots[0])
+    for j in range(0, count, 4):
+        parts.append(f"part{j}")
+        proofs.append(f"""private theorem part{j} : Segment (table.targetSlot allowed terminal) {j} {min(j+4,count)} :=
+  @segment _ {j} {min(4,count-j)} (by kernel_check_true)""")
+    assert count > 0
+    checks = "\n".join(proofs)
+    body = f"""import Levine.GraphSpanTarget
+import Levine.Quotient.CensusBoolean
+
+namespace Levine.FixedSpaces.{name}
+open GraphCutSpan GraphCutSpan.Kernel
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+def target : Nat := {hex(mask)}
+
+private def buckets : Array (List (Nat × Fin {1 << (r+4)})) := #[
+  {buckets}]
+
+def table : Table {r} where
+  bucket := fun e => buckets[e]?.getD []
+  chart := {{
+    family := fun e => (buckets[e]?.getD []).map Prod.fst
+    tag := fun w => {lookup(address, r+4)}
+    full := none
+    peaks := ⟨0, 0, 0, 0⟩
+    marks := [] }}
+
+{leaf}
+private def terminal := Table.onSpan {r} target leaf
+
+theorem tags : table.agrees = true := by kernel_check_true
+
+private def allowed : Nat := {hex(flats)}
+private theorem possible : (table.flats == allowed) = true := by kernel_check_true
+
+{checks}
+
+theorem run : table.run (Table.onSpan {r} target leaf) = true :=
+  table.run_of_target_segment (by decide) allowed possible terminal (n := {count})
+    (by decide) (by kernel_check_true) {REPLAY['combined'](parts)}
+
+end Levine.FixedSpaces.{name}
+"""
+    return name, body, layouts
+
+
+FIXED = {(4, 307): [(137,), (143,)]}
+
+
+def guard(r, k, words, exceptions, **options):
+    """Combine the existing signed checker with a checked graph search."""
+    import section_batch
+    duals = FIXED[r, k]
+    other = {d: value for d, value in exceptions.items() if d not in duals}
+    assert set(duals) == set(exceptions) - set(other)
+    original = section_batch.signed_cases(r, k, words, other, **options)
+    body = "namespace Remainder\n\n" + original + "end Remainder\n\n"
+    checked, proof = "Remainder.guard", "Remainder.guard_ok"
+    for i, dual in enumerate(duals):
+        name = f"FixedSpaces.{module(r, k, dual)}"
+        other = {d: 2 * a for d, a in other.items()}
+        other[dual] = 1
+        branch = "guard" if i+1 == len(duals) else f"step{i}"
+        body += f"""private def {branch} := Pivot.Spaces.alternate {checked} (GraphCutSpan.Fixed.gate {name}.target)
+
+private theorem {branch}_ok : Pivot.Spaces.Safe {r} {k} {branch} :=
+  Pivot.Spaces.Safe.alternate {proof} {name}.safe
+
+"""
+        checked, proof = branch, branch + "_ok"
+    exceptions.update(other)
+    return body
+
+
+def validation(r, k, dual):
+    name = module(r, k, dual)
+    return f"""import Levine.ChartWalshFixed
+import Levine.FixedSpaces.{name}
+
+namespace Levine.FixedSpaces.{name}
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+
+theorem valid : GraphCutSpan.Fixed.valid table.chart {k} target = true := by
+  kernel_check_true
+
+end Levine.FixedSpaces.{name}
+"""
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("spaces", nargs="+", help="rank/chart/normal[,normal...]")
+    parser.add_argument("--out", type=Path, default=OUT)
+    parser.add_argument("--write", action="store_true")
+    args = parser.parse_args()
+    for choice in args.spaces:
+        r, k, normals = choice.split("/")
+        name, body, layouts = generate(int(r), int(k), tuple(map(int, normals.split(","))))
+        proof = validation(int(r), int(k), tuple(map(int, normals.split(","))))
+        for stem, src in [(name, body), (name + "Valid", proof)]:
+            path = args.out / (stem + ".lean")
+            if args.write:
+                args.out.mkdir(exist_ok=True, parents=True)
+                path.write_text(src)
+            elif path.read_text() != src:
+                raise SystemExit(f"Mismatch at {path}")
+        print(name, len(layouts), "terminal layouts")

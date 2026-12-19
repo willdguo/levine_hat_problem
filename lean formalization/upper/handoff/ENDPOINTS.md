@@ -183,3 +183,13 @@ The last Python command lists the regeneration commands for all modules in this 
 A high-scoring orientation may already occur in the catalogue. In that case an exclusion test alone can leave the whole cut space open. [The fixed-space checker](../Levine/ChartWalshFixed.lean) lets the price search pass this case to the vertex search. A vertex star is the cut obtained by switching that vertex alone. It must belong to the given space. Conversely, the vertex stars generate all physical cuts. [The span test](../Levine/GraphSpanTarget.lean) checks equality on all chart addresses before asking for an orientation certificate.
 
 The theorem `Levine.GraphCutSpan.Fixed.safe` proves this reduction for graphs with arbitrarily many unused hats. It still requires a checked search and proofs for the terminal layouts in each application. The reduction alone adds no charts to the index.
+
+For chart 307 the two surviving single-normal spaces each yield 248 terminal layouts. These commands regenerate the layout lists and the proofs that the search reaches every physical graph in each space.
+
+```sh
+python3 -B handoff/fixed_space.py --write 4/307/137 4/307/143
+python3 -B handoff/fixed_space.py 4/307/137 4/307/143
+lake build Levine.FixedSpaces.Row4_307_137Valid Levine.FixedSpaces.Row4_307_143Valid
+```
+
+[FixedSpaceRoutes](../Levine/FixedSpaceRoutes.lean) checks a relabeling at every terminal before using its signed certificate. The generator uses the same signed tables as the earlier rank-four reconstruction. The layout proofs alone leave this orientation check open.

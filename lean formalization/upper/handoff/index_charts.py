@@ -61,6 +61,8 @@ def commands(names):
             sections = " --fast-packets"
         if "import Levine.PolarSectionScores\n" in text:
             sections = " --priced-packets"
+        if "import Levine.FixedSpaces." in text:
+            sections += " --fixed"
         if text.startswith("import Levine.ChartWalshPageChoice\n"):
             calls["paged_walsh"].append(key)
         elif text.startswith("import Levine.ChartWalshPageEither\n"):
@@ -80,7 +82,9 @@ def commands(names):
         elif text.startswith(("import Levine.ChartWalshStarPacked\n", "import Levine.ChartWalshStarPages\n")):
             calls["star_walsh" + sections].append(key)
         elif text.startswith("import Levine.PolarBatchData\n"):
-            if "import Levine.ChartWalshVertexPlanes" in text:
+            if "import Levine.ChartWalshVertexPrices\n" in text:
+                calls["batch_polar --vertex --vertex-prices"].append(key)
+            elif "import Levine.ChartWalshVertexPlanes" in text:
                 calls["batch_polar --vertex --planes"].append(key)
             elif "import Levine.ChartWalshVertex" in text:
                 calls["batch_polar --vertex"].append(key)

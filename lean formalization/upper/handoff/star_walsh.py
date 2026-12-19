@@ -324,11 +324,11 @@ private theorem resolved{p} : Star.Resolved 4 {k} (pool.extend plan {p}) guard {
 
 def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
          frames=False, five=False, packed=False, six=False, six_pages=False,
-         packed_rates=False, fast_packets=False, priced_packets=False):
+         packed_rates=False, fast_packets=False, priced_packets=False, fixed=False):
     import batch_polar
     fast_packets = fast_packets or priced_packets
     packed_rates = packed_rates or fast_packets
-    packed = packed or packed_rates
+    packed = packed or packed_rates or fixed
     pages = len(rows[r,k][2]) == 67
     if six and (r != 5 or len(rows[r,k][2]) < 66):
         raise ValueError("expected rank five with three-dimensional images")
@@ -349,7 +349,12 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
     if graphic and (r != 4 or not pages):
         raise ValueError("expected rank four with the full image")
     cost, words, certs, prices, choices, misses = propose(rows, weights, r, k, 4 if pages else 3, graphic, filters, chosen, page_pivots)
-    if misses:
+    if fixed:
+        import fixed_space
+        import section_batch
+        evidence = fixed_space.guard(r, k, words, misses, packed_rates=packed_rates,
+                                     fast_packets=fast_packets, priced_packets=priced_packets)
+    elif misses:
         try:
             evidence = batch_polar.produce(r, k, words, list(misses))
         except ValueError:
@@ -399,6 +404,10 @@ private theorem valid : fastValid {r} {k} plan = true := by kernel_check_true
 private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
 
 {evidence}"""
+    if fixed:
+        imports = "".join("import Levine.FixedSpaces." + fixed_space.module(r, k, d) +
+                          "Routes\n" for d in fixed_space.FIXED[r, k])
+        text = text.replace("import Levine.PolarBatchData\n", imports + "import Levine.PolarBatchData\n")
     if packed and "Section.Packet" in evidence:
         base = "PolarSectionRates" if packed_rates else "PolarSectionBatch"
         if fast_packets:
@@ -529,6 +538,7 @@ if __name__ == "__main__":
                         help="use fast packets and verify gains once for every packet")
     parser.add_argument("--six", action="store_true")
     parser.add_argument("--six-pages", action="store_true")
+    parser.add_argument("--fixed", action="store_true")
     args = parser.parse_args()
     rows, weights = data()
     for key in args.keys:
@@ -536,4 +546,4 @@ if __name__ == "__main__":
              contracted=args.contracted, frames=args.frames, five=args.five,
              packed=args.packed, six=args.six, six_pages=args.six_pages,
              packed_rates=args.packed_rates, fast_packets=args.fast_packets,
-             priced_packets=args.priced_packets)
+             priced_packets=args.priced_packets, fixed=args.fixed)

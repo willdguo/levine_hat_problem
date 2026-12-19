@@ -56,10 +56,29 @@ def losses(weights, word):
 
 def ticket(words, mask):
     """Return Lean literals for a weighted certificate and linear groups."""
+    standard = _ticket(words, mask, PRICES)
+    if standard is not None:
+        return standard
+    # For chart 4/307, fixing a collection of disjoint parity
+    # contradictions makes the search for helpful prices linear. The
+    # resulting integers are just hints. Check the actual losses again.
+    found = _ticket(words, mask, [(19, 4, 6, 4, 6, 19, 13, 0, 8, 6, 0, 12, 0, 6, 0)])
+    if found is not None:
+        return found
+    # Relabeling the edge coordinates transports the prices. Choosing
+    # the basis among cuts missing the first edge first also changes
+    # which disjoint groups the greedy elimination finds.
+    mirror = (19, 6, 0, 12, 0, 19, 13, 0, 8, 4, 6, 4, 6, 6, 0)
+    return _ticket(words, mask, [mirror], even_first=True)
+
+
+def _ticket(words, mask, candidates, even_first=False):
     words = list(map(int, words))
     subset = [w for i, w in enumerate(words) if mask >> i & 1]
+    if even_first:
+        subset.sort(key=lambda w: w & 1)
     best = None
-    for weights in PRICES:
+    for weights in candidates:
         def penalty(w):
             return losses(weights, w)
         excess = 5 * sum(penalty(w)[0] for w in subset) - 16 * sum(weights) * len(subset)
