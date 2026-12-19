@@ -177,3 +177,9 @@ lake build Levine.ChartWalshData.PivotSelection
 ```
 
 The last Python command lists the regeneration commands for all modules in this index. The index takes its bits from the types of the checked theorems. Repeating a proof adds no new bit.
+
+## When the cut space contains listed graphs
+
+A high-scoring orientation may already occur in the catalogue. In that case an exclusion test alone can leave the whole cut space open. [The fixed-space checker](../Levine/ChartWalshFixed.lean) lets the price search pass this case to the vertex search. A vertex star is the cut obtained by switching that vertex alone. It must belong to the given space. Conversely, the vertex stars generate all physical cuts. [The span test](../Levine/GraphSpanTarget.lean) checks equality on all chart addresses before asking for an orientation certificate.
+
+The theorem `Levine.GraphCutSpan.Fixed.safe` proves this reduction for graphs with arbitrarily many unused hats. It still requires a checked search and proofs for the terminal layouts in each application. The reduction alone adds no charts to the index.
