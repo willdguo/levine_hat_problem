@@ -81,6 +81,30 @@ import Levine.LocalDoubleData.R4Batch35
 import Levine.LocalDoubleData.R5Batch37
 import Levine.LocalDoubleData.R5Batch38
 import Levine.LocalDoubleData.R4Batch36
+import Levine.LocalDoubleData.R4Batch37
+import Levine.LocalDoubleData.R5Batch39
+import Levine.LocalDoubleData.R4Batch38
+import Levine.LocalDoubleData.R4Batch39
+import Levine.LocalDoubleData.R5Batch40
+import Levine.LocalDoubleData.R4Batch40
+import Levine.LocalDoubleData.R4Batch41
+import Levine.LocalDoubleData.R4Batch42
+import Levine.LocalDoubleData.R4Batch43
+import Levine.LocalDoubleData.R4Batch44
+import Levine.LocalDoubleData.R5Batch41
+import Levine.LocalDoubleData.R4Batch45
+import Levine.LocalDoubleData.R4Batch46
+import Levine.LocalDoubleData.R5Batch42
+import Levine.LocalDoubleData.R5Batch43
+import Levine.LocalDoubleData.R4Batch47
+import Levine.LocalDoubleData.R5Batch44
+import Levine.LocalDoubleData.R4Batch48
+import Levine.LocalDoubleData.R4Batch49
+import Levine.LocalDoubleData.R5Batch45
+import Levine.LocalDoubleData.R4Batch50
+import Levine.LocalDoubleData.R4Batch51
+import Levine.LocalDoubleData.R4Batch52
+import Levine.LocalDoubleData.R4Batch53
 import Levine.LocalDoubleData.R4K52
 import Levine.LocalDoubleData.R4K1949
 import Levine.LocalDoubleData.R5K17
@@ -104,9 +128,15 @@ open MiddleRankIndex PhysicalChartRanks SpaceCensus
 
 private def group4_0 : Verified 4 := Verified.ofList [
     Verified.single R4K52.result,
+    Verified.single R4K58.result,
+    Verified.single R4K85.result,
     Verified.single R4K88.result,
     Verified.single R4K89.result,
     Verified.single R4K93.result,
+    Verified.single R4K109.result,
+    Verified.single R4K115.result,
+    Verified.single R4K124.result,
+    Verified.single R4K125.result,
     Verified.single R4K126.result,
     Verified.single R4K127.result,
     Verified.single R4K128.result,
@@ -132,31 +162,53 @@ private def group4_0 : Verified 4 := Verified.ofList [
     Verified.single R4K248.result,
     Verified.single R4K249.result,
     Verified.single R4K251.result,
+    Verified.single R4K255.result,
     Verified.single R4K265.result,
     Verified.single R4K270.result,
     Verified.single R4K285.result,
     Verified.single R4K310.result,
+    Verified.single R4K312.result,
+    Verified.single R4K313.result,
+    Verified.single R4K314.result,
     Verified.single R4K317.result,
     Verified.single R4K318.result,
     Verified.single R4K323.result,
     Verified.single R4K324.result,
+    Verified.single R4K328.result,
     Verified.single R4K330.result,
+    Verified.single R4K343.result,
     Verified.single R4K344.result,
     Verified.single R4K349.result,
+    Verified.single R4K350.result,
+    Verified.single R4K354.result,
+    Verified.single R4K359.result,
     Verified.single R4K360.result,
     Verified.single R4K377.result,
+    Verified.single R4K380.result,
+    Verified.single R4K381.result,
+    Verified.single R4K384.result,
     Verified.single R4K394.result,
+    Verified.single R4K397.result,
     Verified.single R4K398.result,
-    Verified.single R4K411.result,
+    Verified.single R4K411.result]
+
+private def group4_64 : Verified 4 := Verified.ofList [
     Verified.single R4K423.result,
     Verified.single R4K425.result,
+    Verified.single R4K426.result,
     Verified.single R4K427.result,
+    Verified.single R4K428.result,
     Verified.single R4K442.result,
+    Verified.single R4K443.result,
+    Verified.single R4K452.result,
+    Verified.single R4K454.result,
     Verified.single R4K471.result,
     Verified.single R4K473.result,
     Verified.single R4K474.result,
+    Verified.single R4K475.result,
     Verified.single R4K476.result,
     Verified.single R4K482.result,
+    Verified.single R4K486.result,
     Verified.single R4K495.result,
     Verified.single R4K497.result,
     Verified.single R4K499.result,
@@ -166,26 +218,35 @@ private def group4_0 : Verified 4 := Verified.ofList [
     Verified.single R4K515.result,
     Verified.single R4K520.result,
     Verified.single R4K529.result,
-    Verified.single R4K535.result]
-
-private def group4_64 : Verified 4 := Verified.ofList [
+    Verified.single R4K535.result,
     Verified.single R4K536.result,
     Verified.single R4K540.result,
     Verified.single R4K541.result,
     Verified.single R4K547.result,
     Verified.single R4K548.result,
+    Verified.single R4K559.result,
     Verified.single R4K560.result,
+    Verified.single R4K563.result,
     Verified.single R4K565.result,
+    Verified.single R4K573.result,
     Verified.single R4K580.result,
+    Verified.single R4K581.result,
     Verified.single R4K588.result,
     Verified.single R4K589.result,
     Verified.single R4K599.result,
+    Verified.single R4K604.result,
     Verified.single R4K606.result,
     Verified.single R4K621.result,
     Verified.single R4K626.result,
     Verified.single R4K639.result,
+    Verified.single R4K647.result,
+    Verified.single R4K651.result,
+    Verified.single R4K652.result,
     Verified.single R4K671.result,
     Verified.single R4K682.result,
+    Verified.single R4K685.result,
+    Verified.single R4K700.result,
+    Verified.single R4K716.result,
     Verified.single R4K719.result,
     Verified.single R4K726.result,
     Verified.single R4K744.result,
@@ -195,7 +256,9 @@ private def group4_64 : Verified 4 := Verified.ofList [
     Verified.single R4K760.result,
     Verified.single R4K763.result,
     Verified.single R4K770.result,
-    Verified.single R4K775.result,
+    Verified.single R4K775.result]
+
+private def group4_128 : Verified 4 := Verified.ofList [
     Verified.single R4K776.result,
     Verified.single R4K778.result,
     Verified.single R4K780.result,
@@ -226,15 +289,18 @@ private def group4_64 : Verified 4 := Verified.ofList [
     Verified.single R4K937.result,
     Verified.single R4K961.result,
     Verified.single R4K967.result,
+    Verified.single R4K1002.result,
+    Verified.single R4K1003.result,
     Verified.single R4K1014.result,
     Verified.single R4K1034.result,
     Verified.single R4K1040.result,
+    Verified.single R4K1046.result,
     Verified.single R4K1057.result,
+    Verified.single R4K1088.result,
     Verified.single R4K1105.result,
+    Verified.single R4K1106.result,
     Verified.single R4K1127.result,
-    Verified.single R4K1133.result]
-
-private def group4_128 : Verified 4 := Verified.ofList [
+    Verified.single R4K1133.result,
     Verified.single R4K1134.result,
     Verified.single R4K1147.result,
     Verified.single R4K1159.result,
@@ -253,12 +319,17 @@ private def group4_128 : Verified 4 := Verified.ofList [
     Verified.single R4K1278.result,
     Verified.single R4K1294.result,
     Verified.single R4K1308.result,
+    Verified.single R4K1323.result,
     Verified.single R4K1324.result,
     Verified.single R4K1336.result,
-    Verified.single R4K1338.result,
+    Verified.single R4K1338.result]
+
+private def group4_192 : Verified 4 := Verified.ofList [
     Verified.single R4K1344.result,
     Verified.single R4K1350.result,
     Verified.single R4K1352.result,
+    Verified.single R4K1353.result,
+    Verified.single R4K1356.result,
     Verified.single R4K1358.result,
     Verified.single R4K1364.result,
     Verified.single R4K1381.result,
@@ -272,10 +343,12 @@ private def group4_128 : Verified 4 := Verified.ofList [
     Verified.single R4K1424.result,
     Verified.single R4K1426.result,
     Verified.single R4K1429.result,
+    Verified.single R4K1430.result,
     Verified.single R4K1431.result,
     Verified.single R4K1432.result,
     Verified.single R4K1434.result,
     Verified.single R4K1435.result,
+    Verified.single R4K1438.result,
     Verified.single R4K1447.result,
     Verified.single R4K1454.result,
     Verified.single R4K1460.result,
@@ -288,22 +361,25 @@ private def group4_128 : Verified 4 := Verified.ofList [
     Verified.single R4K1531.result,
     Verified.single R4K1538.result,
     Verified.single R4K1544.result,
+    Verified.single R4K1555.result,
     Verified.single R4K1566.result,
     Verified.single R4K1607.result,
     Verified.single R4K1631.result,
     Verified.single R4K1651.result,
+    Verified.single R4K1653.result,
     Verified.single R4K1654.result,
+    Verified.single R4K1663.result,
     Verified.single R4K1687.result,
+    Verified.single R4K1692.result,
     Verified.single R4K1694.result,
     Verified.single R4K1696.result,
     Verified.single R4K1706.result,
     Verified.single R4K1713.result,
-    Verified.single R4K1714.result]
-
-private def group4_192 : Verified 4 := Verified.ofList [
+    Verified.single R4K1714.result,
     Verified.single R4K1724.result,
     Verified.single R4K1725.result,
     Verified.single R4K1733.result,
+    Verified.single R4K1751.result,
     Verified.single R4K1759.result,
     Verified.single R4K1772.result,
     Verified.single R4K1790.result,
@@ -312,7 +388,10 @@ private def group4_192 : Verified 4 := Verified.ofList [
     Verified.single R4K1854.result,
     Verified.single R4K1864.result,
     Verified.single R4K1866.result,
-    Verified.single R4K1878.result,
+    Verified.single R4K1878.result]
+
+private def group4_256 : Verified 4 := Verified.ofList [
+    Verified.single R4K1891.result,
     Verified.single R4K1905.result,
     Verified.single R4K1911.result,
     Verified.single R4K1931.result,
@@ -323,17 +402,21 @@ private def group4_192 : Verified 4 := Verified.ofList [
     Verified.single R4K2000.result,
     Verified.single R4K2009.result,
     Verified.single R4K2031.result,
+    Verified.single R4K2046.result,
     Verified.single R4K2047.result,
     Verified.single R4K2048.result,
     Verified.single R4K2055.result,
+    Verified.single R4K2060.result,
     Verified.single R4K2065.result,
     Verified.single R4K2066.result,
     Verified.single R4K2072.result,
     Verified.single R4K2073.result,
     Verified.single R4K2096.result,
+    Verified.single R4K2114.result,
     Verified.single R4K2118.result,
     Verified.single R4K2130.result,
     Verified.single R4K2157.result,
+    Verified.single R4K2162.result,
     Verified.single R4K2164.result,
     Verified.single R4K2173.result,
     Verified.single R4K2179.result,
@@ -341,10 +424,12 @@ private def group4_192 : Verified 4 := Verified.ofList [
     Verified.single R4K2193.result,
     Verified.single R4K2200.result,
     Verified.single R4K2208.result,
+    Verified.single R4K2221.result,
     Verified.single R4K2222.result,
     Verified.single R4K2243.result,
     Verified.single R4K2246.result,
     Verified.single R4K2262.result,
+    Verified.single R4K2270.result,
     Verified.single R4K2275.result,
     Verified.single R4K2278.result,
     Verified.single R4K2289.result,
@@ -359,19 +444,23 @@ private def group4_192 : Verified 4 := Verified.ofList [
     Verified.single R4K2364.result,
     Verified.single R4K2366.result,
     Verified.single R4K2375.result,
+    Verified.single R4K2376.result,
+    Verified.single R4K2378.result,
     Verified.single R4K2381.result,
     Verified.single R4K2385.result,
     Verified.single R4K2386.result,
     Verified.single R4K2391.result,
     Verified.single R4K2397.result,
-    Verified.single R4K2398.result]
-
-private def group4_256 : Verified 4 := Verified.ofList [
+    Verified.single R4K2398.result,
     Verified.single R4K2404.result,
     Verified.single R4K2409.result,
+    Verified.single R4K2418.result]
+
+private def group4_320 : Verified 4 := Verified.ofList [
     Verified.single R4K2436.result,
     Verified.single R4K2437.result,
     Verified.single R4K2438.result,
+    Verified.single R4K2449.result,
     Verified.single R4K2470.result,
     Verified.single R4K2474.result,
     Verified.single R4K2476.result,
@@ -385,6 +474,7 @@ private def group4_256 : Verified 4 := Verified.ofList [
     Verified.single R4K2592.result,
     Verified.single R4K2597.result,
     Verified.single R4K2600.result,
+    Verified.single R4K2604.result,
     Verified.single R4K2625.result,
     Verified.single R4K2629.result,
     Verified.single R4K2633.result,
@@ -393,14 +483,19 @@ private def group4_256 : Verified 4 := Verified.ofList [
     Verified.single R4K2662.result,
     Verified.single R4K2663.result,
     Verified.single R4K2684.result,
+    Verified.single R4K2712.result,
     Verified.single R4K2715.result,
     Verified.single R4K2716.result,
+    Verified.single R4K2717.result,
     Verified.single R4K2721.result,
+    Verified.single R4K2732.result,
     Verified.single R4K2734.result,
     Verified.single R4K2746.result,
+    Verified.single R4K2753.result,
     Verified.single R4K2756.result,
     Verified.single R4K2765.result,
     Verified.single R4K2766.result,
+    Verified.single R4K2768.result,
     Verified.single R4K2778.result,
     Verified.single R4K2780.result,
     Verified.single R4K2781.result,
@@ -425,15 +520,18 @@ private def group4_256 : Verified 4 := Verified.ofList [
     Verified.single R4K2884.result,
     Verified.single R4K2885.result,
     Verified.single R4K2891.result,
-    Verified.single R4K2892.result,
+    Verified.single R4K2892.result]
+
+private def group4_384 : Verified 4 := Verified.ofList [
     Verified.single R4K2893.result,
     Verified.single R4K2896.result,
     Verified.single R4K2897.result,
+    Verified.single R4K2920.result,
     Verified.single R4K2922.result,
-    Verified.single R4K2923.result]
-
-private def group4_320 : Verified 4 := Verified.ofList [
+    Verified.single R4K2923.result,
+    Verified.single R4K2928.result,
     Verified.single R4K2934.result,
+    Verified.single R4K2955.result,
     Verified.single R4K2960.result,
     Verified.single R4K2979.result,
     Verified.single R4K2984.result,
@@ -453,8 +551,10 @@ private def group4_320 : Verified 4 := Verified.ofList [
     Verified.single R4K3274.result,
     Verified.single R4K3293.result,
     Verified.single R4K3330.result,
+    Verified.single R4K3362.result,
     Verified.single R4K3363.result,
     Verified.single R4K3371.result,
+    Verified.single R4K3390.result,
     Verified.single R4K3394.result,
     Verified.single R4K3400.result,
     Verified.single R4K3401.result,
@@ -472,6 +572,7 @@ private def group4_320 : Verified 4 := Verified.ofList [
     Verified.single R4K3546.result,
     Verified.single R4K3557.result,
     Verified.single R4K3565.result,
+    Verified.single R4K3568.result,
     Verified.single R4K3580.result,
     Verified.single R4K3588.result,
     Verified.single R4K3596.result,
@@ -485,7 +586,9 @@ private def group4_320 : Verified 4 := Verified.ofList [
     Verified.single R4K3684.result,
     Verified.single R4K3694.result,
     Verified.single R4K3724.result,
-    Verified.single R4K3746.result,
+    Verified.single R4K3746.result]
+
+private def group4_448 : Verified 4 := Verified.ofList [
     Verified.single R4K3772.result,
     Verified.single R4K3834.result,
     Verified.single R4K3853.result,
@@ -496,9 +599,7 @@ private def group4_320 : Verified 4 := Verified.ofList [
     Verified.single R4K3961.result,
     Verified.single R4K4008.result,
     Verified.single R4K4016.result,
-    Verified.single R4K4020.result]
-
-private def group4_384 : Verified 4 := Verified.ofList [
+    Verified.single R4K4020.result,
     Verified.single R4K4026.result,
     Verified.single R4K4028.result,
     Verified.single R4K4030.result,
@@ -507,10 +608,12 @@ private def group4_384 : Verified 4 := Verified.ofList [
     Verified.single R4K4033.result,
     Verified.single R4K4041.result,
     Verified.single R4K4077.result,
+    Verified.single R4K4091.result,
     Verified.single R4K4092.result,
     Verified.single R4K4094.result,
     Verified.single R4K4097.result,
     Verified.single R4K4098.result,
+    Verified.single R4K4110.result,
     Verified.single R4K4112.result,
     Verified.single R4K4115.result,
     Verified.single R4K4124.result,
@@ -549,7 +652,9 @@ private def group4_384 : Verified 4 := Verified.ofList [
     Verified.single R4K4362.result,
     Verified.single R4K4364.result,
     Verified.single R4K4385.result,
-    Verified.single R4K4413.result,
+    Verified.single R4K4413.result]
+
+private def group4_512 : Verified 4 := Verified.ofList [
     Verified.single R4K4417.result,
     Verified.single R4K4422.result,
     Verified.single R4K4513.result,
@@ -559,46 +664,64 @@ private def group4_384 : Verified 4 := Verified.ofList [
     Verified.single R4K4567.result,
     Verified.single R4K4583.result,
     Verified.single R4K4593.result,
+    Verified.single R4K4602.result,
     Verified.single R4K4618.result,
     Verified.single R4K4625.result,
     Verified.single R4K4637.result,
-    Verified.single R4K4640.result]
-
-private def group4_448 : Verified 4 := Verified.ofList [
+    Verified.single R4K4639.result,
+    Verified.single R4K4640.result,
     Verified.single R4K4641.result,
     Verified.single R4K4647.result,
     Verified.single R4K4657.result,
     Verified.single R4K4664.result,
+    Verified.single R4K4672.result,
+    Verified.single R4K4684.result,
+    Verified.single R4K4692.result,
     Verified.single R4K4694.result,
+    Verified.single R4K4700.result,
     Verified.single R4K4701.result,
+    Verified.single R4K4705.result,
     Verified.single R4K4707.result,
     Verified.single R4K4709.result,
     Verified.single R4K4711.result,
+    Verified.single R4K4715.result,
     Verified.single R4K4723.result,
+    Verified.single R4K4747.result,
     Verified.single R4K4820.result,
+    Verified.single R4K4843.result,
     Verified.single R4K4865.result,
     Verified.single R4K4891.result,
+    Verified.single R4K4900.result,
     Verified.single R4K4920.result,
     Verified.single R4K4949.result,
     Verified.single R4K4983.result,
     Verified.single R4K5014.result,
+    Verified.single R4K5041.result,
     Verified.single R4K5052.result,
     Verified.single R4K5055.result,
     Verified.single R4K5066.result,
+    Verified.single R4K5082.result,
     Verified.single R4K5098.result,
     Verified.single R4K5101.result,
     Verified.single R4K5111.result,
     Verified.single R4K5113.result,
     Verified.single R4K5135.result,
     Verified.single R4K5172.result,
+    Verified.single R4K5181.result,
+    Verified.single R4K5182.result,
     Verified.single R4K5190.result,
     Verified.single R4K5243.result,
+    Verified.single R4K5257.result,
+    Verified.single R4K5260.result,
     Verified.single R4K5267.result,
     Verified.single R4K5268.result,
     Verified.single R4K5284.result,
     Verified.single R4K5314.result,
     Verified.single R4K5327.result,
-    Verified.single R4K5329.result,
+    Verified.single R4K5329.result]
+
+private def group4_576 : Verified 4 := Verified.ofList [
+    Verified.single R4K5340.result,
     Verified.single R4K5377.result,
     Verified.single R4K5410.result,
     Verified.single R4K5441.result,
@@ -618,9 +741,13 @@ private def group4_448 : Verified 4 := Verified.ofList [
     Verified.single R4K5613.result,
     Verified.single R4K5615.result,
     Verified.single R4K5620.result,
+    Verified.single R4K5634.result,
     Verified.single R4K5640.result,
     Verified.single R4K5647.result,
+    Verified.single R4K5666.result,
+    Verified.single R4K5690.result,
     Verified.single R4K5704.result,
+    Verified.single R4K5712.result,
     Verified.single R4K5733.result,
     Verified.single R4K5735.result,
     Verified.single R4K5739.result,
@@ -628,11 +755,10 @@ private def group4_448 : Verified 4 := Verified.ofList [
     Verified.single R4K5748.result,
     Verified.single R4K5752.result,
     Verified.single R4K5776.result,
-    Verified.single R4K5790.result]
-
-private def group4_512 : Verified 4 := Verified.ofList [
+    Verified.single R4K5790.result,
     Verified.single R4K5798.result,
     Verified.single R4K5799.result,
+    Verified.single R4K5815.result,
     Verified.single R4K5843.result,
     Verified.single R4K5846.result,
     Verified.single R4K5850.result,
@@ -663,8 +789,12 @@ private def group5_0 : Verified 5 := Verified.ofList [
     Verified.single R5K131.result,
     Verified.single R5K151.result,
     Verified.single R5K167.result,
+    Verified.single R5K182.result,
     Verified.single R5K220.result,
+    Verified.single R5K222.result,
+    Verified.single R5K248.result,
     Verified.single R5K250.result,
+    Verified.single R5K260.result,
     Verified.single R5K262.result,
     Verified.single R5K281.result,
     Verified.single R5K320.result,
@@ -680,12 +810,15 @@ private def group5_0 : Verified 5 := Verified.ofList [
     Verified.single R5K406.result,
     Verified.single R5K414.result,
     Verified.single R5K421.result,
+    Verified.single R5K459.result,
     Verified.single R5K461.result,
+    Verified.single R5K462.result,
     Verified.single R5K464.result,
     Verified.single R5K469.result,
     Verified.single R5K475.result,
     Verified.single R5K480.result,
     Verified.single R5K487.result,
+    Verified.single R5K491.result,
     Verified.single R5K507.result,
     Verified.single R5K517.result,
     Verified.single R5K531.result,
@@ -694,6 +827,7 @@ private def group5_0 : Verified 5 := Verified.ofList [
     Verified.single R5K568.result,
     Verified.single R5K571.result,
     Verified.single R5K576.result,
+    Verified.single R5K589.result,
     Verified.single R5K599.result,
     Verified.single R5K607.result,
     Verified.single R5K618.result,
@@ -704,18 +838,21 @@ private def group5_0 : Verified 5 := Verified.ofList [
     Verified.single R5K679.result,
     Verified.single R5K686.result,
     Verified.single R5K689.result,
-    Verified.single R5K690.result,
+    Verified.single R5K690.result]
+
+private def group5_64 : Verified 5 := Verified.ofList [
+    Verified.single R5K693.result,
     Verified.single R5K700.result,
     Verified.single R5K702.result,
     Verified.single R5K723.result,
+    Verified.single R5K725.result,
     Verified.single R5K736.result,
     Verified.single R5K737.result,
     Verified.single R5K743.result,
     Verified.single R5K756.result,
-    Verified.single R5K773.result]
-
-private def group5_64 : Verified 5 := Verified.ofList [
+    Verified.single R5K773.result,
     Verified.single R5K790.result,
+    Verified.single R5K791.result,
     Verified.single R5K799.result,
     Verified.single R5K801.result,
     Verified.single R5K802.result,
@@ -724,11 +861,14 @@ private def group5_64 : Verified 5 := Verified.ofList [
     Verified.single R5K834.result,
     Verified.single R5K835.result,
     Verified.single R5K857.result,
+    Verified.single R5K865.result,
     Verified.single R5K874.result,
+    Verified.single R5K875.result,
     Verified.single R5K884.result,
     Verified.single R5K922.result,
     Verified.single R5K926.result,
     Verified.single R5K935.result,
+    Verified.single R5K937.result,
     Verified.single R5K946.result,
     Verified.single R5K981.result,
     Verified.single R5K986.result,
@@ -737,6 +877,7 @@ private def group5_64 : Verified 5 := Verified.ofList [
     Verified.single R5K1008.result,
     Verified.single R5K1017.result,
     Verified.single R5K1020.result,
+    Verified.single R5K1023.result,
     Verified.single R5K1026.result,
     Verified.single R5K1028.result,
     Verified.single R5K1055.result,
@@ -756,13 +897,16 @@ private def group5_64 : Verified 5 := Verified.ofList [
     Verified.single R5K1152.result,
     Verified.single R5K1156.result,
     Verified.single R5K1160.result,
+    Verified.single R5K1165.result,
     Verified.single R5K1166.result,
     Verified.single R5K1167.result,
     Verified.single R5K1178.result,
     Verified.single R5K1180.result,
     Verified.single R5K1185.result,
     Verified.single R5K1195.result,
-    Verified.single R5K1196.result,
+    Verified.single R5K1196.result]
+
+private def group5_128 : Verified 5 := Verified.ofList [
     Verified.single R5K1205.result,
     Verified.single R5K1244.result,
     Verified.single R5K1256.result,
@@ -778,10 +922,9 @@ private def group5_64 : Verified 5 := Verified.ofList [
     Verified.single R5K1332.result,
     Verified.single R5K1333.result,
     Verified.single R5K1334.result,
-    Verified.single R5K1335.result]
-
-private def group5_128 : Verified 5 := Verified.ofList [
+    Verified.single R5K1335.result,
     Verified.single R5K1348.result,
+    Verified.single R5K1349.result,
     Verified.single R5K1358.result,
     Verified.single R5K1364.result,
     Verified.single R5K1371.result,
@@ -791,9 +934,11 @@ private def group5_128 : Verified 5 := Verified.ofList [
     Verified.single R5K1396.result,
     Verified.single R5K1399.result,
     Verified.single R5K1407.result,
+    Verified.single R5K1414.result,
     Verified.single R5K1420.result,
     Verified.single R5K1421.result,
     Verified.single R5K1425.result,
+    Verified.single R5K1434.result,
     Verified.single R5K1441.result,
     Verified.single R5K1457.result,
     Verified.single R5K1465.result,
@@ -803,6 +948,7 @@ private def group5_128 : Verified 5 := Verified.ofList [
     Verified.single R5K1486.result,
     Verified.single R5K1495.result,
     Verified.single R5K1504.result,
+    Verified.single R5K1509.result,
     Verified.single R5K1510.result,
     Verified.single R5K1547.result,
     Verified.single R5K1560.result,
@@ -824,7 +970,9 @@ private def group5_128 : Verified 5 := Verified.ofList [
     Verified.single R5K1777.result,
     Verified.single R5K1778.result,
     Verified.single R5K1780.result,
-    Verified.single R5K1797.result,
+    Verified.single R5K1797.result]
+
+private def group5_192 : Verified 5 := Verified.ofList [
     Verified.single R5K1802.result,
     Verified.single R5K1805.result,
     Verified.single R5K1827.result,
@@ -844,9 +992,7 @@ private def group5_128 : Verified 5 := Verified.ofList [
     Verified.single R5K1973.result,
     Verified.single R5K2011.result,
     Verified.single R5K2013.result,
-    Verified.single R5K2019.result]
-
-private def group5_192 : Verified 5 := Verified.ofList [
+    Verified.single R5K2019.result,
     Verified.single R5K2021.result,
     Verified.single R5K2024.result,
     Verified.single R5K2049.result,
@@ -865,6 +1011,7 @@ private def group5_192 : Verified 5 := Verified.ofList [
     Verified.single R5K2173.result,
     Verified.single R5K2180.result,
     Verified.single R5K2183.result,
+    Verified.single R5K2192.result,
     Verified.single R5K2198.result,
     Verified.single R5K2207.result,
     Verified.single R5K2213.result,
@@ -877,20 +1024,29 @@ private def group5_192 : Verified 5 := Verified.ofList [
     Verified.single R5K2311.result,
     Verified.single R5K2312.result,
     Verified.single R5K2319.result,
+    Verified.single R5K2329.result,
     Verified.single R5K2336.result,
+    Verified.single R5K2337.result,
     Verified.single R5K2344.result,
     Verified.single R5K2347.result,
+    Verified.single R5K2382.result,
     Verified.single R5K2386.result,
     Verified.single R5K2395.result,
     Verified.single R5K2408.result,
     Verified.single R5K2420.result,
     Verified.single R5K2430.result,
     Verified.single R5K2458.result,
-    Verified.single R5K2466.result,
+    Verified.single R5K2466.result]
+
+private def group5_256 : Verified 5 := Verified.ofList [
     Verified.single R5K2473.result,
     Verified.single R5K2485.result,
     Verified.single R5K2486.result,
+    Verified.single R5K2491.result,
+    Verified.single R5K2496.result,
+    Verified.single R5K2504.result,
     Verified.single R5K2536.result,
+    Verified.single R5K2544.result,
     Verified.single R5K2546.result,
     Verified.single R5K2548.result,
     Verified.single R5K2552.result,
@@ -898,11 +1054,15 @@ private def group5_192 : Verified 5 := Verified.ofList [
     Verified.single R5K2554.result,
     Verified.single R5K2562.result,
     Verified.single R5K2565.result,
+    Verified.single R5K2579.result,
     Verified.single R5K2582.result,
     Verified.single R5K2583.result,
     Verified.single R5K2598.result,
+    Verified.single R5K2604.result,
     Verified.single R5K2610.result,
+    Verified.single R5K2611.result,
     Verified.single R5K2638.result,
+    Verified.single R5K2650.result,
     Verified.single R5K2653.result,
     Verified.single R5K2656.result,
     Verified.single R5K2667.result,
@@ -910,9 +1070,7 @@ private def group5_192 : Verified 5 := Verified.ofList [
     Verified.single R5K2681.result,
     Verified.single R5K2699.result,
     Verified.single R5K2702.result,
-    Verified.single R5K2707.result]
-
-private def group5_256 : Verified 5 := Verified.ofList [
+    Verified.single R5K2707.result,
     Verified.single R5K2709.result,
     Verified.single R5K2710.result,
     Verified.single R5K2715.result,
@@ -944,7 +1102,9 @@ private def group5_256 : Verified 5 := Verified.ofList [
     Verified.single R5K2913.result,
     Verified.single R5K2915.result,
     Verified.single R5K2920.result,
-    Verified.single R5K2923.result,
+    Verified.single R5K2923.result]
+
+private def group5_320 : Verified 5 := Verified.ofList [
     Verified.single R5K2927.result,
     Verified.single R5K2932.result,
     Verified.single R5K2934.result,
@@ -963,22 +1123,23 @@ private def group5_256 : Verified 5 := Verified.ofList [
     Verified.single R5K3068.result,
     Verified.single R5K3078.result,
     Verified.single R5K3082.result,
+    Verified.single R5K3087.result,
     Verified.single R5K3088.result,
     Verified.single R5K3093.result,
     Verified.single R5K3116.result,
     Verified.single R5K3127.result,
+    Verified.single R5K3187.result,
     Verified.single R5K3211.result,
     Verified.single R5K3222.result,
     Verified.single R5K3226.result,
     Verified.single R5K3240.result,
     Verified.single R5K3244.result,
     Verified.single R5K3245.result,
+    Verified.single R5K3250.result,
     Verified.single R5K3271.result,
     Verified.single R5K3282.result,
     Verified.single R5K3303.result,
-    Verified.single R5K3309.result]
-
-private def group5_320 : Verified 5 := Verified.ofList [
+    Verified.single R5K3309.result,
     Verified.single R5K3317.result,
     Verified.single R5K3318.result,
     Verified.single R5K3319.result,
@@ -987,6 +1148,7 @@ private def group5_320 : Verified 5 := Verified.ofList [
     Verified.single R5K3343.result,
     Verified.single R5K3345.result,
     Verified.single R5K3354.result,
+    Verified.single R5K3357.result,
     Verified.single R5K3368.result,
     Verified.single R5K3379.result,
     Verified.single R5K3400.result,
@@ -1006,7 +1168,9 @@ private def group5_320 : Verified 5 := Verified.ofList [
     Verified.single R5K3507.result,
     Verified.single R5K3509.result,
     Verified.single R5K3510.result,
-    Verified.single R5K3515.result,
+    Verified.single R5K3515.result]
+
+private def group5_384 : Verified 5 := Verified.ofList [
     Verified.single R5K3519.result,
     Verified.single R5K3525.result,
     Verified.single R5K3528.result,
@@ -1039,19 +1203,24 @@ private def group5_320 : Verified 5 := Verified.ofList [
     Verified.single R5K3714.result,
     Verified.single R5K3715.result,
     Verified.single R5K3721.result,
+    Verified.single R5K3727.result,
     Verified.single R5K3734.result,
     Verified.single R5K3745.result,
     Verified.single R5K3749.result,
-    Verified.single R5K3754.result]
-
-private def group5_384 : Verified 5 := Verified.ofList [
+    Verified.single R5K3750.result,
+    Verified.single R5K3754.result,
     Verified.single R5K3760.result,
     Verified.single R5K3761.result,
     Verified.single R5K3767.result,
     Verified.single R5K3788.result,
     Verified.single R5K3790.result,
+    Verified.single R5K3791.result,
+    Verified.single R5K3803.result,
+    Verified.single R5K3807.result,
     Verified.single R5K3810.result,
     Verified.single R5K3811.result,
+    Verified.single R5K3813.result,
+    Verified.single R5K3820.result,
     Verified.single R5K3824.result,
     Verified.single R5K3832.result,
     Verified.single R5K3835.result,
@@ -1065,7 +1234,9 @@ private def group5_384 : Verified 5 := Verified.ofList [
     Verified.single R5K3888.result,
     Verified.single R5K3893.result,
     Verified.single R5K3895.result,
-    Verified.single R5K3903.result,
+    Verified.single R5K3903.result]
+
+private def group5_448 : Verified 5 := Verified.ofList [
     Verified.single R5K3925.result,
     Verified.single R5K3926.result,
     Verified.single R5K3943.result,
@@ -1090,9 +1261,12 @@ private def group5_384 : Verified 5 := Verified.ofList [
     Verified.single R5K4115.result,
     Verified.single R5K4119.result,
     Verified.single R5K4130.result,
+    Verified.single R5K4147.result,
+    Verified.single R5K4153.result,
     Verified.single R5K4167.result,
     Verified.single R5K4170.result,
     Verified.single R5K4171.result,
+    Verified.single R5K4172.result,
     Verified.single R5K4175.result,
     Verified.single R5K4176.result,
     Verified.single R5K4180.result,
@@ -1108,12 +1282,12 @@ private def group5_384 : Verified 5 := Verified.ofList [
     Verified.single R5K4256.result,
     Verified.single R5K4259.result,
     Verified.single R5K4269.result,
-    Verified.single R5K4280.result]
-
-private def group5_448 : Verified 5 := Verified.ofList [
+    Verified.single R5K4280.result,
     Verified.single R5K4287.result,
+    Verified.single R5K4291.result,
     Verified.single R5K4292.result,
     Verified.single R5K4294.result,
+    Verified.single R5K4307.result,
     Verified.single R5K4310.result,
     Verified.single R5K4312.result,
     Verified.single R5K4313.result,
@@ -1121,6 +1295,7 @@ private def group5_448 : Verified 5 := Verified.ofList [
     Verified.single R5K4323.result,
     Verified.single R5K4324.result,
     Verified.single R5K4325.result,
+    Verified.single R5K4327.result,
     Verified.single R5K4330.result,
     Verified.single R5K4331.result,
     Verified.single R5K4333.result,
@@ -1136,7 +1311,8 @@ private def index : (r : ℕ) → Verified r
       group4_320,
       group4_384,
       group4_448,
-      group4_512]
+      group4_512,
+      group4_576]
   | 5 => Verified.ofList [
       group5_0,
       group5_64,
