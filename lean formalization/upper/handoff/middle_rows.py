@@ -33,6 +33,9 @@ BATCHES = {
     "R4Batch5": (4, [5790, 3546, 4707, 239, 778, 2833, 2854, 4092, 4127, 5441, 3462, 154, 248, 967]),
     "R4Batch6": (4, [2343, 2801, 4124, 5101, 499, 794, 937, 2778, 2893, 1231, 2130, 2896, 3487, 3517]),
     "R5Batch6": (5, [1126, 487, 1597, 756, 3903, 2552, 3946, 3455]),
+    "R4Batch7": (4, [471, 3502, 1277, 2832, 2885, 4215, 88, 501, 901, 900, 2863, 3512, 5135, 1159]),
+    "R5Batch7": (5, [2473, 3662, 220, 1178, 820, 3379, 2553, 3926]),
+    "R4Batch8": (4, [1479, 3597, 3069, 4332, 2891, 4031, 775, 2066, 2820, 2842, 2979, 5014, 904, 2404]),
 }
 GEOMETRY = {4: "four", 5: "five", 6: "six"}
 
@@ -251,7 +254,7 @@ def patterns(words, example):
     return next(values for u, values in minimal_patterns() if u & mask == u)
 
 
-def precheck(src, offers, witnesses, compact):
+def precheck(src, offers, witnesses, compact, cached):
     # Split large receipts into manageable kernel reductions. Concatenation
     # leaves the indices used by the routing table unchanged.
     r, k, mass = src["r"], src["k"], src["m"]
@@ -259,7 +262,10 @@ def precheck(src, offers, witnesses, compact):
     proof, import_path = "precheck", ""
     if compact:
         price_limit, minor_limit = (4 << (6 - r)), 48
-        proof, import_path = "data", "import Levine.LocalDoublePackedMinor\n"
+        proof = "data"
+        import_path = ("import Levine.LocalDoubleCached\n" if cached
+                       else "import Levine.LocalDoublePackedMinor\n")
+        validator = "data_of_cached" if cached else "data_of_concise"
         words = chart(r, k, mass)
         hints = [patterns(words, v) for v in src["geos"].values()]
     parts = max(1, (len(offers) + price_limit - 1) // price_limit,
@@ -275,7 +281,7 @@ def precheck(src, offers, witnesses, compact):
         justify = "by kernel_check_true"
         if compact:
             subset = hints[i * minor_limit:(i + 1) * minor_limit]
-            justify = f"\n  Fast.data_of_concise {name} {subset} (by kernel_check_true)"
+            justify = f"\n  Fast.{validator} {name} {subset} (by kernel_check_true)"
         definitions.append(f"""private def {name} : Receipt {r} where
   prices := [
     {part(offers, i, price_limit)}]
@@ -297,10 +303,10 @@ private theorem valid : Fast.{proof} {mass} {k} cert = true :=
     return import_path or "import Levine.LocalDoubleBatch\n", "\n\n".join(definitions)
 
 
-def module(src, direct=False, compact=False):
+def module(src, direct=False, compact=False, cached=False):
     r, k, mass = src["r"], src["k"], src["m"]
     offers, witnesses, path, early = inputs(src)
-    batch, checks = precheck(src, offers, witnesses, compact)
+    batch, checks = precheck(src, offers, witnesses, compact, cached)
     validity = "valid" if compact else "(Fast.data_of_precheck cert valid)"
     prune = early and not direct
     check = "trimmed" if prune else "routed"
@@ -309,6 +315,8 @@ def module(src, direct=False, compact=False):
     name = f"R{r}K{k}"
     geometry = "LocalDoubleFastSix" if r == 6 else "LocalDoubleFastTables"
     step = (1 if r == 6 else 6) if compact else (4 if r == 6 else 12)
+    if cached and r < 6:
+        step = 24 if r == 4 else 10
     parts = [(i, min(i + step, 67)) for i in range(0, 67, step)]
 
     def join(xs):
@@ -463,19 +471,18 @@ end Levine.LocalDoubleCut
 
 def emit(group, rows, direct=False):
     if len(group) > 1 and not direct and all(r == 4 for r, _ in group):
-        def small(src):
-            return src["m"] == 54 or (len(src["geos"]) <= 8 and not any(
-                t.startswith("P") for ts in src["levels"].values() for t in ts))
-        if all(small(rows[key]) for key in group):
+        if rows[group[0]]["m"] == 54 or group == [(4, k) for k in BATCHES["R4Batch5"][1]]:
             return uniform_four(group, rows)
     # Keep the previously checked direct receipts byte-for-byte reproducible.
     original = set(SINGLES)
     for name in ("R5Batch1", "R5Batch2", "R5Batch3", "R5Batch4", "R5Batch5", "R6Batch1"):
         rank, ids = BATCHES[name]
         original.update((rank, k) for k in ids)
+    uncached = original | {(r, k) for name in ("R4Batch6", "R5Batch6")
+                           for r, ids in [BATCHES[name]] for k in ids}
     headers, bodies = {}, []
     for key in group:
-        header, body = module(rows[key], direct, key not in original).split("\n\n", 1)
+        header, body = module(rows[key], direct, key not in original, key not in uncached).split("\n\n", 1)
         headers.update(dict.fromkeys(header.splitlines()))
         bodies.append(body)
     return "\n".join(headers) + "\n\n" + "\n".join(bodies)
