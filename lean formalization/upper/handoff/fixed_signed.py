@@ -335,15 +335,44 @@ end Levine.FixedSpaces.{name}
     return files
 
 
+def grouped(files, r, k):
+    """Combine the row, validity and route proofs under one import header."""
+    if (r, k) == (4, 307):
+        raise ValueError("chart 307 imports individual route proofs")
+    result = files.copy()
+    last = f"Chart{r}_{k}Relabel"
+    prefix = f"Row{r}_{k}_"
+    rows = sorted(n for n in result if n.startswith(prefix) and n[-1].isdigit())
+    if not rows:
+        raise ValueError("no row proofs to combine")
+    keys = [name + ext for name in rows for ext in ("", "Valid", "Routes")]
+    if last in result:
+        keys.append(last)
+    imports, local, bodies = set(), set(), []
+    for name in keys:
+        head, body = result.pop(name).split("\n\n", 1)
+        for line in head.splitlines():
+            if line not in local:
+                imports.add(line)
+        local.add(f"import Levine.FixedSpaces.{name}")
+        bodies.append(body.rstrip())
+    result[last] = "\n".join(sorted(imports)) + "\n\n" + "\n\n".join(bodies) + "\n"
+    return result
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("chart", type=int)
     parser.add_argument("duals", nargs="*", help="normal[,normal...] (omit to use the fixed chart list)")
     parser.add_argument("--write", action="store_true")
+    parser.add_argument("--grouped", action="store_true",
+                        help="combine the row proofs in one module")
     parser.add_argument("--out", type=Path, default=fixed.OUT)
     args = parser.parse_args()
     duals = [tuple(map(int, x.split(","))) if x else () for x in args.duals] or fixed.FIXED[4, args.chart]
     files = all_sources(4, args.chart, duals)
+    if args.grouped:
+        files = grouped(files, 4, args.chart)
     for name, body in files.items():
         path = args.out / (name + ".lean")
         if args.write:
