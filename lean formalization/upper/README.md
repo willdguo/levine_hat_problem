@@ -28,12 +28,12 @@ A short-cut count and a weighted vertex-degree inequality give the first graph t
 | Quotient dimension | Representatives still requiring a graph proof |
 | --- | --- |
 | 3 | Exactly 419 |
-| 4 | Exactly 1,765 |
-| 5 | Exactly 1,509 |
+| 4 | Exactly 1,734 |
+| 5 | Exactly 1,480 |
 | 6 | Exactly 263 |
 | 7 | 0 |
 
-These counts refer to the graph predicate in the combined theorem. They include rank-four charts [307](Levine/ChartWalshData/SignedPivot4_307.lean) and [2112](Levine/ChartWalshData/SignedPivot4_2112.lean). Their separate proofs passed after the index was built. Lean verifies the table for pairs of normals throughout ranks four and five. [Kernel-checked counts and indices](Levine/CurrentGraphCounts.lean)
+These counts refer to the graph predicate in the combined theorem. Lean verifies the table for pairs of normals throughout ranks four and five. [Kernel-checked counts and indices](Levine/CurrentGraphCounts.lean)
 
 Lean checks the marked-edge price for all 32,768 possible crossing patterns of fifteen edges. When the cut space is defined by two linear equations, the three nonzero combinations of their normals determine its total price. Bounds for normals with a shared binary prefix allow Lean to check many completions together. A separate affine estimate applies after some of the vertex stars of a physical graph have been fixed. For one explicit prefix in dimension three, Lean proves that every completion is excluded, even when the scoring rule consults hats outside the graph. [Marked-edge table](Levine/MarkedCutTests.lean) · [Two-normal calculation](Levine/DoubleMarkedCharts.lean) · [Shared-prefix bounds](Levine/DoubleMarkedBounds.lean) · [Uniform affine estimate](Levine/AffineWordBounds.lean) · [Checked graph prefix](Levine/AffinePrefixEleven.lean)
 
