@@ -149,3 +149,17 @@ python3 handoff/book_subtrees.py 8131 --limit 320 --cap 1100 --out "$scratch/Orb
 cmp "$scratch/OrbitSearch8131.lean" Levine/ResidualTransfers/OrbitSearch8131.lean
 python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.OrbitSearch8131
 ```
+
+## Different orders of the same slots
+
+`BookPairSymmetryPerm.lean` extends the argument to prefixes with different parent branches. The theorem `Receipt.movePerm` checks that renaming one list gives a permutation of the other. Every placement realizes each edge of the first list precisely when it realizes each edge of the reordered list. The earlier solution can therefore be used regardless of which slot the search visited first.
+
+The optional `--reorder` pass groups equal multisets of renamed edges at a fixed hat count. It may choose a small branch as the representative of a large one. A transferred branch always refers to an already established theorem. The following test of row 9 uses 18 checked subtrees and 46 moves, retaining 407 of 2,332 nodes.
+
+```sh
+scratch=$(mktemp -d)
+python3 handoff/book_subtrees.py 9 --reorder --minimum 8 --limit 300 --cap 800 --out "$scratch/Permuted.lean"
+python3 handoff/serial_lean.py --memory 2100 Levine.BookPairSymmetryPerm
+python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.OrbitData0009
+lake env lean "$scratch/Permuted.lean"
+```

@@ -75,7 +75,107 @@ def tree(row, minimum):
     return descend(root, 255, 0, n, 1, 1, range(len(group)), ())
 
 
-def proofs(row, root, limit, cap=None):
+def regroup(row, root, minimum):
+    """Reuse a solved prefix even if its parent visited the slots differently.
+
+    Group by the multiset of renamed edges and the number of hats in use.
+    Search the entire original tree for a representative of each large branch.
+    A tiny branch can represent a large one. Targets have the same depth as
+    their sources, and their own children have strictly greater depth.
+    """
+    from book_orbits import compose, encode, inverse
+
+    group = actions(row)
+    tables = [encode(g) for g in group]
+    index = {g[:2]: i for i, g in enumerate(group)}
+    names = defaultdict(list)
+    large = []
+
+    def record(node):
+        terms = tuple(sorted(256*u + 16*a + b for u, a, b in node.pre))
+        names[node.m, terms].append(node)
+        if node.size >= minimum:
+            large.append((node, terms))
+        for child in node.children:
+            record(child)
+
+    record(root)
+    classes = []
+    origin = {}
+    for node, terms in large:
+        if node.pre in origin:
+            continue
+        members = []
+        for i, table in enumerate(tables):
+            image = tuple(sorted(table[t] for t in terms))
+            for target in names.get((node.m, image), ()):
+                if target.pre not in origin:
+                    members.append(target)
+                    origin[target.pre] = len(classes), i
+        classes.append(members)
+
+    @cache
+    def choose(k):
+        def cost(node):
+            total = 1
+            known = set()
+            for child in node.children:
+                if child.size < minimum:
+                    total += child.size
+                else:
+                    group_id = origin[child.pre][0]
+                    total += 1 if group_id in known else choose(group_id)[0]
+                    known.add(group_id)
+            return total, node.size, node.pre
+
+        best = min(classes[k], key=cost)
+        return cost(best)[0], best
+
+    dependencies = {}
+    selected = {}
+
+    def trim(node):
+        if node.pre in selected:
+            return selected[node.pre]
+        if node.size < minimum:
+            return node
+        children, moves = [], []
+        for child in node.children:
+            if child.size < minimum:
+                children.append(child)
+                continue
+            k, src = origin[child.pre]
+            best = choose(k)[1]
+            if child is best:
+                children.append(trim(child))
+            else:
+                dst = origin[best.pre][1]
+                back = tuple(inverse(p) for p in group[src][:2])
+                action = index[compose(back, group[dst][:2])]
+                dependencies[best.pre] = trim(best)
+                moves.append((action, child.pre, best.pre))
+        keep = 1 + len(moves) + sum(c.keep for c in children)
+        value = Node(node.pre, node.m, node.todo, node.spent, node.size, keep, children, moves)
+        selected[node.pre] = value
+        return value
+
+    result = trim(root)
+    counted = set()
+
+    def count(node):
+        if node.pre in counted:
+            return 0
+        counted.add(node.pre)
+        return (1 + sum(count(c) for c in node.children)
+                + sum(1 + count(dependencies[target]) for _, _, target in node.moves))
+
+    return result, dependencies, count(result)
+
+
+def proofs(row, root, limit, cap=None, dependencies=None):
+    mover = "movePerm" if dependencies is not None else "move"
+    dependencies = dependencies or {}
+    live = {pre[:k] for pre in dependencies for k in range(len(pre)+1)}
     table = f"(catalogue {row}) ledger ranks"
 
     def show(pre):
@@ -87,8 +187,11 @@ def proofs(row, root, limit, cap=None):
     keys = {}
 
     def visit(node, forced):
+        if node.pre in known:
+            return 1, [known[node.pre][0]]
+        forced = forced or node.pre in dependencies
         # A cheap subtree with no transfers can be checked by its ancestor.
-        if not forced and node.size == node.keep and node.keep < limit:
+        if not forced and node.pre not in live and node.size == node.keep and node.keep < limit:
             return node.keep, []
         required = {best for _, _, best in node.moves}
         choices = [visit(child, child.pre in required) for child in node.children]
@@ -107,12 +210,14 @@ def proofs(row, root, limit, cap=None):
         bookmarks = [ref for _, refs in choices for ref in refs]
         # A move always refers to a completed sibling, never to another move.
         for i, child, best in node.moves:
+            if best not in known:
+                visit(dependencies[best], True)
             label = f"moved{len(shifts)}"
             shifts.append(label)
             keys[label] = key(child)
             name, m = known[best]
             emitted.append(f"""private theorem {label} : Receipt {table} {m} {show(child)} :=
-  Receipt.move (orbitPlan.actions[{i}]'(by decide +kernel))
+  Receipt.{mover} (orbitPlan.actions[{i}]'(by decide +kernel))
     (by decide +kernel) (by decide +kernel) {name}
 """)
             bookmarks.append(label)
@@ -201,6 +306,7 @@ def main():
     parser.add_argument("--minimum", type=int, default=128, help="minimum subtree size to transfer")
     parser.add_argument("--limit", type=int, default=600, help="size threshold for a new proof")
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--reorder", action="store_true", help="share prefixes across different slot orders")
     parser.add_argument("--cap", type=int, help="hard node limit per proof, with binary prefix lookup")
     parser.add_argument("--row-proof", type=Path)
     args = parser.parse_args()
@@ -208,9 +314,12 @@ def main():
         parser.error("require both parameters to be at least two")
     if args.cap is not None and args.cap < args.limit:
         parser.error("--cap must be at least --limit")
-    root = tree(args.row, args.minimum)
-    body, checks, moves, final = proofs(args.row, root, args.limit, args.cap)
-    print(f"{args.row:4d} {root.size} nodes, {root.keep} retained, {checks} checks, {moves} transfers")
+    root = tree(args.row, 1 << 60 if args.reorder else args.minimum)
+    dependencies, retained = None, root.keep
+    if args.reorder:
+        root, dependencies, retained = regroup(args.row, root, args.minimum)
+    body, checks, moves, final = proofs(args.row, root, args.limit, args.cap, dependencies)
+    print(f"{args.row:4d} {root.size} nodes, {retained} retained, {checks} checks, {moves} transfers")
     if args.row_proof:
         args.row_proof.write_text(complete(args.row))
     if not args.out:
@@ -233,7 +342,10 @@ theorem completeSearch : Receipt (catalogue {args.row}) ledger ranks (catalogue 
 #print axioms completeSearch
 end {ns}
 """
-    if args.cap:
+    if args.reorder:
+        result = result.replace("import Levine.BookPairSymmetryNotebook",
+                                "import Levine.BookPairSymmetryPerm")
+    elif args.cap:
         result = result.replace("import Levine.BookPairSymmetryNotebook",
                                 "import Levine.BookPairSymmetrySplit")
     args.out.write_text(result)
