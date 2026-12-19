@@ -55,6 +55,8 @@ def commands(names):
         kind = kind.removeprefix("Stream")
         suffix = " --stream" if stream else ""
         sections = " --packed" if "import Levine.PolarSectionBatch\n" in text else ""
+        if "import Levine.PolarSectionRates\n" in text:
+            sections = " --packed-rates"
         if text.startswith("import Levine.ChartWalshPageChoice\n"):
             calls["paged_walsh"].append(key)
         elif text.startswith("import Levine.ChartWalshPageEither\n"):

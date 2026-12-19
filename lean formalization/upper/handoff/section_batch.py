@@ -26,15 +26,18 @@ HEADER = "import Levine.PolarSectionBatch\nimport Levine.ChartWalshTickets\n"
 UNIFORM = (1,) * 15
 
 
-def _allow(words, loss, addresses):
+def _allow(words, loss, addresses, rank=None):
     # Only propose edges actually claimed by a target. This reduces the
     # number of near-optimality comparisons in the checked table.
     rows = [addresses[x] for x in range(len(words))]
     cols = [sum(((z >> e) & 1) << j for j, z in enumerate(rows)) for e in range(15)]
-    return f"⟨{loss}, {packed(rows, 16)}, ![{', '.join(map(hex, cols))}]⟩"
+    vector = f"![{', '.join(map(hex, cols))}]"
+    if rank is not None:
+        return f"Section.Common.byCols {rank} {loss} {vector}"
+    return f"⟨{loss}, {packed(rows, 16)}, {vector}⟩"
 
 
-def _ledger(r, k, ix, words, weights, targets):
+def _ledger(r, k, ix, words, weights, targets, packed_rates):
     peaks = list(map(int, walsh.caps(np.array(words), np.array([weights]))[:, 0]))
     planes = [sum(((z >> e) & 1) << j for j, z in enumerate(peaks))
               for e in range(max(peaks).bit_length())]
@@ -44,10 +47,15 @@ def _ledger(r, k, ix, words, weights, targets):
     for j, (loss, addresses) in enumerate(sorted(targets.items())):
         entry = f"rate{ix}_{j}"
         rows.append(entry)
-        proofs.append(f"""private def {entry} : Section.Common := {_allow(words, loss, addresses)}
+        value = _allow(words, loss, addresses, r if packed_rates else None)
+        proof = "by kernel_check_true"
+        if packed_rates:
+            proof = f"""Section.Common.valid_of_parallel patterns{r} exterior{ix}_ok
+    (by kernel_check_true : Section.Common.parallel {r} {k} exterior{ix} {entry} = true)"""
+        proofs.append(f"""private def {entry} : Section.Common := {value}
 
 private theorem {entry}_ok : Section.Common.valid {r} {k} exterior{ix} {entry} = true :=
-  by kernel_check_true
+  {proof}
 
 """)
     combine = "".join(f"  refine Pivot.valid_cons {entry}_ok ?_\n" for entry in rows)
@@ -235,7 +243,7 @@ private def block{ix} : Section.Block {r} {k} := ⟨ledger{ledger}, packet{ix}, 
 """
 
 
-def _packets(r, k, words, records, exceptions, max_lanes, name="guard"):
+def _packets(r, k, words, records, exceptions, max_lanes, name="guard", packed_rates=False):
     assert 1 <= max_lanes <= 1024
     groups = defaultdict(list)
     target_maps = defaultdict(lambda: defaultdict(lambda: defaultdict(int)))
@@ -249,7 +257,7 @@ def _packets(r, k, words, records, exceptions, max_lanes, name="guard"):
     numbers = {weights: i for i, weights in enumerate(target_maps)}
     defs = ["open LocalDoubleCut.Polar.Batch\n\n"]
     for weights, targets in target_maps.items():
-        defs.append(_ledger(r, k, numbers[weights], words, weights, targets))
+        defs.append(_ledger(r, k, numbers[weights], words, weights, targets, packed_rates))
     names = []
     for (weights, _, _), group in groups.items():
         group.sort(key=lambda row: tuple(map(len, row[1][2])))
@@ -293,7 +301,7 @@ private theorem {name}_ok : Pivot.Spaces.Safe {r} {k} {name} := by
 """
 
 
-def signed_cases(r, k, words, exceptions, max_lanes=256):
+def signed_cases(r, k, words, exceptions, max_lanes=256, packed_rates=False):
     """Drop-in alternative to batch_polar.signed_cases, including tickets."""
     words = list(map(int, words))
     impossible, records, tickets = [], {}, {}
@@ -312,13 +320,13 @@ def signed_cases(r, k, words, exceptions, max_lanes=256):
             raise ValueError(f"no loss certificate for {dual} in chart {r}/{k}")
         exceptions[dual] = 2 * tickets.setdefault((ticket, mask), len(tickets)) + 1
     if records and not impossible and not tickets:
-        return _packets(r, k, words, records, exceptions, max_lanes)
+        return _packets(r, k, words, records, exceptions, max_lanes, packed_rates=packed_rates)
     if impossible:
         text = batch_polar.produce(r, k, words, impossible).replace("guard", "blockGate")
     else:
         text = _empty(r, k, "blockGate")
     if records:
-        text += _packets(r, k, words, records, exceptions, max_lanes, "signedGate")
+        text += _packets(r, k, words, records, exceptions, max_lanes, "signedGate", packed_rates)
         for dual in records:
             exceptions[dual] = 4 * exceptions[dual] + 2
     else:
