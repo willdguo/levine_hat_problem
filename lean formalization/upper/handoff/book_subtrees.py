@@ -172,10 +172,10 @@ def regroup(row, root, minimum):
     return result, dependencies, count(result)
 
 
-def guidance(row, root, dependencies, path, retained_keys=None):
+def guidance(row, root, dependencies, path, retained_keys=None, group_size=None):
     """Give the checker a proposed ticket and child address per expensive extension."""
     import re
-    from book_orbits import tree as packets
+    from book_orbits import grouped
     from book_symmetry import LEAN, endpoints
 
     n, root_slot, fees, tails, cells = ledger(row)
@@ -255,14 +255,15 @@ def guidance(row, root, dependencies, path, retained_keys=None):
     for node in (dependencies or {}).values():
         visit(node)
     ns = f"Levine.BookPair.ResidualTransfers.Row{row:04d}"
+    headers, body = grouped([hex(word) for word in words], "guideGroup", group_size)
     path.write_text(f"""import Levine.BookPairPacketTree
 
 namespace {ns}
 set_option maxRecDepth 65536
 set_option maxHeartbeats 0
 
-def guidedBook : PriceSearch.PacketTree :=
-  {packets([hex(word) for word in words])}
+{headers}def guidedBook : PriceSearch.PacketTree :=
+  {body}
 
 end {ns}
 """)
@@ -399,7 +400,7 @@ end {ns}
     return "\n".join(lines)
 
 
-def main(argv=None, replay=None, retained_keys=None):
+def main(argv=None, replay=None, retained_keys=None, group_size=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("row", type=int)
     parser.add_argument("--minimum", type=int, default=128, help="minimum subtree size to transfer")
@@ -423,7 +424,9 @@ def main(argv=None, replay=None, retained_keys=None):
             root, dependencies, retained = regroup(args.row, root, args.minimum)
     else:
         root, dependencies, retained = replay
-    guides = guidance(args.row, root, dependencies, args.guided, retained_keys) if args.guided else None
+    guides = None
+    if args.guided:
+        guides = guidance(args.row, root, dependencies, args.guided, retained_keys, group_size)
     body, checks, moves, final = proofs(args.row, root, args.limit, args.cap, dependencies, guides)
     print(f"{args.row:4d} {root.size} nodes, {retained} retained, {checks} checks, {moves} transfers")
     if args.row_proof:

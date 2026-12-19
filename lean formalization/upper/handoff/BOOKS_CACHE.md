@@ -248,3 +248,15 @@ do
 done
 python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.Row0032
 ```
+
+For a large table, `--group-size 48` names subtrees of up to 48 packets before assembling the root packet tree. This lets Lean elaborate many small definitions independently. It leaves the packet order, child addresses and price assertions unchanged. The following example regenerates the data and price checks for row 31.
+
+```sh
+scratch=$(mktemp -d)
+python3 handoff/book_guided.py 31 --group-size 48 --directory "$scratch"
+for file in "$scratch"/{CutData,GuideData,OrbitData,OrbitRoute,OrbitWindow,OrbitPrices}*.lean
+do
+  cmp "$file" "Levine/ResidualTransfers/$(basename "$file")"
+done
+python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.OrbitPrices0031
+```

@@ -44,11 +44,12 @@ def retained(row, root, dependencies):
     return {key: value for key, value in cells.items() if key in needed}
 
 
-def proposal(row, cells):
+def proposal(row, cells, group_size):
     # No slot selectors are needed in the new table. Guided search supplies
     # those choices and checks each one belongs to the remaining slots.
     words = [(k << 35) + z for k, z in cells.items()]
     pages = [book_orbits.packet(words[j:j+16], 128) for j in range(0, len(words), 16)]
+    headers, body = book_orbits.grouped(pages, "cutGroup", group_size)
     ns = f"Levine.BookPair.ResidualTransfers.Row{row:04d}"
     return f"""import Levine.ResidualTransfers.Data{row:04d}
 
@@ -58,11 +59,11 @@ set_option maxRecDepth 65536
 set_option maxHeartbeats 0
 set_option Elab.async false
 
-def cutLedger : PriceLedger :=
+{headers}def cutLedger : PriceLedger :=
   {{ ledger with
     jointCount := {len(words)}
     joints := #[]
-    jointTree := some ({book_orbits.tree(pages)}) }}
+    jointTree := some ({body}) }}
 
 end {ns}
 """
@@ -76,7 +77,10 @@ def main():
     parser.add_argument("--limit", type=int, default=320)
     parser.add_argument("--cap", type=int, default=1100)
     parser.add_argument("--page-size", type=int, default=8192)
+    parser.add_argument("--group-size", type=int, help="maximum packets per named subtree")
     args = parser.parse_args()
+    if args.group_size is not None and args.group_size < 2:
+        parser.error("require at least two packets per group")
     row = args.row
     if args.minimum < 2 or args.limit < 2 or args.cap < args.limit or args.page_size < 1:
         parser.error("require minimum and limit ≥ 2, cap ≥ limit and positive page size")
@@ -86,7 +90,7 @@ def main():
     tag = f"{row:04d}"
     target = args.directory
     target.mkdir(parents=True, exist_ok=True)
-    (target / f"CutData{tag}.lean").write_text(proposal(row, cells))
+    (target / f"CutData{tag}.lean").write_text(proposal(row, cells, args.group_size))
 
     with TemporaryDirectory() as temporary:
         stage = Path(temporary)
@@ -99,7 +103,7 @@ def main():
                             "--guided", str(stage / f"GuideData{tag}.lean"),
                             "--out", str(stage / f"OrbitSearch{tag}.lean"),
                             "--row-proof", str(stage / f"Row{tag}.lean")],
-                           replay=replay, retained_keys=cells)
+                           replay=replay, retained_keys=cells, group_size=args.group_size)
         for path in sorted(stage.glob("*.lean")):
             text = path.read_text().replace(f"import Levine.ResidualTransfers.Data{tag}",
                                             f"import Levine.ResidualTransfers.CutData{tag}")

@@ -119,6 +119,24 @@ def tree(items):
     return f".node {mid} ({tree(items[:mid])})\n    ({tree(items[mid:])})"
 
 
+def grouped(items, name, width=None):
+    """Name small subtrees so the elaborator need not process one enormous term."""
+    if width is None or len(items) <= width:
+        return "", tree(items)
+    declarations = []
+
+    def branch(values):
+        if len(values) <= width:
+            label = f"{name}{len(declarations)}"
+            declarations.append(f"private def {label} : PriceSearch.PacketTree :=\n  {tree(values)}\n\n")
+            return label
+        mid = len(values) // 2
+        return f".node {mid} ({branch(values[:mid])})\n    ({branch(values[mid:])})"
+
+    root = branch(items)
+    return "".join(declarations), root
+
+
 def lean(row, group, gens, words, routes, fast=False):
     ns = f"Levine.BookPair.ResidualTransfers.Row{row:04d}"
     intro = f"""namespace {ns}
