@@ -1,4 +1,4 @@
-import Levine.GraphSpanDeferred
+import Levine.GraphSpanFlat
 import Levine.Quotient.CensusBoolean
 import Levine.RankThreeLowCharts.Data16
 import Levine.RankThreeLowData
@@ -14,40 +14,40 @@ def terminal287 (_ : Nat) (s : List Nat) := index287.lookupStars (RankThreeLowDa
 
 theorem tags287 : row287.agrees = true := by kernel_check_true
 
-private theorem part287_0 : Segment (row287.quickSlot terminal287) 0 4 :=
+private theorem part287_0 : Segment (row287.flatSlot terminal287) 0 4 :=
   @segment _ 0 4 (by kernel_check_true)
-private theorem part287_4 : Segment (row287.quickSlot terminal287) 4 8 :=
+private theorem part287_4 : Segment (row287.flatSlot terminal287) 4 8 :=
   @segment _ 4 4 (by kernel_check_true)
-private theorem part287_8 : Segment (row287.quickSlot terminal287) 8 12 :=
+private theorem part287_8 : Segment (row287.flatSlot terminal287) 8 12 :=
   @segment _ 8 4 (by kernel_check_true)
-private theorem part287_12 : Segment (row287.quickSlot terminal287) 12 16 :=
+private theorem part287_12 : Segment (row287.flatSlot terminal287) 12 16 :=
   @segment _ 12 4 (by kernel_check_true)
-private theorem part287_16 : Segment (row287.quickSlot terminal287) 16 20 :=
+private theorem part287_16 : Segment (row287.flatSlot terminal287) 16 20 :=
   @segment _ 16 4 (by kernel_check_true)
-private theorem part287_20 : Segment (row287.quickSlot terminal287) 20 24 :=
+private theorem part287_20 : Segment (row287.flatSlot terminal287) 20 24 :=
   @segment _ 20 4 (by kernel_check_true)
-private theorem part287_24 : Segment (row287.quickSlot terminal287) 24 28 :=
+private theorem part287_24 : Segment (row287.flatSlot terminal287) 24 28 :=
   @segment _ 24 4 (by kernel_check_true)
-private theorem part287_28 : Segment (row287.quickSlot terminal287) 28 32 :=
+private theorem part287_28 : Segment (row287.flatSlot terminal287) 28 32 :=
   @segment _ 28 4 (by kernel_check_true)
-private theorem part287_32 : Segment (row287.quickSlot terminal287) 32 36 :=
+private theorem part287_32 : Segment (row287.flatSlot terminal287) 32 36 :=
   @segment _ 32 4 (by kernel_check_true)
-private theorem part287_36 : Segment (row287.quickSlot terminal287) 36 40 :=
+private theorem part287_36 : Segment (row287.flatSlot terminal287) 36 40 :=
   @segment _ 36 4 (by kernel_check_true)
-private theorem part287_40 : Segment (row287.quickSlot terminal287) 40 44 :=
+private theorem part287_40 : Segment (row287.flatSlot terminal287) 40 44 :=
   @segment _ 40 4 (by kernel_check_true)
-private theorem part287_44 : Segment (row287.quickSlot terminal287) 44 48 :=
+private theorem part287_44 : Segment (row287.flatSlot terminal287) 44 48 :=
   @segment _ 44 4 (by kernel_check_true)
-private theorem part287_48 : Segment (row287.quickSlot terminal287) 48 52 :=
+private theorem part287_48 : Segment (row287.flatSlot terminal287) 48 52 :=
   @segment _ 48 4 (by kernel_check_true)
-private theorem part287_52 : Segment (row287.quickSlot terminal287) 52 56 :=
+private theorem part287_52 : Segment (row287.flatSlot terminal287) 52 56 :=
   @segment _ 52 4 (by kernel_check_true)
-private theorem part287_56 : Segment (row287.quickSlot terminal287) 56 60 :=
+private theorem part287_56 : Segment (row287.flatSlot terminal287) 56 60 :=
   @segment _ 56 4 (by kernel_check_true)
-private theorem part287_60 : Segment (row287.quickSlot terminal287) 60 64 :=
+private theorem part287_60 : Segment (row287.flatSlot terminal287) 60 64 :=
   @segment _ 60 4 (by kernel_check_true)
 
 theorem replay287 : row287.run terminal287 = true :=
-  row287.run_of_quick_segment terminal287 (n:=64) (by decide) (combine (combine (combine (combine part287_0 part287_4) (combine part287_8 part287_12)) (combine (combine part287_16 part287_20) (combine part287_24 part287_28))) (combine (combine (combine part287_32 part287_36) (combine part287_40 part287_44)) (combine (combine part287_48 part287_52) (combine part287_56 part287_60))))
+  row287.run_of_flat_segment terminal287 (n:=64) (by decide) (by kernel_check_true) (combine (combine (combine (combine part287_0 part287_4) (combine part287_8 part287_12)) (combine (combine part287_16 part287_20) (combine part287_24 part287_28))) (combine (combine (combine part287_32 part287_36) (combine part287_40 part287_44)) (combine (combine part287_48 part287_52) (combine part287_56 part287_60))))
 
 end Levine.RankThreeLowCharts

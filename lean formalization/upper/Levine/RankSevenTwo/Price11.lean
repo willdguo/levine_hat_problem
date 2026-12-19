@@ -58,7 +58,7 @@ private theorem block112 :
 private theorem tested : ∀ u, trial u = true := by
   intro u
   have ht := (SpaceCensus.CensusTable.join (SpaceCensus.CensusTable.join (SpaceCensus.CensusTable.join block0 block16) (SpaceCensus.CensusTable.join block32 block48)) (SpaceCensus.CensusTable.join (SpaceCensus.CensusTable.join block64 block80) (SpaceCensus.CensusTable.join block96 block112))) u.val (Nat.zero_le _) u.isLt
-  simpa only [scan,dif_pos u.isLt] using ht
+  simpa only [scan,dif_pos (show u.val < 128 from u.isLt)] using ht
 
 private theorem total : plan.total uniform none = true := by kernel_check_true
 

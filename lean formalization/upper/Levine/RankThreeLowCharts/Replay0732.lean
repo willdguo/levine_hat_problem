@@ -1,4 +1,4 @@
-import Levine.GraphSpanDeferred
+import Levine.GraphSpanFlat
 import Levine.Quotient.CensusBoolean
 import Levine.RankThreeLowCharts.Data39
 import Levine.RankThreeLowData
@@ -14,40 +14,40 @@ def terminal732 (_ : Nat) (s : List Nat) := index732.lookupStars (RankThreeLowDa
 
 theorem tags732 : row732.agrees = true := by kernel_check_true
 
-private theorem part732_0 : Segment (row732.quickSlot terminal732) 0 4 :=
+private theorem part732_0 : Segment (row732.flatSlot terminal732) 0 4 :=
   @segment _ 0 4 (by kernel_check_true)
-private theorem part732_4 : Segment (row732.quickSlot terminal732) 4 8 :=
+private theorem part732_4 : Segment (row732.flatSlot terminal732) 4 8 :=
   @segment _ 4 4 (by kernel_check_true)
-private theorem part732_8 : Segment (row732.quickSlot terminal732) 8 12 :=
+private theorem part732_8 : Segment (row732.flatSlot terminal732) 8 12 :=
   @segment _ 8 4 (by kernel_check_true)
-private theorem part732_12 : Segment (row732.quickSlot terminal732) 12 16 :=
+private theorem part732_12 : Segment (row732.flatSlot terminal732) 12 16 :=
   @segment _ 12 4 (by kernel_check_true)
-private theorem part732_16 : Segment (row732.quickSlot terminal732) 16 20 :=
+private theorem part732_16 : Segment (row732.flatSlot terminal732) 16 20 :=
   @segment _ 16 4 (by kernel_check_true)
-private theorem part732_20 : Segment (row732.quickSlot terminal732) 20 24 :=
+private theorem part732_20 : Segment (row732.flatSlot terminal732) 20 24 :=
   @segment _ 20 4 (by kernel_check_true)
-private theorem part732_24 : Segment (row732.quickSlot terminal732) 24 28 :=
+private theorem part732_24 : Segment (row732.flatSlot terminal732) 24 28 :=
   @segment _ 24 4 (by kernel_check_true)
-private theorem part732_28 : Segment (row732.quickSlot terminal732) 28 32 :=
+private theorem part732_28 : Segment (row732.flatSlot terminal732) 28 32 :=
   @segment _ 28 4 (by kernel_check_true)
-private theorem part732_32 : Segment (row732.quickSlot terminal732) 32 36 :=
+private theorem part732_32 : Segment (row732.flatSlot terminal732) 32 36 :=
   @segment _ 32 4 (by kernel_check_true)
-private theorem part732_36 : Segment (row732.quickSlot terminal732) 36 40 :=
+private theorem part732_36 : Segment (row732.flatSlot terminal732) 36 40 :=
   @segment _ 36 4 (by kernel_check_true)
-private theorem part732_40 : Segment (row732.quickSlot terminal732) 40 44 :=
+private theorem part732_40 : Segment (row732.flatSlot terminal732) 40 44 :=
   @segment _ 40 4 (by kernel_check_true)
-private theorem part732_44 : Segment (row732.quickSlot terminal732) 44 48 :=
+private theorem part732_44 : Segment (row732.flatSlot terminal732) 44 48 :=
   @segment _ 44 4 (by kernel_check_true)
-private theorem part732_48 : Segment (row732.quickSlot terminal732) 48 52 :=
+private theorem part732_48 : Segment (row732.flatSlot terminal732) 48 52 :=
   @segment _ 48 4 (by kernel_check_true)
-private theorem part732_52 : Segment (row732.quickSlot terminal732) 52 56 :=
+private theorem part732_52 : Segment (row732.flatSlot terminal732) 52 56 :=
   @segment _ 52 4 (by kernel_check_true)
-private theorem part732_56 : Segment (row732.quickSlot terminal732) 56 60 :=
+private theorem part732_56 : Segment (row732.flatSlot terminal732) 56 60 :=
   @segment _ 56 4 (by kernel_check_true)
-private theorem part732_60 : Segment (row732.quickSlot terminal732) 60 64 :=
+private theorem part732_60 : Segment (row732.flatSlot terminal732) 60 64 :=
   @segment _ 60 4 (by kernel_check_true)
 
 theorem replay732 : row732.run terminal732 = true :=
-  row732.run_of_quick_segment terminal732 (n:=64) (by decide) (combine (combine (combine (combine part732_0 part732_4) (combine part732_8 part732_12)) (combine (combine part732_16 part732_20) (combine part732_24 part732_28))) (combine (combine (combine part732_32 part732_36) (combine part732_40 part732_44)) (combine (combine part732_48 part732_52) (combine part732_56 part732_60))))
+  row732.run_of_flat_segment terminal732 (n:=64) (by decide) (by kernel_check_true) (combine (combine (combine (combine part732_0 part732_4) (combine part732_8 part732_12)) (combine (combine part732_16 part732_20) (combine part732_24 part732_28))) (combine (combine (combine part732_32 part732_36) (combine part732_40 part732_44)) (combine (combine part732_48 part732_52) (combine part732_56 part732_60))))
 
 end Levine.RankThreeLowCharts

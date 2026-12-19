@@ -115,7 +115,7 @@ def emit(i, rows, special=False, out=OUT, family="Sixteen"):
 private theorem tested : ∀ u, trial u = true := by
   intro u
   have ht := {parts[0]} u.val (Nat.zero_le _) u.isLt
-  simpa only [scan,dif_pos u.isLt] using ht"""
+  simpa only [scan,dif_pos (show u.val < {n} from u.isLt)] using ht"""
     else:
         checked = f"""{blocks}
 

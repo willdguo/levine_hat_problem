@@ -1,8 +1,10 @@
 import Levine.UpperMarkedCensus
 import Levine.RankFourDoubleMarkedBounds
 import Levine.RankFiveDoubleMarkedBounds
+import Levine.RankSevenFour.Checked
 import Levine.RankSevenThirteen.Checked
 import Levine.RankSevenFifteen.Checked
+import Levine.RankSevenSixteen.Checked
 
 /-! In the two indicated mass ranges a physical cut space has at most two
 independent defining equations. Their three nonzero linear combinations
@@ -18,10 +20,10 @@ def twoNormals (r k : ℕ) : Bool :=
   | 5 => RankFiveDoubleMarked.selected k && RankFiveDoubleMarked.quickTest k
   | _ => false
 
-/-- Rows 13 and 15 are paid by the Walsh sums on their physical cut spaces.
-In the other ranks use the marked-edge checks with at most two normals. -/
+/-- Rows verified in rank seven use bounds on the entire physical cut space.
+Other ranks can also be discharged by the two-normal test. -/
 def discharged (r k : ℕ) : Bool :=
-  if r = 7 then k == 13 || k == 15 else twoNormals r k
+  if r = 7 then k == 4 || k == 13 || k == 15 || k == 16 else twoNormals r k
 
 def remaining (r k : ℕ) := MarkedCensus.remaining r k && !discharged r k
 
@@ -33,12 +35,17 @@ theorem marked (rest : Required) : MarkedCensus.Required := by
   by_cases pass : discharged r k.val = true
   · by_cases seven : r = 7
     · subst r
-      have row : k.val = 13 ∨ k.val = 15 := by simpa [discharged] using pass
-      rcases row with h | h
+      have row : k.val = 4 ∨ k.val = 13 ∨ k.val = 15 ∨ k.val = 16 := by
+        simpa [discharged, or_assoc] using pass
+      rcases row with h | h | h | h
+      · rw [h]
+        exact RankSeven.Fourth.checked
       · rw [h]
         exact RankSeven.Thirteen.checked
       · rw [h]
         exact RankSeven.Fifteen.checked
+      · rw [h]
+        exact RankSeven.Sixteen.checked
     rw [discharged, if_neg seven] at pass
     by_cases four : r = 4
     · subst r

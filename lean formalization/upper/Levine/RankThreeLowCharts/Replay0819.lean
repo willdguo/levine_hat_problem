@@ -1,4 +1,4 @@
-import Levine.GraphSpanDeferred
+import Levine.GraphSpanFlat
 import Levine.Quotient.CensusBoolean
 import Levine.RankThreeLowCharts.Data41
 
@@ -12,40 +12,40 @@ def terminal819 (_ : Nat) (_ : List Nat) := false
 
 theorem tags819 : row819.agrees = true := by kernel_check_true
 
-private theorem part819_0 : Segment (row819.quickSlot terminal819) 0 4 :=
+private theorem part819_0 : Segment (row819.flatSlot terminal819) 0 4 :=
   @segment _ 0 4 (by kernel_check_true)
-private theorem part819_4 : Segment (row819.quickSlot terminal819) 4 8 :=
+private theorem part819_4 : Segment (row819.flatSlot terminal819) 4 8 :=
   @segment _ 4 4 (by kernel_check_true)
-private theorem part819_8 : Segment (row819.quickSlot terminal819) 8 12 :=
+private theorem part819_8 : Segment (row819.flatSlot terminal819) 8 12 :=
   @segment _ 8 4 (by kernel_check_true)
-private theorem part819_12 : Segment (row819.quickSlot terminal819) 12 16 :=
+private theorem part819_12 : Segment (row819.flatSlot terminal819) 12 16 :=
   @segment _ 12 4 (by kernel_check_true)
-private theorem part819_16 : Segment (row819.quickSlot terminal819) 16 20 :=
+private theorem part819_16 : Segment (row819.flatSlot terminal819) 16 20 :=
   @segment _ 16 4 (by kernel_check_true)
-private theorem part819_20 : Segment (row819.quickSlot terminal819) 20 24 :=
+private theorem part819_20 : Segment (row819.flatSlot terminal819) 20 24 :=
   @segment _ 20 4 (by kernel_check_true)
-private theorem part819_24 : Segment (row819.quickSlot terminal819) 24 28 :=
+private theorem part819_24 : Segment (row819.flatSlot terminal819) 24 28 :=
   @segment _ 24 4 (by kernel_check_true)
-private theorem part819_28 : Segment (row819.quickSlot terminal819) 28 32 :=
+private theorem part819_28 : Segment (row819.flatSlot terminal819) 28 32 :=
   @segment _ 28 4 (by kernel_check_true)
-private theorem part819_32 : Segment (row819.quickSlot terminal819) 32 36 :=
+private theorem part819_32 : Segment (row819.flatSlot terminal819) 32 36 :=
   @segment _ 32 4 (by kernel_check_true)
-private theorem part819_36 : Segment (row819.quickSlot terminal819) 36 40 :=
+private theorem part819_36 : Segment (row819.flatSlot terminal819) 36 40 :=
   @segment _ 36 4 (by kernel_check_true)
-private theorem part819_40 : Segment (row819.quickSlot terminal819) 40 44 :=
+private theorem part819_40 : Segment (row819.flatSlot terminal819) 40 44 :=
   @segment _ 40 4 (by kernel_check_true)
-private theorem part819_44 : Segment (row819.quickSlot terminal819) 44 48 :=
+private theorem part819_44 : Segment (row819.flatSlot terminal819) 44 48 :=
   @segment _ 44 4 (by kernel_check_true)
-private theorem part819_48 : Segment (row819.quickSlot terminal819) 48 52 :=
+private theorem part819_48 : Segment (row819.flatSlot terminal819) 48 52 :=
   @segment _ 48 4 (by kernel_check_true)
-private theorem part819_52 : Segment (row819.quickSlot terminal819) 52 56 :=
+private theorem part819_52 : Segment (row819.flatSlot terminal819) 52 56 :=
   @segment _ 52 4 (by kernel_check_true)
-private theorem part819_56 : Segment (row819.quickSlot terminal819) 56 60 :=
+private theorem part819_56 : Segment (row819.flatSlot terminal819) 56 60 :=
   @segment _ 56 4 (by kernel_check_true)
-private theorem part819_60 : Segment (row819.quickSlot terminal819) 60 64 :=
+private theorem part819_60 : Segment (row819.flatSlot terminal819) 60 64 :=
   @segment _ 60 4 (by kernel_check_true)
 
 theorem replay819 : row819.run terminal819 = true :=
-  row819.run_of_quick_segment terminal819 (n:=64) (by decide) (combine (combine (combine (combine part819_0 part819_4) (combine part819_8 part819_12)) (combine (combine part819_16 part819_20) (combine part819_24 part819_28))) (combine (combine (combine part819_32 part819_36) (combine part819_40 part819_44)) (combine (combine part819_48 part819_52) (combine part819_56 part819_60))))
+  row819.run_of_flat_segment terminal819 (n:=64) (by decide) (by kernel_check_true) (combine (combine (combine (combine part819_0 part819_4) (combine part819_8 part819_12)) (combine (combine part819_16 part819_20) (combine part819_24 part819_28))) (combine (combine (combine part819_32 part819_36) (combine part819_40 part819_44)) (combine (combine part819_48 part819_52) (combine part819_56 part819_60))))
 
 end Levine.RankThreeLowCharts

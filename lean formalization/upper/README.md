@@ -13,17 +13,16 @@ Here a rule takes an entire infinite sequence of bits as input and returns a nat
 
 ## Proof status
 
-**The unrestricted upper bound is still incomplete in Lean.** The theorem `Levine.unrestrictedUpperBound_of_current_cases` proves that the following three finite checks suffice. Its conclusion covers every pair of almost-everywhere measurable rules on independent fair stacks, including two different rules that each use the entire observed stack. [Combined theorem and measurable specialization](Levine/UpperProgress.lean)
+**The unrestricted upper bound is still incomplete in Lean.** The theorem `Levine.unrestrictedUpperBound_of_graphs_and_prices` reduces it to two finite checks. Lean has verified [all the book seatings](Levine/BookPairProgress/CurrentSeatingProof.lean). Its conclusion covers every pair of almost-everywhere measurable rules on independent fair stacks, including two different rules that each use the entire observed stack. [Combined theorem and measurable specialization](Levine/UpperProgress.lean)
 
 | Remaining hypothesis | What it asks us to prove |
 | --- | --- |
 | Physical graphs in quotient dimensions three through seven | Classify the high-scoring graphs above each surviving representative. Each graph uses at most thirty hats. The rule may depend on additional hats. [Remaining cases](Levine/PhysicalRemainder.lean) · [Physical classification](Levine/PhysicalChartRanks.lean) |
-| 12 book seatings | Verify the remaining right templates for axis 0 and left template 148. The placement theorem then covers every overlap between a pair of regular books. [Seating list and placement theorem](Levine/BookPairProgress/CurrentCases.lean) |
 | 86 book diagrams | For each listed diagram, prove that its scores are incompatible or supply a joint price for every placement of its eight additional directed edges. [Diagram list and price theorem](Levine/BookPairProgress/CurrentCases.lean) |
 
 **Dimension two is complete.** For each of the 130 quotient representatives, Lean recovers the graph on its visible hats. The 16,973 unsigned records reduce to 5,732 canonical records. A price rules out 5,062 of those in every orientation. Lean checks the orientations of the other 670 records and gives a relabeling for each of the 84 signed records that survive. The theorem `RankTwoPhysical.listed` allows the scoring rule to read the entire ambient word. [Physical classification](Levine/RankTwoPhysical.lean) · [Unsigned prices](Levine/LowUnsigned.lean) · [Signed relabelings](Levine/LowSignedPublished.lean)
 
-In dimension five, Lean rules out all 1,808 representatives of mass at least 110. At full cut rank, the shortest representative of each coset is an actual cut. The resulting distinct cuts give a lower bound on the total distance penalty. At smaller cut rank, counting the edges incident to each vertex gives the required estimate. In dimension seven, geometric obstructions and prices exclude 31 of the 37 representatives. [Full-rank argument](Levine/FullCutMass.lean) · [Dimension-five theorem](Levine/FullCutCharts.lean) · [Dimension-seven theorem](Levine/RankSevenPhysicalRows.lean)
+In dimension five, Lean rules out all 1,808 representatives of mass at least 110. At full cut rank, the shortest representative of each coset is an actual cut. The resulting distinct cuts give a lower bound on the total distance penalty. At smaller cut rank, counting the edges incident to each vertex gives the required estimate. In dimension seven, the initial tests exclude 31 of the 37 representatives. Lean has since checked four more, leaving [two indices](Levine/CurrentGraphCounts.lean). [Full-rank argument](Levine/FullCutMass.lean) · [Dimension-five theorem](Levine/FullCutCharts.lean) · [Dimension-seven theorem](Levine/RankSevenPhysicalRows.lean)
 
 A short-cut count and a weighted vertex-degree inequality give the first graph tests. Lean has checked all 530 selected short-cut rows and 973 selected weighted rows, including all 149 in dimension three. A further test assigns a price to a marked edge. Lean verifies this test on all 166 selected representatives in dimension three and 136 selected representatives in the first 2,232 entries of dimension four. [Short-cut estimate](Levine/SmallCutBound.lean) · [Weighted degree inequality](Levine/WeightedStarBudget.lean) · [Dimension-three marked rows](Levine/RankThreeSingleCharts.lean) · [Dimension-four count](Levine/MarkedCensusFour.lean)
 
@@ -33,11 +32,13 @@ A short-cut count and a weighted vertex-degree inequality give the first graph t
 | 4 | At most 4,609 |
 | 5 | At most 2,523 |
 | 6 | At most 315 |
-| 7 | Exactly 6, with archive indices 0, 2, 4, 13, 15 and 16 |
+| 7 | Exactly 2, with archive indices 0 and 2 |
 
 These counts refer to the graph predicate in the combined theorem. The upper counts allow for further exclusions by tests whose full numerical tables have yet to be replayed in Lean. [Kernel-checked counts and indices](Levine/CurrentGraphCounts.lean)
 
 Lean checks the marked-edge price for all 32,768 possible crossing patterns of fifteen edges. When the cut space is defined by two linear equations, the three nonzero combinations of their normals determine its total price. Bounds for normals with a shared binary prefix allow Lean to check many completions together. A separate affine estimate applies after some of the vertex stars of a physical graph have been fixed. For one explicit prefix in dimension three, Lean proves that every completion is excluded, even when the scoring rule consults hats outside the graph. [Marked-edge table](Levine/MarkedCutTests.lean) · [Two-normal calculation](Levine/DoubleMarkedCharts.lean) · [Shared-prefix bounds](Levine/DoubleMarkedBounds.lean) · [Uniform affine estimate](Levine/AffineWordBounds.lean) · [Checked graph prefix](Levine/AffinePrefixEleven.lean)
+
+Lean can check a family of cases in one calculation. If a bound uses only a few bits of a linear map, [the adaptive Walsh checker](Levine/ChartWalshAdaptive.lean) proves that the same bound holds for all completions of those bits. The [graph search](Levine/GraphSpanFlat.lean) discards a partial graph when an unfinished edge has no possible endpoint. Lean proves that this shortcut preserves every possible completed graph.
 
 For the book diagrams, Lean proves the low-score condition for 7,592 entries and supplies a joint price for 693 more. This accounts for 8,285 of the 8,371 diagrams. A price can also be carried to another diagram by a checked relabeling of its hats and directed edges. [Verified rows and remaining diagrams](Levine/BookPairProgress/CurrentCases.lean) · [Transfer of a price](Levine/BookPriceTransfer.lean) · [Placement argument](Levine/BookPairCoverage.lean)
 
@@ -76,7 +77,7 @@ The script checks the larger numerical tables in sequence to limit memory use. T
 lake env lean --stdin <<'LEAN'
 import Levine
 #print Levine.UnrestrictedUpperBound
-#check Levine.unrestrictedUpperBound_of_current_cases
+#check Levine.unrestrictedUpperBound_of_graphs_and_prices
 #check Levine.winProbability_le_of_current_cases
 #print axioms Levine.unrestrictedUpperBound_of_finite
 #print axioms Levine.FiveHats.upper_of_three_five_hat_graphs
@@ -93,6 +94,6 @@ import Levine
 #print axioms Levine.PhysicalRemainder.seven_rows
 #print axioms Levine.AffinePrefixEleven.excludes
 #print axioms Levine.BookPair.Verified.distinct_pairs_of_current
-#print axioms Levine.unrestrictedUpperBound_of_current_cases
+#print axioms Levine.unrestrictedUpperBound_of_graphs_and_prices
 LEAN
 ```

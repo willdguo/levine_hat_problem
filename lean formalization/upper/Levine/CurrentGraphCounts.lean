@@ -46,9 +46,9 @@ theorem six_count_le : count 6 ≤ 315 := by
   change ((List.range (Archive.count 6)).filter (CertifiedCensus.afterReceipts 6)).length = 315 at equal
   exact (receipt_bound 6).trans_eq equal
 
-theorem seven_rows : (List.range (Archive.count 7)).filter (remaining 7) = [0,2,4,16] := by
+theorem seven_rows : (List.range (Archive.count 7)).filter (remaining 7) = [0,2] := by
   decide +kernel
 
-theorem seven_count : count 7 = 4 := congrArg List.length seven_rows
+theorem seven_count : count 7 = 2 := congrArg List.length seven_rows
 
 end Levine.PhysicalRemainder
