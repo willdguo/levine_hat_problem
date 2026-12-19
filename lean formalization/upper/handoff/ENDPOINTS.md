@@ -20,6 +20,18 @@ Each path of the [Walsh search](../Levine/ChartWalshSpaces.lean) bounds some coe
 
 The [compact version](../Levine/PolarObstruction.lean) stores two ten-bit chart addresses and one fifteen-bit cycle in each equation. It adds the coefficients by XOR, in a separate fifteen-bit block for each cut. [`apply_insert`](../Levine/PolarColumns.lean) proves that a contribution in one block has no effect on any other. A zero count directs the [combined checker](../Levine/ChartWalshCompact.lean) to the signed-loss table.
 
+## Checking large certificates
+
+The [page reader](../Levine/ChartWalshStream.lean) takes a bit offset supplied by the search. It checks the equations starting there. An offset into the middle of a record is harmless because the resulting equations still have to prove a contradiction on the actual cut space. The lemma `scan_eq` identifies the computation with the original product test.
+
+The [score calculation](../Levine/ChartWalshPeak.lean) separates the binary digits of the maximum score into four masks. First Lean checks those digits at every possible cut. To sum the scores on one physical cut space, it intersects each digit mask with the membership mask of that space, counts the set bits, and combines the counts with weights 1, 2, 4 and 8. The lemma `peakSum_eq` proves that subtracting six times the number of cuts gives exactly the excess used in the proof of the signed bound.
+
+## When one vertex is specified
+
+Every vertex determines a cut, its star. For a proposed nonzero star, one can choose a linear lifting of cuts to vertex words that sends that star to the indicator of the vertex. The [affine argument](../Levine/LocalDoublePolarStar.lean) keeps track of this indicator when the lifting is translated. It gives extra parity equations for that particular star.
+
+If the equations rule out some stars, a [signed degree bound](../Levine/LocalDoublePolarVertex.lean) can finish the proof. Suppose the physical cut space has dimension at least $d$ and each remaining nonzero star has weighted degree at least $b \ge 0$. An odd graph has at least $d+1$ vertices incident to edges. Sum their weighted degrees, counting vertices with equal stars separately. Every edge contributes its weight twice, even for negative weights. Therefore $b(d+1) \le 2\sum_e w_e$. A strict reverse inequality excludes the graph.
+
 ## Reproduction
 
 The following examples run from the upper project. The Python generators use NumPy and propose witnesses. Each Lean module contains all the data needed to verify its theorem with the pinned toolchain.
