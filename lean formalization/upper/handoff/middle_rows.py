@@ -39,6 +39,9 @@ BATCHES = {
     "R4Batch9": (4, [540, 324, 497, 515, 884, 906, 918, 933, 1190, 1336, 1531, 2048, 2072, 2381, 2684, 2853]),
     "R4Batch10": (4, [2984, 3895, 3961, 4097, 4625, 4657, 4709, 4820, 5111, 5190, 5243, 5733, 245, 317, 423, 425]),
     "R4Batch11": (4, [547, 606, 796, 1432, 1435, 1706, 2031, 2173, 2318, 2476, 2629, 2649, 2765, 2922, 3170]),
+    "R4Batch12": (4, [3500, 3520, 4033, 5113, 5267, 500, 770, 856, 908, 1308, 1506, 2597, 2766, 2840]),
+    "R4Batch13": (4, [2882, 2897, 3024, 3210, 4245, 4325, 4891, 138, 318, 1424, 1607, 1654, 2359]),
+    "R5Batch8": (5, [1358, 1396, 1152, 1266, 1653, 1745, 2024, 2084, 2198, 2207, 2752, 3503]),
 }
 GEOMETRY = {4: "four", 5: "five", 6: "six"}
 
@@ -257,21 +260,41 @@ def patterns(words, example):
     return next(values for u, values in minimal_patterns() if u & mask == u)
 
 
-def precheck(src, offers, witnesses, compact, cached, shared):
+# The first groups were checked before later validators were available.
+# Keep their source stable while applying the latest validator to new rows.
+VALIDATORS = {
+    "plain": ("", "", (12, 12, 4)),
+    "compact": ("LocalDoublePackedMinor", "Fast.data_of_concise", (6, 6, 1)),
+    "cached": ("LocalDoubleCached", "Fast.data_of_cached", (24, 10, 1)),
+    "shared": ("LocalDoubleReuse", "Fast.data_of_shared", (24, 10, 1)),
+}
+
+
+@cache
+def versions():
+    known = dict.fromkeys(SINGLES, "plain")
+    for method, names in [
+        ("plain", ("R5Batch1", "R5Batch2", "R5Batch3", "R5Batch4", "R5Batch5", "R6Batch1")),
+        ("compact", ("R4Batch6", "R5Batch6")),
+        ("cached", ("R4Batch7", "R4Batch8", "R4Batch9", "R4Batch10", "R4Batch11", "R5Batch7")),
+    ]:
+        for name in names:
+            rank, indices = BATCHES[name]
+            known.update({(rank, k): method for k in indices})
+    return known
+
+
+def precheck(src, offers, witnesses, method):
     # Split large receipts into manageable kernel reductions. Concatenation
     # leaves the indices used by the routing table unchanged.
     r, k, mass = src["r"], src["k"], src["m"]
+    dependency, validator, _ = VALIDATORS[method]
     price_limit, minor_limit = (8 << (6 - r)), 128
     proof, import_path = "precheck", ""
-    if compact:
+    if validator:
         price_limit, minor_limit = (4 << (6 - r)), 48
         proof = "data"
-        import_path = ("import Levine.LocalDoubleCached\n" if cached
-                       else "import Levine.LocalDoublePackedMinor\n")
-        validator = "data_of_cached" if cached else "data_of_concise"
-        if shared:
-            import_path = "import Levine.LocalDoubleReuse\n"
-            validator = "data_of_shared"
+        import_path = f"import Levine.{dependency}\n"
         words = chart(r, k, mass)
         hints = [patterns(words, v) for v in src["geos"].values()]
     parts = max(1, (len(offers) + price_limit - 1) // price_limit,
@@ -284,17 +307,17 @@ def precheck(src, offers, witnesses, compact, cached, shared):
     for i in range(parts):
         name = "cert" if parts == 1 else f"packet{i}"
         tag = "valid" if parts == 1 else f"ok{i}"
-        justify = "by kernel_check_true"
-        if compact:
+        justify = " by kernel_check_true"
+        if validator:
             subset = hints[i * minor_limit:(i + 1) * minor_limit]
-            justify = f"\n  Fast.{validator} {name} {subset} (by kernel_check_true)"
+            justify = f"\n  {validator} {name} {subset} (by kernel_check_true)"
         definitions.append(f"""private def {name} : Receipt {r} where
   prices := [
     {part(offers, i, price_limit)}]
   minors := [
     {part(witnesses, i, minor_limit)}]
 
-private theorem {tag} : Fast.{proof} {mass} {k} {name} = true := {justify}""".replace(":= \n", ":=\n"))
+private theorem {tag} : Fast.{proof} {mass} {k} {name} = true :={justify}""")
     if parts == 1:
         return import_path, definitions[0]
 
@@ -309,20 +332,20 @@ private theorem valid : Fast.{proof} {mass} {k} cert = true :=
     return import_path or "import Levine.LocalDoubleBatch\n", "\n\n".join(definitions)
 
 
-def module(src, direct=False, compact=False, cached=False, shared=False):
+def module(src, direct=False):
     r, k, mass = src["r"], src["k"], src["m"]
     offers, witnesses, path, early = inputs(src)
-    batch, checks = precheck(src, offers, witnesses, compact, cached, shared)
-    validity = "valid" if compact else "(Fast.data_of_precheck cert valid)"
+    method = versions().get((r, k), "shared")
+    _, validator, steps = VALIDATORS[method]
+    batch, checks = precheck(src, offers, witnesses, method)
+    validity = "valid" if validator else "(Fast.data_of_precheck cert valid)"
     prune = early and not direct
     check = "trimmed" if prune else "routed"
     initial = f" {early}" if prune else ""
     proof = "import Levine.LocalDoublePruned\n" if prune else ""
     name = f"R{r}K{k}"
     geometry = "LocalDoubleFastSix" if r == 6 else "LocalDoubleFastTables"
-    step = (1 if r == 6 else 6) if compact else (4 if r == 6 else 12)
-    if cached and r < 6:
-        step = 24 if r == 4 else 10
+    step = steps[r - 4]
     parts = [(i, min(i + step, 67)) for i in range(0, 67, step)]
 
     def join(xs):
@@ -394,7 +417,7 @@ def plan(keys, rows, size):
     """Keep registered modules stable. Group additional rows by rank and mass."""
     pending = {}
     for name, group in bundles(keys):
-        if size == 1 or len(group) > 1 or group[0] in SINGLES:
+        if size == 1 or name in BATCHES or group[0] in SINGLES:
             yield name, group
             continue
         key = group[0]
@@ -479,20 +502,9 @@ def emit(group, rows, direct=False):
     if len(group) > 1 and not direct and all(r == 4 for r, _ in group):
         if rows[group[0]]["m"] == 54 or group == [(4, k) for k in BATCHES["R4Batch5"][1]]:
             return uniform_four(group, rows)
-    # Keep the previously checked direct receipts byte-for-byte reproducible.
-    original = set(SINGLES)
-    for name in ("R5Batch1", "R5Batch2", "R5Batch3", "R5Batch4", "R5Batch5", "R6Batch1"):
-        rank, ids = BATCHES[name]
-        original.update((rank, k) for k in ids)
-    uncached = original | {(r, k) for name in ("R4Batch6", "R5Batch6")
-                           for r, ids in [BATCHES[name]] for k in ids}
-    prior = uncached | {(r, k) for name in ("R4Batch7", "R4Batch8", "R4Batch9",
-                                              "R4Batch10", "R4Batch11", "R5Batch7")
-                        for r, ids in [BATCHES[name]] for k in ids}
     headers, bodies = {}, []
     for key in group:
-        header, body = module(rows[key], direct, key not in original,
-                              key not in uncached, key not in prior).split("\n\n", 1)
+        header, body = module(rows[key], direct).split("\n\n", 1)
         headers.update(dict.fromkeys(header.splitlines()))
         bodies.append(body)
     return "\n".join(headers) + "\n\n" + "\n".join(bodies)

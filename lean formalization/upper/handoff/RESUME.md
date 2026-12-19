@@ -2,19 +2,19 @@
 
 Work resumed on December 11 from main at `61bc6134`. The unrestricted upper bound is open in Lean.
 
-The entry point for the current proof is [UpperRemaining](../Levine/UpperRemaining.lean). Its two inputs are the classification of the remaining physical graphs and the price or low-score alternative for 19 more book diagrams. The 86 original diagrams are filtered using two verified collections of 21 and 22 prices, followed by 24 individual transfer proofs. Lean checks the length of the resulting list and proves that it has no repeats. For the price checker and its replay instructions see [BOOKS_CACHE.md](BOOKS_CACHE.md). The source target `Levine.UpperGraphCases` still needs the entire transfer collection before it can supply the book hypothesis.
+The entry point for the current proof is [UpperRemaining](../Levine/UpperRemaining.lean). Its two inputs are the classification of the remaining physical graphs and the price or low-score alternative for 17 more book diagrams. The 86 original diagrams are filtered using two verified collections of 21 and 22 prices, followed by 26 individual transfer proofs. Lean checks the length of the resulting list and proves that it has no repeats. For the price checker and its replay instructions see [BOOKS_CACHE.md](BOOKS_CACHE.md). The source target `Levine.UpperGraphCases` still needs the entire transfer collection before it can supply the book hypothesis.
 
 Rank seven is complete. The theorem `PhysicalRemainder.seven_complete` combines 31 earlier checks with the individual proofs for 0, 2, 4, 13, 15 and 16. For row 2, all proper images, all sixteen full-image score checks, all sixteen full-image graph checks, and their assembly into `RankSeven.Two.checked` passed. The hypothesis `PhysicalRemainder.Required` now ranges over ranks three through six. [CurrentGraphCounts](../Levine/CurrentGraphCounts.lean) separately proves that the list of remaining rank-seven rows is empty.
 
-The [rank-three index](../Levine/RankThreeVerified.lean) currently uses 16 complete exterior-price blocks. It computes the key from each verified record. The previous 1,218 representatives in `MarkedCensus` are the input to the full heavy and light classification. The original heavy calculation uses that census directly, so its 656 light indices stay fixed as the chart proofs are integrated.
+The [rank-three index](../Levine/RankThreeVerified.lean) uses all 26 exterior-price blocks (307 charts) and the first circuit block (8 charts). It computes the key from each verified record. The previous 1,218 representatives in `MarkedCensus` are the input to the full heavy and light classification. The original heavy calculation uses that census directly, so its 656 light indices stay fixed as the chart proofs are integrated.
 
-The [middle-rank index](../Levine/MiddleRankIndex.lean) requires a proof about the precise quotient attached to each set bit. The mixed cost checks have passed for 155 representatives in rank four, three in rank five and three in rank six. The first 235 certified rows combining two normals and forbidden minors are also connected. See [MIDDLE_RANKS.md](MIDDLE_RANKS.md) for discovery and replay instructions. In rank four, the marked-edge table now covers all 5,952 indices, with 413 selected prices. All 188 rank-four local price proofs also passed and are in the index. The adaptive Walsh index includes 107, 10 and 9 proofs in ranks four, five and six respectively.
+The [middle-rank index](../Levine/MiddleRankIndex.lean) requires a proof about the precise quotient attached to each set bit. The mixed cost checks have passed for 155 representatives in rank four, three in rank five and three in rank six. The first 274 certified rows combining two normals and forbidden minors are also connected. See [MIDDLE_RANKS.md](MIDDLE_RANKS.md) for discovery and replay instructions. In rank four, the marked-edge table now covers all 5,952 indices, with 413 selected prices. All 188 rank-four local price proofs also passed and are in the index. The adaptive Walsh index includes 107, 43 and 12 proofs in ranks four, five and six respectively.
 
 In rank four, all 1,807 weighted stars and all 65 two-normal rows passed. The theorem `PhysicalRemainder.four_eq` replaces the numerical conditions with a lookup. The corresponding theorem for rank six is `PhysicalRemainder.six_eq`. The remaining counts refer to this same graph predicate.
 
 The parallel lift checker tests seven prices together. The proof transfers the constant coefficient to the correct table position for the smaller rank. To regenerate the new inputs, run `python3 -B handoff/parallel_walsh.py 4/2383/2 6/60/1`. These are registered separately from the adaptive checker.
 
-The guided checker can skip a search for the right price at each branch. It checks exactly the proposed price at each leaf and follows all possible directions at a split. The proof transfers any successful check to the original exhaustive search, regardless of how the hints were generated. Regenerate the inputs with `python3 -B handoff/guided_walsh.py 4/3228 4/2552`.
+The guided checker can skip a search for the right price at each branch. It checks exactly the proposed price at each leaf and follows all possible directions at a split. The kernel proves the result for every possible hint table. Regenerate the inputs with `python3 -B handoff/guided_walsh.py 4/3228 4/2552 4/1892 4/5740`.
 
 The adaptive checker compares the incidence masks once per rank. `ChartWalshColumns.fastColumn_eq` proves that doubling the column at each step gives the same answer as reading every entry. Use the command below to regenerate the adaptive rows and their selection theorem. The original row 4/3498 is read from its checked source.
 
@@ -39,7 +39,20 @@ python3 -B handoff/adaptive_walsh.py --registry 4/1102 4/3270 4/4648 4/5278 5/46
   --batch 4/4002,1215,2835,2935,4592,5682 \
   --batch 4/2704,2974,5749,833,2478,5751 \
   --batch 4/880,5746,2482,3254,4660,3638 \
-  --batch 4/1802,3658,3039
+  --batch 4/1802,3658,3039 \
+  --batch 5/2820,3105,2102 \
+  --batch 5/3050,326,2105 \
+  --batch 5/1416,1549,2789 \
+  --batch 5/3687,3739,2855 \
+  --batch 5/3554,3576,3520 \
+  --batch 5/3915,2323,2763 \
+  --batch 5/4230,2872,3139 \
+  --batch 5/2739,371,3257 \
+  --batch 5/3834,293,2953 \
+  --batch 5/1607,3215,2322 \
+  --batch 5/2651,2004,2924 \
+  --batch 6/535,379 \
+  --batch 6/171
 ```
 
 Use Lean 4.24.0 and the pinned dependencies in this directory. The previous build notes are in [BUILD.md](BUILD.md). The following targeted builds passed with local dependency caches.
