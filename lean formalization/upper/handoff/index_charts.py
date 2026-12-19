@@ -32,12 +32,15 @@ def registered():
 
 def commands(names):
     calls = defaultdict(list)
+    packed = []
     for name in sorted(set(names)):
         src = source(name)
         if src.startswith("RankFourUnsigned."):
             calls["unsigned_charts"].append(name.removeprefix("Chart"))
             continue
         text = ROOT.joinpath(*src.split(".")).with_suffix(".lean").read_text()
+        if text.startswith("import Levine.ChartWalshPackedTrees\n"):
+            packed.append(name)
         rows = re.findall(r"^namespace Levine\.ChartWalshPrice\.(Pivot|Mixed|Polar|SignedPivot|(?:Stream)?(?:Compact|LinearPivot|WeightedPivot))([456])_(\d+)$", text, re.M)
         kind, rank, _ = rows[0]
         key = rank + "/" + ",".join(k for _, _, k in rows)
@@ -58,6 +61,8 @@ def commands(names):
     for cmd, keys in sorted(calls.items()):
         script, *arguments = cmd.split()
         print(f"python3 -B handoff/{script}.py", *arguments, *keys)
+    if packed:
+        print("python3 -B handoff/packed_pivot.py", *packed)
     print("python3 -B handoff/index_charts.py")
 
 

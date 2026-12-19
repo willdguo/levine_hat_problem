@@ -38,6 +38,14 @@ In a [linear section](POLAR_SECTIONS.md) every linear relation among cuts also h
 
 For large files, `pivot_intervals.py` divides the test into consecutive ranges of the 67 possible images of the space of equations. The [joining theorem](../Levine/ChartWalshIntervals.lean) needs a proof from 0 up to 67. An omitted interval leaves the theorem inapplicable. Use `c` before the rank for the compact representation, `l` for linear sections and `w` to permit weighted prices. The optional `--stream` flag packs equations into pages and uses the binary score masks when several scores are needed.
 
+## Computing the Walsh coefficients together
+
+One price uses a table of up to 1,024 scores. The [packed transform](../Levine/ChartWalshButterfly.lean) stores these in one natural number with 32 bits per score. A second natural number stores negative contributions. At each stage the transform pairs addresses differing in one bit, adds the paired scores in one half and subtracts them in the other. Subtraction exchanges the two contributions before adding.
+
+The [arithmetic lemmas](../Levine/ChartWalshLanes.lean) show that the shifts and masks act on the intended entries. Each input is below $2^{22}$. After $j$ stages each contribution is below $2^{22+j}$. There are at most ten stages, so no addition carries into the next field. The theorem `Lanes.run_correct` identifies the difference of the final contributions with the defining Walsh sum.
+
+The [coefficient lookup](../Levine/ChartWalshPackedSearch.lean) checks the size bounds and falls back to the ordinary formula if they fail. The [three search equalities](../Levine/ChartWalshPackedTrees.lean) hold for every price table and guide, including incorrect ones. To use the packed calculation on a generated module, run `python3 -B handoff/packed_pivot.py` followed by the module stem, then compile the module with Lean. The registry command below includes this step for modules that use it.
+
 ## Reproduction
 
 The following examples run from the upper project. The Python generators use NumPy and propose witnesses. Each Lean module contains all the data needed to verify its theorem with the pinned toolchain.
