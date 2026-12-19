@@ -9,7 +9,7 @@ import argparse
 from collections import deque
 from pathlib import Path
 
-from book_symmetry import actions, catalogue, ledger, endpoints
+from book_symmetry import LEAN, actions, catalogue, ledger, endpoints
 
 
 def inverse(p):
@@ -198,17 +198,37 @@ def check_clauses(start, stop, chunk, fast=False, integer=False):
     return code
 
 
-def finish(row, total):
-    return f"""
+def shared_model(row):
+    """Some data modules refer to the already verified class score planes."""
+    data = LEAN / "ResidualTransfers" / f"Data{row:04d}.lean"
+    if "abbrev base := ClassNumbers." not in data.read_text():
+        return ""
+    statement = f"theorem verified{row:04d} :"
+    for part in sorted((LEAN / "BookPairClassModels").glob("Part*.lean")):
+        if statement in part.read_text():
+            return f"import Levine.BookPairClassModels.{part.stem}\n"
+    raise ValueError(f"no class proof for row {row}")
+
+
+def finish(row, total, shared):
+    opening = f"""
 theorem verifiedPrices (i : Fin ledger.ticketCount) :
     Supported (catalogue {row}) (ledger.ticket i).terms (ledger.ticket i).price
       (ledger.ticket i).ceiling := by
-  have model : Projected.Bounded (catalogue {row}) cap := by
+"""
+    if shared:
+        proof = f"""  have model := ClassModels.verified{row:04d}
+  refine Plan.paid (P := orbitPlan) model.2.2.2 ?_ i
+  rw [model.1, ← model.2.2.1, show ledger.ticketCount = {total} from by decide +kernel]
+"""
+    else:
+        proof = f"""  have model : Projected.Bounded (catalogue {row}) cap := by
     apply Projected.bounded_of_checked _ _ raw0 raw1 <;> decide +kernel
   refine Plan.paid (P := orbitPlan) model ?_ i
   rw [show Projected.baseline (catalogue {row}).count cap = base from by decide +kernel,
     show ledger.ticketCount = {total} from by decide +kernel]
-  exact paid0to{total}
+"""
+    return opening + proof + f"""  exact paid0to{total}
 
 #print axioms verifiedPrices
 """
@@ -310,10 +330,11 @@ def main():
                   f"  {conclusion}\n")
     else:
         tests = check_clauses(0, stop, chunk, args.fast)
+    shared = shared_model(args.row) if stop == total else ""
     if stop == total:
-        tests += finish(args.row, total)
+        tests += finish(args.row, total, shared)
     if args.out is not None:
-        args.out.write_text("import Levine.BookPairProjectedSound\n" + data + "\n" + intro + tests + closing)
+        args.out.write_text(shared + "import Levine.BookPairProjectedSound\n" + data + "\n" + intro + tests + closing)
     else:
         name = f"OrbitData{args.row:04d}"
         args.directory.mkdir(parents=True, exist_ok=True)
@@ -329,7 +350,7 @@ def main():
                 (args.directory / f"{module}.lean").write_text(
                     f"import Levine.ResidualTransfers.{source}\n\n" + head +
                     check_clauses(start, end, chunk, args.fast, integer) + closing)
-        (args.directory / f"OrbitPrices{args.row:04d}.lean").write_text(imports +
+        (args.directory / f"OrbitPrices{args.row:04d}.lean").write_text(shared + imports +
             f"import Levine.ResidualTransfers.{name}\nimport Levine.BookPairProjectedSound\n\n" +
             intro + tests + closing)
 
