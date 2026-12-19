@@ -344,7 +344,7 @@ private theorem resolved{p} : Star.Resolved 4 {k} (pool.extend plan {p}) guard {
 def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
          frames=False, five=False, packed=False, six=False, six_pages=False,
          packed_rates=False, fast_packets=False, priced_packets=False, fixed=False,
-         sparse_occupancy=False, stacked_occupancy=False):
+         sparse_occupancy=False, stacked_occupancy=False, share=False, orbit=False):
     import batch_polar
     sparse_occupancy = sparse_occupancy or stacked_occupancy
     fast_packets = fast_packets or priced_packets
@@ -373,6 +373,13 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
     cost, words, certs, prices, choices, misses = propose(
         rows, weights, r, k, 4 if pages else 3, graphic, filters, chosen, page_pivots,
         graphic_payments)
+    if orbit:
+        import orbit_walsh
+        pinned = ()
+        if fixed:
+            import fixed_space
+            pinned = fixed_space.FIXED[r, k]
+        misses, actions, links = orbit_walsh.quotient(r, k, words, misses, pinned)
     if fixed:
         import fixed_space
         import section_batch
@@ -397,6 +404,8 @@ private theorem guard_ok : Pivot.Spaces.Safe {r} {k} guard := by
   contradiction
 
 """
+    if orbit:
+        misses, evidence = orbit_walsh.expand(r, k, misses, actions, links, evidence)
     rot, ok = f"grid{r}.rotate", f"layout{r}.rotate"
     if r == 6:
         rot, ok = "rotation6", "rotation6_ok"
@@ -435,6 +444,9 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
         else:
             imports = f"import Levine.FixedSpaces.Chart{r}_{k}Relabel\n"
         text = text.replace("import Levine.PolarBatchData\n", imports + "import Levine.PolarBatchData\n")
+    if orbit:
+        text = text.replace("import Levine.PolarBatchData\n",
+                            "import Levine.ChartWalshSymmetry\nimport Levine.PolarBatchData\n")
     if sparse_occupancy:
         checker = "LocalDoubleStackedSearch" if stacked_occupancy else "LocalDoubleRosterSearch"
         text = text.replace("import Levine.PolarBatchData\n",
@@ -518,10 +530,14 @@ theorem checked : PhysicalChartRanks.Checked (Archive.basis 4 {k}) :=
 
 end Levine.ChartWalshPrice.{name}
 """
+        if share:
+            from walsh_groups import contractions
+            text = contractions(text, r)
         (out / (name + ".lean")).write_text(text)
         return
     text += f"private def testImage := atIndex ({check})\n\n"
-    groups = [(0,16)] + [(i, min(i+5,51)) for i in range(16,51,5)]
+    width = (12 if r >= 5 else 18) if share else 5
+    groups = [(0,16)] + [(i, min(i+width,51)) for i in range(16,51,width)]
     step = 1 if r >= 5 else 3
     end = 51 if contracted or six else 66 if pages else 67
     groups += [(i,min(i+step,end)) for i in range(51,end,step)]
@@ -550,6 +566,8 @@ end Levine.ChartWalshPrice.{name}
             "bank covered", f"bank {combine(parts)} (Star.resolved_of_pages full)")
     if graphic or five or six_pages:
         text = text.replace("(Star.resolved_of_pages full)", "full")
+    if share:
+        text = text.replace("part16", "shared16")
     (out / (name + ".lean")).write_text(text)
 
 
@@ -575,6 +593,10 @@ if __name__ == "__main__":
                         help="check only the forbidden column labels in each roster entry")
     parser.add_argument("--stacked-occupancy", action="store_true",
                         help="combine contraction label tests for each image")
+    parser.add_argument("--share", action="store_true",
+                        help="verify adjacent images together to share repeated computations")
+    parser.add_argument("--orbit", action="store_true",
+                        help="transport residual cut masks to representatives under chart symmetries")
     args = parser.parse_args()
     rows, weights = data()
     for key in args.keys:
@@ -583,4 +605,5 @@ if __name__ == "__main__":
              packed=args.packed, six=args.six, six_pages=args.six_pages,
              packed_rates=args.packed_rates, fast_packets=args.fast_packets,
              priced_packets=args.priced_packets, fixed=args.fixed,
-             sparse_occupancy=args.sparse_occupancy, stacked_occupancy=args.stacked_occupancy)
+             sparse_occupancy=args.sparse_occupancy, stacked_occupancy=args.stacked_occupancy,
+             share=args.share, orbit=args.orbit)

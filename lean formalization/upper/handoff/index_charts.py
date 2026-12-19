@@ -67,6 +67,10 @@ def commands(names):
             sections += " --sparse-occupancy"
         if "import Levine.LocalDoubleStackedSearch\n" in text:
             sections += " --stacked-occupancy"
+        if "private theorem shared" in text:
+            sections += " --share"
+        if "import Levine.ChartWalshSymmetry\n" in text:
+            sections += " --orbit"
         if text.startswith("import Levine.ChartWalshPageChoice\n"):
             calls["paged_walsh"].append(key)
         elif text.startswith("import Levine.ChartWalshPageEither\n"):
@@ -86,10 +90,11 @@ def commands(names):
         elif text.startswith(("import Levine.ChartWalshStarPacked\n", "import Levine.ChartWalshStarPages\n")):
             calls["star_walsh" + sections].append(key)
         elif text.startswith("import Levine.PolarBatchData\n"):
+            wide = " --wide-intervals" if "private theorem wide0" in text else ""
             if "Pivot.Vertex.checked_of_split" in text:
-                calls["batch_polar --vertex --vertex-split"].append(key)
+                calls["batch_polar --vertex --vertex-split" + wide].append(key)
             elif "import Levine.ChartWalshVertexPrices\n" in text:
-                calls["batch_polar --vertex --vertex-prices"].append(key)
+                calls["batch_polar --vertex --vertex-prices" + wide].append(key)
             elif "import Levine.ChartWalshVertexPlanes" in text:
                 calls["batch_polar --vertex --planes"].append(key)
             elif "import Levine.ChartWalshVertex" in text:

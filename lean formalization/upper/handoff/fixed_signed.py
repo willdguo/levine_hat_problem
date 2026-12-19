@@ -188,19 +188,28 @@ def bank (i : Nat) : LowSigned.Profile :=
                                            "Levine.Quotient.CensusBoolean"], stem, body)
         imports.add("Levine.FixedSpaces." + stem + "Profiles")
         bank = "bank"
+    compact = bool(targets) and stem not in {"Chart4_2112", "Chart4_307"}
+    if compact:
+        from fixed_flat import build
+        imports.add("Levine.SignedStarFlat")
+        text, reads, masks = build(targets, ids, specials, bank)
+        sources[stem+"Flat"] = source(imports, stem, text)
+        imports = {"Levine.FixedSpaces." + stem + "Flat"}
+        bank = f"(flatBook.profile {bank})"
     files = []
     for start in range(0, len(targets), 16):
         body = "open SignedStarTerminal\n\n"
         for j, stars in enumerate(targets[start:start+16], start):
             a, b, cuts, _ = signed.local(stars)
             aa, bb = hex(fixed.pack(map(int, a), 4)), hex(fixed.pack(map(int, b), 4))
-            read = [ids[int(c)] for c in cuts]
+            read = reads[j] if compact else [ids[int(c)] for c in cuts]
+            checker = f"Data.flat flatValid {hex(masks[j])}" if compact else "Data.checked"
             body += f"""private def row{j} : Data :=
   ⟨⟨{j}, {list(stars)}, ⟨{len(stars)-1}, {aa}, {bb}⟩,
     #{read}, {specials[j]}, []⟩, []⟩
 
 def dest{j} : Destination :=
-  destination (⟨row{j}, Data.checked (by kernel_check_true)⟩ : Certificate {bank} {price_bank})
+  destination (⟨row{j}, {checker} (by kernel_check_true)⟩ : Certificate {bank} {price_bank})
 
 """
         file = stem + f"Local{start//16:03}"
