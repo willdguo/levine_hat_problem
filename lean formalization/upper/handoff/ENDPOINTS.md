@@ -46,6 +46,16 @@ The [arithmetic lemmas](../Levine/ChartWalshLanes.lean) show that the shifts and
 
 The [coefficient lookup](../Levine/ChartWalshPackedSearch.lean) checks the size bounds and falls back to the ordinary formula if they fail. The [three search equalities](../Levine/ChartWalshPackedTrees.lean) hold for every price table and guide, including incorrect ones. To use the packed calculation on a generated module, run `python3 -B handoff/packed_pivot.py` followed by the module stem, then compile the module with Lean. The registry command below includes this step for modules that use it.
 
+## Computing sixteen lower bounds together
+
+A frequency is an integer whose low four bits specify its syndrome. For each of the sixteen syndromes the search needs a lower bound on every Walsh coefficient still possible at the current node. The [selection proof](../Levine/ChartWalshKeep.lean) follows a true dual word through the search. At the root, zero is the only possible dual word with zero syndrome. At each split, the same child retains the true word in both the graph mask and the packed calculation.
+
+The [score table](../Levine/ChartWalshFloors.lean) adds a common offset to the signed coefficients. The [comparison](../Levine/ChartWalshMinimum.lean) reserves the high bit in each 32-bit field. For two entries $x$ and $y$ below $2^{31}$, the high bit of $2^{31}+x-y$ tells us whether $x$ is at least $y$. Lean checks the size conditions and proves that each comparison gives the smaller entry.
+
+Comparing the two halves of the table and repeating this operation [leaves sixteen entries](../Levine/ChartWalshFold.lean), one per syndrome. The operation preserves a lower bound for each true frequency. Subtracting the common offset then gives the bounds used in the [price test](../Levine/ChartWalshParallelSearch.lean).
+
+To try this calculation on an ordinary generated chart, run `python3 -B handoff/parallel_pivot.py` with the module stem. Its stricter size test can reject a price accepted by the scalar checker. The proof then needs the ordinary generator or a different price.
+
 ## Reproduction
 
 The following examples run from the upper project. The Python generators use NumPy and propose witnesses. Each Lean module contains all the data needed to verify its theorem with the pinned toolchain.
