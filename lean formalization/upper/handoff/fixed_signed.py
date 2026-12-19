@@ -112,6 +112,37 @@ end Levine.FixedSpaces.{ns}
 """
 
 
+# Integer solutions of the orientation LP on chart 234. Any of these
+# proposals can be discarded without affecting the checker's soundness.
+EXTRA_PRICES = [
+    (2, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 1, 0),
+    (2, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 1, 0),
+    (1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0),
+]
+
+
+def extra_price(stars, z):
+    _, _, cuts, neg = signed.local(stars)
+    scores = signed.bits(cuts[:,None] & (neg[:,None] ^ signed.O[z] ^ signed.qs), 15) @ signed.M.T
+    for weights in EXTRA_PRICES:
+        values = scores @ weights
+        if 5 * (values.max(1) - values.min(1)).sum() <= 16 * len(cuts) * sum(weights):
+            return weights
+    raise ValueError(f"no orientation certificate for {stars}, {z}")
+
+
+def individual(targets):
+    """Only signs not closed by the uniform inequality need extra prices."""
+    prices, specials = {}, []
+    for stars in targets:
+        report = signed.analyze(stars, {})
+        weights = {z: tuple(map(int, signed.weights[i])) for z, i in report["prices"].items()}
+        weights.update((z, extra_price(stars, z)) for z in report["fails"])
+        assert sorted(weights) == sorted(report["uniform"])
+        specials.append([(z, prices.setdefault(w, len(prices))) for z, w in sorted(weights.items())])
+    return prices, specials
+
+
 def local_certificates(stem, targets):
     """Generate profiles only for cuts outside the existing rank-four bank."""
     ids = cut_ids()
@@ -121,6 +152,23 @@ def local_certificates(stem, targets):
                "Levine.FixedSpaceRoutes", "Levine.SignedStarPairs", "Levine.Quotient.CensusBoolean"}
     bank = "RankFourSigned.bank"
     sources = {}
+    prices, specials = individual(targets)
+    price_bank = "RankFourSigned.prices"
+    if prices:
+        body = "open LowSigned\n\n"
+        for weights, i in prices.items():
+            edges = tuple(map(int, np.array(weights, dtype=np.int64) @ signed.M))
+            assert sum(edges) <= 16000000 and min(weights) >= 0
+            mask = hex(fixed.pack(weights, 32))
+            matrix = hex(fixed.pack(edges, 32))
+            body += f"private def price{i} : MatrixProfile :=\n  ⟨⟨{mask}, {matrix}⟩, by kernel_check_true⟩\n\n"
+        body += "private def prices : Array MatrixProfile := #[" + ", ".join(
+            f"price{i}" for i in range(len(prices))) + "]\n\n"
+        body += "def orientationCost (i : Nat) := prices[i]?.getD price0\n"
+        sources[stem+'Prices'] = source(["Levine.LowSignedMatrixProfile",
+                                         "Levine.Quotient.CensusBoolean"], stem, body)
+        imports.add("Levine.FixedSpaces." + stem + "Prices")
+        price_bank = "orientationCost"
     if new:
         def planes(array):
             return "[" + ", ".join(hex(fixed.pack(map(int, (array >> b) & 1), 1))
@@ -149,10 +197,10 @@ def bank (i : Nat) : LowSigned.Profile :=
             read = [ids[int(c)] for c in cuts]
             body += f"""private def row{j} : Data :=
   ⟨⟨{j}, {list(stars)}, ⟨{len(stars)-1}, {aa}, {bb}⟩,
-    #{read}, [], []⟩, []⟩
+    #{read}, {specials[j]}, []⟩, []⟩
 
 def dest{j} : Destination :=
-  destination (⟨row{j}, Data.checked (by kernel_check_true)⟩ : Certificate {bank} RankFourSigned.prices)
+  destination (⟨row{j}, Data.checked (by kernel_check_true)⟩ : Certificate {bank} {price_bank})
 
 """
         file = stem + f"Local{start//16:03}"
@@ -167,10 +215,6 @@ def generate(r, k, duals):
     stem = f"Chart{r}_{k}"
     groups = [(fixed.module(r,k,d), fixed.search(fixed.space(r,k,d))[2]) for d in duals]
     targets, links = canonical(r, k, [s for _, layouts in groups for s in layouts])
-    for stars in targets:
-        paid = signed.analyze(stars, {})
-        if paid["uniform"]:
-            raise ValueError(f"needs individual orientation checks for {stars}")
     sources, files = local_certificates(stem, targets)
     published = sorted({-1-q for q, _, _ in links.values() if q < 0})
     extra, reps = certificate_sources(published)
@@ -210,15 +254,83 @@ def generate(r, k, duals):
     return sources
 
 
+def orbits(r, k, duals):
+    """Find a short symmetry to an earlier representative when possible."""
+    address = fixed.space(r, k, ())
+    words = list(address)
+    group = stabilizer(r, k)
+    moved = move(words, group)
+    by_set, reps, links = {}, [], {}
+    for dual in duals:
+        positions = list(fixed.space(r, k, dual).values())
+        for g, row in zip(group, moved, strict=True):
+            key = frozenset(map(int, row[positions]))
+            if key in by_set:
+                hint = fixed.pack([address[w] for w in row], r+4)
+                links[dual] = by_set[key], hint, rot[g]
+                break
+        else:
+            reps.append(dual)
+            by_set[frozenset(words[i] for i in positions)] = dual
+    return reps, links
+
+
+def all_sources(r, k, duals):
+    files = {}
+    if (r, k) == (4, 307):
+        # Preserve the two independent search certificates for this chart.
+        reps, links = duals, {}
+    else:
+        reps, links = orbits(r, k, duals)
+    for dual in reps:
+        name, body, _ = fixed.generate(r, k, dual)
+        files[name] = body
+        files[name + "Valid"] = fixed.validation(r, k, dual)
+    files.update(generate(r, k, reps))
+    if (r, k) == (4, 307):
+        return files
+
+    stem = f"Chart{r}_{k}Relabel"
+    imports = {"Levine.ChartWalshRelabel", "Levine.Quotient.CensusBoolean"}
+    imports.update("Levine.FixedSpaces." + fixed.module(r, k, d) + "Routes" for d in reps)
+    field = fixed.pack(fixed.space(r, k, ()), 15)
+    text = source(imports, stem, f"""def table : Nat := {hex(field)}
+
+theorem valid : GraphCutSpan.Fixed.correct {r} {k} table = true :=
+  by kernel_check_true
+""")
+    for dual, (dst, hint, turns) in links.items():
+        name = fixed.module(r, k, dual)
+        other = fixed.module(r, k, dst)
+        mask = sum(1 << a for a in fixed.space(r, k, dual).values())
+        text += f"""
+namespace Levine.FixedSpaces.{name}
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+def target : Nat := {hex(mask)}
+
+theorem safe : ChartWalshPrice.Adaptive.Pivot.Spaces.Safe {r} {k} (GraphCutSpan.Fixed.gate target) :=
+  GraphCutSpan.Fixed.relabel (hint:={hex(hint)}) (w:={turns})
+    {stem}.valid (by kernel_check_true) {other}.safe
+
+end Levine.FixedSpaces.{name}
+"""
+    files[stem] = text
+    return files
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("chart", type=int)
-    parser.add_argument("duals", nargs="+", help="normal[,normal...]")
+    parser.add_argument("duals", nargs="*", help="normal[,normal...] (omit to use the fixed chart list)")
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--out", type=Path, default=fixed.OUT)
     args = parser.parse_args()
-    duals = [tuple(map(int, x.split(","))) for x in args.duals]
-    for name, body in generate(4, args.chart, duals).items():
+    duals = [tuple(map(int, x.split(","))) if x else () for x in args.duals] or fixed.FIXED[4, args.chart]
+    files = all_sources(4, args.chart, duals)
+    for name, body in files.items():
         path = args.out / (name + ".lean")
         if args.write:
             args.out.mkdir(exist_ok=True, parents=True)

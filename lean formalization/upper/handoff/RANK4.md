@@ -10,6 +10,12 @@ The generators in `handoff/fixed_space.py` and `handoff/fixed_signed.py` start w
 
 The shared [cut tables](../Levine/RankFourSigned/Bank.lean), [individual prices](../Levine/RankFourSigned/Prices.lean) and [terminals in block 08](../Levine/RankFourSigned/Terminals08.lean) have passed the kernel. The remaining sections below describe the earlier search and its original status.
 
+### Reusing a search under a change of coordinates
+
+[The relabeling lemma](../Levine/ChartWalshRelabel.lean) checks two identities at every address in the chart. The proposed change of the four formal coordinates must carry the word to the word at its proposed new address. Membership of the old address in the source space must agree with membership of the new address in the destination space. The basis change is invertible, and the rank check ensures distinct addresses give distinct words. Thus the address map is injective and hence bijective. The proof transports the cut map, projected image, score and catalogue witness. It never assumes a symmetry of the decoder.
+
+For [chart 2112](../Levine/FixedSpaces/Chart4_2112Relabel.lean), Lean has checked one graph search and two changes of coordinates. This covers the three exceptional spaces sent to this checker. The rest of the price tree is a separate obligation. To compare the generated inputs and proofs with the files in the tree, run `python3 -B handoff/fixed_signed.py 2112`. To generate a fresh copy in a separate directory, add `--out DIRECTORY --write`. For the full chart, use `python3 -B handoff/star_walsh.py --frames --priced-packets --sparse-occupancy --fixed 4/2112` to write the file to `Levine/ChartWalshData`. Chart 307 retains its two original independent searches and omits `--sparse-occupancy`.
+
 ## Historical handoff
 
 The starting GitHub revision was `ff6695017a1df72fe1ed3e7b68f41ea97cc57b5d`. The rank-four graph obligation remains open. The three evidence levels below matter when resuming.

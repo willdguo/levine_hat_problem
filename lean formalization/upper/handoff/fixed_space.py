@@ -56,12 +56,21 @@ def pack(values, width):
 def layout_index(rows):
     """The index is only a hint. The test compares the full ordered list."""
     keys = [len(xs) + 16 * pack(xs, 15) for xs in rows]
-    bins, size = len(keys) // 3 + 1, 2 * len(keys) + 1
+    assert len(set(keys)) == len(keys)
+    bins = len(keys) // 3 + 1
+    for size in range(2 * len(keys) + 1, 4 * len(keys) + 10, 2):
+        proposal = try_index(keys, bins, size)
+        if proposal is not None:
+            return proposal
+    raise ValueError("No lookup table found")
+
+
+def try_index(keys, bins, size):
     groups, slots, seeds = [[] for _ in range(bins)], {}, [0] * bins
     for i, key in enumerate(keys):
         groups[key % 2305843009213693951 % bins].append((i, key))
     for j, items in sorted(enumerate(groups), key=lambda p: -len(p[1])):
-        for seed in range(65536):
+        for seed in range(min(65536, size)):
             loc = [(key % 2305843009213693921 + seed * (1 + key % 2305843009213693907
                     % (size - 1))) % size for _, key in items]
             if len(set(loc)) == len(loc) and not slots.keys() & set(loc):
@@ -69,7 +78,7 @@ def layout_index(rows):
                 slots.update((pos, i) for pos, (i, _) in zip(loc, items, strict=True))
                 break
         else:
-            raise ValueError("No lookup table found")
+            return None
     ids = pack((slots.get(j, 0) for j in range(size)), 16)
     return f"⟨{bins}, {size}, {hex(pack(seeds, 16))}, {hex(ids)}⟩"
 
@@ -163,7 +172,23 @@ end Levine.FixedSpaces.{name}
     return name, body, layouts
 
 
-FIXED = {(4, 307): [(137,), (143,)]}
+FIXED = {
+    (4, 234): [(146, 29, 143), (18, 157, 143), (145, 30, 143), (17, 158, 143)],
+    (4, 307): [(137,), (143,)],
+    (4, 1028): [(5,), (7,), (9,), (11,), (12,), (14,)],
+    (4, 2112): [
+        (145, 98, 243, 36, 181, 70, 215, 72, 217, 42, 187, 108, 253, 14, 159),
+        (241, 18, 227, 68, 181, 86, 167, 72, 185, 90, 171, 12, 253, 30, 239),
+        (145, 66, 211, 116, 229, 54, 167, 72, 217, 10, 155, 60, 173, 126, 239),
+    ],
+    (4, 2195): [(18, 20, 6), (50, 52, 6)],
+    (4, 2722): [(50, 196, 246), (50, 244, 198)],
+    (4, 5742): [(17,), (97,), (129,), (18,), (34,), (194,), (3,), (67,), (163,), (20,),
+                (36,), (196,), (5,), (69,), (165,), (23,), (103,), (135,), (40,), (88,),
+                (136,), (9,), (57,), (73,), (10,), (74,), (154,), (27,), (43,), (139,),
+                (12,), (76,), (156,), (29,), (45,), (141,), (46,), (94,), (142,), (15,),
+                (63,), (79,), ()],
+}
 
 
 def guard(r, k, words, exceptions, **options):

@@ -429,8 +429,11 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
 
 {evidence}"""
     if fixed:
-        imports = "".join("import Levine.FixedSpaces." + fixed_space.module(r, k, d) +
-                          "Routes\n" for d in fixed_space.FIXED[r, k])
+        if (r, k) == (4, 307):
+            imports = "".join("import Levine.FixedSpaces." + fixed_space.module(r, k, d) +
+                              "Routes\n" for d in fixed_space.FIXED[r, k])
+        else:
+            imports = f"import Levine.FixedSpaces.Chart{r}_{k}Relabel\n"
         text = text.replace("import Levine.PolarBatchData\n", imports + "import Levine.PolarBatchData\n")
     if sparse_occupancy:
         checker = "LocalDoubleStackedSearch" if stacked_occupancy else "LocalDoubleRosterSearch"
