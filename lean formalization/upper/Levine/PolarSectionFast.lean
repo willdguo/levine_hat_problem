@@ -141,7 +141,7 @@ open ChartWalsh.Lanes GradientCutIndex
 open Levine.LocalDoubleCut.Polar.Batch.Fast (broadcast broadcast_eq)
 open private stripe edges from Levine.LocalDoublePolarDual
 open private coefficient from Levine.LocalDoublePolar
-open private chosen separated from Levine.PolarSectionBatch
+open private chosen separated even from Levine.PolarSectionBatch
 
 variable {s : ℕ}
 
@@ -197,11 +197,90 @@ private def allows (rate : Common) (w p address D : ℕ) :=
     let mask := hit &&& broadcast w p D e.val
     (mask &&& tile w (rate.col e) p) == mask
 
+/- A fifteen-bit parity can be folded in three shared doublings.
+The four coordinate characters generate every other character by XOR. -/
+private def fold15 (x : ℕ) :=
+  let two := x ^^^ (x >>> 1)
+  let four := two ^^^ (two >>> 2)
+  let eight := four ^^^ (four >>> 4)
+  eight ^^^ (four >>> 8) ^^^ (two >>> 12) ^^^ (x >>> 14)
+
+private theorem fold15_eq (x : ℕ) : fold15 x = foldBits x edges := by
+  have terms : foldBits x edges =
+      (x >>> 0) ^^^ ((x >>> 1) ^^^ ((x >>> 2) ^^^ ((x >>> 3) ^^^
+      ((x >>> 4) ^^^ ((x >>> 5) ^^^ ((x >>> 6) ^^^ ((x >>> 7) ^^^
+      ((x >>> 8) ^^^ ((x >>> 9) ^^^ ((x >>> 10) ^^^ ((x >>> 11) ^^^
+      ((x >>> 12) ^^^ ((x >>> 13) ^^^ ((x >>> 14) ^^^ (0))))))))))))))) := rfl
+  rw [terms]
+  simp only [fold15,Nat.shiftRight_xor_distrib,← Nat.shiftRight_add,Nat.shiftRight_zero,
+    Nat.xor_zero,Nat.xor_assoc]
+
+private theorem parity_xor (x y : ℕ) (es : List (Fin 15)) :
+    foldBits (x ^^^ y) es = foldBits x es ^^^ foldBits y es := by
+  induction es with
+  | nil => simp [foldBits]
+  | cons e es ih =>
+    rw [foldBits,foldBits,foldBits,ih,Nat.shiftRight_xor_distrib]
+    ac_rfl
+
+private theorem tile_xor (w p x y : ℕ) :
+    tile w (x ^^^ y) p = tile w x p ^^^ tile w y p := by
+  induction p with
+  | zero => rfl
+  | succ p ih =>
+    rw [tile,tile,tile,ih]
+    apply Nat.eq_of_testBit_eq
+    intro b
+    simp only [Nat.testBit_or,Nat.testBit_mod_two_pow,Nat.testBit_shiftLeft,Nat.testBit_xor]
+    by_cases h : b < 2^(w+p)
+    · simp [h,show ¬ b ≥ 2^(w+p) by omega]
+    · simp [h,show b ≥ 2^(w+p) by omega]
+
+private def probe (w p D a : ℕ) :=
+  fold15 (D &&& tile w a p) &&& tile w 1 p
+
+private theorem probe_add (w p D x y : ℕ) :
+    probe w p D (x ^^^ y) = probe w p D x ^^^ probe w p D y := by
+  simp only [probe,fold15_eq,tile_xor,Nat.and_xor_distrib_left,
+    parity_xor,Nat.and_xor_distrib_right]
+
+private def basisTests (w p D : ℕ) :=
+  (probe w p D 21845 == 0) && (probe w p D 26214 == 0) &&
+    (probe w p D 30840 == 0) && (probe w p D 32640 == 0)
+
+private theorem basisTests_eq (w p D : ℕ) :
+    basisTests w p D = (List.finRange 16).all (fun t =>
+      (probe w p D (Quotient.simplexMask t.val) == 0)) := by
+  apply Bool.eq_iff_iff.mpr
+  simp only [basisTests,Bool.and_eq_true,beq_iff_eq,List.all_eq_true]
+  constructor
+  · rintro ⟨⟨⟨a,b⟩,c⟩,d⟩ t _
+    have zero : probe w p D 0 = 0 := by
+      have z := probe_add w p D 0 0
+      rw [Nat.xor_self,Nat.xor_self] at z
+      exact z
+    have pick (u : ℕ) (h : probe w p D u = 0) (flag : Bool) :
+        probe w p D (if flag then u else 0) = 0 := by
+      cases flag
+      · exact zero
+      · exact h
+    rw [Quotient.simplexMask,probe_add,probe_add,probe_add,pick _ a,pick _ b,pick _ c,pick _ d]
+    rfl
+  · intro all
+    have mem : ∀ t : Fin 16, t ∈ List.finRange 16 := by decide +kernel
+    exact ⟨⟨⟨all 1 (mem 1), all 2 (mem 2)⟩, all 4 (mem 4)⟩, all 8 (mem 8)⟩
+
+private def targetTest (w p D : ℕ) :=
+  ((D &&& tile w 32767 p) == D) && basisTests w p D
+
+private theorem targetTest_eq (w p D : ℕ) : targetTest w p D = targets w p D := by
+  simp only [targetTest,targets,basisTests_eq,probe,fold15_eq,even]
+
 private def test (r k p m : ℕ) (a : Rates) (values : Fin s → ℕ) (g : Claim s) :=
   let w := r+4
   g.points.all (fun t =>
     actual r k p m ⟨t.address,combination w p values t.combo⟩ &&
-      targets w p t.edges && a.any (fun rate => (g.loss == rate.loss) &&
+      targetTest w p t.edges && a.any (fun rate => (g.loss == rate.loss) &&
         allows rate w p t.address t.edges)) &&
   g.equations.all (fun e => (m &&& sums r k p e.cycle edges) == 0) &&
   (List.finRange s).all (fun b =>
@@ -212,7 +291,7 @@ private theorem test_eq (r k p m : ℕ) (a : Rates) (values : Fin s → ℕ) :
     test r k p m a values = Claim.test r k p m a values := by
   funext g
   simp only [test,Claim.test,actual_eq,combination,mixed,broadcast_eq,allows,
-    choose_eq,Common.allows,ask,sums_eq,cycleTest,addTargets_eq]
+    choose_eq,Common.allows,ask,sums_eq,cycleTest,addTargets_eq,targetTest_eq]
 
 private def support (w p : ℕ) : List Target → ℕ
   | [] => 0
