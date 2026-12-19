@@ -166,5 +166,59 @@ theorem sound {r q : ℕ} (verified : check r q = true) :
   rw [star_read, ← slot_word, Equiv.symm_apply_apply, lane_read]
   exact hv
 
+/-! Read the generator positions and star fields in order without
+constructing extra lists. The two equalities below compare both passes
+with the list implementation used by the transport proof. -/
+private def eager {α : Type} (x : ℕ) (k : ℕ → α) : α :=
+  match x with | 0 => k 0 | m+1 => k (m+1)
+
+private def stages (r : Nat) : Nat → Nat → Nat → Nat
+  | _, 0, z => z
+  | j, d+1, z =>
+    let op : Fin 4 := ⟨(r >>> (215+2*j)) %4,Nat.mod_lt _ (by decide)⟩
+    eager (step op z) (stages r (j+1) d)
+
+private def fields (r q z : Nat) : Nat → Nat → Nat → Bool
+  | _, _, 0 => true
+  | seen, i, n+1 =>
+    eager (name r i) fun a =>
+      (decide (a < r%16) && !seen.testBit a && (lane (q >>> 4) i == lane z a)) &&
+        fields r q z (seen ||| (1 <<< a)) (i+1) n
+
+private def rapid (r q : Nat) :=
+  ((r%2^154 == q%2^154) && decide (q%16 ≤ 10)) ||
+     eager (stages r 0 ((r >>> 210)%32) (r >>> 4)) fun z => fields r q z 0 0 (q%16)
+
+def direct (i : Nat) :=
+  eager (flat i) fun r => eager (target r) fun a =>
+    decide (a<50489) && eager (RankThreeLowModel.code a) (rapid r)
+
+private theorem eager_eq {α : Type} (n : ℕ) (k : ℕ → α) : eager n k = k n := by
+  cases n <;> rfl
+
+private theorem stages_eq (r j d z : Nat) :
+    stages r j d z = permute ((List.range' j d).map (fun i =>
+      ⟨(r >>> (215+2*i)) % 4, Nat.mod_lt _ (by decide)⟩)) z := by
+  induction d generalizing j z with
+  | zero => rfl
+  | succ d ih => simp only [stages, eager_eq, List.range'_succ, List.map_cons, permute, ih]
+
+private theorem fields_eq (r q z seen i n : Nat) :
+    fields r q z seen i n = (injective (r%16) seen ((List.range' i n).map (name r)) &&
+      (List.range' i n).all (fun j => lane (q >>> 4) j == lane z (name r j))) := by
+  induction n generalizing i seen with
+  | zero => rfl
+  | succ n ih =>
+    simp only [fields, eager_eq, List.range'_succ, List.map_cons, injective, List.all_cons, ih]
+    ac_rfl
+
+private theorem rapid_eq (r q : Nat) : rapid r q = check r q := by
+  simp only [rapid, check, moved, eager_eq, stages_eq, fields_eq, word, List.range_eq_range']
+
+theorem direct_eq (j : Nat) : direct j =
+    (decide (target (flat j) < 50489) &&
+      check (flat j) (RankThreeLowModel.code (target (flat j)))) := by
+  simp only [direct, eager_eq, rapid_eq]
+
 end PackedMoves
 end Levine.RankThreeLowData

@@ -42,6 +42,7 @@ theorem listed_of_profile (bank : ℕ → LowSigned.Profile)
       change unpackStars (if a < 116067 ∧ a < RankThreeLowData.upper k then flat a else 0) = _
       rw [if_pos inside]
     have carried : GraphRankOne.Carries (unpackStars v) i j := same ▸ p.carries
+    rw [moveTest, PackedMoves.direct_eq] at hmove
     obtain ⟨bound, moveOK⟩ := Bool.and_eq_true_iff.mp hmove
     let q := RankThreeLowModel.row (target v)
     have tested := targets (target v) (Nat.zero_le _) (of_decide_eq_true bound)

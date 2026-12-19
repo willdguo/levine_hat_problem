@@ -4,9 +4,6 @@ import Levine.Quotient.CensusTable
 
 namespace Levine.RankThreeLowData
 
-def moveTest (j : ℕ) :=
-  let r := flat j
-  decide (target r < 50489) &&
-    PackedMoves.check r (RankThreeLowModel.code (target r))
+def moveTest := PackedMoves.direct
 
 end Levine.RankThreeLowData
