@@ -22,8 +22,6 @@ def twoNormals (r k : ℕ) : Bool :=
 
 open MiddleRankIndex (Verified)
 
-open MiddleRankIndex (Verified)
-
 /-- Rows verified in rank seven use bounds on the entire physical cut space. -/
 def seven : Verified 7 := Verified.ofList [
   Verified.single RankSeven.Zero.checked,

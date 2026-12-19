@@ -5,9 +5,15 @@ import Levine.ChartWalshData.Adaptive4_3270
 import Levine.ChartWalshData.Adaptive4_4648
 import Levine.ChartWalshData.Adaptive4_5278
 import Levine.ChartWalshData.Adaptive5_460
+import Levine.ChartWalshData.Adaptive5_1094
+import Levine.ChartWalshData.Adaptive6_20
 import Levine.ChartWalshData.Group4_2043
 import Levine.ChartWalshData.Group4_4818
 import Levine.ChartWalshData.Group4_2700
+import Levine.ChartWalshData.Group5_2383
+import Levine.ChartWalshData.Group5_3923
+import Levine.ChartWalshData.Group6_165
+import Levine.ChartWalshData.Group6_418
 
 namespace Levine.MiddleRankIndex
 
@@ -46,7 +52,26 @@ def walsh : (r : ℕ) → Verified r
       Verified.single ChartWalshPrice.Adaptive.checked4_3836,
       Verified.single ChartWalshPrice.Adaptive.checked4_5400]
   | 5 => Verified.ofList [
-      Verified.single ChartWalshPrice.Adaptive.checked5_460]
+      Verified.single ChartWalshPrice.Adaptive.checked5_460,
+      Verified.single ChartWalshPrice.Adaptive.checked5_1094,
+      Verified.single ChartWalshPrice.Adaptive.checked5_2383,
+      Verified.single ChartWalshPrice.Adaptive.checked5_2540,
+      Verified.single ChartWalshPrice.Adaptive.checked5_2937,
+      Verified.single ChartWalshPrice.Adaptive.checked5_3200,
+      Verified.single ChartWalshPrice.Adaptive.checked5_3923,
+      Verified.single ChartWalshPrice.Adaptive.checked5_3924,
+      Verified.single ChartWalshPrice.Adaptive.checked5_3937,
+      Verified.single ChartWalshPrice.Adaptive.checked5_4154]
+  | 6 => Verified.ofList [
+      Verified.single ChartWalshPrice.Adaptive.checked6_20,
+      Verified.single ChartWalshPrice.Adaptive.checked6_165,
+      Verified.single ChartWalshPrice.Adaptive.checked6_220,
+      Verified.single ChartWalshPrice.Adaptive.checked6_303,
+      Verified.single ChartWalshPrice.Adaptive.checked6_385,
+      Verified.single ChartWalshPrice.Adaptive.checked6_418,
+      Verified.single ChartWalshPrice.Adaptive.checked6_480,
+      Verified.single ChartWalshPrice.Adaptive.checked6_542,
+      Verified.single ChartWalshPrice.Adaptive.checked6_599]
   | r => Verified.empty r
 
 end Levine.MiddleRankIndex
