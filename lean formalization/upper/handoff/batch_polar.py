@@ -6,6 +6,7 @@ number of cuts, and the pairs of indices used in the equations.
 
 Use --vertex 4/2143,5241,4729 to share one Lean import header across
 charts with identical dependencies. Their namespaces stay independent.
+Add --planes to compare all vertex scores as four packed bit planes.
 """
 from itertools import combinations
 
@@ -249,19 +250,34 @@ end Levine.ChartWalshPrice.{name}
     return name, HEADER + text
 
 
-def emit(rows, weights, r, k, out=None, signed=False, vertex=False):
+def vertex_planes(text, r, k):
+    """Transfer the packed comparisons to the original vertexTest target."""
+    old = "import Levine.ChartWalshVertex\n"
+    header = f"private theorem vertexTest : vertices.toList.all (Pivot.Vertex.Table.test {r} {k}) = true :=\n  "
+    proof = "by kernel_check_true"
+    if text.count(old) != 1 or text.count(header + proof) != 1:
+        raise ValueError(f"unexpected vertex table for {r}/{k}")
+    text = text.replace(old, "import Levine.ChartWalshVertexPlanes\n")
+    return text.replace(header + proof, header + f"Pivot.Vertex.plane_tests ({proof})")
+
+
+def emit(rows, weights, r, k, out=None, signed=False, vertex=False, planes=False):
     from adaptive_walsh import OUT
     name, text = render(rows, weights, r, k, signed=signed, vertex=vertex)
+    if planes:
+        text = vertex_planes(text, r, k)
     ((out or OUT) / (name + ".lean")).write_text(text)
 
 
-def vertex_group(r, charts):
+def vertex_group(r, charts, planes=False):
     """Keep each original checked declaration and share identical imports."""
     header, bodies, seen = None, [], set()
     for k, text in charts:
         if k in seen:
             raise ValueError(f"duplicate chart {r}/{k}")
         seen.add(k)
+        if planes:
+            text = vertex_planes(text, r, k)
         name = f"SignedPivot{r}_{k}"
         namespace = f"Levine.ChartWalshPrice.{name}"
         imports, _, body = text.partition("\n\n")
@@ -291,17 +307,21 @@ if __name__ == "__main__":
     options = parser.add_mutually_exclusive_group()
     options.add_argument("--signed", action="store_true")
     options.add_argument("--vertex", action="store_true")
+    parser.add_argument("--planes", action="store_true", help="check packed vertex score planes")
     args = parser.parse_args()
+    if args.planes and not args.vertex:
+        parser.error("--planes requires --vertex")
     rows, weights = data()
     args.out.mkdir(parents=True, exist_ok=True)
     for key in args.keys:
         rank, ids = key.split("/")
         r, indices = int(rank), list(map(int, ids.split(",")))
         if len(indices) == 1:
-            emit(rows, weights, r, indices[0], args.out, signed=args.signed, vertex=args.vertex)
+            emit(rows, weights, r, indices[0], args.out, signed=args.signed,
+                 vertex=args.vertex, planes=args.planes)
         elif args.vertex:
             charts = ((k, render(rows, weights, r, k, vertex=True)[1]) for k in indices)
-            name, source = vertex_group(r, charts)
+            name, source = vertex_group(r, charts, planes=args.planes)
             (args.out / (name + ".lean")).write_text(source)
         else:
             parser.error("grouped indices require --vertex")

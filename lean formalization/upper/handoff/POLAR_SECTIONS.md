@@ -105,3 +105,16 @@ same imports throughout a group. To compare the result with an existing
 file, pass `--out` followed by a separate directory. The index generator
 reads every theorem from the grouped source. Compile the module before
 registering its results.
+
+With `--vertex --planes`, Lean checks the full table of losses from a
+vertex certificate in parallel. Each field has 32 bits. The checker
+first verifies that the high 28 bits vanish in every field, then gathers
+the remaining four bits into separate planes. The theorem
+`Table.test_of_planes` in
+[ChartWalshVertexPlanes](../Levine/ChartWalshVertexPlanes.lean)
+recovers the original pointwise score test. For example, regenerate
+the four charts in `SignedPivotBatch4_4515.lean` with
+
+```sh
+python3 -B handoff/batch_polar.py --vertex --planes 4/4515,5943,1594,4966
+```
