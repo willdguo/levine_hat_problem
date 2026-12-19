@@ -3,6 +3,9 @@
 The coefficient of each endpoint variable must vanish separately in
 every block. The only common data for the blocks are the chart, the
 number of cuts, and the pairs of indices used in the equations.
+
+Use --vertex 4/2143,5241,4729 to share one Lean import header across
+charts with identical dependencies. Their namespaces stay independent.
 """
 from itertools import combinations
 
@@ -167,8 +170,8 @@ private theorem guard_ok : Pivot.Spaces.Safe {r} {k} guard :=
 """
 
 
-def emit(rows, weights, r, k, out=None, signed=False, vertex=False):
-    from adaptive_walsh import OUT, caps, choose, cuts
+def render(rows, weights, r, k, signed=False, vertex=False):
+    from adaptive_walsh import caps, choose, cuts
     from pivot_walsh import plan_tree
     import bundle_walsh
     import parallel_pivot
@@ -243,18 +246,62 @@ end Levine.ChartWalshPrice.{name}
         text = "import Levine.PolarSectionColumns\n" + text
     if vertex:
         text = "import Levine.ChartWalshVertex\n" + text
-    ((out or OUT) / (name + ".lean")).write_text(HEADER + text)
+    return name, HEADER + text
+
+
+def emit(rows, weights, r, k, out=None, signed=False, vertex=False):
+    from adaptive_walsh import OUT
+    name, text = render(rows, weights, r, k, signed=signed, vertex=vertex)
+    ((out or OUT) / (name + ".lean")).write_text(text)
+
+
+def vertex_group(r, charts):
+    """Keep each original checked declaration and share identical imports."""
+    header, bodies, seen = None, [], set()
+    for k, text in charts:
+        if k in seen:
+            raise ValueError(f"duplicate chart {r}/{k}")
+        seen.add(k)
+        name = f"SignedPivot{r}_{k}"
+        namespace = f"Levine.ChartWalshPrice.{name}"
+        imports, _, body = text.partition("\n\n")
+        expected = f"theorem checked : PhysicalChartRanks.Checked (Archive.basis {r} {k}) :="
+        if (not body.startswith(f"namespace {namespace}\n")
+                or not body.rstrip().endswith(f"end {namespace}")
+                or body.count(expected) != 1):
+            raise ValueError(f"unexpected vertex proof for {name}")
+        if header is None:
+            header, first = imports, k
+        elif header != imports:
+            raise ValueError(f"incompatible chart imports for {name}")
+        bodies.append(body)
+    if not bodies:
+        raise ValueError("empty vertex group")
+    tag = "Batch" if len(bodies) > 1 else ""
+    return f"SignedPivot{tag}{r}_{first}", header + "\n\n" + "\n".join(bodies)
 
 
 if __name__ == "__main__":
     from argparse import ArgumentParser
-    from adaptive_walsh import data
+    from pathlib import Path
+    from adaptive_walsh import OUT, data
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("keys", nargs="+", metavar="rank/index")
+    parser.add_argument("keys", nargs="+", metavar="rank/index[,index...]")
+    parser.add_argument("--out", type=Path, default=OUT, help="destination for generated Lean files")
     options = parser.add_mutually_exclusive_group()
     options.add_argument("--signed", action="store_true")
     options.add_argument("--vertex", action="store_true")
     args = parser.parse_args()
     rows, weights = data()
+    args.out.mkdir(parents=True, exist_ok=True)
     for key in args.keys:
-        emit(rows, weights, *map(int, key.split("/")), signed=args.signed, vertex=args.vertex)
+        rank, ids = key.split("/")
+        r, indices = int(rank), list(map(int, ids.split(",")))
+        if len(indices) == 1:
+            emit(rows, weights, r, indices[0], args.out, signed=args.signed, vertex=args.vertex)
+        elif args.vertex:
+            charts = ((k, render(rows, weights, r, k, vertex=True)[1]) for k in indices)
+            name, source = vertex_group(r, charts)
+            (args.out / (name + ".lean")).write_text(source)
+        else:
+            parser.error("grouped indices require --vertex")

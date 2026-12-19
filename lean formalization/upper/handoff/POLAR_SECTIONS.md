@@ -88,3 +88,20 @@ The selection covers 88 rank-four charts of mass 54 using ordinary
 endpoint conflicts, exterior prices and forbidden minors. The
 separate star certificate handles one physical mask in chart 4406 of
 mass 52. It is combined with the other masks in the Walsh search.
+
+## Checking several vertex certificates together
+
+Run the following command from the upper project to generate one Lean
+module for four rank-four charts.
+
+```sh
+python3 -B handoff/batch_polar.py --vertex 4/2143,5241,4729,1885
+```
+
+The output `SignedPivotBatch4_2143.lean` shares one import header.
+Each chart retains its own namespace, kernel checks and theorem
+`checked` for its original archive index. The generator requires the
+same imports throughout a group. To compare the result with an existing
+file, pass `--out` followed by a separate directory. The index generator
+reads every theorem from the grouped source. Compile the module before
+registering its results.
