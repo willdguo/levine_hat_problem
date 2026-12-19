@@ -1,9 +1,9 @@
-import Levine.LowSignedBracketMachine
+import Levine.RankThreeFastBracket
 import Levine.Quotient.CensusBoolean
 
 /-! Character bounds for the active cuts of the rank-six terminal graphs. -/
 namespace Levine.RankSixSigned.Data
-open LowSigned.Sheets
+open LowSigned.FastSheets
 set_option maxRecDepth 65536
 set_option exponentiation.threshold 32768
 set_option maxHeartbeats 0
