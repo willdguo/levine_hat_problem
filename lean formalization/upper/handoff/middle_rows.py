@@ -23,6 +23,8 @@ BATCHES = {
     "R6Batch1": (6, [521, 390, 641, 146, 50]),
     "R5Batch2": (5, [576, 1082, 1797, 2896, 3624, 1829, 1148, 2822]),
     "R5Batch3": (5, [1327, 2638, 3893, 3734, 91, 2653, 3423, 3046, 354]),
+    "R5Batch4": (5, [151, 262, 86, 77, 1741, 2222, 1180, 2710]),
+    "R5Batch5": (5, [517, 3226, 1468, 3244, 2171, 568, 1087, 2466]),
 }
 GEOMETRY = {4: "four", 5: "five", 6: "six"}
 
@@ -331,7 +333,75 @@ def bundles(keys):
         yield f"R{r}K{k}", [(r, k)]
 
 
+def uniform_four(group, rows):
+    """At mass 54 only the empty and singleton projections require tests."""
+    entries, conclusions = [], []
+    for i, (r, k) in enumerate(group):
+        assert r == 4 and rows[r, k]["m"] == 54
+        offers, witnesses, path, early = inputs(rows[r, k])
+        assert not early
+        prices = ",\n      ".join(offers)
+        minors = ",\n      ".join(witnesses)
+        entries.append(f"""private def e{i} : Fast.Entry 4 where
+  key := {k}
+  cert := ⟨[
+      {prices}], [
+      {minors}]⟩
+  path := {path}
+  early := []""")
+        conclusions.append(f"""theorem R4K{k}.result : PhysicalChartRanks.Checked (Archive.basis 4 {k}) := by
+  intro n
+  exact @checkedAt {i} (by decide) n""")
+    ids = [f"e{i}" for i in range(len(group))]
+    if len(ids) <= 4:
+        validations = f"""private def rows : List (Fast.Entry 4) := [{", ".join(ids)}]
+private theorem passed : rows.all (Fast.accepts 54) = true := by kernel_check_true"""
+    else:
+        blocks, passes, parts = [], [], []
+        for i in range(0, len(ids), 4):
+            name, test = f"block{i}", f"passed{i}"
+            blocks.append(name)
+            passes.append(test)
+            parts.append(f"""private def {name} : List (Fast.Entry 4) := [{", ".join(ids[i:i+4])}]
+private theorem {test} : {name}.all (Fast.accepts 54) = true := by kernel_check_true""")
+        parts.append(f"""private def rows : List (Fast.Entry 4) := {" ++ ".join(blocks)}
+private theorem passed : rows.all (Fast.accepts 54) = true := by
+  simp only [rows, List.all_append, {", ".join(passes)}, Bool.and_true]""")
+        validations = "\n\n".join(parts)
+    defs = "\n\n".join(entries)
+    results = "\n\n".join(conclusions)
+    return f"""import Levine.LocalDoubleFastTables
+import Levine.LocalDoubleUniform
+import Levine.WeightedStarData
+import Levine.MarkedCutTests
+
+namespace Levine.LocalDoubleCut
+open SpaceCensus
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+set_option Elab.async false
+
+{defs}
+
+{validations}
+
+private theorem checkedAt (i : ℕ) (inside : i < rows.length) :
+    PhysicalChartRanks.Checked (Archive.basis 4 rows[i].key) := by
+  intro n
+  exact @Fast.checked_in_list 4 54 _ Fast.agrees_four Archive.dims4 (by decide)
+    (show conditions 4 54 = true by kernel_check_true)
+    MarkedCutTable.all_words rows passed i inside n
+
+{results}
+
+end Levine.LocalDoubleCut
+"""
+
+
 def emit(group, rows, direct=False):
+    if len(group) > 1 and not direct and all(r == 4 and rows[r, k]["m"] == 54 for r, k in group):
+        return uniform_four(group, rows)
     headers, bodies = {}, []
     for key in group:
         header, body = module(rows[key], direct).split("\n\n", 1)
