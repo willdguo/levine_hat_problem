@@ -161,3 +161,50 @@ fallback pointers by following the original tree for the uncovered lifts.
 ```sh
 python3 -B handoff/batch_polar.py --vertex --vertex-split 4/725
 ```
+
+## Checking contractions and signed losses together
+
+A single rank-four chart can have thousands of lifts. The generator
+first proposes exterior or vertex prices to cover entire sets of
+lifts. To check the remaining lifts it uses a property of the graph
+whose edges are the fifteen pairs of chosen hats. In coordinates on
+its cut space, the edges have column labels. Contracting independent
+edges gives another graph. When the quotient has dimension four,
+the surviving labels must fit one of the
+[verified sets of labels](../Levine/LocalDoubleFullRoster.lean).
+An edge parallel to a contracted edge can acquire label zero. The
+original edges have distinct endpoints.
+
+For each of the sixteen possible labels, one integer records which
+lifts contain that label. A lift fits a proposed set exactly when none
+of its forbidden labels occurs. The option `--sparse-occupancy` uses
+[the lists of forbidden labels](../Levine/LocalDoubleRosterSparse.lean).
+Lean checks those lists against the full roster. With
+`--stacked-occupancy`, [a common computation](../Levine/LocalDoubleStacked.lean)
+can handle several contractions by giving each one a separate block
+of bits. The theorem `joint_at` proves that reading one block returns
+the result for that contraction alone. If a choice of pivots is
+dependent on a particular lift, it cannot exclude that lift.
+
+For a lift still requiring a sign argument, `--priced-packets` groups
+several parity proofs with a common price and common list of losses.
+[The section checker](../Levine/PolarSectionBatch.lean) allows
+different cuts and equations in each position. Lean verifies the
+[loss tables](../Levine/PolarSectionRates.lean), the
+[parity implications](../Levine/PolarSectionFast.lean), and the
+[final inequality in every position](../Levine/PolarSectionScores.lean).
+A reference to a packet must reproduce the actual mask of the lift.
+Consequently the grouping and the choice of prices can be made by
+Python without trusting the search.
+
+To reproduce three examples from the upper project, run
+
+```sh
+python3 -B handoff/star_walsh.py --frames --stacked-occupancy 4/2 4/3
+python3 -B handoff/star_walsh.py --frames --priced-packets --sparse-occupancy 4/26
+lake build Levine.ChartWalshData.SignedPivot4_2 Levine.ChartWalshData.SignedPivot4_3 Levine.ChartWalshData.SignedPivot4_26
+```
+
+The Python commands rewrite the corresponding Lean files. Each
+module ends with a theorem named `checked` for its chart. The build
+checks these theorems independently of any unfinished charts.
