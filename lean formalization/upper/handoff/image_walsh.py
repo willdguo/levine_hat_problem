@@ -27,7 +27,7 @@ def schedule(r, k, count, pinned=()):
     return omitted
 
 
-def finish(r, k, words, omitted, resolved, rotation, layout, lift_orbits=False):
+def finish(r, k, words, omitted, resolved, rotation, layout, lift_orbits=False, redirects=None):
     """Use a checked move or a checked numerical proof at each of 67 indices."""
     address = {x: j for j, x in enumerate(words)}
     units = [words[1 << j] for j in range(r + 4)]
@@ -48,6 +48,8 @@ private theorem {name}_ok : {name}.valid {k} = true := by kernel_check_true
         if p in omitted:
             name = names[omitted[p]]
             first = f"Or.inr (Star.smaller {name}_ok (by kernel_check_true))"
+        elif redirects and p in redirects:
+            first = f"Or.inr {redirects[p]}"
         elif p == 66 and lift_orbits:
             first = "Or.inr (Star.Redirect.other affineGuard_ok full)"
         elif p in resolved:

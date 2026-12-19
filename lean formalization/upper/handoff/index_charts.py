@@ -77,7 +77,9 @@ def commands(names):
             sections += " --image-orbits"
         if "import Levine.ChartWalshOrbitClosure\n" in text:
             sections += " --lift-orbits"
-        if text.startswith("import Levine.ChartWalshPageChoice\n"):
+        if text.startswith("import Levine.ChartWalshPieces.R6K251Image"):
+            calls["orbit_six"].append(key)
+        elif text.startswith("import Levine.ChartWalshPageChoice\n"):
             calls["paged_walsh"].append(key)
         elif text.startswith("import Levine.ChartWalshPageEither\n"):
             calls["paged_walsh --guarded"].append(key)

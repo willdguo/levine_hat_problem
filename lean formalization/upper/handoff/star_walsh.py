@@ -80,7 +80,7 @@ def select(f, xs, reused):
 
 
 def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=None, page_pivots=None,
-            graphic_payments=None, omitted=()):
+            graphic_payments=None, omitted=(), page_subset=None, selector=None):
     cost, bs, masks = rows[r, k]
     masks = sorted(masks, key=lambda m: (m.bit_count(),m))
     if len(masks) > 66 and max_dim < 4:
@@ -122,7 +122,10 @@ def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=
             full = xs
             visible, bad = frame_walsh.obstruction(words, bases()[key], xs)
             xs = xs[:,visible]
-        sel, missing = select(f, xs, reused)
+        if selector is not None and d in (1, 2, 3):
+            sel, missing = selector(key, f, xs, reused)
+        else:
+            sel, missing = select(f, xs, reused)
         if graphic and d == 4 and graphic_payments is not None and len(sel) > 6:
             # Include all addresses, even the nongraphic ones. The kernel
             # checks each group before intersecting with the permitted set.
@@ -185,7 +188,8 @@ def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=
                 continue
             assert d == 0 or all((masks[p] >> x)&1 for x in ss)
             if d == 4:
-                for page in range(1 << (4*(r-4))):
+                pages = range(1 << (4*(r-4))) if page_subset is None else page_subset
+                for page in pages:
                     place((p,page), d, page_frequencies(r, page), f, reused)
             else:
                 place(p, d, frequencies(r, ss), f, reused)
