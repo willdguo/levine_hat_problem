@@ -9,6 +9,7 @@ A row is a theorem only after Lean checks the corresponding source.
 import argparse
 import ast
 from functools import cache
+from itertools import combinations
 import json
 from pathlib import Path
 import re
@@ -29,6 +30,9 @@ BATCHES = {
     "R4Batch2": (4, [3481, 4286, 5927, 2474, 2625, 3400, 1134, 1147, 2716, 2746, 3746, 4112]),
     "R4Batch3": (4, [1338, 1631, 1696, 2470, 2721, 4115, 4137, 5594, 377, 1170, 1192, 1394, 1687, 1724, 5856, 1179, 1694, 2553, 2633, 188]),
     "R4Batch4": (4, [682, 1040, 1985, 2000, 671, 529, 1255, 1544, 1714, 2663, 5704, 5582, 4583, 1057, 4563, 621, 1905, 1931, 2636, 3274]),
+    "R4Batch5": (4, [5790, 3546, 4707, 239, 778, 2833, 2854, 4092, 4127, 5441, 3462, 154, 248, 967]),
+    "R4Batch6": (4, [2343, 2801, 4124, 5101, 499, 794, 937, 2778, 2893, 1231, 2130, 2896, 3487, 3517]),
+    "R5Batch6": (5, [1126, 487, 1597, 756, 3903, 2552, 3946, 3455]),
 }
 GEOMETRY = {4: "four", 5: "five", 6: "six"}
 
@@ -223,11 +227,41 @@ def inputs(src):
     return offers, witnesses, path, early
 
 
-def precheck(src, offers, witnesses):
+@cache
+def minimal_patterns():
+    # Patterns 0 and 2^j occur in every allowed roster. Enumerate subsets
+    # of the other eleven in order of size and retain minimal obstructions.
+    found = []
+    available = [i for i in range(16) if i.bit_count() > 1]
+    for n in range(1, len(available) + 1):
+        for subset in combinations(available, n):
+            mask = sum(1 << x for x in subset)
+            if any(mask & u == u for u, _ in found):
+                continue
+            if not any(mask & r == mask for r in forbidden_roster()):
+                found.append((mask, list(subset)))
+    assert len(found) == 89
+    return found
+
+
+def patterns(words, example):
+    rows = [words[i] for i in example["rows"]]
+    cols = {sum(((v >> j) & 1) << i for i, v in enumerate(rows)) for j in range(15)}
+    mask = sum(1 << col for col in cols)
+    return next(values for u, values in minimal_patterns() if u & mask == u)
+
+
+def precheck(src, offers, witnesses, compact):
     # Split large receipts into manageable kernel reductions. Concatenation
     # leaves the indices used by the routing table unchanged.
     r, k, mass = src["r"], src["k"], src["m"]
     price_limit, minor_limit = (8 << (6 - r)), 128
+    proof, import_path = "precheck", ""
+    if compact:
+        price_limit, minor_limit = (4 << (6 - r)), 48
+        proof, import_path = "data", "import Levine.LocalDoublePackedMinor\n"
+        words = chart(r, k, mass)
+        hints = [patterns(words, v) for v in src["geos"].values()]
     parts = max(1, (len(offers) + price_limit - 1) // price_limit,
                 (len(witnesses) + minor_limit - 1) // minor_limit)
 
@@ -238,38 +272,43 @@ def precheck(src, offers, witnesses):
     for i in range(parts):
         name = "cert" if parts == 1 else f"packet{i}"
         tag = "valid" if parts == 1 else f"ok{i}"
+        justify = "by kernel_check_true"
+        if compact:
+            subset = hints[i * minor_limit:(i + 1) * minor_limit]
+            justify = f"\n  Fast.data_of_concise {name} {subset} (by kernel_check_true)"
         definitions.append(f"""private def {name} : Receipt {r} where
   prices := [
     {part(offers, i, price_limit)}]
   minors := [
     {part(witnesses, i, minor_limit)}]
 
-private theorem {tag} : Fast.precheck {mass} {k} {name} = true := by kernel_check_true""")
+private theorem {tag} : Fast.{proof} {mass} {k} {name} = true := {justify}""".replace(":= \n", ":=\n"))
     if parts == 1:
-        return "", definitions[0]
+        return import_path, definitions[0]
 
     body, result = f"packet{parts - 1}", f"ok{parts - 1}"
     for i in reversed(range(parts - 1)):
         body = f"(Fast.merge packet{i} {body})"
-        result = f"(Fast.precheck_merge ok{i} {result})"
+        result = f"(Fast.{proof}_merge ok{i} {result})"
     definitions.append(f"""private def cert : Receipt {r} := {body}
 
-private theorem valid : Fast.precheck {mass} {k} cert = true :=
+private theorem valid : Fast.{proof} {mass} {k} cert = true :=
   {result}""")
-    return "import Levine.LocalDoubleBatch\n", "\n\n".join(definitions)
+    return import_path or "import Levine.LocalDoubleBatch\n", "\n\n".join(definitions)
 
 
-def module(src, direct=False):
+def module(src, direct=False, compact=False):
     r, k, mass = src["r"], src["k"], src["m"]
     offers, witnesses, path, early = inputs(src)
-    batch, checks = precheck(src, offers, witnesses)
+    batch, checks = precheck(src, offers, witnesses, compact)
+    validity = "valid" if compact else "(Fast.data_of_precheck cert valid)"
     prune = early and not direct
     check = "trimmed" if prune else "routed"
     initial = f" {early}" if prune else ""
     proof = "import Levine.LocalDoublePruned\n" if prune else ""
     name = f"R{r}K{k}"
     geometry = "LocalDoubleFastSix" if r == 6 else "LocalDoubleFastTables"
-    step = 4 if r == 6 else 12
+    step = (1 if r == 6 else 6) if compact else (4 if r == 6 else 12)
     parts = [(i, min(i + step, 67)) for i in range(0, 67, step)]
 
     def join(xs):
@@ -303,7 +342,7 @@ private theorem allRows : Holds atRow 0 67 := {join(parts)}
 
 theorem result : PhysicalChartRanks.Checked (Archive.basis {r} {k}) := by
   apply Fast.checked_of_{check} Fast.agrees_{GEOMETRY[r]} (Archive.dims{r} {k} (by decide) (by decide)) (by decide)
-    (show conditions {r} {mass}=true by kernel_check_true) MarkedCutTable.all_words cert path{initial} (Fast.data_of_precheck cert valid)
+    (show conditions {r} {mass}=true by kernel_check_true) MarkedCutTable.all_words cert path{initial} {validity}
   intro a
   simpa only [atRow, Fin.ofNat, Nat.mod_eq_of_lt a.isLt, Fin.eta] using allRows a.val (Nat.zero_le _) a.isLt
 
@@ -423,13 +462,20 @@ end Levine.LocalDoubleCut
 
 
 def emit(group, rows, direct=False):
-    if len(group) > 1 and not direct and all(
-            r == 4 and (rows[r, k]["m"] == 54 or len(rows[r, k]["geos"]) <= 8)
-            for r, k in group):
-        return uniform_four(group, rows)
+    if len(group) > 1 and not direct and all(r == 4 for r, _ in group):
+        def small(src):
+            return src["m"] == 54 or (len(src["geos"]) <= 8 and not any(
+                t.startswith("P") for ts in src["levels"].values() for t in ts))
+        if all(small(rows[key]) for key in group):
+            return uniform_four(group, rows)
+    # Keep the previously checked direct receipts byte-for-byte reproducible.
+    original = set(SINGLES)
+    for name in ("R5Batch1", "R5Batch2", "R5Batch3", "R5Batch4", "R5Batch5", "R6Batch1"):
+        rank, ids = BATCHES[name]
+        original.update((rank, k) for k in ids)
     headers, bodies = {}, []
     for key in group:
-        header, body = module(rows[key], direct).split("\n\n", 1)
+        header, body = module(rows[key], direct, key not in original).split("\n\n", 1)
         headers.update(dict.fromkeys(header.splitlines()))
         bodies.append(body)
     return "\n".join(headers) + "\n\n" + "\n".join(bodies)

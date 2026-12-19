@@ -53,6 +53,13 @@ required payment, one comparison covers every continuation. Otherwise
 the checker splits both prefixes by their next bits. At full depth it
 checks the proposed price or forbidden minor on that individual pair.
 
+`LocalDoublePackedMinor.lean` accelerates newer receipts. The generator
+chooses a small subset of the column patterns in each proposed minor.
+Lean checks that those patterns really occur and that together they
+exclude every mask on the graphic roster. A single bitwise intersection
+checks the zero columns. Weighted vertex prices also reuse the proved
+five-edge calculation from `WeightedStarFast.lean`.
+
 For a large row, `LocalDoubleBatch.lean` proves that separately validated
 lists of prices and minors can be concatenated in order. The generator
 divides these lists before validation. Indices in the routing table still
