@@ -21,6 +21,8 @@ A ticket can mention up to eight directed edges. Many tickets use the same dimen
 
 Most long ledgers use `ResidualTransfers/TaggedWindows.lean`. Each joint ticket has a natural number encoding of up to eight directed edges, with eleven bits per edge. Dropping the low eleven bits gives the next suffix. Consecutive tickets often share suffixes. The new check evaluates a common suffix via the same function of its numerical tag and starting plane. The lemmas `span_eq` and `sumCode_eq` recover the original dimension and sum for every encoded list, including a truncated list of eight edges. The proof `tagged_eq` then recovers the original test for any ticket. Single-edge tickets follow the original cached path.
 
+For large endpoint trees, `ResidualTransfers/CachedTree.lean` first evaluates the number of hats and the chosen slot. This allows the list of ranked arrows to be reused at different positions. The theorem `PriceLedger.cachedCheck_eq` identifies its result with the ordinary search for every state and every saved-position predicate. `Saved.cached` uses the same full-state equality requirement as `Saved.completes`.
+
 The 25 ledgers spanning several modules use `Projected.append_exact` to join adjacent ranges. Explicit integer endpoints prevent Lean from unfolding a long preceding batch during unification. In the project directory, `python3 handoff/book_ranges.py` regenerates these joins and checks that all leaf intervals are adjacent and cover the declared length. This script is optional. Lean independently checks each join and the physical certificate for each row.
 
 ## Checking independent parts

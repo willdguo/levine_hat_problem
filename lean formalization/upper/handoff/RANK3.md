@@ -29,7 +29,9 @@ The following checks used Lean 4.24.0 and cached imports. They do not establish 
 - `RankThreeExteriorCharts.Row.checkedWith` and `RankThreeCircuitCharts.Receipt.checkedWith` establish soundness of their respective tests. The circuit proof was rebuilt from `PhysicalLeafWitness` through the star search, tables and chart data.
 - `RankThreeSparse.sound` and `RankThreeLowSigned.listed_of_profile` check the low-mass argument with the cap, move and price checks as explicit hypotheses. Lean verified that decoding the 193 terminal entries gives exactly `RankThreeTerminal.signatures`, in order.
 - `#print axioms` on the circuit, sparse and low-mass proofs above reports only `propext`, `Classical.choice` and `Quot.sound`.
-- Individual checked numerical modules include `RankThreeCutProfiles.Block01`, `RankThreeLowProfiles.Block00`, `RankThreeLowTargets.Prices`, `RankThreeExteriorRows.Block00` and `RankThreeLowMoveChecks.From000000` (2,048 moves). Previously reported checks include `RankThreeCutProfiles.Block00`. Successfully elaborating the raw pages alone does not verify the numerical bounds.
+- All 48 `RankThreeCutProfiles` blocks, their assembly and `RankThreeSignedPrice` passed. The accelerated bracket check is proved sound in `RankThreeFastBracket`. It adds an edge by propagating the carry of one Boolean plane and builds repeated blocks by multiplication.
+- Other checked numerical modules include `RankThreeLowProfiles.Block00`, `RankThreeLowTargets.Prices`, `RankThreeExteriorRows.Block00` and `RankThreeLowMoveChecks.From000000` (2,048 moves). A separate kernel test checked the price for target 125 using its eight cut profiles. The complete low price bank remains outstanding.
+- The generator limits each price reduction to at most 1,024 local words. It produced 12,746 contiguous intervals covering the 50,489 targets. Checking those interval endpoints does not verify the price inequalities.
 
 The three high-mass row dispatch proofs now introduce the ambient dimension and endpoints explicitly. The corrected proofs passed a reduced-data elaboration test. Checking every numerical shard and the final selection and count theorems is outstanding.
 
