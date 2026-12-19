@@ -112,12 +112,17 @@ end Levine.FixedSpaces.{ns}
 """
 
 
-# Integer solutions of the orientation LP on chart 234. Any of these
+# Integer solutions of the orientation LP on charts 39, 234, 309 and 1030. Any of these
 # proposals can be discarded without affecting the checker's soundness.
 EXTRA_PRICES = [
     (2, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 1, 0),
     (2, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 1, 0),
     (1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0),
+    (2, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 3, 0, 1, 0),
+    (17, 0, 3, 0, 7, 0, 1, 4, 0, 0, 0, 8, 0, 4, 0),
+    (2, 13, 6, 3, 4, 0, 0, 0, 2, 0, 0, 0, 2, 1, 0),
+    (0, 5, 19, 1, 9, 0, 2, 0, 0, 0, 0, 0, 0, 4, 0),
+    (0, 1, 3, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0),
 ]
 
 

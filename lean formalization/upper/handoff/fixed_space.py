@@ -183,6 +183,114 @@ FIXED = {
     ],
     (4, 2195): [(18, 20, 6), (50, 52, 6)],
     (4, 2722): [(50, 196, 246), (50, 244, 198)],
+    (4, 309): [
+        (17, 34, 51, 24, 9, 58, 43),
+        (33, 18, 51, 40, 9, 58, 27),
+        (33, 178, 147, 40, 9, 154, 187),
+        (113, 82, 35, 120, 9, 42, 91),
+        (147, 165, 54, 9, 154, 172, 63),
+        (114, 68, 54, 185, 203, 253, 143),
+        (17, 24, 9),
+        (65, 72, 9),
+        (35, 9, 42),
+        (18, 9, 27),
+        (50, 9, 59),
+        (54, 9, 63),
+        (9,),
+    ],
+    (4, 616): [
+        (113, 194, 179, 68, 53, 134, 247, 24, 105, 218, 171, 92, 45, 158, 239),
+        (209, 226, 51, 100, 181, 134, 87, 24, 201, 250, 43, 124, 173, 158, 79),
+        (97, 18, 115, 132, 229, 150, 247),
+        (97, 132, 229),
+        (67,),
+        (100,),
+    ],
+    (4, 1055): [
+        (33, 196, 229, 56, 25, 252, 221),
+        (17, 12, 29),
+        (33, 156, 189),
+        (179, 45, 158),
+        (17,),
+        (156,),
+    ],
+    (4, 2119): [
+        (113, 50, 67, 20, 101, 38, 87, 24, 105, 42, 91, 12, 125, 62, 79),
+        (241, 178, 67, 20, 229, 166, 87, 24, 233, 170, 91, 12, 253, 190, 79),
+        (113, 194, 179, 20, 101, 214, 167, 24, 105, 218, 171, 12, 125, 206, 191),
+        (17, 130, 147, 68, 85, 198, 215, 56, 41, 186, 171, 124, 109, 254, 239),
+        (50, 84, 102),
+        (65,),
+    ],
+    (4, 2394): [
+        (66, 20, 86),
+    ],
+    (4, 39): [
+        (241, 34, 211, 36, 213, 6, 247, 24, 233, 58, 203, 60, 205, 30, 239),
+        (241, 18, 227, 132, 117, 150, 103, 40, 217, 58, 203, 172, 93, 190, 79),
+        (241, 130, 115, 36, 213, 166, 87, 56, 201, 186, 75, 28, 237, 158, 111),
+        (241, 162, 83, 36, 213, 134, 119, 56, 201, 154, 107, 28, 237, 190, 79),
+        (17, 130, 147, 36, 53, 166, 183, 72, 89, 202, 219, 108, 125, 238, 255),
+        (33, 18, 51, 88, 121, 74, 107),
+        (33, 52, 21, 216, 249, 236, 205),
+        (18, 20, 6, 56, 42, 44, 62),
+        (162, 36, 134, 56, 154, 28, 190),
+        (98, 53, 87, 41, 75, 28, 126),
+        (18, 229, 247, 41, 59, 204, 222),
+        (51, 53, 6, 24, 43, 45, 30),
+        (211, 229, 54, 40, 251, 205, 30),
+        (33, 18, 51),
+        (36, 56, 28),
+        (84, 120, 44),
+        (53, 41, 28),
+        (21, 217, 204),
+        (54, 250, 204),
+        (33, 28, 61),
+        (17, 204, 221),
+        (17,),
+        (54,),
+        (40,),
+        (28,),
+        (204,),
+        (),
+    ],
+    (4, 144): [
+        (211, 229, 54, 152, 75, 125, 174),
+        (211, 152, 75),
+        (54, 75, 125),
+        (198, 88, 158),
+        (213, 75, 158),
+        (198,),
+        (75,),
+    ],
+    (4, 194): [
+        (6,),
+    ],
+    (4, 1030): [
+        (84, 88, 12),
+        (54, 58, 12),
+        (54, 56, 14),
+        (84, 90, 14),
+        (12,),
+        (14,),
+    ],
+    (4, 1050): [
+        (163, 116, 215, 89, 250, 45, 142),
+        (17, 230, 247, 136, 153, 110, 127),
+        (150, 24, 142),
+        (198, 72, 142),
+        (214, 88, 142),
+        (151, 25, 142),
+        (215, 89, 142),
+        (17, 142, 159),
+        (142,),
+    ],
+    (4, 2089): [
+        (145, 226, 115, 68, 213, 166, 55, 40, 185, 202, 91, 108, 253, 142, 31),
+    ],
+    (4, 2090): [
+        (81, 130, 211, 52, 101, 182, 231, 152, 201, 26, 75, 172, 253, 46, 127),
+    ],
     (4, 5742): [(17,), (97,), (129,), (18,), (34,), (194,), (3,), (67,), (163,), (20,),
                 (36,), (196,), (5,), (69,), (165,), (23,), (103,), (135,), (40,), (88,),
                 (136,), (9,), (57,), (73,), (10,), (74,), (154,), (27,), (43,), (139,),
@@ -191,14 +299,57 @@ FIXED = {
 }
 
 
+def branch_guard(r, k, body, duals, other, exceptions):
+    """One low bit selects a graph search, the next bits select its mask."""
+    levels = []
+    for i, dual in enumerate(duals):
+        name = f"FixedSpaces.{module(r,k,dual)}"
+        levels.append((f"(GraphCutSpan.Fixed.gate {name}.target)", name + ".safe", {dual: 0}))
+    j = 0
+    while len(levels) > 1:
+        combined = []
+        for i in range(0, len(levels)-1, 2):
+            left, a, xs = levels[i]
+            right, b, ys = levels[i+1]
+            label = f"fixed{j}"
+            body += f"""private def {label} := Pivot.Spaces.alternate {left} {right}
+
+private theorem {label}_ok : Pivot.Spaces.Safe {r} {k} {label} :=
+  Pivot.Spaces.Safe.alternate {a} {b}
+
+"""
+            pointers = {d:2*v for d,v in xs.items()} | {d:2*v+1 for d,v in ys.items()}
+            combined.append((label, label+"_ok", pointers))
+            j += 1
+        if len(levels) % 2:
+            combined.append(levels[-1])
+        levels = combined
+
+    right, checked, pointers = levels[0]
+    exceptions.update({d:2*v for d,v in other.items()})
+    exceptions.update({d:2*v+1 for d,v in pointers.items()})
+    return body + f"""private def guard := Pivot.Spaces.alternate Remainder.guard {right}
+
+private theorem guard_ok : Pivot.Spaces.Safe {r} {k} guard :=
+  Pivot.Spaces.Safe.alternate Remainder.guard_ok {checked}
+
+"""
+
+
 def guard(r, k, words, exceptions, **options):
     """Combine the existing signed checker with a checked graph search."""
     import section_batch
     duals = FIXED[r, k]
     other = {d: value for d, value in exceptions.items() if d not in duals}
     assert set(duals) == set(exceptions) - set(other)
+    # The whole cut space is accessed through a 24-bit tree address.
+    # Lay out its proof first, before assigning the 32-bit table entries.
+    if () in other and len(duals) > 4:
+        other = {(): other[()]} | other
     original = section_batch.signed_cases(r, k, words, other, **options)
     body = "namespace Remainder\n\n" + original + "end Remainder\n\n"
+    if len(duals) > 4 and (r, k) != (4, 1028):
+        return branch_guard(r, k, body, duals, other, exceptions)
     checked, proof = "Remainder.guard", "Remainder.guard_ok"
     for i, dual in enumerate(duals):
         name = f"FixedSpaces.{module(r, k, dual)}"
