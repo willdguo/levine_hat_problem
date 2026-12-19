@@ -1,3 +1,5 @@
+import Levine.ChartWalshData.Guided4_3228
+import Levine.ChartWalshData.Guided4_2552
 import Levine.ChartWalshData.Parallel4_2383
 import Levine.ChartWalshData.Parallel6_60
 import Levine.ChartWalshData.Selection
@@ -25,8 +27,14 @@ def parallel : (r : ℕ) → Verified r
       Verified.single ChartWalshPrice.Parallel6_60.checked]
   | r => Verified.empty r
 
+def guided : (r : ℕ) → Verified r
+  | 4 => Verified.ofList [
+      Verified.single ChartWalshPrice.Guided4_3228.checked,
+      Verified.single ChartWalshPrice.Guided4_2552.checked]
+  | r => Verified.empty r
+
 def index (r : ℕ) : Verified r :=
-  Verified.ofList [walsh r, costs r, localPrices r, parallel r]
+  Verified.ofList [walsh r, costs r, localPrices r, parallel r, guided r]
 
 def selected (r k : ℕ) : Bool :=
   (index r).bits.testBit k || LocalDoubleCut.selected r k
