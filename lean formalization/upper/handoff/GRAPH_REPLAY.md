@@ -1,6 +1,8 @@
 # Low-mass graph verification
 
-For the active version see [the current handoff](RESUME.md). The current generator uses `GraphSpanFlatGrow` and the same terminal condition for each chart. Its proof transfers the result back to `GraphSpanFlat` before applying the original graph theorem. A complete replay of all charts is pending.
+See [the current handoff](RESUME.md) for the full build status. The generator uses `GraphSpanFlatGrow` directly for 151 charts, including chart 17. The other 505 use `GraphSpanFlatLock`. Both variants prove the same graph search with the same terminal condition. A complete replay is pending.
+
+The second variant verifies the full 32,768-bit set of admissible closed-edge masks once per chart. All sixteen intervals of root choices then reuse that result. At a leaf the packed population count sums the eight columns of the sixteen bytes separately. Each byte holds a count of at most eight, so no carry enters a neighboring byte. Reduction modulo 255 sums the bytes exactly because 256 is congruent to 1 and the total is at most 128. The Lean proofs `ByteSum.pop128_eq` and `Table.lightSlot_eq` identify these computations with the original count and traversal. The chart data and signed endpoint lookup stay unchanged.
 
 ## Historical graph replay notes
 

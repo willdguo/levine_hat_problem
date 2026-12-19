@@ -5,6 +5,7 @@ the discovery scripts. The active rows and terminal tests come directly from
 the 55 Lean data pages. The assembly separately proves archive coverage.
 """
 from argparse import ArgumentParser
+from ast import literal_eval
 from pathlib import Path
 import re
 
@@ -36,8 +37,47 @@ def chart_data():
     return entries
 
 
+def write_changed(path, lines):
+    text = "\n".join(lines)
+    if not path.exists() or path.read_text() != text:
+        path.write_text(text)
+
+
+def disjoint_bits(word):
+    mask = 1
+    for i in range(15):
+        if not word & (1 << i):
+            mask |= mask << (1 << i)
+    return mask
+
+
+def closed_masks(slots):
+    """Propose the exact set of closed-edge masks accepted by Table.flats."""
+    full = (1 << 32768) - 1
+    possible = [full ^ disjoint_bits(1 << i) for i in range(15)]
+    for bucket in slots:
+        for word, _ in bucket:
+            disjoint = disjoint_bits(word)
+            for i in range(15):
+                if word & (1 << i):
+                    possible[i] |= disjoint
+    mask = full
+    for allowed in possible:
+        mask &= allowed
+    return mask
+
+
+def flat_literal(k, page):
+    text = (ROOT / (page + ".lean")).read_text()
+    raw = text.split(f"private def slots{k} :", 1)[1].split("#", 1)[1].split(f"def row{k} :", 1)[0]
+    return hex(closed_masks(literal_eval(raw.strip())))
+
+
 def generate(k, page, indexed):
-    imports = ["import Levine.GraphSpanFlatGrow", "import Levine.Quotient.CensusBoolean",
+    # Retain the existing direct proofs, including the First17 benchmark.
+    cached = (indexed and k != 0) or k >= 500
+    evaluator = "GraphSpanFlatLock" if cached else "GraphSpanFlatGrow"
+    imports = [f"import Levine.{evaluator}", "import Levine.Quotient.CensusBoolean",
                f"import {NAMESPACE}.{page}"]
     if indexed:
         imports.extend(["import Levine.RankThreeLowData", "import Levine.GraphSpanIndex"])
@@ -48,25 +88,35 @@ def generate(k, page, indexed):
         f"def terminal{k} (_ : Nat) {terminal}", "",
         f"theorem tags{k} : row{k}.agrees = true := by kernel_check_true", "",
     ]
+    if cached:
+        lines.extend([
+            f"private def flats{k} : Nat := {flat_literal(k, page)}",
+            f"private theorem allowed{k} : (row{k}.flats == flats{k}) = true := by kernel_check_true", "",
+        ])
+        slot = f"row{k}.lightSlot flats{k} terminal{k}"
+        run = f"row{k}.run_of_light_segment flats{k} allowed{k}"
+    else:
+        slot = f"row{k}.fastSlot terminal{k}"
+        run = f"row{k}.run_of_fast_segment (by decide)"
     parts = []
     for start in range(0, 64, 4):
         name = f"part{k}_{start}"
         parts.append(name)
         visibility = "" if (k, start) == (17, 0) else "private "
         lines.extend([
-            f"{visibility}theorem {name} : Segment (row{k}.fastSlot terminal{k}) {start} {start+4} :=",
+            f"{visibility}theorem {name} : Segment ({slot}) {start} {start+4} :=",
             f"  @segment _ {start} 4 (by kernel_check_true)"
         ])
         # Retain this small target to measure the first four root choices.
         if (k, start) == (17, 0):
-            (ROOT / "First17.lean").write_text("\n".join(lines + ["", f"end {NAMESPACE}", ""]))
+            write_changed(ROOT / "First17.lean", lines + ["", f"end {NAMESPACE}", ""])
             lines = [f"import {NAMESPACE}.First17", ""] + OPTIONS
     lines.extend([
         "", f"theorem replay{k} : row{k}.run terminal{k} = true :=",
-        f"  row{k}.run_of_fast_segment (by decide) terminal{k} (n:=64) (by decide) (by kernel_check_true) {combined(parts)}",
+        f"  {run} terminal{k} (n:=64) (by decide) (by kernel_check_true) {combined(parts)}",
         "", f"end {NAMESPACE}", ""
     ])
-    (ROOT / f"Replay{k:04}.lean").write_text("\n".join(lines))
+    write_changed(ROOT / f"Replay{k:04}.lean", lines)
 
 
 def unsigned_batch(n, keys):
