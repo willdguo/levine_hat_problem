@@ -467,7 +467,32 @@ private theorem valid : Fast.{proof} {mass} {k} cert = true :=
     return import_path or "import Levine.LocalDoubleBatch\n", "\n\n".join(definitions)
 
 
+@cache
+def price_pool():
+    """Replacement price orderings for the most expensive archived charts."""
+    out = {}
+    for line in (HERE / "middle-price-pool.jsonl").read_text().splitlines():
+        item = json.loads(line)
+        key = item["r"], item["k"]
+        assert key not in out
+        out[key] = item["levels"]
+    return out
+
+
+def pooled(src):
+    # A star ticket from another chart is only a proposed price. Recompute
+    # every payment on this chart. Retain the original witnesses for any
+    # forbidden minor still used by the new lists.
+    levels = price_pool().get((src["r"], src["k"]))
+    if levels is None:
+        return src
+    geos = {tag: src["geos"][tag] for tags in levels.values() for tag in tags
+            if tag.startswith("G")}
+    return dict(src, levels=levels, geos=geos)
+
+
 def module(src, direct=False):
+    src = pooled(src)
     r, k, mass = src["r"], src["k"], src["m"]
     method = versions().get((r, k), "table")
     directed = method in ("table", "spectrum") and r >= 5 and not direct
@@ -645,6 +670,12 @@ def archive():
                 assert key not in rows
                 rows[key] = src
     assert len(rows) == 1126
+    prices = {tag for row in rows.values() for tags in row["levels"].values()
+              for tag in tags if not tag.startswith("G")}
+    for key, levels in price_pool().items():
+        assert set(levels) == set(rows[key]["levels"])
+        for tags in levels.values():
+            assert all(t in prices or t in rows[key]["geos"] for t in tags)
     return rows
 
 

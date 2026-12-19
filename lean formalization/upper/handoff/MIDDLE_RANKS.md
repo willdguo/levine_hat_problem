@@ -176,6 +176,22 @@ of labels and handles a single normal using $H_s(i)\geq\mathrm{fee}$.
 When a range or coverage test fails, Lean still requires the original
 individual price or minor certificate.
 
+A price from another chart can also be tested here. The file
+`middle-price-pool.jsonl` gives replacement lists for 183 charts.
+The generator checks that each numerical price occurs in the archive
+and that each minor belongs to the current chart. It recomputes the
+hyperplane sums and checks coverage from scratch. Lean verifies the
+new prices and routing table on the current chart.
+
+The lists were found by testing 3,038 archived star prices on the
+pairs that had required a minor. At each step the search took the
+price that covered the most remaining pairs. It stopped after sixteen
+new prices or when none could cover three more pairs. The search
+then retained a smaller set of witnesses for the remaining pairs.
+These choices reduce the number of distinct minor receipts in the
+revised groups from 36,646 to 5,090. Replaying the saved lists requires
+only the ordinary Python generator and Lean.
+
 For a large row, `LocalDoubleBatch.lean` proves that separately validated
 lists of prices and minors can be concatenated in order. The generator
 divides these lists before validation. Indices in the routing table still
