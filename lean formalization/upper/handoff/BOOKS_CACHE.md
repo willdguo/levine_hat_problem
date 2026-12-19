@@ -27,7 +27,7 @@ The 25 original multi-module ledger checks use `Projected.append_exact` to join 
 
 ## Checking independent parts
 
-The 43 regenerated ledgers have 299 independent targets once their shared dependencies are available. The partitioner assigns each arithmetic page, large endpoint tree or small combined check to exactly one worker. It estimates cost from the dimension, ticket count and number of saved search positions. The assignments depend only on the source files.
+The 43 regenerated ledgers have 287 independent targets once their shared dependencies are available. The partitioner assigns each arithmetic page, large endpoint tree or small combined check to exactly one worker. It estimates cost from the dimension, ticket count and number of saved search positions. The assignments depend only on the source files.
 
 ```sh
 python3 handoff/book_jobs.py --parts 8
@@ -38,7 +38,7 @@ The first command lists all assignments without building. The second runs the th
 
 ## Sharing the three maxima across a family
 
-`BookPairEndpointFamily.lean`, `BookPairEndpointPacked.lean`, `BookPairEndpointGroup.lean` and `BookPairEndpointLedger.lean` prove an alternative arithmetic check for tickets that differ in the endpoints of one slot. The direct ledger pages use their original ticket order and the cached checkers above. Rows 8 and 9 use the symmetry argument described below. The family check is independently available for ledgers organized by common prefix.
+`BookPairEndpointFamily.lean`, `BookPairEndpointPacked.lean`, `BookPairEndpointGroup.lean` and `BookPairEndpointLedger.lean` prove an alternative arithmetic check for tickets that differ in the endpoints of one slot. The direct ledger pages use their original ticket order and the cached checkers above. Rows 8, 9 and 8131 use the symmetry arguments described below. The family check is independently available for ledgers organized by common prefix.
 
 Fix a price, a slot, and all the other edges. For each input word, the only quantity still depending on the final endpoints is the difference of two Boolean indicators. It takes one of the three values −1, 0 and +1. Compute three upper bounds, one for each possibility. `bounds_of_checked` proves these are valid from three packed integer comparisons. `select_peak` proves that bit masks select the appropriate bound separately for each word. `supported_of_approved` turns the sum of the selected bounds into the physical ticket inequality.
 
@@ -178,4 +178,19 @@ python3 handoff/book_orbits.py 8131 --directory "$scratch" --compact --fast --in
 cmp "$scratch/OrbitRoute8131.lean" Levine/ResidualTransfers/OrbitRoute8131.lean
 cmp "$scratch/OrbitWindow8131Part001.lean" Levine/ResidualTransfers/OrbitWindow8131Part001.lean
 python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.OrbitWindow8131Part001
+```
+
+## Complete replay of row 8131
+
+The 94,642 ledger prices use 15,771 direct calculations and 78,871 transfers. The first page covers every singleton. The remaining eleven use the integer-only checker. The final arithmetic proof uses `ClassModels.verified8131` to identify the baseline and bound the chart scores. The complete row then combines that proof with the endpoint search, sorted singleton coverage, pair budgets and tail windows.
+
+```sh
+scratch=$(mktemp -d)
+python3 handoff/book_orbits.py 8131 --directory "$scratch" --compact --fast --integer-pages --page-size 8192
+python3 handoff/book_subtrees.py 8131 --limit 320 --cap 1100 --out "$scratch/OrbitSearch8131.lean" --row-proof "$scratch/Row8131.lean"
+for file in "$scratch"/*.lean
+do
+  cmp "$file" "Levine/ResidualTransfers/$(basename "$file")"
+done
+python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.Row8131
 ```
