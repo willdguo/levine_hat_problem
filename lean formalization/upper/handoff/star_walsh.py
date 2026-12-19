@@ -78,7 +78,7 @@ def select(f, xs, reused):
     return keep, left
 
 
-def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None):
+def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=None):
     cost, bs, masks = rows[r, k]
     masks = sorted(masks, key=lambda m: (m.bit_count(),m))
     if len(masks) > 66 and max_dim < 4:
@@ -106,7 +106,17 @@ def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None):
             full = xs
             ss = bases()[key]
             xs = full[:, five_walsh.permitted(words, ss, full)]
+        if frames is not None and d in (1, 2):
+            import frame_walsh
+            full = xs
+            visible, bad = frame_walsh.obstruction(words, bases()[key], xs)
+            xs = xs[:,visible]
         sel, missing = select(f, xs, reused)
+        if frames is not None and d in (1, 2):
+            active = np.ones(full.shape[1], dtype=bool)
+            for j in sel:
+                active &= (f[full, j].sum(axis=0) < 0)
+            frames[key] = frame_walsh.cover(bad, active)
         if filters is not None and d == 3:
             active = np.ones(full.shape[1], dtype=bool)
             for j in sel:
@@ -258,16 +268,20 @@ private theorem resolved{p} : Star.Resolved 4 {k} (pool.extend plan {p}) guard {
     return text, proof
 
 
-def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False):
+def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False, frames=False):
     import batch_polar
     pages = len(rows[r,k][2]) == 67
+    if frames and r != 4:
+        raise ValueError("the contraction tables require rank four")
+    contracted = contracted or (frames and len(rows[r,k][2]) >= 66)
+    chosen = {} if frames else None
     if contracted and (r != 4 or len(rows[r,k][2]) < 66):
         raise ValueError("expected rank four with three-dimensional images")
     filters = {} if contracted else None
     graphic = graphic or (contracted and pages)
     if graphic and (r != 4 or not pages):
         raise ValueError("expected rank four with the full image")
-    cost, words, certs, prices, choices, misses = propose(rows, weights, r, k, 4 if pages else 3, graphic, filters)
+    cost, words, certs, prices, choices, misses = propose(rows, weights, r, k, 4 if pages else 3, graphic, filters, chosen)
     if misses:
         try:
             evidence = batch_polar.produce(r, k, words, list(misses))
@@ -346,10 +360,33 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
         last = "(Or.inr full)" if pages else "(Or.inl (by kernel_check_true))"
         more, tail = contracted_proofs(words, k, choices, filters, last)
         text += more
+    if frames:
+        import frame_walsh
+        text = "import Levine.LocalDoubleFrameSearch\nimport Levine.ChartWalshStarTail\n" + text
+        if not contracted:
+            tail = "Star.Tail.done"
+            for p in reversed(range(51,67)):
+                tail = f"(Star.Tail.step (a:={p}) (by decide) (Or.inl (by kernel_check_true))\n      {tail})"
+        more, tail = frame_walsh.certificates(words, k, choices, chosen, tail)
+        text += more
     text += "private def bank : Star.Bank := fun p =>\n  match p.val with\n"
     text += "\n".join(patterns) + "\n  | _ => ⟨0, none⟩\n\n"
     text += f"private def hints : Guide := #[{packed(hints,32)}]\n\n"
     check = f"Star.test {rot} plan pool guard hints bank"
+    if frames:
+        text += f"""private theorem finished : Star.Tail (fun p =>
+    {check} p = true ∨ Star.Resolved 4 {k} (pool.extend plan p) guard p) 0 :=
+    {tail}
+
+theorem checked : PhysicalChartRanks.Checked (Archive.basis 4 {k}) :=
+  Star.checked_of_alternatives (Archive.dims4 {k} (by decide) (by decide))
+    patterns4 plan pool guard hints (by decide +kernel) (Star.Pool.of_fast star_ok) valid guard_ok
+    (rot:={rot}) {ok} bank (fun p => finished p (Nat.zero_le _))
+
+end Levine.ChartWalshPrice.{name}
+"""
+        (out / (name + ".lean")).write_text(text)
+        return
     text += f"private def testImage := atIndex ({check})\n\n"
     groups = [(0,16)] + [(i, min(i+5,51)) for i in range(16,51,5)]
     step = 1 if r >= 5 else 3
@@ -388,7 +425,8 @@ if __name__ == "__main__":
     parser.add_argument("keys", nargs="+", metavar="rank/index")
     parser.add_argument("--graphic", action="store_true")
     parser.add_argument("--contracted", action="store_true")
+    parser.add_argument("--frames", action="store_true")
     args = parser.parse_args()
     rows, weights = data()
     for key in args.keys:
-        emit(rows, weights, *map(int, key.split("/")), graphic=args.graphic, contracted=args.contracted)
+        emit(rows, weights, *map(int, key.split("/")), graphic=args.graphic, contracted=args.contracted, frames=args.frames)

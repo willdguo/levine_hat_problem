@@ -124,6 +124,14 @@ The [last image](../Levine/ChartWalshStarPages.lean) can have a separate proof. 
 
 Chart 4/2809 uses a [graphic test](../Levine/LocalDoubleFull.lean) on the last image. For a graph of cut rank four, each edge column must be a nonzero difference of two of at most five vertex labels. The check forms a mask recording the columns that occur. It requires a price or a separate test at every address that the graph condition permits.
 
+## Contracting edges
+
+An edge contraction identifies its endpoints. On the cut space this amounts to setting the corresponding edge bit to zero. The proof of [the general contraction bound](../Levine/LocalDoubleContraction.lean) chooses a representative of each class of vertices that every allowed coloring colors alike. The graph on these representatives realizes exactly the allowed cuts. Projecting edges this way may create loops or parallel edges, and the proof permits both.
+
+For a graph of cut rank $4+q$, imposing $q$ such conditions leaves rank at least four. [The column check](../Levine/LocalDoubleFrames.lean) exhibits four coordinates that describe all remaining cuts. Each edge key may be changed by adding any chosen pivot edges and any linear combination of the lifted normals. These terms all vanish on the restricted space. The four-coordinate graph test therefore applies, with zero columns allowed. An actual graph has to survive [every contraction tested](../Levine/LocalDoubleFrameSearch.lean).
+
+In [dimension five](../Levine/LocalDoubleFive.lean) a projected nonzero column can also be chosen directly from the bits of the lift. In each assignment where the chosen bit is set, contraction makes the two endpoint labels coincide. The other assignments remain available for another test.
+
 ## Checking four independent lifts in pages
 
 For a four-dimensional image in rank five, each of four syndromes has 32 possible lifts. Fix the top bit of each lift. This leaves 16 pages with 65,536 choices apiece. [The address calculation](../Levine/ChartWalshPages.lean) separates the page number from the address in that page. It checks the calculation on unit vectors and proves that it holds on every input by linearity.
@@ -148,6 +156,8 @@ python3 -B handoff/batch_polar.py --signed 4/5395 5/1478 4/4400 4/5870 4/3118
 python3 -B handoff/batch_polar.py --vertex 4/607 4/3307
 python3 -B handoff/star_walsh.py 4/848 5/22 5/1191 5/1836 5/1592
 python3 -B handoff/star_walsh.py --graphic 4/2809
+python3 -B handoff/star_walsh.py --contracted 4/3098
+python3 -B handoff/star_walsh.py --frames 4/18 4/19
 python3 -B handoff/paged_walsh.py 5/3307 6/253
 python3 -B handoff/paged_walsh.py --guarded 5/519
 python3 -B handoff/index_charts.py --commands
