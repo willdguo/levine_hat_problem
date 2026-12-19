@@ -134,7 +134,7 @@ private def route := Pivot.Spaces.alternate {guard} (Pivot.linearCheck {k} secti
 
 """
         guard = "route"
-        cert = f"({cert}.alternate (Pivot.linear_safe patterns{r} sections))"
+        cert = f"(Pivot.Spaces.Safe.alternate {cert} (Pivot.linear_safe patterns{r} sections))"
     if weighted:
         module = "ChartWalshWeighted"
         lines = ",\n  ".join(f"({p}, {ws})" for p, ws in tickets)
@@ -145,7 +145,7 @@ private def prices := Pivot.Spaces.alternate route (Pivot.weightedCheck {k} tick
 
 """
         guard = "prices"
-        cert = f"({cert}.alternate (Pivot.weighted_safe patterns{r} tickets))"
+        cert = f"(Pivot.Spaces.Safe.alternate {cert} (Pivot.weighted_safe patterns{r} tickets))"
     if stream:
         module += "\nimport Levine.ChartWalshPeak"
     if star:
