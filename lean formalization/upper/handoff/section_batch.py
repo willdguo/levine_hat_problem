@@ -336,3 +336,49 @@ private theorem guard_ok : Pivot.Spaces.Safe {r} {k} guard :=
   Pivot.Spaces.Safe.alternate route_ok (Pivot.paidMask_safe patterns{r} tickets)
 
 """
+
+
+def split_graphics(text, k, misses):
+    """Check the residual mask once, with smaller independent scan proofs."""
+    mask = 0
+    for dual in misses:
+        if len(dual) != 15:
+            continue
+        tails = {v % 16: v >> 4 for v in dual}
+        address = sum(tails[1 << j] << (4*j) for j in range(4))
+        mask |= 1 << address
+    if mask.bit_count() <= 300:
+        return text
+    checks = [f"""section
+set_option exponentiation.threshold 32768
+
+private theorem graphicMask :
+    LocalDoubleCut.Full.residual grid4.rotate {k} columns complete (pool.extend plan 66)
+      66 {hex(mask)} = true := by kernel_check_true
+
+"""]
+
+    def prove(depth, offset, value):
+        name = f"region{depth}_{offset}"
+        if value.bit_count() > 96:
+            width = 1 << (depth-1)
+            left = prove(depth-1, offset, value % (1 << width))
+            right = prove(depth-1, offset+width, value >> width)
+            proof = f"by\n    apply LocalDoubleCut.Full.part_join (depth:={depth-1})\n    · exact {left}\n    · exact {right}"
+        else:
+            proof = "by kernel_check_true"
+        checks.append(f"""private theorem {name} :
+    LocalDoubleCut.Full.part complete guard {depth} {offset} {hex(value)} = true :=
+  {proof}
+
+""")
+        return name
+
+    root = prove(16, 0, mask)
+    start = text.index("private theorem graphics :")
+    end = text.index("private theorem full :", start)
+    return (text[:start] + "".join(checks) + "end\n\n"
+            + text[start:end].replace("by kernel_check_true",
+                f"LocalDoubleCut.Full.test_of_parts graphicMask {root}")
+            + text[end:]).replace("import Levine.LocalDoubleFull\n",
+                                 "import Levine.LocalDoubleFull\nimport Levine.LocalDoubleFullSplit\n")
