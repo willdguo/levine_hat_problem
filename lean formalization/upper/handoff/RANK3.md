@@ -26,6 +26,8 @@ The numerical worker `RankThreePriceMachine` uses Lean core and the existing che
 
 ## Checked in Lean
 
+All 37 blocks of `RankThreeUniformLayouts` passed, covering the 438 layouts in the high-mass signed case. [The faster checker](../Levine/RankThreeSignedFast.lean) verifies that complementary words give the same cut and the same translated table. It adds one word per pair and proves that the result supplies the original certificate.
+
 The following checks used Lean 4.24.0 and cached imports. They do not establish a clean build of the entire dependency tree.
 
 - `RankThreeExteriorCharts.Row.checkedWith` and `RankThreeCircuitCharts.Receipt.checkedWith` establish soundness of their respective tests. The circuit proof was rebuilt from `PhysicalLeafWitness` through the star search, tables and chart data.

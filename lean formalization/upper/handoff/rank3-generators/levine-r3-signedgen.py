@@ -50,12 +50,12 @@ out=['import Levine.LowSignedProfiles',*[f'import Levine.RankThreeCutProfiles.Bl
 file(P/'RankThreeCutProfiles.lean',out)
 for start in range(0,len(layouts),12):
     part=start//12;xs=range(start,min(start+12,len(layouts)))
-    out=['import Levine.RankThreeSignedPrice','',f'namespace {ns}','open LowSigned','',*settings]
+    out=['import Levine.RankThreeSignedFast','',f'namespace {ns}','open LowSigned','',*settings]
     for ix in xs:
         stars=layouts[ix];cut,a,b=rep(stars)
         out += [f'private def layout{ix} : Verified :=',
              f'  ⟨⟨{seq(stars)}, ⟨{len(stars)-1}, {hex(pack(a,4))}, {hex(pack(b,4))}⟩,',
-             '    #'+seq(rids[c] for c in cut)+'⟩, by kernel_check_true⟩','']
+             '    #'+seq(rids[c] for c in cut)+'⟩, Record.of_fastTest (by kernel_check_true)⟩','']
     out += [f'def layouts{part} : Array Verified := #'+seq('layout'+str(i) for i in xs),'',f'end {ns}']
     file(P/f'RankThreeUniformLayouts/Block{part:02d}.lean',out)
 ps=range((len(layouts)+11)//12)
