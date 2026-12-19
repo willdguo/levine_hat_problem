@@ -213,6 +213,7 @@ theorem checked : PhysicalChartRanks.Checked (Archive.basis {r} {k}) :=
 end Levine.ChartWalshPrice.{name}
 """
     (out / (name + ".lean")).write_text(text)
+    return exceptions
 
 
 if __name__ == "__main__":

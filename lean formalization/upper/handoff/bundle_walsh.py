@@ -10,11 +10,13 @@ from functools import reduce
 from itertools import combinations
 from operator import xor
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 
 from adaptive_walsh import OUT, data, packed
 from middle_rows import bases
-from pivot_intervals import combine
+from pivot_intervals import combine, ranges
+import compact_walsh
 import pivot_walsh
 
 
@@ -43,8 +45,35 @@ def routes(rank, basis):
     return "⟨" + str(basis) + ", [\n  " + ",\n  ".join(table[s] for s in sorted(table)) + "]⟩"
 
 
-def convert(body, r, k):
-    if r not in (4, 5):
+HYBRID = "import Levine.ChartWalshHybrid\nimport Levine.ChartWalshStripes\n"
+
+
+def addresses(r, ss, exceptions):
+    """Index the three lifts in basis order. Missing hints default to zero."""
+    entries = {}
+    for dual, pointer in exceptions.items():
+        if len(dual) != 7 or not pointer:
+            continue
+        tails = {v % 16: v >> 4 for v in dual}
+        if all(s in tails for s in ss):
+            i = sum(tails[s] << (j*r) for j, s in enumerate(ss))
+            assert i not in entries
+            entries[i] = pointer
+    if not entries:
+        return "fun _ => 0"
+    cases = [f"      | {i} => {a}" for i, a in sorted(entries.items())]
+    return "fun j => match j with\n" + "\n".join(cases) + "\n      | _ => 0"
+
+
+def convert(body, r, k, exceptions=None):
+    sparse = exceptions is not None
+    if sparse:
+        body = body.replace("evidence.fast scores", "evidence.cached scores")
+        body = body.replace("Pivot.Stream.fast_safe", "Pivot.Stream.cached_safe")
+        guard = re.search(r"Pivot.Spaces.check \d plan (.+?) hints", body)[1]
+        proof = body.split(" hints valid_prices\n    ", 1)[1].split(" all_lifts", 1)[0]
+    name = re.search(r"namespace Levine.ChartWalshPrice\.(\w+)", body)[1]
+    if r not in (4, 5, 6):
         raise ValueError("a verified rotation is needed for this rank")
     prefix, raw = body.split("private def hints : Guide := #[", 1)
     words = [int(s, 16) for s in raw.split("]", 1)[0].split(",")]
@@ -55,7 +84,7 @@ def convert(body, r, k):
 
     def copy_tree(i, j, degree):
         v = get(i)
-        if v < 256:
+        if v < 256 or v % 256 == 0:
             block[j] = v
             return
         a = len(block)
@@ -69,6 +98,8 @@ def convert(body, r, k):
         if v < 256:
             return {v}, 1
         if v % 256 == 0:
+            if sparse:
+                return set(), 1
             raise ValueError("expected only prices")
         used = set()
         num = 1
@@ -78,7 +109,12 @@ def convert(body, r, k):
             num += n
         return used, num
 
-    text = HEADER + "import Levine.ChartWalshIntervals\n" + prefix
+    header = HYBRID if sparse else HEADER
+    rot, ok = f"grid{r}.rotate", f"layout{r}.rotate"
+    if r == 6:
+        header += "import Levine.ChartWalshRotation\n"
+        rot, ok = "rotation6", "rotation6_ok"
+    text = header + "import Levine.ChartWalshIntervals\n" + prefix
     text += "open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals\n\n"
     patterns = []
     for i, ss in enumerate(bases()):
@@ -86,20 +122,38 @@ def convert(body, r, k):
         selected, n = prices(i, degree)
         if len(ss) == 3 and n >= 160:
             text += f"private def scheme{i} : Scheme {3*r} := {routes(r, ss)}\n\n"
-            patterns.append(f"  | {i} => some (scheme{i}, {sorted(selected)})")
+            if sparse:
+                addr = addresses(r, ss, exceptions)
+                text += f"private def addr{i} : ℕ → ℕ := {addr}\n\n"
+                patterns.append(f"  | {i} => some ⟨scheme{i}, {sorted(selected)}, addr{i}⟩")
+            else:
+                patterns.append(f"  | {i} => some (scheme{i}, {sorted(selected)})")
         else:
             copy_tree(i, i, degree)
     if not patterns:
         raise ValueError("no large three-dimensional images")
-    text += f"private def bank (p : FourSubspaces.Index) : Option (Scheme {3*r} × List ℕ) :=\n  match p.val with\n"
+    kind = f"Sparse.Entry {3*r}" if sparse else f"Scheme {3*r} × List ℕ"
+    text += f"private def bank (p : FourSubspaces.Index) : Option ({kind}) :=\n  match p.val with\n"
     text += "\n".join(patterns) + "\n  | _ => none\n\n"
     hints = ",\n  ".join(packed(block[i:i+256], 32) for i in range(0, len(block), 256))
     text += f"private def hints : Guide := #[\n  {hints}]\n\n"
     text += f"private theorem valid : fastValid {r} {k} plan = true := by kernel_check_true\n"
-    check = f"Pivot.Parallel.Bundle.test grid{r}.rotate plan .none hints bank"
+    ns = "Pivot.Parallel.Bundle"
+    if sparse:
+        ns += ".Sparse"
+    else:
+        guard, proof = ".none", "True.intro"
+    check = f"{ns}.test {rot} plan {guard} hints bank"
     text += f"private def testImage := atIndex ({check})\n\n"
     parts = []
-    for i, j in [(0, 51), (51, 56), (56, 61), (61, 67)]:
+    groups = [(0, 51), (51, 56), (56, 61), (61, 67)]
+    if sparse:
+        groups = [(i, min(j, 51)) for i, j in ranges(body, 420) if i < 51]
+        groups += [(i, min(i+2, 67)) for i in range(51, 67, 2)]
+    if r == 6:
+        groups = [(i, min(j, 51)) for i, j in ranges(body, 400) if i < 51]
+        groups += [(i, i+1) for i in range(51, 67)]
+    for i, j in groups:
         parts.append(f"part{i}")
         text += f"private theorem part{i} : Segment testImage {i} {j} :=\n  @segment _ {i} {j-i} (by kernel_check_true)\n"
     return text + f"""
@@ -107,24 +161,32 @@ private theorem covered (p : FourSubspaces.Index) : {check} p = true :=
   ChartWalsh.Intervals.all {combine(parts)} p
 
 theorem checked : PhysicalChartRanks.Checked (Archive.basis {r} {k}) :=
-  Pivot.Parallel.Bundle.checked_of_tests (Archive.dims{r} {k} (by decide) (by decide))
-    patterns{r} plan .none hints valid True.intro (rot:=grid{r}.rotate) layout{r}.rotate bank covered
+  {ns}.checked_of_tests (Archive.dims{r} {k} (by decide) (by decide))
+    patterns{r} plan {guard} hints valid {proof} (rot:={rot}) {ok} bank covered
 
-end Levine.ChartWalshPrice.Pivot{r}_{k}
+end Levine.ChartWalshPrice.{name}
 """
 
 
-def emit(rows, weights, r, k, out=OUT):
-    name = f"Pivot{r}_{k}.lean"
+def emit(rows, weights, r, k, out=OUT, tag=""):
+    kind = {"": "Pivot", "c": "StreamCompact", "l": "StreamLinearPivot",
+            "w": "StreamWeightedPivot"}[tag]
+    name = f"{kind}{r}_{k}.lean"
     with TemporaryDirectory() as tmp:
-        pivot_walsh.emit(rows, weights, r, k, Path(tmp))
+        exceptions = None
+        if tag:
+            exceptions = compact_walsh.emit(rows, weights, r, k, Path(tmp), stream=True,
+                                             linear=tag == "l", weighted=tag == "w")
+        else:
+            pivot_walsh.emit(rows, weights, r, k, Path(tmp))
         proposal = (Path(tmp) / name).read_text()
-    (out / name).write_text(convert(proposal, r, k))
+    (out / name).write_text(convert(proposal, r, k, exceptions))
 
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("keys", nargs="+", metavar="rank/index")
+    parser.add_argument("keys", nargs="+", metavar="[c|l|w]rank/index")
     rows, weights = data()
     for key in parser.parse_args().keys:
-        emit(rows, weights, *map(int, key.split("/")))
+        tag = key[:1] if key.startswith(("c", "l", "w")) else ""
+        emit(rows, weights, *map(int, key.removeprefix(tag).split("/")), tag=tag)

@@ -56,6 +56,9 @@ def commands(names):
         suffix = " --stream" if stream else ""
         if text.startswith("import Levine.ChartWalshCombined\n"):
             calls["bundle_walsh"].append(key)
+        elif text.startswith("import Levine.ChartWalshHybrid\n"):
+            tag = {"Compact": "c", "LinearPivot": "l", "WeightedPivot": "w"}[kind]
+            calls["bundle_walsh"].append(tag + key)
         elif "Batch" in name or "import Levine.ChartWalshIntervals" in text:
             cmd = "pivot_groups" if "Batch" in name else "pivot_intervals"
             calls[cmd + suffix].append({"Mixed": "m", "Compact": "c", "LinearPivot": "l", "WeightedPivot": "w", "Pivot": ""}[kind] + key)

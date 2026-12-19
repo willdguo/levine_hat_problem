@@ -74,6 +74,12 @@ Consider a rank-five chart with a three-dimensional syndrome image. Choose three
 
 For a given price, [the table checker](../Levine/ChartWalshTotal.lean) adds the relevant Walsh coefficients in parallel. The available bits in each entry suffice because Lean checks the coefficient bounds before adding. A set high bit certifies that this price pays for the entire cut space. [The coverage proof](../Levine/ChartWalshCombined.lean) checks that the union of the proposed prices sets every required bit. The same chart can use the branching proof for smaller images. Lean checks the choice for each of the 67 possible images.
 
+## Sending uncovered lifts to the graph checks
+
+If some of the high bits remain unset, [the mask proof](../Levine/ChartWalshExceptions.lean) reconstructs the corresponding cut spaces. The equations for the lifted syndromes vanish on the actual cuts. Conversely, any linear form vanishing on the cuts has one of the listed syndromes. Injectivity on the annihilator identifies that form with the equation used by the checker. Their common kernel therefore gives exactly the physical cut space.
+
+[The combined checker](../Levine/ChartWalshHybrid.lean) scans the missing bits. Every missing entry must pass a separate test on its own cut space. The generator may give it an arbitrary pointer into the proof data. A pointer is useful only if the proof works for that space. For instance, in chart 5/3065 the table and the price tree leave one lift, and an endpoint parity contradiction excludes it.
+
 ## Reproduction
 
 The following examples run from the upper project. The Python generators use NumPy and propose witnesses. Each Lean module contains all the data needed to verify its theorem with the pinned toolchain.
@@ -82,7 +88,7 @@ The following examples run from the upper project. The Python generators use Num
 python3 -B handoff/polar_walsh.py 5/2941
 python3 -B handoff/polar_walsh.py --signed 4/2930
 python3 -B handoff/compact_walsh.py 4/2676
-python3 -B handoff/bundle_walsh.py 5/1095
+python3 -B handoff/bundle_walsh.py 5/1095 6/230 c5/3065
 python3 -B handoff/index_charts.py --commands
 lake build Levine.ChartWalshData.PivotSelection
 ```
