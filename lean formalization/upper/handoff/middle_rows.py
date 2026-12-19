@@ -1,0 +1,425 @@
+"""Rebuild the middle-rank price and graph-minor certificates.
+
+Use Python 3.11+ with no third-party packages. Run without options to
+compare the committed rows, or --all --audit to check every
+archived proposal with integer arithmetic. Use --write to emit Lean.
+A row is a theorem only after Lean checks the corresponding source.
+"""
+
+import argparse
+import ast
+from functools import cache
+import json
+from pathlib import Path
+import re
+import tarfile
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent / "Levine"
+SINGLES = [(4, 52), (5, 17), (6, 7)]
+# Groups share an import header, but keep a separate theorem for every row.
+BATCHES = {}
+GEOMETRY = {4: "four", 5: "five", 6: "six"}
+
+
+@cache
+def bases():
+    raw = (ROOT / "FourSubspaceData.lean").read_text()
+    expr = raw.split("def bases : Array (List Code) := #")[1].split("end Levine")[0]
+    result = ast.literal_eval(expr.strip())
+    assert len(result) == 67
+    return result
+
+
+@cache
+def forbidden_roster():
+    raw = (ROOT / "GraphicMinorForbidden.lean").read_text()
+    return ast.literal_eval(raw.split("def roster : List ℕ :=")[1].split("\n\n")[0].strip())
+
+
+@cache
+def entries(r):
+    raw = (ROOT / "Quotient/Archive/Ranks.lean").read_text()
+    group = raw.split(f"namespace Levine.SpaceCensus.Archive.Rank{r}\n")[1].split("end Levine")[0]
+    words = [int(a, 16) for a in re.findall(r"\.leaf (0x\w+)", group)]
+    count = int(re.search(r"def count : ℕ := (\d+)", group)[1])
+    return [[(words[k // 32] >> (11 * (r * (k % 32) + j))) & 2047
+             for j in range(r)] for k in range(count)]
+
+
+def span(basis):
+    xs = [0]
+    for a in basis:
+        xs += [x ^ a for x in xs]
+    return xs
+
+
+SIMPLEX = span([21845, 26214, 30840, 32640])
+
+
+def section(q):
+    return ((q & 1) << 2) | ((q & 14) << 3) | ((q & 2032) << 4)
+
+
+@cache
+def exterior(m):
+    # An edge receives the additional charge if it is in any winning intersection.
+    hits = [m & s for s in SIMPLEX]
+    peak = max(x.bit_count() for x in hits)
+    union = 0
+    for x in hits:
+        if x.bit_count() == peak:
+            union |= x
+    return peak, union
+
+
+def chart(r, k, mass):
+    words = [section(q) for q in span(entries(r)[k])]
+    assert len(set(words)) == 1 << r
+    assert sum(min((w ^ a).bit_count() for a in SIMPLEX) for w in words) == mass
+    return [w ^ a for w in words for a in SIMPLEX]
+
+
+def hyperplanes(raw):
+    # If T is the Walsh transform then H[a] = (T[0] + T[a]) / 2.
+    spec = list(raw)
+    d = 1
+    while d < len(spec):
+        for start in range(0, len(spec), 2 * d):
+            for j in range(start, start + d):
+                a, b = spec[j], spec[j + d]
+                spec[j], spec[j + d] = a + b, a - b
+        d *= 2
+    return [(a + spec[0]) // 2 for a in spec]
+
+
+def price(tag, words, peaks, short):
+    if tag == "C":
+        return ".short", short
+    if tag[0] == "M":
+        edge = int(tag[1:])
+        assert 0 <= edge < 16
+        if not edge:
+            return ".marked 0", [30 - 5 * n for n, _ in peaks]
+        return f".marked {edge}", [32 - 5 * (n + ((v >> (edge - 1)) & 1)) for n, v in peaks]
+    assert tag[0] == "P"
+    *cost, threshold, scale = map(int, tag[1:].split(","))
+    fields = [scale, threshold, *cost]
+    assert len(fields) == 17 and all(0 <= m < 64 for m in fields)
+    ticket = sum(x << (6 * j) for j, x in enumerate(fields))
+    raw = [0 if m == 0 else min(0, sum(c for j, c in enumerate(cost) if m >> j & 1)
+                                 + scale * penalty - threshold)
+           for m, penalty in zip(words, short, strict=True)]
+    return f".star (WeightedStarData.ticket {hex(ticket)})", raw
+
+
+def fee(tag, p, q):
+    if tag == "C":
+        return q
+    if tag.startswith("M"):
+        return 0
+    *cost, threshold, scale = map(int, tag[1:].split(","))
+    return 2 * sum(cost) + scale * (q - 10) + 1 - threshold * (p + 1)
+
+
+def minor(v, words):
+    rows = [words[x] for x in v["rows"]]
+    cols = [sum(((m >> j) & 1) << i for i, m in enumerate(rows)) for j in range(15)]
+    assert [cols[j] for j in v["units"]] == [1, 2, 4, 8]
+    assert all(cols[j] == 0 for j in v["rest"])
+    assert all(any(not (mask >> c & 1) for c in cols) for mask in forbidden_roster())
+    pivots = sum(1 << t for t in set(v["units"] + v["rest"]))
+    assert sorted(v["missing"]) == [i for i, w in enumerate(words) if w and not (w & pivots)]
+    required = sum(1 << i for i in v["rows"])
+    excluded = sum(1 << i for i in v["missing"])
+    assert not required & excluded
+    literal = (f'⟨⟨!{v["rows"]}, !{v["units"]}, {v["rest"]}⟩, '
+               f'{hex(required)}, {hex(excluded)}⟩')
+    return literal, required, excluded
+
+
+@cache
+def normals(r):
+    n = 1 << (r + 4)
+    return [sum(1 << j for j in range(n) if (j & a).bit_count() % 2 == 0) for a in range(n)]
+
+
+def router(r, mass, levels, prices, minors):
+    # Even indices select a price. Odd indices select a minor.
+    width = max(1, max(2 * len(prices) - 2, 2 * len(minors) - 1).bit_length())
+    table = normals(r)
+    encoded = []
+    for ss in bases():
+        p = r + 4 - len(ss)
+        q = (7 * (1 << (r - 1)) - mass) << (p - r)
+        if q <= 8 + max(0, 8 * (p + 1) - 60):
+            encoded.append(0)
+            continue
+        assert len(ss) <= 2 and q >= 10 and q % 2 == 0
+        choices = []
+        for tag in levels[str(p)]:
+            if tag in prices:
+                j, totals = prices[tag]
+                choices.append((2 * j, totals, totals[0] + 2 * fee(tag, p, q)))
+            else:
+                j, required, excluded = minors[tag]
+                choices.append((2 * j + 1, required, excluded))
+        packed = 0
+        first = range(ss[0], len(table), 16) if ss else [0]
+        second = range(ss[1], len(table), 16) if len(ss) == 2 else [0]
+        for a in first:
+            for b in second:
+                mask = table[a] & table[b]
+                for code, v, w in choices:
+                    if code & 1:
+                        if mask & v != v or mask & w:
+                            continue
+                    elif v[a] + v[b] + v[a ^ b] < w:
+                        continue
+                    idx = ((a >> 4) << r) + (b >> 4)
+                    packed |= code << (width * idx)
+                    break
+                else:
+                    raise ValueError(f"uncovered normal pair {a}, {b}")
+        encoded.append(packed)
+    codes = ", ".join(hex(e) if e else "0" for e in encoded)
+    return f"⟨{width}, fun a => #[{codes}][a.val]?.getD 0⟩"
+
+
+def inputs(src):
+    r, k, mass = src["r"], src["k"], src["m"]
+    words = chart(r, k, mass)
+    peaks = [exterior(m) for m in words]
+    short = [2 * max(0, 4 - n) for n, _ in peaks]
+    price_tags = sorted({t for ts in src["levels"].values() for t in ts if not t.startswith("G")})
+    offers, witnesses = [], []
+    prices, minors = {}, {}
+    for tag in price_tags:
+        constr, raw = price(tag, words, peaks, short)
+        vals = hyperplanes(raw)
+        assert all(-(1 << 31) <= v < (1 << 31) for v in vals)
+        packed = sum(((1 << 31) + v) << (32 * i) for i, v in enumerate(vals))
+        prices[tag] = len(offers), vals
+        offers.append(f"⟨{constr}, {hex(packed)}⟩")
+    for tag, v in src["geos"].items():
+        text, req, exc = minor(v, words)
+        minors[tag] = len(witnesses), req, exc
+        witnesses.append(text)
+    path = router(r, mass, src["levels"], prices, minors)
+    # The first two prices are chosen by the archive's greedy covering search.
+    # Their prefix minima often pay for most complete pairs.
+    early = [prices[tag][0] for tag in src["levels"].get(str(r + 2), []) if tag in prices][:2]
+    return ",\n    ".join(offers), ",\n    ".join(witnesses), path, early
+
+
+def module(src, direct=False):
+    r, k, mass = src["r"], src["k"], src["m"]
+    offers, witnesses, path, early = inputs(src)
+    prune = early and not direct
+    check = "trimmed" if prune else "routed"
+    initial = f" {early}" if prune else ""
+    proof = "import Levine.LocalDoublePruned\n" if prune else ""
+    name = f"R{r}K{k}"
+    geometry = "LocalDoubleFastSix" if r == 6 else "LocalDoubleFastTables"
+    step = 4 if r == 6 else 12
+    parts = [(i, min(i + step, 67)) for i in range(0, 67, step)]
+
+    def join(xs):
+        if len(xs) == 1:
+            return f"part{xs[0][0]}"
+        mid = len(xs) // 2
+        return f"(join {join(xs[:mid])} {join(xs[mid:])})"
+
+    theorems = "\n".join(f"private theorem part{i} : Holds atRow {i} {j} := "
+                        f"@tile atRow {i} {j - i} (by kernel_check_true)" for i, j in parts)
+    return f"""import Levine.{geometry}
+import Levine.LocalDoubleMinors
+{proof}import Levine.WeightedStarData
+import Levine.MarkedCutTests
+
+namespace Levine.LocalDoubleCut.{name}
+open SpaceCensus SpaceCensus.CensusTable
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+set_option Elab.async false
+
+private def cert : Receipt {r} where
+  prices := [
+    {offers}]
+  minors := [
+    {witnesses}]
+
+private theorem valid : Fast.precheck {mass} {k} cert = true := by kernel_check_true
+
+private def path : Routing := {path}
+
+private def atRow (a : ℕ) := Fast.{check} {mass} cert path{initial} (Fin.ofNat 67 a)
+{theorems}
+
+private theorem allRows : Holds atRow 0 67 := {join(parts)}
+
+theorem result : PhysicalChartRanks.Checked (Archive.basis {r} {k}) := by
+  apply Fast.checked_of_{check} Fast.agrees_{GEOMETRY[r]} (Archive.dims{r} {k} (by decide) (by decide)) (by decide)
+    (show conditions {r} {mass}=true by kernel_check_true) MarkedCutTable.all_words cert path{initial} (Fast.data_of_precheck cert valid)
+  intro a
+  simpa only [atRow, Fin.ofNat, Nat.mod_eq_of_lt a.isLt, Fin.eta] using allRows a.val (Nat.zero_le _) a.isLt
+
+end Levine.LocalDoubleCut.{name}
+"""
+
+
+def archive():
+    rows = {}
+    with tarfile.open(HERE / "middle-rank-replay.tar.gz") as data:
+        for member in data:
+            if not re.fullmatch(r"levine_middle_hybrid[456]_\w+\.jsonl", member.name):
+                continue
+            for line in data.extractfile(member):
+                src = json.loads(line)
+                key = src["r"], src["k"]
+                assert key not in rows
+                rows[key] = src
+    assert len(rows) == 1126
+    return rows
+
+
+def bundles(keys):
+    remaining = set(keys)
+    for name, (r, ids) in BATCHES.items():
+        group = [(r, k) for k in ids]
+        if remaining.issuperset(group):
+            yield name, group
+            remaining.difference_update(group)
+    for r, k in sorted(remaining):
+        yield f"R{r}K{k}", [(r, k)]
+
+
+def emit(group, rows, direct=False):
+    headers, bodies = {}, []
+    for key in group:
+        header, body = module(rows[key], direct).split("\n\n", 1)
+        headers.update(dict.fromkeys(header.splitlines()))
+        bodies.append(body)
+    return "\n".join(headers) + "\n\n" + "\n".join(bodies)
+
+
+def selection(keys):
+    """Only the queried key and proof matter for soundness, not the tree shape."""
+    imports = "\n".join(f"import Levine.LocalDoubleData.{name}" for name, _ in bundles(keys))
+
+    def code(key):
+        r, k = key
+        assert k < 8192
+        return 8192 * r + k
+
+    groups = []
+
+    def tree(xs):
+        if len(xs) == 1:
+            r, k = xs[0]
+            return f"(.leaf ⟨{r}, {k}, R{r}K{k}.result⟩)"
+        bit = (code(xs[0]) ^ code(xs[-1])).bit_length() - 1
+        mid = next(i for i, x in enumerate(xs) if code(x) >> bit & 1)
+        return f"(.fork {bit}\n  {node(xs[:mid])}\n  {node(xs[mid:])})"
+
+    def node(xs):
+        body = tree(xs)
+        if len(xs) > 96 or len(xs) < 48:
+            return body
+        name = f"group{len(groups)}"
+        groups.append(f"private def {name} : CensusTable.Tree Row :=\n  {body}\n\n")
+        return name
+
+    entries = tree(keys)
+    # Most small subtrees can be inlined. Keep groups separate for large registries.
+    return f"""{imports}
+
+/-! Each leaf couples the exact rank and index to a theorem. A failed
+lookup can only leave that row for another part of the graph proof. -/
+namespace Levine.LocalDoubleCut
+
+open PhysicalChartRanks SpaceCensus
+
+private structure Row where
+  r : ℕ
+  k : ℕ
+  proof : Checked (Archive.basis r k)
+
+{''.join(groups)}private def entries : CensusTable.Tree Row :=
+  {entries}
+
+private def lookup (r k : ℕ) : Row := entries.get (8192*r+k)
+
+def selected (r k : ℕ) : Bool :=
+  let w := lookup r k
+  w.r == r && w.k == k
+
+theorem checked_of_selected {{r : ℕ}} (k : Fin (Archive.count r)) (h : selected r k.val = true) :
+    Checked (Archive.basis r k.val) := by
+  let w := lookup r k.val
+  have hr : w.r = r := beq_iff_eq.mp (Bool.and_eq_true_iff.mp h).1
+  have hk : w.k = k.val := beq_iff_eq.mp (Bool.and_eq_true_iff.mp h).2
+  have ok : Checked (Archive.basis w.r w.k) := w.proof
+  rw [hr,hk] at ok
+  exact @ok
+
+end Levine.LocalDoubleCut
+"""
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    group = cli.add_mutually_exclusive_group()
+    group.add_argument("--all", action="store_true", help="use all 1,126 rows")
+    group.add_argument("--row", type=int, nargs=2, action="append", metavar=("R", "K"))
+    action = cli.add_mutually_exclusive_group()
+    action.add_argument("--write", action="store_true", help="emit Lean instead of comparing")
+    action.add_argument("--audit", action="store_true", help="test integer proposals only")
+    cli.add_argument("--direct", action="store_true", help="skip the prefix optimization")
+    cli.add_argument("--registry", action="store_true", help="include the exact selection module")
+    cli.add_argument("--out", type=Path, default=ROOT / "LocalDoubleData")
+    args = cli.parse_args()
+    if not __debug__:
+        cli.error("assertions are required, run Python without -O")
+    rows = archive()
+    keys = SINGLES + [(r, k) for r, ids in BATCHES.values() for k in ids]
+    assert len(set(keys)) == len(keys)
+    if args.all:
+        keys = list(rows)
+    elif args.row:
+        keys = list(set(map(tuple, args.row)))
+    keys.sort()
+    for key in keys:
+        if key not in rows:
+            cli.error(f"no archived receipt for rank {key[0]}, index {key[1]}")
+    if args.write:
+        args.out.mkdir(parents=True, exist_ok=True)
+    n = 0
+    for name, group in bundles(keys):
+        n += len(group)
+        dest = args.out / f"{name}.lean"
+        try:
+            text = emit(group, rows, args.direct)
+        except Exception:
+            print(f"failed to generate {dest.name}")
+            raise
+        if args.write:
+            dest.write_text(text)
+        elif not args.audit and dest.read_text() != text:
+            raise ValueError(f"generated output differs from {dest}")
+        if n % 100 == 0:
+            print(f"{n} of {len(keys)} rows", flush=True)
+    if args.registry:
+        dest = args.out / "Selection.lean"
+        text = selection(keys)
+        if args.write:
+            dest.write_text(text)
+        elif not args.audit and dest.read_text() != text:
+            raise ValueError(f"generated output differs from {dest}")
+    print(f"{len(keys)} rows " + ("written" if args.write else
+          "checked in Python" if args.audit else "reproduced"))
+
+
+if __name__ == "__main__":
+    main()

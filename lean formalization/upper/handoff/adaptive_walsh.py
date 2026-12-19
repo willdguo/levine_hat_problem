@@ -2,6 +2,7 @@
 
 Run from the upper project with Python 3 and NumPy. For example,
 python3 handoff/adaptive_walsh.py 4/1102 5/460
+Add --registry to combine the given rows and the original 4/3498 proof.
 Each output can be checked with Lean alone. Only the quotient and a short
 list of prices enter the proof. Lean reconstructs all the branches.
 """
@@ -141,14 +142,41 @@ end Levine.ChartWalshPrice.Adaptive
     print(name, len(ids), ids, flush=True)
 
 
+def registry(keys):
+    """Include only theorems with the required basis at their exact index."""
+    imports = ["import Levine.MiddleRankIndex", "import Levine.ChartWalshData.Row4_3498"]
+    groups = {4: ["ChartWalshPrice.checked4_3498"]}
+    for r, k in sorted(set(keys)):
+        imports.append(f"import Levine.ChartWalshData.Adaptive{r}_{k}")
+        groups.setdefault(r, []).append(f"ChartWalshPrice.Adaptive.checked{r}_{k}")
+    branches = []
+    for r, names in sorted(groups.items()):
+        checks = ",\n      ".join(f"Verified.single {name}" for name in names)
+        branches.append(f"  | {r} => Verified.ofList [\n      {checks}]")
+    src = "\n".join(imports) + """
+
+namespace Levine.MiddleRankIndex
+
+def walsh : (r : ℕ) → Verified r
+""" + "\n".join(branches) + """
+  | r => Verified.empty r
+
+end Levine.MiddleRankIndex
+"""
+    (OUT / "Selection.lean").write_text(src)
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("rows", nargs="+", metavar="rank/index")
+    parser.add_argument("--registry", action="store_true")
     args = parser.parse_args()
     rows, weights = data()
-    for pair in args.rows:
-        r, k = map(int, pair.split("/"))
+    keys = [tuple(map(int, pair.split("/"))) for pair in args.rows]
+    for r, k in keys:
         emit(r, k, rows[r, k], weights)
+    if args.registry:
+        registry(keys)
 
 
 if __name__ == "__main__":

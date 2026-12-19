@@ -1,5 +1,6 @@
-import Levine.LocalDoubleGeometrySix
-import Levine.LocalDoubleRouting
+import Levine.LocalDoubleFastSix
+import Levine.LocalDoubleMinors
+import Levine.LocalDoublePruned
 import Levine.WeightedStarData
 import Levine.MarkedCutTests
 
@@ -17,11 +18,11 @@ private def cert : Receipt 6 where
   minors := [
     ]
 
-private theorem valid : data six 218 7 cert = true := by kernel_check_true
+private theorem valid : Fast.precheck 218 7 cert = true := by kernel_check_true
 
 private def path : Routing := ⟨2, fun a => #[0x2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0][a.val]?.getD 0⟩
 
-private def atRow (a : ℕ) := routed six 218 cert path (Fin.ofNat 67 a)
+private def atRow (a : ℕ) := Fast.trimmed 218 cert path [0] (Fin.ofNat 67 a)
 private theorem part0 : Holds atRow 0 4 := @tile atRow 0 4 (by kernel_check_true)
 private theorem part4 : Holds atRow 4 8 := @tile atRow 4 4 (by kernel_check_true)
 private theorem part8 : Holds atRow 8 12 := @tile atRow 8 4 (by kernel_check_true)
@@ -43,10 +44,9 @@ private theorem part64 : Holds atRow 64 67 := @tile atRow 64 3 (by kernel_check_
 private theorem allRows : Holds atRow 0 67 := (join (join (join (join part0 part4) (join part8 part12)) (join (join part16 part20) (join part24 part28))) (join (join (join part32 part36) (join part40 part44)) (join (join part48 part52) (join part56 (join part60 part64)))))
 
 theorem result : PhysicalChartRanks.Checked (Archive.basis 6 7) := by
-  apply checked six (Archive.dims6 7 (by decide) (by decide)) (by decide)
-    (show conditions 6 218=true by kernel_check_true) MarkedCutTable.all_words cert valid
+  apply Fast.checked_of_trimmed Fast.agrees_six (Archive.dims6 7 (by decide) (by decide)) (by decide)
+    (show conditions 6 218=true by kernel_check_true) MarkedCutTable.all_words cert path [0] (Fast.data_of_precheck cert valid)
   intro a
-  apply row_of_routed _ _ _ path
   simpa only [atRow, Fin.ofNat, Nat.mod_eq_of_lt a.isLt, Fin.eta] using allRows a.val (Nat.zero_le _) a.isLt
 
 end Levine.LocalDoubleCut.R6K7

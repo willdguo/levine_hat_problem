@@ -1,15 +1,14 @@
 import Levine.UpperMarkedCensus
 import Levine.RankFourDoubleMarkedBounds
 import Levine.RankFiveDoubleMarkedBounds
+import Levine.MiddleRankVerified
 import Levine.RankSevenFour.Checked
 import Levine.RankSevenThirteen.Checked
 import Levine.RankSevenFifteen.Checked
 import Levine.RankSevenSixteen.Checked
 
-/-! In the two indicated mass ranges a physical cut space has at most two
-independent defining equations. Their three nonzero linear combinations
-determine the sum of a price over the intersection. Each accepted price
-therefore covers every physical realization of the quotient representative. -/
+/-! Rows proved with a uniform bound on the cut space are removed
+before asking for a classification of the other physical graphs. -/
 namespace Levine.PhysicalRemainder
 
 open SpaceCensus PhysicalChartRanks
@@ -20,10 +19,19 @@ def twoNormals (r k : ℕ) : Bool :=
   | 5 => RankFiveDoubleMarked.selected k && RankFiveDoubleMarked.quickTest k
   | _ => false
 
-/-- Rows verified in rank seven use bounds on the entire physical cut space.
-Other ranks can also be discharged by the two-normal test. -/
+open MiddleRankIndex (Verified)
+
+/-- Rows verified in rank seven use bounds on the entire physical cut space. -/
+def seven : Verified 7 := Verified.ofList [
+  Verified.single RankSeven.Fourth.checked,
+  Verified.single RankSeven.Thirteen.checked,
+  Verified.single RankSeven.Fifteen.checked,
+  Verified.single RankSeven.Sixteen.checked]
+
 def discharged (r k : ℕ) : Bool :=
-  if r = 7 then k == 4 || k == 13 || k == 15 || k == 16 else twoNormals r k
+  if r = 7 then seven.bits.testBit k
+  else if r = 3 then false
+  else MiddleRankIndex.selected r k || twoNormals r k
 
 def remaining (r k : ℕ) := MarkedCensus.remaining r k && !discharged r k
 
@@ -33,20 +41,15 @@ def Required : Prop := ∀ r, 3 ≤ r → r ≤ 7 → ∀ k : Fin (Archive.count
 theorem marked (rest : Required) : MarkedCensus.Required := by
   intro r lo hi k old
   by_cases pass : discharged r k.val = true
-  · by_cases seven : r = 7
+  · by_cases high : r = 7
     · subst r
-      have row : k.val = 4 ∨ k.val = 13 ∨ k.val = 15 ∨ k.val = 16 := by
-        simpa [discharged, or_assoc] using pass
-      rcases row with h | h | h | h
-      · rw [h]
-        exact RankSeven.Fourth.checked
-      · rw [h]
-        exact RankSeven.Thirteen.checked
-      · rw [h]
-        exact RankSeven.Fifteen.checked
-      · rw [h]
-        exact RankSeven.Sixteen.checked
-    rw [discharged, if_neg seven] at pass
+      exact seven.sound k pass
+    rw [discharged, if_neg high] at pass
+    by_cases three : r = 3
+    · simp [three] at pass
+    rw [if_neg three] at pass
+    rcases Bool.or_eq_true_iff.mp pass with indexed | pass
+    · exact MiddleRankIndex.checked_of_selected k indexed
     by_cases four : r = 4
     · subst r
       obtain ⟨used, ok⟩ := Bool.and_eq_true_iff.mp pass

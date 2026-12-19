@@ -53,10 +53,15 @@ theorem checked {k : ℕ} (rk : Archive.rankTest 4 k=true) (w : Certificate) (ok
   let q : ℕ := if b=0 then 32 else 16
   have dim : Module.finrank Bit (LinearMap.range (cutMap i j)) = p := by
     apply Nat.pow_right_injective (a:=2) (by decide)
-    rw [← show Fintype.card Bit=2 by decide, ← Module.card_eq_pow_finrank (K:=Bit)]
+    have card : Fintype.card (LinearMap.range (cutMap i j)) =
+        Fintype.card Bit ^ Module.finrank Bit (LinearMap.range (cutMap i j)) :=
+      Module.card_eq_pow_finrank
+    rw [show Fintype.card Bit = 2 by decide] at card
+    change 2 ^ Module.finrank Bit (LinearMap.range (cutMap i j)) = 2 ^ p
+    rw [← card]
     rw [← Fintype.card_congr (cuts rep image rank)]
-    change Fintype.card (Members 4 (SingleCutMatrix4.pattern b)) = Fintype.card Bit ^ p
-    rw [card_table, show Fintype.card Bit=2 by decide]
+    change Fintype.card (Members 4 (SingleCutMatrix4.pattern b)) = 2 ^ p
+    rw [card_table]
     by_cases h:b=0 <;> simp [p,h]
   have choose : ∃ z, valid p q z = true ∧ (table k p q z).testBit (32*b.val+31) = true := by
     by_cases h : b=0
@@ -67,7 +72,7 @@ theorem checked {k : ℕ} (rk : Archive.rankTest 4 k=true) (w : Certificate) (ok
         · exact (h eq).elim
         · exact half_bit s hs u
       have part := congrArg (fun x : ℕ => x.testBit (32*b.val+31)) (beq_iff_eq.mp paid)
-      change ((halves k w.half &&& needed).testBit (32*b.val+31)) = _ at part
+      dsimp only at part
       rw [Nat.testBit_and,flag,Bool.and_true] at part
       obtain ⟨z,mem,hz⟩ := find_price w.half part
       exact ⟨z,by simpa [p,q,h] using List.all_eq_true.mp halfValid z mem,
