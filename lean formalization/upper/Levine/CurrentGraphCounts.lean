@@ -4,18 +4,9 @@ import Levine.RankFourMarkedData.All
 import Levine.CertifiedCensusCounts
 import Levine.WeightedStarData.Complete
 import Levine.RankFourDoubleMarkedData.Complete
-import Levine.RankFiveDoubleMarkedData.Rows0
-import Levine.RankFiveDoubleMarkedData.Rows15
-import Levine.RankFiveDoubleMarkedData.Rows30
-import Levine.RankFiveDoubleMarkedData.Rows45
-import Levine.RankFiveDoubleMarkedData.Rows60
-import Levine.RankFiveDoubleMarkedData.Rows75
-import Levine.RankFiveDoubleMarkedData.Rows90
-import Levine.RankFiveDoubleMarkedData.Rows105
-import Levine.RankFiveDoubleMarkedData.Rows120
+import Levine.RankFiveDoubleMarkedData.Complete
 
-/-! Counts and upper counts for the exact graph predicate in the
-current measurable upper-bound theorem. -/
+/-! Exact counts for the graph predicate in the current measurable upper-bound theorem. -/
 namespace Levine.PhysicalRemainder
 open SpaceCensus
 set_option maxRecDepth 65536
@@ -23,7 +14,7 @@ set_option maxHeartbeats 0
 
 def count (r : ℕ) := ((List.range (Archive.count r)).filter (remaining r)).length
 
-theorem three_count : count 3 = 903 := RankThreeVerified.count
+theorem three_count : count 3 = 859 := RankThreeVerified.count
 
 open private short4 short6 from Levine.IncidenceReceipts
 
@@ -68,46 +59,31 @@ private theorem exact_count {r n : ℕ} (test : ℕ → Bool)
   rw [same]
   exact h
 
-theorem four_count : count 4 = 2641 := exact_count four four_eq (by decide +kernel)
-theorem four_count_le : count 4 ≤ 2641 := four_count.le
+theorem four_count : count 4 = 2619 := exact_count four four_eq (by decide +kernel)
+theorem four_count_le : count 4 ≤ 2619 := four_count.le
 
 theorem six_count : count 6 = 283 := exact_count six six_eq (by decide +kernel)
 theorem six_count_le : count 6 ≤ 283 := six_count.le
 
-private theorem five_verified : CensusTable.Holds RankFiveDoubleMarked.accept 0 2742 :=
-  (CensusTable.join (CensusTable.join (CensusTable.join RankFiveDoubleMarked.rows0 RankFiveDoubleMarked.rows15) (CensusTable.join RankFiveDoubleMarked.rows30 RankFiveDoubleMarked.rows45)) (CensusTable.join (CensusTable.join RankFiveDoubleMarked.rows60 RankFiveDoubleMarked.rows75) (CensusTable.join RankFiveDoubleMarked.rows90 (CensusTable.join RankFiveDoubleMarked.rows105 RankFiveDoubleMarked.rows120))))
-
 def five (k : ℕ) :=
-  PhysicalCuts.remaining 5 k && !MiddleRankIndex.selected 5 k &&
-    !(decide (k < 2742) && RankFiveDoubleMarked.selected k)
+  PhysicalCuts.remaining 5 k &&
+    !(MiddleRankIndex.selected 5 k || RankFiveDoubleMarked.selected k)
 
-theorem five_count_le : count 5 ≤ 2272 := by
-  let xs := List.range (Archive.count 5)
-  have keep {k : ℕ} (h : remaining 5 k = true) :
-      five k = true := by
-    simp [remaining, MarkedCensus.remaining, MarkedCensus.marked, MarkedCensus.choice,
-      CertifiedCensus.remaining, IncidenceCensus.remaining, IncidenceCensus.shortCut,
-      IncidenceCensus.weightedStar, discharged, twoNormals] at h
-    have dm : k < 2742 → RankFiveDoubleMarked.selected k = true → False := by
-      intro lt sel
-      have quick := RankFiveDoubleMarked.quick_of_accept
-        (five_verified k (Nat.zero_le _) lt) sel
-      simp [sel, quick] at h
-    simp only [five, Bool.and_eq_true, Bool.not_eq_true', Bool.and_eq_false_iff]
-    refine ⟨⟨h.1, h.2.1⟩, ?_⟩
-    by_cases b : k < 2742
-    · exact Or.inr (Bool.eq_false_iff.mpr (dm b))
-    · exact Or.inl (by simp [b])
-  have eq : (xs.filter five).filter (remaining 5) = xs.filter (remaining 5) := by
-    rw [List.filter_filter]
-    apply List.filter_congr
-    intro k hk
-    cases h : remaining 5 k with
+theorem five_eq (k : ℕ) (hk : k < Archive.count 5) :
+    remaining 5 k = five k := by
+  have dm : (RankFiveDoubleMarked.selected k && RankFiveDoubleMarked.quickTest k) =
+      RankFiveDoubleMarked.selected k := by
+    cases h : RankFiveDoubleMarked.selected k with
     | false => rfl
-    | true => simp [keep h]
-  change (xs.filter (remaining 5)).length ≤ _
-  rw [← eq]
-  exact (List.length_filter_le ..).trans (by decide +kernel)
+    | true =>
+      rw [Bool.true_and]
+      exact RankFiveDoubleMarked.quick_of_accept (RankFiveDoubleMarked.all k (Nat.zero_le _) hk) h
+  simp [remaining, five, MarkedCensus.remaining, MarkedCensus.marked, MarkedCensus.choice,
+    CertifiedCensus.remaining, IncidenceCensus.remaining, IncidenceCensus.shortCut,
+    IncidenceCensus.weightedStar, discharged, twoNormals, dm]
+
+theorem five_count : count 5 = 2203 := exact_count five five_eq (by decide +kernel)
+theorem five_count_le : count 5 ≤ 2203 := five_count.le
 
 theorem seven_rows : (List.range (Archive.count 7)).filter (remaining 7) = [] := by
   decide +kernel

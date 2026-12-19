@@ -2,6 +2,17 @@ import Levine.ChartWalshData.Guided4_3228
 import Levine.ChartWalshData.Guided4_2552
 import Levine.ChartWalshData.Guided4_1892
 import Levine.ChartWalshData.Guided4_5740
+import Levine.ChartWalshData.Guided4_4688
+import Levine.ChartWalshData.Guided4_3249
+import Levine.ChartWalshData.Guided4_5687
+import Levine.ChartWalshData.Guided4_1318
+import Levine.ChartWalshData.Guided4_1999
+import Levine.ChartWalshData.Guided4_60
+import Levine.ChartWalshData.Guided4_2127
+import Levine.ChartWalshData.Guided4_1143
+import Levine.ChartWalshData.Guided4_4569
+import Levine.ChartWalshData.Guided4_3414
+import Levine.ChartWalshData.Guided4_2537
 import Levine.ChartWalshData.Parallel4_2383
 import Levine.ChartWalshData.Parallel6_60
 import Levine.ChartWalshData.Selection
@@ -34,7 +45,18 @@ def guided : (r : ℕ) → Verified r
       Verified.single ChartWalshPrice.Guided4_3228.checked,
       Verified.single ChartWalshPrice.Guided4_2552.checked,
       Verified.single ChartWalshPrice.Guided4_1892.checked,
-      Verified.single ChartWalshPrice.Guided4_5740.checked]
+      Verified.single ChartWalshPrice.Guided4_5740.checked,
+      Verified.single ChartWalshPrice.Guided4_4688.checked,
+      Verified.single ChartWalshPrice.Guided4_3249.checked,
+      Verified.single ChartWalshPrice.Guided4_5687.checked,
+      Verified.single ChartWalshPrice.Guided4_1318.checked,
+      Verified.single ChartWalshPrice.Guided4_1999.checked,
+      Verified.single ChartWalshPrice.Guided4_60.checked,
+      Verified.single ChartWalshPrice.Guided4_2127.checked,
+      Verified.single ChartWalshPrice.Guided4_1143.checked,
+      Verified.single ChartWalshPrice.Guided4_4569.checked,
+      Verified.single ChartWalshPrice.Guided4_3414.checked,
+      Verified.single ChartWalshPrice.Guided4_2537.checked]
   | r => Verified.empty r
 
 def index (r : ℕ) : Verified r :=

@@ -1,5 +1,6 @@
 import Levine.MarkedCensusThree
 import Levine.MiddleRankIndex
+import Levine.RankThreeLowCharts.Unsigned00
 import Levine.RankThreeExteriorRows.Block00
 import Levine.RankThreeExteriorRows.Block01
 import Levine.RankThreeExteriorRows.Block02
@@ -27,6 +28,10 @@ import Levine.RankThreeExteriorRows.Block23
 import Levine.RankThreeExteriorRows.Block24
 import Levine.RankThreeExteriorRows.Block25
 import Levine.RankThreeCircuitRows.Block00
+import Levine.RankThreeCircuitRows.Block01
+import Levine.RankThreeCircuitRows.Block02
+import Levine.RankThreeCircuitRows.Block03
+import Levine.RankThreeCircuitRows.Block04
 
 /-! The chart number comes from each verified record itself.
 If the same number occurs in two collections it still contributes one bit. -/
@@ -43,6 +48,7 @@ private def collect {α : Type} (blocks : List (Array α)) (key : α → ℕ)
       else Verified.empty 3))
 
 def index : Verified 3 := Verified.ofList [
+  RankThreeLowCharts.verifiedUnsigned00,
   collect [RankThreeExteriorCharts.exteriorBlock0,
            RankThreeExteriorCharts.exteriorBlock1,
            RankThreeExteriorCharts.exteriorBlock2,
@@ -70,7 +76,11 @@ def index : Verified 3 := Verified.ofList [
            RankThreeExteriorCharts.exteriorBlock24,
            RankThreeExteriorCharts.exteriorBlock25]
     (fun x => x.val.chart) (fun x h => x.val.checked h x.property),
-  collect [RankThreeCircuitCharts.circuitBlock0]
+  collect [RankThreeCircuitCharts.circuitBlock0,
+           RankThreeCircuitCharts.circuitBlock1,
+           RankThreeCircuitCharts.circuitBlock2,
+           RankThreeCircuitCharts.circuitBlock3,
+           RankThreeCircuitCharts.circuitBlock4]
     (fun x => x.val.cube.val.chart) (fun x h => x.val.checked h x.property)]
 
 open private applies selectedThree remaining_three from Levine.MarkedCensusThree
@@ -83,13 +93,13 @@ private def survives (entry : ℕ × ℕ) :=
 set_option maxRecDepth 65536
 set_option maxHeartbeats 0
 private theorem table_count :
-    (packedChoices.toList.zipIdx.filter survives).length = 903 := by decide +kernel
+    (packedChoices.toList.zipIdx.filter survives).length = 859 := by decide +kernel
 
 /-- Count distinct surviving representatives using the zipped list so
 each offset is read once. The equality with the census is pointwise. -/
 theorem count :
     ((List.range (Archive.count 3)).filter (fun k =>
-      MarkedCensus.remaining 3 k && !index.bits.testBit k)).length = 903 := by
+      MarkedCensus.remaining 3 k && !index.bits.testBit k)).length = 859 := by
   have paired : (List.range (Archive.count 3)).map (fun k => (RankThreeMasks.choice k, k)) =
       packedChoices.toList.zipIdx := by
     rw [← choices_in_order]
