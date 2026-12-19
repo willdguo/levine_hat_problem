@@ -44,24 +44,31 @@ def Resolved (r k : ℕ) (w : Plan) (guard : ℕ → ℕ → Bool) (p : FourSubs
     (∃ c ∈ w.prices, 0 ≤ ∑ x : T, profit c (encode x.val)) ∨
     ∃ a m, Represents r k m i j ∧ guard a m = true
 
-theorem checked_of_alternatives {k : ℕ} (rank : Archive.rankTest r k = true)
+theorem lower_of_fast {k : ℕ} (rank : Archive.rankTest r k = true)
+    (patterns : Patterns r) (w : Plan) (hv : fastValid r k w = true) :
+    (w.lower : ℤ) ≤ mass (decode (Archive.basis r k)) := by
+  have bound := of_decide_eq_true (Bool.and_eq_true_iff.mp (valid_of_fast patterns hv)).1
+  rw [lookup_eq, ← SpaceCensus.Packed.cost_value] at bound
+  rw [PhysicalLeaderMass.packed_mass rank]
+  exact_mod_cast bound
+
+/-- The price or guard proof for a single syndrome image. -/
+theorem checked_at {k : ℕ} (rank : Archive.rankTest r k = true)
     (patterns : Patterns r) (w : Plan) (pool : Pool) (guard : ℕ → ℕ → Bool) (g : Guide)
     (zero : cachedField (r:=r) k 0 = 0) (vg : pool.valid r k = true)
     (hv : fastValid r k w = true) (valid : Spaces.Safe r k guard)
     {rot : List (Move (r+4))} (ok : Rotates rot)
     (bank : Bank)
-    (ht : ∀ p, test rot w pool guard g bank p = true ∨
-      Resolved r k (pool.extend w p) guard p) :
-    Checked (Archive.basis r k) := by
-  obtain ⟨cost, shapes⟩ := Bool.and_eq_true_iff.mp (valid_of_fast patterns hv)
-  have bound := of_decide_eq_true cost
-  rw [lookup_eq, ← SpaceCensus.Packed.cost_value] at bound
-  have lower : (w.lower : ℤ) ≤ mass (decode (Archive.basis r k)) := by
-    rw [PhysicalLeaderMass.packed_mass rank]
-    exact_mod_cast bound
-  intro n i j distinct odd image f high
+    {n : ℕ} {i j : Point → Fin n} (distinct : ∀ v, i v ≠ j v) (odd : ArchivePhysical.IsOdd i j)
+    (image : LinearMap.range (projected i j) = decode (Archive.basis r k))
+    {f : FiniteGame.Word n → Four →ₗ[Bit] Bit} (high : GraphRelabel.High i j f)
+    (p : FourSubspaces.Index) (hp : PhysicalFourierBounds.Image
+      (Ambient.physicalSpace (r:=r) (k:=k) (LinearMap.range (cutMap i j))) p)
+    (admissible : allowed r w.lower (FourSubspaces.basis p).length = true)
+    (ht : test rot w pool guard g bank p = true ∨
+      Resolved r k (pool.extend w p) guard p) : VisibleCensus.Listed i j := by
+  have shapes := (Bool.and_eq_true_iff.mp (valid_of_fast patterns hv)).2
   have dim := Archive.dim_of_rank rank
-  obtain ⟨p, hp, admissible⟩ := admissible_image distinct odd image dim _ lower high
   let T := Ambient.physicalSpace (r:=r) (k:=k) (LinearMap.range (cutMap i j))
   have full := Ambient.covers i j image dim
   let plan := pool.extend w p
@@ -81,7 +88,7 @@ theorem checked_of_alternatives {k : ℕ} (rank : Archive.rankTest r k = true)
       exact Price.rejects patterns rank zero distinct odd image dEq z.2
         (List.all_eq_true.mp vg z hz) paid
     · contradiction
-  rcases ht p with yes|other
+  rcases ht with yes|other
   case inr =>
     rcases other n i j distinct odd image dim hp with ⟨c,mem,paid⟩|⟨a,m,rep,accepted⟩
     · exact (reject c mem paid).elim
@@ -118,6 +125,21 @@ theorem checked_of_alternatives {k : ℕ} (rank : Archive.rankTest r k = true)
     · rw [Alternative.test, Bool.and_eq_true, force_eq] at paid
       exact valid i j distinct odd image dim _ _
         (represents_of_resolved patterns hp hu paid.1) paid.2 f high
+
+theorem checked_of_alternatives {k : ℕ} (rank : Archive.rankTest r k = true)
+    (patterns : Patterns r) (w : Plan) (pool : Pool) (guard : ℕ → ℕ → Bool) (g : Guide)
+    (zero : cachedField (r:=r) k 0 = 0) (vg : pool.valid r k = true)
+    (hv : fastValid r k w = true) (valid : Spaces.Safe r k guard)
+    {rot : List (Move (r+4))} (ok : Rotates rot)
+    (bank : Bank)
+    (ht : ∀ p, test rot w pool guard g bank p = true ∨
+      Resolved r k (pool.extend w p) guard p) :
+    Checked (Archive.basis r k) := by
+  intro n i j distinct odd image f high
+  obtain ⟨p, hp, admissible⟩ := admissible_image distinct odd image (Archive.dim_of_rank rank) _
+    (lower_of_fast rank patterns w hv) high
+  exact checked_at rank patterns w pool guard g zero vg hv valid ok bank distinct odd image high
+    p hp admissible (ht p)
 
 theorem checked_of_tests {k : ℕ} (rank : Archive.rankTest r k = true)
     (patterns : Patterns r) (w : Plan) (pool : Pool) (guard : ℕ → ℕ → Bool) (g : Guide)
