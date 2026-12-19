@@ -342,7 +342,7 @@ def grouped(files, r, k):
     result = files.copy()
     last = f"Chart{r}_{k}Relabel"
     prefix = f"Row{r}_{k}_"
-    rows = sorted(n for n in result if n.startswith(prefix) and n[-1].isdigit())
+    rows = sorted(n for n in result if n == prefix or (n.startswith(prefix) and n[-1].isdigit()))
     if not rows:
         raise ValueError("no row proofs to combine")
     keys = [name + ext for name in rows for ext in ("", "Valid", "Routes")]
