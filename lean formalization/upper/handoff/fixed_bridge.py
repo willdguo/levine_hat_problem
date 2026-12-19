@@ -258,7 +258,8 @@ def generate(k, duals, minimum):
     stem = f"Chart4_{k}"
     files, groups, separated = {}, [], {}
     for dual in duals:
-        keep, cuts = separate(k, dual) if len(dual) <= 1 else (None, [])
+        use_separation = len(dual) <= 1 or (k in (15, 161) and len(dual) == 3)
+        keep, cuts = separate(k, dual) if use_separation else (None, [])
         name, body, leaves = fixed.generate(4, k, dual, keep=keep)
         if keep is not None:
             separated[name] = keep, cuts
