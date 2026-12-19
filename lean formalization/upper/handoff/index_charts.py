@@ -1,4 +1,4 @@
-"""Build the Lean index from the named pivot, mixed and unsigned modules.
+"""Build the Lean index from the named Walsh and graph modules.
 
 Without arguments, check the active index byte for byte. Use --commands
 to list the exact regeneration commands for the registered proofs. To add more
@@ -18,7 +18,7 @@ FILE = ROOT / "ChartWalshData" / "PivotSelection.lean"
 def source(name):
     if re.fullmatch(r"Chart[0-9]+", name):
         return f"RankFourUnsigned.{name}.Checked"
-    if not re.fullmatch(r"(?:Pivot|Mixed)(?:Batch)?[456]_[0-9]+", name):
+    if not re.fullmatch(r"(?:Pivot|Mixed|Polar|SignedPivot|Compact)(?:Batch)?[456]_[0-9]+", name):
         raise ValueError(f"unknown module {name}")
     return f"ChartWalshData.{name}"
 
@@ -38,16 +38,19 @@ def commands(names):
             calls["unsigned_charts"].append(name.removeprefix("Chart"))
             continue
         text = ROOT.joinpath(*src.split(".")).with_suffix(".lean").read_text()
-        rows = re.findall(r"^namespace Levine\.ChartWalshPrice\.(Pivot|Mixed)([456])_(\d+)$", text, re.M)
+        rows = re.findall(r"^namespace Levine\.ChartWalshPrice\.(Pivot|Mixed|Polar|SignedPivot|Compact)([456])_(\d+)$", text, re.M)
         kind, rank, _ = rows[0]
         key = rank + "/" + ",".join(k for _, _, k in rows)
         if "Batch" in name or "import Levine.ChartWalshIntervals" in text:
             cmd = "pivot_groups" if "Batch" in name else "pivot_intervals"
             calls[cmd].append(("m" if kind == "Mixed" else "") + key)
+        elif kind == "SignedPivot":
+            calls["polar_walsh --signed"].append(key)
         else:
             calls[kind.lower() + "_walsh"].append(key)
     for cmd, keys in sorted(calls.items()):
-        print(f"python3 -B handoff/{cmd}.py", *keys)
+        script, *arguments = cmd.split()
+        print(f"python3 -B handoff/{script}.py", *arguments, *keys)
     print("python3 -B handoff/index_charts.py")
 
 
@@ -62,7 +65,7 @@ def generate(names):
         if path.startswith("RankFourUnsigned."):
             proofs[4].append(path.removesuffix("Checked") + "checked")
             continue
-        rows = re.findall(r"^namespace Levine\.ChartWalshPrice\.((?:Pivot|Mixed)([456])_\d+)$",
+        rows = re.findall(r"^namespace Levine\.ChartWalshPrice\.((?:Pivot|Mixed|Polar|SignedPivot|Compact)([456])_\d+)$",
                           body, re.M)
         if not rows:
             raise ValueError(f"no checked charts in {path}")

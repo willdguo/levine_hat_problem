@@ -1,0 +1,94 @@
+"""Combine price, graph and signed certificates in one Walsh search.
+
+The low byte of an obstruction is its equation count. A zero redirects to
+the table of signed losses. For example, use 4/2676 for both kinds of leaf.
+"""
+from argparse import ArgumentParser
+
+from adaptive_walsh import OUT, caps, choose, cuts, data, packed
+from pivot_walsh import plan_tree
+from polar_walsh import conflict
+from polar import groups
+
+
+def encode(pair):
+    ids, equations = pair
+    assert 0 < len(equations) < 256
+    result = 0
+    for i, j, h in reversed(equations):
+        assert 0 <= ids[i] < 1024 and 0 <= ids[j] < 1024 and 0 <= h < 32768
+        result = (result << 35) | (h << 20) | (ids[j] << 10) | ids[i]
+    return (result << 8) | len(equations)
+
+
+def emit(rows, weights, r, k, out=OUT):
+    cost, basis, masks = rows[r, k]
+    raw = cuts(basis)
+    words = list(map(int, raw))
+    top = caps(raw, weights)
+    exceptions, codes, losses = {}, {}, {}
+
+    def handle(dual):
+        pair = conflict(words, dual)
+        if pair is None:
+            mask = sum(1 << i for i in range(len(words))
+                       if all((i & v).bit_count() % 2 == 0 for v in dual))
+            witness = groups(words, mask)
+            if witness is None:
+                raise ValueError(f"unpaid lift {dual} in chart {r}/{k}")
+            code = 256 * losses.setdefault(witness, len(losses))
+        else:
+            code = encode(pair)
+        exceptions[dual] = codes.setdefault(code, len(codes))
+
+    ids = choose(top, weights, masks, on_missing=handle) or [0]
+    code = plan_tree(top[:, ids], weights[ids], masks, exceptions)
+    used = sorted({j for j in code if j < 256})
+    ids = [ids[j] for j in used]
+    code = [used.index(j) if j < 256 else j for j in code]
+    blocks = ",\n  ".join(packed(code[i:i+256], 32) for i in range(0, len(code), 256))
+    certs = ",\n  ".join(f"⟨{packed(weights[j], 16)}, {packed(top[:, j], 32)}⟩" for j in ids)
+    values = ",\n  ".join(hex(v) for v in codes)
+    checks = ",\n  ".join(losses)
+    name = f"Compact{r}_{k}"
+    print(name, len(ids), len(codes), len(losses), len(code), flush=True)
+    text = f"""import Levine.ChartWalshCompact
+import Levine.Quotient.Archive.Dims{r}
+
+namespace Levine.ChartWalshPrice.{name}
+open Adaptive SpaceCensus
+
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+private def plan : Plan := ⟨{cost}, [
+  {certs}]⟩
+
+private def evidence : Pivot.Compact {r} := ⟨#[
+  {values}], #[
+  {checks}]⟩
+
+private def hints : Guide := #[
+  {blocks}]
+
+private theorem valid_prices : fastValid {r} {k} plan = true := by kernel_check_true
+private theorem all_lifts : Pivot.Spaces.check {r} plan (evidence.accept {k}) hints = true := by kernel_check_true
+
+theorem checked : PhysicalChartRanks.Checked (Archive.basis {r} {k}) :=
+  Pivot.Spaces.checked (Archive.dims{r} {k} (by decide) (by decide))
+    patterns{r} plan (evidence.accept {k}) hints valid_prices
+    (Pivot.Compact.safe patterns{r} evidence) all_lifts
+
+end Levine.ChartWalshPrice.{name}
+"""
+    (out / (name + ".lean")).write_text(text)
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("keys", nargs="+", metavar="rank/index")
+    args = parser.parse_args()
+    rows, weights = data()
+    for key in args.keys:
+        emit(rows, weights, *map(int, key.split("/")))
