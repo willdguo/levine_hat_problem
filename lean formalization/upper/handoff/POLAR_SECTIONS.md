@@ -118,3 +118,46 @@ the four charts in `SignedPivotBatch4_4515.lean` with
 ```sh
 python3 -B handoff/batch_polar.py --vertex --planes 4/4515,5943,1594,4966
 ```
+
+## Pricing all lifts with one vertex inequality
+
+The option `--vertex --vertex-prices` includes the four-plane check and
+lets one vertex inequality cover many lifts in a sparse Walsh table.
+For a space of dimension $d$, write $h$ for the threshold, $E$ for the
+sum of the edge weights and $L(x)$ for the loss at cut $x$. The new price
+assigns the profit
+
+$$
+5\bigl(h(d+1)-2E-1-2^d L(x)\bigr).
+$$
+
+The space has $2^d$ elements. A nonnegative total profit would imply
+$2E + \sum_x L(x) \le h(d+1)-1$, contradicting the weighted star
+budget. The theorem `Pivot.Vertex.checked_of_tests` in
+[ChartWalshVertexPrices](../Levine/ChartWalshVertexPrices.lean)
+proves that the dimension used by the price equals the actual cut rank.
+It checks this separately on each syndrome image that uses the new
+table, without assuming that all images have the same dimension.
+`Pivot.Vertex.confirm` checks the packed integers against all the cut
+losses. Original exterior prices retain their own validity checks. Any
+lift missed by the combined price table goes through the original
+individual test. Images without a sparse table use the original tree.
+
+To regenerate the first group checked this way, run
+
+```sh
+python3 -B handoff/batch_polar.py --vertex --vertex-prices 4/5200,5216,950,750
+```
+
+For charts with a three-dimensional syndrome table, `--vertex-split`
+also builds a table for two-dimensional images. The two tables require
+different cut ranks. The theorem `Pivot.Vertex.checked_of_choices`
+allows separate certificates at every image and checks the relevant
+rank each time. `Pivot.Vertex.checked_of_split` applies this result to
+the two tables. If an image has no table, its original proof by cases
+is still required. The generator can reconstruct the individual
+fallback pointers by following the original tree for the uncovered lifts.
+
+```sh
+python3 -B handoff/batch_polar.py --vertex --vertex-split 4/725
+```
