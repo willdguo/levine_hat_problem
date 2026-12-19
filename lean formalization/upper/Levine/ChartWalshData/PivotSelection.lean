@@ -24,6 +24,7 @@ import Levine.ChartWalshData.Mixed4_2909
 import Levine.ChartWalshData.Mixed4_2917
 import Levine.ChartWalshData.Mixed4_2967
 import Levine.ChartWalshData.Mixed4_2985
+import Levine.ChartWalshData.Mixed4_3010
 import Levine.ChartWalshData.Mixed4_3020
 import Levine.ChartWalshData.Mixed4_3045
 import Levine.ChartWalshData.Mixed4_3290
@@ -89,6 +90,7 @@ import Levine.ChartWalshData.Mixed5_3048
 import Levine.ChartWalshData.Mixed5_3107
 import Levine.ChartWalshData.Mixed5_3545
 import Levine.ChartWalshData.Mixed5_3611
+import Levine.ChartWalshData.Mixed5_3614
 import Levine.ChartWalshData.Mixed5_3644
 import Levine.ChartWalshData.Mixed5_3718
 import Levine.ChartWalshData.Mixed5_3772
@@ -265,10 +267,13 @@ import Levine.ChartWalshData.Polar5_4168
 import Levine.ChartWalshData.Polar5_524
 import Levine.ChartWalshData.Polar6_350
 import Levine.ChartWalshData.Polar6_466
+import Levine.ChartWalshData.SignedPivot4_18
+import Levine.ChartWalshData.SignedPivot4_19
 import Levine.ChartWalshData.SignedPivot4_1982
 import Levine.ChartWalshData.SignedPivot4_2011
 import Levine.ChartWalshData.SignedPivot4_2809
 import Levine.ChartWalshData.SignedPivot4_2930
+import Levine.ChartWalshData.SignedPivot4_3098
 import Levine.ChartWalshData.SignedPivot4_3118
 import Levine.ChartWalshData.SignedPivot4_3307
 import Levine.ChartWalshData.SignedPivot4_4400
@@ -281,6 +286,7 @@ import Levine.ChartWalshData.SignedPivot5_1478
 import Levine.ChartWalshData.SignedPivot5_1592
 import Levine.ChartWalshData.SignedPivot5_1836
 import Levine.ChartWalshData.SignedPivot5_22
+import Levine.ChartWalshData.SignedPivot5_3812
 import Levine.ChartWalshData.SignedPivot5_596
 import Levine.ChartWalshData.StreamCompact4_4406
 import Levine.ChartWalshData.StreamCompact5_3065
@@ -319,6 +325,7 @@ def pivot : (r : ℕ) → Verified r
       Verified.single ChartWalshPrice.Mixed4_2917.checked,
       Verified.single ChartWalshPrice.Mixed4_2967.checked,
       Verified.single ChartWalshPrice.Mixed4_2985.checked,
+      Verified.single ChartWalshPrice.Mixed4_3010.checked,
       Verified.single ChartWalshPrice.Mixed4_3020.checked,
       Verified.single ChartWalshPrice.Mixed4_3045.checked,
       Verified.single ChartWalshPrice.Mixed4_3290.checked,
@@ -501,10 +508,13 @@ def pivot : (r : ℕ) → Verified r
       Verified.single ChartWalshPrice.Polar4_4903.checked,
       Verified.single ChartWalshPrice.Polar4_62.checked,
       Verified.single ChartWalshPrice.Polar4_637.checked,
+      Verified.single ChartWalshPrice.SignedPivot4_18.checked,
+      Verified.single ChartWalshPrice.SignedPivot4_19.checked,
       Verified.single ChartWalshPrice.SignedPivot4_1982.checked,
       Verified.single ChartWalshPrice.SignedPivot4_2011.checked,
       Verified.single ChartWalshPrice.SignedPivot4_2809.checked,
       Verified.single ChartWalshPrice.SignedPivot4_2930.checked,
+      Verified.single ChartWalshPrice.SignedPivot4_3098.checked,
       Verified.single ChartWalshPrice.SignedPivot4_3118.checked,
       Verified.single ChartWalshPrice.SignedPivot4_3307.checked,
       Verified.single ChartWalshPrice.SignedPivot4_4400.checked,
@@ -538,6 +548,7 @@ def pivot : (r : ℕ) → Verified r
       Verified.single ChartWalshPrice.Mixed5_3107.checked,
       Verified.single ChartWalshPrice.Mixed5_3545.checked,
       Verified.single ChartWalshPrice.Mixed5_3611.checked,
+      Verified.single ChartWalshPrice.Mixed5_3614.checked,
       Verified.single ChartWalshPrice.Mixed5_3644.checked,
       Verified.single ChartWalshPrice.Mixed5_3718.checked,
       Verified.single ChartWalshPrice.Mixed5_3772.checked,
@@ -703,6 +714,7 @@ def pivot : (r : ℕ) → Verified r
       Verified.single ChartWalshPrice.SignedPivot5_1592.checked,
       Verified.single ChartWalshPrice.SignedPivot5_1836.checked,
       Verified.single ChartWalshPrice.SignedPivot5_22.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_3812.checked,
       Verified.single ChartWalshPrice.SignedPivot5_596.checked,
       Verified.single ChartWalshPrice.StreamCompact5_3065.checked,
       Verified.single ChartWalshPrice.StreamCompact5_3459.checked,

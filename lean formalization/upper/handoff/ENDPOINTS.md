@@ -130,7 +130,11 @@ An edge contraction identifies its endpoints. On the cut space this amounts to s
 
 For a graph of cut rank $4+q$, imposing $q$ such conditions leaves rank at least four. [The column check](../Levine/LocalDoubleFrames.lean) exhibits four coordinates that describe all remaining cuts. Each edge key may be changed by adding any chosen pivot edges and any linear combination of the lifted normals. These terms all vanish on the restricted space. The four-coordinate graph test therefore applies, with zero columns allowed. An actual graph has to survive [every contraction tested](../Levine/LocalDoubleFrameSearch.lean).
 
+There is also a [batched version](../Levine/LocalDoubleFrameBatch.lean). It allocates one block of bits per contraction, takes the union over allowed masks, then intersects the blocks. Each contraction can use its own mask. The blocks share only the address of the lift.
+
 In [dimension five](../Levine/LocalDoubleFive.lean) a projected nonzero column can also be chosen directly from the bits of the lift. In each assignment where the chosen bit is set, contraction makes the two endpoint labels coincide. The other assignments remain available for another test.
+
+The [six-dimensional test](../Levine/LocalDoubleSix.lean) contracts a pair of edges. It uses the pair only on assignments where the last two coordinates of its columns form an invertible matrix over the two-element field. On those assignments, [elimination](../Levine/LocalDoubleSixProjection.lean) clears both coordinates by adding pivot columns. These additions preserve the value of every cut that vanishes on both edges. [The parallel test](../Levine/LocalDoubleSixMasks.lean) computes the determinant and the four reduced coordinates at every address. A singular pair never excludes an assignment. The generator option is `--six` for a rank-five chart with a three-dimensional image.
 
 ## Checking four independent lifts in pages
 
