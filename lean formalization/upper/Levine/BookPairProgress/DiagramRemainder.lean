@@ -10,13 +10,17 @@ import Levine.ResidualTransfers.Row0014
 import Levine.ResidualTransfers.Row0017
 import Levine.ResidualTransfers.Row0019
 import Levine.ResidualTransfers.Row0020
+import Levine.ResidualTransfers.Row0021
 import Levine.ResidualTransfers.Row0022
 import Levine.ResidualTransfers.Row0023
+import Levine.ResidualTransfers.Row0034
+import Levine.ResidualTransfers.Row0036
 import Levine.ResidualTransfers.Row0037
 import Levine.ResidualTransfers.Row0038
 import Levine.ResidualTransfers.Row0039
 import Levine.ResidualTransfers.Row0040
 import Levine.ResidualTransfers.Row0042
+import Levine.ResidualTransfers.Row0043
 import Levine.ResidualTransfers.Row0044
 
 /-! Remove a catalogue index only after proving that its price covers
@@ -27,7 +31,7 @@ namespace Levine.BookPair.Verified
 set_option maxRecDepth 65536
 set_option maxHeartbeats 0
 
-private def transfers : List (Fin 8371) := [2, 10, 11, 12, 13, 14, 17, 19, 20, 22, 23, 37, 38, 39, 40, 42, 44]
+private def transfers : List (Fin 8371) := [2, 10, 11, 12, 13, 14, 17, 19, 20, 21, 22, 23, 34, 36, 37, 38, 39, 40, 42, 43, 44]
 
 private theorem transferred : AllPriced transfers :=
   ⟨ResidualTransfers.Row0002.priced,
@@ -39,13 +43,17 @@ private theorem transferred : AllPriced transfers :=
     ResidualTransfers.Row0017.priced,
     ResidualTransfers.Row0019.priced,
     ResidualTransfers.Row0020.priced,
+    ResidualTransfers.Row0021.priced,
     ResidualTransfers.Row0022.priced,
     ResidualTransfers.Row0023.priced,
+    ResidualTransfers.Row0034.priced,
+    ResidualTransfers.Row0036.priced,
     ResidualTransfers.Row0037.priced,
     ResidualTransfers.Row0038.priced,
     ResidualTransfers.Row0039.priced,
     ResidualTransfers.Row0040.priced,
     ResidualTransfers.Row0042.priced,
+    ResidualTransfers.Row0043.priced,
     ResidualTransfers.Row0044.priced,
     True.intro⟩
 
@@ -58,7 +66,7 @@ private theorem coveredPrices : AllPriced coveredRows :=
 
 def outstanding := currentDiagrams.filter (fun j => j ∉ coveredRows)
 
-theorem outstanding_count : outstanding.length = 26 := by decide +kernel
+theorem outstanding_count : outstanding.length = 22 := by decide +kernel
 
 theorem outstanding_distinct : outstanding.Nodup := current_diagrams_distinct.filter _
 
