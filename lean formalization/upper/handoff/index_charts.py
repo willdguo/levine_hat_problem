@@ -61,6 +61,8 @@ def commands(names):
             calls["paged_walsh --guarded"].append(key)
         elif text.startswith("import Levine.LocalDoubleFrameSearch\n"):
             calls["star_walsh --frames" + sections].append(key)
+        elif text.startswith("import Levine.LocalDoubleSix\n"):
+            calls["star_walsh --six" + sections].append(key)
         elif text.startswith("import Levine.LocalDoubleFivePage\n"):
             calls["star_walsh --five" + sections].append(key)
         elif text.startswith("import Levine.LocalDoubleFive\n"):
