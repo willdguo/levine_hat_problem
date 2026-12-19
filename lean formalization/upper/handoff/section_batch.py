@@ -386,7 +386,7 @@ private theorem guard_ok : Pivot.Spaces.Safe {r} {k} guard :=
 """
 
 
-def split_graphics(text, k, misses, indices=None, payments=None):
+def split_graphics(text, k, misses, indices=None, payments=None, full_plan=None):
     """Check the residual mask once, with smaller independent scan proofs."""
     mask = 0
     for dual in misses:
@@ -395,7 +395,7 @@ def split_graphics(text, k, misses, indices=None, payments=None):
         tails = {v % 16: v >> 4 for v in dual}
         address = sum(tails[1 << j] << (4*j) for j in range(4))
         mask |= 1 << address
-    if mask.bit_count() <= 300 and not payments:
+    if mask.bit_count() <= 300 and not payments and not full_plan:
         return text
     imports = "import Levine.LocalDoubleFull\nimport Levine.LocalDoubleFullSplit\n"
     checks = ["""section
@@ -447,8 +447,16 @@ private theorem earned{j} :
 """)
         return name
 
-    root = prove(16, 0, mask)
     start = text.index("private theorem graphics :")
+    if full_plan:
+        import full_orbits
+        seeds = sum(1 << x for x in full_plan[0])
+        root = prove(16, 0, seeds)
+        checks.append(f"private def residualMask : ℕ := {hex(mask)}\n\n")
+        checks.append(full_orbits.certificate(k, full_plan, root))
+        imports += "import Levine.ChartWalshOrbitClosure\n"
+        return (text[:start] + "".join(checks)).replace("import Levine.LocalDoubleFull\n", imports)
+    root = prove(16, 0, mask)
     end = text.index("private theorem full :", start)
     return (text[:start] + "".join(checks) + "end\n\n"
             + text[start:end].replace("by kernel_check_true",

@@ -348,7 +348,7 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
          frames=False, five=False, packed=False, six=False, six_pages=False,
          packed_rates=False, fast_packets=False, priced_packets=False, fixed=False,
          sparse_occupancy=False, stacked_occupancy=False, share=False, orbit=False,
-         small_sections=False, image_orbits=False):
+         small_sections=False, image_orbits=False, lift_orbits=False):
     import batch_polar
     sparse_occupancy = sparse_occupancy or stacked_occupancy
     fast_packets = fast_packets or priced_packets
@@ -377,6 +377,11 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
     # Fixed-space replays retain their original exception lists.
     if not fixed and (r, k) in EXTRA:
         weights = np.vstack((weights, np.asarray(EXTRA[r, k], dtype=np.int32)))
+    if lift_orbits:
+        if not graphic:
+            raise ValueError("lift orbits require the full rank-four image test")
+        image_orbits = orbit = True
+    full_plan = None
     omitted = {}
     if image_orbits:
         import image_walsh
@@ -480,10 +485,17 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
         text = "import Levine.ChartWalshStarPages\n" + text
         if graphic:
             text = "import Levine.LocalDoubleFull\n" + text
-            text += graphic_proof(k, words, choices, misses)
-            if (packed and "Section.Packet" in evidence) or graphic_payments:
+            active = misses
+            if lift_orbits:
+                import full_orbits
+                full_plan = full_orbits.plan(k, words, misses)
+                if full_plan:
+                    active = full_orbits.restrict(misses, full_plan)
+            text += graphic_proof(k, words, choices, active)
+            if (packed and "Section.Packet" in evidence) or graphic_payments or full_plan:
                 import section_batch
-                text = section_batch.split_graphics(text, k, misses, choices[66, 0], graphic_payments)
+                text = section_batch.split_graphics(
+                    text, k, misses, choices[66, 0], graphic_payments, full_plan)
         else:
             if five:
                 text = "import Levine.LocalDoubleFivePage\n" + text
@@ -545,7 +557,7 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
         if pages:
             resolved[66] = ("full" if graphic or five or six_pages
                             else "(Star.resolved_of_pages full)")
-        text += image_walsh.finish(r, k, words, omitted, resolved, rot, ok)
+        text += image_walsh.finish(r, k, words, omitted, resolved, rot, ok, bool(full_plan))
         if share:
             from walsh_groups import contractions
             text = contractions(text, r)
@@ -634,6 +646,8 @@ if __name__ == "__main__":
                         help="look for signed proofs using only three auxiliary cuts")
     parser.add_argument("--image-orbits", action="store_true",
                         help="use strict descent on syndrome images under chart symmetries")
+    parser.add_argument("--lift-orbits", action="store_true",
+                        help="pull back a full-image mask through affine address changes")
     args = parser.parse_args()
     rows, weights = data()
     for key in args.keys:
@@ -644,4 +658,4 @@ if __name__ == "__main__":
              priced_packets=args.priced_packets, fixed=args.fixed,
              sparse_occupancy=args.sparse_occupancy, stacked_occupancy=args.stacked_occupancy,
              share=args.share, orbit=args.orbit, small_sections=args.small_sections,
-             image_orbits=args.image_orbits)
+             image_orbits=args.image_orbits, lift_orbits=args.lift_orbits)
