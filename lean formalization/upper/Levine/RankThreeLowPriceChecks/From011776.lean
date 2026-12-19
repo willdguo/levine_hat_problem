@@ -1,9 +1,9 @@
-import Levine.RankThreeLowModel
-import Levine.Quotient.CensusTable
+import Levine.RankThreePriceMachine
 import Levine.Quotient.CensusBoolean
 
 namespace Levine.RankThreeLowModel
-open SpaceCensus.CensusTable
+open RankThreePriceMachine (test)
+open GraphCutSpan.Kernel renaming Segment → Holds, segment → tile, combine → join
 
 set_option Elab.async false
 set_option maxHeartbeats 0

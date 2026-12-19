@@ -34,13 +34,28 @@ def write_changed(path,lines):
     if not path.exists() or path.read_text()!=text:
         path.write_text(text)
 
+# Direct regression checks include light, typical and heavy representatives.
+DIRECT = {0, 256, 512, 7424, 27392, 50432}
+
+
 def emit(dir,ns,base,pred,count,lines,span,sizes=None):
     (P/dir).mkdir(exist_ok=True)
     parts=[]
+    imports=['import Levine.RankThreePriceBridge'] if sizes else []
     for start in range(0,count,span):
-        stop=min(count,start+span);name=f'rows{start}';parts.append(name)
+        stop=min(count,start+span);name=f'rows{start}'
         p=(P/dir/f'From{start:06d}.lean')
-        out=[f'import Levine.{base}','import Levine.Quotient.CensusTable','import Levine.Quotient.CensusBoolean','',f'namespace Levine.{ns}','open SpaceCensus.CensusTable','',
+        imports.append(f'import Levine.{dir}.From{start:06d}')
+        if sizes and start not in DIRECT:
+            libraries=['import Levine.RankThreePriceMachine']
+            scope=['open RankThreePriceMachine (test)',
+                   'open GraphCutSpan.Kernel renaming Segment → Holds, segment → tile, combine → join']
+            parts.append(f'(RankThreePriceBridge.lift {name})')
+        else:
+            libraries=[f'import Levine.{base}','import Levine.Quotient.CensusTable']
+            scope=['open SpaceCensus.CensusTable']
+            parts.append(name)
+        out=[*libraries,'import Levine.Quotient.CensusBoolean','',f'namespace Levine.{ns}',*scope,'',
              'set_option Elab.async false','set_option maxHeartbeats 0','set_option maxRecDepth 65536','set_option exponentiation.threshold 65536','']
         shards=[]
         for x,end in intervals(start,stop,lines,sizes):
@@ -49,7 +64,7 @@ def emit(dir,ns,base,pred,count,lines,span,sizes=None):
         out +=[f'theorem {name} : Holds {pred} {start} {stop} :=', '  '+join(shards),'',f'end Levine.{ns}','']
         write_changed(p,out)
     entry=P/(dir+'.lean')
-    out=[*[f'import Levine.{dir}.From{start:06d}' for start in range(0,count,span)],'',f'namespace Levine.{ns}','open SpaceCensus.CensusTable','',f'theorem allRows : Holds {pred} 0 {count} :=','  '+join(parts),'',f'end Levine.{ns}','']
+    out=[*imports,'',f'namespace Levine.{ns}','open SpaceCensus.CensusTable','',f'theorem allRows : Holds {pred} 0 {count} :=','  '+join(parts),'',f'end Levine.{ns}','']
     write_changed(entry,out)
 emit('RankThreeLowMoveChecks','RankThreeLowData','RankThreeLowMoves','moveTest',116067,32,2048)
 emit('RankThreeLowPriceChecks','RankThreeLowModel','RankThreeLowModel','test',50489,4,256,price_sizes())
