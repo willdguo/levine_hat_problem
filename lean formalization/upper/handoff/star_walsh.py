@@ -78,7 +78,7 @@ def select(f, xs, reused):
     return keep, left
 
 
-def propose(rows, weights, r, k, max_dim=3, graphic=False):
+def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None):
     cost, bs, masks = rows[r, k]
     masks = sorted(masks, key=lambda m: (m.bit_count(),m))
     if len(masks) > 66 and max_dim < 4:
@@ -101,7 +101,17 @@ def propose(rows, weights, r, k, max_dim=3, graphic=False):
         if graphic and d == 4:
             import full_walsh
             xs = xs[:, full_walsh.permitted(words, xs)]
+        if filters is not None and d == 3:
+            import five_walsh
+            full = xs
+            ss = bases()[key]
+            xs = full[:, five_walsh.permitted(words, ss, full)]
         sel, missing = select(f, xs, reused)
+        if filters is not None and d == 3:
+            active = np.ones(full.shape[1], dtype=bool)
+            for j in sel:
+                active &= (f[full, j].sum(axis=0) < 0)
+            filters[key] = five_walsh.pivots(words, ss, full, active)
         # The basis order determines the input slot, and the label
         # order determines how the mask is represented in the guard.
         for ix in missing:
@@ -226,12 +236,38 @@ private theorem full : Star.Resolved 4 {k} (pool.extend plan 66) guard 66 :=
 """
 
 
-def emit(rows, weights, r, k, out=OUT, graphic=False):
+def contracted_proofs(words, k, choices, filters, last):
+    import five_walsh
+    text = ""
+    proof = f"(Star.Tail.step (a:=66) (by decide) {last} Star.Tail.done)"
+    for p in reversed(range(51,66)):
+        ss = bases()[p]
+        t = five_walsh.table(words, ss, filters[p])
+        text += f"""private def five{p} : LocalDoubleCut.Five.Table 12 := {t}
+private def entry{p} : Sparse.Entry 12 := ⟨scheme{p}, {choices[p]}, addr{p}⟩
+private theorem ok{p} :
+    LocalDoubleCut.Five.test grid4.rotate {k} five{p} entry{p} (pool.extend plan {p}) guard {p} = true :=
+  by kernel_check_true
+
+private theorem resolved{p} : Star.Resolved 4 {k} (pool.extend plan {p}) guard {p} :=
+  LocalDoubleCut.Five.resolved (rot:=grid4.rotate) layout4.rotate patterns4 five{p}
+    entry{p} (pool.extend plan {p}) guard {p} ok{p}
+
+"""
+        proof = f"(Star.Tail.step (a:={p}) (by decide) (Or.inr resolved{p})\n      {proof})"
+    return text, proof
+
+
+def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False):
     import batch_polar
     pages = len(rows[r,k][2]) == 67
+    if contracted and (r != 4 or len(rows[r,k][2]) < 66):
+        raise ValueError("expected rank four with three-dimensional images")
+    filters = {} if contracted else None
+    graphic = graphic or (contracted and pages)
     if graphic and (r != 4 or not pages):
         raise ValueError("expected rank four with the full image")
-    cost, words, certs, prices, choices, misses = propose(rows, weights, r, k, 4 if pages else 3, graphic)
+    cost, words, certs, prices, choices, misses = propose(rows, weights, r, k, 4 if pages else 3, graphic, filters)
     if misses:
         try:
             evidence = batch_polar.produce(r, k, words, list(misses))
@@ -305,6 +341,11 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
         text += f"private def scheme{p} : Scheme {dim} := {routes(r, ss)}\n"
         text += f"private def addr{p} : ℕ → ℕ := {addr}\n\n"
         patterns.append(f"  | {p} => ⟨{dim}, some ⟨scheme{p}, {ds}, addr{p}⟩⟩")
+    if contracted:
+        text = "import Levine.LocalDoubleFive\nimport Levine.ChartWalshStarTail\n" + text
+        last = "(Or.inr full)" if pages else "(Or.inl (by kernel_check_true))"
+        more, tail = contracted_proofs(words, k, choices, filters, last)
+        text += more
     text += "private def bank : Star.Bank := fun p =>\n  match p.val with\n"
     text += "\n".join(patterns) + "\n  | _ => ⟨0, none⟩\n\n"
     text += f"private def hints : Guide := #[{packed(hints,32)}]\n\n"
@@ -312,7 +353,7 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
     text += f"private def testImage := atIndex ({check})\n\n"
     groups = [(0,16)] + [(i, min(i+5,51)) for i in range(16,51,5)]
     step = 1 if r >= 5 else 3
-    end = 66 if pages else 67
+    end = 51 if contracted else 66 if pages else 67
     groups += [(i,min(i+step,end)) for i in range(51,end,step)]
     parts = []
     for i,j in groups:
@@ -329,7 +370,11 @@ theorem checked : PhysicalChartRanks.Checked (Archive.basis {r} {k}) :=
 
 end Levine.ChartWalshPrice.{name}
 """
-    if pages:
+    if contracted:
+        text = text[:text.index("private theorem covered")] + text[text.index("theorem checked :"):]
+        text = text.replace("Star.checked_of_tests", "Star.checked_of_tail").replace(
+            "bank covered", f"bank {combine(parts)}\n    {tail}")
+    elif pages:
         text = text[:text.index("private theorem covered")] + text[text.index("theorem checked :"):]
         text = text.replace("Star.checked_of_tests", "Star.checked_of_resolved").replace(
             "bank covered", f"bank {combine(parts)} (Star.resolved_of_pages full)")
@@ -342,7 +387,8 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("keys", nargs="+", metavar="rank/index")
     parser.add_argument("--graphic", action="store_true")
+    parser.add_argument("--contracted", action="store_true")
     args = parser.parse_args()
     rows, weights = data()
     for key in args.keys:
-        emit(rows, weights, *map(int, key.split("/")), graphic=args.graphic)
+        emit(rows, weights, *map(int, key.split("/")), graphic=args.graphic, contracted=args.contracted)
