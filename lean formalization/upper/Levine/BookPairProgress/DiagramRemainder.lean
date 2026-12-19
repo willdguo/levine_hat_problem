@@ -32,6 +32,7 @@ import Levine.ResidualTransfers.Row0041
 import Levine.ResidualTransfers.Row0042
 import Levine.ResidualTransfers.Row0043
 import Levine.ResidualTransfers.Row0044
+import Levine.ResidualTransfers.Row8131
 import Levine.ResidualTransfers.Row8228
 import Levine.ResidualTransfers.Row8230
 
@@ -43,7 +44,7 @@ namespace Levine.BookPair.Verified
 set_option maxRecDepth 65536
 set_option maxHeartbeats 0
 
-private def transfers : List (Fin 8371) := [2, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20, 21, 22, 23, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 8228, 8230]
+private def transfers : List (Fin 8371) := [2, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20, 21, 22, 23, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 8131, 8228, 8230]
 
 private theorem transferred : AllPriced transfers :=
   ⟨ResidualTransfers.Row0002.priced,
@@ -77,6 +78,7 @@ private theorem transferred : AllPriced transfers :=
     ResidualTransfers.Row0042.priced,
     ResidualTransfers.Row0043.priced,
     ResidualTransfers.Row0044.priced,
+    ResidualTransfers.Row8131.priced,
     ResidualTransfers.Row8228.priced,
     ResidualTransfers.Row8230.priced,
     True.intro⟩
@@ -90,7 +92,7 @@ private theorem coveredPrices : AllPriced coveredRows :=
 
 def outstanding := currentDiagrams.filter (fun j => j ∉ coveredRows)
 
-theorem outstanding_count : outstanding.length = 10 := by decide +kernel
+theorem outstanding_count : outstanding.length = 9 := by decide +kernel
 
 theorem outstanding_distinct : outstanding.Nodup := current_diagrams_distinct.filter _
 
