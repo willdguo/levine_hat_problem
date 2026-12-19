@@ -52,6 +52,38 @@ theorem lower_of_fast {k : ℕ} (rank : Archive.rankTest r k = true)
   rw [PhysicalLeaderMass.packed_mass rank]
   exact_mod_cast bound
 
+/-- A successful price rejects a high strategy on its physical cut space. -/
+def Rejects (r k : ℕ) (w : Plan) (p : FourSubspaces.Index) : Prop :=
+  ∀ {n : ℕ} {i j : Point → Fin n}, (∀ v, i v ≠ j v) → ArchivePhysical.IsOdd i j →
+    LinearMap.range (projected i j) = decode (Archive.basis r k) →
+    ∀ {f : FiniteGame.Word n → Four →ₗ[Bit] Bit}, GraphRelabel.High i j f →
+    let T := Ambient.physicalSpace (r:=r) (k:=k) (LinearMap.range (cutMap i j))
+    PhysicalFourierBounds.Image T p →
+    ∀ c ∈ w.prices, 0 ≤ ∑ x : T, profit c (encode x.val) → False
+
+theorem rejects {k : ℕ} (rank : Archive.rankTest r k = true)
+    (patterns : Patterns r) (w : Plan) (pool : Pool)
+    (zero : cachedField (r:=r) k 0 = 0) (vg : pool.valid r k = true)
+    (hv : fastValid r k w = true) (p : FourSubspaces.Index) :
+    Rejects r k (pool.extend w p) p := by
+  intro n i j distinct odd image f high T hp c mem paid
+  have shapes := (Bool.and_eq_true_iff.mp (valid_of_fast patterns hv)).2
+  have dim := Archive.dim_of_rank rank
+  have ordinary (hc : c ∈ w.prices) : False :=
+    rejects_of_sum image dim c _ (ChartPackedColumns.columns_read r k)
+      (List.all_eq_true.mp shapes c hc) paid f high
+  rcases List.mem_append.mp mem with hc|hc
+  · exact ordinary hc
+  obtain ⟨z,hz,he⟩ := List.mem_filterMap.mp hc
+  split at he
+  · rename_i eq
+    obtain rfl := Option.some.inj he
+    have dEq := rank_eq image dim hp
+    rw [eq] at dEq
+    exact Price.rejects patterns rank zero distinct odd image dEq z.2
+      (List.all_eq_true.mp vg z hz) paid
+  · contradiction
+
 /-- The price or guard proof for a single syndrome image. -/
 theorem checked_at {k : ℕ} (rank : Archive.rankTest r k = true)
     (patterns : Patterns r) (w : Plan) (pool : Pool) (guard : ℕ → ℕ → Bool) (g : Guide)
@@ -67,27 +99,11 @@ theorem checked_at {k : ℕ} (rank : Archive.rankTest r k = true)
     (admissible : allowed r w.lower (FourSubspaces.basis p).length = true)
     (ht : test rot w pool guard g bank p = true ∨
       Resolved r k (pool.extend w p) guard p) : VisibleCensus.Listed i j := by
-  have shapes := (Bool.and_eq_true_iff.mp (valid_of_fast patterns hv)).2
   have dim := Archive.dim_of_rank rank
   let T := Ambient.physicalSpace (r:=r) (k:=k) (LinearMap.range (cutMap i j))
   have full := Ambient.covers i j image dim
   let plan := pool.extend w p
-  have reject (c : Certificate) (mem : c ∈ plan.prices)
-      (paid : 0 ≤ ∑ x : T, profit c (encode x.val)) : False := by
-    have ordinary (hc : c ∈ w.prices) : False :=
-      rejects_of_sum image dim c _ (ChartPackedColumns.columns_read r k)
-        (List.all_eq_true.mp shapes c hc) paid f high
-    rcases List.mem_append.mp mem with hc|hc
-    · exact ordinary hc
-    obtain ⟨z,hz,he⟩ := List.mem_filterMap.mp hc
-    split at he
-    · rename_i eq
-      obtain rfl := Option.some.inj he
-      have dEq := rank_eq image dim hp
-      rw [eq] at dEq
-      exact Price.rejects patterns rank zero distinct odd image dEq z.2
-        (List.all_eq_true.mp vg z hz) paid
-    · contradiction
+  have reject := rejects rank patterns w pool zero vg hv p distinct odd image high hp
   rcases ht with yes|other
   case inr =>
     rcases other n i j distinct odd image dim hp with ⟨c,mem,paid⟩|⟨a,m,rep,accepted⟩
