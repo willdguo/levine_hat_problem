@@ -16,9 +16,11 @@ import tarfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent / "Levine"
-SINGLES = [(4, 52), (5, 17), (6, 7)]
+SINGLES = [(4, 52), (5, 17), (6, 7), (6, 12), (6, 94), (6, 107), (6, 125), (6, 297), (6, 436), (6, 474), (6, 479)]
 # Groups share an import header, but keep a separate theorem for every row.
-BATCHES = {}
+BATCHES = {
+    "R5Batch1": (5, [4108, 4171, 1185, 372, 3507, 702, 2548, 2920]),
+}
 GEOMETRY = {4: "four", 5: "five", 6: "six"}
 
 
@@ -209,12 +211,49 @@ def inputs(src):
     # The first two prices are chosen by the archive's greedy covering search.
     # Their prefix minima often pay for most complete pairs.
     early = [prices[tag][0] for tag in src["levels"].get(str(r + 2), []) if tag in prices][:2]
-    return ",\n    ".join(offers), ",\n    ".join(witnesses), path, early
+    return offers, witnesses, path, early
+
+
+def precheck(src, offers, witnesses):
+    # Split large receipts into manageable kernel reductions. Concatenation
+    # leaves the indices used by the routing table unchanged.
+    r, k, mass = src["r"], src["k"], src["m"]
+    price_limit, minor_limit = (8 << (6 - r)), 128
+    parts = max(1, (len(offers) + price_limit - 1) // price_limit,
+                (len(witnesses) + minor_limit - 1) // minor_limit)
+
+    def part(xs, i, limit):
+        return ",\n    ".join(xs[i * limit:(i + 1) * limit])
+
+    definitions = []
+    for i in range(parts):
+        name = "cert" if parts == 1 else f"packet{i}"
+        tag = "valid" if parts == 1 else f"ok{i}"
+        definitions.append(f"""private def {name} : Receipt {r} where
+  prices := [
+    {part(offers, i, price_limit)}]
+  minors := [
+    {part(witnesses, i, minor_limit)}]
+
+private theorem {tag} : Fast.precheck {mass} {k} {name} = true := by kernel_check_true""")
+    if parts == 1:
+        return "", definitions[0]
+
+    body, result = f"packet{parts - 1}", f"ok{parts - 1}"
+    for i in reversed(range(parts - 1)):
+        body = f"(Fast.merge packet{i} {body})"
+        result = f"(Fast.precheck_merge ok{i} {result})"
+    definitions.append(f"""private def cert : Receipt {r} := {body}
+
+private theorem valid : Fast.precheck {mass} {k} cert = true :=
+  {result}""")
+    return "import Levine.LocalDoubleBatch\n", "\n\n".join(definitions)
 
 
 def module(src, direct=False):
     r, k, mass = src["r"], src["k"], src["m"]
     offers, witnesses, path, early = inputs(src)
+    batch, checks = precheck(src, offers, witnesses)
     prune = early and not direct
     check = "trimmed" if prune else "routed"
     initial = f" {early}" if prune else ""
@@ -234,7 +273,7 @@ def module(src, direct=False):
                         f"@tile atRow {i} {j - i} (by kernel_check_true)" for i, j in parts)
     return f"""import Levine.{geometry}
 import Levine.LocalDoubleMinors
-{proof}import Levine.WeightedStarData
+{proof}{batch}import Levine.WeightedStarData
 import Levine.MarkedCutTests
 
 namespace Levine.LocalDoubleCut.{name}
@@ -244,13 +283,7 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 65536
 set_option Elab.async false
 
-private def cert : Receipt {r} where
-  prices := [
-    {offers}]
-  minors := [
-    {witnesses}]
-
-private theorem valid : Fast.precheck {mass} {k} cert = true := by kernel_check_true
+{checks}
 
 private def path : Routing := {path}
 

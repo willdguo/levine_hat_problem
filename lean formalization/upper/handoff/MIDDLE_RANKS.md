@@ -12,10 +12,10 @@ python3 handoff/middle_rows.py --all --audit
 lake build Levine.LocalDoubleData.Selection
 ```
 
-The first command compares the three pilot modules and their registry
+The first command compares the committed row modules and their registry
 byte for byte. The second recomputes integer witnesses for all 1,126
 candidate rows. It checks each proposed normal pair against the chosen
-price or minor. Only the third command checks the pilot proofs in Lean.
+price or minor. Only the third command checks the registered proofs in Lean.
 The theorem `LocalDoubleCut.checked_of_selected` requires an exact match
 of both rank and index. Missing rows still require their own proof.
 
@@ -32,13 +32,34 @@ target before using a larger set. The archive's older
 `levine_middle_emitdouble.py` targets the original checker and would
 overwrite the accelerated pilot modules.
 
-The pilots use `LocalDoubleFastSound.lean` to transfer the numerical
+The generated modules use `LocalDoubleFastSound.lean` to transfer the numerical
 calculation to the geometric proof. `LocalDoubleMinors.lean` checks each
 minor on the largest mask that avoids its forbidden cuts.
 `LocalDoubleParity.lean` proves the recursive incidence formula once,
 including both the single-bit masks and the 32-bit matrix entries used
 in rank six. These are ordinary Lean proofs. No Python calculation is
 assumed as an axiom.
+
+`LocalDoublePruned.lean` proves a shortcut for pairs of normals. The low
+bits of two normals determine the same low bits of their sum. For a
+fixed price, take the minimum hyperplane payment over all completions
+of each of those three prefixes. When the sum of the minima meets the
+required payment, one comparison covers every continuation. Otherwise
+the checker splits both prefixes by their next bits. At full depth it
+checks the proposed price or forbidden minor on that individual pair.
+
+For a large row, `LocalDoubleBatch.lean` proves that separately validated
+lists of prices and minors can be concatenated in order. The generator
+divides these lists before validation. Indices in the routing table still
+refer to the combined lists. Some source files also group several rows
+to share import time. Each row retains its own theorem.
+
+The generator uses this shortcut whenever an archived price is available
+for these pairs. With `--direct` it emits the original exhaustive route
+instead. Both variants proved the same three pilot statements. On one
+shared machine the rank-six pilot took 466 seconds by direct routing
+and 26 seconds using the prefix bound. These timings are illustrative.
+No elapsed-time assumption enters the proof.
 
 ## Historical notes from 3 December 2026
 

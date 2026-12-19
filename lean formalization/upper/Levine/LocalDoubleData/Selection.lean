@@ -1,6 +1,15 @@
+import Levine.LocalDoubleData.R5Batch1
 import Levine.LocalDoubleData.R4K52
 import Levine.LocalDoubleData.R5K17
 import Levine.LocalDoubleData.R6K7
+import Levine.LocalDoubleData.R6K12
+import Levine.LocalDoubleData.R6K94
+import Levine.LocalDoubleData.R6K107
+import Levine.LocalDoubleData.R6K125
+import Levine.LocalDoubleData.R6K297
+import Levine.LocalDoubleData.R6K436
+import Levine.LocalDoubleData.R6K474
+import Levine.LocalDoubleData.R6K479
 
 /-! Each leaf couples the exact rank and index to a theorem. A failed
 lookup can only leave that row for another part of the graph proof. -/
@@ -17,8 +26,40 @@ private def entries : CensusTable.Tree Row :=
   (.fork 14
   (.fork 13
   (.leaf ⟨4, 52, R4K52.result⟩)
-  (.leaf ⟨5, 17, R5K17.result⟩))
-  (.leaf ⟨6, 7, R6K7.result⟩))
+  (.fork 12
+  (.fork 11
+  (.fork 10
+  (.fork 9
+  (.fork 8
+  (.leaf ⟨5, 17, R5K17.result⟩)
+  (.leaf ⟨5, 372, R5K372.result⟩))
+  (.leaf ⟨5, 702, R5K702.result⟩))
+  (.leaf ⟨5, 1185, R5K1185.result⟩))
+  (.fork 10
+  (.fork 9
+  (.leaf ⟨5, 2548, R5K2548.result⟩)
+  (.leaf ⟨5, 2920, R5K2920.result⟩))
+  (.leaf ⟨5, 3507, R5K3507.result⟩)))
+  (.fork 6
+  (.leaf ⟨5, 4108, R5K4108.result⟩)
+  (.leaf ⟨5, 4171, R5K4171.result⟩))))
+  (.fork 8
+  (.fork 6
+  (.fork 3
+  (.leaf ⟨6, 7, R6K7.result⟩)
+  (.leaf ⟨6, 12, R6K12.result⟩))
+  (.fork 5
+  (.leaf ⟨6, 94, R6K94.result⟩)
+  (.fork 4
+  (.leaf ⟨6, 107, R6K107.result⟩)
+  (.leaf ⟨6, 125, R6K125.result⟩))))
+  (.fork 7
+  (.leaf ⟨6, 297, R6K297.result⟩)
+  (.fork 6
+  (.leaf ⟨6, 436, R6K436.result⟩)
+  (.fork 2
+  (.leaf ⟨6, 474, R6K474.result⟩)
+  (.leaf ⟨6, 479, R6K479.result⟩))))))
 
 private def lookup (r k : ℕ) : Row := entries.get (8192*r+k)
 
