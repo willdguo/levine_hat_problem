@@ -2,7 +2,9 @@
 
 Work resumed on December 11 from main at `61bc6134`. The unrestricted upper bound is open in Lean.
 
-The entry point for the current proof is [UpperRemaining](../Levine/UpperRemaining.lean). Its two inputs are the classification of the remaining physical graphs and the price or low-score alternative for book diagram 1. The 86 original diagrams are filtered using two verified collections of 21 and 22 prices, followed by 42 individual transfer proofs. Lean checks the length of the resulting list and proves that it has no repeats. For the price checker and its replay instructions see [BOOKS_CACHE.md](BOOKS_CACHE.md). The source target `Levine.UpperGraphCases` still needs the entire transfer collection before it can supply the book hypothesis.
+The entry point is [UpperGraphCases](../Levine/UpperGraphCases.lean). The only remaining premise of `unrestrictedUpperBound_of_physicalRemainder` is the physical graph classification in dimensions three through six. The bound applies to every pair of almost-everywhere measurable rules.
+
+All book placements and diagram checks are complete. [CurrentDiagramProof](../Levine/BookPairProgress/CurrentDiagramProof.lean) checks that the 86 remaining catalogue indices are covered by the two collections of 21 and 22 prices and the [43 transfers](../Levine/ResidualTransfers/Complete.lean). Lean verifies the final [diagram 1](../Levine/ResidualTransfers/Row0001.lean) using a guided endpoint search. The earlier interface in [UpperRemaining](../Levine/UpperRemaining.lean) still works, and its list of additional price obligations is empty. See [BOOKS_CACHE.md](BOOKS_CACHE.md) for details.
 
 Rank seven is complete. The theorem `PhysicalRemainder.seven_complete` combines 31 earlier checks with the individual proofs for 0, 2, 4, 13, 15 and 16. For row 2, all proper images, all sixteen full-image score checks, all sixteen full-image graph checks, and their assembly into `RankSeven.Two.checked` passed. The hypothesis `PhysicalRemainder.Required` now ranges over ranks three through six. [CurrentGraphCounts](../Levine/CurrentGraphCounts.lean) separately proves that the list of remaining rank-seven rows is empty.
 

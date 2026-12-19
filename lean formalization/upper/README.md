@@ -13,12 +13,9 @@ Here a rule takes an entire infinite sequence of bits as input and returns a nat
 
 ## Proof status
 
-**The unrestricted upper bound is still incomplete in Lean.** The theorem `Levine.unrestrictedUpperBound_of_remaining_graphs_and_diagrams` reduces it to two finite checks. Lean has verified [all the book seatings](Levine/BookPairProgress/CurrentSeatingProof.lean). Its conclusion covers every pair of almost-everywhere measurable rules on independent fair stacks, including two different rules that each use the entire observed stack. [Combined theorem](Levine/UpperRemaining.lean) · [Measurable specialization](Levine/UpperProgress.lean)
+**The unrestricted upper bound is still incomplete in Lean.** The theorem [`Levine.unrestrictedUpperBound_of_physicalRemainder`](Levine/UpperGraphCases.lean) has one hypothesis left. It asks for the classification of the high-scoring physical graphs above the remaining quotient representatives in dimensions three through six. Each graph uses at most thirty hats. The rules may depend on additional hats, and the two players may use different rules. [Remaining cases](Levine/PhysicalRemainder.lean) · [Physical classification](Levine/PhysicalChartPredicate.lean)
 
-| Remaining hypothesis | What it asks us to prove |
-| --- | --- |
-| Physical graphs in quotient dimensions three through six | Classify the high-scoring graphs above each surviving representative. Each graph uses at most thirty hats. The rule may depend on additional hats. [Remaining cases](Levine/PhysicalRemainder.lean) · [Physical classification](Levine/PhysicalChartRanks.lean) |
-| Book diagram 1 | Prove that its scores are incompatible or supply a joint price for every placement of its eight additional directed edges. [Diagram list and price theorem](Levine/BookPairProgress/DiagramRemainder.lean) |
+**The book-pair proof is complete.** Lean has checked the [possible placements](Levine/BookPairProgress/CurrentSeatingProof.lean) and the [low-score or price condition](Levine/BookPairProgress/CurrentDiagramProof.lean) covering all 8,371 diagrams. [The list of outstanding diagrams](Levine/BookPairProgress/DiagramRemainder.lean) has length zero.
 
 **Dimension two is complete.** For each of the 130 quotient representatives, Lean recovers the graph on its visible hats. The 16,973 unsigned records reduce to 5,732 canonical records. A price rules out 5,062 of those in every orientation. Lean checks the orientations of the other 670 records and gives a relabeling for each of the 84 signed records that survive. The theorem `RankTwoPhysical.listed` allows the scoring rule to read the entire ambient word. [Physical classification](Levine/RankTwoPhysical.lean) · [Unsigned prices](Levine/LowUnsigned.lean) · [Signed relabelings](Levine/LowSignedPublished.lean)
 
@@ -31,8 +28,8 @@ A short-cut count and a weighted vertex-degree inequality give the first graph t
 | Quotient dimension | Representatives still requiring a graph proof |
 | --- | --- |
 | 3 | Exactly 419 |
-| 4 | Exactly 1,821 |
-| 5 | Exactly 1,570 |
+| 4 | Exactly 1,798 |
+| 5 | Exactly 1,556 |
 | 6 | Exactly 263 |
 | 7 | 0 |
 
@@ -46,7 +43,7 @@ The [rank-three index](Levine/RankThreeVerified.lean) now includes 307 exterior-
 
 A [packed comparison](Levine/PackedComparison.lean) checks many 32-bit prices at once. Subtracting a larger price from a smaller one would borrow across a field boundary. Lean proves that checking a single mask detects every such borrow. The [application to prices](Levine/DoubleMarkedPacked.lean) uses this to verify lower bounds on the sums over hyperplanes. This verifies all 65 [selected dimension-four rows](Levine/RankFourDoubleMarkedData/Complete.lean) and all 192 [selected dimension-five rows](Levine/RankFiveDoubleMarkedData/Complete.lean).
 
-The [first book checks](Levine/BookPairProgress/CurrentCases.lean) leave 86 diagrams. Lean has since verified prices for 85 of those, leaving only diagram 1 of the original 8,371. For [diagram 8227](Levine/ResidualTransfers/Row8227.lean), the proof uses verified prices to close every branch of the search over edge endpoints. For [diagram 8](Levine/ResidualTransfers/Row0008.lean), Lean checks witnesses for 10,647 prices and the symmetries of the endpoint search. For diagram 9, Lean verifies [215 numerical calculations](Levine/ResidualTransfers/OrbitPrices0009.lean) and proves that symmetries give all 4,226 required comparisons. A price can also be carried to another diagram by a checked relabeling of its hats and directed edges. [Verified rows and remaining diagrams](Levine/BookPairProgress/DiagramRemainder.lean) · [Transfer of a price](Levine/BookPriceTransfer.lean) · [Placement argument](Levine/BookPairCoverage.lean)
+The [first book checks](Levine/BookPairProgress/CurrentCases.lean) leave 86 diagrams. Lean has verified prices for all 86. For the final diagram, [91,120 price checks](Levine/ResidualTransfers/OrbitPrices0001.lean) and [the endpoint search](Levine/ResidualTransfers/OrbitSearch0001.lean) give [a price for every placement](Levine/ResidualTransfers/Row0001.lean). For [diagram 8227](Levine/ResidualTransfers/Row8227.lean), the proof uses verified prices to close every branch of the search over edge endpoints. For [diagram 8](Levine/ResidualTransfers/Row0008.lean), Lean checks witnesses for 10,647 prices and the symmetries of the endpoint search. For diagram 9, Lean verifies [215 numerical calculations](Levine/ResidualTransfers/OrbitPrices0009.lean) and proves that symmetries give all 4,226 required comparisons. A price can also be carried to another diagram by a checked relabeling of its hats and directed edges. [Verified diagram coverage](Levine/BookPairProgress/DiagramRemainder.lean) · [Transfer of a price](Levine/BookPriceTransfer.lean) · [Placement argument](Levine/BookPairCoverage.lean)
 
 Lean checks a relabeling into the 477 published records for each of the 2,973 signed records produced by the original graph search. In dimension three it also verifies all 193 relabelings from a separate orientation search. These comparisons include the order of the two endpoints on each of the fifteen edges. The outstanding graph hypothesis requires proving that every high-scoring physical graph in the remaining dimensions reaches one of the published records. [Relabelings from the original search](Levine/RawPhysical/Complete.lean) · [Dimension-three relabelings](Levine/RankThreeTerminal.lean) · [Manuscript and computational supplement](../../paper)
 
@@ -58,11 +55,11 @@ Lean checks a relabeling into the 477 published records for each of the 2,973 si
 4. **Bound the repeated triangles.** When one high observation is a repeated triangle, every other listed high observation at that anchor must also be a repeated triangle. For this family, 102 primary prices, 708 secondary prices, and 4,129 rational boxes give a bound for the entire continuous range of error parameters. [Separation](Levine/TriangleSeparation.lean) · [Price inequalities](Levine/TrianglePriceCases.lean) · [Continuous estimate](Levine/TriangleBalance.lean) · [Application to strategies](Levine/TrianglePhysicalFamily.lean)
 5. **Bound the five-hat family.** Each high observation may realize any of three five-hat records. In particular, record 464 can occur together with either of the two cycle records. The proof checks the possible joint placements, then uses one consistent average for the actual rule. The theorem `FiveHats.upper_of_three_five_hat_graphs` proves that the signed correlation in this branch is at most $2/5$. The rule can consult all its other hats. [Five-hat theorem](Levine/FiveHatThreeGraphs.lean)
 6. **Price the exceptional seven-hat family.** Two high copies at a common anchor reduce to thirty of the 960 normalized placements. Signed symmetries reduce their prices to eleven representative tables, comprising 5,299 checked records. The theorem `SevenProduct.joint_of_seven_self` constructs the required certificate for every such pair, including all choices of additional hats at the eight product edges. In the mixed cases, Lean also excludes the exceptional graph opposite any five-hat graph and opposite each of the six book types. The last two books, of types 5 and 9, contribute 3,528 and 2,976 layouts respectively. [Seven-hat theorem](Levine/SevenProductComplete.lean) · [Mixed five-hat placements](Levine/MixedFamilies.lean) · [All mixed book placements](Levine/MixedComplete.lean)
-7. **Return to the probability of winning.** After the remaining census and book hypotheses are supplied, the family estimates bound the signed correlation by $2/5$. The finite scoring identity then gives $(1+2/5)/4=7/20$. The supremum in the upper-bound argument is taken over the attainable correlations together with $2/5$, so this argument uses no lower-bound theorem. [Family argument](Levine/Sharp.lean) · [Scoring identity](Levine/Finite.lean)
+7. **Return to the probability of winning.** Given the remaining graph classification, the family estimates bound the signed correlation by $2/5$. The finite scoring identity then gives $(1+2/5)/4=7/20$. The supremum in the upper-bound argument is taken over the attainable correlations together with $2/5$, so this argument uses no lower-bound theorem. [Family argument](Levine/Sharp.lean) · [Scoring identity](Levine/Finite.lean)
 
 For the graph census, the eight verified lists contain 12, 130, 1,522, 5,952, 4,349, 648, 37, and 1 representatives in order of increasing dimension. Every eligible space is carried to a listed representative by a change of coordinates. Passing from a quotient to an actual graph requires a further choice of cut space and edge orientations. Lean proves when graph minors exclude a choice of cut space. It also proves that the integer tests on the 1,024 orientations exclude a high-scoring physical graph whenever the stated inequalities hold. The published enumeration visits 39,770,848 spaces in rank six and 6,070,099 in rank seven after its graph-minor tests. Lean's separate proof in dimension seven covers every graph there. Dimension six still needs the graph proofs listed above. [Complete quotient coverage](Levine/Quotient/Archive/Complete.lean) · [Normalized physical graphs](Levine/ArchivePhysical.lean) · [Graph-minor test](Levine/GraphicCriterion.lean) · [Integer orientation test](Levine/GradientNative.lean) · [Weighted test](Levine/GradientMixture.lean)
 
-For pairs of books, Lean proves that matching old edges determines how to align the coordinates and signs on both charts. It checks every rotation of every single book against 155 local templates per axis. It also proves that the enumeration of additional shared hats includes every possible overlap. The book-pair hypothesis follows from two specific statements about the 8,371 diagrams in the catalogue. Every physical pair must reduce to a listed diagram, and each listed diagram must either have low score or carry a valid price. For example, Lean proves a complete product price for diagram 3385 using 728 numerical checks and a proof that its search covers every placement of the eight edges. It also proves a product price for diagram 8325, where the checking order can depend on earlier edges. [Diagram 3385](Levine/BookPairFirstPrice.lean) · [Diagram 8325](Levine/BookPairRoutedPrice.lean) · [Single-book templates](Levine/BookSingles/Complete.lean) · [Common coordinates](Levine/BookNormalizedFrames.lean) · [All overlaps](Levine/BookSeatings.lean) · [Relabeling](Levine/BookOrbitMoves.lean) · [Catalogue requirements](Levine/BookPairCoverage.lean) · [Upper bound from these checks](Levine/UpperCatalogue.lean)
+For pairs of books, Lean proves that matching old edges determines how to align the coordinates and signs on both charts. It checks every rotation of every single book against 155 local templates per axis. It also proves that the enumeration of additional shared hats includes every possible overlap. The seating proof reduces each physical pair to one of the 8,371 diagrams in the catalogue. For each diagram, Lean proves that the scores are too low or verifies a price. For example, Lean proves a complete product price for diagram 3385 using 728 numerical checks and a proof that its search covers every placement of the eight edges. It also proves a product price for diagram 8325, where the checking order can depend on earlier edges. [Diagram 3385](Levine/BookPairFirstPrice.lean) · [Diagram 8325](Levine/BookPairRoutedPrice.lean) · [Single-book templates](Levine/BookSingles/Complete.lean) · [Common coordinates](Levine/BookNormalizedFrames.lean) · [All overlaps](Levine/BookSeatings.lean) · [Relabeling](Levine/BookOrbitMoves.lean) · [Catalogue requirements](Levine/BookPairCoverage.lean) · [Upper bound from these checks](Levine/UpperCatalogue.lean)
 
 ## Measurable lower bound
 
@@ -77,7 +74,7 @@ lake exe cache get
 sh check.sh
 ```
 
-The script checks the larger numerical tables in sequence to limit memory use. To inspect the target, the remaining hypotheses, and the axiom dependencies of the checked theorem, run
+The script checks the larger numerical tables in sequence to limit memory use. To inspect the target, the remaining hypothesis, and the axiom dependencies of the checked theorem, run
 
 ```sh
 lake env lean --stdin <<'LEAN'
@@ -85,8 +82,8 @@ import Levine
 #print Levine.UnrestrictedUpperBound
 #print Levine.PhysicalRemainder.Required
 #check Levine.PhysicalRemainder.seven_complete
-#check Levine.unrestrictedUpperBound_of_remaining_graphs_and_diagrams
-#check Levine.winProbability_le_of_current_cases
+#check Levine.unrestrictedUpperBound_of_physicalRemainder
+#check Levine.winProbability_le_of_physicalRemainder
 #print axioms Levine.unrestrictedUpperBound_of_finite
 #print axioms Levine.FiveHats.upper_of_three_five_hat_graphs
 #print axioms Levine.SevenProduct.joint_of_seven_self
@@ -104,8 +101,9 @@ import Levine
 #print axioms Levine.PhysicalRemainder.seven_complete
 #print axioms Levine.PhysicalRemainder.seven_rows
 #print axioms Levine.BookPair.Verified.outstanding_count
+#print axioms Levine.BookPair.Verified.all_current_diagrams
 #print axioms Levine.AffinePrefixEleven.excludes
 #print axioms Levine.BookPair.Verified.distinct_pairs_of_current
-#print axioms Levine.unrestrictedUpperBound_of_remaining_graphs_and_diagrams
+#print axioms Levine.unrestrictedUpperBound_of_physicalRemainder
 LEAN
 ```
