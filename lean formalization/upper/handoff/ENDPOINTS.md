@@ -94,6 +94,22 @@ A hint selects the argument at each exceptional lift. The theorem [`Spaces.Safe.
 
 When several linear sections are needed, [`section_safe`](../Levine/ChartWalshSection.lean) uses one table of scores for the chart. Four bit planes store the binary digits of each score. Intersecting each plane with a mask and counting the resulting bits gives the exact sum over the selected cuts. This works for every mask, so it also covers the mask recovered during a search.
 
+A single pass can also collect all the coefficients in a linear combination of endpoint equations. Each coefficient is a subset of the fifteen edges. [The packed check](../Levine/PolarSectionColumns.lean) stores these subsets in separate 16-bit fields and adds them by XOR. Lean proves that every field agrees with the previous coefficient calculation. To check whether a parity loss is forced, the checker counts the set bits in three groups of five using the verified population table.
+
+## A vertex bound shared by many cut spaces
+
+In chart 4/607, three prices cover 998 of the 1,005 cut spaces left by the initial check. In chart 4/3307, five prices cover 908 of the 931. The remaining spaces go through the individual checks above.
+
+Assign a nonnegative weight $w_e$ to each edge and fix a threshold $t$. Write $w(c)$ for the total weight of the edges in a cut $c$. For any possible cut space $S$ of dimension $p$, the [vertex bound](../Levine/WeightedStarBudget.lean) gives
+
+$$
+t(p+1) \le 2\sum_e w_e + \sum_{0\ne c\in S}\max(0,t-w(c)).
+$$
+
+Indeed, in a loopless nonbipartite graph there are at least $p+1$ distinct nonempty vertex stars. Each is a cut. The total weight of these distinct stars is at most twice the sum of all edge weights, since each edge has two endpoints. Adding each star's deficit raises its contribution to at least $t$. Summing the deficits over all nonzero cuts can only increase the right side.
+
+[The checker](../Levine/ChartWalshVertex.lean) verifies a table of deficits for all cuts in a chart. For any mask it recovers $p$ from the cardinality $2^p$ of the represented space. Intersecting the mask with each of four bit planes then adds precisely the deficits of the cuts in the mask. A strict violation of the displayed inequality rules out that mask. Neither the choice of weights nor the proposed mask assignments need to be trusted.
+
 ## Checking four independent lifts in pages
 
 For a four-dimensional image in rank five, each of four syndromes has 32 possible lifts. Fix the top bit of each lift. This leaves 16 pages with 65,536 choices apiece. [The address calculation](../Levine/ChartWalshPages.lean) separates the page number from the address in that page. It checks the calculation on unit vectors and proves that it holds on every input by linearity.
@@ -114,7 +130,8 @@ python3 -B handoff/polar_walsh.py --signed 4/2930
 python3 -B handoff/compact_walsh.py 4/2676
 python3 -B handoff/bundle_walsh.py 5/1095 6/230 c5/3065
 python3 -B handoff/batch_polar.py 4/62
-python3 -B handoff/batch_polar.py --signed 4/5395 5/1478 4/4400 4/5870
+python3 -B handoff/batch_polar.py --signed 4/5395 5/1478 4/4400 4/5870 4/3118
+python3 -B handoff/batch_polar.py --vertex 4/607 4/3307
 python3 -B handoff/paged_walsh.py 5/3307 6/253
 python3 -B handoff/paged_walsh.py --guarded 5/519
 python3 -B handoff/index_charts.py --commands

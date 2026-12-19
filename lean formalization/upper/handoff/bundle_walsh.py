@@ -48,11 +48,11 @@ def routes(rank, basis):
 HYBRID = "import Levine.ChartWalshHybrid\nimport Levine.ChartWalshStripes\n"
 
 
-def addresses(r, ss, exceptions):
-    """Index the three lifts in basis order. Missing hints default to zero."""
+def addresses(r, ss, exceptions, compact=False):
+    """Index the lifts in basis order. Missing hints default to zero."""
     entries = {}
     for dual, pointer in exceptions.items():
-        if len(dual) != 7 or not pointer:
+        if len(dual) != (1 << len(ss))-1 or not pointer:
             continue
         tails = {v % 16: v >> 4 for v in dual}
         if all(s in tails for s in ss):
@@ -61,11 +61,20 @@ def addresses(r, ss, exceptions):
             entries[i] = pointer
     if not entries:
         return "fun _ => 0"
+    if compact and len(entries) >= 5:
+        for n in range(len(entries), (1 << (len(ss)*r))+1):
+            if len({i%n for i in entries}) == len(entries):
+                break
+        values = [0]*n
+        for i,a in entries.items():
+            values[i%n] = a
+        pages = ",\n    ".join(packed(values[i:i+256], 32) for i in range(0,n,256))
+        return f"fun j => readGuide #[{pages}] (j % {n})"
     cases = [f"      | {i} => {a}" for i, a in sorted(entries.items())]
     return "fun j => match j with\n" + "\n".join(cases) + "\n      | _ => 0"
 
 
-def convert(body, r, k, exceptions=None):
+def convert(body, r, k, exceptions=None, dim=3, compact=False):
     sparse = exceptions is not None
     if sparse:
         body = body.replace("evidence.fast scores", "evidence.cached scores")
@@ -120,10 +129,10 @@ def convert(body, r, k, exceptions=None):
     for i, ss in enumerate(bases()):
         degree = 2**len(ss)
         selected, n = prices(i, degree)
-        if len(ss) == 3 and n >= 160:
-            text += f"private def scheme{i} : Scheme {3*r} := {routes(r, ss)}\n\n"
+        if len(ss) == dim and n >= (20 if dim == 2 else 160):
+            text += f"private def scheme{i} : Scheme {dim*r} := {routes(r, ss)}\n\n"
             if sparse:
-                addr = addresses(r, ss, exceptions)
+                addr = addresses(r, ss, exceptions, compact)
                 text += f"private def addr{i} : ℕ → ℕ := {addr}\n\n"
                 patterns.append(f"  | {i} => some ⟨scheme{i}, {sorted(selected)}, addr{i}⟩")
             else:
@@ -132,7 +141,7 @@ def convert(body, r, k, exceptions=None):
             copy_tree(i, i, degree)
     if not patterns:
         raise ValueError("no large three-dimensional images")
-    kind = f"Sparse.Entry {3*r}" if sparse else f"Scheme {3*r} × List ℕ"
+    kind = f"Sparse.Entry {dim*r}" if sparse else f"Scheme {dim*r} × List ℕ"
     text += f"private def bank (p : FourSubspaces.Index) : Option ({kind}) :=\n  match p.val with\n"
     text += "\n".join(patterns) + "\n  | _ => none\n\n"
     hints = ",\n  ".join(packed(block[i:i+256], 32) for i in range(0, len(block), 256))
@@ -143,6 +152,10 @@ def convert(body, r, k, exceptions=None):
         ns += ".Sparse"
     else:
         guard, proof = ".none", "True.intro"
+    if compact:
+        assert sparse
+        text = "import Levine.ChartWalshBasic\n" + text
+        ns += ".Basic"
     check = f"{ns}.test {rot} plan {guard} hints bank"
     text += f"private def testImage := atIndex ({check})\n\n"
     parts = []
@@ -153,6 +166,8 @@ def convert(body, r, k, exceptions=None):
     if r == 6:
         groups = [(i, min(j, 51)) for i, j in ranges(body, 400) if i < 51]
         groups += [(i, i+1) for i in range(51, 67)]
+    if dim == 2:
+        groups = [(i, min(i+4, 51)) for i in range(0, 51, 4)] + [(51,67)]
     for i, j in groups:
         parts.append(f"part{i}")
         text += f"private theorem part{i} : Segment testImage {i} {j} :=\n  @segment _ {i} {j-i} (by kernel_check_true)\n"

@@ -145,6 +145,9 @@ private theorem scores_ok : Pivot.peakTable {r} {k} scores = true := by kernel_c
 """
         test = f"Pivot.sectionCheck scores {k} sections"
         proof = f"Pivot.section_safe patterns{r} scores scores_ok sections"
+        if len(sections) >= 3:
+            test = f"Pivot.packedCheck scores {k} sections"
+            proof = f"Pivot.packed_safe patterns{r} scores scores_ok sections"
     lines = ",\n  ".join(sections)
     text += f"""private def sections : Array (List (LocalDoubleCut.Polar.LinearGroup {r})) := #[
   {lines}]
@@ -164,7 +167,7 @@ private theorem guard_ok : Pivot.Spaces.Safe {r} {k} guard :=
 """
 
 
-def emit(rows, weights, r, k, out=None, signed=False):
+def emit(rows, weights, r, k, out=None, signed=False, vertex=False):
     from adaptive_walsh import OUT, caps, choose, cuts
     from pivot_walsh import plan_tree
     import bundle_walsh
@@ -185,15 +188,19 @@ def emit(rows, weights, r, k, out=None, signed=False):
 
     ids = choose(top, weights, masks, on_missing=missed) or [0]
     words = list(map(int, raw))
-    evidence = (signed_cases(r, k, words, exceptions) if signed
-                else produce(r, k, words, list(exceptions)))
+    if vertex:
+        import vertex_walsh
+        evidence = vertex_walsh.produce(r, k, words, exceptions)
+    else:
+        evidence = (signed_cases(r, k, words, exceptions) if signed
+                    else produce(r, k, words, list(exceptions)))
     code = plan_tree(top[:,ids], weights[ids], masks, exceptions)
     used = sorted({j for j in code if j < 256})
     ids = [ids[j] for j in used]
     code = [used.index(j) if j < 256 else j for j in code]
     certs = ",\n  ".join(f"⟨{packed(weights[j], 16)}, {packed(top[:, j], 32)}⟩" for j in ids)
     blocks = ",\n  ".join(packed(code[i:i+256], 32) for i in range(0, len(code), 256))
-    name = ("SignedPivot" if signed else "Polar") + f"{r}_{k}"
+    name = ("SignedPivot" if signed or vertex else "Polar") + f"{r}_{k}"
     body = f"""import Levine.Quotient.Archive.Dims{r}
 
 namespace Levine.ChartWalshPrice.{name}
@@ -220,17 +227,22 @@ theorem checked : PhysicalChartRanks.Checked (Archive.basis {r} {k}) :=
 end Levine.ChartWalshPrice.{name}
 """
     try:
-        text = bundle_walsh.convert(body, r, k, exceptions)
+        dim = 2 if vertex and len(masks) <= 51 else 3
+        text = bundle_walsh.convert(body, r, k, exceptions, dim, compact=vertex)
     except ValueError as exc:
         if str(exc) != "no large three-dimensional images":
             raise
         split = pivot_intervals.split(body, 1300)
         text = quick_pivot.quick(parallel_pivot.parallel(split))
     print(name, len(ids), len(exceptions), len(code), flush=True)
-    if signed:
+    if signed or vertex:
         text = "import Levine.ChartWalshTickets\n" + text
     if "Pivot.sectionCheck" in text:
         text = "import Levine.ChartWalshSection\n" + text
+    if "Pivot.packedCheck" in text:
+        text = "import Levine.PolarSectionColumns\n" + text
+    if vertex:
+        text = "import Levine.ChartWalshVertex\n" + text
     ((out or OUT) / (name + ".lean")).write_text(HEADER + text)
 
 
@@ -239,8 +251,10 @@ if __name__ == "__main__":
     from adaptive_walsh import data
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("keys", nargs="+", metavar="rank/index")
-    parser.add_argument("--signed", action="store_true")
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument("--signed", action="store_true")
+    options.add_argument("--vertex", action="store_true")
     args = parser.parse_args()
     rows, weights = data()
     for key in args.keys:
-        emit(rows, weights, *map(int, key.split("/")), signed=args.signed)
+        emit(rows, weights, *map(int, key.split("/")), signed=args.signed, vertex=args.vertex)
