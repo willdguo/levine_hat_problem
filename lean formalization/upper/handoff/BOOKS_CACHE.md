@@ -27,7 +27,7 @@ The 25 original multi-module ledger checks use `Projected.append_exact` to join 
 
 ## Checking independent parts
 
-The 43 regenerated ledgers have 287 independent targets once their shared dependencies are available. The partitioner assigns each arithmetic page, large endpoint tree or small combined check to exactly one worker. It estimates cost from the dimension, ticket count and number of saved search positions. The assignments depend only on the source files.
+The 43 regenerated ledgers have 279 independent targets once their shared dependencies are available. The partitioner assigns each arithmetic page, large endpoint tree or small combined check to exactly one worker. It estimates cost from the dimension, ticket count and number of saved search positions. The assignments depend only on the source files.
 
 ```sh
 python3 handoff/book_jobs.py --parts 8
@@ -235,4 +235,16 @@ python3 handoff/serial_lean.py --memory 2100 Levine.BookPairProjectedSound
     OrbitPrices*.lean OrbitSearch*.lean Row*.lean | sed '/^import /d'
 ) > "$scratch/Test.lean"
 lake env lean "$scratch/Test.lean"
+```
+
+Row 32 uses the reduced ledger in its final proof. The 888 singletons and 29,717 joint prices supply all the tickets requested in the guided replay. The generator keeps 27,915 of the 44,440 endpoint nodes, with 191 replayed subtrees and 174 transports. Use the following commands to reproduce the sources and recheck the final theorem.
+
+```sh
+scratch=$(mktemp -d)
+python3 handoff/book_guided.py 32 --directory "$scratch"
+for file in "$scratch"/*.lean
+do
+  cmp "$file" "Levine/ResidualTransfers/$(basename "$file")"
+done
+python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.Row0032
 ```
