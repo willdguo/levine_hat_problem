@@ -80,6 +80,12 @@ If some of the high bits remain unset, [the mask proof](../Levine/ChartWalshExce
 
 [The combined checker](../Levine/ChartWalshHybrid.lean) scans the missing bits. Every missing entry must pass a separate test on its own cut space. The generator may give it an arbitrary pointer into the proof data. A pointer is useful only if the proof works for that space. For instance, in chart 5/3065 the table and the price tree leave one lift, and an endpoint parity contradiction excludes it.
 
+## Checking many parity contradictions at once
+
+A single chart may have hundreds of possible cut spaces left after the price tests. We assign each one a block of $2^{r+4}$ bits. The bit for a cut says whether that cut belongs to the space. [The block operations](../Levine/PolarBatchGate.lean) let us check an equation on all blocks together, allowing different cuts and cycles in each block.
+
+[The column check](../Levine/PolarBatchColumns.lean) verifies that each proposed cut is present with the stated edge values and that each cycle is orthogonal to every cut in the block. [The contradiction proof](../Levine/PolarBatchProof.lean) then adds the product equations. In each block the variable coefficients vanish and the constant is odd. A search can use this contradiction only after checking that its actual cut space agrees with the selected block. The order of the blocks and any padding are immaterial to the argument.
+
 ## Reproduction
 
 The following examples run from the upper project. The Python generators use NumPy and propose witnesses. Each Lean module contains all the data needed to verify its theorem with the pinned toolchain.
@@ -89,6 +95,7 @@ python3 -B handoff/polar_walsh.py 5/2941
 python3 -B handoff/polar_walsh.py --signed 4/2930
 python3 -B handoff/compact_walsh.py 4/2676
 python3 -B handoff/bundle_walsh.py 5/1095 6/230 c5/3065
+python3 -B handoff/batch_polar.py 4/62
 python3 -B handoff/index_charts.py --commands
 lake build Levine.ChartWalshData.PivotSelection
 ```

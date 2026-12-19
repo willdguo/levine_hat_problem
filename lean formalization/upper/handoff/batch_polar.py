@@ -1,0 +1,154 @@
+"""Propose parallel parity checks for groups of cut spaces.
+
+The coefficient of each endpoint variable must vanish separately in
+every block. The only common data for the blocks are the chart, the
+number of cuts, and the pairs of indices used in the equations.
+"""
+from itertools import combinations
+
+from adaptive_walsh import packed
+from polar_walsh import conflict
+
+
+def basis(dual):
+    pivot = {}
+    rows = []
+    for x in dual:
+        y = x
+        while y and y.bit_length() in pivot:
+            y ^= pivot[y.bit_length()]
+        if y:
+            pivot[y.bit_length()] = y
+            rows.append(x)
+    return rows
+
+
+def produce(r, k, words, duals):
+    """Use one block per exception, padding to the next power of two."""
+    if not duals:
+        raise ValueError("no exceptional lifts")
+    p = (len(duals)-1).bit_length()
+    w = r + 4
+    normals, addresses, cycles = [], [], []
+    for dual in duals:
+        proof = conflict(words, dual)
+        if proof is None:
+            raise ValueError(f"no parity contradiction at {dual}")
+        ids, eqs = proof
+        normals.append(basis(dual))
+        addresses.append(ids)
+        cycles.append({(i,j): h for i,j,h in eqs})
+    width = max(map(len, normals))
+    s = max(map(len, addresses))
+
+    def field(xs):
+        xs = list(xs)
+        return packed(xs + [xs[-1]] * ((1 << p)-len(xs)), 16)
+
+    def column(xs, i):
+        return [v[i] if i < len(v) else 0 for v in xs]
+
+    masks = ",\n  ".join(field(column(normals,i)) for i in range(width))
+    cuts, system = [], []
+    for i in range(s):
+        a = column(addresses,i)
+        cuts.append(f"⟨fill {field(a)}, fill {field(words[j] for j in a)}⟩")
+    for i,j in combinations(range(s),2):
+        values = [eq.get((i,j),0) for eq in cycles]
+        if any(values):
+            system.append(f"⟨{i}, {j}, fill {field(values)}⟩")
+    cuts = ",\n  ".join(cuts)
+    system = ",\n  ".join(system)
+    return f"""open LocalDoubleCut.Polar.Batch
+
+private def fill := widen {w} {p} 0
+
+private def blocks := masks {w} {p} [
+  {masks}]
+
+private def casesByBlock : System {s} :=
+  ⟨![
+  {cuts}], [
+  {system}]⟩
+
+private theorem noGraph : casesByBlock.test {r} {k} {p} blocks = true := by kernel_check_true
+
+private def guard (a b : ℕ) := decide (a < {1<<p}) && (lane {w} a blocks == b)
+
+private theorem guard_ok : Pivot.Spaces.Safe {r} {k} guard :=
+  LocalDoubleCut.Polar.Batch.safe patterns{r} casesByBlock noGraph
+
+"""
+
+
+HEADER = "import Levine.PolarBatchData\n"
+
+
+def emit(rows, weights, r, k, out=None):
+    from adaptive_walsh import OUT, caps, choose, cuts
+    from pivot_walsh import plan_tree
+    import bundle_walsh
+    import parallel_pivot
+    import pivot_intervals
+    import quick_pivot
+    cost, bs, masks = rows[r,k]
+    raw = cuts(bs)
+    top = caps(raw, weights)
+    exceptions = {}
+
+    def missed(dual):
+        exceptions.setdefault(dual, len(exceptions))
+
+    ids = choose(top, weights, masks, on_missing=missed) or [0]
+    evidence = produce(r, k, list(map(int,raw)), list(exceptions))
+    code = plan_tree(top[:,ids], weights[ids], masks, exceptions)
+    used = sorted({j for j in code if j < 256})
+    ids = [ids[j] for j in used]
+    code = [used.index(j) if j < 256 else j for j in code]
+    certs = ",\n  ".join(f"⟨{packed(weights[j], 16)}, {packed(top[:, j], 32)}⟩" for j in ids)
+    blocks = ",\n  ".join(packed(code[i:i+256], 32) for i in range(0, len(code), 256))
+    name = f"Polar{r}_{k}"
+    body = f"""import Levine.Quotient.Archive.Dims{r}
+
+namespace Levine.ChartWalshPrice.{name}
+
+open Adaptive SpaceCensus
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+private def plan : Plan := ⟨{cost}, [
+  {certs}]⟩
+
+{evidence}private def hints : Guide := #[
+  {blocks}]
+
+private theorem valid_prices : fastValid {r} {k} plan = true := by kernel_check_true
+private theorem all_lifts : Pivot.Spaces.check {r} plan guard hints = true := by kernel_check_true
+
+theorem checked : PhysicalChartRanks.Checked (Archive.basis {r} {k}) :=
+  Pivot.Spaces.checked (Archive.dims{r} {k} (by decide) (by decide))
+    patterns{r} plan guard hints valid_prices
+    guard_ok all_lifts
+
+end Levine.ChartWalshPrice.{name}
+"""
+    try:
+        text = bundle_walsh.convert(body, r, k, exceptions)
+    except ValueError as exc:
+        if str(exc) != "no large three-dimensional images":
+            raise
+        split = pivot_intervals.split(body, 1300)
+        text = quick_pivot.quick(parallel_pivot.parallel(split))
+    print(name, len(ids), len(exceptions), len(code), flush=True)
+    ((out or OUT) / (name + ".lean")).write_text(HEADER + text)
+
+
+if __name__ == "__main__":
+    from argparse import ArgumentParser
+    from adaptive_walsh import data
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("keys", nargs="+", metavar="rank/index")
+    rows, weights = data()
+    for key in parser.parse_args().keys:
+        emit(rows, weights, *map(int, key.split("/")))
