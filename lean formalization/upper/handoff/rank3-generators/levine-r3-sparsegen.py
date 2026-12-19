@@ -42,8 +42,10 @@ out=[*[f'import Levine.RankThreeSparseData.Masks{i:02d}' for i in ps],'','namesp
   'def mask (k : Nat) := (blocks[k/1024]?.getD #[])[k%1024]?.getD 0','',
   '/-- Width 15 marks a cut outside the bank. Every used cut must have a',
   'smaller width and a certificate for that precise mask. -/',
-  'private def caps : Array Nat := #[']
-for k in range(0,len(caps),1024):out.append(f'  {hex(sum(w<<(4*i) for i,w in enumerate(caps[k:k+1024])))},')
-out[-1]=out[-1][:-1]+']'
-out+=['','def cap (c : Nat) := ((caps[c/1024]?.getD 0) >>> (4*(c%1024)))%16','','end Levine.RankThreeSparse']
+  'private def caps : Nat :=']
+for k in range(0,len(caps),4096):
+ block=sum(w<<(4*i) for i,w in enumerate(caps[k:k+4096]))
+ out.append(f'  ({hex(block)} <<< {4*k}) |||')
+out[-1]=out[-1][:-4]
+out+=['','def cap (c : Nat) := (caps >>> (4*c))%16','','end Levine.RankThreeSparse']
 write(P/'RankThreeSparseData.lean',out)

@@ -45,10 +45,11 @@ fold=lambda l:sum(v<<(16*i) for i,v in enumerate(l))
 ps=range((len(new)+95)//96)
 out=['import Levine.RankThreeCutProfiles',*[f'import Levine.RankThreeLowProfiles.Block{n:02d}' for n in ps],'',f'namespace {N}','open LowSigned','',
      'private def groups : Array (Array FastSheets.Bracket) := #'+seq('brackets'+str(n) for n in ps),'',
-     'private def keys : Array Nat := #[']
-for i in range(0,32768,32):out += [f'  {hex(fold(codes[i:i+32]))},']
-out[-1]=out[-1][:-1]+']'
-out+=['','def profile (cut : Nat) : Profile :=','  let id := ((keys[cut/32]?.getD 0) >>> (16*(cut%32)))%65536',
+     'private def keys : Nat :=']
+for i in range(0,32768,1024):
+    out.append(f'  ({hex(fold(codes[i:i+1024]))} <<< {16*i}) |||')
+out[-1]=out[-1][:-4]
+out+=['','def profile (cut : Nat) : Profile :=','  let id := (keys >>> (16*cut))%65536',
       '  if id < 8192 then RankThreeSigned.profileAt id else','    let n := id-8192','    let row := do',
       '      let group ← groups[n/96]?','      group[n%96]?', '    (row.map (fun b => b.original.profile)).getD (LowSigned.profile 0)','',f'end {N}']
 write(P/'RankThreeLowProfiles.lean',out)
