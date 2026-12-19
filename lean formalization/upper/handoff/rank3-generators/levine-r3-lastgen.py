@@ -52,6 +52,7 @@ out+=['','private def rowAt (k : ℕ) : Option Verified := do',
       '  | some row =>',
       '    have eq : row.val.cube.val.chart = k.val := by simpa [selected, entry] using h',
       '    rw [← eq]',
-      '    exact checkedRow row (by rw [eq]; exact k.isLt)','',
+      '    intro n i j',
+      '    exact checkedRow row (by rw [eq]; exact k.isLt) i j','',
       'end Levine.RankThreeMass26Signed','']
 (P/'RankThreeMass26SignedRows.lean').write_text('\n'.join(out))

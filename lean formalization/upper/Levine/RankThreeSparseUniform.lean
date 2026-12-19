@@ -39,6 +39,9 @@ private theorem sum_bound {α : Type} (xs : List α) (p : α → Bool) (f g : α
     have head := bound x (List.mem_cons_self)
     cases h : p x <;> simp [h] <;> omega
 
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 12000000 in
+set_option exponentiation.threshold 4096 in
 theorem sound (L : Layout) (bank : ℕ → Profile) (tags : Array ℕ) (mask exception : ℕ)
     (verified : check L bank tags mask exception = true)
     (caps : ∀ c < 32768, capTest bank c = true) : L.uniformOK bank tags exception = true := by
@@ -88,7 +91,8 @@ theorem sound (L : Layout) (bank : ℕ → Profile) (tags : Array ℕ) (mask exc
       rw [total]
       rw [part] at localCap
       omega
-  · have h : nativeMask.testBit k = false := by simp [nativeMask,Nat.testBit_two_pow_sub_one,hk]
+  · have h : nativeMask.testBit k = false :=
+      (Nat.testBit_two_pow_sub_one 1024 k).trans (decide_eq_false hk)
     simp [h]
 
 end Levine.RankThreeSparse

@@ -1,5 +1,6 @@
 import Levine.PhysicalStarParity
 import Levine.PhysicalCutMaskStars
+import Levine.GradientMask
 
 /-! If every vertex star has even parity on a set of slots, then every
 cut has even parity there. One odd cut of the proposed cut space
