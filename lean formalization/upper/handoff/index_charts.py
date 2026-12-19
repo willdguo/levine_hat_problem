@@ -61,6 +61,8 @@ def commands(names):
             calls["paged_walsh --guarded"].append(key)
         elif text.startswith("import Levine.LocalDoubleFrameSearch\n"):
             calls["star_walsh --frames" + sections].append(key)
+        elif text.startswith("import Levine.LocalDoubleSixPage\n"):
+            calls["star_walsh --six-pages" + sections].append(key)
         elif text.startswith("import Levine.LocalDoubleSix\n"):
             calls["star_walsh --six" + sections].append(key)
         elif text.startswith("import Levine.LocalDoubleFivePage\n"):
@@ -72,7 +74,9 @@ def commands(names):
         elif text.startswith(("import Levine.ChartWalshStarPacked\n", "import Levine.ChartWalshStarPages\n")):
             calls["star_walsh" + sections].append(key)
         elif text.startswith("import Levine.PolarBatchData\n"):
-            if "import Levine.ChartWalshVertex" in text:
+            if "import Levine.ChartWalshVertexPlanes" in text:
+                calls["batch_polar --vertex --planes"].append(key)
+            elif "import Levine.ChartWalshVertex" in text:
                 calls["batch_polar --vertex"].append(key)
             else:
                 calls["batch_polar --signed" if kind == "SignedPivot" else "batch_polar"].append(key)

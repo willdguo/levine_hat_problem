@@ -98,7 +98,7 @@ def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=
     default = np.zeros(len(weights), dtype=bool)
     ext, stars, choices, exceptions = {}, {}, {}, {}
     def place(key, d, xs, f, reused):
-        if page_pivots is not None and d == 4:
+        if page_pivots is not None and d == 4 and r == 5:
             import five_walsh
             full = xs
             ss = [1, 2, 4, 8]
@@ -120,7 +120,17 @@ def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=
             visible, bad = frame_walsh.obstruction(words, bases()[key], xs)
             xs = xs[:,visible]
         sel, missing = select(f, xs, reused)
-        if page_pivots is not None and d == 4:
+        if page_pivots is not None and d == 4 and r == 6:
+            import six_walsh
+            # At rank six a price often covers an entire page. Seek
+            # contractions just for addresses that still need a proof.
+            ss = [1, 2, 4, 8]
+            failed = xs[:, missing]
+            active = np.ones(len(missing), dtype=bool)
+            page_pivots[key[1]] = six_walsh.pivots(words, ss, failed, active)
+            if len(missing):
+                missing = missing[six_walsh.permitted(words, ss, failed)]
+        if page_pivots is not None and d == 4 and r == 5:
             active = np.ones(full.shape[1], dtype=bool)
             for j in sel:
                 active &= (f[full, j].sum(axis=0) < 0)
@@ -229,29 +239,30 @@ private def address : ℕ → ℕ → ℕ
 private def lastPlan := pool.extend plan 66
 """
     if page_pivots is not None:
-        assert r == 5
-        base = [sum(((int(words[16 << j]) >> e) & 1) << j for j in range(5))
+        assert r in (5, 6)
+        method = 'Five' if r == 5 else 'Six'
+        base = [sum(((int(words[16 << j]) >> e) & 1) << j for j in range(r))
                 for e in range(15)]
-        columns = ",\n  ".join(route(5, [j for j in range(4) if (v >> j) & 1])
+        columns = ",\n  ".join(route(r, [j for j in range(4) if (v >> j) & 1])
                                for v in range(1, 16))
-        pivots = "\n".join(f"  | {y} => {page_pivots[y]}" for y in range(16))
+        pivots = "\n".join(f"  | {y} => {page_pivots[y]}" for y in range(count))
         return shared + f"""
-private def columns : LocalDoubleCut.Full.Table 5 20 := ⟨!{base}, ![
+private def columns : LocalDoubleCut.Full.Table {r} {4*r} := ⟨!{base}, ![
   {columns}]⟩
-private def pivots : ℕ → List LocalDoubleCut.Five.Pivot
+private def pivots : ℕ → List LocalDoubleCut.{method}.Pivot
 {pivots}
   | _ => []
 private theorem columns_ok : columns.valid {k} scheme.basis = true := by kernel_check_true
-private theorem routes_ok : LocalDoubleCut.Five.Page.routesOk columns layout = true :=
+private theorem routes_ok : LocalDoubleCut.{method}.Page.routesOk columns layout = true :=
   by kernel_check_true
 private def checkPage :=
-  LocalDoubleCut.Five.Page.test grid4.rotate columns layout scheme lastPlan
+  LocalDoubleCut.{method}.Page.test grid4.rotate columns layout scheme lastPlan
     pagePrices pivots guard address
 
 {pages}
 
-private theorem full : Star.Resolved 5 {k} lastPlan guard 66 :=
-  LocalDoubleCut.Five.Page.resolved (rot:=grid4.rotate) layout4.rotate patterns5
+private theorem full : Star.Resolved {r} {k} lastPlan guard 66 :=
+  LocalDoubleCut.{method}.Page.resolved (rot:=grid4.rotate) layout4.rotate patterns{r}
     columns layout scheme lastPlan pagePrices pivots guard address
     columns_ok routes_ok order split_ok inverse
     {completed}
@@ -311,7 +322,7 @@ private theorem resolved{p} : Star.Resolved 4 {k} (pool.extend plan {p}) guard {
     return text, proof
 
 
-def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False, frames=False, five=False, packed=False, six=False):
+def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False, frames=False, five=False, packed=False, six=False, six_pages=False):
     import batch_polar
     pages = len(rows[r,k][2]) == 67
     if six and (r != 5 or len(rows[r,k][2]) < 66):
@@ -319,7 +330,9 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False, frames=F
     five = five or (six and pages)
     if five and (r != 5 or not pages):
         raise ValueError("the rank-five contraction needs the full image")
-    page_pivots = {} if five else None
+    if six_pages and (r != 6 or not pages):
+        raise ValueError("six-dimensional pages require rank six and the full image")
+    page_pivots = {} if five or six_pages else None
     if frames and r != 4:
         raise ValueError("the contraction tables require rank four")
     contracted = contracted or (frames and len(rows[r,k][2]) >= 66)
@@ -387,9 +400,13 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
         if graphic:
             text = "import Levine.LocalDoubleFull\n" + text
             text += graphic_proof(k, words, choices, misses)
+            if packed and "Section.Packet" in evidence:
+                text = section_batch.split_graphics(text, k, misses)
         else:
             if five:
                 text = "import Levine.LocalDoubleFivePage\n" + text
+            if six_pages:
+                text = "import Levine.LocalDoubleSixPage\n" + text
             text += page_proof(r, choices, misses, page_pivots, words, k)
     hints = [0]*67
     patterns = []
@@ -479,7 +496,7 @@ end Levine.ChartWalshPrice.{name}
         text = text[:text.index("private theorem covered")] + text[text.index("theorem checked :"):]
         text = text.replace("Star.checked_of_tests", "Star.checked_of_resolved").replace(
             "bank covered", f"bank {combine(parts)} (Star.resolved_of_pages full)")
-    if graphic or five:
+    if graphic or five or six_pages:
         text = text.replace("(Star.resolved_of_pages full)", "full")
     (out / (name + ".lean")).write_text(text)
 
@@ -494,7 +511,8 @@ if __name__ == "__main__":
     parser.add_argument("--packed", action="store_true",
                         help="check linear-section losses for many masks per packet")
     parser.add_argument("--six", action="store_true")
+    parser.add_argument("--six-pages", action="store_true")
     args = parser.parse_args()
     rows, weights = data()
     for key in args.keys:
-        emit(rows, weights, *map(int, key.split("/")), graphic=args.graphic, contracted=args.contracted, frames=args.frames, five=args.five, packed=args.packed, six=args.six)
+        emit(rows, weights, *map(int, key.split("/")), graphic=args.graphic, contracted=args.contracted, frames=args.frames, five=args.five, packed=args.packed, six=args.six, six_pages=args.six_pages)

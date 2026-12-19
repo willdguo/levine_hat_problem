@@ -146,6 +146,10 @@ The [five-dimensional page test](../Levine/LocalDoubleFivePage.lean) can first d
 
 For rank six, each lift has two high bits. Their eight bits specify one of 256 pages. The 16 remaining bits specify one of 65,536 columns on the page. Lean checked all 16,777,216 possibilities for chart 6/253.
 
+The `--six-pages` option also permits [pairs of edge contractions on a page](../Levine/LocalDoubleSixPage.lean). The [column calculation](../Levine/LocalDoubleSixPageColumns.lean) combines the four address bits with the two fixed bits of each lift. The graph test uses the resulting six coordinates. A missed price on a permitted address must still pass the guard at its original 24-bit address.
+
+For a large rank-four check, [the split scan](../Levine/LocalDoubleFullSplit.lean) lets Lean verify the residual address mask in pieces. The proof first identifies that mask exactly. Each split assigns its low and high bits to the two children, so a missed address cannot disappear between blocks.
+
 Some charts require more than prices. [The inverse address proof](../Levine/ChartWalshPageSparse.lean) checks the reconstruction on unit vectors and extends it by linearity. For every missing price bit, the checker reconstructs the lift, computes the corresponding cut-space mask, and tests the proposed obstruction on that exact mask. [The combined theorem](../Levine/ChartWalshPageEither.lean) also requires coverage of the smaller images.
 
 ## Reproduction

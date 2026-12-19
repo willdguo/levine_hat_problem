@@ -34,6 +34,11 @@ def table(words, ss):
 
 
 def columns(words, ss, freqs):
+    if len(words) == 1024:
+        assert list(ss) == [1, 2, 4, 8] and len(freqs) == 16
+        base = [sum(((int(words[16 << j]) >> e) & 1) << j for j in range(6))
+                for e in range(15)]
+        return (freqs[1:] >> 4) ^ np.asarray(base, dtype=np.int32)[:, None]
     _, base, upper, blocks = coordinates(words, ss)
     rows = [sum(1 << j for j in block) for block in blocks]
     return ((freqs[rows] >> 4) ^ np.array(base, dtype=np.int32)[:, None] ^
