@@ -52,7 +52,8 @@ theorem listed_of_profile (bank : ℕ → LowSigned.Profile)
       exact ⟨⟨⟨reads, RankThreeSparse.sound q.layout bank q.tags
         (RankThreeSparse.mask (target v)) q.exception sparse
         caps⟩, individual⟩, terminal⟩
-    obtain ⟨z, c, real⟩ := LowUnsigned.normalize_of_transport (PhysicalWideMoves.transport moveOK)
+    obtain ⟨transport⟩ := PackedMoves.sound moveOK
+    obtain ⟨z, c, real⟩ := LowUnsigned.normalize_of_transport transport
       q.layout (LowUnsigned.facts_of_check shape) i j carried
     have mem := q.terminal_of_matrix bank cost links prices z real (c.selector f)
       (GraphRelabel.high_change c i j f high)
