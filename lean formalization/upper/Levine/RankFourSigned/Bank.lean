@@ -33,7 +33,7 @@ open LowSigned
 
 private def cuts : Array (Array Sheets.Bracket) := #[Cuts.part00, Cuts.part01, Cuts.part02, Cuts.part03, Cuts.part04, Cuts.part05, Cuts.part06, Cuts.part07, Cuts.part08, Cuts.part09, Cuts.part10, Cuts.part11, Cuts.part12, Cuts.part13, Cuts.part14, Cuts.part15, Cuts.part16, Cuts.part17, Cuts.part18, Cuts.part19, Cuts.part20, Cuts.part21, Cuts.part22, Cuts.part23, Cuts.part24, Cuts.part25, Cuts.part26, Cuts.part27]
 
-def bank (i : ℕ) : Profile :=
+def bank (i : Nat) : Profile :=
   if i < 2048 then profile i else
     let n := i - 2048
     let result := do

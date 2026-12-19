@@ -2,6 +2,7 @@ import Levine.LowSignedMatrixRecord
 import Levine.LowUnsignedGeometry
 import Levine.LowStarChart
 import Levine.RawPhysical.Tables
+import Levine.VisibleCensus
 
 /-! A physical star multiset can realize several published orientations.
 The uniform price covers the unmarked orientations. Each marked orientation

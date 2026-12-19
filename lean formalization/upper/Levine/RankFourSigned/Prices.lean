@@ -68,7 +68,7 @@ private def price18 : MatrixProfile :=
 private def price19 : MatrixProfile :=
   ⟨⟨0x31a3d0000000000000000000000000002a0640000000000000000000000000002ada500000000000392fd00000000000346fe, 0x6613b0008e1060009f43800054e090005f4a300094d9e000987a00005baa10005e76200095adf00097a5f0005c7e2000baf44000392fd000f4241⟩, by kernel_check_true⟩
 
-def prices : ℕ → MatrixProfile
+def prices : Nat → MatrixProfile
   | 0 => price0
   | 1 => price1
   | 2 => price2
