@@ -21,6 +21,8 @@ Here a rule takes an entire infinite sequence of bits as input and returns a nat
 
 In dimension five, Lean rules out all 1,808 representatives of mass at least 110. At full cut rank, the shortest representative of each coset is an actual cut. The resulting distinct cuts give a lower bound on the total distance penalty. At smaller cut rank, counting the edges incident to each vertex gives the required estimate. [Full-rank argument](Levine/FullCutMass.lean) · [Dimension-five theorem](Levine/FullCutCharts.lean)
 
+Lean has verified [1,288 rank-six layouts](handoff/RANK6_SIGNED.md). Relabeling the hats reduces these to 34 canonical layouts, each with 1,024 normalized orientations. These proofs apply once a graph has been shown to realize one of the layouts.
+
 **Dimension seven is complete.** Lean proves `PhysicalRemainder.seven_complete` for every one of the 37 representatives. The first price checks cover 31 of them. The proofs for the last six combine bounds on whole families of linear maps with graph and orientation tests. The theorem allows additional hats outside the graph. [First 31 rows](Levine/RankSevenPhysicalRows.lean) · [Last row](Levine/RankSevenTwo/Checked.lean) · [Combined proof](Levine/PhysicalRemainder.lean)
 
 A short-cut count and a weighted vertex-degree inequality give the first graph tests. Lean has checked all 530 selected short-cut rows and all 1,956 selected weighted rows. The latter comprise 149 rows in dimension three and [1,807 in dimension four](Levine/WeightedStarData/Complete.lean). A further test assigns a price to a marked edge. Lean verifies this test on all 166 selected representatives in dimension three and all 413 selected representatives in dimension four. [Short-cut estimate](Levine/SmallCutBound.lean) · [Weighted degree inequality](Levine/WeightedStarBudget.lean) · [Dimension-three marked rows](Levine/RankThreeSingleCharts.lean) · [Dimension-four marked rows](Levine/RankFourMarkedData/All.lean)
@@ -28,8 +30,8 @@ A short-cut count and a weighted vertex-degree inequality give the first graph t
 | Quotient dimension | Representatives still requiring a graph proof |
 | --- | --- |
 | 3 | Exactly 419 |
-| 4 | Exactly 1,734 |
-| 5 | Exactly 1,480 |
+| 4 | Exactly 1,722 |
+| 5 | Exactly 1,478 |
 | 6 | Exactly 263 |
 | 7 | 0 |
 
