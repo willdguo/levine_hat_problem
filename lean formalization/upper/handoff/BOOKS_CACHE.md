@@ -22,3 +22,14 @@ A ticket can mention up to eight directed edges. Many tickets use the same dimen
 Most long ledgers use `ResidualTransfers/TaggedWindows.lean`. Each joint ticket has a natural number encoding of up to eight directed edges, with eleven bits per edge. Dropping the low eleven bits gives the next suffix. Consecutive tickets often share suffixes. The new check evaluates a common suffix via the same function of its numerical tag and starting plane. The lemmas `span_eq` and `sumCode_eq` recover the original dimension and sum for every encoded list, including a truncated list of eight edges. The proof `tagged_eq` then recovers the original test for any ticket. Single-edge tickets follow the original cached path.
 
 The 25 ledgers spanning several modules use `Projected.append_exact` to join adjacent ranges. Explicit integer endpoints prevent Lean from unfolding a long preceding batch during unification. In the project directory, `python3 handoff/book_ranges.py` regenerates these joins and checks that all leaf intervals are adjacent and cover the declared length. This script is optional. Lean independently checks each join and the physical certificate for each row.
+
+## Checking independent parts
+
+The 43 regenerated ledgers have 304 independent targets once their shared dependencies are available. The partitioner assigns each arithmetic page, large endpoint tree or small combined check to exactly one worker. It estimates cost from the dimension, ticket count and number of saved search positions. The assignments depend only on the source files.
+
+```sh
+python3 handoff/book_jobs.py --parts 8
+python3 handoff/book_jobs.py --parts 8 --part 3 --run
+```
+
+The first command lists all assignments without building. The second runs the third assignment through the serial Lake driver. Use separate checkouts for concurrent workers. Partition reports help locate failures. To establish the theorem in one environment, build `CurrentDiagramProof` and inspect the axiom report as above.

@@ -23,7 +23,7 @@ import Levine.UpperScreened
 import Levine.UpperScreenedMixed
 import Levine.CertifiedCensusCounts
 import Levine.UpperBookRemainder
-import Levine.UpperProgress
+import Levine.UpperRemaining
 import Levine.CurrentGraphCounts
 import Levine.AffinePrefixEleven
 import Levine.PhysicalFourierBounds

@@ -16,10 +16,11 @@ import tarfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent / "Levine"
-SINGLES = [(4, 52), (5, 17), (6, 7), (6, 12), (6, 94), (6, 107), (6, 125), (6, 297), (6, 436), (6, 474), (6, 479)]
+SINGLES = [(4, 52), (4, 1949), (5, 17), (6, 7), (6, 12), (6, 94), (6, 107), (6, 125), (6, 297), (6, 436), (6, 474), (6, 479)]
 # Groups share an import header, but keep a separate theorem for every row.
 BATCHES = {
     "R5Batch1": (5, [4108, 4171, 1185, 372, 3507, 702, 2548, 2920]),
+    "R6Batch1": (6, [521, 390, 641, 146, 50]),
 }
 GEOMETRY = {4: "four", 5: "five", 6: "six"}
 
