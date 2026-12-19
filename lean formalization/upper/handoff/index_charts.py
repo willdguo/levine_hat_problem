@@ -59,6 +59,8 @@ def commands(names):
             sections = " --packed-rates"
         if "import Levine.PolarSectionFast\n" in text:
             sections = " --fast-packets"
+        if "import Levine.PolarSectionScores\n" in text:
+            sections = " --priced-packets"
         if text.startswith("import Levine.ChartWalshPageChoice\n"):
             calls["paged_walsh"].append(key)
         elif text.startswith("import Levine.ChartWalshPageEither\n"):

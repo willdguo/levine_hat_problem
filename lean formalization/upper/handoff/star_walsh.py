@@ -324,8 +324,9 @@ private theorem resolved{p} : Star.Resolved 4 {k} (pool.extend plan {p}) guard {
 
 def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
          frames=False, five=False, packed=False, six=False, six_pages=False,
-         packed_rates=False, fast_packets=False):
+         packed_rates=False, fast_packets=False, priced_packets=False):
     import batch_polar
+    fast_packets = fast_packets or priced_packets
     packed_rates = packed_rates or fast_packets
     packed = packed or packed_rates
     pages = len(rows[r,k][2]) == 67
@@ -355,7 +356,8 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
             if packed:
                 import section_batch
                 evidence = section_batch.signed_cases(
-                    r, k, words, misses, packed_rates=packed_rates, fast_packets=fast_packets)
+                    r, k, words, misses, packed_rates=packed_rates, fast_packets=fast_packets,
+                    priced_packets=priced_packets)
             else:
                 evidence = batch_polar.signed_cases(r, k, words, misses)
     else:
@@ -401,6 +403,8 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
         base = "PolarSectionRates" if packed_rates else "PolarSectionBatch"
         if fast_packets:
             base = "PolarSectionFast"
+        if priced_packets:
+            base = "PolarSectionScores"
         text = text.replace("import Levine.PolarSectionColumns\n", f"import Levine.{base}\n")
     if pages:
         text = "import Levine.ChartWalshStarPages\n" + text
@@ -521,6 +525,8 @@ if __name__ == "__main__":
                         help="use packets and verify the loss tables in parallel by character")
     parser.add_argument("--fast-packets", action="store_true",
                         help="use packed rates and broadcast gate bits by shift and subtraction")
+    parser.add_argument("--priced-packets", action="store_true",
+                        help="use fast packets and verify gains once for every packet")
     parser.add_argument("--six", action="store_true")
     parser.add_argument("--six-pages", action="store_true")
     args = parser.parse_args()
@@ -529,4 +535,5 @@ if __name__ == "__main__":
         emit(rows, weights, *map(int, key.split("/")), graphic=args.graphic,
              contracted=args.contracted, frames=args.frames, five=args.five,
              packed=args.packed, six=args.six, six_pages=args.six_pages,
-             packed_rates=args.packed_rates, fast_packets=args.fast_packets)
+             packed_rates=args.packed_rates, fast_packets=args.fast_packets,
+             priced_packets=args.priced_packets)

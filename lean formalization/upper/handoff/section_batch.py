@@ -248,8 +248,9 @@ private def block{ix} : Section.Block {r} {k} := ⟨ledger{ledger}, packet{ix}, 
 
 
 def _packets(r, k, words, records, exceptions, max_lanes, name="guard",
-             packed_rates=False, fast_packets=False):
+             packed_rates=False, fast_packets=False, priced_packets=False):
     assert 1 <= max_lanes <= 1024
+    fast_packets = fast_packets or priced_packets
     packed_rates = packed_rates or fast_packets
     groups = defaultdict(list)
     target_maps = defaultdict(lambda: defaultdict(lambda: defaultdict(int)))
@@ -274,13 +275,21 @@ def _packets(r, k, words, records, exceptions, max_lanes, name="guard",
                 # Section.guard reserves ten low bits for the lane.
                 exceptions[dual] = 1024 * ix + u
             defs.append(_packet(r, k, words, ix, numbers[weights], lanes, fast_packets))
-            names.append(f"block{ix}")
-    return "".join(defs) + f"""private def packets : List (Section.Block {r} {k}) := [{', '.join(names)}]
+            if priced_packets:
+                defs.append(f"""private theorem paid{ix} : Section.Scores.paid block{ix} = true :=
+  by kernel_check_true
 
-private def {name} := Section.guard packets
+""")
+                names.append(f"⟨block{ix}, ⟨paid{ix}⟩⟩")
+            else:
+                names.append(f"block{ix}")
+    api, entry = ("Section.Scores", "Priced") if priced_packets else ("Section", "Block")
+    return "".join(defs) + f"""private def packets : List ({api}.{entry} {r} {k}) := [{', '.join(names)}]
+
+private def {name} := {api}.guard packets
 
 private theorem {name}_ok : Pivot.Spaces.Safe {r} {k} {name} :=
-  Section.safe patterns{r} packets
+  {api}.safe patterns{r} packets
 
 """
 
@@ -308,7 +317,7 @@ private theorem {name}_ok : Pivot.Spaces.Safe {r} {k} {name} := by
 
 
 def signed_cases(r, k, words, exceptions, max_lanes=256, packed_rates=False,
-                 fast_packets=False):
+                 fast_packets=False, priced_packets=False):
     """Drop-in alternative to batch_polar.signed_cases, including tickets."""
     words = list(map(int, words))
     impossible, records, tickets = [], {}, {}
@@ -328,14 +337,15 @@ def signed_cases(r, k, words, exceptions, max_lanes=256, packed_rates=False,
         exceptions[dual] = 2 * tickets.setdefault((ticket, mask), len(tickets)) + 1
     if records and not impossible and not tickets:
         return _packets(r, k, words, records, exceptions, max_lanes,
-                        packed_rates=packed_rates, fast_packets=fast_packets)
+                        packed_rates=packed_rates, fast_packets=fast_packets,
+                        priced_packets=priced_packets)
     if impossible:
         text = batch_polar.produce(r, k, words, impossible).replace("guard", "blockGate")
     else:
         text = _empty(r, k, "blockGate")
     if records:
         text += _packets(r, k, words, records, exceptions, max_lanes, "signedGate",
-                         packed_rates, fast_packets)
+                         packed_rates, fast_packets, priced_packets)
         for dual in records:
             exceptions[dual] = 4 * exceptions[dual] + 2
     else:
