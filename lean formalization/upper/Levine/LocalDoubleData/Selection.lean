@@ -8,8 +8,10 @@ import Levine.LocalDoubleData.R5K17
 import Levine.LocalDoubleData.R6K7
 import Levine.LocalDoubleData.R6K12
 import Levine.LocalDoubleData.R6K94
+import Levine.LocalDoubleData.R6K103
 import Levine.LocalDoubleData.R6K107
 import Levine.LocalDoubleData.R6K125
+import Levine.LocalDoubleData.R6K290
 import Levine.LocalDoubleData.R6K297
 import Levine.LocalDoubleData.R6K436
 import Levine.LocalDoubleData.R6K474
@@ -95,11 +97,15 @@ private def entries : CensusTable.Tree Row :=
   (.fork 5
   (.leaf ⟨6, 94, R6K94.result⟩)
   (.fork 4
-  (.leaf ⟨6, 107, R6K107.result⟩)
+  (.fork 3
+  (.leaf ⟨6, 103, R6K103.result⟩)
+  (.leaf ⟨6, 107, R6K107.result⟩))
   (.leaf ⟨6, 125, R6K125.result⟩))))
   (.leaf ⟨6, 146, R6K146.result⟩))
   (.fork 7
-  (.leaf ⟨6, 297, R6K297.result⟩)
+  (.fork 3
+  (.leaf ⟨6, 290, R6K290.result⟩)
+  (.leaf ⟨6, 297, R6K297.result⟩))
   (.fork 6
   (.fork 5
   (.leaf ⟨6, 390, R6K390.result⟩)
