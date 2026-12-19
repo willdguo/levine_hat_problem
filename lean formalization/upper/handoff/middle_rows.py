@@ -36,6 +36,9 @@ BATCHES = {
     "R4Batch7": (4, [471, 3502, 1277, 2832, 2885, 4215, 88, 501, 901, 900, 2863, 3512, 5135, 1159]),
     "R5Batch7": (5, [2473, 3662, 220, 1178, 820, 3379, 2553, 3926]),
     "R4Batch8": (4, [1479, 3597, 3069, 4332, 2891, 4031, 775, 2066, 2820, 2842, 2979, 5014, 904, 2404]),
+    "R4Batch9": (4, [540, 324, 497, 515, 884, 906, 918, 933, 1190, 1336, 1531, 2048, 2072, 2381, 2684, 2853]),
+    "R4Batch10": (4, [2984, 3895, 3961, 4097, 4625, 4657, 4709, 4820, 5111, 5190, 5243, 5733, 245, 317, 423, 425]),
+    "R4Batch11": (4, [547, 606, 796, 1432, 1435, 1706, 2031, 2173, 2318, 2476, 2629, 2649, 2765, 2922, 3170]),
 }
 GEOMETRY = {4: "four", 5: "five", 6: "six"}
 
@@ -254,7 +257,7 @@ def patterns(words, example):
     return next(values for u, values in minimal_patterns() if u & mask == u)
 
 
-def precheck(src, offers, witnesses, compact, cached):
+def precheck(src, offers, witnesses, compact, cached, shared):
     # Split large receipts into manageable kernel reductions. Concatenation
     # leaves the indices used by the routing table unchanged.
     r, k, mass = src["r"], src["k"], src["m"]
@@ -266,6 +269,9 @@ def precheck(src, offers, witnesses, compact, cached):
         import_path = ("import Levine.LocalDoubleCached\n" if cached
                        else "import Levine.LocalDoublePackedMinor\n")
         validator = "data_of_cached" if cached else "data_of_concise"
+        if shared:
+            import_path = "import Levine.LocalDoubleReuse\n"
+            validator = "data_of_shared"
         words = chart(r, k, mass)
         hints = [patterns(words, v) for v in src["geos"].values()]
     parts = max(1, (len(offers) + price_limit - 1) // price_limit,
@@ -303,10 +309,10 @@ private theorem valid : Fast.{proof} {mass} {k} cert = true :=
     return import_path or "import Levine.LocalDoubleBatch\n", "\n\n".join(definitions)
 
 
-def module(src, direct=False, compact=False, cached=False):
+def module(src, direct=False, compact=False, cached=False, shared=False):
     r, k, mass = src["r"], src["k"], src["m"]
     offers, witnesses, path, early = inputs(src)
-    batch, checks = precheck(src, offers, witnesses, compact, cached)
+    batch, checks = precheck(src, offers, witnesses, compact, cached, shared)
     validity = "valid" if compact else "(Fast.data_of_precheck cert valid)"
     prune = early and not direct
     check = "trimmed" if prune else "routed"
@@ -480,9 +486,13 @@ def emit(group, rows, direct=False):
         original.update((rank, k) for k in ids)
     uncached = original | {(r, k) for name in ("R4Batch6", "R5Batch6")
                            for r, ids in [BATCHES[name]] for k in ids}
+    prior = uncached | {(r, k) for name in ("R4Batch7", "R4Batch8", "R4Batch9",
+                                              "R4Batch10", "R4Batch11", "R5Batch7")
+                        for r, ids in [BATCHES[name]] for k in ids}
     headers, bodies = {}, []
     for key in group:
-        header, body = module(rows[key], direct, key not in original, key not in uncached).split("\n\n", 1)
+        header, body = module(rows[key], direct, key not in original,
+                              key not in uncached, key not in prior).split("\n\n", 1)
         headers.update(dict.fromkeys(header.splitlines()))
         bodies.append(body)
     return "\n".join(headers) + "\n\n" + "\n".join(bodies)

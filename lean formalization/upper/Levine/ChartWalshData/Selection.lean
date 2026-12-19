@@ -21,6 +21,12 @@ import Levine.ChartWalshData.Group4_4547
 import Levine.ChartWalshData.Group4_2647
 import Levine.ChartWalshData.Group4_3530
 import Levine.ChartWalshData.Group4_5065
+import Levine.ChartWalshData.Group4_5012
+import Levine.ChartWalshData.Group4_3115
+import Levine.ChartWalshData.Group4_4002
+import Levine.ChartWalshData.Group4_2704
+import Levine.ChartWalshData.Group4_880
+import Levine.ChartWalshData.Group4_1802
 
 namespace Levine.MiddleRankIndex
 
@@ -99,7 +105,40 @@ def walsh : (r : ℕ) → Verified r
       Verified.single ChartWalshPrice.Adaptive.checked4_5950,
       Verified.single ChartWalshPrice.Adaptive.checked4_3154,
       Verified.single ChartWalshPrice.Adaptive.checked4_3822,
-      Verified.single ChartWalshPrice.Adaptive.checked4_5683]
+      Verified.single ChartWalshPrice.Adaptive.checked4_5683,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5012,
+      Verified.single ChartWalshPrice.Adaptive.checked4_434,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5048,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2340,
+      Verified.single ChartWalshPrice.Adaptive.checked4_1875,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2528,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3115,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3298,
+      Verified.single ChartWalshPrice.Adaptive.checked4_481,
+      Verified.single ChartWalshPrice.Adaptive.checked4_206,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3119,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3617,
+      Verified.single ChartWalshPrice.Adaptive.checked4_4002,
+      Verified.single ChartWalshPrice.Adaptive.checked4_1215,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2835,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2935,
+      Verified.single ChartWalshPrice.Adaptive.checked4_4592,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5682,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2704,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2974,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5749,
+      Verified.single ChartWalshPrice.Adaptive.checked4_833,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2478,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5751,
+      Verified.single ChartWalshPrice.Adaptive.checked4_880,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5746,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2482,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3254,
+      Verified.single ChartWalshPrice.Adaptive.checked4_4660,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3638,
+      Verified.single ChartWalshPrice.Adaptive.checked4_1802,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3658,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3039]
   | 5 => Verified.ofList [
       Verified.single ChartWalshPrice.Adaptive.checked5_460,
       Verified.single ChartWalshPrice.Adaptive.checked5_1094,

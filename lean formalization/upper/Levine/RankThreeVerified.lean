@@ -1,0 +1,87 @@
+import Levine.MarkedCensusThree
+import Levine.MiddleRankIndex
+import Levine.RankThreeExteriorRows.Block00
+import Levine.RankThreeExteriorRows.Block01
+import Levine.RankThreeExteriorRows.Block02
+import Levine.RankThreeExteriorRows.Block03
+import Levine.RankThreeExteriorRows.Block04
+import Levine.RankThreeExteriorRows.Block05
+import Levine.RankThreeExteriorRows.Block06
+import Levine.RankThreeExteriorRows.Block07
+import Levine.RankThreeExteriorRows.Block08
+import Levine.RankThreeExteriorRows.Block09
+import Levine.RankThreeExteriorRows.Block10
+import Levine.RankThreeExteriorRows.Block11
+import Levine.RankThreeExteriorRows.Block12
+import Levine.RankThreeExteriorRows.Block13
+import Levine.RankThreeExteriorRows.Block14
+import Levine.RankThreeExteriorRows.Block15
+
+/-! The chart number comes from each verified record itself.
+If the same number occurs in two collections it still contributes one bit. -/
+namespace Levine.RankThreeVerified
+
+open SpaceCensus PhysicalChartRanks MiddleRankIndex
+
+private def collect {α : Type} (blocks : List (Array α)) (key : α → ℕ)
+    (sound : ∀ x, key x < Archive.count 3 → Checked (Archive.basis 3 (key x))) :
+    Verified 3 :=
+  Verified.ofList (blocks.map fun block =>
+    Verified.ofList (block.toList.map fun x =>
+      if h : key x < Archive.count 3 then Verified.single (sound x h)
+      else Verified.empty 3))
+
+def index : Verified 3 := Verified.ofList [
+  collect [RankThreeExteriorCharts.exteriorBlock0,
+           RankThreeExteriorCharts.exteriorBlock1,
+           RankThreeExteriorCharts.exteriorBlock2,
+           RankThreeExteriorCharts.exteriorBlock3,
+           RankThreeExteriorCharts.exteriorBlock4,
+           RankThreeExteriorCharts.exteriorBlock5,
+           RankThreeExteriorCharts.exteriorBlock6,
+           RankThreeExteriorCharts.exteriorBlock7,
+           RankThreeExteriorCharts.exteriorBlock8,
+           RankThreeExteriorCharts.exteriorBlock9,
+           RankThreeExteriorCharts.exteriorBlock10,
+           RankThreeExteriorCharts.exteriorBlock11,
+           RankThreeExteriorCharts.exteriorBlock12,
+           RankThreeExteriorCharts.exteriorBlock13,
+           RankThreeExteriorCharts.exteriorBlock14,
+           RankThreeExteriorCharts.exteriorBlock15]
+    (fun x => x.val.chart) (fun x h => x.val.checked h x.property)]
+
+open private applies selectedThree remaining_three from Levine.MarkedCensusThree
+open private choices_in_order from Levine.RankThreeSingleCharts
+open private packedChoices from Levine.RankThreeSingleMarks
+
+private def survives (entry : ℕ × ℕ) :=
+  applies entry && !index.bits.testBit entry.2
+
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+private theorem table_count :
+    (packedChoices.toList.zipIdx.filter survives).length = 1026 := by decide +kernel
+
+/-- Count distinct surviving representatives using the zipped list so
+each offset is read once. The equality with the census is pointwise. -/
+theorem count :
+    ((List.range (Archive.count 3)).filter (fun k =>
+      MarkedCensus.remaining 3 k && !index.bits.testBit k)).length = 1026 := by
+  have paired : (List.range (Archive.count 3)).map (fun k => (RankThreeMasks.choice k, k)) =
+      packedChoices.toList.zipIdx := by
+    rw [← choices_in_order]
+    apply List.ext_getElem
+    · simp
+    · intro k _ _
+      simp only [List.getElem_map, List.getElem_range, List.getElem_zipIdx, Nat.zero_add]
+  have reduced := congrArg (fun xs : List (ℕ × ℕ) => (xs.filter survives).length) paired
+  change ((List.range (Archive.count 3)).map (fun k => (RankThreeMasks.choice k, k)) |>.filter survives).length =
+    (packedChoices.toList.zipIdx.filter survives).length at reduced
+  rw [table_count, List.filter_map, List.length_map] at reduced
+  refine Eq.trans (congrArg List.length (List.filter_congr ?_)) reduced
+  intro k hk
+  have h : MarkedCensus.remaining 3 k = selectedThree k :=
+    remaining_three ⟨k, List.mem_range.mp hk⟩
+  simp only [Function.comp_apply, survives, applies, h, selectedThree]
+
+end Levine.RankThreeVerified

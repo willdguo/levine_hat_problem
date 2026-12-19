@@ -60,6 +60,11 @@ exclude every mask on the graphic roster. A single bitwise intersection
 checks the zero columns. Weighted vertex prices also reuse the proved
 five-edge calculation from `WeightedStarFast.lean`.
 
+`LocalDoubleCached.lean` shares a quotient representative across its
+sixteen lifts. `LocalDoubleReuse.lean` shares lower halves of incidence
+rows whose addresses have matching low bits. Both files prove equality
+with the original arithmetic before the smaller calculations are used.
+
 For a large row, `LocalDoubleBatch.lean` proves that separately validated
 lists of prices and minors can be concatenated in order. The generator
 divides these lists before validation. Indices in the routing table still

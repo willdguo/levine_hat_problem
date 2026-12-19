@@ -1,3 +1,4 @@
+import Levine.PhysicalRemainder
 import Levine.RankThreeMass26Complete
 import Levine.RankThreeLowCharts.Registry
 import Levine.RankThreeLowSigned
@@ -25,7 +26,7 @@ theorem checked (k : Fin (Archive.count 3)) (keep : PhysicalRemainder.remaining 
   have mem : k.val ∈ indices := by
     rw [← rows]
     exact List.mem_filter.mpr ⟨List.mem_range.mpr k.isLt,
-      Bool.and_eq_true_iff.mpr ⟨(prior k).symm.trans keep, by simp [first]⟩⟩
+      Bool.and_eq_true_iff.mpr ⟨(prior k).symm.trans (Bool.and_eq_true_iff.mp keep).1, by simp [first]⟩⟩
   exact registry k.val mem RankThreeLowSigned.listed
 
 end Levine.RankThreeComplete

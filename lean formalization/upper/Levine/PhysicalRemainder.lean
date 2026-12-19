@@ -2,6 +2,7 @@ import Levine.UpperMarkedCensus
 import Levine.RankFourDoubleMarkedBounds
 import Levine.RankFiveDoubleMarkedBounds
 import Levine.MiddleRankVerified
+import Levine.RankThreeVerified
 import Levine.RankSevenZero.Checked
 import Levine.RankSevenTwo.Checked
 import Levine.RankSevenFour.Checked
@@ -48,7 +49,7 @@ theorem seven_complete (k : Fin (Archive.count 7)) : Checked (Archive.basis 7 k.
 
 def discharged (r k : ℕ) : Bool :=
   if r = 7 then true
-  else if r = 3 then false
+  else if r = 3 then RankThreeVerified.index.bits.testBit k
   else MiddleRankIndex.selected r k || twoNormals r k
 
 def remaining (r k : ℕ) := MarkedCensus.remaining r k && !discharged r k
@@ -64,7 +65,8 @@ theorem marked (rest : Required) : MarkedCensus.Required := by
   by_cases pass : discharged r k.val = true
   · rw [discharged, if_neg high] at pass
     by_cases three : r = 3
-    · simp [three] at pass
+    · subst r
+      exact RankThreeVerified.index.sound k pass
     rw [if_neg three] at pass
     rcases Bool.or_eq_true_iff.mp pass with indexed | pass
     · exact MiddleRankIndex.checked_of_selected k indexed
