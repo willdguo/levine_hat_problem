@@ -118,7 +118,7 @@ def local_certificates(stem, targets):
     used = {int(c) for s in targets for c in signed.local(s)[2]}
     new = sorted(used - ids.keys())
     imports = {"Levine.RankFourSigned.Bank", "Levine.RankFourSigned.Prices",
-               "Levine.FixedSpaceRoutes", "Levine.Quotient.CensusBoolean"}
+               "Levine.FixedSpaceRoutes", "Levine.SignedStarPairs", "Levine.Quotient.CensusBoolean"}
     bank = "RankFourSigned.bank"
     sources = {}
     if new:
@@ -152,7 +152,7 @@ def bank (i : Nat) : LowSigned.Profile :=
     #{read}, [], []⟩, []⟩
 
 def dest{j} : Destination :=
-  destination (⟨row{j}, by kernel_check_true⟩ : Certificate {bank} RankFourSigned.prices)
+  destination (⟨row{j}, Data.checked (by kernel_check_true)⟩ : Certificate {bank} RankFourSigned.prices)
 
 """
         file = stem + f"Local{start//16:03}"

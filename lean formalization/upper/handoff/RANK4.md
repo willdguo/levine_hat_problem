@@ -4,6 +4,12 @@ Run `python3 -B handoff/unsigned_charts.py 5674` from the upper project. The gen
 
 The kernel accepted `Levine.RankFourUnsigned.Chart5674.Checked`. The `Data` and `Valid` modules verify the correspondence between chart addresses and cuts, the completeness of the star buckets and the costs at every cut. Eight consecutive intervals cover all 128 choices for the first star. The theorem `RankFourUnsigned.Chart5674.checked` combines them and rules out a high score above quotient 5674 for every orientation. The [middle-rank index](../Levine/ChartWalshData/PivotSelection.lean) uses this theorem.
 
+## Fixed cut spaces and signed checks
+
+The generators in `handoff/fixed_space.py` and `handoff/fixed_signed.py` start with an exact cut space passed to them by a price tree. [FixedSpaceRoutes](../Levine/FixedSpaceRoutes.lean) verifies an explicit transport to a signed layout for each terminal. [SignedStarPairs](../Levine/SignedStarPairs.lean) reduces the cost of its orientation check. Complementing the local hats preserves every cut and the normalized orientation key. Lean checks both the list of cuts and the pairing before replacing the sum by twice the sum on one half.
+
+The shared [cut tables](../Levine/RankFourSigned/Bank.lean), [individual prices](../Levine/RankFourSigned/Prices.lean) and [terminals in block 08](../Levine/RankFourSigned/Terminals08.lean) have passed the kernel. The remaining sections below describe the earlier search and its original status.
+
 ## Historical handoff
 
 The starting GitHub revision was `ff6695017a1df72fe1ed3e7b68f41ea97cc57b5d`. The rank-four graph obligation remains open. The three evidence levels below matter when resuming.

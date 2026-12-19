@@ -64,6 +64,9 @@ for j in range(0,len(rows),8):
   s+=f'private def data{first} : Data :=\n  ⟨⟨{first}, {nums(ss)}, ⟨{len(ss)-1}, {hex(packed(a,4))}, {hex(packed(b,4))}⟩,\n    #{nums(ids[int(c)] for c in cut)}, [{pr}], {nums(sorted(tgts))}⟩, [{tt}]⟩\n\n'
   s+=f'def terminal{first} : Certificate bank prices := ⟨data{first}, by kernel_check_true⟩\n\n'
  s+='end Levine.RankFourSigned\n'
+ if no in {'08'}:
+  s = s.replace('import Levine.SignedStarTerminal', 'import Levine.SignedStarPairs')
+  s = s.replace(', by kernel_check_true⟩', ', Data.checked (by kernel_check_true)⟩')
  emit('Terminals'+no,s)
 s='import Levine.PhysicalWideMoves\n'+''.join(f'import Levine.RankFourSigned.Terminals{k}\n' for k in rblocks)+'\nnamespace Levine.RankFourSigned\nopen Anchor CutSpace FiniteGame GraphRelabel GraphRankOne SignedStarTerminal\n'+settings+'\n'
 s+='private def terminalTable : Array (Certificate bank prices) := #[\n  '+',\n  '.join(', '.join(f'terminal{target2name[i]}' for i in range(k,min(334,k+8))) for k in range(166,334,8))+']\n\n'
