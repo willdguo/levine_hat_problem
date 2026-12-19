@@ -75,6 +75,10 @@ import Levine.RankThreeCircuitRows.Block25
 import Levine.RankThreeMass26SignedRows.Block00
 import Levine.RankThreeMass26SignedRows.Block01
 import Levine.RankThreeMass26SignedRows.Block02
+import Levine.RankThreeMass26SignedRows.Block03
+import Levine.RankThreeMass26SignedRows.Block04
+import Levine.RankThreeMass26SignedRows.Block05
+import Levine.RankThreeMass26SignedRows.Block06
 
 /-! The chart number comes from each verified record itself.
 If the same number occurs in two collections it still contributes one bit. -/
@@ -167,7 +171,11 @@ def index : Verified 3 := Verified.ofList [
     (fun x => x.val.cube.val.chart) (fun x h => x.val.checked h x.property),
   collect [RankThreeMass26Signed.circuitBlock0,
            RankThreeMass26Signed.circuitBlock1,
-           RankThreeMass26Signed.circuitBlock2]
+           RankThreeMass26Signed.circuitBlock2,
+           RankThreeMass26Signed.circuitBlock3,
+           RankThreeMass26Signed.circuitBlock4,
+           RankThreeMass26Signed.circuitBlock5,
+           RankThreeMass26Signed.circuitBlock6]
     (fun x => x.val.cube.val.chart) (fun x h => RankThreeMass26Signed.checkedRow x h)]
 
 open private applies selectedThree remaining_three from Levine.MarkedCensusThree
@@ -180,13 +188,13 @@ private def survives (entry : ℕ × ℕ) :=
 set_option maxRecDepth 65536
 set_option maxHeartbeats 0
 private theorem table_count :
-    (packedChoices.toList.zipIdx.filter survives).length = 447 := by decide +kernel
+    (packedChoices.toList.zipIdx.filter survives).length = 419 := by decide +kernel
 
 /-- Count distinct surviving representatives using the zipped list so
 each offset is read once. The equality with the census is pointwise. -/
 theorem count :
     ((List.range (Archive.count 3)).filter (fun k =>
-      MarkedCensus.remaining 3 k && !index.bits.testBit k)).length = 447 := by
+      MarkedCensus.remaining 3 k && !index.bits.testBit k)).length = 419 := by
   have paired : (List.range (Archive.count 3)).map (fun k => (RankThreeMasks.choice k, k)) =
       packedChoices.toList.zipIdx := by
     rw [← choices_in_order]
