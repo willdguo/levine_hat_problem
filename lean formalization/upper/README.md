@@ -30,9 +30,9 @@ A short-cut count and a weighted vertex-degree inequality give the first graph t
 
 | Quotient dimension | Representatives still requiring a graph proof |
 | --- | --- |
-| 3 | Exactly 699 |
-| 4 | Exactly 2,318 |
-| 5 | Exactly 2,029 |
+| 3 | Exactly 655 |
+| 4 | Exactly 2,270 |
+| 5 | Exactly 1,990 |
 | 6 | Exactly 277 |
 | 7 | 0 |
 
@@ -42,7 +42,7 @@ Lean checks the marked-edge price for all 32,768 possible crossing patterns of f
 
 Lean can check a family of cases in one calculation. The [index of checked rows](Levine/MiddleRankVerified.lean) combines the different tests. Each entry has a proof for that exact quotient, so an overlap between tests removes a row only once. If a bound uses only a few bits of a linear map, [the adaptive Walsh checker](Levine/ChartWalshAdaptive.lean) proves that the same bound holds for all completions of those bits. A [guided search](Levine/ChartWalshGuide.lean) can use a program’s suggestion of which price to try. At every split Lean still checks every allowed direction. A [second checker](Levine/ChartWalshPivotSearch.lean) lets each branch ask about any linear combination of the remaining bits. If a price fails, Lean can instead [check a graph minor](Levine/ChartWalshMixed.lean) that excludes every graph in the branch. A [parity argument](handoff/ENDPOINTS.md) can also rule out a cut space or prove that every orientation loses enough points. This last test completes a [group of 88 rank-four proofs](Levine/LocalDoublePolarData/Selection.lean).
 
-The [rank-three index](Levine/RankThreeVerified.lean) now includes 307 exterior-price rows, 128 circuit tests and 84 exhaustive searches whose leaves all close before signs are chosen. Each price bounds an entire family of orientations. The [graph search](Levine/GraphSpanFlat.lean) discards a partial graph when an unfinished edge has no possible endpoint. Lean proves that this shortcut preserves every possible completed graph.
+The [rank-three index](Levine/RankThreeVerified.lean) now includes 307 exterior-price rows, 160 circuit tests and 96 exhaustive searches whose leaves all close before signs are chosen. Each price bounds an entire family of orientations. The [graph search](Levine/GraphSpanFlat.lean) discards a partial graph when an unfinished edge has no possible endpoint. Lean proves that this shortcut preserves every possible completed graph.
 
 A [packed comparison](Levine/PackedComparison.lean) checks many 32-bit prices at once. Subtracting a larger price from a smaller one would borrow across a field boundary. Lean proves that checking a single mask detects every such borrow. The [application to prices](Levine/DoubleMarkedPacked.lean) uses this to verify lower bounds on the sums over hyperplanes. This verifies all 65 [selected dimension-four rows](Levine/RankFourDoubleMarkedData/Complete.lean) and all 192 [selected dimension-five rows](Levine/RankFiveDoubleMarkedData/Complete.lean).
 
