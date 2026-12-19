@@ -78,7 +78,7 @@ def select(f, xs, reused):
     return keep, left
 
 
-def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=None):
+def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=None, page_pivots=None):
     cost, bs, masks = rows[r, k]
     masks = sorted(masks, key=lambda m: (m.bit_count(),m))
     if len(masks) > 66 and max_dim < 4:
@@ -98,6 +98,11 @@ def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=
     default = np.zeros(len(weights), dtype=bool)
     ext, stars, choices, exceptions = {}, {}, {}, {}
     def place(key, d, xs, f, reused):
+        if page_pivots is not None and d == 4:
+            import five_walsh
+            full = xs
+            ss = [1, 2, 4, 8]
+            xs = full[:, five_walsh.permitted(words, ss, full)]
         if graphic and d == 4:
             import full_walsh
             xs = xs[:, full_walsh.permitted(words, xs)]
@@ -112,6 +117,11 @@ def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=
             visible, bad = frame_walsh.obstruction(words, bases()[key], xs)
             xs = xs[:,visible]
         sel, missing = select(f, xs, reused)
+        if page_pivots is not None and d == 4:
+            active = np.ones(full.shape[1], dtype=bool)
+            for j in sel:
+                active &= (f[full, j].sum(axis=0) < 0)
+            page_pivots[key[1]] = five_walsh.pivots(words, ss, full, active)
         if frames is not None and d in (1, 2):
             active = np.ones(full.shape[1], dtype=bool)
             for j in sel:
@@ -174,7 +184,7 @@ def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=
 HEADER = "import Levine.ChartWalshStarPacked\n"
 
 
-def page_proof(r, choices, misses):
+def page_proof(r, choices, misses, page_pivots=None, words=None, k=None):
     from itertools import combinations
     from bundle_walsh import route
     from paged_walsh import rearrange, segments
@@ -194,7 +204,7 @@ def page_proof(r, choices, misses):
     addr = "\n".join(cases)
     entry = "\n".join(f"  | {j} => {choices[66,j]}" for j in range(count))
     pages, completed = segments("page", "checkPage", [(i,i+1) for i in range(count)])
-    return f"""private def scheme : Scheme {4*r} := {routes(r,[1,2,4,8])}
+    shared = f"""private def scheme : Scheme {4*r} := {routes(r,[1,2,4,8])}
 
 private def localRoute : List ℕ → Route 16
 {small}
@@ -214,7 +224,37 @@ private def address : ℕ → ℕ → ℕ
   | _, _ => 0
 
 private def lastPlan := pool.extend plan 66
+"""
+    if page_pivots is not None:
+        assert r == 5
+        base = [sum(((int(words[16 << j]) >> e) & 1) << j for j in range(5))
+                for e in range(15)]
+        columns = ",\n  ".join(route(5, [j for j in range(4) if (v >> j) & 1])
+                               for v in range(1, 16))
+        pivots = "\n".join(f"  | {y} => {page_pivots[y]}" for y in range(16))
+        return shared + f"""
+private def columns : LocalDoubleCut.Full.Table 5 20 := ⟨!{base}, ![
+  {columns}]⟩
+private def pivots : ℕ → List LocalDoubleCut.Five.Pivot
+{pivots}
+  | _ => []
+private theorem columns_ok : columns.valid {k} scheme.basis = true := by kernel_check_true
+private theorem routes_ok : LocalDoubleCut.Five.Page.routesOk columns layout = true :=
+  by kernel_check_true
 private def checkPage :=
+  LocalDoubleCut.Five.Page.test grid4.rotate columns layout scheme lastPlan
+    pagePrices pivots guard address
+
+{pages}
+
+private theorem full : Star.Resolved 5 {k} lastPlan guard 66 :=
+  LocalDoubleCut.Five.Page.resolved (rot:=grid4.rotate) layout4.rotate patterns5
+    columns layout scheme lastPlan pagePrices pivots guard address
+    columns_ok routes_ok order split_ok inverse
+    {completed}
+
+"""
+    return shared + f"""private def checkPage :=
   Pages.checkOrGuard {r} {q} grid4.rotate layout scheme lastPlan pagePrices guard address
 
 {pages}
@@ -268,9 +308,12 @@ private theorem resolved{p} : Star.Resolved 4 {k} (pool.extend plan {p}) guard {
     return text, proof
 
 
-def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False, frames=False):
+def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False, frames=False, five=False):
     import batch_polar
     pages = len(rows[r,k][2]) == 67
+    if five and (r != 5 or not pages):
+        raise ValueError("the rank-five contraction needs the full image")
+    page_pivots = {} if five else None
     if frames and r != 4:
         raise ValueError("the contraction tables require rank four")
     contracted = contracted or (frames and len(rows[r,k][2]) >= 66)
@@ -281,7 +324,7 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False, frames=F
     graphic = graphic or (contracted and pages)
     if graphic and (r != 4 or not pages):
         raise ValueError("expected rank four with the full image")
-    cost, words, certs, prices, choices, misses = propose(rows, weights, r, k, 4 if pages else 3, graphic, filters, chosen)
+    cost, words, certs, prices, choices, misses = propose(rows, weights, r, k, 4 if pages else 3, graphic, filters, chosen, page_pivots)
     if misses:
         try:
             evidence = batch_polar.produce(r, k, words, list(misses))
@@ -332,7 +375,9 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
             text = "import Levine.LocalDoubleFull\n" + text
             text += graphic_proof(k, words, choices, misses)
         else:
-            text += page_proof(r, choices, misses)
+            if five:
+                text = "import Levine.LocalDoubleFivePage\n" + text
+            text += page_proof(r, choices, misses, page_pivots, words, k)
     hints = [0]*67
     patterns = []
     for p, ss in enumerate(bases()):
@@ -415,7 +460,7 @@ end Levine.ChartWalshPrice.{name}
         text = text[:text.index("private theorem covered")] + text[text.index("theorem checked :"):]
         text = text.replace("Star.checked_of_tests", "Star.checked_of_resolved").replace(
             "bank covered", f"bank {combine(parts)} (Star.resolved_of_pages full)")
-    if graphic:
+    if graphic or five:
         text = text.replace("(Star.resolved_of_pages full)", "full")
     (out / (name + ".lean")).write_text(text)
 
@@ -426,7 +471,8 @@ if __name__ == "__main__":
     parser.add_argument("--graphic", action="store_true")
     parser.add_argument("--contracted", action="store_true")
     parser.add_argument("--frames", action="store_true")
+    parser.add_argument("--five", action="store_true")
     args = parser.parse_args()
     rows, weights = data()
     for key in args.keys:
-        emit(rows, weights, *map(int, key.split("/")), graphic=args.graphic, contracted=args.contracted, frames=args.frames)
+        emit(rows, weights, *map(int, key.split("/")), graphic=args.graphic, contracted=args.contracted, frames=args.frames, five=args.five)

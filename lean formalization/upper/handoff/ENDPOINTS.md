@@ -138,6 +138,8 @@ For a four-dimensional image in rank five, each of four syndromes has 32 possibl
 
 The [page bound](../Levine/ChartWalshPageBound.lean) and [coverage theorem](../Levine/ChartWalshPageCoverage.lean) allow each page to use its own prices. In chart 5/3307, for example, price 1 works on pages 2 and 13, and price 0 works on all fourteen other pages. [The final step](../Levine/ChartWalshPageChoice.lean) requires a separate proof for each of the 66 proper images.
 
+The [five-dimensional page test](../Levine/LocalDoubleFivePage.lean) can first discard assignments with a zero edge column or an impossible edge contraction. [The column identity](../Levine/LocalDoubleFivePageColumns.lean) shows that combining the four variable bits with the fixed fifth bit recovers the exact column of the original graph. On each page the remaining assignments must pass a price or reach the separate check with their original address. Chart 5/3812 uses the zero-column test on its sixteen pages and needs no additional contractions on those pages.
+
 For rank six, each lift has two high bits. Their eight bits specify one of 256 pages. The 16 remaining bits specify one of 65,536 columns on the page. Lean checked all 16,777,216 possibilities for chart 6/253.
 
 Some charts require more than prices. [The inverse address proof](../Levine/ChartWalshPageSparse.lean) checks the reconstruction on unit vectors and extends it by linearity. For every missing price bit, the checker reconstructs the lift, computes the corresponding cut-space mask, and tests the proposed obstruction on that exact mask. [The combined theorem](../Levine/ChartWalshPageEither.lean) also requires coverage of the smaller images.
@@ -158,6 +160,7 @@ python3 -B handoff/star_walsh.py 4/848 5/22 5/1191 5/1836 5/1592
 python3 -B handoff/star_walsh.py --graphic 4/2809
 python3 -B handoff/star_walsh.py --contracted 4/3098
 python3 -B handoff/star_walsh.py --frames 4/18 4/19
+python3 -B handoff/star_walsh.py --five 5/3812
 python3 -B handoff/paged_walsh.py 5/3307 6/253
 python3 -B handoff/paged_walsh.py --guarded 5/519
 python3 -B handoff/index_charts.py --commands
