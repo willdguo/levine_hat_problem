@@ -1,4 +1,4 @@
-import Levine.ChartWalshSparse
+import Levine.ChartWalshBands
 
 /-! Each node may ask for the value of any linear form on the tail
 coordinates. On an actual annihilator that value is a linear function
@@ -85,39 +85,9 @@ theorem split_cover {r : ℕ} (patterns : Patterns r) (T : Submodule Bit (Cube (
   by_cases eq : pairing u z.val = 0 <;>
     simp [eq, Nat.testBit_xor, Nat.testBit_and, lo, bit]
 
-/-- Scan just the indicated coefficients. The fallback is a proven
-global minimum, so soundness does not rely on a bound on the fuel. -/
-private def least (d : ℕ) (t : Table d) : ℕ → ℕ → ℤ
-  | 0, _ => minimum d t
-  | n+1, m =>
-    force m.log2 fun x =>
-      let w := entry d t x
-      force (m ^^^ (2^x)) fun rest =>
-        if rest = 0 then w else min w (least d t n rest)
-
-private theorem least_le (d : ℕ) (t : Table d) (n m x : ℕ) (hit : m.testBit x = true) :
-    least d t n m ≤ entry d t x := by
-  induction n generalizing m with
-  | zero => exact minimum_le _ _ _
-  | succ n ih =>
-    simp only [least, force_eq]
-    by_cases h : m.log2 = x
-    · rw [h]
-      split
-      · exact le_rfl
-      · exact min_le_left _ _
-    · have bit : (m ^^^ 2^m.log2).testBit x = true := by
-        rw [Nat.testBit_xor, hit, Nat.testBit_two_pow_of_ne h]
-        rfl
-      have nz : m ^^^ 2^m.log2 ≠ 0 := by
-        intro z
-        simp [z] at bit
-      rw [if_neg nz]
-      exact (min_le_right _ _).trans (ih _ bit)
-
 def bound (r : ℕ) (c : Certificate) (m : State) (s : Fin 16) : ℤ :=
   let t := ChartWalsh.spectrum r (profit c)
-  if s = 0 then entry (r+4) t 0 else force (m s) (least (r+4) t (2^r))
+  if s = 0 then entry (r+4) t 0 else force (m s) (bandMin (r+4) t s r 0)
 
 theorem bound_le {r : ℕ} (T : Submodule Bit (Cube (r+4)))
     (cover : T ⊔ LinearMap.range (formal r) = ⊤)
@@ -132,6 +102,11 @@ theorem bound_le {r : ℕ} (T : Submodule Bit (Cube (r+4)))
     subst z
     exact floor_zero _ _
   · rw [← spectrum_entry]
-    exact least_le _ _ _ _ _ (h z)
+    have small : encode z.val < 16*2^r := by
+      rw [← word_val, Nat.mul_comm, ← show 2^4 = (16 : ℕ) by rfl, ← pow_add]
+      exact (word z.val).isLt
+    simpa only [Nat.zero_add] using
+      bandMin_le (r+4) (ChartWalsh.spectrum r (profit c)) _ r 0 _ _
+        (h z) (syndrome_code z.val) small
 
 end Levine.ChartWalshPrice.Adaptive.Pivot
