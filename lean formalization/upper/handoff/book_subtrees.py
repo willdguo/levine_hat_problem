@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""Plan reusable symmetry subtrees of a stored price ledger.
+
+Every indicated prefix is either replayed by the Lean checker or obtained
+by a checked transformation from a solved prefix. Python controls the
+order in which the proofs are attempted and the size of each replay.
+"""
+import argparse
+from collections import defaultdict
+from dataclasses import dataclass
+from functools import cache
+from pathlib import Path
+
+from book_symmetry import TARGET, actions, expand, ledger
+
+
+@dataclass
+class Node:
+    pre: tuple
+    m: int
+    todo: int
+    spent: int
+    size: int
+    keep: int
+    children: list
+    moves: list
+
+
+def tree(row, minimum):
+    n, root, fees, tails, cells = ledger(row)
+    group = actions(row)
+
+    @cache
+    def image(i, a, b):
+        hats = group[i].hats
+        return hats[a] if a < n else a, hats[b] if b < n else b
+
+    def descend(u, todo, spent, m, prefix, power, stabilizer, edges):
+        if spent + tails[todo] <= TARGET:
+            return Node(edges, m, todo, spent, 1, 1, [], [])
+        assert todo & (1 << u)
+        rest = todo ^ (1 << u)
+        cutoff = TARGET - tails[rest] - spent
+        fixed = [i for i in stabilizer if group[i].slots[u] == u]
+        orbits = defaultdict(list)
+        total = 1
+        for (cost, slot), name in fees[u]:
+            if cost <= cutoff:
+                break
+            for a, b, count in expand(n, m, name):
+                key = prefix + power * (2047 + 256 * u + 16 * a + b)
+                cap, nxt = (cost, slot) if power == 1 else cells[key]
+                images = [image(i, a, b) for i in fixed]
+                stay = [i for i, t in zip(fixed, images) if t == (a, b)]
+                child = descend(nxt, rest, cap, count, key, power * 2048, stay,
+                                edges + ((u, a, b),))
+                total += child.size
+                orbits[min(images)].append(child)
+        children, moves = [], []
+        kept = 1
+        for siblings in orbits.values():
+            best = min(siblings, key=lambda t: (t.keep, t.size, t.pre))
+            for child in siblings:
+                if child is best or child.size < minimum:
+                    children.append(child)
+                    kept += child.keep
+                else:
+                    a, b = child.pre[-1][1:]
+                    i = next(i for i in fixed if image(i, a, b) == best.pre[-1][1:])
+                    assert best.m == child.m
+                    moves.append((i, child.pre, best.pre))
+                    kept += 1
+        return Node(edges, m, todo, spent, total, kept, children, moves)
+
+    return descend(root, 255, 0, n, 1, 1, range(len(group)), ())
+
+
+def proofs(row, root, limit):
+    table = f"(catalogue {row}) ledger ranks"
+
+    def show(pre):
+        return str(list(pre)).replace(" ", "")
+
+    emitted = []
+    shifts = []
+    known = {}
+
+    def visit(node, forced):
+        # A cheap subtree with no transfers can be checked by its ancestor.
+        if not forced and node.size == node.keep and node.keep < limit:
+            return node.keep, []
+        branch = 1
+        bookmarks = []
+        required = {best for _, _, best in node.moves}
+        for child in node.children:
+            amount, references = visit(child, child.pre in required)
+            branch += amount
+            bookmarks.extend(references)
+        # A move always refers to a completed sibling, never to another move.
+        for i, child, best in node.moves:
+            label = f"moved{len(shifts)}"
+            shifts.append(label)
+            name, m = known[best]
+            emitted.append(f"""private theorem {label} : Receipt {table} {m} {show(child)} :=
+  Receipt.move (orbitPlan.actions[{i}]'(by decide +kernel))
+    (by decide +kernel) (by decide +kernel) {name}
+""")
+            bookmarks.append(label)
+            branch += 1
+        if not forced and branch < limit and len(bookmarks) < 10:
+            return branch, bookmarks
+        remaining = [i for i in range(8) if (node.todo >> i) & 1]
+        j = len(known)
+        label = f"solved{j}"
+        known[node.pre] = (label, node.m)
+        saved = f"Notebook.empty {table}"
+        for mark in bookmarks:
+            saved = f"({saved}).add {mark}"
+        emitted.append(f"""private def entry{j} : SearchPosition :=
+  ⟨{len(remaining)}, {node.m}, {show(node.pre)}, {remaining}, {128 * node.spent}⟩
+
+private def earlier{j} : Notebook {table} :=
+  {saved}
+
+private theorem {label} : Receipt {table} entry{j}.count entry{j}.edges :=
+  earlier{j}.check entry{j} (by kernel_check_true) (by kernel_check_true)
+""")
+        return 1, [label]
+
+    _, [final] = visit(root, True)
+    return emitted, len(known), len(shifts), final
+
+
+def complete(row):
+    ns = f"Levine.BookPair.ResidualTransfers.Row{row:04d}"
+    lines = [f"""import Levine.ResidualTransfers.OrbitPrices{row:04d}
+import Levine.ResidualTransfers.OrbitSearch{row:04d}
+
+namespace {ns}
+open PriceSearch PriceSearch.Symmetry
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+set_option Elab.async false
+"""]
+    for prefix, count, term in [
+        ("slot", 8, "(ledger.sortedSlot ranks {u} && ledger.coveredSlot ranks {u})"),
+        ("pair", 8, "(List.finRange 8).all (ledger.rawTestPair ranks {u})"),
+        ("tail", 16, "ledger.tailWindow {u}"),
+    ]:
+        for i in range(count):
+            lines.append(f"private theorem {prefix}{i} : {term.format(u=i)} = true := by kernel_check_true")
+        lines.append("")
+    lines.append(f"""private theorem readyHeader : ledger.searchHeader ranks = true :=
+  PriceLedger.header_of_parts ledger ranks
+    (PriceLedger.eight (p := fun u => ledger.sortedSlot ranks u && ledger.coveredSlot ranks u)
+      slot0 slot1 slot2 slot3 slot4 slot5 slot6 slot7)
+    (PriceLedger.eight (p := fun u => (List.finRange 8).all (ledger.rawTestPair ranks u))
+      pair0 pair1 pair2 pair3 pair4 pair5 pair6 pair7)
+    (PriceLedger.sixteen (p := ledger.tailWindow)
+      tail0 tail1 tail2 tail3 tail4 tail5 tail6 tail7 tail8 tail9 tail10 tail11 tail12 tail13 tail14 tail15)
+
+theorem priced : (catalogue {row}).Priced :=
+  Receipt.root completeSearch (Ready.make (by decide +kernel) readyHeader verifiedPrices)
+
+#print axioms priced
+end {ns}
+""")
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("row", type=int)
+    parser.add_argument("--minimum", type=int, default=128, help="minimum subtree size to transfer")
+    parser.add_argument("--limit", type=int, default=600, help="size threshold for a new proof")
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--row-proof", type=Path)
+    args = parser.parse_args()
+    if args.minimum < 2 or args.limit < 2:
+        parser.error("require both parameters to be at least two")
+    root = tree(args.row, args.minimum)
+    body, checks, moves, final = proofs(args.row, root, args.limit)
+    print(f"{args.row:4d} {root.size} nodes, {root.keep} retained, {checks} checks, {moves} transfers")
+    if args.row_proof:
+        args.row_proof.write_text(complete(args.row))
+    if not args.out:
+        return
+    ns = f"Levine.BookPair.ResidualTransfers.Row{args.row:04d}"
+    result = f"""import Levine.ResidualTransfers.OrbitData{args.row:04d}
+import Levine.BookPairSymmetryNotebook
+
+namespace {ns}
+open PriceSearch PriceSearch.Symmetry
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+set_option Elab.async false
+
+""" + "\n".join(body)
+    result += f"""
+theorem completeSearch : Receipt (catalogue {args.row}) ledger ranks (catalogue {args.row}).count [] :=
+  {final}
+
+#print axioms completeSearch
+end {ns}
+"""
+    args.out.write_text(result)
+
+
+if __name__ == "__main__":
+    main()

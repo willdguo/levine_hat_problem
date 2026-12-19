@@ -24,6 +24,20 @@ def jobs():
     if not rows or len(set(rows)) != len(rows):
         raise ValueError("missing or repeated residual rows")
     for row in rows:
+        prices = base + "OrbitPrices" + row
+        search = base + "OrbitSearch" + row
+        if f"import {prices}\n" in read(base + "Row" + row):
+            # The group is a shared dependency. The remaining numerical and
+            # endpoint checks can be replayed in either order.
+            dimension = int(re.search(r"last := (\d+)", read(base + "Data" + row))[1]) + 1
+            total = int(re.search(r"theorem paid0to(\d+) :", read(prices))[1])
+            packed = read(base + "OrbitData" + row).split("  routes := ", 1)[1]
+            packets = [int(x, 16) for x in re.findall(r"\.leaf (0x[0-9a-f]+)", packed)]
+            direct = sum((packets[j // 128] >> (26 * (j % 128))) % (1 << 26) == 0
+                         for j in range(total))
+            yield prices, weight(dimension, direct) + total - direct
+            yield search, 256 * read(search).count("private def entry")
+            continue
         check = base + "Check" + row
         source = read(check)
         pages = re.findall(r"^import (Levine\.BookPriceWindows\.\w+)$", source, re.M)

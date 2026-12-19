@@ -23,11 +23,11 @@ Most long ledgers use `ResidualTransfers/TaggedWindows.lean`. Each joint ticket 
 
 For large endpoint trees, `ResidualTransfers/CachedTree.lean` first evaluates the number of hats and the chosen slot. This allows the list of ranked arrows to be reused at different positions. The theorem `PriceLedger.cachedCheck_eq` identifies its result with the ordinary search for every state and every saved-position predicate. `Saved.cached` uses the same full-state equality requirement as `Saved.completes`.
 
-The 25 ledgers spanning several modules use `Projected.append_exact` to join adjacent ranges. Explicit integer endpoints prevent Lean from unfolding a long preceding batch during unification. In the project directory, `python3 handoff/book_ranges.py` regenerates these joins and checks that all leaf intervals are adjacent and cover the declared length. This script is optional. Lean independently checks each join and the physical certificate for each row.
+The 25 original multi-module ledger checks use `Projected.append_exact` to join adjacent ranges. Explicit integer endpoints prevent Lean from unfolding a long preceding batch during unification. In the project directory, `python3 handoff/book_ranges.py` regenerates these joins and checks that all leaf intervals are adjacent and cover the declared length. This script is optional. Lean independently checks each join and the physical certificate for each row.
 
 ## Checking independent parts
 
-The 43 regenerated ledgers have 304 independent targets once their shared dependencies are available. The partitioner assigns each arithmetic page, large endpoint tree or small combined check to exactly one worker. It estimates cost from the dimension, ticket count and number of saved search positions. The assignments depend only on the source files.
+The 43 regenerated ledgers have 302 independent targets once their shared dependencies are available. The partitioner assigns each arithmetic page, large endpoint tree or small combined check to exactly one worker. It estimates cost from the dimension, ticket count and number of saved search positions. The assignments depend only on the source files.
 
 ```sh
 python3 handoff/book_jobs.py --parts 8
@@ -38,7 +38,7 @@ The first command lists all assignments without building. The second runs the th
 
 ## Sharing the three maxima across a family
 
-`BookPairEndpointFamily.lean`, `BookPairEndpointPacked.lean`, `BookPairEndpointGroup.lean` and `BookPairEndpointLedger.lean` prove an alternative arithmetic check for tickets that differ in the endpoints of one slot. The existing generated ledger pages use their original ticket order and the cached checkers above. The family check is independently available for ledgers organized by common prefix.
+`BookPairEndpointFamily.lean`, `BookPairEndpointPacked.lean`, `BookPairEndpointGroup.lean` and `BookPairEndpointLedger.lean` prove an alternative arithmetic check for tickets that differ in the endpoints of one slot. The direct ledger pages use their original ticket order and the cached checkers above. Row 9 uses the symmetry argument described below. The family check is independently available for ledgers organized by common prefix.
 
 Fix a price, a slot, and all the other edges. For each input word, the only quantity still depending on the final endpoints is the difference of two Boolean indicators. It takes one of the three values −1, 0 and +1. Compute three upper bounds, one for each possibility. `bounds_of_checked` proves these are valid from three packed integer comparisons. `select_peak` proves that bit masks select the appropriate bound separately for each word. `supported_of_approved` turns the sum of the selected bounds into the physical ticket inequality.
 
@@ -82,4 +82,18 @@ python3 handoff/book_orbits.py 9 --directory "$scratch"
 cmp "$scratch/OrbitData0009.lean" Levine/ResidualTransfers/OrbitData0009.lean
 cmp "$scratch/OrbitPrices0009.lean" Levine/ResidualTransfers/OrbitPrices0009.lean
 python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.OrbitPrices0009
+```
+
+## Reusing complete subtrees
+
+`BookPairSymmetryNotebook.lean` proves the correctness of the endpoint search with saved solutions. The proof still checks the sorted singleton fees, every relevant pair budget and the remaining-slot estimates. It either pays an affordable extension immediately, continues to the child, or applies a previous solution for the same ordered prefix and dimension. Theorem `Receipt.move` allows a previous solution to be transported only after the renamed edge list has been checked.
+
+Row 9 uses this method for the endpoint search as well as the arithmetic method above. Its original search contains 2,332 nodes, including the root. The generator selects three subtrees to verify and nine branches to cover by symmetry. This leaves 901 nodes, counting references as one node each. The resulting Lean theorem is `Levine.BookPair.ResidualTransfers.Row0009.priced`. The older direct checks of this row remain available separately.
+
+```sh
+scratch=$(mktemp -d)
+python3 handoff/book_subtrees.py 9 --out "$scratch/OrbitSearch0009.lean" --row-proof "$scratch/Row0009.lean"
+cmp "$scratch/OrbitSearch0009.lean" Levine/ResidualTransfers/OrbitSearch0009.lean
+cmp "$scratch/Row0009.lean" Levine/ResidualTransfers/Row0009.lean
+python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.Row0009
 ```
