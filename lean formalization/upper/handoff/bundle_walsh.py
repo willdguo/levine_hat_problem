@@ -50,20 +50,26 @@ HYBRID = "import Levine.ChartWalshHybrid\nimport Levine.ChartWalshStripes\n"
 
 def addresses(r, ss, exceptions, compact=False):
     """Index the lifts in basis order. Missing hints default to zero."""
-    entries = {}
+    entries, zeros = {}, []
     for dual, pointer in exceptions.items():
-        if len(dual) != (1 << len(ss))-1 or not pointer:
+        if len(dual) != (1 << len(ss))-1:
             continue
         tails = {v % 16: v >> 4 for v in dual}
         if all(s in tails for s in ss):
             i = sum(tails[s] << (j*r) for j, s in enumerate(ss))
+            if not pointer:
+                zeros.append(i)
+                continue
             assert i not in entries
             entries[i] = pointer
     if not entries:
         return "fun _ => 0"
     if compact and len(entries) >= 5:
         for n in range(len(entries), (1 << (len(ss)*r))+1):
-            if len({i%n for i in entries}) == len(entries):
+            # A live pointer may be zero. Its slot must still read zero
+            # after the address is reduced modulo the table length.
+            slots = {i % n for i in entries}
+            if len(slots) == len(entries) and all(i % n not in slots for i in zeros):
                 break
         values = [0]*n
         for i,a in entries.items():
