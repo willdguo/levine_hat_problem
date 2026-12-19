@@ -97,3 +97,9 @@ cmp "$scratch/OrbitSearch0009.lean" Levine/ResidualTransfers/OrbitSearch0009.lea
 cmp "$scratch/Row0009.lean" Levine/ResidualTransfers/Row0009.lean
 python3 handoff/serial_lean.py --memory 2100 Levine.ResidualTransfers.Row0009
 ```
+
+## Checking packed transfers
+
+`BookPairFastTransfer.lean` proves a shorter calculation of the same ticket condition for joint entries. Each action comes with a word holding the images of 16 possible hat labels and eight slots. `Fast.valid` checks that word against the verified action. For a joint ticket the checker converts each base-2048 digit into the renamed slot and endpoints. It compares the resulting list with the representative's digits up to permutation. The theorem `Fast.inspect_ok` proves that this implies the original condition, including dimension, price and ceiling.
+
+The optional generator flags `--compact`, `--fast` and `--page-size` select a smaller generating set, the packed test, and the size of each independent arithmetic file. The original proof of every action remains a Lean kernel check. Generated windows are joined using exact interval endpoints.

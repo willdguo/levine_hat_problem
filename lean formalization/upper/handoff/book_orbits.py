@@ -3,7 +3,7 @@
 
 Use only the standard library. This generator selects proposed price representatives.
 The generated Lean assertions check the group, all redirects and every numerical
-price used by a representative. The original endpoint coverage proof is unchanged.
+price used by a representative. The endpoint coverage proof is independent of the numerical ticket reduction.
 """
 import argparse
 from collections import deque
@@ -20,24 +20,37 @@ def compose(a, b):
     return tuple(tuple(q[j] for j in p) for p, q in zip(a, b))
 
 
-def generators(group):
-    """Select a few generators, then record shortest words using them."""
+def generators(group, compact):
+    """Extend the subgroup by one generator, then record shortest words.
+
+    The compact mode maximizes subgroup growth and breaks ties by word length.
+    """
     index = {(a.hats, a.slots): i for i, a in enumerate(group)}
     ident = tuple(range(len(group[0].hats))), tuple(range(8))
-    gens = []
-    while True:
+    table = [[index[compose(a[:2], b[:2])] for b in group] for a in group]
+
+    def walk(gens):
         words = {index[ident]: ()}
         queue = deque([index[ident]])
         while queue:
             i = queue.popleft()
             for j in gens:
-                k = index[compose(group[i][:2], group[j][:2])]
+                k = table[i][j]
                 if k not in words:
                     words[k] = words[i] + (j,)
                     queue.append(k)
-        if len(words) == len(group):
-            return gens, words
-        gens.append(next(i for i in range(len(group)) if i not in words))
+        return words
+
+    chosen = []
+    current = walk(chosen)
+    while len(current) < len(group):
+        trials = ((j, walk(chosen + [j])) for j in range(len(group)) if j not in current)
+        if compact:
+            j, current = max(trials, key=lambda t: (len(t[1]), -sum(map(len, t[1].values()))))
+        else:
+            j, current = next(trials)
+        chosen.append(j)
+    return chosen, current
 
 
 def decode(edges):
@@ -55,11 +68,11 @@ def encode(action):
             for d in range(2048)]
 
 
-def reduce(row):
+def reduce(row, compact=False):
     n, singles, joints = ledger(row, raw_tickets=True)
     group = actions(row)
     assert len(group) <= 256
-    gens, words = generators(group)
+    gens, words = generators(group, compact)
     index = {(a.hats, a.slots): i for i, a in enumerate(group)}
     rev = [index[inverse(a.hats), inverse(a.slots)] for a in group]
     tables = [encode(a) for a in group]
@@ -104,7 +117,7 @@ def tree(items):
     return f".node {mid} ({tree(items[:mid])})\n    ({tree(items[mid:])})"
 
 
-def lean(row, group, gens, words, routes):
+def lean(row, group, gens, words, routes, fast=False):
     ns = f"Levine.BookPair.ResidualTransfers.Row{row:04d}"
     intro = f"""namespace {ns}
 open PriceSearch PriceSearch.Symmetry
@@ -149,10 +162,26 @@ def orbitPlan : Plan (catalogue {row}) where
 
 end {ns}
 """
+    if fast:
+        labels = []
+        for a in group:
+            digits = a.hats + tuple(range(len(a.hats), 16)) + a.slots
+            labels.append(int(packet(digits, 4), 16))
+        packed_words = tree([packet(labels[i:i+32], 96) for i in range(0, len(labels), 32)])
+        data = "import Levine.BookPairFastTransfer\n" + data
+        data += f"""
+{intro}def orbitWords : PacketTree := {packed_words}
+
+theorem dictionary : Fast.valid orbitPlan orbitWords {len(group)} = true :=
+  by kernel_check_true
+
+end {ns}
+"""
     return intro, data, f"\nend {ns}\n"
 
 
-def check_clauses(start, stop, chunk):
+def check_clauses(start, stop, chunk, fast=False):
+    add = "Fast.add dictionary" if fast else "Plan.add"
     claim = "orbitPlan.Approved base ledger"
     previous = f"start{start}"
     code = f"private theorem {previous} : {claim} {start} {start} := Plan.initial\n"
@@ -160,7 +189,7 @@ def check_clauses(start, stop, chunk):
         j = min(stop, i + chunk)
         name = f"to{j}"
         code += (f"private theorem {name} : {claim} {start} {j} :=\n"
-                 f"  Plan.add {j-i} {previous} (by kernel_check_true)\n")
+                 f"  {add} {j-i} {previous} (by kernel_check_true)\n")
         previous = name
     code += f"\ntheorem paid{start}to{stop} : {claim} {start} {stop} := {previous}\n"
     return code
@@ -190,21 +219,46 @@ def main():
     output.add_argument("--directory", type=Path, help="generate reusable ResidualTransfers modules")
     parser.add_argument("--limit", type=int)
     parser.add_argument("--chunk", type=int)
+    parser.add_argument("--fast", action="store_true", help="compare packed edge digits on joint transfers")
+    parser.add_argument("--page-size", type=int, help="split price checks into small independent modules")
+    parser.add_argument("--compact", action="store_true", help="prefer fewer generator checks")
     args = parser.parse_args()
-    n, group, gens, words, routes = reduce(args.row)
+    n, group, gens, words, routes = reduce(args.row, args.compact)
     if args.limit is not None and args.limit < 1:
         parser.error("expected a positive test length")
     if args.chunk is not None and args.chunk < 1:
         parser.error("expected a positive chunk length")
+    if args.page_size is not None and (not args.directory or args.page_size < 1):
+        parser.error("a positive --page-size requires --directory")
     if args.directory and args.limit:
         parser.error("use --limit only for a standalone test")
     if args.out is None and args.directory is None:
         return
-    intro, data, closing = lean(args.row, group, gens, words, routes)
+    intro, data, closing = lean(args.row, group, gens, words, routes, args.fast)
     total = len(routes)
     stop = min(total, args.limit) if args.limit else total
     chunk = args.chunk or (64 if n <= 10 else 32 if n == 11 else 16)
-    tests = check_clauses(0, stop, chunk)
+    imports = ""
+    if args.page_size and args.page_size < total:
+        pages = []
+        for i, start in enumerate(range(0, total, args.page_size)):
+            end = min(start + args.page_size, total)
+            name = f"OrbitWindow{args.row:04d}Part{i:03d}"
+            pages.append((name, start, end))
+            imports += f"import Levine.ResidualTransfers.{name}\n"
+
+        def combine(lo, hi):
+            if lo + 1 == hi:
+                _, start, end = pages[lo]
+                return f"paid{start}to{end}"
+            mid = (lo + hi) // 2
+            return (f"(Plan.join (mid := {pages[mid][1]}) {combine(lo, mid)}\n"
+                    f"    {combine(mid, hi)})")
+
+        tests = (f"theorem paid0to{total} : orbitPlan.Approved base ledger 0 {total} :=\n"
+                 f"  {combine(0, len(pages))}\n")
+    else:
+        tests = check_clauses(0, stop, chunk, args.fast)
     if stop == total:
         tests += finish(args.row, total)
     if args.out is not None:
@@ -213,7 +267,12 @@ def main():
         name = f"OrbitData{args.row:04d}"
         args.directory.mkdir(parents=True, exist_ok=True)
         (args.directory / f"{name}.lean").write_text(data)
-        (args.directory / f"OrbitPrices{args.row:04d}.lean").write_text(
+        if imports:
+            for module, start, end in pages:
+                (args.directory / f"{module}.lean").write_text(
+                    f"import Levine.ResidualTransfers.{name}\n\n" + intro +
+                    check_clauses(start, end, chunk, args.fast) + closing)
+        (args.directory / f"OrbitPrices{args.row:04d}.lean").write_text(imports +
             f"import Levine.ResidualTransfers.{name}\nimport Levine.BookPairProjectedSound\n\n" +
             intro + tests + closing)
 

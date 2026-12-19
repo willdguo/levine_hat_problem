@@ -33,9 +33,19 @@ def jobs():
             total = int(re.search(r"theorem paid0to(\d+) :", read(prices))[1])
             packed = read(base + "OrbitData" + row).split("  routes := ", 1)[1]
             packets = [int(x, 16) for x in re.findall(r"\.leaf (0x[0-9a-f]+)", packed)]
-            direct = sum((packets[j // 128] >> (26 * (j % 128))) % (1 << 26) == 0
-                         for j in range(total))
-            yield prices, weight(dimension, direct) + total - direct
+            pages = re.findall(r"^import (Levine\.ResidualTransfers\.OrbitWindow\w+)$",
+                               read(prices), re.M)
+            first = 0
+            for page in pages or [prices]:
+                start, stop = map(int, re.search(r"theorem paid(\d+)to(\d+) :", read(page)).groups())
+                if first != start or stop <= start or stop > total:
+                    raise ValueError(f"nonconsecutive orbit window in {page}")
+                first = stop
+                direct = sum((packets[j // 128] >> (26 * (j % 128))) % (1 << 26) == 0
+                             for j in range(start, stop))
+                yield page, weight(dimension, direct) + stop - start - direct
+            if first != total:
+                raise ValueError(f"missing final window in {prices}")
             yield search, 256 * read(search).count("private def entry")
             continue
         check = base + "Check" + row
