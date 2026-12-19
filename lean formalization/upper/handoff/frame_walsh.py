@@ -75,15 +75,16 @@ def table(words, pat):
             f"⟨!{base_words(words, pat).tolist()}, ![{routes}]⟩⟩")
 
 
-def certificates(words, k, choices, frames, tail, sparse=False):
+def certificates(words, k, choices, frames, tail, sparse=False, stacked=False):
     """Generate a proof per image, with the tail passed in by the caller."""
     text = ""
-    tactic = ("by\n  apply LocalDoubleCut.Contraction.test_of_sparse\n  kernel_check_true"
-              if sparse else "by kernel_check_true")
     for p in reversed(range(51)):
         if not frames.get(p):
             one = "(Or.inl (by kernel_check_true))"
         else:
+            algorithm = "stacked" if stacked and len(frames[p]) > 1 else "sparse"
+            tactic = (f"by\n  apply LocalDoubleCut.Contraction.test_of_{algorithm}\n  kernel_check_true"
+                      if sparse else "by kernel_check_true")
             q = 3 if p < 16 else 2
             dim = 4*(4-q)
             inputs = ",\n  ".join(table(words, pat) for pat in frames[p])

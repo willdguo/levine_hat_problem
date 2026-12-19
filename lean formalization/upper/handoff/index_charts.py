@@ -65,6 +65,8 @@ def commands(names):
             sections += " --fixed"
         if "import Levine.LocalDoubleRosterSearch\n" in text:
             sections += " --sparse-occupancy"
+        if "import Levine.LocalDoubleStackedSearch\n" in text:
+            sections += " --stacked-occupancy"
         if text.startswith("import Levine.ChartWalshPageChoice\n"):
             calls["paged_walsh"].append(key)
         elif text.startswith("import Levine.ChartWalshPageEither\n"):

@@ -91,13 +91,14 @@ def pivots(words, ss, freqs, active):
     return chosen
 
 
-def certificates(words, k, choices, filters, last, sparse=False):
+def certificates(words, k, choices, filters, last, sparse=False, stacked=False):
     from middle_rows import bases
-    tactic = ("by\n  apply LocalDoubleCut.Six.test_of_sparse\n  kernel_check_true"
-              if sparse else "by kernel_check_true")
     text = ""
     proof = f"(Star.Tail.step (a:=66) (by decide) {last} Star.Tail.done)"
     for p in reversed(range(51, 66)):
+        algorithm = "stacked" if stacked and len(filters[p]) > 1 else "sparse"
+        tactic = (f"by\n  apply LocalDoubleCut.Six.test_of_{algorithm}\n  kernel_check_true"
+                  if sparse else "by kernel_check_true")
         t = table(words, bases()[p])
         text += f"""private def six{p} : LocalDoubleCut.OneExtra.Table 5 15 := {t}
 private def ps{p} : List LocalDoubleCut.Six.Pivot := {filters[p]}

@@ -209,7 +209,7 @@ def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=
 HEADER = "import Levine.ChartWalshStarPacked\n"
 
 
-def page_proof(r, choices, misses, page_pivots=None, words=None, k=None, sparse=False):
+def page_proof(r, choices, misses, page_pivots=None, words=None, k=None, sparse=False, stacked=False):
     from itertools import combinations
     from bundle_walsh import route
     from paged_walsh import rearrange, segments
@@ -253,9 +253,10 @@ private def lastPlan := pool.extend plan 66
     if page_pivots is not None:
         assert r in (5, 6)
         method = 'Five' if r == 5 else 'Six'
-        test = "sparseTest" if sparse else "test"
+        algorithm = "stacked" if stacked else "sparse"
+        test = algorithm + "Test" if sparse else "test"
         if sparse:
-            completed = f"(LocalDoubleCut.{method}.Page.covered_of_sparse {completed})"
+            completed = f"(LocalDoubleCut.{method}.Page.covered_of_{algorithm} {completed})"
         base = [sum(((int(words[16 << j]) >> e) & 1) << j for j in range(r))
                 for e in range(15)]
         columns = ",\n  ".join(route(r, [j for j in range(4) if (v >> j) & 1])
@@ -315,13 +316,14 @@ private theorem full : Star.Resolved 4 {k} (pool.extend plan 66) guard 66 :=
 """
 
 
-def contracted_proofs(words, k, choices, filters, last, sparse=False):
+def contracted_proofs(words, k, choices, filters, last, sparse=False, stacked=False):
     import five_walsh
-    tactic = ("by\n    apply LocalDoubleCut.Five.test_of_sparse\n    kernel_check_true"
-              if sparse else "by kernel_check_true")
     text = ""
     proof = f"(Star.Tail.step (a:=66) (by decide) {last} Star.Tail.done)"
     for p in reversed(range(51,66)):
+        algorithm = "stacked" if stacked and len(filters[p]) > 1 else "sparse"
+        tactic = (f"by\n    apply LocalDoubleCut.Five.test_of_{algorithm}\n    kernel_check_true"
+                  if sparse else "by kernel_check_true")
         ss = bases()[p]
         t = five_walsh.table(words, ss, filters[p])
         text += f"""private def five{p} : LocalDoubleCut.Five.Table 12 := {t}
@@ -342,8 +344,9 @@ private theorem resolved{p} : Star.Resolved 4 {k} (pool.extend plan {p}) guard {
 def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
          frames=False, five=False, packed=False, six=False, six_pages=False,
          packed_rates=False, fast_packets=False, priced_packets=False, fixed=False,
-         sparse_occupancy=False):
+         sparse_occupancy=False, stacked_occupancy=False):
     import batch_polar
+    sparse_occupancy = sparse_occupancy or stacked_occupancy
     fast_packets = fast_packets or priced_packets
     packed_rates = packed_rates or fast_packets
     packed = packed or packed_rates or fixed
@@ -430,8 +433,9 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
                           "Routes\n" for d in fixed_space.FIXED[r, k])
         text = text.replace("import Levine.PolarBatchData\n", imports + "import Levine.PolarBatchData\n")
     if sparse_occupancy:
+        checker = "LocalDoubleStackedSearch" if stacked_occupancy else "LocalDoubleRosterSearch"
         text = text.replace("import Levine.PolarBatchData\n",
-                            "import Levine.LocalDoubleRosterSearch\nimport Levine.PolarBatchData\n")
+                            f"import Levine.{checker}\nimport Levine.PolarBatchData\n")
     if packed and "Section.Packet" in evidence:
         base = "PolarSectionRates" if packed_rates else "PolarSectionBatch"
         if fast_packets:
@@ -452,7 +456,7 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
                 text = "import Levine.LocalDoubleFivePage\n" + text
             if six_pages:
                 text = "import Levine.LocalDoubleSixPage\n" + text
-            text += page_proof(r, choices, misses, page_pivots, words, k, sparse_occupancy)
+            text += page_proof(r, choices, misses, page_pivots, words, k, sparse_occupancy, stacked_occupancy)
     hints = [0]*67
     patterns = []
     for p, ss in enumerate(bases()):
@@ -478,13 +482,13 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
     if contracted:
         text = "import Levine.LocalDoubleFive\nimport Levine.ChartWalshStarTail\n" + text
         last = "(Or.inr full)" if pages else "(Or.inl (by kernel_check_true))"
-        more, tail = contracted_proofs(words, k, choices, filters, last, sparse_occupancy)
+        more, tail = contracted_proofs(words, k, choices, filters, last, sparse_occupancy, stacked_occupancy)
         text += more
     if six:
         import six_walsh
         text = "import Levine.LocalDoubleSix\nimport Levine.ChartWalshStarTail\n" + text
         last = "(Or.inr full)" if pages else "(Or.inl (by kernel_check_true))"
-        more, tail = six_walsh.certificates(words, k, choices, filters, last, sparse_occupancy)
+        more, tail = six_walsh.certificates(words, k, choices, filters, last, sparse_occupancy, stacked_occupancy)
         text += more
     if frames:
         import frame_walsh
@@ -493,7 +497,7 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
             tail = "Star.Tail.done"
             for p in reversed(range(51,67)):
                 tail = f"(Star.Tail.step (a:={p}) (by decide) (Or.inl (by kernel_check_true))\n      {tail})"
-        more, tail = frame_walsh.certificates(words, k, choices, chosen, tail, sparse_occupancy)
+        more, tail = frame_walsh.certificates(words, k, choices, chosen, tail, sparse_occupancy, stacked_occupancy)
         text += more
     text += "private def bank : Star.Bank := fun p =>\n  match p.val with\n"
     text += "\n".join(patterns) + "\n  | _ => ⟨0, none⟩\n\n"
@@ -566,6 +570,8 @@ if __name__ == "__main__":
     parser.add_argument("--fixed", action="store_true")
     parser.add_argument("--sparse-occupancy", action="store_true",
                         help="check only the forbidden column labels in each roster entry")
+    parser.add_argument("--stacked-occupancy", action="store_true",
+                        help="combine contraction label tests for each image")
     args = parser.parse_args()
     rows, weights = data()
     for key in args.keys:
@@ -574,4 +580,4 @@ if __name__ == "__main__":
              packed=args.packed, six=args.six, six_pages=args.six_pages,
              packed_rates=args.packed_rates, fast_packets=args.fast_packets,
              priced_packets=args.priced_packets, fixed=args.fixed,
-             sparse_occupancy=args.sparse_occupancy)
+             sparse_occupancy=args.sparse_occupancy, stacked_occupancy=args.stacked_occupancy)
