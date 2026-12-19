@@ -165,6 +165,7 @@ python3 -B handoff/star_walsh.py --graphic 4/2809
 python3 -B handoff/star_walsh.py --contracted 4/3098
 python3 -B handoff/star_walsh.py --frames 4/18 4/19
 python3 -B handoff/star_walsh.py --five 5/3812
+python3 -B handoff/star_walsh.py --six 5/3273
 python3 -B handoff/paged_walsh.py 5/3307 6/253
 python3 -B handoff/paged_walsh.py --guarded 5/519
 python3 -B handoff/index_charts.py --commands
