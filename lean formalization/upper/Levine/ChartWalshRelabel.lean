@@ -63,17 +63,19 @@ private theorem reorder_inj (c : Change) : Function.Injective (reorder c.basis) 
   obtain ⟨a,rfl⟩ := (points c.basis).surjective v
   exact congrFun eq a
 
-theorem relabel {table hint : ℕ} {w : List (Fin 4)}
-    (ok : correct r k table = true)
-    (test : matchesSpace r table src dst hint w = true)
+/-- A coordinate change can be verified independently of the two
+particular cut masks to which it is applied. -/
+theorem relabel_of {w : List (Fin 4)} {φ : Code (r+4) → Code (r+4)}
+    (map : ∀ x, packed r k (vector (φ x)) = reorder (basisWord w) (packed r k (vector x)))
+    (bits : ∀ x, src.testBit x.val = dst.testBit (φ x).val)
     (proof : Spaces.Safe r k (gate dst)) : Spaces.Safe r k (gate src) := by
   intro n i j distinct odd image rank a b given matchSrc f high
   have eq : b = src := beq_iff_eq.mp matchSrc
   subst b
   let c : Change := ⟨basisWord w,0,false⟩
-  have moved (x : Code (r+4)) : packed r k (vector (permute hint x)) =
-      reorder c.basis (packed r k (vector x)) := (permuted ok test x).1
-  have onto : Function.Surjective (permute (r:=r) hint) := by
+  have moved (x : Code (r+4)) : packed r k (vector (φ x)) =
+      reorder c.basis (packed r k (vector x)) := map x
+  have onto : Function.Surjective φ := by
     apply Finite.surjective_of_injective
     intro x y he
     apply vector_injective
@@ -90,7 +92,7 @@ theorem relabel {table hint : ℕ} {w : List (Fin 4)}
         exact LinearMap.mem_range_self _ y
       obtain ⟨z,hz⟩ := (packed_range _).mpr read
       apply (packed_range (cutMap (c.head i j) (c.head j i) y)).mp
-      exact ⟨vector (permute hint (word z)), by rw [moved,vector_word,hz,cuts]⟩
+      exact ⟨vector (φ (word z)), by rw [moved,vector_word,hz,cuts]⟩
     · intro hq
       obtain ⟨z,hz⟩ := (packed_range (zeroSection q)).mpr
         (by rw [coordinates_section]; exact hq : coordinates (zeroSection q) ∈
@@ -105,7 +107,7 @@ theorem relabel {table hint : ℕ} {w : List (Fin 4)}
   have repr : Represents r k dst (c.head i j) (c.head j i) := by
     intro y
     obtain ⟨x,rfl⟩ := onto y
-    rw [←(permuted ok test x).2, given, moved]
+    rw [←bits x, given, moved]
     constructor
     · rintro ⟨z,hz⟩
       exact ⟨z,by rw [cuts,hz]⟩
@@ -116,5 +118,12 @@ theorem relabel {table hint : ℕ} {w : List (Fin 4)}
     im rank a dst repr (by simp [gate]) _ (high_change c i j f high)
   obtain ⟨e,same⟩ := compose c d
   exact ⟨s,hs,e,by rw [same,same]; exact real⟩
+
+theorem relabel {table hint : ℕ} {w : List (Fin 4)}
+    (ok : correct r k table = true)
+    (test : matchesSpace r table src dst hint w = true)
+    (proof : Spaces.Safe r k (gate dst)) : Spaces.Safe r k (gate src) := by
+  exact relabel_of (w:=w) (φ:=permute hint)
+    (fun x => (permuted ok test x).1) (fun x => (permuted ok test x).2) proof
 
 end Levine.GraphCutSpan.Fixed
