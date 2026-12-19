@@ -218,3 +218,28 @@ lake build Levine.ChartWalshData.SignedPivot4_2 Levine.ChartWalshData.SignedPivo
 The Python commands rewrite the corresponding Lean files. Each
 module ends with a theorem named `checked` for its chart. The build
 checks these theorems independently of any unfinished charts.
+
+## Additional contractions at rank five
+
+Run the following from the upper project to regenerate the certificate for chart 5/38.
+
+```sh
+python3 -B handoff/star_walsh.py --five-frames --stacked-occupancy --share --orbit --priced-packets --small-sections 5/38
+lake build Levine.ChartWalshData.SignedPivot5_38
+```
+
+For a syndrome image of dimension $d=1$ or $2$, the cut space has
+dimension $5+q$, where $q=4-d$. First set $q$ proposed edges to zero.
+The [frame checker](../Levine/LocalDoubleFiveFrame.lean) verifies
+that every cut satisfying these equations can be read from the proposed
+five-coordinate columns. It then selects one additional edge. On each
+lift where the selected coordinate of its column is one, adding that
+column clears this coordinate in every other column. The operation
+preserves all cuts that also vanish on the additional edge.
+
+The resulting four-coordinate columns must satisfy the
+[graphic contraction theorem](../Levine/LocalDoubleContraction.lean).
+The dimension calculation in that theorem allows arbitrary proposed
+edges. A zero pivot bit leaves the lift in the search. Any lift that
+survives the contractions must still pass a price or its own guard
+before the chart is certified.

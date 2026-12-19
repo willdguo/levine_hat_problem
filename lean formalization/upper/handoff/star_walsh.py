@@ -118,7 +118,10 @@ def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=
             ss = bases()[key]
             xs = full[:, minor.permitted(words, ss, full)]
         if frames is not None and d in (1, 2):
-            import frame_walsh
+            if r == 5:
+                import five_frame_walsh as frame_walsh
+            else:
+                import frame_walsh
             full = xs
             visible, bad = frame_walsh.obstruction(words, bases()[key], xs)
             xs = xs[:,visible]
@@ -352,13 +355,15 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
          frames=False, five=False, packed=False, six=False, six_pages=False,
          packed_rates=False, fast_packets=False, priced_packets=False, fixed=False,
          sparse_occupancy=False, stacked_occupancy=False, share=False, orbit=False,
-         small_sections=False, image_orbits=False, lift_orbits=False):
+         small_sections=False, image_orbits=False, lift_orbits=False, five_frames=False):
     import batch_polar
     sparse_occupancy = sparse_occupancy or stacked_occupancy
     fast_packets = fast_packets or priced_packets
     packed_rates = packed_rates or fast_packets
     packed = packed or packed_rates or fixed or small_sections
     pages = len(rows[r,k][2]) == 67
+    if five_frames:
+        six = image_orbits = True
     if six and (r != 5 or len(rows[r,k][2]) < 66):
         raise ValueError("expected rank five with three-dimensional images")
     five = five or (six and pages)
@@ -370,7 +375,7 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
     if frames and r != 4:
         raise ValueError("the contraction tables require rank four")
     contracted = contracted or (frames and len(rows[r,k][2]) >= 66)
-    chosen = {} if frames else None
+    chosen = {} if frames or five_frames else None
     if contracted and (r != 4 or len(rows[r,k][2]) < 66):
         raise ValueError("expected rank four with three-dimensional images")
     filters = {} if contracted or six else None
@@ -539,6 +544,11 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
         last = "(Or.inr full)" if pages else "(Or.inl (by kernel_check_true))"
         more, tail = six_walsh.certificates(words, k, choices, filters, last, sparse_occupancy, stacked_occupancy)
         text += more
+    if five_frames:
+        import five_frame_walsh
+        text = text.replace("import Levine.LocalDoubleSix\n",
+                            "import Levine.LocalDoubleSix\nimport Levine.LocalDoubleFiveFrame\n")
+        text += five_frame_walsh.certificates(words, k, choices, chosen)
     if frames:
         import frame_walsh
         text = "import Levine.LocalDoubleFrameSearch\nimport Levine.ChartWalshStarTail\n" + text
@@ -564,7 +574,9 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
         text += image_walsh.finish(r, k, words, omitted, resolved, rot, ok, bool(full_plan))
         if share:
             from walsh_groups import contractions
-            text = contractions(text, r)
+            merged = contractions(text, r)
+            if not five_frames or "private theorem shared" in merged:
+                text = merged
         (out / (name + ".lean")).write_text(text)
         return
     if frames:
@@ -626,6 +638,8 @@ if __name__ == "__main__":
     parser.add_argument("--graphic", action="store_true")
     parser.add_argument("--contracted", action="store_true")
     parser.add_argument("--frames", action="store_true")
+    parser.add_argument("--five-frames", action="store_true",
+                        help="contract to five dimensions before a final pivot on rank-five charts")
     parser.add_argument("--five", action="store_true")
     parser.add_argument("--packed", action="store_true",
                         help="check linear-section losses for many masks per packet")
@@ -657,6 +671,7 @@ if __name__ == "__main__":
     for key in args.keys:
         emit(rows, weights, *map(int, key.split("/")), graphic=args.graphic,
              contracted=args.contracted, frames=args.frames, five=args.five,
+             five_frames=args.five_frames,
              packed=args.packed, six=args.six, six_pages=args.six_pages,
              packed_rates=args.packed_rates, fast_packets=args.fast_packets,
              priced_packets=args.priced_packets, fixed=args.fixed,

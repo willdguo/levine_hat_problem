@@ -23,7 +23,7 @@ def _projections(rows, ref):
 def contractions(text, rank):
     """Move the tests after their inputs, then check each group as one conjunction."""
     pattern = re.compile(
-        r"^private theorem ok(\d+) :\s+(LocalDoubleCut\.(?:Five|Six|Contraction)\.test .*?)"
+        r"^private theorem ok(\d+) :\s+(LocalDoubleCut\.(?:Five|Six|Contraction|FiveFrame)\.test .*?)"
         r" = true :=\s+by\s+(?:apply LocalDoubleCut\.\w+\.test_of_(stacked|sparse)\s+)?"
         r"kernel_check_true\n\nprivate theorem resolved\1 : .*?\n\n", re.M | re.S)
     groups = {}

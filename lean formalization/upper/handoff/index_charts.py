@@ -63,6 +63,8 @@ def commands(names):
             sections = " --priced-packets"
         if "import Levine.FixedSpaces." in text:
             sections += " --fixed"
+        if "import Levine.LocalDoubleFiveFrame\n" in text:
+            sections += " --five-frames"
         if "import Levine.LocalDoubleRosterSearch\n" in text:
             sections += " --sparse-occupancy"
         if "import Levine.LocalDoubleStackedSearch\n" in text:
