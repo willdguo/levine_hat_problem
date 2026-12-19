@@ -10,7 +10,7 @@ import numpy as np
 from adaptive_walsh import OUT, SIMPLEX, caps, choose, cuts, data, packed, tables
 
 
-def plan_tree(top, prices, masks):
+def plan_tree(top, prices, masks, exceptions=None):
     """Indices in a branch form one affine set per nonzero syndrome.
 
     Two forms with the same restriction to the difference space yield
@@ -34,6 +34,9 @@ def plan_tree(top, prices, masks):
             code[i] = int(paid.argmax())
             return
         if idx.shape[1] == 1:
+            if exceptions is not None:
+                code[i] = 256 * (1 + exceptions[tuple(map(int, idx[:, 0]))])
+                return
             raise ValueError("no proposed price at a full lift")
         forms = parity[avail[:, None] & ((idx[0] ^ idx[0, 0]) >> 4)]
         patterns, pivots = np.unique(forms, axis=0, return_index=True)

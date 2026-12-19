@@ -71,7 +71,7 @@ def stage(mask):
     return labels, children
 
 
-def choose(top, weights, masks):
+def choose(top, weights, masks, on_missing=None):
     """Find a small set of prices meeting every terminal node of the search."""
     dc, lower = tables(top, weights)
     leaves = set()
@@ -82,6 +82,9 @@ def choose(top, weights, masks):
             leaves.add(np.packbits(paid).tobytes())
             return
         if w == len(top):
+            if on_missing is not None:
+                on_missing(tuple(map(int, ids)))
+                return
             raise ValueError("no available price on this lift")
         for child in ids + w * steps:
             visit(w*2, child, steps)
