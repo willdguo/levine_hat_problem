@@ -1,5 +1,5 @@
 import Levine.ResidualTransfers.Data0007
-import Levine.ResidualTransfers.WindowRanges
+import Levine.ResidualTransfers.CachedWindows
 
 namespace Levine.BookPair.ResidualTransfers.Row0007
 
@@ -7,6 +7,6 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 65536
 set_option Elab.async false
 
-check_ledger_range batch0007Part000 (Projected, 11, 0, base, ledger) 16 0 256
+check_cached_range batch0007Part000 (11, 0, base, ledger) 16 0 256
 
 end Levine.BookPair.ResidualTransfers.Row0007
