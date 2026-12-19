@@ -33,6 +33,14 @@ def plan_tree(top, prices, masks, exceptions=None):
         if paid.any():
             code[i] = int(paid.argmax())
             return
+        # The zero image has only the zero lift. Fix the bits of that
+        # lift explicitly so that the minor checker sees its singleton.
+        if idx.shape[0] == 0 and idx.shape[1] > 1:
+            assert len(directions) == 1
+            code[i] = 256 * len(code) + idx.shape[1] // 2
+            code.append(0)
+            place(len(code) - 1, idx[:, ::2], directions, avail)
+            return
         if idx.shape[1] == 1:
             if exceptions is not None:
                 code[i] = 256 * (1 + exceptions[tuple(map(int, idx[:, 0]))])
@@ -75,7 +83,7 @@ def plan_tree(top, prices, masks, exceptions=None):
     return code
 
 
-def emit(rows, weights, rank, index):
+def emit(rows, weights, rank, index, out=OUT):
     cost, basis, masks = rows[rank, index]
     top = caps(cuts(basis), weights)
     ids = choose(top, weights, masks)
@@ -115,7 +123,7 @@ theorem checked : PhysicalChartRanks.Checked (Archive.basis {rank} {index}) :=
 
 end Levine.ChartWalshPrice.{name}
 """
-    (OUT / (name + ".lean")).write_text(src)
+    (out / (name + ".lean")).write_text(src)
 
 
 if __name__ == "__main__":

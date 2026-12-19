@@ -1,3 +1,4 @@
+import Levine.ChartWalshData.PivotSelection
 import Levine.ChartWalshData.Guided4_3228
 import Levine.ChartWalshData.Guided4_2552
 import Levine.ChartWalshData.Guided4_1892
@@ -13,6 +14,19 @@ import Levine.ChartWalshData.Guided4_1143
 import Levine.ChartWalshData.Guided4_4569
 import Levine.ChartWalshData.Guided4_3414
 import Levine.ChartWalshData.Guided4_2537
+import Levine.ChartWalshData.Guided4_4619
+import Levine.ChartWalshData.Guided4_2554
+import Levine.ChartWalshData.Guided4_5239
+import Levine.ChartWalshData.Guided4_868
+import Levine.ChartWalshData.Guided4_4670
+import Levine.ChartWalshData.Guided4_2656
+import Levine.ChartWalshData.Guided4_5516
+import Levine.ChartWalshData.Guided4_5738
+import Levine.ChartWalshData.Guided4_2328
+import Levine.ChartWalshData.Guided4_5443
+import Levine.ChartWalshData.Guided4_3220
+import Levine.ChartWalshData.Guided4_3616
+import Levine.ChartWalshData.Guided4_5093
 import Levine.ChartWalshData.Parallel4_2383
 import Levine.ChartWalshData.Parallel6_60
 import Levine.ChartWalshData.Selection
@@ -56,11 +70,24 @@ def guided : (r : ℕ) → Verified r
       Verified.single ChartWalshPrice.Guided4_1143.checked,
       Verified.single ChartWalshPrice.Guided4_4569.checked,
       Verified.single ChartWalshPrice.Guided4_3414.checked,
-      Verified.single ChartWalshPrice.Guided4_2537.checked]
+      Verified.single ChartWalshPrice.Guided4_2537.checked,
+      Verified.single ChartWalshPrice.Guided4_4619.checked,
+      Verified.single ChartWalshPrice.Guided4_2554.checked,
+      Verified.single ChartWalshPrice.Guided4_5239.checked,
+      Verified.single ChartWalshPrice.Guided4_868.checked,
+      Verified.single ChartWalshPrice.Guided4_4670.checked,
+      Verified.single ChartWalshPrice.Guided4_2656.checked,
+      Verified.single ChartWalshPrice.Guided4_5516.checked,
+      Verified.single ChartWalshPrice.Guided4_5738.checked,
+      Verified.single ChartWalshPrice.Guided4_2328.checked,
+      Verified.single ChartWalshPrice.Guided4_5443.checked,
+      Verified.single ChartWalshPrice.Guided4_3220.checked,
+      Verified.single ChartWalshPrice.Guided4_3616.checked,
+      Verified.single ChartWalshPrice.Guided4_5093.checked]
   | r => Verified.empty r
 
 def index (r : ℕ) : Verified r :=
-  Verified.ofList [walsh r, costs r, localPrices r, parallel r, guided r]
+  Verified.ofList [walsh r, costs r, localPrices r, parallel r, guided r, pivot r]
 
 def selected (r k : ℕ) : Bool :=
   (index r).bits.testBit k || LocalDoubleCut.selected r k

@@ -1,0 +1,93 @@
+"""Build the Lean index from the named pivot, mixed and unsigned modules.
+
+Without arguments, check the active index byte for byte. Use --commands
+to list the exact regeneration commands for the registered proofs. To add more
+proofs, pass --add and a list of module stems, such as Pivot5_2502 or
+PivotBatch5_4106. Use Chart5674 for a rank-four unsigned proof. Lean
+infers every index bit from the type of the checked theorem.
+"""
+from argparse import ArgumentParser
+from pathlib import Path
+from collections import defaultdict
+import re
+
+ROOT = Path(__file__).resolve().parents[1] / "Levine"
+FILE = ROOT / "ChartWalshData" / "PivotSelection.lean"
+
+
+def source(name):
+    if re.fullmatch(r"Chart[0-9]+", name):
+        return f"RankFourUnsigned.{name}.Checked"
+    if not re.fullmatch(r"(?:Pivot|Mixed)(?:Batch)?[456]_[0-9]+", name):
+        raise ValueError(f"unknown module {name}")
+    return f"ChartWalshData.{name}"
+
+
+def registered():
+    text = FILE.read_text() if FILE.exists() else ""
+    for path in re.findall(r"^import Levine\.(.+)$", text, re.M):
+        if path != "MiddleRankIndex":
+            yield path.split(".")[1]
+
+
+def commands(names):
+    calls = defaultdict(list)
+    for name in sorted(set(names)):
+        src = source(name)
+        if src.startswith("RankFourUnsigned."):
+            calls["unsigned_charts"].append(name.removeprefix("Chart"))
+            continue
+        text = ROOT.joinpath(*src.split(".")).with_suffix(".lean").read_text()
+        rows = re.findall(r"^namespace Levine\.ChartWalshPrice\.(Pivot|Mixed)([456])_(\d+)$", text, re.M)
+        kind, rank, _ = rows[0]
+        key = rank + "/" + ",".join(k for _, _, k in rows)
+        if "Batch" in name or "import Levine.ChartWalshIntervals" in text:
+            cmd = "pivot_groups" if "Batch" in name else "pivot_intervals"
+            calls[cmd].append(("m" if kind == "Mixed" else "") + key)
+        else:
+            calls[kind.lower() + "_walsh"].append(key)
+    for cmd, keys in sorted(calls.items()):
+        print(f"python3 -B handoff/{cmd}.py", *keys)
+    print("python3 -B handoff/index_charts.py")
+
+
+def generate(names):
+    inputs = sorted({source(name) for name in names})
+    lines = ["import Levine.MiddleRankIndex"] + [f"import Levine.{path}" for path in inputs]
+    lines.extend(["", "namespace Levine.MiddleRankIndex", "",
+                  "def pivot : (r : ℕ) → Verified r"])
+    proofs = {4: [], 5: [], 6: []}
+    for path in inputs:
+        body = ROOT.joinpath(*path.split(".")).with_suffix(".lean").read_text()
+        if path.startswith("RankFourUnsigned."):
+            proofs[4].append(path.removesuffix("Checked") + "checked")
+            continue
+        rows = re.findall(r"^namespace Levine\.ChartWalshPrice\.((?:Pivot|Mixed)([456])_\d+)$",
+                          body, re.M)
+        if not rows:
+            raise ValueError(f"no checked charts in {path}")
+        for name, r in rows:
+            proofs[int(r)].append("ChartWalshPrice." + name + ".checked")
+    for r, entries in proofs.items():
+        if entries:
+            lines.append(f"  | {r} => Verified.ofList [")
+            lines.append(",\n".join(f"      Verified.single {name}" for name in entries) + "]")
+    lines.extend(["  | r => Verified.empty r", "", "end Levine.MiddleRankIndex", ""])
+    return "\n".join(lines)
+
+
+if __name__ == "__main__":
+    cli = ArgumentParser(description=__doc__)
+    cli.add_argument("--add", nargs="+", metavar="MODULE")
+    cli.add_argument("--commands", action="store_true")
+    args = cli.parse_args()
+    names = list(registered()) + (args.add or [])
+    text = generate(names)
+    if args.add:
+        FILE.write_text(text)
+    elif not FILE.exists() or FILE.read_text() != text:
+        raise SystemExit("index does not match registered modules")
+    if args.commands:
+        commands(names)
+    else:
+        print("Indexed", text.count("Verified.single"), "proofs")

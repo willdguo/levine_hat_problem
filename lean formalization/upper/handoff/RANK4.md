@@ -2,7 +2,7 @@
 
 Run `python3 -B handoff/unsigned_charts.py 5674` from the upper project. The generator reads the quotient basis and proposes two marked edges. It also emits a partition of the 128 possible first stars into eight ranges. The [general theorem](../Levine/GraphSpanUnsigned.lean) checks that a successful traversal with no permitted residual leaves proves the result for every orientation.
 
-The numerical target for that chart is `Levine.RankFourUnsigned.Chart5674.Checked`. The `Data` and `Valid` modules passed. They verify the correspondence between chart addresses and cuts, the completeness of the star buckets and the costs at every cut. The final theorem also requires all eight ranges of the star traversal. The separate search for signed examples is described below.
+The kernel accepted `Levine.RankFourUnsigned.Chart5674.Checked`. The `Data` and `Valid` modules verify the correspondence between chart addresses and cuts, the completeness of the star buckets and the costs at every cut. Eight consecutive intervals cover all 128 choices for the first star. The theorem `RankFourUnsigned.Chart5674.checked` combines them and rules out a high score above quotient 5674 for every orientation. The [middle-rank index](../Levine/ChartWalshData/PivotSelection.lean) uses this theorem.
 
 ## Historical handoff
 

@@ -49,7 +49,7 @@ def find_minor(words, dual, seed):
     raise ValueError(f"no minor found for {dual}")
 
 
-def emit(rows, weights, r, k):
+def emit(rows, weights, r, k, out=OUT):
     cost, basis, masks = rows[r, k]
     raw = cuts(basis)
     words = list(map(int, raw))
@@ -105,7 +105,7 @@ theorem checked : PhysicalChartRanks.Checked (Archive.basis {r} {k}) :=
 
 end Levine.ChartWalshPrice.{name}
 """
-    (OUT / (name + ".lean")).write_text(text)
+    (out / (name + ".lean")).write_text(text)
 
 
 if __name__ == "__main__":
