@@ -322,8 +322,11 @@ private theorem resolved{p} : Star.Resolved 4 {k} (pool.extend plan {p}) guard {
     return text, proof
 
 
-def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False, frames=False, five=False, packed=False, six=False, six_pages=False, packed_rates=False):
+def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
+         frames=False, five=False, packed=False, six=False, six_pages=False,
+         packed_rates=False, fast_packets=False):
     import batch_polar
+    packed_rates = packed_rates or fast_packets
     packed = packed or packed_rates
     pages = len(rows[r,k][2]) == 67
     if six and (r != 5 or len(rows[r,k][2]) < 66):
@@ -351,7 +354,8 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False, frames=F
         except ValueError:
             if packed:
                 import section_batch
-                evidence = section_batch.signed_cases(r, k, words, misses, packed_rates=packed_rates)
+                evidence = section_batch.signed_cases(
+                    r, k, words, misses, packed_rates=packed_rates, fast_packets=fast_packets)
             else:
                 evidence = batch_polar.signed_cases(r, k, words, misses)
     else:
@@ -395,6 +399,8 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
 {evidence}"""
     if packed and "Section.Packet" in evidence:
         base = "PolarSectionRates" if packed_rates else "PolarSectionBatch"
+        if fast_packets:
+            base = "PolarSectionFast"
         text = text.replace("import Levine.PolarSectionColumns\n", f"import Levine.{base}\n")
     if pages:
         text = "import Levine.ChartWalshStarPages\n" + text
@@ -513,9 +519,14 @@ if __name__ == "__main__":
                         help="check linear-section losses for many masks per packet")
     parser.add_argument("--packed-rates", action="store_true",
                         help="use packets and verify the loss tables in parallel by character")
+    parser.add_argument("--fast-packets", action="store_true",
+                        help="use packed rates and broadcast gate bits by shift and subtraction")
     parser.add_argument("--six", action="store_true")
     parser.add_argument("--six-pages", action="store_true")
     args = parser.parse_args()
     rows, weights = data()
     for key in args.keys:
-        emit(rows, weights, *map(int, key.split("/")), graphic=args.graphic, contracted=args.contracted, frames=args.frames, five=args.five, packed=args.packed, six=args.six, six_pages=args.six_pages, packed_rates=args.packed_rates)
+        emit(rows, weights, *map(int, key.split("/")), graphic=args.graphic,
+             contracted=args.contracted, frames=args.frames, five=args.five,
+             packed=args.packed, six=args.six, six_pages=args.six_pages,
+             packed_rates=args.packed_rates, fast_packets=args.fast_packets)

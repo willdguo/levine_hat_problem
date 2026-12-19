@@ -187,7 +187,7 @@ def _record(words, dual, weighted=None, shared=False):
     return mask, (tuple(losses), [address[v] for v in basis], targets, equations, weights)
 
 
-def _packet(r, k, words, ix, ledger, lanes):
+def _packet(r, k, words, ix, ledger, lanes, fast_packets):
     s, losses = len(lanes[0][1][1]), lanes[0][1][0]
     w = r + 4
     p = (len(lanes) - 1).bit_length()
@@ -228,6 +228,10 @@ def _packet(r, k, words, ix, ledger, lanes):
         claims.append(f"⟨{loss}, [\n      {points}], [\n      {matrix}]⟩")
     rows = ",\n    ".join(basis)
     evidence = ",\n    ".join(claims)
+    proof = "by kernel_check_true"
+    if fast_packets:
+        proof = f"""Section.Fast.valid
+    (by kernel_check_true : Section.Fast.check {r} {k} ledger{ledger}.rates packet{ix} = true)"""
     return f"""private def {widen} := widen {w} {p} 0
 
 private def packet{ix} : Section.Packet :=
@@ -236,15 +240,17 @@ private def packet{ix} : Section.Packet :=
     {evidence}]⟩
 
 private theorem packet{ix}_ok : packet{ix}.valid {r} {k} ledger{ledger}.rates = true :=
-  by kernel_check_true
+  {proof}
 
 private def block{ix} : Section.Block {r} {k} := ⟨ledger{ledger}, packet{ix}, ⟨packet{ix}_ok⟩⟩
 
 """
 
 
-def _packets(r, k, words, records, exceptions, max_lanes, name="guard", packed_rates=False):
+def _packets(r, k, words, records, exceptions, max_lanes, name="guard",
+             packed_rates=False, fast_packets=False):
     assert 1 <= max_lanes <= 1024
+    packed_rates = packed_rates or fast_packets
     groups = defaultdict(list)
     target_maps = defaultdict(lambda: defaultdict(lambda: defaultdict(int)))
     for dual, record in records.items():
@@ -267,7 +273,7 @@ def _packets(r, k, words, records, exceptions, max_lanes, name="guard", packed_r
             for u, (dual, _) in enumerate(lanes):
                 # Section.guard reserves ten low bits for the lane.
                 exceptions[dual] = 1024 * ix + u
-            defs.append(_packet(r, k, words, ix, numbers[weights], lanes))
+            defs.append(_packet(r, k, words, ix, numbers[weights], lanes, fast_packets))
             names.append(f"block{ix}")
     return "".join(defs) + f"""private def packets : List (Section.Block {r} {k}) := [{', '.join(names)}]
 
@@ -301,7 +307,8 @@ private theorem {name}_ok : Pivot.Spaces.Safe {r} {k} {name} := by
 """
 
 
-def signed_cases(r, k, words, exceptions, max_lanes=256, packed_rates=False):
+def signed_cases(r, k, words, exceptions, max_lanes=256, packed_rates=False,
+                 fast_packets=False):
     """Drop-in alternative to batch_polar.signed_cases, including tickets."""
     words = list(map(int, words))
     impossible, records, tickets = [], {}, {}
@@ -320,13 +327,15 @@ def signed_cases(r, k, words, exceptions, max_lanes=256, packed_rates=False):
             raise ValueError(f"no loss certificate for {dual} in chart {r}/{k}")
         exceptions[dual] = 2 * tickets.setdefault((ticket, mask), len(tickets)) + 1
     if records and not impossible and not tickets:
-        return _packets(r, k, words, records, exceptions, max_lanes, packed_rates=packed_rates)
+        return _packets(r, k, words, records, exceptions, max_lanes,
+                        packed_rates=packed_rates, fast_packets=fast_packets)
     if impossible:
         text = batch_polar.produce(r, k, words, impossible).replace("guard", "blockGate")
     else:
         text = _empty(r, k, "blockGate")
     if records:
-        text += _packets(r, k, words, records, exceptions, max_lanes, "signedGate", packed_rates)
+        text += _packets(r, k, words, records, exceptions, max_lanes, "signedGate",
+                         packed_rates, fast_packets)
         for dual in records:
             exceptions[dual] = 4 * exceptions[dual] + 2
     else:
