@@ -31,6 +31,17 @@ SHORTLIST = {
 }
 
 
+# Retain the complete price bank above so that each price keeps its
+# index across images. Within an image, remove prices whose last
+# uncovered orbits can instead use the cheaper parity obstruction.
+CORE = {
+    51: [2, 4, 5, 7, 8, 9, 10, 11, 13, 14, 15, 18],
+    52: [0, 4, 5, 7, 11, 12, 13, 15, 16, 17, 19, 20, 22, 24, 25, 30],
+    53: [0, 3, 4, 6, 7, 8, 9, 10, 11, 12, 15, 16, 18, 20, 21, 22, 23, 27, 29, 31],
+    55: [0, 1, 4, 5, 6, 8, 9, 11, 12, 13, 16, 17, 19, 24, 30],
+}
+
+
 def _actions(k, words):
     """Describe the change on cuts and the inverse transpose on equations."""
     address = {v: j for j, v in enumerate(words)}
@@ -136,8 +147,8 @@ def selection(actions, pinned, receipts):
             prices, _ = star.select(f, xs, reused)
         visible = np.zeros(xs.shape[1], dtype=bool)
         prizes = []
-        for j in prices:
-            paid = f[xs, j].sum(axis=0) >= 0
+        for i in CORE.get(p, range(len(prices))):
+            paid = f[xs, prices[i]].sum(axis=0) >= 0
             visible |= paid
             prizes.append(_bits(paid))
         missing = np.ones(xs.shape[1], dtype=bool)
@@ -156,7 +167,7 @@ def selection(actions, pinned, receipts):
         seeds = np.array(sorted(indices), dtype=np.int32)
         visible[seeds] = True
         used, steps = _closure(rows, specs, visible)
-        print(f"image {p}: {len(prices)} prices, {len(seeds)} seeds, {len(steps)} moves", flush=True)
+        print(f"image {p}: {len(prizes)} prices, {len(seeds)} seeds, {len(steps)} moves", flush=True)
         receipts[p] = prizes, sum(1 << int(x) for x in seeds), used, steps
         return prices, seeds
     return choose
@@ -169,6 +180,8 @@ def proposal(rows, weights, k, pinned):
     receipts, pivots = {}, {}
     data = star.propose(rows, weights, 6, k, 4, page_pivots=pivots, omitted=omitted,
                         page_subset=pages, selector=selection(actions, pinned, receipts))
+    for p, ids in CORE.items():
+        data[4][p] = [data[4][p][i] for i in ids]
     return data, pages, moves, omitted, receipts, pivots
 
 
