@@ -1,4 +1,10 @@
-# Rank four at pause
+# Rank-four unsigned graph checks
+
+Run `python3 -B handoff/unsigned_charts.py 5674` from the upper project. The generator reads the quotient basis and proposes two marked edges. It also emits a partition of the 128 possible first stars into eight ranges. The [general theorem](../Levine/GraphSpanUnsigned.lean) checks that a successful traversal with no permitted residual leaves proves the result for every orientation.
+
+The numerical target for that chart is `Levine.RankFourUnsigned.Chart5674.Checked`. The `Data` and `Valid` modules passed. They verify the correspondence between chart addresses and cuts, the completeness of the star buckets and the costs at every cut. The final theorem also requires all eight ranges of the star traversal. The separate search for signed examples is described below.
+
+## Historical handoff
 
 The starting GitHub revision was `ff6695017a1df72fe1ed3e7b68f41ea97cc57b5d`. The rank-four graph obligation remains open. The three evidence levels below matter when resuming.
 
