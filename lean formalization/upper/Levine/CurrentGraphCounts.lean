@@ -107,9 +107,9 @@ theorem five_count_le : count 5 ≤ 2430 := by
   rw [← eq]
   exact (List.length_filter_le ..).trans (by decide +kernel)
 
-theorem seven_rows : (List.range (Archive.count 7)).filter (remaining 7) = [2] := by
+theorem seven_rows : (List.range (Archive.count 7)).filter (remaining 7) = [] := by
   decide +kernel
 
-theorem seven_count : count 7 = 1 := congrArg List.length seven_rows
+theorem seven_count : count 7 = 0 := congrArg List.length seven_rows
 
 end Levine.PhysicalRemainder
