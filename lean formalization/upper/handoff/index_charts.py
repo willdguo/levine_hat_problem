@@ -56,8 +56,10 @@ def commands(names):
         suffix = " --stream" if stream else ""
         if text.startswith("import Levine.ChartWalshPageChoice\n"):
             calls["paged_walsh"].append(key)
+        elif text.startswith("import Levine.ChartWalshPageEither\n"):
+            calls["paged_walsh --guarded"].append(key)
         elif text.startswith("import Levine.PolarBatchData\n"):
-            calls["batch_polar"].append(key)
+            calls["batch_polar --signed" if kind == "SignedPivot" else "batch_polar"].append(key)
         elif text.startswith("import Levine.ChartWalshCombined\n"):
             calls["bundle_walsh"].append(key)
         elif text.startswith("import Levine.ChartWalshHybrid\n"):

@@ -86,11 +86,23 @@ A single chart may have hundreds of possible cut spaces left after the price tes
 
 [The column check](../Levine/PolarBatchColumns.lean) verifies that each proposed cut is present with the stated edge values and that each cycle is orthogonal to every cut in the block. [The contradiction proof](../Levine/PolarBatchProof.lean) then adds the product equations. In each block the variable coefficients vanish and the constant is odd. A search can use this contradiction only after checking that its actual cut space agrees with the selected block. The order of the blocks and any padding are immaterial to the argument.
 
+## Mixing impossible and signed cases
+
+One chart can require several arguments. In chart 4/5395 the exterior prices leave 44 lifts. The [batch generator](batch_polar.py) groups 43 of them into a single contradiction check. For the last lift it proposes groups of equations for a [linear section](POLAR_SECTIONS.md). The checker counts the resulting losses only after checking the equations, the relations among the cuts and the disjointness of the charged groups.
+
+A hint selects the argument at each exceptional lift. The theorem [`Spaces.Safe.alternate`](../Levine/ChartWalshLinear.lean) proves that this choice is sound for any hint. The selected argument must cover the actual cut space. If a weighted price is needed, [`paidMask_safe`](../Levine/ChartWalshTickets.lean) also requires the actual mask to match the mask of the certified price.
+
+When several linear sections are needed, [`section_safe`](../Levine/ChartWalshSection.lean) uses one table of scores for the chart. Four bit planes store the binary digits of each score. Intersecting each plane with a mask and counting the resulting bits gives the exact sum over the selected cuts. This works for every mask, so it also covers the mask recovered during a search.
+
 ## Checking four independent lifts in pages
 
 For a four-dimensional image in rank five, each of four syndromes has 32 possible lifts. Fix the top bit of each lift. This leaves 16 pages with 65,536 choices apiece. [The address calculation](../Levine/ChartWalshPages.lean) separates the page number from the address in that page. It checks the calculation on unit vectors and proves that it holds on every input by linearity.
 
 The [page bound](../Levine/ChartWalshPageBound.lean) and [coverage theorem](../Levine/ChartWalshPageCoverage.lean) allow each page to use its own prices. In chart 5/3307, for example, price 1 works on pages 2 and 13, and price 0 works on all fourteen other pages. [The final step](../Levine/ChartWalshPageChoice.lean) requires a separate proof for each of the 66 proper images.
+
+For rank six, each lift has two high bits. Their eight bits specify one of 256 pages. The 16 remaining bits specify one of 65,536 columns on the page. Lean checked all 16,777,216 possibilities for chart 6/253.
+
+Some charts require more than prices. [The inverse address proof](../Levine/ChartWalshPageSparse.lean) checks the reconstruction on unit vectors and extends it by linearity. For every missing price bit, the checker reconstructs the lift, computes the corresponding cut-space mask, and tests the proposed obstruction on that exact mask. [The combined theorem](../Levine/ChartWalshPageEither.lean) also requires coverage of the smaller images.
 
 ## Reproduction
 
@@ -102,7 +114,9 @@ python3 -B handoff/polar_walsh.py --signed 4/2930
 python3 -B handoff/compact_walsh.py 4/2676
 python3 -B handoff/bundle_walsh.py 5/1095 6/230 c5/3065
 python3 -B handoff/batch_polar.py 4/62
-python3 -B handoff/paged_walsh.py 5/3307
+python3 -B handoff/batch_polar.py --signed 4/5395 5/1478 4/4400 4/5870
+python3 -B handoff/paged_walsh.py 5/3307 6/253
+python3 -B handoff/paged_walsh.py --guarded 5/519
 python3 -B handoff/index_charts.py --commands
 lake build Levine.ChartWalshData.PivotSelection
 ```

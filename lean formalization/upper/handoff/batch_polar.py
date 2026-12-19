@@ -84,7 +84,87 @@ private theorem guard_ok : Pivot.Spaces.Safe {r} {k} guard :=
 HEADER = "import Levine.PolarBatchData\n"
 
 
-def emit(rows, weights, r, k, out=None):
+def signed_cases(r, k, words, exceptions):
+    """Split the proposed exceptions by the proof that pays for each one.
+
+    Two low bits choose a proof. Even codes route to a batch or a linear
+    section, and odd codes route to a previously certified weighted mask.
+    """
+    from random import Random
+    import polar_linear
+    import polar_price
+    from compact_walsh import certified_tickets
+
+    impossible, sections, tickets = [], {}, {}
+    for dual in exceptions:
+        if conflict(words, dual) is not None:
+            exceptions[dual] = 4 * len(impossible)
+            impossible.append(dual)
+            continue
+        mask = sum(1 << i for i in range(len(words))
+                   if all((i & v).bit_count() % 2 == 0 for v in dual))
+        certificate = polar_linear.groups(words, mask)
+        if certificate is None:
+            subset = [w for i, w in enumerate(words) if mask >> i & 1]
+            Random(0).shuffle(subset)
+            answer = polar_linear.probe(subset)
+            if answer is not None and answer[0] <= 0:
+                certificate = polar_linear.groups(words, mask, selected=answer[1])
+        if certificate is not None:
+            exceptions[dual] = 4 * sections.setdefault(certificate, len(sections)) + 2
+            continue
+        ticket = polar_price.ticket(words, mask)
+        if ticket is None:
+            raise ValueError(f"no loss certificate for {dual} in chart {r}/{k}")
+        exceptions[dual] = 2 * tickets.setdefault((ticket, mask), len(tickets)) + 1
+    if not sections and not tickets:
+        raise ValueError("no signed cases")
+    if impossible:
+        text = produce(r, k, words, impossible).replace("guard", "blockGate")
+    else:
+        text = f"""private def blockGate (_ _ : ℕ) := false
+
+private theorem blockGate_ok : Pivot.Spaces.Safe {r} {k} blockGate := by
+  intro n i j _ _ _ _ a m _ h
+  contradiction
+
+"""
+    # Count the four score bits in parallel when several sections need them.
+    test = f"Pivot.linearCheck {k} sections"
+    proof = f"Pivot.linear_safe patterns{r} sections"
+    if len(sections) > 1:
+        from middle_rows import exterior
+        peaks = [exterior(word)[0] for word in words]
+        planes = [sum(((value >> b) & 1) << i for i, value in enumerate(peaks))
+                  for b in range(4)]
+        fields = ", ".join(map(hex, planes))
+        text += f"""private def scores : GraphCutSpan.Peaks := ⟨{fields}⟩
+
+private theorem scores_ok : Pivot.peakTable {r} {k} scores = true := by kernel_check_true
+
+"""
+        test = f"Pivot.sectionCheck scores {k} sections"
+        proof = f"Pivot.section_safe patterns{r} scores scores_ok sections"
+    lines = ",\n  ".join(sections)
+    text += f"""private def sections : Array (List (LocalDoubleCut.Polar.LinearGroup {r})) := #[
+  {lines}]
+
+private def route := Pivot.Spaces.alternate blockGate ({test})
+
+private theorem route_ok : Pivot.Spaces.Safe {r} {k} route :=
+  Pivot.Spaces.Safe.alternate blockGate_ok ({proof})
+
+"""
+    text += certified_tickets(tickets, r, k)
+    return text + f"""private def guard := prices
+
+private theorem guard_ok : Pivot.Spaces.Safe {r} {k} guard :=
+  Pivot.Spaces.Safe.alternate route_ok (Pivot.paidMask_safe patterns{r} tickets)
+
+"""
+
+
+def emit(rows, weights, r, k, out=None, signed=False):
     from adaptive_walsh import OUT, caps, choose, cuts
     from pivot_walsh import plan_tree
     import bundle_walsh
@@ -104,14 +184,16 @@ def emit(rows, weights, r, k, out=None):
         exceptions.setdefault(dual, len(exceptions))
 
     ids = choose(top, weights, masks, on_missing=missed) or [0]
-    evidence = produce(r, k, list(map(int,raw)), list(exceptions))
+    words = list(map(int, raw))
+    evidence = (signed_cases(r, k, words, exceptions) if signed
+                else produce(r, k, words, list(exceptions)))
     code = plan_tree(top[:,ids], weights[ids], masks, exceptions)
     used = sorted({j for j in code if j < 256})
     ids = [ids[j] for j in used]
     code = [used.index(j) if j < 256 else j for j in code]
     certs = ",\n  ".join(f"⟨{packed(weights[j], 16)}, {packed(top[:, j], 32)}⟩" for j in ids)
     blocks = ",\n  ".join(packed(code[i:i+256], 32) for i in range(0, len(code), 256))
-    name = f"Polar{r}_{k}"
+    name = ("SignedPivot" if signed else "Polar") + f"{r}_{k}"
     body = f"""import Levine.Quotient.Archive.Dims{r}
 
 namespace Levine.ChartWalshPrice.{name}
@@ -145,6 +227,10 @@ end Levine.ChartWalshPrice.{name}
         split = pivot_intervals.split(body, 1300)
         text = quick_pivot.quick(parallel_pivot.parallel(split))
     print(name, len(ids), len(exceptions), len(code), flush=True)
+    if signed:
+        text = "import Levine.ChartWalshTickets\n" + text
+    if "Pivot.sectionCheck" in text:
+        text = "import Levine.ChartWalshSection\n" + text
     ((out or OUT) / (name + ".lean")).write_text(HEADER + text)
 
 
@@ -153,6 +239,8 @@ if __name__ == "__main__":
     from adaptive_walsh import data
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("keys", nargs="+", metavar="rank/index")
+    parser.add_argument("--signed", action="store_true")
+    args = parser.parse_args()
     rows, weights = data()
-    for key in parser.parse_args().keys:
-        emit(rows, weights, *map(int, key.split("/")))
+    for key in args.keys:
+        emit(rows, weights, *map(int, key.split("/")), signed=args.signed)

@@ -11,6 +11,8 @@ import Levine.RankThreeLowCharts.Unsigned07
 import Levine.RankThreeLowCharts.Unsigned08
 import Levine.RankThreeLowCharts.Unsigned09
 import Levine.RankThreeLowCharts.Unsigned10
+import Levine.RankThreeLowCharts.Unsigned11
+import Levine.RankThreeLowCharts.Unsigned12
 import Levine.RankThreeExteriorRows.Block00
 import Levine.RankThreeExteriorRows.Block01
 import Levine.RankThreeExteriorRows.Block02
@@ -90,6 +92,8 @@ def index : Verified 3 := Verified.ofList [
   RankThreeLowCharts.verifiedUnsigned08,
   RankThreeLowCharts.verifiedUnsigned09,
   RankThreeLowCharts.verifiedUnsigned10,
+  RankThreeLowCharts.verifiedUnsigned11,
+  RankThreeLowCharts.verifiedUnsigned12,
   collect [RankThreeExteriorCharts.exteriorBlock0,
            RankThreeExteriorCharts.exteriorBlock1,
            RankThreeExteriorCharts.exteriorBlock2,
@@ -155,13 +159,13 @@ private def survives (entry : ℕ × ℕ) :=
 set_option maxRecDepth 65536
 set_option maxHeartbeats 0
 private theorem table_count :
-    (packedChoices.toList.zipIdx.filter survives).length = 576 := by decide +kernel
+    (packedChoices.toList.zipIdx.filter survives).length = 552 := by decide +kernel
 
 /-- Count distinct surviving representatives using the zipped list so
 each offset is read once. The equality with the census is pointwise. -/
 theorem count :
     ((List.range (Archive.count 3)).filter (fun k =>
-      MarkedCensus.remaining 3 k && !index.bits.testBit k)).length = 576 := by
+      MarkedCensus.remaining 3 k && !index.bits.testBit k)).length = 552 := by
   have paired : (List.range (Archive.count 3)).map (fun k => (RankThreeMasks.choice k, k)) =
       packedChoices.toList.zipIdx := by
     rw [← choices_in_order]
