@@ -1,0 +1,12 @@
+import Levine.ChartWalshData.Mixed5_2109Parts.Data
+
+namespace Levine.ChartWalshPrice.Mixed5_2109
+
+open Adaptive SpaceCensus PhysicalCutMasks
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+theorem valid_prices : fastValid 5 2109 plan = true := by kernel_check_true
+
+end Levine.ChartWalshPrice.Mixed5_2109

@@ -1,5 +1,6 @@
 import Levine.AnchorDegrees
 import Levine.ProfileData
+import Levine.CoreGeometryValues.All
 import Levine.Atlas
 
 /-! The degree invariant rules out a common old anchor for any five-hat
@@ -12,21 +13,6 @@ open CutSpace FiniteGame Anchor Terminal OldProfile
 
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 16384
-
-def values : Fin 10 → Slot → ℕ := ![
-  ![640,664,448,208,448,1537,640,640,1169,448,208,448,280,640,769],
-  ![1169,1169,477,689,604,1169,477,604,1169,569,477,1169,569,937,477],
-  ![1169,477,604,604,604,477,477,477,1169,1169,477,1169,604,1169,604],
-  ![1169,477,477,594,477,594,594,594,1169,1169,477,1169,594,1169,477],
-  ![640,637,166,145,166,1408,640,640,640,166,187,166,187,640,640],
-  ![640,343,91,91,91,640,640,640,640,91,91,91,91,640,640],
-  ![640,637,166,187,166,640,544,1120,640,145,166,187,166,640,544],
-  ![640,637,91,91,166,640,544,832,640,145,91,91,166,640,544],
-  ![640,343,187,166,91,640,544,832,640,91,187,166,91,640,544],
-  ![640,343,91,91,91,640,544,544,640,91,91,91,91,640,544]]
-
-private theorem values_correct : ∀ (k : Fin 10) (s : Slot),
-    AnchorDegrees.number (coreScreen k) s = values k s := by decide +kernel
 
 /-- The nonexceptional index comes first. The two normals are indexed
 from zero, with the seven-hat normal before its partner's normal. -/

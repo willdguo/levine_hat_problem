@@ -1,0 +1,110 @@
+import Levine.ChartWalshData.SignedPivot4_5537Parts.Part000
+
+namespace Levine.ChartWalshPrice.SignedPivot4_5537
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+
+open LocalDoubleCut.Polar.Batch
+
+def fill := widen 8 0 0
+
+def blocks := masks 8 0 [
+  ]
+
+def casesByBlock : System 3 :=
+  ⟨![
+  ⟨fill 0xc2, fill 0x3202⟩,
+  ⟨fill 0x94, fill 0x3808⟩,
+  ⟨fill 0x48, fill 0x6b80⟩], [
+  ⟨0, 1, fill 0x2a80⟩,
+  ⟨0, 2, fill 0x3c08⟩,
+  ⟨1, 2, fill 0x3602⟩]⟩
+
+theorem noGraph : casesByBlock.test 4 5537 0 blocks = true := by kernel_check_true
+
+def blockGate (a b : ℕ) := decide (a < 1) && (lane 8 a blocks == b)
+
+theorem blockGate_ok : Pivot.Spaces.Safe 4 5537 blockGate :=
+  LocalDoubleCut.Polar.Batch.safe patterns4 casesByBlock noGraph
+
+open LocalDoubleCut.Polar.Batch
+
+def exterior0 : PhysicalCutMasks.Exterior.Certificate :=
+  ⟨0x100010001000100010001000100010001000100010001000100010001, 0x38000000300000003800000030000000300000003800000040000000280000003800000030000000380000003000000030000000380000001800000028000000380000003000000030000000380000003800000030000000400000002800000038000000300000003000000038000000380000003000000018000000280000003000000038000000300000002800000028000000300000003800000030000000380000003000000038000000200000003000000028000000200000002800000030000000380000002800000030000000300000002800000038000000300000003800000030000000300000002800000038000000200000002000000028000000400000002800000038000000300000003000000038000000380000003000000030000000380000003800000030000000300000003800000028000000180000004000000028000000300000003800000038000000300000003800000030000000300000003800000030000000380000003800000030000000280000001800000038000000300000003000000028000000280000003000000030000000380000003000000038000000380000002000000030000000280000002800000020000000380000003000000028000000300000003000000028000000300000003800000030000000380000003000000028000000380000002000000028000000200000003800000038000000380000002800000038000000280000003800000038000000400000003000000030000000300000003000000030000000180000003000000028000000380000003000000020000000300000002000000038000000280000003000000030000000280000002800000028000000280000002000000020000000300000003000000030000000300000003000000030000000300000003000000040000000200000003000000030000000300000003000000020000000200000003000000040000000380000003800000038000000380000004000000030000000400000003000000038000000380000003800000038000000300000001000000038000000280000003000000020000000300000002000000028000000380000003000000030000000280000002800000028000000280000002000000020000000380000003800000038000000280000003800000028000000380000003800000030000000400000003000000030000000300000003000000030000000180000004000000030000000380000003800000038000000380000003000000040000000400000003000000038000000380000003800000038000000300000001000000040000000400000004000000040000000400000004000000040000000400000004000000040000000400000004000000040000000400000004000000000⟩
+
+def planes0 : List ℕ := [0x0, 0x0, 0x0, 0xa5a7999b5aa5669966675a5b9966a55aff02c33c00003c3cc33cff013c3c0000, 0xfcfefcfee7e8dbe83ffd3ffde7e8dbe8eb7f6ac0ff3cbd7fa9c0ebbf7e7f0000, 0xfdfdfdfdffffffff7ffe7ffeffffffffff7dffffff7fbd7effffffbe7e7e0000, 0x20002000000000080008000000000000080000000804280000000408180fffe]
+
+theorem exterior0_ok : ChartWalshPrice.shape 4 (fastColumn 4 5537) exterior0 = true :=
+  by kernel_check_true
+
+theorem planes0_ok : Section.scoreCheck 4 exterior0 planes0 = true :=
+  by kernel_check_true
+
+def rate0_0 : Section.Common := Section.Common.byCols 4 8 ![0x0, 0x0, 0x0, 0x40000000000000000000000000000000000000000000000080, 0x0, 0x0, 0x40000000000000000000000000000000000000000000000080, 0x0, 0x0, 0x0, 0x0, 0x40000000000000000000000000000000000000000000000080, 0x0, 0x0, 0x40000000000000000000000000000000000000000000000080]
+
+theorem rate0_0_ok : Section.Common.valid 4 5537 exterior0 rate0_0 = true :=
+  Section.Common.valid_of_parallel patterns4 exterior0_ok
+    (by kernel_check_true : Section.Common.parallel 4 5537 exterior0 rate0_0 = true)
+
+def rates0 : Section.Rates := [rate0_0]
+
+theorem rates0_ok : rates0.all (Section.Common.valid 4 5537 exterior0) = true := by
+  unfold rates0
+  refine Pivot.valid_cons rate0_0_ok ?_
+  rfl
+
+def ledger0 : Section.Ledger 4 5537 :=
+  ⟨exterior0, rates0, planes0, ⟨exterior0_ok⟩, ⟨rates0_ok⟩, ⟨planes0_ok⟩⟩
+
+def extendPacket0 := widen 8 0 0
+
+def packet0 : Section.Packet :=
+  ⟨0, masks 8 0 [0x53, 0x55], 3, ![
+    ⟨extendPacket0 0x7, extendPacket0 0x4b4b⟩,
+    ⟨extendPacket0 0xc6, extendPacket0 0x4a7a⟩,
+    ⟨extendPacket0 0xe6, extendPacket0 0x4b1a⟩], [
+    ⟨8, [
+      ⟨extendPacket0 0x7, extendPacket0 0x1, extendPacket0 0x4848⟩,
+      ⟨extendPacket0 0xc6, extendPacket0 0x2, extendPacket0 0x4848⟩], [
+      ⟨0, 1, extendPacket0 0x4d5a⟩,
+      ⟨0, 2, extendPacket0 0x4f2⟩,
+      ⟨1, 2, extendPacket0 0x547⟩]⟩]⟩
+
+theorem packet0_ok : packet0.valid 4 5537 ledger0.rates = true :=
+  Section.Fast.valid
+    (by kernel_check_true : Section.Fast.check 4 5537 ledger0.rates packet0 = true)
+
+def block0 : Section.Block 4 5537 := ⟨ledger0, packet0, ⟨packet0_ok⟩⟩
+
+theorem paid0 : Section.Scores.paid block0 = true :=
+  by kernel_check_true
+
+def packets : List (Section.Scores.Priced 4 5537) := [⟨block0, ⟨paid0⟩⟩]
+
+def signedGate := Section.Scores.guard packets
+
+theorem signedGate_ok : Pivot.Spaces.Safe 4 5537 signedGate :=
+  Section.Scores.safe patterns4 packets
+
+def route := Pivot.Spaces.alternate blockGate signedGate
+
+theorem route_ok : Pivot.Spaces.Safe 4 5537 route :=
+  Pivot.Spaces.Safe.alternate blockGate_ok signedGate_ok
+
+def tickets : Array (Pivot.Ticket 4 5537) := #[]
+
+def prices := Pivot.Spaces.alternate route (Pivot.paidMask tickets)
+
+def guard := prices
+
+theorem guard_ok : Pivot.Spaces.Safe 4 5537 guard :=
+  Pivot.Spaces.Safe.alternate route_ok (Pivot.paidMask_safe patterns4 tickets)
+
+
+end Representatives
+end Levine.ChartWalshPrice.SignedPivot4_5537

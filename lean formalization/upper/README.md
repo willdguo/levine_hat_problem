@@ -13,6 +13,10 @@ Here a rule takes an entire infinite sequence of bits as input and returns a nat
 
 ## Proof status
 
+
+**December 22, 2026 progress.** An additional 198 individual physical-chart proofs have passed the Lean kernel and an independent axiom audit: 111 in dimension three, 43 in dimension four, 30 in dimension five and 14 in dimension six. The [verified index](Levine/NewPhysicalVerifiedBatch6.lean) includes these proofs, and the [remainder filter](Levine/PhysicalRemainderFilter.lean) proves how independently checked indices may be removed from a remaining predicate. The original combined remainder counts below are not yet recomputed with the new index. A separate comparison against the original open rows gives a provisional 3,684 still to cover; this count is not a new Lean theorem. In particular, the unconditional upper bound is still open.
+
+
 **The unrestricted upper bound is still incomplete in Lean.** The theorem [`Levine.unrestrictedUpperBound_of_physicalRemainder`](Levine/UpperGraphCases.lean) has one hypothesis left. It asks for the classification of the high-scoring physical graphs above the remaining quotient representatives in dimensions three through six. Each graph uses at most thirty hats. The rules may depend on additional hats, and the two players may use different rules. [Remaining cases](Levine/PhysicalRemainder.lean) · [Physical classification](Levine/PhysicalChartPredicate.lean)
 
 **The book-pair proof is complete.** Lean has checked the [possible placements](Levine/BookPairProgress/CurrentSeatingProof.lean) and the [low-score or price condition](Levine/BookPairProgress/CurrentDiagramProof.lean) covering all 8,371 diagrams. [The list of outstanding diagrams](Levine/BookPairProgress/DiagramRemainder.lean) has length zero.

@@ -1,0 +1,177 @@
+import Levine.ChartWalshData.SignedPivot4_5824Parts.Part000
+
+namespace Levine.ChartWalshPrice.SignedPivot4_5824
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+
+open LocalDoubleCut.Polar.Batch
+
+def fill := widen 8 0 0
+
+def blocks := masks 8 0 [
+  ]
+
+def casesByBlock : System 5 :=
+  ⟨![
+  ⟨fill 0xa1, fill 0x3001⟩,
+  ⟨fill 0x92, fill 0x242⟩,
+  ⟨fill 0xd4, fill 0x1408⟩,
+  ⟨fill 0xe8, fill 0x1280⟩,
+  ⟨fill 0xc0, fill 0x6c44⟩], [
+  ⟨0, 1, fill 0x2e4⟩,
+  ⟨0, 2, fill 0x3480⟩,
+  ⟨0, 3, fill 0x331e⟩,
+  ⟨0, 4, fill 0x57a⟩,
+  ⟨1, 2, fill 0x2e4⟩,
+  ⟨2, 3, fill 0x1717⟩,
+  ⟨2, 4, fill 0x2173⟩,
+  ⟨3, 4, fill 0x2409⟩]⟩
+
+theorem noGraph : casesByBlock.test 4 5824 0 blocks = true := by kernel_check_true
+
+def blockGate (a b : ℕ) := decide (a < 1) && (lane 8 a blocks == b)
+
+theorem blockGate_ok : Pivot.Spaces.Safe 4 5824 blockGate :=
+  LocalDoubleCut.Polar.Batch.safe patterns4 casesByBlock noGraph
+
+open LocalDoubleCut.Polar.Batch
+
+def exterior0 : PhysicalCutMasks.Exterior.Certificate :=
+  ⟨0x100010001000100010001000100010001000100010001000100010001, 0x40000000280000003800000030000000280000003000000030000000280000003800000030000000180000002800000030000000280000002800000030000000380000003000000040000000380000003000000038000000380000001800000030000000380000002800000030000000380000003000000030000000280000003800000038000000400000003000000028000000380000003000000030000000380000003800000030000000180000003800000028000000300000003000000030000000300000003800000038000000300000003000000028000000280000003000000030000000280000002800000040000000180000002800000028000000300000003000000038000000280000003000000030000000380000002800000030000000400000002800000028000000300000001800000028000000280000003800000028000000400000003000000038000000380000003000000030000000380000003800000030000000300000003800000028000000180000003000000038000000300000003000000038000000300000003800000038000000300000004000000038000000280000003000000038000000180000003000000028000000300000002800000038000000300000002800000040000000300000002800000038000000300000003000000028000000300000002800000028000000180000004000000030000000300000003000000030000000200000003000000030000000300000003000000020000000300000003000000030000000300000002000000040000000300000004000000030000000300000003000000030000000300000003000000030000000300000003000000030000000400000003000000010000000380000004000000038000000300000003000000028000000300000003800000030000000380000003000000028000000380000003000000038000000180000003800000030000000380000003000000030000000280000002000000038000000300000002800000030000000280000003800000030000000280000002000000038000000300000003800000020000000300000002800000030000000380000003000000038000000300000002800000028000000300000002800000020000000380000003000000038000000300000004000000028000000300000003800000030000000380000003000000038000000380000003000000028000000180000004000000030000000300000003000000030000000300000003000000040000000400000003000000030000000300000003000000030000000300000001000000040000000400000004000000040000000400000004000000040000000400000004000000040000000400000004000000040000000400000004000000000⟩
+
+def planes0 : List ℕ := [0x0, 0x0, 0x0, 0x69b69769ccdc33373337ccce966d699700000000a55ba55aa55aa55b00000000, 0x36e9dfded7fbfcc4ee8c9ffbff5eb2e97bde5ffbbbeff9acebe4f3fd7e7f0000, 0x7fdfdeffdfeffff3ffbbdffdff7bfbfe7fff5ffabffefffffffff7fe7e7e0000, 0x800020002000000800402000008004008000a00440000000000008008180fffe]
+
+theorem exterior0_ok : ChartWalshPrice.shape 4 (fastColumn 4 5824) exterior0 = true :=
+  by kernel_check_true
+
+theorem planes0_ok : Section.scoreCheck 4 exterior0 planes0 = true :=
+  by kernel_check_true
+
+def rate0_0 : Section.Common := Section.Common.byCols 4 16 ![0x800000000000000002000000000020a00000000000000002a002220, 0x40040c0000000000000040008400844, 0x1000000004242000000000000000000002260, 0x40000020000000005010000000000000000030500010, 0x0, 0x1000000001018000000000000040000000804, 0x8000000000040000000000004000082000000000000000012100014, 0x800000000004000000000000400520000000000000004002a002b00, 0x200000000000000000000000000000100a0020, 0x12c8000000000000000032482204, 0x40000001000000000042000000000000000008020120, 0x2000000000000000000000000004000a500940, 0x400001a0000000000000000201a0150, 0x8000000000000000001000000004000000000000000000002180114, 0x4092000000000000000028120104]
+
+theorem rate0_0_ok : Section.Common.valid 4 5824 exterior0 rate0_0 = true :=
+  Section.Common.valid_of_parallel patterns4 exterior0_ok
+    (by kernel_check_true : Section.Common.parallel 4 5824 exterior0 rate0_0 = true)
+
+def rates0 : Section.Rates := [rate0_0]
+
+theorem rates0_ok : rates0.all (Section.Common.valid 4 5824 exterior0) = true := by
+  unfold rates0
+  refine Pivot.valid_cons rate0_0_ok ?_
+  rfl
+
+def ledger0 : Section.Ledger 4 5824 :=
+  ⟨exterior0, rates0, planes0, ⟨exterior0_ok⟩, ⟨rates0_ok⟩, ⟨planes0_ok⟩⟩
+
+def extendPacket0 := widen 8 2 0
+
+def packet0 : Section.Packet :=
+  ⟨2, masks 8 2 [0x270022001d0018], 7, ![
+    ⟨extendPacket0 0xa10041007a00a1, extendPacket0 0x30015d0110c23001⟩,
+    ⟨extendPacket0 0x7200d40049007a, extendPacket0 0x6f421408228110c2⟩,
+    ⟨extendPacket0 0x8000800d4003c, extendPacket0 0x7f807f8014080688⟩,
+    ⟨extendPacket0 0xc000c000c000c0, extendPacket0 0x6c446c446c446c44⟩,
+    ⟨extendPacket0 0x34007200800080, extendPacket0 0x79086f4264106410⟩,
+    ⟨extendPacket0 0x50005000b800b8, extendPacket0 0x86008601ae01ae0⟩,
+    ⟨extendPacket0 0x80008000e000e0, extendPacket0 0x641064106d006d00⟩], [
+    ⟨16, [
+      ⟨extendPacket0 0x13001c007a007a, extendPacket0 0xb000e00010002, extendPacket0 0x3300034810c210c2⟩,
+      ⟨extendPacket0 0x69007a001400db, extendPacket0 0xd0014000c0003, extendPacket0 0x28510c2304820c1⟩,
+      ⟨extendPacket0 0x1b0066006e0063, extendPacket0 0xf001a000d0023, extendPacket0 0x4c80060660061221⟩,
+      ⟨extendPacket0 0x95006e001d0002, extendPacket0 0x11001e0016002a, extendPacket0 0x909408c42092222⟩,
+      ⟨extendPacket0 0x9000110009007a, extendPacket0 0x280021001a0002, extendPacket0 0x2424550002850000⟩,
+      ⟨extendPacket0 0x64001c007a007a, extendPacket0 0x30000e00010002, extendPacket0 0x5028000000000000⟩], [
+      ⟨0, 1, extendPacket0 0x45e44830319c3150⟩,
+      ⟨0, 2, extendPacket0 0x2115501e15f30282⟩,
+      ⟨0, 3, extendPacket0 0x10ef417254e73150⟩,
+      ⟨0, 4, extendPacket0 0x1089556400c50000⟩,
+      ⟨0, 5, extendPacket0 0x3016550200002173⟩,
+      ⟨1, 2, extendPacket0 0x62e5018333bd0734⟩,
+      ⟨1, 3, extendPacket0 0x4cc008c14335342a⟩,
+      ⟨1, 4, extendPacket0 0x5955049f00000000⟩,
+      ⟨1, 5, extendPacket0 0x4cc000000000120b⟩,
+      ⟨2, 3, extendPacket0 0x51c01e5051c0282⟩,
+      ⟨2, 4, extendPacket0 0x36724090000⟩,
+      ⟨2, 5, extendPacket0 0x942000000000000⟩,
+      ⟨3, 4, extendPacket0 0x57a446e0000⟩,
+      ⟨3, 5, extendPacket0 0x660000000000aa⟩,
+      ⟨4, 5, extendPacket0 0x1ec000000000000⟩]⟩,
+    ⟨16, [
+      ⟨extendPacket0 0x80095006c0061, extendPacket0 0x4000300240009, extendPacket0 0x3480090902a85005⟩,
+      ⟨extendPacket0 0xdb00ae0016001b, extendPacket0 0x700160025000b, extendPacket0 0x20c104c80a0a4803⟩,
+      ⟨extendPacket0 0x610019000b0006, extendPacket0 0x900250033001e, extendPacket0 0x14410a4108a21806⟩,
+      ⟨extendPacket0 0x80005006c0061, extendPacket0 0x4002b00240009, extendPacket0 0x50500000000⟩,
+      ⟨extendPacket0 0x8000d006c0061, extendPacket0 0x4002f00240009, extendPacket0 0x28500000000⟩], [
+      ⟨0, 1, extendPacket0 0x2409049f21b61023⟩,
+      ⟨0, 2, extendPacket0 0x108929b205bf0000⟩,
+      ⟨0, 3, extendPacket0 0x10893dc224090924⟩,
+      ⟨0, 4, extendPacket0 0x51c00a30000⟩,
+      ⟨0, 5, extendPacket0 0x49f02210000⟩,
+      ⟨1, 2, extendPacket0 0x4f0061d00001023⟩,
+      ⟨1, 3, extendPacket0 0x4f01cb109424114⟩,
+      ⟨1, 4, extendPacket0 0x4f900001023⟩,
+      ⟨1, 5, extendPacket0 0x660000⟩,
+      ⟨2, 3, extendPacket0 0x2e409420924⟩,
+      ⟨2, 4, extendPacket0 0x1e500000000⟩,
+      ⟨2, 5, extendPacket0 0x18300660000⟩,
+      ⟨3, 4, extendPacket0 0x4f909420924⟩,
+      ⟨3, 5, extendPacket0 0x8c100000000⟩,
+      ⟨4, 5, extendPacket0 0x660000⟩]⟩,
+    ⟨16, [
+      ⟨extendPacket0 0x2a00080067001d, extendPacket0 0x26000400170015, extendPacket0 0x8a2780042421089⟩,
+      ⟨extendPacket0 0x16001400020019, extendPacket0 0x32000a00290021, extendPacket0 0xa0a7800424220c1⟩,
+      ⟨extendPacket0 0x6c000800670004, extendPacket0 0x34000400170034, extendPacket0 0x2a8000000003048⟩], [
+      ⟨0, 1, extendPacket0 0x550202820000⟩,
+      ⟨0, 2, extendPacket0 0x5c2600662409⟩,
+      ⟨0, 3, extendPacket0 0x4830102a0000⟩,
+      ⟨0, 4, extendPacket0 0x10ef2409⟩,
+      ⟨0, 5, extendPacket0 0x2821045⟩,
+      ⟨1, 2, extendPacket0 0x13e7211523340000⟩,
+      ⟨1, 3, extendPacket0 0x1cb143f00000⟩,
+      ⟨1, 4, extendPacket0 0x19cb0000028200cc⟩,
+      ⟨1, 5, extendPacket0 0x924000002820000⟩,
+      ⟨2, 3, extendPacket0 0x240954220000⟩,
+      ⟨2, 4, extendPacket0 0x18a000034230000⟩,
+      ⟨2, 5, extendPacket0 0x9420000000000cc⟩,
+      ⟨3, 4, extendPacket0 0x44080000⟩,
+      ⟨3, 5, extendPacket0 0x41d10000⟩,
+      ⟨4, 5, extendPacket0 0x66000000000000⟩]⟩]⟩
+
+theorem packet0_ok : packet0.valid 4 5824 ledger0.rates = true :=
+  Section.Fast.valid
+    (by kernel_check_true : Section.Fast.check 4 5824 ledger0.rates packet0 = true)
+
+def block0 : Section.Block 4 5824 := ⟨ledger0, packet0, ⟨packet0_ok⟩⟩
+
+theorem paid0 : Section.Scores.paid block0 = true :=
+  by kernel_check_true
+
+def packets : List (Section.Scores.Priced 4 5824) := [⟨block0, ⟨paid0⟩⟩]
+
+def signedGate := Section.Scores.guard packets
+
+theorem signedGate_ok : Pivot.Spaces.Safe 4 5824 signedGate :=
+  Section.Scores.safe patterns4 packets
+
+def route := Pivot.Spaces.alternate blockGate signedGate
+
+theorem route_ok : Pivot.Spaces.Safe 4 5824 route :=
+  Pivot.Spaces.Safe.alternate blockGate_ok signedGate_ok
+
+def tickets : Array (Pivot.Ticket 4 5824) := #[]
+
+def prices := Pivot.Spaces.alternate route (Pivot.paidMask tickets)
+
+def guard := prices
+
+theorem guard_ok : Pivot.Spaces.Safe 4 5824 guard :=
+  Pivot.Spaces.Safe.alternate route_ok (Pivot.paidMask_safe patterns4 tickets)
+
+
+end Representatives
+end Levine.ChartWalshPrice.SignedPivot4_5824

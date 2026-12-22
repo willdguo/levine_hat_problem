@@ -1,0 +1,3 @@
+import Levine.ChartWalshData.SignedPivot6_22Parts.Part018Image60
+import Levine.ChartWalshData.SignedPivot6_22Parts.Part018Image61
+import Levine.ChartWalshData.SignedPivot6_22Parts.Part018Image62

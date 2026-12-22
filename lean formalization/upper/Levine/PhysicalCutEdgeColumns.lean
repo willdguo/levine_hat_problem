@@ -1,5 +1,7 @@
 import Levine.PhysicalCutMaskBatch
 import Levine.SingleCutMasks
+import Levine.GradientMask
+import Levine.SevenProductPackedSupport
 
 /-! Each edge is a linear coordinate on the chart cube. Its column is
 the complement of the corresponding hyperplane. The transpose used for
