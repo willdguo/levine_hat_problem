@@ -1,0 +1,51 @@
+import Levine.ChartWalshData.SignedPivot5_1665Parts.Part006
+
+namespace Levine.ChartWalshPrice.SignedPivot5_1665
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+theorem exterior0_ok : ChartWalshPrice.shape 5 (fastColumn 5 1665) exterior0 = true :=
+  by kernel_check_true
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot5_1665
+
+namespace Levine.ChartWalshPrice.SignedPivot5_1665
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+theorem planes0_ok : Section.scoreCheck 5 exterior0 planes0 = true :=
+  by kernel_check_true
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot5_1665
+
+namespace Levine.ChartWalshPrice.SignedPivot5_1665
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def rate0_0 : Section.Common := Section.Common.byCols 5 16 ![0x280000008000000000200000000, 0x80040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080000008400000000000004000, 0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000400000000200004000, 0x0, 0x40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000, 0x0, 0x0, 0x80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000008000000000000004000, 0x80040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200004000, 0x0, 0x8000000000200000000, 0x280000001400000000000000000, 0x1400000000000000000, 0x40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000, 0x80000001000000000000000000]
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot5_1665

@@ -1,0 +1,286 @@
+import Levine.ChartWalshData.SignedPivot3_1289Parts.Part047
+
+namespace Levine.ChartWalshPrice.SignedPivot3_1289
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def extendPacket8 := widen 7 0 0
+
+def packet8 : Section.Packet :=
+  ⟨0, masks 7 0 [], 7, ![
+    ⟨extendPacket8 0x11, extendPacket8 0x5501⟩,
+    ⟨extendPacket8 0x62, extendPacket8 0x4942⟩,
+    ⟨extendPacket8 0x34, extendPacket8 0x7908⟩,
+    ⟨extendPacket8 0x48, extendPacket8 0x5180⟩,
+    ⟨extendPacket8 0x20, extendPacket8 0x124⟩,
+    ⟨extendPacket8 0x30, extendPacket8 0x170⟩,
+    ⟨extendPacket8 0x40, extendPacket8 0x2e00⟩], [
+    ⟨16, [
+      ⟨extendPacket8 0x11, extendPacket8 0x1, extendPacket8 0x5500⟩,
+      ⟨extendPacket8 0x52, extendPacket8 0x22, extendPacket8 0x4830⟩,
+      ⟨extendPacket8 0x4, extendPacket8 0x24, extendPacket8 0x78⟩,
+      ⟨extendPacket8 0x7, extendPacket8 0x47, extendPacket8 0x348⟩,
+      ⟨extendPacket8 0x8, extendPacket8 0x48, extendPacket8 0x1e00⟩], [
+      ⟨0, 1, extendPacket8 0x4114⟩,
+      ⟨0, 2, extendPacket8 0x79e⟩,
+      ⟨0, 3, extendPacket8 0x1116⟩,
+      ⟨0, 5, extendPacket8 0x4146⟩,
+      ⟨0, 6, extendPacket8 0x1688⟩,
+      ⟨1, 2, extendPacket8 0x1089⟩,
+      ⟨1, 3, extendPacket8 0x1b1c⟩,
+      ⟨1, 4, extendPacket8 0xba1⟩,
+      ⟨1, 5, extendPacket8 0xa58⟩,
+      ⟨1, 6, extendPacket8 0xa58⟩,
+      ⟨2, 4, extendPacket8 0xba1⟩,
+      ⟨2, 5, extendPacket8 0x19f⟩,
+      ⟨2, 6, extendPacket8 0x79e⟩,
+      ⟨3, 6, extendPacket8 0x601⟩]⟩,
+    ⟨16, [
+      ⟨extendPacket8 0x62, extendPacket8 0x2, extendPacket8 0x942⟩,
+      ⟨extendPacket8 0x25, extendPacket8 0x5, extendPacket8 0x2409⟩,
+      ⟨extendPacket8 0xf, extendPacket8 0xf, extendPacket8 0x4b⟩,
+      ⟨extendPacket8 0x5, extendPacket8 0x15, extendPacket8 0x2d00⟩], [
+      ⟨0, 1, extendPacket8 0x1a83⟩,
+      ⟨0, 3, extendPacket8 0x601⟩,
+      ⟨0, 4, extendPacket8 0x7aa⟩,
+      ⟨0, 5, extendPacket8 0x66⟩,
+      ⟨1, 2, extendPacket8 0x1b4e⟩,
+      ⟨1, 3, extendPacket8 0x52⟩,
+      ⟨2, 3, extendPacket8 0xa0a⟩,
+      ⟨2, 4, extendPacket8 0x2802⟩,
+      ⟨3, 6, extendPacket8 0xc0b⟩]⟩,
+    ⟨16, [
+      ⟨extendPacket8 0x56, extendPacket8 0x6, extendPacket8 0x3048⟩,
+      ⟨extendPacket8 0x2, extendPacket8 0x52, extendPacket8 0x66⟩,
+      ⟨extendPacket8 0xd, extendPacket8 0x5d, extendPacket8 0x2d⟩,
+      ⟨extendPacket8 0x3, extendPacket8 0x63, extendPacket8 0x3003⟩], [
+      ⟨0, 1, extendPacket8 0x19f⟩,
+      ⟨0, 2, extendPacket8 0x351f⟩,
+      ⟨0, 3, extendPacket8 0x601⟩,
+      ⟨0, 4, extendPacket8 0x40bf⟩,
+      ⟨0, 5, extendPacket8 0x1089⟩,
+      ⟨0, 6, extendPacket8 0x1116⟩,
+      ⟨1, 2, extendPacket8 0x1cd⟩,
+      ⟨1, 4, extendPacket8 0x4146⟩,
+      ⟨1, 5, extendPacket8 0x1ab⟩,
+      ⟨1, 6, extendPacket8 0x1cd⟩,
+      ⟨2, 3, extendPacket8 0xa0a⟩,
+      ⟨2, 4, extendPacket8 0x19f⟩,
+      ⟨2, 5, extendPacket8 0x23a3⟩,
+      ⟨2, 6, extendPacket8 0x2409⟩,
+      ⟨3, 4, extendPacket8 0x34⟩,
+      ⟨3, 6, extendPacket8 0xc0b⟩]⟩,
+    ⟨16, [
+      ⟨extendPacket8 0x68, extendPacket8 0x18, extendPacket8 0x10a4⟩,
+      ⟨extendPacket8 0xa, extendPacket8 0x1a, extendPacket8 0x1806⟩,
+      ⟨extendPacket8 0xb, extendPacket8 0x2b, extendPacket8 0x8a2⟩], [
+      ⟨0, 1, extendPacket8 0x1b4e⟩,
+      ⟨0, 3, extendPacket8 0x79e⟩,
+      ⟨0, 5, extendPacket8 0x66⟩,
+      ⟨1, 3, extendPacket8 0xb95⟩,
+      ⟨1, 4, extendPacket8 0xa3e⟩,
+      ⟨1, 5, extendPacket8 0xa0a⟩,
+      ⟨3, 4, extendPacket8 0x1ab⟩,
+      ⟨3, 5, extendPacket8 0x1ab⟩,
+      ⟨3, 6, extendPacket8 0xc0b⟩,
+      ⟨4, 5, extendPacket8 0x1ab⟩]⟩,
+    ⟨16, [
+      ⟨extendPacket8 0x2a, extendPacket8 0xa, extendPacket8 0x10c2⟩,
+      ⟨extendPacket8 0x1, extendPacket8 0x31, extendPacket8 0x1144⟩,
+      ⟨extendPacket8 0xe, extendPacket8 0x3e, extendPacket8 0x186⟩], [
+      ⟨0, 3, extendPacket8 0x1116⟩,
+      ⟨0, 4, extendPacket8 0x4114⟩,
+      ⟨0, 5, extendPacket8 0x1144⟩,
+      ⟨1, 2, extendPacket8 0x1116⟩,
+      ⟨1, 3, extendPacket8 0xa58⟩,
+      ⟨1, 4, extendPacket8 0x4ae7⟩,
+      ⟨1, 5, extendPacket8 0x66⟩,
+      ⟨2, 3, extendPacket8 0xb95⟩,
+      ⟨2, 4, extendPacket8 0xb95⟩,
+      ⟨3, 4, extendPacket8 0x10bd⟩,
+      ⟨3, 5, extendPacket8 0x1ab⟩]⟩,
+    ⟨16, [
+      ⟨extendPacket8 0xc, extendPacket8 0x6c, extendPacket8 0x618⟩,
+      ⟨extendPacket8 0x6, extendPacket8 0x76, extendPacket8 0x618⟩], [
+      ⟨0, 4, extendPacket8 0x5002⟩,
+      ⟨1, 2, extendPacket8 0x1089⟩,
+      ⟨1, 3, extendPacket8 0x1b1c⟩,
+      ⟨1, 4, extendPacket8 0x4b78⟩,
+      ⟨1, 5, extendPacket8 0x34⟩,
+      ⟨1, 6, extendPacket8 0x601⟩,
+      ⟨2, 3, extendPacket8 0xa0a⟩,
+      ⟨2, 4, extendPacket8 0xa0a⟩,
+      ⟨3, 4, extendPacket8 0x1122⟩,
+      ⟨3, 5, extendPacket8 0x34⟩,
+      ⟨3, 6, extendPacket8 0x601⟩,
+      ⟨4, 5, extendPacket8 0x52⟩,
+      ⟨4, 6, extendPacket8 0x601⟩]⟩,
+    ⟨8, [
+      ⟨extendPacket8 0x34, extendPacket8 0x4, extendPacket8 0x7800⟩,
+      ⟨extendPacket8 0x3b, extendPacket8 0xb, extendPacket8 0x4803⟩,
+      ⟨extendPacket8 0x53, extendPacket8 0x13, extendPacket8 0x1806⟩,
+      ⟨extendPacket8 0x14, extendPacket8 0x14, extendPacket8 0x2828⟩,
+      ⟨extendPacket8 0x4d, extendPacket8 0x1d, extendPacket8 0x2d⟩], [
+      ⟨0, 1, extendPacket8 0x40d9⟩,
+      ⟨0, 2, extendPacket8 0x519d⟩,
+      ⟨0, 3, extendPacket8 0x4114⟩,
+      ⟨0, 4, extendPacket8 0x1089⟩,
+      ⟨0, 5, extendPacket8 0x66⟩,
+      ⟨1, 3, extendPacket8 0x1116⟩,
+      ⟨1, 4, extendPacket8 0x19f⟩,
+      ⟨2, 3, extendPacket8 0xa0a⟩,
+      ⟨2, 4, extendPacket8 0x2397⟩,
+      ⟨3, 4, extendPacket8 0x34⟩]⟩,
+    ⟨8, [
+      ⟨extendPacket8 0x6d, extendPacket8 0xd, extendPacket8 0x3480⟩,
+      ⟨extendPacket8 0x76, extendPacket8 0x16, extendPacket8 0x1144⟩,
+      ⟨extendPacket8 0x1b, extendPacket8 0x1b, extendPacket8 0x483⟩,
+      ⟨extendPacket8 0x5c, extendPacket8 0x1c, extendPacket8 0x210c⟩,
+      ⟨extendPacket8 0x2f, extendPacket8 0x1f, extendPacket8 0x4b⟩], [
+      ⟨0, 1, extendPacket8 0x7cc⟩,
+      ⟨0, 2, extendPacket8 0x2409⟩,
+      ⟨0, 3, extendPacket8 0x1116⟩,
+      ⟨0, 4, extendPacket8 0x1688⟩,
+      ⟨1, 2, extendPacket8 0x19f⟩,
+      ⟨1, 3, extendPacket8 0x1ad1⟩,
+      ⟨1, 4, extendPacket8 0xb95⟩,
+      ⟨2, 3, extendPacket8 0xb95⟩,
+      ⟨2, 4, extendPacket8 0x2802⟩,
+      ⟨3, 4, extendPacket8 0x19f⟩]⟩,
+    ⟨8, [
+      ⟨extendPacket8 0x79, extendPacket8 0x19, extendPacket8 0x505⟩,
+      ⟨extendPacket8 0x3e, extendPacket8 0x1e, extendPacket8 0x6006⟩,
+      ⟨extendPacket8 0x21, extendPacket8 0x21, extendPacket8 0x4411⟩,
+      ⟨extendPacket8 0x43, extendPacket8 0x23, extendPacket8 0x33⟩,
+      ⟨extendPacket8 0x15, extendPacket8 0x25, extendPacket8 0x2121⟩], [
+      ⟨0, 1, extendPacket8 0x408b⟩,
+      ⟨0, 2, extendPacket8 0x6283⟩,
+      ⟨0, 3, extendPacket8 0x4715⟩,
+      ⟨0, 4, extendPacket8 0x635⟩,
+      ⟨0, 5, extendPacket8 0x4721⟩,
+      ⟨1, 2, extendPacket8 0x2397⟩,
+      ⟨1, 3, extendPacket8 0xa0a⟩,
+      ⟨1, 4, extendPacket8 0x40bf⟩,
+      ⟨1, 5, extendPacket8 0x19f⟩,
+      ⟨2, 3, extendPacket8 0x2802⟩,
+      ⟨2, 4, extendPacket8 0x2397⟩,
+      ⟨2, 5, extendPacket8 0x23a3⟩]⟩,
+    ⟨8, [
+      ⟨extendPacket8 0x58, extendPacket8 0x38, extendPacket8 0x1144⟩,
+      ⟨extendPacket8 0x3a, extendPacket8 0x3a, extendPacket8 0x1806⟩,
+      ⟨extendPacket8 0x6c, extendPacket8 0x3c, extendPacket8 0x8c4⟩,
+      ⟨extendPacket8 0x7d, extendPacket8 0x3d, extendPacket8 0x505⟩,
+      ⟨extendPacket8 0x1f, extendPacket8 0x3f, extendPacket8 0x483⟩], [
+      ⟨0, 1, extendPacket8 0x1717⟩,
+      ⟨0, 3, extendPacket8 0x79e⟩,
+      ⟨0, 4, extendPacket8 0x4114⟩,
+      ⟨1, 2, extendPacket8 0xbc7⟩,
+      ⟨1, 3, extendPacket8 0xb95⟩,
+      ⟨1, 4, extendPacket8 0x4114⟩,
+      ⟨3, 6, extendPacket8 0xc0b⟩]⟩,
+    ⟨8, [
+      ⟨extendPacket8 0x19, extendPacket8 0x49, extendPacket8 0x2a80⟩,
+      ⟨extendPacket8 0x9, extendPacket8 0x79, extendPacket8 0xa41⟩,
+      ⟨extendPacket8 0x47, extendPacket8 0x7, extendPacket8 0x4b⟩,
+      ⟨extendPacket8 0x1e, extendPacket8 0xe, extendPacket8 0x208a⟩], [
+      ⟨0, 1, extendPacket8 0x10db⟩,
+      ⟨0, 2, extendPacket8 0x2409⟩,
+      ⟨0, 3, extendPacket8 0x19f⟩,
+      ⟨0, 4, extendPacket8 0x4721⟩,
+      ⟨0, 5, extendPacket8 0x667⟩,
+      ⟨0, 6, extendPacket8 0x19f⟩,
+      ⟨1, 2, extendPacket8 0x23c5⟩,
+      ⟨1, 3, extendPacket8 0x10db⟩,
+      ⟨1, 4, extendPacket8 0x4b78⟩,
+      ⟨1, 5, extendPacket8 0xa6c⟩,
+      ⟨1, 6, extendPacket8 0x1cd⟩,
+      ⟨2, 3, extendPacket8 0x19f⟩,
+      ⟨2, 6, extendPacket8 0x2596⟩,
+      ⟨3, 6, extendPacket8 0x19f⟩,
+      ⟨4, 6, extendPacket8 0x601⟩,
+      ⟨5, 6, extendPacket8 0x601⟩]⟩,
+    ⟨8, [
+      ⟨extendPacket8 0x73, extendPacket8 0x3, extendPacket8 0x1441⟩,
+      ⟨extendPacket8 0x31, extendPacket8 0x11, extendPacket8 0x5005⟩,
+      ⟨extendPacket8 0x42, extendPacket8 0x12, extendPacket8 0x66⟩,
+      ⟨extendPacket8 0x67, extendPacket8 0x17, extendPacket8 0x4422⟩], [
+      ⟨0, 1, extendPacket8 0x4ad3⟩,
+      ⟨0, 2, extendPacket8 0x4c80⟩,
+      ⟨0, 4, extendPacket8 0x5637⟩,
+      ⟨1, 2, extendPacket8 0x1116⟩,
+      ⟨1, 4, extendPacket8 0x4b4c⟩,
+      ⟨2, 4, extendPacket8 0xba1⟩]⟩,
+    ⟨8, [
+      ⟨extendPacket8 0x66, extendPacket8 0x26, extendPacket8 0x1122⟩,
+      ⟨extendPacket8 0x77, extendPacket8 0x27, extendPacket8 0x4422⟩,
+      ⟨extendPacket8 0x78, extendPacket8 0x28, extendPacket8 0x5050⟩,
+      ⟨extendPacket8 0x69, extendPacket8 0x29, extendPacket8 0x550⟩], [
+      ⟨0, 1, extendPacket8 0x4cd2⟩,
+      ⟨0, 2, extendPacket8 0x5d96⟩,
+      ⟨0, 3, extendPacket8 0x5002⟩,
+      ⟨0, 5, extendPacket8 0x34⟩,
+      ⟨1, 3, extendPacket8 0x1b1c⟩,
+      ⟨3, 6, extendPacket8 0xc0b⟩]⟩,
+    ⟨8, [
+      ⟨extendPacket8 0x3f, extendPacket8 0x2f, extendPacket8 0x3003⟩,
+      ⟨extendPacket8 0x63, extendPacket8 0x33, extendPacket8 0x1806⟩,
+      ⟨extendPacket8 0x24, extendPacket8 0x34, extendPacket8 0x2850⟩,
+      ⟨extendPacket8 0x49, extendPacket8 0x39, extendPacket8 0x55⟩], [
+      ⟨0, 1, extendPacket8 0xb95⟩,
+      ⟨0, 2, extendPacket8 0x3281⟩,
+      ⟨0, 3, extendPacket8 0x1116⟩,
+      ⟨0, 4, extendPacket8 0x1089⟩,
+      ⟨0, 5, extendPacket8 0x52⟩,
+      ⟨1, 2, extendPacket8 0x3946⟩,
+      ⟨1, 3, extendPacket8 0x1b4e⟩,
+      ⟨1, 4, extendPacket8 0x19f⟩,
+      ⟨2, 3, extendPacket8 0x2802⟩,
+      ⟨2, 4, extendPacket8 0x23a3⟩,
+      ⟨2, 5, extendPacket8 0x34⟩,
+      ⟨3, 4, extendPacket8 0x34⟩,
+      ⟨3, 5, extendPacket8 0x34⟩]⟩,
+    ⟨8, [
+      ⟨extendPacket8 0x1a, extendPacket8 0x2a, extendPacket8 0x8a2⟩,
+      ⟨extendPacket8 0x5d, extendPacket8 0x2d, extendPacket8 0x2828⟩,
+      ⟨extendPacket8 0x2e, extendPacket8 0x2e, extendPacket8 0x208a⟩], [
+      ⟨0, 1, extendPacket8 0xa58⟩,
+      ⟨0, 2, extendPacket8 0x2208⟩,
+      ⟨0, 5, extendPacket8 0x66⟩,
+      ⟨1, 2, extendPacket8 0x388b⟩,
+      ⟨1, 3, extendPacket8 0x1b1c⟩,
+      ⟨1, 4, extendPacket8 0xba1⟩,
+      ⟨2, 3, extendPacket8 0xb95⟩,
+      ⟨2, 4, extendPacket8 0xba1⟩]⟩,
+    ⟨8, [
+      ⟨extendPacket8 0x35, extendPacket8 0x35, extendPacket8 0x2805⟩,
+      ⟨extendPacket8 0x57, extendPacket8 0x37, extendPacket8 0x6006⟩,
+      ⟨extendPacket8 0x2b, extendPacket8 0x3b, extendPacket8 0x4803⟩], [
+      ⟨0, 1, extendPacket8 0x1ad1⟩,
+      ⟨0, 2, extendPacket8 0x4a81⟩,
+      ⟨0, 3, extendPacket8 0x4715⟩,
+      ⟨0, 4, extendPacket8 0x4120⟩,
+      ⟨0, 5, extendPacket8 0x66⟩,
+      ⟨1, 2, extendPacket8 0x2802⟩,
+      ⟨1, 3, extendPacket8 0x1116⟩,
+      ⟨1, 4, extendPacket8 0x4114⟩,
+      ⟨3, 6, extendPacket8 0xc0b⟩]⟩,
+    ⟨8, [
+      ⟨extendPacket8 0x51, extendPacket8 0x41, extendPacket8 0x3300⟩,
+      ⟨extendPacket8 0x33, extendPacket8 0x43, extendPacket8 0x3003⟩,
+      ⟨extendPacket8 0x7b, extendPacket8 0x4b, extendPacket8 0x303⟩], [
+      ⟨0, 1, extendPacket8 0x1688⟩,
+      ⟨0, 3, extendPacket8 0x601⟩,
+      ⟨1, 2, extendPacket8 0x3281⟩,
+      ⟨1, 3, extendPacket8 0x1116⟩,
+      ⟨1, 6, extendPacket8 0x601⟩,
+      ⟨3, 6, extendPacket8 0x601⟩]⟩]⟩
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot3_1289

@@ -1,0 +1,74 @@
+import Levine.ChartWalshData.SignedPivot3_200Parts.Part000
+
+namespace Levine.ChartWalshPrice.SignedPivot3_200
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+theorem noGraph : casesByBlock.test 3 200 4 blocks = true := by kernel_check_true
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot3_200
+
+
+namespace Levine.ChartWalshPrice.SignedPivot3_200
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def blockGate (a b : ℕ) := decide (a < 16) && (lane 7 a blocks == b)
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot3_200
+
+
+namespace Levine.ChartWalshPrice.SignedPivot3_200
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+theorem blockGate_ok : Pivot.Spaces.Safe 3 200 blockGate :=
+  LocalDoubleCut.Polar.Batch.safe patterns3 casesByBlock noGraph
+
+
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot3_200
+
+
+namespace Levine.ChartWalshPrice.SignedPivot3_200
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def exterior0 : PhysicalCutMasks.Exterior.Certificate :=
+  ⟨0x1000100000000000100010000000000010001000000000001, 0x1800000014000000200000001c0000001800000014000000180000001400000018000000140000000c0000001c00000018000000140000001800000014000000140000001400000020000000180000001400000014000000180000001000000014000000140000001000000018000000140000001400000018000000100000001400000014000000200000001800000014000000140000000c0000001800000018000000100000001400000014000000180000001000000014000000140000001000000014000000200000001400000010000000140000001000000014000000140000001000000014000000100000001400000010000000140000001000000018000000100000001c000000140000001800000010000000140000001c0000001400000014000000180000001800000014000000140000001000000010000000180000001400000020000000140000001800000014000000180000001c00000014000000180000001c000000180000001400000018000000140000000c0000001c000000180000001c000000200000001c000000180000001c000000200000001c000000180000001c000000200000001c000000180000001c000000040000001c0000001c00000020000000200000001c0000001c00000020000000200000001c0000001c00000020000000200000001c0000001c0000002000000000⟩
+
+def planes0 : List ℕ := [0x0, 0x0, 0x5575ccccce3355aa33cc55abaaabcccc, 0x9aba121213880000a9308b75eeeecccc, 0xdfdfdfffddffdfffffffdffeeeeecccc, 0x20002000200020000000200011103332]
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot3_200

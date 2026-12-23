@@ -14,7 +14,7 @@ Here a rule takes an entire infinite sequence of bits as input and returns a nat
 ## Proof status
 
 
-**December 22, 2026 progress.** An additional 198 individual physical-chart proofs have passed the Lean kernel and an independent axiom audit: 111 in dimension three, 43 in dimension four, 30 in dimension five and 14 in dimension six. The [verified index](Levine/NewPhysicalVerifiedBatch6.lean) includes these proofs, and the [remainder filter](Levine/PhysicalRemainderFilter.lean) proves how independently checked indices may be removed from a remaining predicate. The original combined remainder counts below are not yet recomputed with the new index. A separate comparison against the original open rows gives a provisional 3,684 still to cover; this count is not a new Lean theorem. In particular, the unconditional upper bound is still open.
+**December 23, 2026 progress.** A total of 1,069 of the original 3,882 outstanding physical-chart proofs have independently passed the Lean kernel and axiom audit: 394 in dimension three, 328 in dimension four, 272 in dimension five and 75 in dimension six. The [previous verified index](Levine/NewPhysicalVerifiedBatch6.lean) contains 198 of these, and the [new verified index](Levine/RecoveredPhysicalVerified.lean) contains another 871. The [remainder filter](Levine/PhysicalRemainderFilter.lean) proves how independently checked indices may be removed from a remaining predicate. A separate comparison against the original open rows gives a provisional 2,813 still to cover. The original combined predicate has not yet been recomputed with the new indices in Lean; in particular, the unconditional upper bound is still open.
 
 
 **The unrestricted upper bound is still incomplete in Lean.** The theorem [`Levine.unrestrictedUpperBound_of_physicalRemainder`](Levine/UpperGraphCases.lean) has one hypothesis left. It asks for the classification of the high-scoring physical graphs above the remaining quotient representatives in dimensions three through six. Each graph uses at most thirty hats. The rules may depend on additional hats, and the two players may use different rules. [Remaining cases](Levine/PhysicalRemainder.lean) · [Physical classification](Levine/PhysicalChartPredicate.lean)
@@ -31,15 +31,15 @@ Lean has verified [1,288 rank-six layouts](handoff/RANK6_SIGNED.md). Relabeling 
 
 A short-cut count and a weighted vertex-degree inequality give the first graph tests. Lean has checked all 530 selected short-cut rows and all 1,956 selected weighted rows. The latter comprise 149 rows in dimension three and [1,807 in dimension four](Levine/WeightedStarData/Complete.lean). A further test assigns a price to a marked edge. Lean verifies this test on all 166 selected representatives in dimension three and all 413 selected representatives in dimension four. [Short-cut estimate](Levine/SmallCutBound.lean) · [Weighted degree inequality](Levine/WeightedStarBudget.lean) · [Dimension-three marked rows](Levine/RankThreeSingleCharts.lean) · [Dimension-four marked rows](Levine/RankFourMarkedData/All.lean)
 
-| Quotient dimension | Representatives still requiring a graph proof |
-| --- | --- |
-| 3 | Exactly 419 |
-| 4 | Exactly 1,722 |
-| 5 | Exactly 1,478 |
-| 6 | Exactly 263 |
-| 7 | 0 |
+| Quotient dimension | Original combined remainder (Lean-checked) | Newly covered (independently checked) | Provisional uncovered |
+| --- | ---: | ---: | ---: |
+| 3 | 419 | 394 | 25 |
+| 4 | 1,722 | 328 | 1,394 |
+| 5 | 1,478 | 272 | 1,206 |
+| 6 | 263 | 75 | 188 |
+| 7 | 0 | 0 | 0 |
 
-These counts refer to the graph predicate in the combined theorem. Lean verifies the table for pairs of normals throughout ranks four and five. [Kernel-checked counts and indices](Levine/CurrentGraphCounts.lean)
+The original counts refer to the graph predicate in the combined theorem. [Kernel-checked counts and indices](Levine/CurrentGraphCounts.lean) The newly covered column comes from the individual checked graph certificates; the last column is arithmetic against the original counts, not yet a new kernel-checked count theorem.
 
 Lean checks the marked-edge price for all 32,768 possible crossing patterns of fifteen edges. When the cut space is defined by two linear equations, the three nonzero combinations of their normals determine its total price. Bounds for normals with a shared binary prefix allow Lean to check many completions together. A separate affine estimate applies after some of the vertex stars of a physical graph have been fixed. For one explicit prefix in dimension three, Lean proves that every completion is excluded, even when the scoring rule consults hats outside the graph. [Marked-edge table](Levine/MarkedCutTests.lean) · [Two-normal calculation](Levine/DoubleMarkedCharts.lean) · [Shared-prefix bounds](Levine/DoubleMarkedBounds.lean) · [Uniform affine estimate](Levine/AffineWordBounds.lean) · [Checked graph prefix](Levine/AffinePrefixEleven.lean)
 

@@ -1,0 +1,240 @@
+import Levine.RankThreeLowModel
+import Levine.Quotient.CensusBoolean
+
+/-! Experimental tag cache. These literals are untrusted until cache_eq
+and every downstream test compile in the kernel. The actual price model is unchanged. -/
+namespace Levine.RankThreeCachedPrices
+open LowSigned GradientPacked
+
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option exponentiation.threshold 65536
+set_option Elab.async false
+
+private def table32640 : List ℕ := [0x0, 0x6996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996, 0xfffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffe, 0x1000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001]
+private theorem table32640_eq : table32640 = (RankThreeLowProfiles.profile 32640).table :=
+  of_decide_eq_true (by kernel_check_true)
+
+private def table13515 : List ℕ := [0x0, 0xff00ff00ff00ffff00ff00ff00ff0000ff00ff00ff00ffff00ff00ff00ff00ff00ff00ff00ff0000ff00ff00ff00ffff00ff00ff00ff0000ff00ff00ff00ffff00ff00ff00ff0000ff00ff00ff00ffff00ff00ff00ff0000ff00ff00ff00ff00ff00ff00ff00ffff00ff00ff00ff0000ff00ff00ff00ffff00ff00ff00ff00, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00ff00ff00ff00ffffffffffffffffff00ff00ff00ff00, 0xff00ff00ff00ff000000000000000000ff00ff00ff00ff]
+private theorem table13515_eq : table13515 = (RankThreeLowProfiles.profile 13515).table :=
+  of_decide_eq_true (by kernel_check_true)
+
+private def table2040 : List ℕ := [0x0, 0x3cc3c33cc33c3cc3c33c3cc33cc3c33c3cc3c33cc33c3cc3c33c3cc33cc3c33c3cc3c33cc33c3cc3c33c3cc33cc3c33c3cc3c33cc33c3cc3c33c3cc33cc3c33c3cc3c33cc33c3cc3c33c3cc33cc3c33c3cc3c33cc33c3cc3c33c3cc33cc3c33c3cc3c33cc33c3cc3c33c3cc33cc3c33c3cc3c33cc33c3cc3c33c3cc33cc3c33c, 0xffffcffff3ffffffff3ffffffffffffcffffcffff3ffffffff3ffffffffffffcffffcffff3ffffffff3ffffffffffffcffffcffff3ffffffff3ffffffffffffcffffcffff3ffffffff3ffffffffffffcffffcffff3ffffffff3ffffffffffffcffffcffff3ffffffff3ffffffffffffcffffcffff3ffffffff3ffffffffffffc, 0x30000c00000000c0000000000003000030000c00000000c0000000000003000030000c00000000c0000000000003000030000c00000000c0000000000003000030000c00000000c0000000000003000030000c00000000c0000000000003000030000c00000000c0000000000003000030000c00000000c0000000000003]
+private theorem table2040_eq : table2040 = (RankThreeLowProfiles.profile 2040).table :=
+  of_decide_eq_true (by kernel_check_true)
+
+private def table13107 : List ℕ := [0x0, 0x3c3cc3c3c3c33c3c3c3cc3c3c3c33c3c3c3cc3c3c3c33c3c3c3cc3c3c3c33c3cc3c33c3c3c3cc3c3c3c33c3c3c3cc3c3c3c33c3c3c3cc3c3c3c33c3c3c3cc3c3c3c33c3c3c3cc3c3c3c33c3c3c3cc3c3c3c33c3c3c3cc3c3c3c33c3c3c3cc3c33c3cc3c3c3c33c3c3c3cc3c3c3c33c3c3c3cc3c3c3c33c3c3c3cc3c3c3c33c3c, 0xfcfcffffffff3f3ffcfcffffffff3f3ffcfcffffffff3f3ffcfcffffffff3f3fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff3f3ffffffffffcfc3f3ffffffffffcfc3f3ffffffffffcfc3f3ffffffffffcfc, 0x30300000000c0c0030300000000c0c0030300000000c0c0030300000000c0c000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c0c0000000000303c0c0000000000303c0c0000000000303c0c0000000000303]
+private theorem table13107_eq : table13107 = (RankThreeLowProfiles.profile 13107).table :=
+  of_decide_eq_true (by kernel_check_true)
+
+private def table19275 : List ℕ := [0x0, 0x6969696969696969969696969696969669696969696969699696969696969696969696969696969669696969696969699696969696969696696969696969696996969696969696966969696969696969969696969696969669696969696969696969696969696969969696969696969669696969696969699696969696969696, 0xffffffffffffffffbfbfbfbfbfbfbfbfffffffffffffffffbfbfbfbfbfbfbfbfdfdfdfdfdfdfdfdfffffffffffffffffdfdfdfdfdfdfdfdffffffffffffffffff7f7f7f7f7f7f7f7fffffffffffffffff7f7f7f7f7f7f7f7fffffffffffffffffffffffffffffffffefefefefefefefefffffffffffffffffefefefefefefefe, 0x404040404040404000000000000000004040404040404040202020202020202000000000000000002020202020202020000000000000000008080808080808080000000000000000080808080808080800000000000000000000000000000000010101010101010100000000000000000101010101010101]
+private theorem table19275_eq : table19275 = (RankThreeLowProfiles.profile 19275).table :=
+  of_decide_eq_true (by kernel_check_true)
+
+private def table6630 : List ℕ := [0x0, 0x5aa5a55a5aa5a55a5aa5a55a5aa5a55aa55a5aa5a55a5aa5a55a5aa5a55a5aa5a55a5aa5a55a5aa5a55a5aa5a55a5aa55aa5a55a5aa5a55a5aa5a55a5aa5a55a5aa5a55a5aa5a55a5aa5a55a5aa5a55aa55a5aa5a55a5aa5a55a5aa5a55a5aa5a55a5aa5a55a5aa5a55a5aa5a55a5aa55aa5a55a5aa5a55a5aa5a55a5aa5a55a, 0xffffafffffffafffffffafffffffaffff5fffffff5fffffff5fffffff5ffffffff5fffffff5fffffff5fffffff5ffffffffffffafffffffafffffffafffffffaffffafffffffafffffffafffffffaffff5fffffff5fffffff5fffffff5ffffffff5fffffff5fffffff5fffffff5ffffffffffffafffffffafffffffafffffffa, 0x50000000500000005000000050000a0000000a0000000a0000000a00000000a0000000a0000000a0000000a0000000000005000000050000000500000005000050000000500000005000000050000a0000000a0000000a0000000a00000000a0000000a0000000a0000000a0000000000005000000050000000500000005]
+private theorem table6630_eq : table6630 = (RankThreeLowProfiles.profile 6630).table :=
+  of_decide_eq_true (by kernel_check_true)
+
+private def table10965 : List ℕ := [0x0, 0x6699669999669966669966999966996699669966669966999966996666996699669966999966996666996699996699669966996666996699996699666699669999669966669966999966996666996699669966999966996666996699996699669966996666996699996699666699669966996699996699666699669999669966, 0xffffffffbbffbbffffffffffbbffbbffddffddffffffffffddffddffffffffffffffffffbbffbbffffffffffbbffbbffddffddffffffffffddffddffffffffffff77ff77ffffffffff77ff77ffffffffffffffffffeeffeeffffffffffeeffeeff77ff77ffffffffff77ff77ffffffffffffffffffeeffeeffffffffffeeffee, 0x44004400000000004400440022002200000000002200220000000000000000004400440000000000440044002200220000000000220022000000000000880088000000000088008800000000000000000011001100000000001100110088008800000000008800880000000000000000001100110000000000110011]
+private theorem table10965_eq : table10965 = (RankThreeLowProfiles.profile 10965).table :=
+  of_decide_eq_true (by kernel_check_true)
+
+private def table30840 : List ℕ := [0x0, 0x5555aaaaaaaa5555aaaa55555555aaaa5555aaaaaaaa5555aaaa55555555aaaa5555aaaaaaaa5555aaaa55555555aaaa5555aaaaaaaa5555aaaa55555555aaaa5555aaaaaaaa5555aaaa55555555aaaa5555aaaaaaaa5555aaaa55555555aaaa5555aaaaaaaa5555aaaa55555555aaaa5555aaaaaaaa5555aaaa55555555aaaa, 0xffffffffffffffffffffffffffffaaaaffffffffffffffffffffffffffffaaaaffffffffffffffffffffffffffffaaaaffffffffffffffffffffffffffffaaaaffffffffffffffffffffffffffffaaaaffffffffffffffffffffffffffffaaaaffffffffffffffffffffffffffffaaaaffffffffffffffffffffffffffffaaaa, 0x555500000000000000000000000000005555000000000000000000000000000055550000000000000000000000000000555500000000000000000000000000005555000000000000000000000000000055550000000000000000000000000000555500000000000000000000000000005555]
+private theorem table30840_eq : table30840 = (RankThreeLowProfiles.profile 30840).table :=
+  of_decide_eq_true (by kernel_check_true)
+
+private def table11565 : List ℕ := [0x0, 0x5a5aa5a55a5aa5a5a5a55a5aa5a55a5aa5a55a5aa5a55a5a5a5aa5a55a5aa5a55a5aa5a55a5aa5a5a5a55a5aa5a55a5aa5a55a5aa5a55a5a5a5aa5a55a5aa5a5a5a55a5aa5a55a5a5a5aa5a55a5aa5a55a5aa5a55a5aa5a5a5a55a5aa5a55a5aa5a55a5aa5a55a5a5a5aa5a55a5aa5a55a5aa5a55a5aa5a5a5a55a5aa5a55a5a, 0xfafafffffafaffffffffffffffffffffffff5f5fffff5f5ffffffffffffffffffafafffffafaffffffffffffffffffffffff5f5fffff5f5fffffffffffffffffffffffffffffffff5f5fffff5f5ffffffffffffffffffffffffffafafffffafaffffffffffffffff5f5fffff5f5ffffffffffffffffffffffffffafafffffafa, 0x50500000505000000000000000000000000a0a00000a0a00000000000000000050500000505000000000000000000000000a0a00000a0a000000000000000000000000000000000a0a00000a0a00000000000000000000000000505000005050000000000000000a0a00000a0a0000000000000000000000000050500000505]
+private theorem table11565_eq : table11565 = (RankThreeLowProfiles.profile 11565).table :=
+  of_decide_eq_true (by kernel_check_true)
+
+private def table21845 : List ℕ := [0x0, 0xf0f0f0ff0f0f0f00f0f0f0ff0f0f0f0f0f0f0f00f0f0f0ff0f0f0f00f0f0f0f0f0f0f0ff0f0f0f00f0f0f0ff0f0f0f0f0f0f0f00f0f0f0ff0f0f0f00f0f0f0ff0f0f0f00f0f0f0ff0f0f0f00f0f0f0f0f0f0f0ff0f0f0f00f0f0f0ff0f0f0f0f0f0f0f00f0f0f0ff0f0f0f00f0f0f0f0f0f0f0ff0f0f0f00f0f0f0ff0f0f0f0, 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0f0f0f0fffffffff0f0f0f0fffffffffffffffffffffffffffffffffffffffff0f0f0f0fffffffff0f0f0f0, 0xf0f0f0f000000000f0f0f0f00000000000000000000000000000000000000000f0f0f0f000000000f0f0f0f]
+private theorem table21845_eq : table21845 = (RankThreeLowProfiles.profile 21845).table :=
+  of_decide_eq_true (by kernel_check_true)
+
+private def table7710 : List ℕ := [0x0, 0x6666666699999999999999996666666699999999666666666666666699999999999999996666666666666666999999996666666699999999999999996666666666666666999999999999999966666666999999996666666666666666999999999999999966666666666666669999999966666666999999999999999966666666, 0xeeeeeeeeffffffffffffffffffffffffffffffff77777777ffffffffffffffffffffffffffffffff77777777ffffffffffffffffffffffffffffffffeeeeeeeeeeeeeeeeffffffffffffffffffffffffffffffff77777777ffffffffffffffffffffffffffffffff77777777ffffffffffffffffffffffffffffffffeeeeeeee, 0x1111111100000000000000000000000000000000888888880000000000000000000000000000000088888888000000000000000000000000000000001111111111111111000000000000000000000000000000008888888800000000000000000000000000000000888888880000000000000000000000000000000011111111]
+private theorem table7710_eq : table7710 = (RankThreeLowProfiles.profile 7710).table :=
+  of_decide_eq_true (by kernel_check_true)
+
+private def table19635 : List ℕ := [0x0, 0x55aaaa55aa5555aa55aaaa55aa5555aa55aaaa55aa5555aa55aaaa55aa5555aaaa5555aa55aaaa55aa5555aa55aaaa55aa5555aa55aaaa55aa5555aa55aaaa55aa5555aa55aaaa55aa5555aa55aaaa55aa5555aa55aaaa55aa5555aa55aaaa5555aaaa55aa5555aa55aaaa55aa5555aa55aaaa55aa5555aa55aaaa55aa5555aa, 0xffaaffffffffffffffaaffffffffffffffaaffffffffffffffaaffffffffffffffff55ffffffffffffff55ffffffffffffff55ffffffffffffff55ffffffffffffffffff55ffffffffffffff55ffffffffffffff55ffffffffffffff55ffffffffffffffffffffaaffffffffffffffaaffffffffffffffaaffffffffffffffaa, 0x550000000000000055000000000000005500000000000000550000000000000000aa00000000000000aa00000000000000aa00000000000000aa000000000000000000aa00000000000000aa00000000000000aa00000000000000aa0000000000000000000055000000000000005500000000000000550000000000000055]
+private theorem table19635_eq : table19635 = (RankThreeLowProfiles.profile 19635).table :=
+  of_decide_eq_true (by kernel_check_true)
+
+private def table26214 : List ℕ := [0x0, 0x3333cccc3333cccc3333cccc3333cccccccc3333cccc3333cccc3333cccc3333cccc3333cccc3333cccc3333cccc33333333cccc3333cccc3333cccc3333cccc3333cccc3333cccc3333cccc3333cccccccc3333cccc3333cccc3333cccc3333cccc3333cccc3333cccc3333cccc33333333cccc3333cccc3333cccc3333cccc, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffccccffffccccffffccccffffccccffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffccccffffccccffffccccffffcccc, 0x333300003333000033330000333300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003333000033330000333300003333]
+private theorem table26214_eq : table26214 = (RankThreeLowProfiles.profile 26214).table :=
+  of_decide_eq_true (by kernel_check_true)
+
+private def table21165 : List ℕ := [0x0, 0x33cccc3333cccc33cc3333cccc3333cccc3333cccc3333cc33cccc3333cccc3333cccc3333cccc33cc3333cccc3333cccc3333cccc3333cc33cccc3333cccc33cc3333cccc3333cc33cccc3333cccc3333cccc3333cccc33cc3333cccc3333cccc3333cccc3333cc33cccc3333cccc3333cccc3333cccc33cc3333cccc3333cc, 0xffccffffffccffffffff33ffffff33ffffffffffffffffffffffffffffffffffffccffffffccffffffff33ffffff33ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff33ffffff33ffffffffffffccffffffccffffffffffffffffffffffffffffffff33ffffff33ffffffffffffccffffffcc, 0x330000003300000000cc000000cc000000000000000000000000000000000000330000003300000000cc000000cc000000000000000000000000000000000000000000000000000000000000000000cc000000cc000000000000330000003300000000000000000000000000000000cc000000cc0000000000003300000033]
+private theorem table21165_eq : table21165 = (RankThreeLowProfiles.profile 21165).table :=
+  of_decide_eq_true (by kernel_check_true)
+
+private def table24990 : List ℕ := [0x0, 0xff00ff0f00ff00ff00ff00f0ff00ff0f00ff00f0ff00ff00ff00ff0f00ff00ff00ff00f0ff00ff00ff00ff0f00ff00f0ff00ff0f00ff00ff00ff00f0ff00ff00ff00ff0f00ff00ff00ff00f0ff00ff0f00ff00f0ff00ff00ff00ff0f00ff00ff00ff00f0ff00ff00ff00ff0f00ff00f0ff00ff0f00ff00ff00ff00f0ff00ff0, 0xfff0fff0ffffffffffffffff0fff0fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0fff0ffffffffffffffffffffff0fff0fff0fff0ffffffffffffffff0fff0fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0fff0ffffffffffffffffffffff0fff0, 0xf000f0000000000000000f000f0000000000000000000000000000000000000000000000000000000000000000000f000f0000000000000000000000f000f000f000f0000000000000000f000f0000000000000000000000000000000000000000000000000000000000000000000f000f0000000000000000000000f000f]
+private theorem table24990_eq : table24990 = (RankThreeLowProfiles.profile 24990).table :=
+  of_decide_eq_true (by kernel_check_true)
+
+private def table13535 : List ℕ := [0xff00ff00ff00ff000000000000000000ff00ff00ff00ff00ff00ff00ff00ff000000000000000000ff00ff00ff00ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 0xffffffffffffffffff00ff00ff00ff00ffffffffffffffffff00ff00ff00ff00ff00ff00ff00ff00ffffffffffffffffff00ff00ff00ff00ffffffffffffffffffffffffff00ff00ffffffffffffffffff00ff00ffffffffffffffffffffffffffffffffffffffffff00ff00ff00ff00ffffffffffffffffff00ff00ff00ff00, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00ff00ff00ff00ffffffffffffffffff00ff00ff00ff00, 0xff00ff00ff00ff000000000000000000ff00ff00ff00ff]
+private theorem table13535_eq : table13535 = (RankThreeLowProfiles.profile 13535).table :=
+  of_decide_eq_true (by kernel_check_true)
+
+private def table19295 : List ℕ := [0x90909090909090900000000000000000909090909090909090909090909090900000000000000000909090909090909000000000000000060606060606060600000000000000000606060606060606000000000000000000000000000000000606060606060606000000000000000006060606060606060, 0xffffffffffffffff96969696b6b6b6b6ffffffffffffffffb6b6b6b69696969696969696d6d6d6d6ffffffffffffffffd6d6d6d696969696ffffffffffffffff9797979796969696ffffffffffffffff9696969697979797ffffffffffffffffffffffffffffffff9e9e9e9e96969696ffffffffffffffff969696969e9e9e9e, 0xffffffffffffffffbfbfbfbfbfbfbfbfffffffffffffffffbfbfbfbfbfbfbfbfdfdfdfdfdfdfdfdfffffffffffffffffdfdfdfdfdfdfdfdffffffffffffffffff7f7f7f7f7f7f7f7fffffffffffffffff7f7f7f7f7f7f7f7fffffffffffffffffffffffffffffffffefefefefefefefefffffffffffffffffefefefefefefefe, 0x404040404040404000000000000000004040404040404040202020202020202000000000000000002020202020202020000000000000000008080808080808080000000000000000080808080808080800000000000000000000000000000000010101010101010100000000000000000101010101010101]
+private theorem table19295_eq : table19295 = (RankThreeLowProfiles.profile 19295).table :=
+  of_decide_eq_true (by kernel_check_true)
+
+private def table2044 : List ℕ := [0xc33c00c300c3c33c3c00c33cc33c3c00c33c00c300c3c33c3c00c33cc33c3c00c33c00c300c3c33c3c00c33cc33c3c00c33c00c300c3c33c3c00c33cc33c3c00c33c00c300c3c33c3c00c33cc33c3c00c33c00c300c3c33c3c00c33cc33c3c00c33c00c300c3c33c3c00c33cc33c3c00c33c00c300c3c33c3c00c33cc33c3c00, 0x3cc3c33cc33c3cc3c33c3cc33cc3c33c3cc3c33cc33c3cc3c33c3cc33cc3c33c3cc3c33cc33c3cc3c33c3cc33cc3c33c3cc3c33cc33c3cc3c33c3cc33cc3c33c3cc3c33cc33c3cc3c33c3cc33cc3c33c3cc3c33cc33c3cc3c33c3cc33cc3c33c3cc3c33cc33c3cc3c33c3cc33cc3c33c3cc3c33cc33c3cc3c33c3cc33cc3c33c, 0xffffcffff3ffffffff3ffffffffffffcffffcffff3ffffffff3ffffffffffffcffffcffff3ffffffff3ffffffffffffcffffcffff3ffffffff3ffffffffffffcffffcffff3ffffffff3ffffffffffffcffffcffff3ffffffff3ffffffffffffcffffcffff3ffffffff3ffffffffffffcffffcffff3ffffffff3ffffffffffffc, 0x30000c00000000c0000000000003000030000c00000000c0000000000003000030000c00000000c0000000000003000030000c00000000c0000000000003000030000c00000000c0000000000003000030000c00000000c0000000000003000030000c00000000c0000000000003000030000c00000000c0000000000003]
+private theorem table2044_eq : table2044 = (RankThreeLowProfiles.profile 2044).table :=
+  of_decide_eq_true (by kernel_check_true)
+
+private def table32660 : List ℕ := [0x60006000600060006000600060006000600060006000600060006000600060006000600060006000600060006000600060006000600060006000600060006000600060006000600060006000600060006000600060006000600060006000600060006000600060006000600060006000600060006000600060006000600060, 0xff9eff9eff96ff96ff9eff9eff96ff96ff96ff96ff9eff9eff96ff96ff9eff9eff9eff9eff96ff96ff9eff9eff96ff96ff96ff96ff9eff9eff96ff96ff9eff9eff9eff9eff96ff96ff9eff9eff96ff96ff96ff96ff9eff9eff96ff96ff9eff9eff9eff9eff96ff96ff9eff9eff96ff96ff96ff96ff9eff9eff96ff96ff9eff9e, 0xfffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffe, 0x1000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001]
+private theorem table32660_eq : table32660 = (RankThreeLowProfiles.profile 32660).table :=
+  of_decide_eq_true (by kernel_check_true)
+
+private def table32644 : List ℕ := [0x9628962896289628962896289628962896289628962896289628962896289628962896289628962896289628962896289628962896289628962896289628962896289628962896289628962896289628962896289628962896289628962896289628962896289628962896289628962896289628962896289628962896289628, 0x6996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996699669966996, 0xfffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffefffe, 0x1000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001]
+private theorem table32644_eq : table32644 = (RankThreeLowProfiles.profile 32644).table :=
+  of_decide_eq_true (by kernel_check_true)
+
+def tableCache (c : ℕ) : List ℕ :=
+  if c = 32640 then table32640 else
+  if c = 13515 then table13515 else
+  if c = 2040 then table2040 else
+  if c = 13107 then table13107 else
+  if c = 19275 then table19275 else
+  if c = 6630 then table6630 else
+  if c = 10965 then table10965 else
+  if c = 30840 then table30840 else
+  if c = 11565 then table11565 else
+  if c = 21845 then table21845 else
+  if c = 7710 then table7710 else
+  if c = 19635 then table19635 else
+  if c = 26214 then table26214 else
+  if c = 21165 then table21165 else
+  if c = 24990 then table24990 else
+  if c = 13535 then table13535 else
+  if c = 19295 then table19295 else
+  if c = 2044 then table2044 else
+  if c = 32660 then table32660 else
+  if c = 32644 then table32644 else
+  (RankThreeLowProfiles.profile c).table
+
+theorem tableCache_eq (c : ℕ) : tableCache c = (RankThreeLowProfiles.profile c).table := by
+  unfold tableCache
+  by_cases h : c = 32640
+  · rw [if_pos h]
+    subst c
+    exact table32640_eq
+  rw [if_neg h]
+  by_cases h : c = 13515
+  · rw [if_pos h]
+    subst c
+    exact table13515_eq
+  rw [if_neg h]
+  by_cases h : c = 2040
+  · rw [if_pos h]
+    subst c
+    exact table2040_eq
+  rw [if_neg h]
+  by_cases h : c = 13107
+  · rw [if_pos h]
+    subst c
+    exact table13107_eq
+  rw [if_neg h]
+  by_cases h : c = 19275
+  · rw [if_pos h]
+    subst c
+    exact table19275_eq
+  rw [if_neg h]
+  by_cases h : c = 6630
+  · rw [if_pos h]
+    subst c
+    exact table6630_eq
+  rw [if_neg h]
+  by_cases h : c = 10965
+  · rw [if_pos h]
+    subst c
+    exact table10965_eq
+  rw [if_neg h]
+  by_cases h : c = 30840
+  · rw [if_pos h]
+    subst c
+    exact table30840_eq
+  rw [if_neg h]
+  by_cases h : c = 11565
+  · rw [if_pos h]
+    subst c
+    exact table11565_eq
+  rw [if_neg h]
+  by_cases h : c = 21845
+  · rw [if_pos h]
+    subst c
+    exact table21845_eq
+  rw [if_neg h]
+  by_cases h : c = 7710
+  · rw [if_pos h]
+    subst c
+    exact table7710_eq
+  rw [if_neg h]
+  by_cases h : c = 19635
+  · rw [if_pos h]
+    subst c
+    exact table19635_eq
+  rw [if_neg h]
+  by_cases h : c = 26214
+  · rw [if_pos h]
+    subst c
+    exact table26214_eq
+  rw [if_neg h]
+  by_cases h : c = 21165
+  · rw [if_pos h]
+    subst c
+    exact table21165_eq
+  rw [if_neg h]
+  by_cases h : c = 24990
+  · rw [if_pos h]
+    subst c
+    exact table24990_eq
+  rw [if_neg h]
+  by_cases h : c = 13535
+  · rw [if_pos h]
+    subst c
+    exact table13535_eq
+  rw [if_neg h]
+  by_cases h : c = 19295
+  · rw [if_pos h]
+    subst c
+    exact table19295_eq
+  rw [if_neg h]
+  by_cases h : c = 2044
+  · rw [if_pos h]
+    subst c
+    exact table2044_eq
+  rw [if_neg h]
+  by_cases h : c = 32660
+  · rw [if_pos h]
+    subst c
+    exact table32660_eq
+  rw [if_neg h]
+  by_cases h : c = 32644
+  · rw [if_pos h]
+    subst c
+    exact table32644_eq
+  rw [if_neg h]
+
+private def withTable (p : Profile) (t : List ℕ) (h : t = p.table) : Profile :=
+  ⟨p.cut, t, by rw [h]; exact p.checked⟩
+
+private theorem withTable_eq (p : Profile) (t : List ℕ) (h : t = p.table) :
+    withTable p t h = p := by
+  subst t
+  cases p
+  rfl
+
+def cachedProfile (c : ℕ) : Profile :=
+  withTable (RankThreeLowProfiles.profile c) (tableCache c) (tableCache_eq c)
+
+theorem cachedProfile_eq : cachedProfile = RankThreeLowProfiles.profile :=
+  funext fun c => withTable_eq _ _ _
+
+def test (i : ℕ) := RankThreeLowModel.testWith cachedProfile i
+
+theorem sound (i : ℕ) (ok : test i = true) : RankThreeLowModel.test i = true := by
+  simpa only [test, RankThreeLowModel.test, cachedProfile_eq] using ok
+
+end Levine.RankThreeCachedPrices

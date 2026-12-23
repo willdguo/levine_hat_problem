@@ -1,0 +1,88 @@
+import Levine.ChartWalshData.SignedPivot5_2644Parts.Part001
+
+namespace Levine.ChartWalshPrice.SignedPivot5_2644
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def fill := widen 9 5 0
+
+def blocks := masks 9 5 [
+  0x6f006f006f006f006f006f006f006f01fe016e001e006d001c01e501750065005501f401d400f40113006301e1017101910072016301f30162006700d70072,
+  0x1fe006d017d000d009c019901290065]
+
+def casesByBlock : System 4 :=
+  ⟨![
+  ⟨fill 0x1b101b101b101b101b101b101b101b101b1011200390092003900d20112009201b101b10188009200a401b10124011200d201b10039007900e400d200d201b1, fill 0x25012501250125012501250125012501250134422a8144422a81414234424442250125010f8044425a0825012a083442414225012a812f815f08414241422501⟩,
+  ⟨fill 0xd200d200d200d200d200d200d200d200d201a000ec01b1015a01b101a001b1018800920124019000480164018801a001b1009200ec00d200d201b100310092, fill 0x4142414241424142414241424142414241427050208825014ec22501705025010f8044422a0870047a802f080f80705025014442208841424142250155014442⟩,
+  ⟨fill 0x600060006000600060006000600060006001c001d8006000ec006001c000600164006000c001a00080018800c001c00060006001d800600060006001e00060, fill 0x5500550055005500550055005500550055075000a84055020880550750005502f0805502720705022200f8027207500055005500a8405500550055075500550⟩,
+  ⟨fill 0x18001800180018001800180018001800180000000800180008001800000018000800180000001c0019000800000000001800180008001800000018001640180, fill 0x7000700070007000700070007000700070000000222070002220700000007000222070000000750070042220000000007000700022207000000070002f087000⟩], [
+  ⟨0, 1, fill 0x55005500550055005500550055005500550550030a4055002a8055055000550330e055033250000122531b2333255000550055021b605500550055005500550⟩,
+  ⟨0, 2, fill 0x316831683168316831683168316831683144505002a8550030a655005050550031a634c43a0955003281331a0b9350505500346802a8314441435500000034e4⟩,
+  ⟨0, 3, fill 0x320c0000320e000000000000330e0000000050503281331a0000000000000000231e00000000000045110000⟩,
+  ⟨1, 2, fill 0x55005500550055005500550055005500550014cb32813468328131c0144f34e8032755000b845002220c03333a0914473144550023935500452c3144206a5500⟩,
+  ⟨1, 3, fill 0x328100003281000000000000330e000000005002302932810000000000000000239300000000000061140000⟩,
+  ⟨2, 3, fill 0x602b602b602b602b602b602b602b602b602b00003281602b3281602b0000602b3281602b000014643281331a000000006007602b2393602b0000602b00006027⟩]⟩
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot5_2644
+
+
+namespace Levine.ChartWalshPrice.SignedPivot5_2644
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+theorem noGraph : casesByBlock.test 5 2644 5 blocks = true := by kernel_check_true
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot5_2644
+
+
+namespace Levine.ChartWalshPrice.SignedPivot5_2644
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def blockGate (a b : ℕ) := decide (a < 32) && (lane 9 a blocks == b)
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot5_2644
+
+
+namespace Levine.ChartWalshPrice.SignedPivot5_2644
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+theorem blockGate_ok : Pivot.Spaces.Safe 5 2644 blockGate :=
+  LocalDoubleCut.Polar.Batch.safe patterns5 casesByBlock noGraph
+
+
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot5_2644
