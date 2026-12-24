@@ -1,0 +1,173 @@
+import Levine.ChartWalshData.SignedPivot4_798Parts.Part005
+
+namespace Levine.ChartWalshPrice.SignedPivot4_798
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def blockGate (a b : ℕ) := decide (a < 1) && (lane 8 a blocks == b)
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot4_798
+
+namespace Levine.ChartWalshPrice.SignedPivot4_798
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+theorem blockGate_ok : Pivot.Spaces.Safe 4 798 blockGate :=
+  LocalDoubleCut.Polar.Batch.safe patterns4 casesByBlock noGraph
+
+
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot4_798
+
+namespace Levine.ChartWalshPrice.SignedPivot4_798
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def exterior0 : PhysicalCutMasks.Exterior.Certificate :=
+  ⟨0x100010001000100010001000100010001000100010001000100010001, 0x40000000300000003800000028000000300000003000000038000000380000003800000038000000300000003000000038000000280000001800000030000000380000003000000038000000200000002800000030000000380000003000000030000000380000003000000028000000300000002800000020000000280000003800000028000000280000002800000028000000280000003800000028000000300000003000000020000000300000003000000020000000200000002000000038000000300000003000000028000000280000003000000040000000280000003000000038000000280000003000000030000000280000002800000018000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000400000002000000020000000200000003000000038000000380000003000000030000000380000003800000030000000300000003800000038000000300000004000000028000000280000001800000038000000280000003000000030000000280000003800000030000000300000003800000028000000300000003000000038000000280000002000000020000000380000003000000038000000300000002800000040000000380000003000000038000000300000003800000030000000380000003000000028000000180000003800000030000000300000002800000038000000200000003000000038000000300000003800000028000000300000003000000028000000280000002000000038000000380000003800000028000000380000002800000038000000380000003000000040000000300000003000000030000000300000003000000018000000400000002800000030000000280000003000000028000000300000003800000038000000300000002800000030000000280000003000000028000000180000004000000030000000380000002800000030000000300000003800000038000000380000003800000030000000300000002800000038000000300000001800000038000000300000003800000030000000380000003000000028000000400000003800000030000000380000003000000038000000300000002800000018000000380000003800000040000000300000003800000038000000300000004000000038000000380000004000000030000000380000003800000030000000100000004000000038000000380000004000000040000000380000003800000040000000400000003800000038000000400000004000000038000000380000000800000040000000400000004000000040000000400000004000000040000000400000004000000040000000400000004000000040000000400000004000000000⟩
+
+def planes0 : List ℕ := [0x0, 0x0, 0x0, 0x33ceaa55ff00996700006667ccccaaab9966ff0155ab33cdaaabcccc66670000, 0x6ffbe7e882d8e4d9fff0fff1b7b8f3fdebd8ebbf2bd56ff7fcfddedf66660000, 0x7ffdfffffffffdfefff7fff6fffffbfeffffffbe7ffe7ffefefedede66660000, 0x800000000000020000080008000004000000004080008000010021209998fffe]
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot4_798
+
+namespace Levine.ChartWalshPrice.SignedPivot4_798
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+theorem exterior0_ok : ChartWalshPrice.shape 4 (fastColumn 4 798) exterior0 = true :=
+  by kernel_check_true
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot4_798
+
+namespace Levine.ChartWalshPrice.SignedPivot4_798
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+theorem planes0_ok : Section.scoreCheck 4 exterior0 planes0 = true :=
+  by kernel_check_true
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot4_798
+
+namespace Levine.ChartWalshPrice.SignedPivot4_798
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def rate0_0 : Section.Common := Section.Common.byCols 4 8 ![0x80800008000000000000000000000200000800000200000000a, 0x40000000000000400000040000000000000000000008000000400000008, 0x10000000000000000000000000000000000000000000200000002400000000, 0x10000000000000000080000040000000000010002000200000002000000010, 0x40000000808000000000000000000000010000000000000000000000012, 0x400000000000000000000000000000000002000000000, 0x0, 0x400000000000800000080000000000000000000000000008000000000000400, 0x10000000000000000000000000000000000000000000000000002000000408, 0x8000400000040000000000000000000000000000000000008, 0x400040000000000000000000000000000000000002000208000000000000002, 0x400040000000800000000000040000000000000000000200000002000000410, 0x80000000000000000000000000000000000000000410, 0x10000000000008000400000000000000000010002000000000000400000000, 0x400000000000000000000000000000000000010000000000000000400000002]
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot4_798
+
+namespace Levine.ChartWalshPrice.SignedPivot4_798
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+theorem rate0_0_ok : Section.Common.valid 4 798 exterior0 rate0_0 = true :=
+  Section.Common.valid_of_parallel patterns4 exterior0_ok
+    (by kernel_check_true : Section.Common.parallel 4 798 exterior0 rate0_0 = true)
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot4_798
+
+namespace Levine.ChartWalshPrice.SignedPivot4_798
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def rate0_1 : Section.Common := Section.Common.byCols 4 16 ![0x80000820aa2022888, 0x400000000000000040004000008000000040000000008000080ccc48408c8, 0x100000000000000000400000000000000064600000040, 0x10000000000000001090408030c0, 0x400000000000000000000000000000000100000000000000000000a001848, 0x40004000008000000000000000000000014143c042808, 0x100000000000000000000000000000000000012060080, 0x80000000000000000000200c300f6003900, 0x4000000000000000000000000000000000000000000000000550a10821080, 0x400040000000000001000000000000200038c204421c0, 0x100000000000000001000000000000000910680440800, 0x8000000040000000000020006c00e4009c0, 0x400000000080000005220402000, 0x4000000000000000400040000000000000000000000080200420042040100, 0x100000000000000000000000000000000401628820080]
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot4_798
+
+namespace Levine.ChartWalshPrice.SignedPivot4_798
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+theorem rate0_1_ok : Section.Common.valid 4 798 exterior0 rate0_1 = true :=
+  Section.Common.valid_of_parallel patterns4 exterior0_ok
+    (by kernel_check_true : Section.Common.parallel 4 798 exterior0 rate0_1 = true)
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot4_798
+
+namespace Levine.ChartWalshPrice.SignedPivot4_798
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def rates0 : Section.Rates := [rate0_0, rate0_1]
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot4_798

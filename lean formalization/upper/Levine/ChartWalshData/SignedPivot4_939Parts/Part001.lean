@@ -1,0 +1,74 @@
+import Levine.ChartWalshData.SignedPivot4_939Parts.Part000
+
+namespace Levine.ChartWalshPrice.SignedPivot4_939
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+theorem valid : fastValid 4 939 plan = true := by kernel_check_true
+
+end Levine.ChartWalshPrice.SignedPivot4_939
+
+
+namespace Levine.ChartWalshPrice.SignedPivot4_939
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+theorem star_ok : pool.fast 4 939 = true := by kernel_check_true
+
+end Levine.ChartWalshPrice.SignedPivot4_939
+
+
+namespace Levine.ChartWalshPrice.SignedPivot4_939
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def fill := widen 8 5 0
+
+def blocks := masks 8 5 [
+  0xef00af006f002f00ee00ae006e002e00ed00ad00ec00eb00ea006900680067006600e500e400e300e200a200e100a100610021]
+
+def casesByBlock : System 4 :=
+  ⟨![
+  ⟨fill 0x31003100310031003100310031003100310031003900390039003900b200b200390031003900ba00390031007100b200d1003100d100f100b200b200f20052, fill 0x55015501550155015501550155015501550155012a812a812a812a816f026f022a8155012a8110822a81550156216f025f4155015f415f116f026f026c226542⟩,
+  ⟨fill 0xb200b200b200b200b200b200ba00ba00b200b200ba006400b200b20031003100b2006400640064006400b200b2003100b20064006400a4006400a400640084, fill 0x6f026f026f026f026f026f02108210826f026f0210827b086f026f02550155016f027b087b087b087b086f026f0255016f027b087b0871187b0871187b087148⟩,
+  ⟨fill 0x6400640064006400640064006c0064006c0064006c00c800c800e8006c0064004800ba0048003100c800240024008400840052005200080031003100310008, fill 0x7b087b087b087b087b087b0804887b0804887b0804887590759075c004887b087ca010827ca0550175907828782871487148654265427f805501550155017f80⟩,
+  ⟨fill 0x4800c800c8000000480000000000000048000000000048000000c8000000000000000000000000000000000000000000000000, fill 0x7ca07590759000007ca00000000000007ca0000000007ca000007590000000000000000000000000000000000000000000000000⟩], [
+  ⟨0, 1, fill 0x13d813d813d813d813d813d814e011b03438131818b821b2219821e01c3813480cb01c3218b01190219258d8486831a8214825a2214223c015a115a1459115a1⟩,
+  ⟨0, 2, fill 0x7d207d207d207d207d207d214e03412059007120cb223482362231a05c015310e4a11c01a4a1190236849c24a9215a123b231a823b8213a13b831a849c81168⟩,
+  ⟨0, 3, fill 0x140a208a208a0000140a00000000000010890000000008da00000000000000000000000000000000000000000000000000000000⟩,
+  ⟨1, 2, fill 0x15a115a115a115a115a115a114e011b00590156114e122e322c922b105c007420ac911c00ac3343222c35191427125a2035115a10351035107b225a24cd20562⟩,
+  ⟨1, 3, fill 0x10890000108900000c5900000000000008da00000000048300000483000000000000000000000000000000000000000000000000⟩,
+  ⟨2, 3, fill 0x483048300000000185300000000000000000000000000000000208a000000000000000000000000000000000000000000000000⟩]⟩
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot4_939
+
+
+namespace Levine.ChartWalshPrice.SignedPivot4_939
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+theorem noGraph : casesByBlock.test 4 939 5 blocks = true := by kernel_check_true
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot4_939

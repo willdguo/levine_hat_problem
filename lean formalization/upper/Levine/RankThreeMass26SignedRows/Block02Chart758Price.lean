@@ -1,0 +1,12 @@
+import Levine.RankThreeMass26SignedRows.Block02Chart758Data
+
+namespace Levine.RankThreeMass26Signed.Split758
+
+set_option Elab.async false
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+set_option exponentiation.threshold 8192
+
+theorem price_ok : pricePart receipt = true := by kernel_check_true
+
+end Levine.RankThreeMass26Signed.Split758

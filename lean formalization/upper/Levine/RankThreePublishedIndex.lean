@@ -1,0 +1,136 @@
+import Levine.MiddleRankIndex
+import Levine.RankThreeLowCharts.OvernightRank3
+import Levine.RankThreeLowCharts.Row1024Local
+import Levine.RankThreeLowCharts.Row1034Local
+import Levine.RankThreeLowCharts.Row1043Local
+import Levine.RankThreeLowCharts.Row1044Local
+import Levine.RankThreeLowCharts.Row1119Local
+import Levine.RankThreeLowCharts.Row1138Local
+import Levine.RankThreeLowCharts.Row1139Local
+import Levine.RankThreeLowCharts.Row1142Local
+import Levine.RankThreeLowCharts.Row1152Local
+import Levine.RankThreeLowCharts.Row1160Local
+import Levine.RankThreeLowCharts.Row1175Local
+import Levine.RankThreeLowCharts.Row1183Local
+import Levine.RankThreeLowCharts.Row121Local
+import Levine.RankThreeLowCharts.Row1293Local
+import Levine.RankThreeLowCharts.Row130Local
+import Levine.RankThreeLowCharts.Row1375Local
+import Levine.RankThreeLowCharts.Row1385Local
+import Levine.RankThreeLowCharts.Row138Local
+import Levine.RankThreeLowCharts.Row1471Local
+import Levine.RankThreeLowCharts.Row1475Local
+import Levine.RankThreeLowCharts.Row1520Local
+import Levine.RankThreeLowCharts.Row156Local
+import Levine.RankThreeLowCharts.Row245Local
+import Levine.RankThreeLowCharts.Row249Local
+import Levine.RankThreeLowCharts.Row277Local
+import Levine.RankThreeLowCharts.Row278Local
+import Levine.RankThreeLowCharts.Row290Local
+import Levine.RankThreeLowCharts.Row300Local
+import Levine.RankThreeLowCharts.Row331Local
+import Levine.RankThreeLowCharts.Row332Local
+import Levine.RankThreeLowCharts.Row34Local
+import Levine.RankThreeLowCharts.Row375Local
+import Levine.RankThreeLowCharts.Row379Local
+import Levine.RankThreeLowCharts.Row41Local
+import Levine.RankThreeLowCharts.Row442Local
+import Levine.RankThreeLowCharts.Row448Local
+import Levine.RankThreeLowCharts.Row451Local
+import Levine.RankThreeLowCharts.Row502Local
+import Levine.RankThreeLowCharts.Row512Local
+import Levine.RankThreeLowCharts.Row513Local
+import Levine.RankThreeLowCharts.Row525Local
+import Levine.RankThreeLowCharts.Row526Local
+import Levine.RankThreeLowCharts.Row539Local
+import Levine.RankThreeLowCharts.Row541Local
+import Levine.RankThreeLowCharts.Row557Local
+import Levine.RankThreeLowCharts.Row569Local
+import Levine.RankThreeLowCharts.Row577Local
+import Levine.RankThreeLowCharts.Row580Local
+import Levine.RankThreeLowCharts.Row645Local
+import Levine.RankThreeLowCharts.Row6Local
+import Levine.RankThreeLowCharts.Row701Local
+import Levine.RankThreeLowCharts.Row711Local
+import Levine.RankThreeLowCharts.Row72Local
+import Levine.RankThreeLowCharts.Row795Local
+import Levine.RankThreeLowCharts.Row816Local
+import Levine.RankThreeLowCharts.Row820Local
+import Levine.RankThreeLowCharts.Row823Local
+import Levine.RankThreeLowCharts.Row887Local
+import Levine.RankThreeLowCharts.Row971Local
+import Levine.RankThreeLowCharts.Row97Local
+import Levine.RankThreeLowCharts.Row983Local
+import Levine.RankThreePublishedMask
+
+namespace Levine.RankThreePublishedIndex
+open MiddleRankIndex (Verified)
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+def index : Verified 3 := Verified.ofList [
+  RankThreeLowCharts.overnightRank3,
+  Verified.single RankThreeLowCharts.Chart983.checked983Local,
+  Verified.single RankThreeLowCharts.Chart1293.checked1293Local,
+  Verified.single RankThreeLowCharts.Chart379.checked379Local,
+  Verified.single RankThreeLowCharts.Chart795.checked795Local,
+  Verified.single RankThreeLowCharts.Chart138.checked138Local,
+  Verified.single RankThreeLowCharts.Chart442.checked442Local,
+  Verified.single RankThreeLowCharts.Chart1160.checked1160Local,
+  Verified.single RankThreeLowCharts.Chart645.checked645Local,
+  Verified.single RankThreeLowCharts.Chart375.checked375Local,
+  Verified.single RankThreeLowCharts.Chart823.checked823Local,
+  Verified.single RankThreeLowCharts.Chart1183.checked1183Local,
+  Verified.single RankThreeLowCharts.Chart1520.checked1520Local,
+  Verified.single RankThreeLowCharts.Chart1142.checked1142Local,
+  Verified.single RankThreeLowCharts.Chart1139.checked1139Local,
+  Verified.single RankThreeLowCharts.Chart539.checked539Local,
+  Verified.single RankThreeLowCharts.Chart580.checked580Local,
+  Verified.single RankThreeLowCharts.Chart249.checked249Local,
+  Verified.single RankThreeLowCharts.Chart130.checked130Local,
+  Verified.single RankThreeLowCharts.Chart816.checked816Local,
+  Verified.single RankThreeLowCharts.Chart121.checked121Local,
+  Verified.single RankThreeLowCharts.Chart513.checked513Local,
+  Verified.single RankThreeLowCharts.Chart1138.checked1138Local,
+  Verified.single RankThreeLowCharts.Chart34.checked34Local,
+  Verified.single RankThreeLowCharts.Chart541.checked541Local,
+  Verified.single RankThreeLowCharts.Chart557.checked557Local,
+  Verified.single RankThreeLowCharts.Chart1024.checked1024Local,
+  Verified.single RankThreeLowCharts.Chart1043.checked1043Local,
+  Verified.single RankThreeLowCharts.Chart1044.checked1044Local,
+  Verified.single RankThreeLowCharts.Chart1119.checked1119Local,
+  Verified.single RankThreeLowCharts.Chart1175.checked1175Local,
+  Verified.single RankThreeLowCharts.Chart1375.checked1375Local,
+  Verified.single RankThreeLowCharts.Chart1385.checked1385Local,
+  Verified.single RankThreeLowCharts.Chart156.checked156Local,
+  Verified.single RankThreeLowCharts.Chart277.checked277Local,
+  Verified.single RankThreeLowCharts.Chart290.checked290Local,
+  Verified.single RankThreeLowCharts.Chart300.checked300Local,
+  Verified.single RankThreeLowCharts.Chart331.checked331Local,
+  Verified.single RankThreeLowCharts.Chart332.checked332Local,
+  Verified.single RankThreeLowCharts.Chart451.checked451Local,
+  Verified.single RankThreeLowCharts.Chart512.checked512Local,
+  Verified.single RankThreeLowCharts.Chart525.checked525Local,
+  Verified.single RankThreeLowCharts.Chart526.checked526Local,
+  Verified.single RankThreeLowCharts.Chart569.checked569Local,
+  Verified.single RankThreeLowCharts.Chart577.checked577Local,
+  Verified.single RankThreeLowCharts.Chart711.checked711Local,
+  Verified.single RankThreeLowCharts.Chart72.checked72Local,
+  Verified.single RankThreeLowCharts.Chart887.checked887Local,
+  Verified.single RankThreeLowCharts.Chart971.checked971Local,
+  Verified.single RankThreeLowCharts.Chart97.checked97Local,
+  Verified.single RankThreeLowCharts.Chart1034.checked1034Local,
+  Verified.single RankThreeLowCharts.Chart278.checked278Local,
+  Verified.single RankThreeLowCharts.Chart41.checked41Local,
+  Verified.single RankThreeLowCharts.Chart502.checked502Local,
+  Verified.single RankThreeLowCharts.Chart6.checked6Local,
+  Verified.single RankThreeLowCharts.Chart701.checked701Local,
+  Verified.single RankThreeLowCharts.Chart820.checked820Local,
+  Verified.single RankThreeLowCharts.Chart1152.checked1152Local,
+  Verified.single RankThreeLowCharts.Chart1471.checked1471Local,
+  Verified.single RankThreeLowCharts.Chart1475.checked1475Local,
+  Verified.single RankThreeLowCharts.Chart245.checked245Local,
+  Verified.single RankThreeLowCharts.Chart448.checked448Local]
+
+theorem bits_eq : index.bits = RankThreePublishedMask.mask := by decide +kernel
+end Levine.RankThreePublishedIndex

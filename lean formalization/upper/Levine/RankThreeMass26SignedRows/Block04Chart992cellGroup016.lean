@@ -1,0 +1,12 @@
+import Levine.RankThreeMass26SignedRows.Block04Chart992Data
+
+namespace Levine.RankThreeMass26Signed.Split992
+
+set_option Elab.async false
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+set_option exponentiation.threshold 8192
+
+theorem cellGroup016_ok : cellGroup016.all (cellPart receipt) = true := by kernel_check_true
+
+end Levine.RankThreeMass26Signed.Split992

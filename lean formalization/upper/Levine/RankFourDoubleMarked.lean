@@ -11,7 +11,7 @@ namespace Levine.RankFourDoubleMarked
 open Anchor CutSpace QuotientBridge SpaceCensus PhysicalChartRanks PhysicalCutMasks
 open SpaceCensus.CensusTable
 open private lookupCost lookup_eq from Levine.RankFiveMass
-open private stripe_rows from Levine.SingleCutMatrix4
+open private stripe_rows from Levine.SingleCutMatrix4Data
 set_option maxRecDepth 65536
 set_option maxHeartbeats 0
 set_option Elab.async false

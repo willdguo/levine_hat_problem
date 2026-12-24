@@ -1,4 +1,4 @@
-import Levine.UpperMarkedCensus
+import Levine.MarkedCensusPredicate
 import Levine.RankThreeSingleCharts
 import Levine.WeightedStarData.Checks3_0
 import Levine.WeightedStarData.Checks3_192

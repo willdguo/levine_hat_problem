@@ -14,7 +14,7 @@ Here a rule takes an entire infinite sequence of bits as input and returns a nat
 ## Proof status
 
 
-**December 23, 2026 progress.** A total of 1,069 of the original 3,882 outstanding physical-chart proofs have independently passed the Lean kernel and axiom audit: 394 in dimension three, 328 in dimension four, 272 in dimension five and 75 in dimension six. The [previous verified index](Levine/NewPhysicalVerifiedBatch6.lean) contains 198 of these, and the [new verified index](Levine/RecoveredPhysicalVerified.lean) contains another 871. The [remainder filter](Levine/PhysicalRemainderFilter.lean) proves how independently checked indices may be removed from a remaining predicate. A separate comparison against the original open rows gives a provisional 2,813 still to cover. The original combined predicate has not yet been recomputed with the new indices in Lean; in particular, the unconditional upper bound is still open.
+**December 24, 2026 progress.** A total of 1,433 of the original 3,882 outstanding physical-chart proofs have independently passed the Lean kernel and axiom audit: 419 in dimension three, 520 in dimension four, 413 in dimension five and 81 in dimension six. The [previous verified index](Levine/NewPhysicalVerifiedBatch6.lean) contains 198 of these, and the four independently checked rank indices ([3](Levine/RecoveredPhysicalVerifiedParts/Rank3.lean), [4](Levine/RecoveredPhysicalVerifiedParts/Rank4.lean), [5](Levine/RecoveredPhysicalVerifiedParts/Rank5.lean), [6](Levine/RecoveredPhysicalVerifiedParts/Rank6.lean)) contain another 1,235. The [remainder filter](Levine/PhysicalRemainderFilter.lean) proves how independently checked indices may be removed from a remaining predicate. A separate comparison against the original open rows gives a provisional 2,449 still to cover. The original combined predicate has not yet been recomputed with the new indices in Lean; in particular, the unconditional upper bound is still open.
 
 
 **The unrestricted upper bound is still incomplete in Lean.** The theorem [`Levine.unrestrictedUpperBound_of_physicalRemainder`](Levine/UpperGraphCases.lean) has one hypothesis left. It asks for the classification of the high-scoring physical graphs above the remaining quotient representatives in dimensions three through six. Each graph uses at most thirty hats. The rules may depend on additional hats, and the two players may use different rules. [Remaining cases](Levine/PhysicalRemainder.lean) · [Physical classification](Levine/PhysicalChartPredicate.lean)
@@ -33,10 +33,10 @@ A short-cut count and a weighted vertex-degree inequality give the first graph t
 
 | Quotient dimension | Original combined remainder (Lean-checked) | Newly covered (independently checked) | Provisional uncovered |
 | --- | ---: | ---: | ---: |
-| 3 | 419 | 394 | 25 |
-| 4 | 1,722 | 328 | 1,394 |
-| 5 | 1,478 | 272 | 1,206 |
-| 6 | 263 | 75 | 188 |
+| 3 | 419 | 419 | 0 |
+| 4 | 1,722 | 520 | 1,202 |
+| 5 | 1,478 | 413 | 1,065 |
+| 6 | 263 | 81 | 182 |
 | 7 | 0 | 0 | 0 |
 
 The original counts refer to the graph predicate in the combined theorem. [Kernel-checked counts and indices](Levine/CurrentGraphCounts.lean) The newly covered column comes from the individual checked graph certificates; the last column is arithmetic against the original counts, not yet a new kernel-checked count theorem.

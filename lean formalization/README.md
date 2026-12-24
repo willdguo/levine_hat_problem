@@ -1,10 +1,14 @@
 # Levine hat game: Lean formalization
 
-## December 3, 2026 pause checkpoint
+## Current proof status (December 24, 2026)
+
+Lean has individually verified 1,433 of the 3,882 originally outstanding physical graph cases (419 of 419 in rank three); 2,449 remain provisionally. The book-pair seating and price checks are complete for all 8,371 diagrams, and rank seven is complete. The measurable lower bound and the finite-to-measurable transfer are checked. The combined graph coverage predicate and unconditional upper bound still require final integration. [Detailed checked proof status](upper/README.md)
+
+## Historical December 3, 2026 pause checkpoint
 
 The full working snapshot is on `codex/lean-handoff-20261203` at `d106dc33e4afaa1b4181b3d210dc8aa221835484`. It contains all Lean source changes, certificate inputs, generators, and build diagnostics from the paused session. The handoff identifies which declarations passed Lean and which still require repair or replay. [Handoff and resume instructions](https://github.com/willdguo/levine_hat_problem/blob/d106dc33e4afaa1b4181b3d210dc8aa221835484/lean%20formalization/upper/handoff/README.md) · [Full checkpoint](https://github.com/willdguo/levine_hat_problem/commit/d106dc33e4afaa1b4181b3d210dc8aa221835484)
 
-On `main`, Lean checks the unconditional measurable lower bound `Levine.target_le_gameValue`, the implication from the unrestricted upper bound to the exact value, and all regular-book seatings. The unrestricted equality remains open. The checkpoint records the remaining book-price and physical-graph obligations by rank. [Game value](upper/Levine/GameValue.lean) · [Seating proof](upper/Levine/BookPairProgress/CurrentSeatingProof.lean)
+On `main`, Lean checks the unconditional measurable lower bound `Levine.target_le_gameValue`, the implication from the unrestricted upper bound to the exact value, and all regular-book seatings. The unrestricted equality remains open. The historical checkpoint records the book-price and physical-graph obligations at that time. [Game value](upper/Levine/GameValue.lean) · [Seating proof](upper/Levine/BookPairProgress/CurrentSeatingProof.lean)
 
 **In progress.** The target is the unrestricted two-player theorem `V₂ = 7/20`
 for arbitrary measurable selectors on two independent fair stacks. The
@@ -31,7 +35,7 @@ The upper-bound development has its own pinned Lean 4.24.0 and mathlib project. 
 | Lower bound for the real supremum | For every positive error there are measurable rules with win probability above `7/20` minus that error. [Previously verified lower bound](upper/Levine/LowerBridge.lean) |
 | Transfer from finite upper bounds to measurable strategies | Proved for all almost-everywhere measurable selectors. [Game.lean](upper/Levine/Game.lean) |
 | Proof of completeness for the rank and physical-chart search | Verified in part. The exhaustive pruning to the 477 records remains open in Lean. |
-| Fixed-anchor reductions, family inequalities and certificate checks | Lean completes the physical graph classification in ranks one, two and eight, excludes 31 of 37 rank-seven rows and 1,808 rank-five rows, and settles 8,285 of 8,371 regular book diagrams. The remaining proof requires the surviving graph cases and 86 diagram prices. The seating theorem is complete. [Theorem](upper/Levine/UpperProgress.lean) · [Counts and proof status](upper/README.md) |
+| Fixed-anchor reductions, family inequalities and certificate checks | Lean completes the physical graph classification in ranks one, two, seven and eight and the book-pair checks for all 8,371 regular book diagrams. It excludes 1,808 high-mass rank-five rows. The remaining proof requires the surviving graph cases and final integration of the checked indices. The seating theorem is complete. [Theorem](upper/Levine/UpperProgress.lean) · [Counts and proof status](upper/README.md) |
 | End-to-end theorem (upper and lower bounds) | Open |
 
 ## Simplifications before formalization

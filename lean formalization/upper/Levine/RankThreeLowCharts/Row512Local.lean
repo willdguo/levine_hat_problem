@@ -1,3 +1,22 @@
+import Levine.RankThreeLowCharts.Chart512PublishedShards.Prices000
+import Levine.RankThreeLowCharts.Chart512PublishedShards.Prices001
+import Levine.RankThreeLowCharts.Chart512PublishedShards.Prices002
+import Levine.RankThreeLowCharts.Chart512PublishedShards.Prices003
+import Levine.RankThreeLowCharts.Chart512PublishedShards.Prices004
+import Levine.RankThreeLowCharts.Chart512PublishedShards.Prices005
+import Levine.RankThreeLowCharts.Chart512PublishedShards.Prices006
+import Levine.RankThreeLowCharts.Chart512PublishedShards.Prices007
+import Levine.RankThreeLowCharts.Chart512PublishedShards.Moves000
+import Levine.RankThreeLowCharts.Chart512PublishedShards.Moves001
+import Levine.RankThreeLowCharts.Chart512PublishedShards.Moves002
+import Levine.RankThreeLowCharts.Chart512PublishedShards.Moves003
+import Levine.RankThreeLowCharts.Chart512PublishedShards.Moves004
+import Levine.RankThreeLowCharts.Chart512PublishedShards.Moves005
+import Levine.RankThreeLowCharts.Chart512PublishedShards.Moves006
+import Levine.RankThreeLowCharts.Chart512PublishedShards.Moves007
+import Levine.RankThreeLowCharts.Chart512PublishedShards.Moves008
+import Levine.RankThreeLowCharts.Chart512PublishedShards.Moves009
+import Levine.RankThreeLowCharts.Chart512PublishedShards.Moves010
 import Levine.RankThreeLowCharts.SharedListed
 import Levine.RankThreeLowCharts.Replay0512
 
@@ -8,193 +27,6 @@ set_option maxRecDepth 65536
 set_option maxHeartbeats 0
 set_option exponentiation.threshold 65536
 set_option Elab.async false
-
-private theorem price30788 : RankThreeLowModel.test 30788 = true := by kernel_check_true
-
-private theorem price30789 : RankThreeLowModel.test 30789 = true := by kernel_check_true
-
-private theorem price30790 : RankThreeLowModel.test 30790 = true := by kernel_check_true
-
-private theorem price30791 : RankThreeLowModel.test 30791 = true := by kernel_check_true
-
-private theorem price30792 : RankThreeLowModel.test 30792 = true := by kernel_check_true
-
-private theorem price30793 : RankThreeLowModel.test 30793 = true := by kernel_check_true
-
-private theorem price30794 : RankThreeLowModel.test 30794 = true := by kernel_check_true
-
-private theorem price30795 : RankThreeLowModel.test 30795 = true := by kernel_check_true
-
-private theorem price30796 : RankThreeLowModel.test 30796 = true := by kernel_check_true
-
-private theorem price30797 : RankThreeLowModel.test 30797 = true := by kernel_check_true
-
-private theorem price30798 : RankThreeLowModel.test 30798 = true := by kernel_check_true
-
-private theorem price30799 : RankThreeLowModel.test 30799 = true := by kernel_check_true
-
-private theorem price30800 : RankThreeLowModel.test 30800 = true := by kernel_check_true
-
-private theorem price30801 : RankThreeLowModel.test 30801 = true := by kernel_check_true
-
-private theorem price30802 : RankThreeLowModel.test 30802 = true := by kernel_check_true
-
-private theorem price30803 : RankThreeLowModel.test 30803 = true := by kernel_check_true
-
-private theorem price30804 : RankThreeLowModel.test 30804 = true := by kernel_check_true
-
-private theorem price30805 : RankThreeLowModel.test 30805 = true := by kernel_check_true
-
-private theorem price30806 : RankThreeLowModel.test 30806 = true := by kernel_check_true
-
-private theorem price30807 : RankThreeLowModel.test 30807 = true := by kernel_check_true
-
-private theorem price30808 : RankThreeLowModel.test 30808 = true := by kernel_check_true
-
-private theorem price30809 : RankThreeLowModel.test 30809 = true := by kernel_check_true
-
-private theorem price30810 : RankThreeLowModel.test 30810 = true := by kernel_check_true
-
-private theorem price30811 : RankThreeLowModel.test 30811 = true := by kernel_check_true
-
-private theorem price30812 : RankThreeLowModel.test 30812 = true := by kernel_check_true
-
-private theorem price30813 : RankThreeLowModel.test 30813 = true := by kernel_check_true
-
-private theorem price30814 : RankThreeLowModel.test 30814 = true := by kernel_check_true
-
-private theorem price30815 : RankThreeLowModel.test 30815 = true := by kernel_check_true
-
-private theorem price30816 : RankThreeLowModel.test 30816 = true := by kernel_check_true
-
-private theorem price30817 : RankThreeLowModel.test 30817 = true := by kernel_check_true
-
-private theorem price30818 : RankThreeLowModel.test 30818 = true := by kernel_check_true
-
-private theorem move80418 : moveTest 80418 = true := by kernel_check_true
-private theorem target80418 : target (flat 80418) = 30794 := of_decide_eq_true (by kernel_check_true)
-private theorem move80419 : moveTest 80419 = true := by kernel_check_true
-private theorem target80419 : target (flat 80419) = 30796 := of_decide_eq_true (by kernel_check_true)
-private theorem move80420 : moveTest 80420 = true := by kernel_check_true
-private theorem target80420 : target (flat 80420) = 30792 := of_decide_eq_true (by kernel_check_true)
-private theorem move80421 : moveTest 80421 = true := by kernel_check_true
-private theorem target80421 : target (flat 80421) = 30793 := of_decide_eq_true (by kernel_check_true)
-private theorem move80422 : moveTest 80422 = true := by kernel_check_true
-private theorem target80422 : target (flat 80422) = 30809 := of_decide_eq_true (by kernel_check_true)
-private theorem move80423 : moveTest 80423 = true := by kernel_check_true
-private theorem target80423 : target (flat 80423) = 30808 := of_decide_eq_true (by kernel_check_true)
-private theorem move80424 : moveTest 80424 = true := by kernel_check_true
-private theorem target80424 : target (flat 80424) = 30811 := of_decide_eq_true (by kernel_check_true)
-private theorem move80425 : moveTest 80425 = true := by kernel_check_true
-private theorem target80425 : target (flat 80425) = 30810 := of_decide_eq_true (by kernel_check_true)
-private theorem move80426 : moveTest 80426 = true := by kernel_check_true
-private theorem target80426 : target (flat 80426) = 30795 := of_decide_eq_true (by kernel_check_true)
-private theorem move80427 : moveTest 80427 = true := by kernel_check_true
-private theorem target80427 : target (flat 80427) = 30797 := of_decide_eq_true (by kernel_check_true)
-private theorem move80428 : moveTest 80428 = true := by kernel_check_true
-private theorem target80428 : target (flat 80428) = 30799 := of_decide_eq_true (by kernel_check_true)
-private theorem move80429 : moveTest 80429 = true := by kernel_check_true
-private theorem target80429 : target (flat 80429) = 30806 := of_decide_eq_true (by kernel_check_true)
-private theorem move80430 : moveTest 80430 = true := by kernel_check_true
-private theorem target80430 : target (flat 80430) = 30790 := of_decide_eq_true (by kernel_check_true)
-private theorem move80431 : moveTest 80431 = true := by kernel_check_true
-private theorem target80431 : target (flat 80431) = 30804 := of_decide_eq_true (by kernel_check_true)
-private theorem move80432 : moveTest 80432 = true := by kernel_check_true
-private theorem target80432 : target (flat 80432) = 30818 := of_decide_eq_true (by kernel_check_true)
-private theorem move80433 : moveTest 80433 = true := by kernel_check_true
-private theorem target80433 : target (flat 80433) = 30791 := of_decide_eq_true (by kernel_check_true)
-private theorem move80434 : moveTest 80434 = true := by kernel_check_true
-private theorem target80434 : target (flat 80434) = 30806 := of_decide_eq_true (by kernel_check_true)
-private theorem move80435 : moveTest 80435 = true := by kernel_check_true
-private theorem target80435 : target (flat 80435) = 30814 := of_decide_eq_true (by kernel_check_true)
-private theorem move80436 : moveTest 80436 = true := by kernel_check_true
-private theorem target80436 : target (flat 80436) = 30815 := of_decide_eq_true (by kernel_check_true)
-private theorem move80437 : moveTest 80437 = true := by kernel_check_true
-private theorem target80437 : target (flat 80437) = 30803 := of_decide_eq_true (by kernel_check_true)
-private theorem move80438 : moveTest 80438 = true := by kernel_check_true
-private theorem target80438 : target (flat 80438) = 30802 := of_decide_eq_true (by kernel_check_true)
-private theorem move80439 : moveTest 80439 = true := by kernel_check_true
-private theorem target80439 : target (flat 80439) = 30789 := of_decide_eq_true (by kernel_check_true)
-private theorem move80440 : moveTest 80440 = true := by kernel_check_true
-private theorem target80440 : target (flat 80440) = 30801 := of_decide_eq_true (by kernel_check_true)
-private theorem move80441 : moveTest 80441 = true := by kernel_check_true
-private theorem target80441 : target (flat 80441) = 30817 := of_decide_eq_true (by kernel_check_true)
-private theorem move80442 : moveTest 80442 = true := by kernel_check_true
-private theorem target80442 : target (flat 80442) = 30788 := of_decide_eq_true (by kernel_check_true)
-private theorem move80443 : moveTest 80443 = true := by kernel_check_true
-private theorem target80443 : target (flat 80443) = 30799 := of_decide_eq_true (by kernel_check_true)
-private theorem move80444 : moveTest 80444 = true := by kernel_check_true
-private theorem target80444 : target (flat 80444) = 30816 := of_decide_eq_true (by kernel_check_true)
-private theorem move80445 : moveTest 80445 = true := by kernel_check_true
-private theorem target80445 : target (flat 80445) = 30813 := of_decide_eq_true (by kernel_check_true)
-private theorem move80446 : moveTest 80446 = true := by kernel_check_true
-private theorem target80446 : target (flat 80446) = 30812 := of_decide_eq_true (by kernel_check_true)
-private theorem move80447 : moveTest 80447 = true := by kernel_check_true
-private theorem target80447 : target (flat 80447) = 30801 := of_decide_eq_true (by kernel_check_true)
-private theorem move80448 : moveTest 80448 = true := by kernel_check_true
-private theorem target80448 : target (flat 80448) = 30804 := of_decide_eq_true (by kernel_check_true)
-private theorem move80449 : moveTest 80449 = true := by kernel_check_true
-private theorem target80449 : target (flat 80449) = 30798 := of_decide_eq_true (by kernel_check_true)
-private theorem move80450 : moveTest 80450 = true := by kernel_check_true
-private theorem target80450 : target (flat 80450) = 30795 := of_decide_eq_true (by kernel_check_true)
-private theorem move80451 : moveTest 80451 = true := by kernel_check_true
-private theorem target80451 : target (flat 80451) = 30802 := of_decide_eq_true (by kernel_check_true)
-private theorem move80452 : moveTest 80452 = true := by kernel_check_true
-private theorem target80452 : target (flat 80452) = 30788 := of_decide_eq_true (by kernel_check_true)
-private theorem move80453 : moveTest 80453 = true := by kernel_check_true
-private theorem target80453 : target (flat 80453) = 30816 := of_decide_eq_true (by kernel_check_true)
-private theorem move80454 : moveTest 80454 = true := by kernel_check_true
-private theorem target80454 : target (flat 80454) = 30792 := of_decide_eq_true (by kernel_check_true)
-private theorem move80455 : moveTest 80455 = true := by kernel_check_true
-private theorem target80455 : target (flat 80455) = 30812 := of_decide_eq_true (by kernel_check_true)
-private theorem move80456 : moveTest 80456 = true := by kernel_check_true
-private theorem target80456 : target (flat 80456) = 30811 := of_decide_eq_true (by kernel_check_true)
-private theorem move80457 : moveTest 80457 = true := by kernel_check_true
-private theorem target80457 : target (flat 80457) = 30794 := of_decide_eq_true (by kernel_check_true)
-private theorem move80458 : moveTest 80458 = true := by kernel_check_true
-private theorem target80458 : target (flat 80458) = 30807 := of_decide_eq_true (by kernel_check_true)
-private theorem move80459 : moveTest 80459 = true := by kernel_check_true
-private theorem target80459 : target (flat 80459) = 30809 := of_decide_eq_true (by kernel_check_true)
-private theorem move80460 : moveTest 80460 = true := by kernel_check_true
-private theorem target80460 : target (flat 80460) = 30791 := of_decide_eq_true (by kernel_check_true)
-private theorem move80461 : moveTest 80461 = true := by kernel_check_true
-private theorem target80461 : target (flat 80461) = 30815 := of_decide_eq_true (by kernel_check_true)
-private theorem move80462 : moveTest 80462 = true := by kernel_check_true
-private theorem target80462 : target (flat 80462) = 30805 := of_decide_eq_true (by kernel_check_true)
-private theorem move80463 : moveTest 80463 = true := by kernel_check_true
-private theorem target80463 : target (flat 80463) = 30807 := of_decide_eq_true (by kernel_check_true)
-private theorem move80464 : moveTest 80464 = true := by kernel_check_true
-private theorem target80464 : target (flat 80464) = 30800 := of_decide_eq_true (by kernel_check_true)
-private theorem move80465 : moveTest 80465 = true := by kernel_check_true
-private theorem target80465 : target (flat 80465) = 30798 := of_decide_eq_true (by kernel_check_true)
-private theorem move80466 : moveTest 80466 = true := by kernel_check_true
-private theorem target80466 : target (flat 80466) = 30800 := of_decide_eq_true (by kernel_check_true)
-private theorem move80467 : moveTest 80467 = true := by kernel_check_true
-private theorem target80467 : target (flat 80467) = 30797 := of_decide_eq_true (by kernel_check_true)
-private theorem move80468 : moveTest 80468 = true := by kernel_check_true
-private theorem target80468 : target (flat 80468) = 30803 := of_decide_eq_true (by kernel_check_true)
-private theorem move80469 : moveTest 80469 = true := by kernel_check_true
-private theorem target80469 : target (flat 80469) = 30789 := of_decide_eq_true (by kernel_check_true)
-private theorem move80470 : moveTest 80470 = true := by kernel_check_true
-private theorem target80470 : target (flat 80470) = 30817 := of_decide_eq_true (by kernel_check_true)
-private theorem move80471 : moveTest 80471 = true := by kernel_check_true
-private theorem target80471 : target (flat 80471) = 30793 := of_decide_eq_true (by kernel_check_true)
-private theorem move80472 : moveTest 80472 = true := by kernel_check_true
-private theorem target80472 : target (flat 80472) = 30813 := of_decide_eq_true (by kernel_check_true)
-private theorem move80473 : moveTest 80473 = true := by kernel_check_true
-private theorem target80473 : target (flat 80473) = 30810 := of_decide_eq_true (by kernel_check_true)
-private theorem move80474 : moveTest 80474 = true := by kernel_check_true
-private theorem target80474 : target (flat 80474) = 30796 := of_decide_eq_true (by kernel_check_true)
-private theorem move80475 : moveTest 80475 = true := by kernel_check_true
-private theorem target80475 : target (flat 80475) = 30805 := of_decide_eq_true (by kernel_check_true)
-private theorem move80476 : moveTest 80476 = true := by kernel_check_true
-private theorem target80476 : target (flat 80476) = 30808 := of_decide_eq_true (by kernel_check_true)
-private theorem move80477 : moveTest 80477 = true := by kernel_check_true
-private theorem target80477 : target (flat 80477) = 30790 := of_decide_eq_true (by kernel_check_true)
-private theorem move80478 : moveTest 80478 = true := by kernel_check_true
-private theorem target80478 : target (flat 80478) = 30818 := of_decide_eq_true (by kernel_check_true)
-private theorem move80479 : moveTest 80479 = true := by kernel_check_true
-private theorem target80479 : target (flat 80479) = 30814 := of_decide_eq_true (by kernel_check_true)
 
 private theorem start : address 512 0 = 80418 := of_decide_eq_true (by kernel_check_true)
 private theorem stop : RankThreeLowData.upper 512 = 80480 := of_decide_eq_true (by kernel_check_true)

@@ -1,0 +1,629 @@
+import Levine.ChartWalshData.SignedPivot3_1013
+import Levine.ChartWalshData.SignedPivot3_1116
+import Levine.ChartWalshData.SignedPivot3_1118
+import Levine.ChartWalshData.SignedPivot3_1145
+import Levine.ChartWalshData.SignedPivot3_1165
+import Levine.ChartWalshData.SignedPivot3_1166
+import Levine.ChartWalshData.SignedPivot3_1231
+import Levine.ChartWalshData.SignedPivot3_1232
+import Levine.ChartWalshData.SignedPivot3_1234
+import Levine.ChartWalshData.SignedPivot3_1235
+import Levine.ChartWalshData.SignedPivot3_1244
+import Levine.ChartWalshData.SignedPivot3_1248
+import Levine.ChartWalshData.SignedPivot3_1255
+import Levine.ChartWalshData.SignedPivot3_1281
+import Levine.ChartWalshData.SignedPivot3_1288
+import Levine.ChartWalshData.SignedPivot3_1289
+import Levine.ChartWalshData.SignedPivot3_1292
+import Levine.ChartWalshData.SignedPivot3_1310
+import Levine.ChartWalshData.SignedPivot3_1313
+import Levine.ChartWalshData.SignedPivot3_1325
+import Levine.ChartWalshData.SignedPivot3_1327
+import Levine.ChartWalshData.SignedPivot3_1331
+import Levine.ChartWalshData.SignedPivot3_137
+import Levine.ChartWalshData.SignedPivot3_1373
+import Levine.ChartWalshData.SignedPivot3_1410
+import Levine.ChartWalshData.SignedPivot3_143
+import Levine.ChartWalshData.SignedPivot3_1470
+import Levine.ChartWalshData.SignedPivot3_1491
+import Levine.ChartWalshData.SignedPivot3_159
+import Levine.ChartWalshData.SignedPivot3_165
+import Levine.ChartWalshData.SignedPivot3_173
+import Levine.ChartWalshData.SignedPivot3_183
+import Levine.ChartWalshData.SignedPivot3_188
+import Levine.ChartWalshData.SignedPivot3_194
+import Levine.ChartWalshData.SignedPivot3_200
+import Levine.ChartWalshData.SignedPivot3_227
+import Levine.ChartWalshData.SignedPivot3_307
+import Levine.ChartWalshData.SignedPivot3_340
+import Levine.ChartWalshData.SignedPivot3_370
+import Levine.ChartWalshData.SignedPivot3_431
+import Levine.ChartWalshData.SignedPivot3_439
+import Levine.ChartWalshData.SignedPivot3_440
+import Levine.ChartWalshData.SignedPivot3_458
+import Levine.ChartWalshData.SignedPivot3_466
+import Levine.ChartWalshData.SignedPivot3_467
+import Levine.ChartWalshData.SignedPivot3_472
+import Levine.ChartWalshData.SignedPivot3_486
+import Levine.ChartWalshData.SignedPivot3_488
+import Levine.ChartWalshData.SignedPivot3_492
+import Levine.ChartWalshData.SignedPivot3_493
+import Levine.ChartWalshData.SignedPivot3_496
+import Levine.ChartWalshData.SignedPivot3_499
+import Levine.ChartWalshData.SignedPivot3_507
+import Levine.ChartWalshData.SignedPivot3_514
+import Levine.ChartWalshData.SignedPivot3_519
+import Levine.ChartWalshData.SignedPivot3_52
+import Levine.ChartWalshData.SignedPivot3_522
+import Levine.ChartWalshData.SignedPivot3_523
+import Levine.ChartWalshData.SignedPivot3_533
+import Levine.ChartWalshData.SignedPivot3_551
+import Levine.ChartWalshData.SignedPivot3_558
+import Levine.ChartWalshData.SignedPivot3_563
+import Levine.ChartWalshData.SignedPivot3_565
+import Levine.ChartWalshData.SignedPivot3_568
+import Levine.ChartWalshData.SignedPivot3_572
+import Levine.ChartWalshData.SignedPivot3_579
+import Levine.ChartWalshData.SignedPivot3_58
+import Levine.ChartWalshData.SignedPivot3_592
+import Levine.ChartWalshData.SignedPivot3_630
+import Levine.ChartWalshData.SignedPivot3_649
+import Levine.ChartWalshData.SignedPivot3_655
+import Levine.ChartWalshData.SignedPivot3_667
+import Levine.ChartWalshData.SignedPivot3_669
+import Levine.ChartWalshData.SignedPivot3_672
+import Levine.ChartWalshData.SignedPivot3_676
+import Levine.ChartWalshData.SignedPivot3_681
+import Levine.ChartWalshData.SignedPivot3_697
+import Levine.ChartWalshData.SignedPivot3_721
+import Levine.ChartWalshData.SignedPivot3_729
+import Levine.ChartWalshData.SignedPivot3_732
+import Levine.ChartWalshData.SignedPivot3_778
+import Levine.ChartWalshData.SignedPivot3_786
+import Levine.ChartWalshData.SignedPivot3_79
+import Levine.ChartWalshData.SignedPivot3_807
+import Levine.ChartWalshData.SignedPivot3_830
+import Levine.ChartWalshData.SignedPivot3_834
+import Levine.ChartWalshData.SignedPivot3_888
+import Levine.ChartWalshData.SignedPivot3_89
+import Levine.ChartWalshData.SignedPivot3_892
+import Levine.ChartWalshData.SignedPivot3_896
+import Levine.ChartWalshData.SignedPivot3_915
+import Levine.ChartWalshData.SignedPivot3_96
+import Levine.ChartWalshData.SignedPivot3_966
+import Levine.ChartWalshData.SignedPivot3_984
+import Levine.ChartWalshData.SignedPivot3_993
+import Levine.MiddleRankIndex
+import Levine.RankThreeLowCharts.Row0Local
+import Levine.RankThreeLowCharts.Row100Local
+import Levine.RankThreeLowCharts.Row1018Local
+import Levine.RankThreeLowCharts.Row1026Local
+import Levine.RankThreeLowCharts.Row1027Local
+import Levine.RankThreeLowCharts.Row1033Local
+import Levine.RankThreeLowCharts.Row1036Local
+import Levine.RankThreeLowCharts.Row1037Local
+import Levine.RankThreeLowCharts.Row103Local
+import Levine.RankThreeLowCharts.Row1048Local
+import Levine.RankThreeLowCharts.Row1051Local
+import Levine.RankThreeLowCharts.Row1075Local
+import Levine.RankThreeLowCharts.Row1086Local
+import Levine.RankThreeLowCharts.Row1092Local
+import Levine.RankThreeLowCharts.Row114Local
+import Levine.RankThreeLowCharts.Row1150Local
+import Levine.RankThreeLowCharts.Row115Local
+import Levine.RankThreeLowCharts.Row1194Local
+import Levine.RankThreeLowCharts.Row119Local
+import Levine.RankThreeLowCharts.Row120Local
+import Levine.RankThreeLowCharts.Row1257Local
+import Levine.RankThreeLowCharts.Row1272Local
+import Levine.RankThreeLowCharts.Row1298Local
+import Levine.RankThreeLowCharts.Row1323Local
+import Levine.RankThreeLowCharts.Row1349Local
+import Levine.RankThreeLowCharts.Row136Local
+import Levine.RankThreeLowCharts.Row13Local
+import Levine.RankThreeLowCharts.Row1405Local
+import Levine.RankThreeLowCharts.Row140Local
+import Levine.RankThreeLowCharts.Row1472Local
+import Levine.RankThreeLowCharts.Row1479Local
+import Levine.RankThreeLowCharts.Row14Local
+import Levine.RankThreeLowCharts.Row1500Local
+import Levine.RankThreeLowCharts.Row1514Local
+import Levine.RankThreeLowCharts.Row155Local
+import Levine.RankThreeLowCharts.Row161Local
+import Levine.RankThreeLowCharts.Row16Local
+import Levine.RankThreeLowCharts.Row170Local
+import Levine.RankThreeLowCharts.Row174Local
+import Levine.RankThreeLowCharts.Row178Local
+import Levine.RankThreeLowCharts.Row182Local
+import Levine.RankThreeLowCharts.Row189Local
+import Levine.RankThreeLowCharts.Row190Local
+import Levine.RankThreeLowCharts.Row195Local
+import Levine.RankThreeLowCharts.Row197Local
+import Levine.RankThreeLowCharts.Row20Local
+import Levine.RankThreeLowCharts.Row219Local
+import Levine.RankThreeLowCharts.Row234Local
+import Levine.RankThreeLowCharts.Row235Local
+import Levine.RankThreeLowCharts.Row236Local
+import Levine.RankThreeLowCharts.Row239Local
+import Levine.RankThreeLowCharts.Row23Local
+import Levine.RankThreeLowCharts.Row241Local
+import Levine.RankThreeLowCharts.Row242Local
+import Levine.RankThreeLowCharts.Row24Local
+import Levine.RankThreeLowCharts.Row252Local
+import Levine.RankThreeLowCharts.Row253Local
+import Levine.RankThreeLowCharts.Row255Local
+import Levine.RankThreeLowCharts.Row25Local
+import Levine.RankThreeLowCharts.Row260Local
+import Levine.RankThreeLowCharts.Row261Local
+import Levine.RankThreeLowCharts.Row262Local
+import Levine.RankThreeLowCharts.Row263Local
+import Levine.RankThreeLowCharts.Row264Local
+import Levine.RankThreeLowCharts.Row265Local
+import Levine.RankThreeLowCharts.Row266Local
+import Levine.RankThreeLowCharts.Row267Local
+import Levine.RankThreeLowCharts.Row276Local
+import Levine.RankThreeLowCharts.Row284Local
+import Levine.RankThreeLowCharts.Row285Local
+import Levine.RankThreeLowCharts.Row286Local
+import Levine.RankThreeLowCharts.Row287Local
+import Levine.RankThreeLowCharts.Row296Local
+import Levine.RankThreeLowCharts.Row2Local
+import Levine.RankThreeLowCharts.Row304Local
+import Levine.RankThreeLowCharts.Row305Local
+import Levine.RankThreeLowCharts.Row306Local
+import Levine.RankThreeLowCharts.Row308Local
+import Levine.RankThreeLowCharts.Row309Local
+import Levine.RankThreeLowCharts.Row30Local
+import Levine.RankThreeLowCharts.Row312Local
+import Levine.RankThreeLowCharts.Row313Local
+import Levine.RankThreeLowCharts.Row31Local
+import Levine.RankThreeLowCharts.Row349Local
+import Levine.RankThreeLowCharts.Row358Local
+import Levine.RankThreeLowCharts.Row364Local
+import Levine.RankThreeLowCharts.Row368Local
+import Levine.RankThreeLowCharts.Row369Local
+import Levine.RankThreeLowCharts.Row371Local
+import Levine.RankThreeLowCharts.Row372Local
+import Levine.RankThreeLowCharts.Row373Local
+import Levine.RankThreeLowCharts.Row376Local
+import Levine.RankThreeLowCharts.Row377Local
+import Levine.RankThreeLowCharts.Row391Local
+import Levine.RankThreeLowCharts.Row395Local
+import Levine.RankThreeLowCharts.Row402Local
+import Levine.RankThreeLowCharts.Row405Local
+import Levine.RankThreeLowCharts.Row406Local
+import Levine.RankThreeLowCharts.Row414Local
+import Levine.RankThreeLowCharts.Row424Local
+import Levine.RankThreeLowCharts.Row428Local
+import Levine.RankThreeLowCharts.Row429Local
+import Levine.RankThreeLowCharts.Row433Local
+import Levine.RankThreeLowCharts.Row434Local
+import Levine.RankThreeLowCharts.Row435Local
+import Levine.RankThreeLowCharts.Row436Local
+import Levine.RankThreeLowCharts.Row437Local
+import Levine.RankThreeLowCharts.Row438Local
+import Levine.RankThreeLowCharts.Row441Local
+import Levine.RankThreeLowCharts.Row445Local
+import Levine.RankThreeLowCharts.Row44Local
+import Levine.RankThreeLowCharts.Row450Local
+import Levine.RankThreeLowCharts.Row454Local
+import Levine.RankThreeLowCharts.Row45Local
+import Levine.RankThreeLowCharts.Row462Local
+import Levine.RankThreeLowCharts.Row465Local
+import Levine.RankThreeLowCharts.Row470Local
+import Levine.RankThreeLowCharts.Row473Local
+import Levine.RankThreeLowCharts.Row476Local
+import Levine.RankThreeLowCharts.Row478Local
+import Levine.RankThreeLowCharts.Row479Local
+import Levine.RankThreeLowCharts.Row47Local
+import Levine.RankThreeLowCharts.Row481Local
+import Levine.RankThreeLowCharts.Row483Local
+import Levine.RankThreeLowCharts.Row484Local
+import Levine.RankThreeLowCharts.Row4Local
+import Levine.RankThreeLowCharts.Row500Local
+import Levine.RankThreeLowCharts.Row504Local
+import Levine.RankThreeLowCharts.Row509Local
+import Levine.RankThreeLowCharts.Row515Local
+import Levine.RankThreeLowCharts.Row516Local
+import Levine.RankThreeLowCharts.Row51Local
+import Levine.RankThreeLowCharts.Row520Local
+import Levine.RankThreeLowCharts.Row521Local
+import Levine.RankThreeLowCharts.Row524Local
+import Levine.RankThreeLowCharts.Row53Local
+import Levine.RankThreeLowCharts.Row54Local
+import Levine.RankThreeLowCharts.Row550Local
+import Levine.RankThreeLowCharts.Row55Local
+import Levine.RankThreeLowCharts.Row560Local
+import Levine.RankThreeLowCharts.Row561Local
+import Levine.RankThreeLowCharts.Row562Local
+import Levine.RankThreeLowCharts.Row56Local
+import Levine.RankThreeLowCharts.Row571Local
+import Levine.RankThreeLowCharts.Row575Local
+import Levine.RankThreeLowCharts.Row576Local
+import Levine.RankThreeLowCharts.Row57Local
+import Levine.RankThreeLowCharts.Row588Local
+import Levine.RankThreeLowCharts.Row593Local
+import Levine.RankThreeLowCharts.Row59Local
+import Levine.RankThreeLowCharts.Row5Local
+import Levine.RankThreeLowCharts.Row609Local
+import Levine.RankThreeLowCharts.Row613Local
+import Levine.RankThreeLowCharts.Row61Local
+import Levine.RankThreeLowCharts.Row622Local
+import Levine.RankThreeLowCharts.Row624Local
+import Levine.RankThreeLowCharts.Row625Local
+import Levine.RankThreeLowCharts.Row631Local
+import Levine.RankThreeLowCharts.Row633Local
+import Levine.RankThreeLowCharts.Row634Local
+import Levine.RankThreeLowCharts.Row637Local
+import Levine.RankThreeLowCharts.Row642Local
+import Levine.RankThreeLowCharts.Row647Local
+import Levine.RankThreeLowCharts.Row648Local
+import Levine.RankThreeLowCharts.Row657Local
+import Levine.RankThreeLowCharts.Row664Local
+import Levine.RankThreeLowCharts.Row67Local
+import Levine.RankThreeLowCharts.Row706Local
+import Levine.RankThreeLowCharts.Row707Local
+import Levine.RankThreeLowCharts.Row71Local
+import Levine.RankThreeLowCharts.Row720Local
+import Levine.RankThreeLowCharts.Row735Local
+import Levine.RankThreeLowCharts.Row739Local
+import Levine.RankThreeLowCharts.Row73Local
+import Levine.RankThreeLowCharts.Row747Local
+import Levine.RankThreeLowCharts.Row75Local
+import Levine.RankThreeLowCharts.Row766Local
+import Levine.RankThreeLowCharts.Row770Local
+import Levine.RankThreeLowCharts.Row77Local
+import Levine.RankThreeLowCharts.Row781Local
+import Levine.RankThreeLowCharts.Row78Local
+import Levine.RankThreeLowCharts.Row790Local
+import Levine.RankThreeLowCharts.Row791Local
+import Levine.RankThreeLowCharts.Row792Local
+import Levine.RankThreeLowCharts.Row796Local
+import Levine.RankThreeLowCharts.Row7Local
+import Levine.RankThreeLowCharts.Row808Local
+import Levine.RankThreeLowCharts.Row80Local
+import Levine.RankThreeLowCharts.Row811Local
+import Levine.RankThreeLowCharts.Row81Local
+import Levine.RankThreeLowCharts.Row826Local
+import Levine.RankThreeLowCharts.Row83Local
+import Levine.RankThreeLowCharts.Row842Local
+import Levine.RankThreeLowCharts.Row84Local
+import Levine.RankThreeLowCharts.Row850Local
+import Levine.RankThreeLowCharts.Row857Local
+import Levine.RankThreeLowCharts.Row85Local
+import Levine.RankThreeLowCharts.Row889Local
+import Levine.RankThreeLowCharts.Row88Local
+import Levine.RankThreeLowCharts.Row891Local
+import Levine.RankThreeLowCharts.Row894Local
+import Levine.RankThreeLowCharts.Row898Local
+import Levine.RankThreeLowCharts.Row899Local
+import Levine.RankThreeLowCharts.Row904Local
+import Levine.RankThreeLowCharts.Row90Local
+import Levine.RankThreeLowCharts.Row918Local
+import Levine.RankThreeLowCharts.Row95Local
+import Levine.RankThreeLowCharts.Row974Local
+import Levine.RankThreeLowCharts.Row978Local
+import Levine.RankThreeLowCharts.Row986Local
+import Levine.RankThreeLowCharts.Row990Local
+import Levine.RankThreeLowCharts.Row99Local
+import Levine.RankThreeLowCharts.Row9Local
+
+namespace Levine.RankThreePostIndex
+open MiddleRankIndex (Verified)
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+def index : Verified 3 := Verified.ofList [
+  Verified.single ChartWalshPrice.SignedPivot3_1013.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1116.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1118.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1145.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1165.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1166.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1231.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1232.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1234.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1235.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1244.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1248.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1255.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1281.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1288.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1289.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1292.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1310.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1313.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1325.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1327.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1331.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_137.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1373.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1410.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_143.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1470.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_1491.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_159.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_165.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_173.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_183.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_188.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_194.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_200.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_227.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_307.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_340.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_370.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_431.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_439.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_440.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_458.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_466.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_467.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_472.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_486.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_488.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_492.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_493.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_496.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_499.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_507.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_514.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_519.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_52.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_522.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_523.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_533.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_551.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_558.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_563.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_565.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_568.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_572.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_579.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_58.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_592.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_630.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_649.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_655.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_667.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_669.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_672.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_676.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_681.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_697.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_721.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_729.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_732.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_778.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_786.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_79.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_807.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_830.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_834.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_888.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_89.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_892.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_896.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_915.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_96.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_966.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_984.checked,
+  Verified.single ChartWalshPrice.SignedPivot3_993.checked,
+  Verified.single RankThreeLowCharts.Chart0.checked0Local,
+  Verified.single RankThreeLowCharts.Chart100.checked100Local,
+  Verified.single RankThreeLowCharts.Chart1018.checked1018Local,
+  Verified.single RankThreeLowCharts.Chart1026.checked1026Local,
+  Verified.single RankThreeLowCharts.Chart1027.checked1027Local,
+  Verified.single RankThreeLowCharts.Chart1033.checked1033Local,
+  Verified.single RankThreeLowCharts.Chart1036.checked1036Local,
+  Verified.single RankThreeLowCharts.Chart1037.checked1037Local,
+  Verified.single RankThreeLowCharts.Chart103.checked103Local,
+  Verified.single RankThreeLowCharts.Chart1048.checked1048Local,
+  Verified.single RankThreeLowCharts.Chart1051.checked1051Local,
+  Verified.single RankThreeLowCharts.Chart1075.checked1075Local,
+  Verified.single RankThreeLowCharts.Chart1086.checked1086Local,
+  Verified.single RankThreeLowCharts.Chart1092.checked1092Local,
+  Verified.single RankThreeLowCharts.Chart114.checked114Local,
+  Verified.single RankThreeLowCharts.Chart1150.checked1150Local,
+  Verified.single RankThreeLowCharts.Chart115.checked115Local,
+  Verified.single RankThreeLowCharts.Chart1194.checked1194Local,
+  Verified.single RankThreeLowCharts.Chart119.checked119Local,
+  Verified.single RankThreeLowCharts.Chart120.checked120Local,
+  Verified.single RankThreeLowCharts.Chart1257.checked1257Local,
+  Verified.single RankThreeLowCharts.Chart1272.checked1272Local,
+  Verified.single RankThreeLowCharts.Chart1298.checked1298Local,
+  Verified.single RankThreeLowCharts.Chart1323.checked1323Local,
+  Verified.single RankThreeLowCharts.Chart1349.checked1349Local,
+  Verified.single RankThreeLowCharts.Chart136.checked136Local,
+  Verified.single RankThreeLowCharts.Chart13.checked13Local,
+  Verified.single RankThreeLowCharts.Chart1405.checked1405Local,
+  Verified.single RankThreeLowCharts.Chart140.checked140Local,
+  Verified.single RankThreeLowCharts.Chart1472.checked1472Local,
+  Verified.single RankThreeLowCharts.Chart1479.checked1479Local,
+  Verified.single RankThreeLowCharts.Chart14.checked14Local,
+  Verified.single RankThreeLowCharts.Chart1500.checked1500Local,
+  Verified.single RankThreeLowCharts.Chart1514.checked1514Local,
+  Verified.single RankThreeLowCharts.Chart155.checked155Local,
+  Verified.single RankThreeLowCharts.Chart161.checked161Local,
+  Verified.single RankThreeLowCharts.Chart16.checked16Local,
+  Verified.single RankThreeLowCharts.Chart170.checked170Local,
+  Verified.single RankThreeLowCharts.Chart174.checked174Local,
+  Verified.single RankThreeLowCharts.Chart178.checked178Local,
+  Verified.single RankThreeLowCharts.Chart182.checked182Local,
+  Verified.single RankThreeLowCharts.Chart189.checked189Local,
+  Verified.single RankThreeLowCharts.Chart190.checked190Local,
+  Verified.single RankThreeLowCharts.Chart195.checked195Local,
+  Verified.single RankThreeLowCharts.Chart197.checked197Local,
+  Verified.single RankThreeLowCharts.Chart20.checked20Local,
+  Verified.single RankThreeLowCharts.Chart219.checked219Local,
+  Verified.single RankThreeLowCharts.Chart234.checked234Local,
+  Verified.single RankThreeLowCharts.Chart235.checked235Local,
+  Verified.single RankThreeLowCharts.Chart236.checked236Local,
+  Verified.single RankThreeLowCharts.Chart239.checked239Local,
+  Verified.single RankThreeLowCharts.Chart23.checked23Local,
+  Verified.single RankThreeLowCharts.Chart241.checked241Local,
+  Verified.single RankThreeLowCharts.Chart242.checked242Local,
+  Verified.single RankThreeLowCharts.Chart24.checked24Local,
+  Verified.single RankThreeLowCharts.Chart252.checked252Local,
+  Verified.single RankThreeLowCharts.Chart253.checked253Local,
+  Verified.single RankThreeLowCharts.Chart255.checked255Local,
+  Verified.single RankThreeLowCharts.Chart25.checked25Local,
+  Verified.single RankThreeLowCharts.Chart260.checked260Local,
+  Verified.single RankThreeLowCharts.Chart261.checked261Local,
+  Verified.single RankThreeLowCharts.Chart262.checked262Local,
+  Verified.single RankThreeLowCharts.Chart263.checked263Local,
+  Verified.single RankThreeLowCharts.Chart264.checked264Local,
+  Verified.single RankThreeLowCharts.Chart265.checked265Local,
+  Verified.single RankThreeLowCharts.Chart266.checked266Local,
+  Verified.single RankThreeLowCharts.Chart267.checked267Local,
+  Verified.single RankThreeLowCharts.Chart276.checked276Local,
+  Verified.single RankThreeLowCharts.Chart284.checked284Local,
+  Verified.single RankThreeLowCharts.Chart285.checked285Local,
+  Verified.single RankThreeLowCharts.Chart286.checked286Local,
+  Verified.single RankThreeLowCharts.Chart287.checked287Local,
+  Verified.single RankThreeLowCharts.Chart296.checked296Local,
+  Verified.single RankThreeLowCharts.Chart2.checked2Local,
+  Verified.single RankThreeLowCharts.Chart304.checked304Local,
+  Verified.single RankThreeLowCharts.Chart305.checked305Local,
+  Verified.single RankThreeLowCharts.Chart306.checked306Local,
+  Verified.single RankThreeLowCharts.Chart308.checked308Local,
+  Verified.single RankThreeLowCharts.Chart309.checked309Local,
+  Verified.single RankThreeLowCharts.Chart30.checked30Local,
+  Verified.single RankThreeLowCharts.Chart312.checked312Local,
+  Verified.single RankThreeLowCharts.Chart313.checked313Local,
+  Verified.single RankThreeLowCharts.Chart31.checked31Local,
+  Verified.single RankThreeLowCharts.Chart349.checked349Local,
+  Verified.single RankThreeLowCharts.Chart358.checked358Local,
+  Verified.single RankThreeLowCharts.Chart364.checked364Local,
+  Verified.single RankThreeLowCharts.Chart368.checked368Local,
+  Verified.single RankThreeLowCharts.Chart369.checked369Local,
+  Verified.single RankThreeLowCharts.Chart371.checked371Local,
+  Verified.single RankThreeLowCharts.Chart372.checked372Local,
+  Verified.single RankThreeLowCharts.Chart373.checked373Local,
+  Verified.single RankThreeLowCharts.Chart376.checked376Local,
+  Verified.single RankThreeLowCharts.Chart377.checked377Local,
+  Verified.single RankThreeLowCharts.Chart391.checked391Local,
+  Verified.single RankThreeLowCharts.Chart395.checked395Local,
+  Verified.single RankThreeLowCharts.Chart402.checked402Local,
+  Verified.single RankThreeLowCharts.Chart405.checked405Local,
+  Verified.single RankThreeLowCharts.Chart406.checked406Local,
+  Verified.single RankThreeLowCharts.Chart414.checked414Local,
+  Verified.single RankThreeLowCharts.Chart424.checked424Local,
+  Verified.single RankThreeLowCharts.Chart428.checked428Local,
+  Verified.single RankThreeLowCharts.Chart429.checked429Local,
+  Verified.single RankThreeLowCharts.Chart433.checked433Local,
+  Verified.single RankThreeLowCharts.Chart434.checked434Local,
+  Verified.single RankThreeLowCharts.Chart435.checked435Local,
+  Verified.single RankThreeLowCharts.Chart436.checked436Local,
+  Verified.single RankThreeLowCharts.Chart437.checked437Local,
+  Verified.single RankThreeLowCharts.Chart438.checked438Local,
+  Verified.single RankThreeLowCharts.Chart441.checked441Local,
+  Verified.single RankThreeLowCharts.Chart445.checked445Local,
+  Verified.single RankThreeLowCharts.Chart44.checked44Local,
+  Verified.single RankThreeLowCharts.Chart450.checked450Local,
+  Verified.single RankThreeLowCharts.Chart454.checked454Local,
+  Verified.single RankThreeLowCharts.Chart45.checked45Local,
+  Verified.single RankThreeLowCharts.Chart462.checked462Local,
+  Verified.single RankThreeLowCharts.Chart465.checked465Local,
+  Verified.single RankThreeLowCharts.Chart470.checked470Local,
+  Verified.single RankThreeLowCharts.Chart473.checked473Local,
+  Verified.single RankThreeLowCharts.Chart476.checked476Local,
+  Verified.single RankThreeLowCharts.Chart478.checked478Local,
+  Verified.single RankThreeLowCharts.Chart479.checked479Local,
+  Verified.single RankThreeLowCharts.Chart47.checked47Local,
+  Verified.single RankThreeLowCharts.Chart481.checked481Local,
+  Verified.single RankThreeLowCharts.Chart483.checked483Local,
+  Verified.single RankThreeLowCharts.Chart484.checked484Local,
+  Verified.single RankThreeLowCharts.Chart4.checked4Local,
+  Verified.single RankThreeLowCharts.Chart500.checked500Local,
+  Verified.single RankThreeLowCharts.Chart504.checked504Local,
+  Verified.single RankThreeLowCharts.Chart509.checked509Local,
+  Verified.single RankThreeLowCharts.Chart515.checked515Local,
+  Verified.single RankThreeLowCharts.Chart516.checked516Local,
+  Verified.single RankThreeLowCharts.Chart51.checked51Local,
+  Verified.single RankThreeLowCharts.Chart520.checked520Local,
+  Verified.single RankThreeLowCharts.Chart521.checked521Local,
+  Verified.single RankThreeLowCharts.Chart524.checked524Local,
+  Verified.single RankThreeLowCharts.Chart53.checked53Local,
+  Verified.single RankThreeLowCharts.Chart54.checked54Local,
+  Verified.single RankThreeLowCharts.Chart550.checked550Local,
+  Verified.single RankThreeLowCharts.Chart55.checked55Local,
+  Verified.single RankThreeLowCharts.Chart560.checked560Local,
+  Verified.single RankThreeLowCharts.Chart561.checked561Local,
+  Verified.single RankThreeLowCharts.Chart562.checked562Local,
+  Verified.single RankThreeLowCharts.Chart56.checked56Local,
+  Verified.single RankThreeLowCharts.Chart571.checked571Local,
+  Verified.single RankThreeLowCharts.Chart575.checked575Local,
+  Verified.single RankThreeLowCharts.Chart576.checked576Local,
+  Verified.single RankThreeLowCharts.Chart57.checked57Local,
+  Verified.single RankThreeLowCharts.Chart588.checked588Local,
+  Verified.single RankThreeLowCharts.Chart593.checked593Local,
+  Verified.single RankThreeLowCharts.Chart59.checked59Local,
+  Verified.single RankThreeLowCharts.Chart5.checked5Local,
+  Verified.single RankThreeLowCharts.Chart609.checked609Local,
+  Verified.single RankThreeLowCharts.Chart613.checked613Local,
+  Verified.single RankThreeLowCharts.Chart61.checked61Local,
+  Verified.single RankThreeLowCharts.Chart622.checked622Local,
+  Verified.single RankThreeLowCharts.Chart624.checked624Local,
+  Verified.single RankThreeLowCharts.Chart625.checked625Local,
+  Verified.single RankThreeLowCharts.Chart631.checked631Local,
+  Verified.single RankThreeLowCharts.Chart633.checked633Local,
+  Verified.single RankThreeLowCharts.Chart634.checked634Local,
+  Verified.single RankThreeLowCharts.Chart637.checked637Local,
+  Verified.single RankThreeLowCharts.Chart642.checked642Local,
+  Verified.single RankThreeLowCharts.Chart647.checked647Local,
+  Verified.single RankThreeLowCharts.Chart648.checked648Local,
+  Verified.single RankThreeLowCharts.Chart657.checked657Local,
+  Verified.single RankThreeLowCharts.Chart664.checked664Local,
+  Verified.single RankThreeLowCharts.Chart67.checked67Local,
+  Verified.single RankThreeLowCharts.Chart706.checked706Local,
+  Verified.single RankThreeLowCharts.Chart707.checked707Local,
+  Verified.single RankThreeLowCharts.Chart71.checked71Local,
+  Verified.single RankThreeLowCharts.Chart720.checked720Local,
+  Verified.single RankThreeLowCharts.Chart735.checked735Local,
+  Verified.single RankThreeLowCharts.Chart739.checked739Local,
+  Verified.single RankThreeLowCharts.Chart73.checked73Local,
+  Verified.single RankThreeLowCharts.Chart747.checked747Local,
+  Verified.single RankThreeLowCharts.Chart75.checked75Local,
+  Verified.single RankThreeLowCharts.Chart766.checked766Local,
+  Verified.single RankThreeLowCharts.Chart770.checked770Local,
+  Verified.single RankThreeLowCharts.Chart77.checked77Local,
+  Verified.single RankThreeLowCharts.Chart781.checked781Local,
+  Verified.single RankThreeLowCharts.Chart78.checked78Local,
+  Verified.single RankThreeLowCharts.Chart790.checked790Local,
+  Verified.single RankThreeLowCharts.Chart791.checked791Local,
+  Verified.single RankThreeLowCharts.Chart792.checked792Local,
+  Verified.single RankThreeLowCharts.Chart796.checked796Local,
+  Verified.single RankThreeLowCharts.Chart7.checked7Local,
+  Verified.single RankThreeLowCharts.Chart808.checked808Local,
+  Verified.single RankThreeLowCharts.Chart80.checked80Local,
+  Verified.single RankThreeLowCharts.Chart811.checked811Local,
+  Verified.single RankThreeLowCharts.Chart81.checked81Local,
+  Verified.single RankThreeLowCharts.Chart826.checked826Local,
+  Verified.single RankThreeLowCharts.Chart83.checked83Local,
+  Verified.single RankThreeLowCharts.Chart842.checked842Local,
+  Verified.single RankThreeLowCharts.Chart84.checked84Local,
+  Verified.single RankThreeLowCharts.Chart850.checked850Local,
+  Verified.single RankThreeLowCharts.Chart857.checked857Local,
+  Verified.single RankThreeLowCharts.Chart85.checked85Local,
+  Verified.single RankThreeLowCharts.Chart889.checked889Local,
+  Verified.single RankThreeLowCharts.Chart88.checked88Local,
+  Verified.single RankThreeLowCharts.Chart891.checked891Local,
+  Verified.single RankThreeLowCharts.Chart894.checked894Local,
+  Verified.single RankThreeLowCharts.Chart898.checked898Local,
+  Verified.single RankThreeLowCharts.Chart899.checked899Local,
+  Verified.single RankThreeLowCharts.Chart904.checked904Local,
+  Verified.single RankThreeLowCharts.Chart90.checked90Local,
+  Verified.single RankThreeLowCharts.Chart918.checked918Local,
+  Verified.single RankThreeLowCharts.Chart95.checked95Local,
+  Verified.single RankThreeLowCharts.Chart974.checked974Local,
+  Verified.single RankThreeLowCharts.Chart978.checked978Local,
+  Verified.single RankThreeLowCharts.Chart986.checked986Local,
+  Verified.single RankThreeLowCharts.Chart990.checked990Local,
+  Verified.single RankThreeLowCharts.Chart99.checked99Local,
+  Verified.single RankThreeLowCharts.Chart9.checked9Local]
+
+def mask : Nat := 0x40010080081400000000000000420000000200000200008a8024004130201000281100d800000000400000060004200000050000010400800000900320c0420000245044040000000000048010d5b000000020404044400098011c42404400008089203000c020002112902838426c3402200031009992f40c000201f9c2919315ad34e444423feb10040640880033f104020100000033f0100f0100ff0b0069c080800012c70c4642288009300018c0099873bea882ff8b000c39162b5
+
+theorem bits_eq : index.bits = mask := by decide +kernel
+end Levine.RankThreePostIndex

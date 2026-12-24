@@ -1,0 +1,34 @@
+import Levine.ChartWalshData.SignedPivot5_3465Parts.Part003
+
+namespace Levine.ChartWalshPrice.SignedPivot5_3465
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def fill := widen 9 4 0
+
+def blocks := masks 9 4 [
+  0x1df01df01df01df01df00de014d00ec00cb01ca00b901b800c701c600f301c5,
+  0x9c00b9]
+
+def casesByBlock : System 4 :=
+  ⟨![
+  ⟨fill 0x1e201e201e201e201e201620162016201f4017401e20162016201e201fc016a, fill 0x730273027302730273027502750275026d086b08730275027502730212880a82⟩,
+  ⟨fill 0x174017401740174017401f4017c01f4016201e2017401f40008000801ea0139, fill 0x6b086b086b086b086b086d0814886d08750273026b086d087f807f800c823881⟩,
+  ⟨fill 0x880088008800880088008801080088008800880088008801000180019001fc, fill 0x7980798079807980798079806d84798079807980798079801204140414101288⟩,
+  ⟨fill 0x17401f401c80000, fill 0x6b086d086aa00000⟩], [
+  ⟨0, 1, fill 0x19d519d519d519d519d519d507d519d519d519d519d519d5115d115d0ae412d8⟩,
+  ⟨0, 2, fill 0xb190b190b190b190b190d1916880d49157713770b0d0d0d13811581000018f1⟩,
+  ⟨0, 3, fill 0x1381158118940000⟩,
+  ⟨1, 2, fill 0x136713671367136713671567172315370d090b0913731573122a142a00000aa6⟩,
+  ⟨1, 3, fill 0x377057706940000⟩,
+  ⟨2, 3, fill 0x13811581140e0000⟩]⟩
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot5_3465

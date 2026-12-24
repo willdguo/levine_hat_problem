@@ -1,0 +1,142 @@
+import Levine.MiddleRankIndex
+import Levine.ChartWalshData.SignedPivot6_8
+import Levine.ChartWalshData.SignedPivot6_30
+import Levine.ChartWalshData.SignedPivot6_38
+import Levine.ChartWalshData.SignedPivot6_39
+import Levine.ChartWalshData.SignedPivot6_46
+import Levine.ChartWalshData.SignedPivot6_47
+import Levine.ChartWalshData.SignedPivot6_59
+import Levine.ChartWalshData.SignedPivot6_74
+import Levine.ChartWalshData.SignedPivot6_136
+import Levine.ChartWalshData.SignedPivot6_172
+import Levine.ChartWalshData.SignedPivot6_173
+import Levine.ChartWalshData.SignedPivot6_186
+import Levine.ChartWalshData.SignedPivot6_192
+import Levine.ChartWalshData.SignedPivot6_205
+import Levine.ChartWalshData.SignedPivot6_211
+import Levine.ChartWalshData.SignedPivot6_222
+import Levine.ChartWalshData.SignedPivot6_228
+import Levine.ChartWalshData.SignedPivot6_229
+import Levine.ChartWalshData.SignedPivot6_241
+import Levine.ChartWalshData.SignedPivot6_245
+import Levine.ChartWalshData.SignedPivot6_246
+import Levine.ChartWalshData.SignedPivot6_252
+import Levine.ChartWalshData.SignedPivot6_272
+import Levine.ChartWalshData.SignedPivot6_284
+import Levine.ChartWalshData.SignedPivot6_289
+import Levine.ChartWalshData.SignedPivot6_292
+import Levine.ChartWalshData.SignedPivot6_299
+import Levine.ChartWalshData.SignedPivot6_323
+import Levine.ChartWalshData.SignedPivot6_334
+import Levine.ChartWalshData.SignedPivot6_361
+import Levine.ChartWalshData.SignedPivot6_384
+import Levine.ChartWalshData.SignedPivot6_388
+import Levine.ChartWalshData.SignedPivot6_391
+import Levine.ChartWalshData.SignedPivot6_402
+import Levine.ChartWalshData.SignedPivot6_412
+import Levine.ChartWalshData.SignedPivot6_417
+import Levine.ChartWalshData.SignedPivot6_421
+import Levine.ChartWalshData.SignedPivot6_427
+import Levine.ChartWalshData.SignedPivot6_437
+import Levine.ChartWalshData.SignedPivot6_438
+import Levine.ChartWalshData.SignedPivot6_439
+import Levine.ChartWalshData.SignedPivot6_444
+import Levine.ChartWalshData.SignedPivot6_446
+import Levine.ChartWalshData.SignedPivot6_447
+import Levine.ChartWalshData.SignedPivot6_452
+import Levine.ChartWalshData.SignedPivot6_460
+import Levine.ChartWalshData.SignedPivot6_470
+import Levine.ChartWalshData.SignedPivot6_471
+import Levine.ChartWalshData.SignedPivot6_482
+import Levine.ChartWalshData.SignedPivot6_494
+import Levine.ChartWalshData.SignedPivot6_501
+import Levine.ChartWalshData.SignedPivot6_502
+import Levine.ChartWalshData.SignedPivot6_503
+import Levine.ChartWalshData.SignedPivot6_544
+import Levine.ChartWalshData.SignedPivot6_552
+import Levine.ChartWalshData.SignedPivot6_560
+import Levine.ChartWalshData.SignedPivot6_571
+import Levine.ChartWalshData.SignedPivot6_581
+import Levine.ChartWalshData.SignedPivot6_583
+import Levine.ChartWalshData.SignedPivot6_593
+import Levine.ChartWalshData.SignedPivot6_598
+import Levine.ChartWalshData.SignedPivot6_605
+import Levine.ChartWalshData.SignedPivot6_608
+import Levine.ChartWalshData.SignedPivot6_618
+import Levine.ChartWalshData.SignedPivot6_620
+import Levine.ChartWalshData.SignedPivot6_635
+import Levine.ChartWalshData.SignedPivot6_640
+
+namespace Levine.RecoveredPhysicalVerified
+open MiddleRankIndex (Verified)
+def rank6 : Verified 6 := Verified.ofList [  Verified.single ChartWalshPrice.SignedPivot6_8.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_30.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_38.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_39.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_46.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_47.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_59.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_74.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_136.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_172.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_173.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_186.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_192.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_205.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_211.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_222.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_228.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_229.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_241.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_245.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_246.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_252.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_272.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_284.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_289.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_292.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_299.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_323.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_334.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_361.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_384.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_388.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_391.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_402.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_412.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_417.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_421.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_427.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_437.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_438.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_439.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_444.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_446.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_447.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_452.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_460.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_470.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_471.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_482.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_494.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_501.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_502.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_503.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_544.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_552.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_560.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_571.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_581.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_583.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_593.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_598.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_605.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_608.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_618.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_620.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_635.checked,
+  Verified.single ChartWalshPrice.SignedPivot6_640.checked]
+theorem acceptedRank6 : ([8, 30, 38, 39, 46, 47, 59, 74, 136, 172, 173, 186, 192, 205, 211, 222, 228, 229, 241, 245, 246, 252, 272, 284, 289, 292, 299, 323, 334, 361, 384, 388, 391, 402, 412, 417, 421, 427, 437, 438, 439, 444, 446, 447, 452, 460, 470, 471, 482, 494, 501, 502, 503, 544, 552, 560, 571, 581, 583, 593, 598, 605, 608, 618, 620, 635, 640] : List ℕ).all rank6.bits.testBit = true := by
+  decide +kernel
+
+end Levine.RecoveredPhysicalVerified

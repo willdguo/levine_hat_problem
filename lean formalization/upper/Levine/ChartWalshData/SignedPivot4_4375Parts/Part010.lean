@@ -1,0 +1,311 @@
+import Levine.ChartWalshData.SignedPivot4_4375Parts.Cache
+import Levine.ChartWalshSchemeCatalogue
+import Levine.ChartWalshData.SignedPivot4_4375Parts.Part009
+
+namespace Levine.ChartWalshPrice.SignedPivot4_4375
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+open GraphCutSpan.Fixed
+abbrev scheme1 : Scheme 4 := Levine.ChartWalshSchemeCatalogue.s_19e4a1af29cd2c74
+
+def addr1 : ℕ → ℕ := fun j => match j with
+      | 8 => 8196
+      | _ => 0
+
+abbrev scheme2 : Scheme 4 := Levine.ChartWalshSchemeCatalogue.s_d5c4feee6ce5d88a
+
+def addr2 : ℕ → ℕ := fun j => match j with
+      | 6 => 16404
+      | 13 => 16388
+      | 14 => 8212
+      | 15 => 16444
+      | _ => 0
+
+abbrev scheme3 : Scheme 4 := Levine.ChartWalshSchemeCatalogue.s_e69a76865141c6c7
+
+abbrev addr3 : ℕ → ℕ := Levine.ChartWalshSchemeCatalogue.zeroAddress
+
+abbrev scheme4 : Scheme 4 := Levine.ChartWalshSchemeCatalogue.s_1eb34cd506b42690
+
+def addr4 : ℕ → ℕ := fun j => match j with
+      | 1 => 16412
+      | 3 => 16396
+      | 4 => 8220
+      | _ => 0
+
+abbrev scheme6 : Scheme 4 := Levine.ChartWalshSchemeCatalogue.s_9b13d0e152262461
+
+def addr6 : ℕ → ℕ := fun j => match j with
+      | 4 => 8
+      | _ => 0
+
+abbrev scheme7 : Scheme 4 := Levine.ChartWalshSchemeCatalogue.s_73e5f17bd7aae0af
+
+abbrev addr7 : ℕ → ℕ := Levine.ChartWalshSchemeCatalogue.zeroAddress
+
+abbrev scheme9 : Scheme 4 := Levine.ChartWalshSchemeCatalogue.s_0abb1d4c1a504c20
+
+def addr9 : ℕ → ℕ := fun j => match j with
+      | 8 => 16
+      | _ => 0
+
+abbrev scheme10 : Scheme 4 := Levine.ChartWalshSchemeCatalogue.s_1041d7e6ae7d474a
+
+def addr10 : ℕ → ℕ := fun j => match j with
+      | 4 => 24
+      | 6 => 16428
+      | 9 => 16420
+      | 15 => 16421
+      | _ => 0
+
+abbrev scheme12 : Scheme 4 := Levine.ChartWalshSchemeCatalogue.s_25b6b54486d09a97
+
+def addr12 : ℕ → ℕ := fun j => readGuide #[0x40350000000000000000000040450000000000004044000040340000200c00000000] (j % 9)
+
+abbrev scheme16 : Scheme 8 := Levine.ChartWalshSchemeCatalogue.s_7584f4736f986cb7
+
+def addr16 : ℕ → ℕ := fun j => match j with
+      | 99 => 52
+      | 114 => 12
+      | _ => 0
+
+abbrev scheme17 : Scheme 8 := Levine.ChartWalshSchemeCatalogue.s_a39c90b5ae0b293c
+
+def addr17 : ℕ → ℕ := fun j => match j with
+      | 178 => 20
+      | _ => 0
+
+abbrev scheme18 : Scheme 8 := Levine.ChartWalshSchemeCatalogue.s_f9803a60f57547e9
+
+def addr18 : ℕ → ℕ := fun j => match j with
+      | 22 => 108
+      | _ => 0
+
+abbrev scheme19 : Scheme 8 := Levine.ChartWalshSchemeCatalogue.s_8a59bc62e3d06019
+
+abbrev addr19 : ℕ → ℕ := Levine.ChartWalshSchemeCatalogue.zeroAddress
+
+abbrev scheme20 : Scheme 8 := Levine.ChartWalshSchemeCatalogue.s_e3c33c55f7329820
+
+abbrev addr20 : ℕ → ℕ := Levine.ChartWalshSchemeCatalogue.zeroAddress
+
+abbrev scheme21 : Scheme 8 := Levine.ChartWalshSchemeCatalogue.s_0e4c878e0170700a
+
+def addr21 : ℕ → ℕ := fun j => match j with
+      | 150 => 92
+      | _ => 0
+
+abbrev scheme22 : Scheme 8 := Levine.ChartWalshSchemeCatalogue.s_0ca117e94f8d8a5f
+
+def addr22 : ℕ → ℕ := fun j => match j with
+      | 178 => 4
+      | _ => 0
+
+abbrev scheme23 : Scheme 8 := Levine.ChartWalshSchemeCatalogue.s_35e142cadf29a663
+
+def addr23 : ℕ → ℕ := fun j => match j with
+      | 101 => 60
+      | 178 => 116
+      | _ => 0
+
+abbrev scheme24 : Scheme 8 := Levine.ChartWalshSchemeCatalogue.s_a34a3bf8e3abf0bf
+
+def addr24 : ℕ → ℕ := fun j => match j with
+      | 22 => 124
+      | 109 => 125
+      | _ => 0
+
+abbrev scheme25 : Scheme 8 := Levine.ChartWalshSchemeCatalogue.s_f407f483a407cf4b
+
+def addr25 : ℕ → ℕ := fun j => match j with
+      | 53 => 68
+      | 159 => 76
+      | _ => 0
+
+abbrev scheme27 : Scheme 8 := Levine.ChartWalshSchemeCatalogue.s_a128111b2dc637fd
+
+def addr27 : ℕ → ℕ := fun j => match j with
+      | 150 => 100
+      | _ => 0
+
+abbrev scheme28 : Scheme 8 := Levine.ChartWalshSchemeCatalogue.s_f24af0217d1636eb
+
+def addr28 : ℕ → ℕ := fun j => match j with
+      | 178 => 28
+      | _ => 0
+
+abbrev scheme29 : Scheme 8 := Levine.ChartWalshSchemeCatalogue.s_e0dd8b5ee572a8c2
+
+def addr29 : ℕ → ℕ := fun j => match j with
+      | 97 => 36
+      | 155 => 132
+      | 179 => 140
+      | _ => 0
+
+abbrev scheme30 : Scheme 8 := Levine.ChartWalshSchemeCatalogue.s_398f3527509ffb0c
+
+abbrev addr30 : ℕ → ℕ := Levine.ChartWalshSchemeCatalogue.zeroAddress
+
+abbrev scheme31 : Scheme 8 := Levine.ChartWalshSchemeCatalogue.s_868b66ce4c3315e2
+
+def addr31 : ℕ → ℕ := fun j => match j with
+      | 155 => 84
+      | 247 => 85
+      | _ => 0
+
+abbrev scheme32 : Scheme 8 := Levine.ChartWalshSchemeCatalogue.s_31d0a63780a3ccca
+
+abbrev addr32 : ℕ → ℕ := Levine.ChartWalshSchemeCatalogue.zeroAddress
+
+abbrev scheme34 : Scheme 8 := Levine.ChartWalshSchemeCatalogue.s_637570acdb055283
+
+def addr34 : ℕ → ℕ := fun j => match j with
+      | 59 => 148
+      | _ => 0
+
+abbrev scheme37 : Scheme 8 := Levine.ChartWalshSchemeCatalogue.s_b322b982bf2eeb1a
+
+def addr37 : ℕ → ℕ := fun j => match j with
+      | 114 => 44
+      | 179 => 45
+      | _ => 0
+
+abbrev scheme39 : Scheme 8 := Levine.ChartWalshSchemeCatalogue.s_dde25466afecee27
+
+abbrev addr39 : ℕ → ℕ := Levine.ChartWalshSchemeCatalogue.zeroAddress
+
+abbrev scheme40 : Scheme 8 := Levine.ChartWalshSchemeCatalogue.s_139f402765a2ec50
+
+abbrev addr40 : ℕ → ℕ := Levine.ChartWalshSchemeCatalogue.zeroAddress
+
+abbrev scheme45 : Scheme 8 := Levine.ChartWalshSchemeCatalogue.s_a7aa897fa89a2339
+
+abbrev addr45 : ℕ → ℕ := Levine.ChartWalshSchemeCatalogue.zeroAddress
+
+def bank : Star.Bank := fun p =>
+  match p.val with
+  | 1 => ⟨4, some ⟨scheme1, [2, 0, 1, 3], addr1⟩⟩
+  | 2 => ⟨4, some ⟨scheme2, [3, 0, 4, 5], addr2⟩⟩
+  | 3 => ⟨4, some ⟨scheme3, [2, 0, 1, 3], addr3⟩⟩
+  | 4 => ⟨4, some ⟨scheme4, [3, 0, 4, 6], addr4⟩⟩
+  | 6 => ⟨4, some ⟨scheme6, [3, 0, 4, 1, 7, 8, 9], addr6⟩⟩
+  | 7 => ⟨4, some ⟨scheme7, [2, 0, 1, 10], addr7⟩⟩
+  | 9 => ⟨4, some ⟨scheme9, [2, 0, 1, 11], addr9⟩⟩
+  | 10 => ⟨4, some ⟨scheme10, [3, 1, 8, 4, 12], addr10⟩⟩
+  | 12 => ⟨4, some ⟨scheme12, [3, 1, 0, 8, 12], addr12⟩⟩
+  | 16 => ⟨8, some ⟨scheme16, [0, 2, 3, 4, 1], addr16⟩⟩
+  | 17 => ⟨8, some ⟨scheme17, [0, 2, 5, 6], addr17⟩⟩
+  | 18 => ⟨8, some ⟨scheme18, [0, 2, 6, 7], addr18⟩⟩
+  | 19 => ⟨8, some ⟨scheme19, [0, 2, 6], addr19⟩⟩
+  | 20 => ⟨8, some ⟨scheme20, [0, 2, 5, 6, 4, 8], addr20⟩⟩
+  | 21 => ⟨8, some ⟨scheme21, [0, 2, 6, 5, 4], addr21⟩⟩
+  | 22 => ⟨8, some ⟨scheme22, [0, 2, 6, 4], addr22⟩⟩
+  | 23 => ⟨8, some ⟨scheme23, [0, 2, 6, 4], addr23⟩⟩
+  | 24 => ⟨8, some ⟨scheme24, [0, 2, 6, 7, 9, 10, 11], addr24⟩⟩
+  | 25 => ⟨8, some ⟨scheme25, [1, 2, 8, 3], addr25⟩⟩
+  | 27 => ⟨8, some ⟨scheme27, [0, 2, 5, 8, 1], addr27⟩⟩
+  | 28 => ⟨8, some ⟨scheme28, [1, 2, 12, 13], addr28⟩⟩
+  | 29 => ⟨8, some ⟨scheme29, [1, 2, 6, 14], addr29⟩⟩
+  | 30 => ⟨8, some ⟨scheme30, [1, 2, 5, 4, 8], addr30⟩⟩
+  | 31 => ⟨8, some ⟨scheme31, [1, 2, 6], addr31⟩⟩
+  | 32 => ⟨8, some ⟨scheme32, [1, 2, 15], addr32⟩⟩
+  | 34 => ⟨8, some ⟨scheme34, [0, 2, 6, 8], addr34⟩⟩
+  | 37 => ⟨8, some ⟨scheme37, [1, 2, 15, 13, 12], addr37⟩⟩
+  | 39 => ⟨8, some ⟨scheme39, [0, 2, 6, 8, 15], addr39⟩⟩
+  | 40 => ⟨8, some ⟨scheme40, [0, 2, 6, 7, 14, 16, 17], addr40⟩⟩
+  | 45 => ⟨8, some ⟨scheme45, [0, 2, 6], addr45⟩⟩
+  | _ => ⟨0, none⟩
+
+def hints : Guide := #[0x60050000004601000045020000440400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004308]
+
+def descent0 : GraphCutSpan.Fixed.Symmetry.Action 4 :=
+  ⟨[0, 3, 1, 3, 0, 1, 2, 3, 1, 0, 3, 1, 3, 0], [(7, 6), (7, 5), (6, 7), (6, 5), (6, 4), (7, 6), (5, 7), (5, 6), (6, 5), (3, 2), (3, 1), (2, 3), (2, 1), (2, 0), (3, 2), (1, 3), (1, 2), (2, 1)]⟩
+
+end Levine.ChartWalshPrice.SignedPivot4_4375
+
+
+namespace Levine.ChartWalshPrice.SignedPivot4_4375
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+open GraphCutSpan.Fixed
+theorem descent0_ok : descent0.valid 4375 = true := by kernel_check_true
+
+end Levine.ChartWalshPrice.SignedPivot4_4375
+
+
+namespace Levine.ChartWalshPrice.SignedPivot4_4375
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+open GraphCutSpan.Fixed
+theorem paidImage0 : Star.test grid4.rotate plan pool guard hints bank ⟨0, by decide⟩ = true :=
+  RotatedCache.checkedAt cachedBase_ok cachedExtra_ok (by kernel_check_true)
+
+theorem paidImage1 : Star.test grid4.rotate plan pool guard hints bank ⟨1, by decide⟩ = true :=
+  RotatedCache.checkedAt cachedBase_ok cachedExtra_ok (by kernel_check_true)
+
+theorem paidImage2 : Star.test grid4.rotate plan pool guard hints bank ⟨2, by decide⟩ = true :=
+  RotatedCache.checkedAt cachedBase_ok cachedExtra_ok (by kernel_check_true)
+
+theorem paidImage3 : Star.test grid4.rotate plan pool guard hints bank ⟨3, by decide⟩ = true :=
+  RotatedCache.checkedAt cachedBase_ok cachedExtra_ok (by kernel_check_true)
+
+theorem paidImage4 : Star.test grid4.rotate plan pool guard hints bank ⟨4, by decide⟩ = true :=
+  RotatedCache.checkedAt cachedBase_ok cachedExtra_ok (by kernel_check_true)
+
+theorem paidImage6 : Star.test grid4.rotate plan pool guard hints bank ⟨6, by decide⟩ = true :=
+  RotatedCache.checkedAt cachedBase_ok cachedExtra_ok (by kernel_check_true)
+
+theorem paidImage7 : Star.test grid4.rotate plan pool guard hints bank ⟨7, by decide⟩ = true :=
+  RotatedCache.checkedAt cachedBase_ok cachedExtra_ok (by kernel_check_true)
+
+theorem paidImage9 : Star.test grid4.rotate plan pool guard hints bank ⟨9, by decide⟩ = true :=
+  RotatedCache.checkedAt cachedBase_ok cachedExtra_ok (by kernel_check_true)
+
+end Levine.ChartWalshPrice.SignedPivot4_4375
+
+
+namespace Levine.ChartWalshPrice.SignedPivot4_4375
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+open GraphCutSpan.Fixed
+theorem paidImage10 : Star.test grid4.rotate plan pool guard hints bank ⟨10, by decide⟩ = true :=
+  RotatedCache.checkedAt cachedBase_ok cachedExtra_ok (by kernel_check_true)
+
+theorem paidImage12 : Star.test grid4.rotate plan pool guard hints bank ⟨12, by decide⟩ = true :=
+  RotatedCache.checkedAt cachedBase_ok cachedExtra_ok (by kernel_check_true)
+
+theorem paidImage16 : Star.test grid4.rotate plan pool guard hints bank ⟨16, by decide⟩ = true :=
+  RotatedCache.checkedAt cachedBase_ok cachedExtra_ok (by kernel_check_true)
+
+theorem paidImage17 : Star.test grid4.rotate plan pool guard hints bank ⟨17, by decide⟩ = true :=
+  RotatedCache.checkedAt cachedBase_ok cachedExtra_ok (by kernel_check_true)
+
+theorem paidImage18 : Star.test grid4.rotate plan pool guard hints bank ⟨18, by decide⟩ = true :=
+  RotatedCache.checkedAt cachedBase_ok cachedExtra_ok (by kernel_check_true)
+
+theorem paidImage19 : Star.test grid4.rotate plan pool guard hints bank ⟨19, by decide⟩ = true :=
+  RotatedCache.checkedAt cachedBase_ok cachedExtra_ok (by kernel_check_true)
+
+theorem paidImage20 : Star.test grid4.rotate plan pool guard hints bank ⟨20, by decide⟩ = true :=
+  RotatedCache.checkedAt cachedBase_ok cachedExtra_ok (by kernel_check_true)
+
+theorem paidImage21 : Star.test grid4.rotate plan pool guard hints bank ⟨21, by decide⟩ = true :=
+  RotatedCache.checkedAt cachedBase_ok cachedExtra_ok (by kernel_check_true)
+
+end Levine.ChartWalshPrice.SignedPivot4_4375
