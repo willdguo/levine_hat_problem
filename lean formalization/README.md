@@ -1,8 +1,8 @@
 # Levine hat game: Lean formalization
 
-## Current proof status (December 24, 2026)
+## Current proof status (December 25, 2026)
 
-Lean has individually verified 1,433 of the 3,882 originally outstanding physical graph cases (419 of 419 in rank three); 2,449 remain provisionally. The book-pair seating and price checks are complete for all 8,371 diagrams, and rank seven is complete. The measurable lower bound and the finite-to-measurable transfer are checked. The combined graph coverage predicate and unconditional upper bound still require final integration. [Detailed checked proof status](upper/README.md)
+Lean has individually verified 1,581 of the 3,882 originally outstanding physical graph cases (419 of 419 in rank three); 2,301 remain. The book-pair seating and price checks are complete for all 8,371 diagrams, and rank seven is complete. The measurable lower bound and the finite-to-measurable transfer are checked. The combined graph coverage predicate and unconditional upper bound still require final integration. [Detailed checked proof status](upper/README.md)
 
 ## Historical December 3, 2026 pause checkpoint
 

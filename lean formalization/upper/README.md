@@ -14,7 +14,7 @@ Here a rule takes an entire infinite sequence of bits as input and returns a nat
 ## Proof status
 
 
-**December 24, 2026 progress.** A total of 1,433 of the original 3,882 outstanding physical-chart proofs have independently passed the Lean kernel and axiom audit: 419 in dimension three, 520 in dimension four, 413 in dimension five and 81 in dimension six. The [previous verified index](Levine/NewPhysicalVerifiedBatch6.lean) contains 198 of these, and the four independently checked rank indices ([3](Levine/RecoveredPhysicalVerifiedParts/Rank3.lean), [4](Levine/RecoveredPhysicalVerifiedParts/Rank4.lean), [5](Levine/RecoveredPhysicalVerifiedParts/Rank5.lean), [6](Levine/RecoveredPhysicalVerifiedParts/Rank6.lean)) contain another 1,235. The [remainder filter](Levine/PhysicalRemainderFilter.lean) proves how independently checked indices may be removed from a remaining predicate. A separate comparison against the original open rows gives a provisional 2,449 still to cover. The original combined predicate has not yet been recomputed with the new indices in Lean; in particular, the unconditional upper bound is still open.
+**December 25, 2026 progress.** A total of 1,581 distinct original outstanding physical-chart cases of 3,882 have independently passed the Lean kernel and axiom audit: 419 in dimension three, 585 in dimension four, 492 in dimension five and 85 in dimension six. The [previous verified index](Levine/NewPhysicalVerifiedBatch6.lean) covers 198 cases, and the separately checked rank indices ([3](Levine/RecoveredPhysicalVerifiedParts/Rank3.lean), [4](Levine/RecoveredPhysicalVerifiedParts/Rank4AfterD20261225_0600.lean), [5](Levine/RecoveredPhysicalVerifiedParts/Rank5AfterD20261225_0600.lean), [6](Levine/RecoveredPhysicalVerifiedParts/Rank6AfterD20261224_1900.lean)) cover 1,385, with two rank-six duplicates in the union. The [remainder filter](Levine/PhysicalRemainderFilter.lean) proves how independently checked indices may be removed from a remaining predicate. A separate comparison against the original open rows leaves 2,301 still to cover. The combined predicate has not yet been recomputed in Lean for all remaining ranks; the unconditional upper bound is still open.
 
 
 **The unrestricted upper bound is still incomplete in Lean.** The theorem [`Levine.unrestrictedUpperBound_of_physicalRemainder`](Levine/UpperGraphCases.lean) has one hypothesis left. It asks for the classification of the high-scoring physical graphs above the remaining quotient representatives in dimensions three through six. Each graph uses at most thirty hats. The rules may depend on additional hats, and the two players may use different rules. [Remaining cases](Levine/PhysicalRemainder.lean) · [Physical classification](Levine/PhysicalChartPredicate.lean)
@@ -34,10 +34,12 @@ A short-cut count and a weighted vertex-degree inequality give the first graph t
 | Quotient dimension | Original combined remainder (Lean-checked) | Newly covered (independently checked) | Provisional uncovered |
 | --- | ---: | ---: | ---: |
 | 3 | 419 | 419 | 0 |
-| 4 | 1,722 | 520 | 1,202 |
-| 5 | 1,478 | 413 | 1,065 |
-| 6 | 263 | 81 | 182 |
+| 4 | 1,722 | 585 | 1,137 |
+| 5 | 1,478 | 492 | 986 |
+| 6 | 263 | 85 | 178 |
 | 7 | 0 | 0 | 0 |
+
+As of December 25, 2026, the verified distinct union covers 1,581 of 3,882 originally outstanding representatives; 2,301 remain. The earlier December 24 count double-counted two rank-six representatives. The [rank-four](Levine/RecoveredPhysicalVerifiedParts/Rank4AfterD20261225_0600.lean) and [rank-five](Levine/RecoveredPhysicalVerifiedParts/Rank5AfterD20261225_0600.lean) indices have been checked and independently audited. The [rank-six conditional coverage theorem](Levine/RankSixPublicCurrentD20261225_0200.lean) now isolates its 178 remaining obligations, and the [rank-five conditional assembly](Levine/RankFiveConditionalJoin.lean) is checked; neither establishes unconditional coverage.
 
 The original counts refer to the graph predicate in the combined theorem. [Kernel-checked counts and indices](Levine/CurrentGraphCounts.lean) The newly covered column comes from the individual checked graph certificates; the last column is arithmetic against the original counts, not yet a new kernel-checked count theorem.
 

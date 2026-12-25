@@ -1,0 +1,11 @@
+import Levine.RankFiveDoubleMarkedCache
+
+namespace Levine.RankFiveDoubleMarked
+open SpaceCensus.CensusTable
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+set_option Elab.async false
+
+theorem p2015 : Holds cached 2015 2017 := @tile cached 2015 2 (by kernel_check_true)
+
+end Levine.RankFiveDoubleMarked

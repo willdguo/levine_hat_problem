@@ -4,7 +4,7 @@ import Levine.SingleCutMatrix5
 
 namespace Levine.LocalDoubleCut
 open PhysicalCutMasks
-open private stripe_rows from Levine.SingleCutMatrix4
+open private stripe_rows from Levine.SingleCutMatrix4Data
 
 def four : Geometry 4 where
   normal := SingleCutMatrix4.normal
@@ -17,7 +17,7 @@ def four : Geometry 4 where
 
 end Levine.LocalDoubleCut
 namespace Levine.LocalDoubleCut
-open private stripe_rows from Levine.SingleCutMatrix5
+open private stripe_rows from Levine.SingleCutMatrix5Data
 
 set_option maxRecDepth 65536 in
 def five : Geometry 5 where

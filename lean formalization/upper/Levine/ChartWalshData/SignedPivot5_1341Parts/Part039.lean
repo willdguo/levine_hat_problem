@@ -1,0 +1,9 @@
+import Levine.ChartWalshData.SignedPivot5_1341Parts.Part038
+import Levine.ChartWalshData.SignedPivot5_1341Parts.Part039Image40
+import Levine.ChartWalshData.SignedPivot5_1341Parts.Part039Image41
+import Levine.ChartWalshData.SignedPivot5_1341Parts.Part039Image42
+import Levine.ChartWalshData.SignedPivot5_1341Parts.Part039Image43
+import Levine.ChartWalshData.SignedPivot5_1341Parts.Part039Image44
+import Levine.ChartWalshData.SignedPivot5_1341Parts.Part039Image45
+import Levine.ChartWalshData.SignedPivot5_1341Parts.Part039Image46
+import Levine.ChartWalshData.SignedPivot5_1341Parts.Part039Image47

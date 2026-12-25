@@ -1,0 +1,177 @@
+import Levine.ChartWalshData.SignedPivot5_1950Parts.Part022
+
+namespace Levine.ChartWalshPrice.SignedPivot5_1950
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def extendPacket2 := widen 9 1 0
+
+def packet2 : Section.Packet :=
+  ⟨1, masks 9 1 [0xf60066], 8, ![
+    ⟨extendPacket2 0xf100f1, extendPacket2 0x40014001⟩,
+    ⟨extendPacket2 0x1b201b2, extendPacket2 0x38223822⟩,
+    ⟨extendPacket2 0x1c80108, extendPacket2 0x20803580⟩,
+    ⟨extendPacket2 0x900010, extendPacket2 0x14140004⟩,
+    ⟨extendPacket2 0x240024, extendPacket2 0x78287828⟩,
+    ⟨extendPacket2 0xa00060, extendPacket2 0x14400140⟩,
+    ⟨extendPacket2 0xc00080, extendPacket2 0x15001410⟩,
+    ⟨extendPacket2 0x1000100, extendPacket2 0x4a004a00⟩], [
+    ⟨16, [
+      ⟨extendPacket2 0xaf002b, extendPacket2 0x170027, extendPacket2 0x208a40a1⟩,
+      ⟨extendPacket2 0xc10081, extendPacket2 0x290029, extendPacket2 0x554141⟩,
+      ⟨extendPacket2 0x1080090, extendPacket2 0x440048, extendPacket2 0x34801414⟩,
+      ⟨extendPacket2 0x6f002a, extendPacket2 0x57004e, extendPacket2 0x4830186⟩,
+      ⟨extendPacket2 0xff00f0, extendPacket2 0x5f0068, extendPacket2 0x1861414⟩,
+      ⟨extendPacket2 0x91004a, extendPacket2 0x61006e, extendPacket2 0x41410066⟩,
+      ⟨extendPacket2 0xf0002b, extendPacket2 0x680027, extendPacket2 0x11440000⟩,
+      ⟨extendPacket2 0x1002b, extendPacket2 0x690027, extendPacket2 0x550000⟩,
+      ⟨extendPacket2 0x1f6002b, extendPacket2 0x720027, extendPacket2 0x410a0000⟩], [
+      ⟨0, 1, extendPacket2 0x534752b9⟩,
+      ⟨0, 2, extendPacket2 0x62835293⟩,
+      ⟨0, 3, extendPacket2 0x114e4209⟩,
+      ⟨0, 4, extendPacket2 0x42090000⟩,
+      ⟨0, 5, extendPacket2 0x474d01c0⟩,
+      ⟨0, 6, extendPacket2 0x42090000⟩,
+      ⟨1, 2, extendPacket2 0x31ee0000⟩,
+      ⟨1, 3, extendPacket2 0x25ce10b0⟩,
+      ⟨1, 5, extendPacket2 0x140a115a⟩,
+      ⟨1, 6, extendPacket2 0x140a20a0⟩,
+      ⟨2, 3, extendPacket2 0x25ce109a⟩,
+      ⟨2, 4, extendPacket2 0x62a90000⟩,
+      ⟨2, 5, extendPacket2 0x1c0⟩,
+      ⟨2, 6, extendPacket2 0x25ce208a⟩,
+      ⟨3, 4, extendPacket2 0x5440000⟩,
+      ⟨3, 5, extendPacket2 0x5440000⟩,
+      ⟨3, 6, extendPacket2 0x141e0000⟩,
+      ⟨4, 5, extendPacket2 0x42090000⟩,
+      ⟨4, 6, extendPacket2 0x42090000⟩,
+      ⟨5, 6, extendPacket2 0x5440550⟩]⟩,
+    ⟨16, [
+      ⟨extendPacket2 0x7a0168, extendPacket2 0x60024, extendPacket2 0x8a23480⟩,
+      ⟨extendPacket2 0x4b0044, extendPacket2 0x470030, extendPacket2 0x4837800⟩,
+      ⟨extendPacket2 0x19800fe, extendPacket2 0x4c0036, extendPacket2 0x209410c2⟩,
+      ⟨extendPacket2 0x1a000f, extendPacket2 0x660037, extendPacket2 0x10c2004b⟩,
+      ⟨extendPacket2 0x1c90071, extendPacket2 0x6d0041, extendPacket2 0x11114411⟩,
+      ⟨extendPacket2 0x4401cc, extendPacket2 0x700074, extendPacket2 0x28281818⟩,
+      ⟨extendPacket2 0x1070168, extendPacket2 0x730024, extendPacket2 0x4b0000⟩,
+      ⟨extendPacket2 0x250168, extendPacket2 0x790024, extendPacket2 0x5050000⟩], [
+      ⟨0, 1, extendPacket2 0x20a05293⟩,
+      ⟨0, 2, extendPacket2 0x208a5353⟩,
+      ⟨0, 3, extendPacket2 0x141e0000⟩,
+      ⟨0, 4, extendPacket2 0x2a4209⟩,
+      ⟨0, 5, extendPacket2 0x474d43c9⟩,
+      ⟨0, 6, extendPacket2 0x4699⟩,
+      ⟨1, 2, extendPacket2 0x2aaa3ea0⟩,
+      ⟨1, 4, extendPacket2 0x2aaa7219⟩,
+      ⟨1, 5, extendPacket2 0x1e000000⟩,
+      ⟨1, 6, extendPacket2 0x2aaa3ea0⟩,
+      ⟨2, 3, extendPacket2 0x25ce0000⟩,
+      ⟨2, 4, extendPacket2 0x46b3⟩,
+      ⟨2, 5, extendPacket2 0x25ce0000⟩,
+      ⟨2, 6, extendPacket2 0x25ce241a⟩,
+      ⟨3, 4, extendPacket2 0x5440000⟩,
+      ⟨3, 5, extendPacket2 0x141e0000⟩,
+      ⟨4, 5, extendPacket2 0x47670000⟩,
+      ⟨4, 6, extendPacket2 0x54404ba⟩,
+      ⟨5, 6, extendPacket2 0x490⟩]⟩,
+    ⟨16, [
+      ⟨extendPacket2 0x2b0108, extendPacket2 0x270004, extendPacket2 0x4c803480⟩,
+      ⟨extendPacket2 0xfe004b, extendPacket2 0x360007, extendPacket2 0x10c240a1⟩,
+      ⟨extendPacket2 0xf0024, extendPacket2 0x370010, extendPacket2 0x4b7800⟩,
+      ⟨extendPacket2 0x3101cd, extendPacket2 0x41001d, extendPacket2 0x55000c21⟩,
+      ⟨extendPacket2 0x2a0108, extendPacket2 0x4e0004, extendPacket2 0x1860000⟩,
+      ⟨extendPacket2 0x150108, extendPacket2 0x510004, extendPacket2 0x9090000⟩,
+      ⟨extendPacket2 0xe0108, extendPacket2 0x5e0004, extendPacket2 0x1860000⟩], [
+      ⟨0, 1, extendPacket2 0x62834829⟩,
+      ⟨0, 2, extendPacket2 0x62830490⟩,
+      ⟨0, 3, extendPacket2 0x140a4209⟩,
+      ⟨0, 4, extendPacket2 0x4223⟩,
+      ⟨0, 5, extendPacket2 0x474d0000⟩,
+      ⟨0, 6, extendPacket2 0x42090000⟩,
+      ⟨1, 2, extendPacket2 0xa202a80⟩,
+      ⟨1, 3, extendPacket2 0x14201a90⟩,
+      ⟨1, 4, extendPacket2 0xa0a20a0⟩,
+      ⟨1, 5, extendPacket2 0xa200000⟩,
+      ⟨1, 6, extendPacket2 0xa200000⟩,
+      ⟨2, 3, extendPacket2 0x140a140a⟩,
+      ⟨2, 4, extendPacket2 0x2a5603⟩,
+      ⟨3, 4, extendPacket2 0x11644223⟩,
+      ⟨3, 5, extendPacket2 0x140a0000⟩,
+      ⟨3, 6, extendPacket2 0x140a0000⟩,
+      ⟨4, 5, extendPacket2 0x2a0000⟩,
+      ⟨4, 6, extendPacket2 0x2a0000⟩]⟩,
+    ⟨16, [
+      ⟨extendPacket2 0x900091, extendPacket2 0x80021, extendPacket2 0x14144141⟩,
+      ⟨extendPacket2 0x6101f6, extendPacket2 0x90032, extendPacket2 0x5005410a⟩,
+      ⟨extendPacket2 0x1b0107, extendPacket2 0xf0033, extendPacket2 0x4b0004b⟩,
+      ⟨extendPacket2 0x240091, extendPacket2 0x100021, extendPacket2 0x50280000⟩,
+      ⟨extendPacket2 0x450091, extendPacket2 0x190021, extendPacket2 0x24090000⟩,
+      ⟨extendPacket2 0x1680091, extendPacket2 0x240021, extendPacket2 0x34800000⟩], [
+      ⟨0, 1, extendPacket2 0x11645293⟩,
+      ⟨0, 2, extendPacket2 0x208a115a⟩,
+      ⟨0, 3, extendPacket2 0x140000⟩,
+      ⟨0, 4, extendPacket2 0x42094209⟩,
+      ⟨1, 2, extendPacket2 0x20a00000⟩,
+      ⟨1, 3, extendPacket2 0x5500000⟩,
+      ⟨1, 4, extendPacket2 0x20a00000⟩,
+      ⟨1, 5, extendPacket2 0x1c0⟩,
+      ⟨2, 3, extendPacket2 0x31d00000⟩,
+      ⟨2, 5, extendPacket2 0x208a0000⟩,
+      ⟨3, 4, extendPacket2 0x56290000⟩,
+      ⟨3, 5, extendPacket2 0x140a0000⟩,
+      ⟨4, 5, extendPacket2 0x1c0⟩]⟩,
+    ⟨16, [
+      ⟨extendPacket2 0x5101c2, extendPacket2 0x21002a, extendPacket2 0x14411122⟩,
+      ⟨extendPacket2 0x1c7001f, extendPacket2 0x33003f, extendPacket2 0x14413003⟩,
+      ⟨extendPacket2 0x6e0025, extendPacket2 0x3e0079, extendPacket2 0x1e2121⟩,
+      ⟨extendPacket2 0xa101c2, extendPacket2 0x49002a, extendPacket2 0x41140000⟩,
+      ⟨extendPacket2 0x1c601c2, extendPacket2 0x5a002a, extendPacket2 0x410a0000⟩], [
+      ⟨0, 1, extendPacket2 0x536d4223⟩,
+      ⟨0, 2, extendPacket2 0x5353⟩,
+      ⟨0, 3, extendPacket2 0x141e0000⟩,
+      ⟨0, 4, extendPacket2 0x42230000⟩,
+      ⟨0, 6, extendPacket2 0x5444209⟩,
+      ⟨1, 2, extendPacket2 0x2a214a⟩,
+      ⟨1, 3, extendPacket2 0x14340000⟩,
+      ⟨1, 4, extendPacket2 0x4223⟩,
+      ⟨1, 5, extendPacket2 0x56e0000⟩,
+      ⟨1, 6, extendPacket2 0x56e0000⟩,
+      ⟨2, 3, extendPacket2 0x140000⟩,
+      ⟨2, 4, extendPacket2 0x2a5353⟩,
+      ⟨2, 6, extendPacket2 0x214a⟩,
+      ⟨3, 4, extendPacket2 0x14340000⟩,
+      ⟨3, 5, extendPacket2 0x140000⟩,
+      ⟨3, 6, extendPacket2 0x140000⟩,
+      ⟨4, 5, extendPacket2 0x56e0000⟩,
+      ⟨4, 6, extendPacket2 0x56e4223⟩]⟩,
+    ⟨16, [
+      ⟨extendPacket2 0x5e006f, extendPacket2 0x160017, extendPacket2 0x208a2409⟩,
+      ⟨extendPacket2 0x1f80045, extendPacket2 0x2c0059, extendPacket2 0x20942409⟩,
+      ⟨extendPacket2 0x4a006f, extendPacket2 0x2e0017, extendPacket2 0x660000⟩,
+      ⟨extendPacket2 0x14006f, extendPacket2 0x380017, extendPacket2 0x780000⟩], [
+      ⟨0, 1, extendPacket2 0x4209⟩,
+      ⟨0, 2, extendPacket2 0x4209⟩,
+      ⟨0, 3, extendPacket2 0x4209⟩,
+      ⟨0, 6, extendPacket2 0x4209⟩,
+      ⟨1, 2, extendPacket2 0x20a03010⟩,
+      ⟨1, 3, extendPacket2 0x56e3010⟩,
+      ⟨1, 4, extendPacket2 0x2a4209⟩,
+      ⟨1, 5, extendPacket2 0x56e0000⟩,
+      ⟨1, 6, extendPacket2 0x3480⟩,
+      ⟨2, 3, extendPacket2 0x25da140a⟩,
+      ⟨2, 4, extendPacket2 0x208a4209⟩,
+      ⟨2, 5, extendPacket2 0x25ce0000⟩,
+      ⟨2, 6, extendPacket2 0x140a⟩,
+      ⟨3, 4, extendPacket2 0x57a4209⟩,
+      ⟨4, 5, extendPacket2 0x56e0000⟩,
+      ⟨4, 6, extendPacket2 0x4209⟩]⟩]⟩
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot5_1950

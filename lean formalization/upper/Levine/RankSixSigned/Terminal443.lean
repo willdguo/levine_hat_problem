@@ -1,3 +1,4 @@
+import Levine.RankSixSigned.Terminal443Repair.Combine
 import Levine.RankSixSigned.Paired
 
 namespace Levine.RankSixSigned
@@ -12,6 +13,6 @@ private def tags : Array ℕ := #[0,2048,2049,1,269,2183,2182,268,2809,2810,1129
 
 private def input : Input := ⟨stars, layout, 128, tags⟩
 
-def certificate443 : Certificate := ⟨input, input.checked_of_pairs (by kernel_check_true)⟩
+def certificate443 : Certificate := ⟨input, input.checked_of_pairs Levine.RankSixSigned.Terminal443Repair.checked⟩
 
 end Levine.RankSixSigned

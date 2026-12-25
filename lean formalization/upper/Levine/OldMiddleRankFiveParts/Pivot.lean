@@ -1,0 +1,506 @@
+import Levine.MiddleRankIndex
+import Levine.ChartWalshData.Compact5_2866
+import Levine.ChartWalshData.CompactBatch5_1042
+import Levine.ChartWalshData.Mixed5_1210
+import Levine.ChartWalshData.Mixed5_1293
+import Levine.ChartWalshData.Mixed5_1367
+import Levine.ChartWalshData.Mixed5_1379
+import Levine.ChartWalshData.Mixed5_1392
+import Levine.ChartWalshData.Mixed5_1400
+import Levine.ChartWalshData.Mixed5_1529
+import Levine.ChartWalshData.Mixed5_1532
+import Levine.ChartWalshData.Mixed5_1645
+import Levine.ChartWalshData.Mixed5_1705
+import Levine.ChartWalshData.Mixed5_1707
+import Levine.ChartWalshData.Mixed5_1718
+import Levine.ChartWalshData.Mixed5_2162
+import Levine.ChartWalshData.Mixed5_2568
+import Levine.ChartWalshData.Mixed5_2577
+import Levine.ChartWalshData.Mixed5_2931
+import Levine.ChartWalshData.Mixed5_2963
+import Levine.ChartWalshData.Mixed5_3041
+import Levine.ChartWalshData.Mixed5_3048
+import Levine.ChartWalshData.Mixed5_3107
+import Levine.ChartWalshData.Mixed5_3406
+import Levine.ChartWalshData.Mixed5_3545
+import Levine.ChartWalshData.Mixed5_3611
+import Levine.ChartWalshData.Mixed5_3614
+import Levine.ChartWalshData.Mixed5_3644
+import Levine.ChartWalshData.Mixed5_3718
+import Levine.ChartWalshData.Mixed5_3772
+import Levine.ChartWalshData.Mixed5_3814
+import Levine.ChartWalshData.Mixed5_3856
+import Levine.ChartWalshData.Mixed5_3913
+import Levine.ChartWalshData.Mixed5_4186
+import Levine.ChartWalshData.Mixed5_4189
+import Levine.ChartWalshData.Mixed5_4265
+import Levine.ChartWalshData.Mixed5_610
+import Levine.ChartWalshData.Mixed5_720
+import Levine.ChartWalshData.Mixed5_730
+import Levine.ChartWalshData.Mixed5_809
+import Levine.ChartWalshData.Mixed5_891
+import Levine.ChartWalshData.MixedBatch5_1031
+import Levine.ChartWalshData.MixedBatch5_1368
+import Levine.ChartWalshData.MixedBatch5_1672
+import Levine.ChartWalshData.MixedBatch5_1675
+import Levine.ChartWalshData.MixedBatch5_2397
+import Levine.ChartWalshData.MixedBatch5_2573
+import Levine.ChartWalshData.MixedBatch5_2622
+import Levine.ChartWalshData.MixedBatch5_2784
+import Levine.ChartWalshData.MixedBatch5_3276
+import Levine.ChartWalshData.MixedBatch5_3652
+import Levine.ChartWalshData.MixedBatch5_4107
+import Levine.ChartWalshData.MixedBatch5_417
+import Levine.ChartWalshData.MixedBatch5_732
+import Levine.ChartWalshData.MixedBatch5_971
+import Levine.ChartWalshData.Pivot5_1015
+import Levine.ChartWalshData.Pivot5_1088
+import Levine.ChartWalshData.Pivot5_1092
+import Levine.ChartWalshData.Pivot5_1095
+import Levine.ChartWalshData.Pivot5_1109
+import Levine.ChartWalshData.Pivot5_1113
+import Levine.ChartWalshData.Pivot5_1194
+import Levine.ChartWalshData.Pivot5_1239
+import Levine.ChartWalshData.Pivot5_1338
+import Levine.ChartWalshData.Pivot5_1397
+import Levine.ChartWalshData.Pivot5_1466
+import Levine.ChartWalshData.Pivot5_1471
+import Levine.ChartWalshData.Pivot5_1497
+import Levine.ChartWalshData.Pivot5_1530
+import Levine.ChartWalshData.Pivot5_1548
+import Levine.ChartWalshData.Pivot5_1554
+import Levine.ChartWalshData.Pivot5_1651
+import Levine.ChartWalshData.Pivot5_1688
+import Levine.ChartWalshData.Pivot5_1753
+import Levine.ChartWalshData.Pivot5_1774
+import Levine.ChartWalshData.Pivot5_1977
+import Levine.ChartWalshData.Pivot5_2025
+import Levine.ChartWalshData.Pivot5_2097
+import Levine.ChartWalshData.Pivot5_224
+import Levine.ChartWalshData.Pivot5_2284
+import Levine.ChartWalshData.Pivot5_2285
+import Levine.ChartWalshData.Pivot5_2324
+import Levine.ChartWalshData.Pivot5_2332
+import Levine.ChartWalshData.Pivot5_2357
+import Levine.ChartWalshData.Pivot5_2501
+import Levine.ChartWalshData.Pivot5_2502
+import Levine.ChartWalshData.Pivot5_2511
+import Levine.ChartWalshData.Pivot5_2533
+import Levine.ChartWalshData.Pivot5_2603
+import Levine.ChartWalshData.Pivot5_2701
+import Levine.ChartWalshData.Pivot5_2736
+import Levine.ChartWalshData.Pivot5_274
+import Levine.ChartWalshData.Pivot5_276
+import Levine.ChartWalshData.Pivot5_2761
+import Levine.ChartWalshData.Pivot5_2787
+import Levine.ChartWalshData.Pivot5_2793
+import Levine.ChartWalshData.Pivot5_2828
+import Levine.ChartWalshData.Pivot5_2898
+import Levine.ChartWalshData.Pivot5_2899
+import Levine.ChartWalshData.Pivot5_2911
+import Levine.ChartWalshData.Pivot5_2917
+import Levine.ChartWalshData.Pivot5_2933
+import Levine.ChartWalshData.Pivot5_2938
+import Levine.ChartWalshData.Pivot5_2943
+import Levine.ChartWalshData.Pivot5_2946
+import Levine.ChartWalshData.Pivot5_2986
+import Levine.ChartWalshData.Pivot5_30
+import Levine.ChartWalshData.Pivot5_3081
+import Levine.ChartWalshData.Pivot5_3112
+import Levine.ChartWalshData.Pivot5_315
+import Levine.ChartWalshData.Pivot5_3185
+import Levine.ChartWalshData.Pivot5_3198
+import Levine.ChartWalshData.Pivot5_3307
+import Levine.ChartWalshData.Pivot5_3339
+import Levine.ChartWalshData.Pivot5_3407
+import Levine.ChartWalshData.Pivot5_3418
+import Levine.ChartWalshData.Pivot5_3672
+import Levine.ChartWalshData.Pivot5_3728
+import Levine.ChartWalshData.Pivot5_3737
+import Levine.ChartWalshData.Pivot5_3802
+import Levine.ChartWalshData.Pivot5_3805
+import Levine.ChartWalshData.Pivot5_3845
+import Levine.ChartWalshData.Pivot5_3874
+import Levine.ChartWalshData.Pivot5_3876
+import Levine.ChartWalshData.Pivot5_3916
+import Levine.ChartWalshData.Pivot5_3922
+import Levine.ChartWalshData.Pivot5_403
+import Levine.ChartWalshData.Pivot5_4137
+import Levine.ChartWalshData.Pivot5_4253
+import Levine.ChartWalshData.Pivot5_4338
+import Levine.ChartWalshData.Pivot5_4348
+import Levine.ChartWalshData.Pivot5_504
+import Levine.ChartWalshData.Pivot5_514
+import Levine.ChartWalshData.Pivot5_519
+import Levine.ChartWalshData.Pivot5_520
+import Levine.ChartWalshData.Pivot5_703
+import Levine.ChartWalshData.Pivot5_902
+import Levine.ChartWalshData.Pivot5_905
+import Levine.ChartWalshData.PivotBatch5_1206
+import Levine.ChartWalshData.PivotBatch5_1312
+import Levine.ChartWalshData.PivotBatch5_1769
+import Levine.ChartWalshData.PivotBatch5_2691
+import Levine.ChartWalshData.PivotBatch5_287
+import Levine.ChartWalshData.PivotBatch5_2944
+import Levine.ChartWalshData.PivotBatch5_2954
+import Levine.ChartWalshData.PivotBatch5_3124
+import Levine.ChartWalshData.PivotBatch5_3451
+import Levine.ChartWalshData.PivotBatch5_3454
+import Levine.ChartWalshData.PivotBatch5_3582
+import Levine.ChartWalshData.PivotBatch5_388
+import Levine.ChartWalshData.PivotBatch5_3908
+import Levine.ChartWalshData.PivotBatch5_4104
+import Levine.ChartWalshData.PivotBatch5_4106
+import Levine.ChartWalshData.Polar5_1070
+import Levine.ChartWalshData.Polar5_1073
+import Levine.ChartWalshData.Polar5_1211
+import Levine.ChartWalshData.Polar5_1389
+import Levine.ChartWalshData.Polar5_1520
+import Levine.ChartWalshData.Polar5_1893
+import Levine.ChartWalshData.Polar5_1922
+import Levine.ChartWalshData.Polar5_1970
+import Levine.ChartWalshData.Polar5_2095
+import Levine.ChartWalshData.Polar5_2110
+import Levine.ChartWalshData.Polar5_2116
+import Levine.ChartWalshData.Polar5_2487
+import Levine.ChartWalshData.Polar5_2490
+import Levine.ChartWalshData.Polar5_2581
+import Levine.ChartWalshData.Polar5_2689
+import Levine.ChartWalshData.Polar5_2941
+import Levine.ChartWalshData.Polar5_3147
+import Levine.ChartWalshData.Polar5_3411
+import Levine.ChartWalshData.Polar5_3746
+import Levine.ChartWalshData.Polar5_3776
+import Levine.ChartWalshData.Polar5_3779
+import Levine.ChartWalshData.Polar5_381
+import Levine.ChartWalshData.Polar5_4114
+import Levine.ChartWalshData.Polar5_4168
+import Levine.ChartWalshData.Polar5_524
+import Levine.ChartWalshData.SignedPivot5_1191
+import Levine.ChartWalshData.SignedPivot5_1478
+import Levine.ChartWalshData.SignedPivot5_1592
+import Levine.ChartWalshData.SignedPivot5_1836
+import Levine.ChartWalshData.SignedPivot5_22
+import Levine.ChartWalshData.SignedPivot5_3273
+import Levine.ChartWalshData.SignedPivot5_38
+import Levine.ChartWalshData.SignedPivot5_3812
+import Levine.ChartWalshData.SignedPivot5_596
+import Levine.ChartWalshData.SignedPivotBatch5_1885
+import Levine.ChartWalshData.SignedPivotBatch5_2973
+import Levine.ChartWalshData.SignedPivotBatch5_3180
+import Levine.ChartWalshData.SignedPivotBatch5_4126
+import Levine.ChartWalshData.SignedPivotBatch5_4143
+import Levine.ChartWalshData.SignedPivotBatch5_993
+import Levine.ChartWalshData.StreamCompact5_1184
+import Levine.ChartWalshData.StreamCompact5_1673
+import Levine.ChartWalshData.StreamCompact5_174
+import Levine.ChartWalshData.StreamCompact5_1820
+import Levine.ChartWalshData.StreamCompact5_1928
+import Levine.ChartWalshData.StreamCompact5_1992
+import Levine.ChartWalshData.StreamCompact5_1993
+import Levine.ChartWalshData.StreamCompact5_2363
+import Levine.ChartWalshData.StreamCompact5_2543
+import Levine.ChartWalshData.StreamCompact5_2757
+import Levine.ChartWalshData.StreamCompact5_2759
+import Levine.ChartWalshData.StreamCompact5_302
+import Levine.ChartWalshData.StreamCompact5_3065
+import Levine.ChartWalshData.StreamCompact5_3459
+import Levine.ChartWalshData.StreamCompact5_35
+import Levine.ChartWalshData.StreamCompact5_39
+import Levine.ChartWalshData.StreamCompact5_445
+import Levine.ChartWalshData.StreamCompact5_634
+import Levine.ChartWalshData.StreamCompact5_942
+
+namespace Levine.OldMiddleRankFive
+open SpaceCensus PhysicalChartRanks MiddleRankIndex
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+set_option Elab.async false
+
+def pivot : Verified 5 := Verified.ofList [
+      Verified.single ChartWalshPrice.Compact5_2866.checked,
+      Verified.single ChartWalshPrice.Compact5_1042.checked,
+      Verified.single ChartWalshPrice.Compact5_1564.checked,
+      Verified.single ChartWalshPrice.Compact5_1234.checked,
+      Verified.single ChartWalshPrice.Mixed5_1210.checked,
+      Verified.single ChartWalshPrice.Mixed5_1293.checked,
+      Verified.single ChartWalshPrice.Mixed5_1367.checked,
+      Verified.single ChartWalshPrice.Mixed5_1379.checked,
+      Verified.single ChartWalshPrice.Mixed5_1392.checked,
+      Verified.single ChartWalshPrice.Mixed5_1400.checked,
+      Verified.single ChartWalshPrice.Mixed5_1529.checked,
+      Verified.single ChartWalshPrice.Mixed5_1532.checked,
+      Verified.single ChartWalshPrice.Mixed5_1645.checked,
+      Verified.single ChartWalshPrice.Mixed5_1705.checked,
+      Verified.single ChartWalshPrice.Mixed5_1707.checked,
+      Verified.single ChartWalshPrice.Mixed5_1718.checked,
+      Verified.single ChartWalshPrice.Mixed5_2162.checked,
+      Verified.single ChartWalshPrice.Mixed5_2568.checked,
+      Verified.single ChartWalshPrice.Mixed5_2577.checked,
+      Verified.single ChartWalshPrice.Mixed5_2931.checked,
+      Verified.single ChartWalshPrice.Mixed5_2963.checked,
+      Verified.single ChartWalshPrice.Mixed5_3041.checked,
+      Verified.single ChartWalshPrice.Mixed5_3048.checked,
+      Verified.single ChartWalshPrice.Mixed5_3107.checked,
+      Verified.single ChartWalshPrice.Mixed5_3406.checked,
+      Verified.single ChartWalshPrice.Mixed5_3545.checked,
+      Verified.single ChartWalshPrice.Mixed5_3611.checked,
+      Verified.single ChartWalshPrice.Mixed5_3614.checked,
+      Verified.single ChartWalshPrice.Mixed5_3644.checked,
+      Verified.single ChartWalshPrice.Mixed5_3718.checked,
+      Verified.single ChartWalshPrice.Mixed5_3772.checked,
+      Verified.single ChartWalshPrice.Mixed5_3814.checked,
+      Verified.single ChartWalshPrice.Mixed5_3856.checked,
+      Verified.single ChartWalshPrice.Mixed5_3913.checked,
+      Verified.single ChartWalshPrice.Mixed5_4186.checked,
+      Verified.single ChartWalshPrice.Mixed5_4189.checked,
+      Verified.single ChartWalshPrice.Mixed5_4265.checked,
+      Verified.single ChartWalshPrice.Mixed5_610.checked,
+      Verified.single ChartWalshPrice.Mixed5_720.checked,
+      Verified.single ChartWalshPrice.Mixed5_730.checked,
+      Verified.single ChartWalshPrice.Mixed5_809.checked,
+      Verified.single ChartWalshPrice.Mixed5_891.checked,
+      Verified.single ChartWalshPrice.Mixed5_1031.checked,
+      Verified.single ChartWalshPrice.Mixed5_1908.checked,
+      Verified.single ChartWalshPrice.Mixed5_1368.checked,
+      Verified.single ChartWalshPrice.Mixed5_3987.checked,
+      Verified.single ChartWalshPrice.Mixed5_2492.checked,
+      Verified.single ChartWalshPrice.Mixed5_3217.checked,
+      Verified.single ChartWalshPrice.Mixed5_1672.checked,
+      Verified.single ChartWalshPrice.Mixed5_4314.checked,
+      Verified.single ChartWalshPrice.Mixed5_1675.checked,
+      Verified.single ChartWalshPrice.Mixed5_2690.checked,
+      Verified.single ChartWalshPrice.Mixed5_1241.checked,
+      Verified.single ChartWalshPrice.Mixed5_2397.checked,
+      Verified.single ChartWalshPrice.Mixed5_1921.checked,
+      Verified.single ChartWalshPrice.Mixed5_2936.checked,
+      Verified.single ChartWalshPrice.Mixed5_3342.checked,
+      Verified.single ChartWalshPrice.Mixed5_2573.checked,
+      Verified.single ChartWalshPrice.Mixed5_4290.checked,
+      Verified.single ChartWalshPrice.Mixed5_2622.checked,
+      Verified.single ChartWalshPrice.Mixed5_341.checked,
+      Verified.single ChartWalshPrice.Mixed5_2784.checked,
+      Verified.single ChartWalshPrice.Mixed5_3748.checked,
+      Verified.single ChartWalshPrice.Mixed5_3548.checked,
+      Verified.single ChartWalshPrice.Mixed5_3276.checked,
+      Verified.single ChartWalshPrice.Mixed5_4240.checked,
+      Verified.single ChartWalshPrice.Mixed5_3652.checked,
+      Verified.single ChartWalshPrice.Mixed5_3329.checked,
+      Verified.single ChartWalshPrice.Mixed5_4107.checked,
+      Verified.single ChartWalshPrice.Mixed5_1258.checked,
+      Verified.single ChartWalshPrice.Mixed5_2232.checked,
+      Verified.single ChartWalshPrice.Mixed5_1415.checked,
+      Verified.single ChartWalshPrice.Mixed5_417.checked,
+      Verified.single ChartWalshPrice.Mixed5_1764.checked,
+      Verified.single ChartWalshPrice.Mixed5_732.checked,
+      Verified.single ChartWalshPrice.Mixed5_4120.checked,
+      Verified.single ChartWalshPrice.Mixed5_971.checked,
+      Verified.single ChartWalshPrice.Mixed5_2655.checked,
+      Verified.single ChartWalshPrice.Pivot5_1015.checked,
+      Verified.single ChartWalshPrice.Pivot5_1088.checked,
+      Verified.single ChartWalshPrice.Pivot5_1092.checked,
+      Verified.single ChartWalshPrice.Pivot5_1095.checked,
+      Verified.single ChartWalshPrice.Pivot5_1109.checked,
+      Verified.single ChartWalshPrice.Pivot5_1113.checked,
+      Verified.single ChartWalshPrice.Pivot5_1194.checked,
+      Verified.single ChartWalshPrice.Pivot5_1239.checked,
+      Verified.single ChartWalshPrice.Pivot5_1338.checked,
+      Verified.single ChartWalshPrice.Pivot5_1397.checked,
+      Verified.single ChartWalshPrice.Pivot5_1466.checked,
+      Verified.single ChartWalshPrice.Pivot5_1471.checked,
+      Verified.single ChartWalshPrice.Pivot5_1497.checked,
+      Verified.single ChartWalshPrice.Pivot5_1530.checked,
+      Verified.single ChartWalshPrice.Pivot5_1548.checked,
+      Verified.single ChartWalshPrice.Pivot5_1554.checked,
+      Verified.single ChartWalshPrice.Pivot5_1651.checked,
+      Verified.single ChartWalshPrice.Pivot5_1688.checked,
+      Verified.single ChartWalshPrice.Pivot5_1753.checked,
+      Verified.single ChartWalshPrice.Pivot5_1774.checked,
+      Verified.single ChartWalshPrice.Pivot5_1977.checked,
+      Verified.single ChartWalshPrice.Pivot5_2025.checked,
+      Verified.single ChartWalshPrice.Pivot5_2097.checked,
+      Verified.single ChartWalshPrice.Pivot5_224.checked,
+      Verified.single ChartWalshPrice.Pivot5_2284.checked,
+      Verified.single ChartWalshPrice.Pivot5_2285.checked,
+      Verified.single ChartWalshPrice.Pivot5_2324.checked,
+      Verified.single ChartWalshPrice.Pivot5_2332.checked,
+      Verified.single ChartWalshPrice.Pivot5_2357.checked,
+      Verified.single ChartWalshPrice.Pivot5_2501.checked,
+      Verified.single ChartWalshPrice.Pivot5_2502.checked,
+      Verified.single ChartWalshPrice.Pivot5_2511.checked,
+      Verified.single ChartWalshPrice.Pivot5_2533.checked,
+      Verified.single ChartWalshPrice.Pivot5_2603.checked,
+      Verified.single ChartWalshPrice.Pivot5_2701.checked,
+      Verified.single ChartWalshPrice.Pivot5_2736.checked,
+      Verified.single ChartWalshPrice.Pivot5_274.checked,
+      Verified.single ChartWalshPrice.Pivot5_276.checked,
+      Verified.single ChartWalshPrice.Pivot5_2761.checked,
+      Verified.single ChartWalshPrice.Pivot5_2787.checked,
+      Verified.single ChartWalshPrice.Pivot5_2793.checked,
+      Verified.single ChartWalshPrice.Pivot5_2828.checked,
+      Verified.single ChartWalshPrice.Pivot5_2898.checked,
+      Verified.single ChartWalshPrice.Pivot5_2899.checked,
+      Verified.single ChartWalshPrice.Pivot5_2911.checked,
+      Verified.single ChartWalshPrice.Pivot5_2917.checked,
+      Verified.single ChartWalshPrice.Pivot5_2933.checked,
+      Verified.single ChartWalshPrice.Pivot5_2938.checked,
+      Verified.single ChartWalshPrice.Pivot5_2943.checked,
+      Verified.single ChartWalshPrice.Pivot5_2946.checked,
+      Verified.single ChartWalshPrice.Pivot5_2986.checked,
+      Verified.single ChartWalshPrice.Pivot5_30.checked,
+      Verified.single ChartWalshPrice.Pivot5_3081.checked,
+      Verified.single ChartWalshPrice.Pivot5_3112.checked,
+      Verified.single ChartWalshPrice.Pivot5_315.checked,
+      Verified.single ChartWalshPrice.Pivot5_3185.checked,
+      Verified.single ChartWalshPrice.Pivot5_3198.checked,
+      Verified.single ChartWalshPrice.Pivot5_3307.checked,
+      Verified.single ChartWalshPrice.Pivot5_3339.checked,
+      Verified.single ChartWalshPrice.Pivot5_3407.checked,
+      Verified.single ChartWalshPrice.Pivot5_3418.checked,
+      Verified.single ChartWalshPrice.Pivot5_3672.checked,
+      Verified.single ChartWalshPrice.Pivot5_3728.checked,
+      Verified.single ChartWalshPrice.Pivot5_3737.checked,
+      Verified.single ChartWalshPrice.Pivot5_3802.checked,
+      Verified.single ChartWalshPrice.Pivot5_3805.checked,
+      Verified.single ChartWalshPrice.Pivot5_3845.checked,
+      Verified.single ChartWalshPrice.Pivot5_3874.checked,
+      Verified.single ChartWalshPrice.Pivot5_3876.checked,
+      Verified.single ChartWalshPrice.Pivot5_3916.checked,
+      Verified.single ChartWalshPrice.Pivot5_3922.checked,
+      Verified.single ChartWalshPrice.Pivot5_403.checked,
+      Verified.single ChartWalshPrice.Pivot5_4137.checked,
+      Verified.single ChartWalshPrice.Pivot5_4253.checked,
+      Verified.single ChartWalshPrice.Pivot5_4338.checked,
+      Verified.single ChartWalshPrice.Pivot5_4348.checked,
+      Verified.single ChartWalshPrice.Pivot5_504.checked,
+      Verified.single ChartWalshPrice.Pivot5_514.checked,
+      Verified.single ChartWalshPrice.Pivot5_519.checked,
+      Verified.single ChartWalshPrice.Pivot5_520.checked,
+      Verified.single ChartWalshPrice.Pivot5_703.checked,
+      Verified.single ChartWalshPrice.Pivot5_902.checked,
+      Verified.single ChartWalshPrice.Pivot5_905.checked,
+      Verified.single ChartWalshPrice.Pivot5_1206.checked,
+      Verified.single ChartWalshPrice.Pivot5_2680.checked,
+      Verified.single ChartWalshPrice.Pivot5_1312.checked,
+      Verified.single ChartWalshPrice.Pivot5_4296.checked,
+      Verified.single ChartWalshPrice.Pivot5_431.checked,
+      Verified.single ChartWalshPrice.Pivot5_1769.checked,
+      Verified.single ChartWalshPrice.Pivot5_1339.checked,
+      Verified.single ChartWalshPrice.Pivot5_2691.checked,
+      Verified.single ChartWalshPrice.Pivot5_1542.checked,
+      Verified.single ChartWalshPrice.Pivot5_3572.checked,
+      Verified.single ChartWalshPrice.Pivot5_4332.checked,
+      Verified.single ChartWalshPrice.Pivot5_287.checked,
+      Verified.single ChartWalshPrice.Pivot5_2008.checked,
+      Verified.single ChartWalshPrice.Pivot5_2870.checked,
+      Verified.single ChartWalshPrice.Pivot5_2944.checked,
+      Verified.single ChartWalshPrice.Pivot5_2762.checked,
+      Verified.single ChartWalshPrice.Pivot5_3698.checked,
+      Verified.single ChartWalshPrice.Pivot5_3719.checked,
+      Verified.single ChartWalshPrice.Pivot5_2954.checked,
+      Verified.single ChartWalshPrice.Pivot5_3325.checked,
+      Verified.single ChartWalshPrice.Pivot5_3526.checked,
+      Verified.single ChartWalshPrice.Pivot5_3256.checked,
+      Verified.single ChartWalshPrice.Pivot5_3124.checked,
+      Verified.single ChartWalshPrice.Pivot5_2906.checked,
+      Verified.single ChartWalshPrice.Pivot5_3451.checked,
+      Verified.single ChartWalshPrice.Pivot5_1804.checked,
+      Verified.single ChartWalshPrice.Pivot5_2100.checked,
+      Verified.single ChartWalshPrice.Pivot5_3454.checked,
+      Verified.single ChartWalshPrice.Pivot5_1822.checked,
+      Verified.single ChartWalshPrice.Pivot5_1617.checked,
+      Verified.single ChartWalshPrice.Pivot5_3582.checked,
+      Verified.single ChartWalshPrice.Pivot5_1569.checked,
+      Verified.single ChartWalshPrice.Pivot5_3809.checked,
+      Verified.single ChartWalshPrice.Pivot5_3524.checked,
+      Verified.single ChartWalshPrice.Pivot5_388.checked,
+      Verified.single ChartWalshPrice.Pivot5_2099.checked,
+      Verified.single ChartWalshPrice.Pivot5_3908.checked,
+      Verified.single ChartWalshPrice.Pivot5_1174.checked,
+      Verified.single ChartWalshPrice.Pivot5_1264.checked,
+      Verified.single ChartWalshPrice.Pivot5_4104.checked,
+      Verified.single ChartWalshPrice.Pivot5_2756.checked,
+      Verified.single ChartWalshPrice.Pivot5_4169.checked,
+      Verified.single ChartWalshPrice.Pivot5_2649.checked,
+      Verified.single ChartWalshPrice.Pivot5_4106.checked,
+      Verified.single ChartWalshPrice.Pivot5_3453.checked,
+      Verified.single ChartWalshPrice.Pivot5_3979.checked,
+      Verified.single ChartWalshPrice.Pivot5_3350.checked,
+      Verified.single ChartWalshPrice.Polar5_1070.checked,
+      Verified.single ChartWalshPrice.Polar5_1073.checked,
+      Verified.single ChartWalshPrice.Polar5_1211.checked,
+      Verified.single ChartWalshPrice.Polar5_1389.checked,
+      Verified.single ChartWalshPrice.Polar5_1520.checked,
+      Verified.single ChartWalshPrice.Polar5_1893.checked,
+      Verified.single ChartWalshPrice.Polar5_1922.checked,
+      Verified.single ChartWalshPrice.Polar5_1970.checked,
+      Verified.single ChartWalshPrice.Polar5_2095.checked,
+      Verified.single ChartWalshPrice.Polar5_2110.checked,
+      Verified.single ChartWalshPrice.Polar5_2116.checked,
+      Verified.single ChartWalshPrice.Polar5_2487.checked,
+      Verified.single ChartWalshPrice.Polar5_2490.checked,
+      Verified.single ChartWalshPrice.Polar5_2581.checked,
+      Verified.single ChartWalshPrice.Polar5_2689.checked,
+      Verified.single ChartWalshPrice.Polar5_2941.checked,
+      Verified.single ChartWalshPrice.Polar5_3147.checked,
+      Verified.single ChartWalshPrice.Polar5_3411.checked,
+      Verified.single ChartWalshPrice.Polar5_3746.checked,
+      Verified.single ChartWalshPrice.Polar5_3776.checked,
+      Verified.single ChartWalshPrice.Polar5_3779.checked,
+      Verified.single ChartWalshPrice.Polar5_381.checked,
+      Verified.single ChartWalshPrice.Polar5_4114.checked,
+      Verified.single ChartWalshPrice.Polar5_4168.checked,
+      Verified.single ChartWalshPrice.Polar5_524.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_1191.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_1478.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_1592.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_1836.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_22.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_3273.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_38.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_3812.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_596.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_1885.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_1931.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_1606.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_4059.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_2973.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_1035.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_916.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_4283.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_3180.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_373.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_1739.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_227.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_4126.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_2693.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_2643.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_2053.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_4143.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_958.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_3351.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_3037.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_993.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_674.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_2338.checked,
+      Verified.single ChartWalshPrice.SignedPivot5_436.checked,
+      Verified.single ChartWalshPrice.StreamCompact5_1184.checked,
+      Verified.single ChartWalshPrice.StreamCompact5_1673.checked,
+      Verified.single ChartWalshPrice.StreamCompact5_174.checked,
+      Verified.single ChartWalshPrice.StreamCompact5_1820.checked,
+      Verified.single ChartWalshPrice.StreamCompact5_1928.checked,
+      Verified.single ChartWalshPrice.StreamCompact5_1992.checked,
+      Verified.single ChartWalshPrice.StreamCompact5_1993.checked,
+      Verified.single ChartWalshPrice.StreamCompact5_2363.checked,
+      Verified.single ChartWalshPrice.StreamCompact5_2543.checked,
+      Verified.single ChartWalshPrice.StreamCompact5_2757.checked,
+      Verified.single ChartWalshPrice.StreamCompact5_2759.checked,
+      Verified.single ChartWalshPrice.StreamCompact5_302.checked,
+      Verified.single ChartWalshPrice.StreamCompact5_3065.checked,
+      Verified.single ChartWalshPrice.StreamCompact5_3459.checked,
+      Verified.single ChartWalshPrice.StreamCompact5_35.checked,
+      Verified.single ChartWalshPrice.StreamCompact5_39.checked,
+      Verified.single ChartWalshPrice.StreamCompact5_445.checked,
+      Verified.single ChartWalshPrice.StreamCompact5_634.checked,
+      Verified.single ChartWalshPrice.StreamCompact5_942.checked]
+end Levine.OldMiddleRankFive

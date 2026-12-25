@@ -1,0 +1,18 @@
+import Levine.RankSixSigned.Terminal446Repair.Payload
+
+namespace Levine.RankSixSigned.Terminal446Repair
+
+open LowSigned GradientPacked SpaceCensus SpaceCensus.Packed
+open SignedStarTerminal.Chunked
+set_option maxRecDepth 65536
+set_option exponentiation.threshold 32768
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+def rows02 : List (ℕ × ℕ) := [(2064, 32), (2061, 33), (2179, 34), (2175, 35), (2817, 36), (2815, 37), (2929, 38), (2925, 39), (11, 40), (2063, 41), (2181, 42), (2176, 43), (1131, 44), (2813, 45), (2927, 46), (2923, 47)]
+
+def planes02 : Planes := [0x0, 0x72449772284ca4ec180d340d18055d93b6ec9fda8572c5d283360aa0eaa80aa8ddbb388d87160bb6e752cb52bd5af8cc43b66a80708d302d26ccaf5a1552f552500db00d5005d993c5d285729fdab6ec073642a06ea842a8a4ec284c97727244f5521552af5a26cc6a882a2830251913f8ccbd5acb52e7525113ddb36228871e, 0x257b2dbf14ad757b693bac6d3b73f737ad7b29bff5bf506955b3b97375fbf93b0d3fa0cd6c4081968e6c673ac4890ddb1396b64020cdc5bb2b7e462c60090cc9f33b3ffbe9730d375069f5bf29bfad7bf5b37973bc6d713b757b14ad2dbf257b0cc96009462c2b7e859e2048ac6501970ddbc489673a8e6c819764e1b2485f9e, 0x9c242777c776353720c4f64572ccad5fdca190c1cee1a281a8c941ff92c113f7be611b738dde2868ac808c64bce19c01195bc3de2840f261e1135756f1f247371b52e157015a935fa224fd779064ef379ec93269c5d3286106a1c7d314e19c811d3798c10d568820a84041f69bfb7269f532e6e1e557f680415ad77f70c5e640, 0xef7efb7efd7efb7e7f5efe4c6d5eff5eefdadcc9fddacec9fffac8c9edfadac98cecbfdf9ccdafde98cdafde88ccbfff11fef7fe20ecf7dfe5fef7fef5fef7ffe95aff5efb5adf5efd7eff7eef7eff7eedfa5e49fffa4c49f9dacec9ebdadcc98cccbfff9ccdafde9ccd23de8cec33dff5fef3ffe5fef3fec5fef7dff4ecf7fe, 0x8100810081008180a101b380a100a10005233700053137000537370005253773134000733350017333500173334000ee010801df1308001a0108010a01080004a500a104a520a100810081008100810005a1b70005b3b7000531370005233773334000733350017333dc017313cc000a0108001a0108013a0108000b130801, 0x0, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff, 0x0, 0x0]
+
+theorem price_ok02 : (pairChunk input.layout bank rows02 == planes02) = true := by kernel_check_true
+
+end Levine.RankSixSigned.Terminal446Repair
