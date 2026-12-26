@@ -1,0 +1,116 @@
+import Levine.ChartWalshData.SignedPivot5_2143Batched.Batch002
+
+namespace Levine.ChartWalshPrice.SignedPivot5_2143
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+theorem packet0_ok : packet0.valid 5 2143 ledger0.rates = true :=
+  Section.Fast.valid
+    (by kernel_check_true : Section.Fast.check 5 2143 ledger0.rates packet0 = true)
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot5_2143
+
+namespace Levine.ChartWalshPrice.SignedPivot5_2143
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def block0 : Section.Block 5 2143 := ⟨ledger0, packet0, ⟨packet0_ok⟩⟩
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot5_2143
+
+namespace Levine.ChartWalshPrice.SignedPivot5_2143
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+theorem paid0 : Section.Scores.paid block0 = true :=
+  by kernel_check_true
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot5_2143
+
+namespace Levine.ChartWalshPrice.SignedPivot5_2143
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def extendPacket1 := widen 9 5 0
+
+def packet1 : Section.Packet :=
+  ⟨5, masks 9 5 [0x197019701970197019701970197019701970197019700a5013d00a701620092015600a600910071009600e500d400d300d30173007301710071007300710091, 0x6d0178017800fc001c00fb00990028002800f90099005901e800d600d400d400e2], 3, ![
+    ⟨extendPacket1 0x300030003000300030003000300030003000300030002006a009200010005000100010002000201b600020001000300360004000400020006017900860004, extendPacket1 0x3333333333333333333333333333333333333333333366661896746255552d2d5555555566666666686a6666555533331e4a7878787866661e1e4f810c1e7878⟩,
+    ⟨extendPacket1 0x810081008100810081008100810081008100810081008101f1004801b1010901b901b90192008c016000d0009300d101410042009e00d0008a002901ff0108, extendPacket1 0x47554755475547554755475547554755475547554755475522017ea023214ef55ca15ca1104215f8655013242137467130556746739a13240be62a85439f1ba0⟩,
+    ⟨extendPacket1 0x10101010101010101010101010101010101010101010100011c018400c700fc00cc00cc01af01f500ad01dd01fc01d5019f008301f201dd01f301d401d600fe, extendPacket1 0x31753175317531753175317531753175317531753175642063dc0e58586b148c14d814d842bb5a7940fd25a970ac5a2942ef2133113225a944670f7c691a72ea⟩], [
+    ⟨8, [
+      ⟨extendPacket1 0x300030003000300030003000300030003000300030002019b011600c701f501b801b8003d008e00ad000200010003019f004600040002008a01fd01ff0004, extendPacket1 0x10001000100010001000100010001000100010001000100030005000400060003000300060003000400010001000100040003000100010002000600020001, extendPacket1 0x330033003300330033003300330033003300330033006602a803030484850500924092410890186002d42420550211240a10c0c6018424201860078410a4848⟩,
+      ⟨extendPacket1 0x8100810081008100810081008100810081008100810081011c01cc017601f001740174003f017b01cd01df01fd01d601a900c5009e01df017f008401d601f6, extendPacket1 0x20002000200020002000200020002000200020002000200040006000600070007000700070007000600050005000500050007000200050007000700040006, extendPacket1 0x5500550055005500550055005500550055005500550055061803030484850500924092410890186002d42420550211240a10c0c6018424201860078410a4848⟩,
+      ⟨extendPacket1 0x82008200820082008200820082008200820082008200830176011600c701f501b801b8003d008e00ad000200010003019f004600040002008a01fd01ff0004, extendPacket1 0x30003000300030003000300030003000300030003000300050005000400060003000300060003000400010001000100040003000100010002000600020001, extendPacket1 0x6060606060606060606060606060606060606060606021214b000000000000000000000000000000000000000000000000000000000000000000000000000000⟩,
+      ⟨extendPacket1 0x18001800180018001800180018001800180018001800181019b011600c701f501b801b8003d008e00ad000200010003019f004600040002008a01fd01ff0004, extendPacket1 0x60006000600060006000600060006000600060006000600030005000400060003000300060003000400010001000100040003000100010002000600020001, extendPacket1 0x66006600660066006600660066006600660066006600221100000000000000000000000000000000000000000000000000000000000000000000000000000000⟩], [
+      ⟨0, 1, extendPacket1 0x5379537953795379537953795379537953795379537923e109b433780063445a249a2698120b403102dd2121422c502c03ce2121642e212125c50c3c39305c0f⟩,
+      ⟨0, 2, extendPacket1 0x2409240924092409240924092409240924092409240926c96da10290212116320d870f8509cb04b636504376067665e250e529cc009b437602c238fc11555549⟩,
+      ⟨1, 2, extendPacket1 0x56035603560356035603560356035603560356035603245b32160052499905280d330f312f4665a62a652036470430b41a4a246c047d6034379c4c804d1e1855⟩]⟩]⟩
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot5_2143
+
+namespace Levine.ChartWalshPrice.SignedPivot5_2143
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+theorem packet1_ok : packet1.valid 5 2143 ledger0.rates = true :=
+  Section.Fast.valid
+    (by kernel_check_true : Section.Fast.check 5 2143 ledger0.rates packet1 = true)
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot5_2143
+
+namespace Levine.ChartWalshPrice.SignedPivot5_2143
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def block1 : Section.Block 5 2143 := ⟨ledger0, packet1, ⟨packet1_ok⟩⟩
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot5_2143

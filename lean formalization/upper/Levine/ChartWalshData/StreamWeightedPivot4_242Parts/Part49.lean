@@ -1,0 +1,33 @@
+import Levine.ChartWalshData.StreamWeightedPivot4_242Parts.Part49Image49
+import Levine.ChartWalshData.StreamWeightedPivot4_242Parts.Part49Image50
+import Levine.ChartWalshData.StreamWeightedPivot4_242Parts.Part49Image51
+import Levine.ChartWalshData.StreamWeightedPivot4_242Parts.Part49Image52
+import Levine.ChartWalshData.StreamWeightedPivot4_242Parts.Part49Image53
+import Levine.ChartWalshData.StreamWeightedPivot4_242Parts.Part49Image54
+import Levine.ChartWalshData.StreamWeightedPivot4_242Parts.Part49Image55
+import Levine.ChartWalshData.StreamWeightedPivot4_242Parts.Part49Image56
+import Levine.ChartWalshData.StreamWeightedPivot4_242Parts.Part49Image57
+import Levine.ChartWalshData.StreamWeightedPivot4_242Parts.Part49Image58
+import Levine.ChartWalshData.StreamWeightedPivot4_242Parts.Part49Image59
+import Levine.ChartWalshData.StreamWeightedPivot4_242Parts.Part49Image60
+import Levine.ChartWalshData.StreamWeightedPivot4_242Parts.Part49Image61
+import Levine.ChartWalshData.StreamWeightedPivot4_242Parts.Part49Image62
+import Levine.ChartWalshData.StreamWeightedPivot4_242Parts.Part49Image63
+import Levine.ChartWalshData.StreamWeightedPivot4_242Parts.Part49Image64
+import Levine.ChartWalshData.StreamWeightedPivot4_242Parts.Part49Image65
+import Levine.ChartWalshData.StreamWeightedPivot4_242Parts.Part49Image66
+import Levine.ChartWalshData.StreamWeightedPivot4_242Parts.TestImage
+
+namespace Levine.ChartWalshPrice.StreamWeightedPivot4_242
+open Adaptive SpaceCensus
+
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+open GraphCutSpan.Kernel ChartWalsh.Intervals
+
+theorem part49 : Segment testImage 49 67 :=
+  (combine (combine (combine (combine part49Image49 part49Image50) (combine part49Image51 part49Image52)) (combine (combine part49Image53 part49Image54) (combine part49Image55 (combine part49Image56 part49Image57)))) (combine (combine (combine part49Image58 part49Image59) (combine part49Image60 part49Image61)) (combine (combine part49Image62 part49Image63) (combine part49Image64 (combine part49Image65 part49Image66)))))
+
+end Levine.ChartWalshPrice.StreamWeightedPivot4_242

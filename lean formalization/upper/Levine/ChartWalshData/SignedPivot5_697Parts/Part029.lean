@@ -1,0 +1,38 @@
+import Levine.ChartWalshData.SignedPivot5_697Parts.Part028
+
+namespace Levine.ChartWalshPrice.SignedPivot5_697
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def extendPacket3 := widen 9 3 0
+
+def packet3 : Section.Packet :=
+  ⟨3, masks 9 3 [0x16c016c016c016c01e8006300b20000], 3, ![
+    ⟨extendPacket3 0x10001000100010001000300010001, extendPacket3 0x55555555555555555555333355555555⟩,
+    ⟨extendPacket3 0x20002000200020002000400080002, extendPacket3 0x6666666666666666666678787f806666⟩,
+    ⟨extendPacket3 0xc000c000c000c0004000800120004, extendPacket3 0x7f807f807f807f878787f8066627878⟩], [
+    ⟨16, [
+      ⟨extendPacket3 0x20002000200020004000300010003, extendPacket3 0x20002000200020004000100010003, extendPacket3 0x66006600660066006060003355002222⟩,
+      ⟨extendPacket3 0x30003000300030005000400090005, extendPacket3 0x30003000300030005000200030005, extendPacket3 0x3300330033003300282830302a802828⟩,
+      ⟨extendPacket3 0xe000e000e000e0006000700120007, extendPacket3 0x60006000600060006000300040007, extendPacket3 0x61806180618061800a0a480366000a0a⟩,
+      ⟨extendPacket3 0xf000f000f000f00070008001a0003, extendPacket3 0x70007000700070007000400060003, extendPacket3 0x34803480348034804242780019800000⟩], [
+      ⟨0, 1, extendPacket3 0xf000f000f000f022da51b379ca5028⟩,
+      ⟨0, 2, extendPacket3 0x37e237e237e237e24e281850168846a0⟩,
+      ⟨1, 2, extendPacket3 0x58505850585058504d9869126bdd7e2b⟩]⟩,
+    ⟨16, [
+      ⟨extendPacket3 0x10001000100010001000b00080002, extendPacket3 0x10001000100010001000500020002, extendPacket3 0x5500550055005500550004b078004422⟩,
+      ⟨extendPacket3 0xc000c000c000c0002000c00130004, extendPacket3 0x40004000400040002000600050004, extendPacket3 0x7800780078007804422007830035028⟩,
+      ⟨extendPacket3 0xd000d000d000d0003000f001b0006, extendPacket3 0x50005000500050003000700070006, extendPacket3 0x5280528052805280112204c84803140a⟩], [
+      ⟨0, 1, extendPacket3 0xf000f000f000f0151256787e015028⟩,
+      ⟨0, 2, extendPacket3 0x37e237e237e237e246a05028168846a0⟩,
+      ⟨1, 2, extendPacket3 0x5850585058505850451016a26c16002a⟩]⟩]⟩
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot5_697

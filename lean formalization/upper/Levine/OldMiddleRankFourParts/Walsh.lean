@@ -1,0 +1,138 @@
+import Levine.MiddleRankIndex
+import Levine.ChartWalshData.Row4_3498
+import Levine.ChartWalshData.Adaptive4_1102
+import Levine.ChartWalshData.Adaptive4_3270
+import Levine.ChartWalshData.Adaptive4_4648
+import Levine.ChartWalshData.Adaptive4_5278
+import Levine.ChartWalshData.Group4_2043
+import Levine.ChartWalshData.Group4_4818
+import Levine.ChartWalshData.Group4_2700
+import Levine.ChartWalshData.Group4_2564
+import Levine.ChartWalshData.Group4_5107
+import Levine.ChartWalshData.Group4_4982
+import Levine.ChartWalshData.Group4_4547
+import Levine.ChartWalshData.Group4_2647
+import Levine.ChartWalshData.Group4_3530
+import Levine.ChartWalshData.Group4_5065
+import Levine.ChartWalshData.Group4_5012
+import Levine.ChartWalshData.Group4_3115
+import Levine.ChartWalshData.Group4_4002
+import Levine.ChartWalshData.Group4_2704
+import Levine.ChartWalshData.Group4_880
+import Levine.ChartWalshData.Group4_1802
+
+namespace Levine.OldMiddleRankFour
+open SpaceCensus PhysicalChartRanks MiddleRankIndex
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+set_option Elab.async false
+
+def walsh : Verified 4 := Verified.ofList [
+      Verified.single ChartWalshPrice.checked4_3498,
+      Verified.single ChartWalshPrice.Adaptive.checked4_1102,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3270,
+      Verified.single ChartWalshPrice.Adaptive.checked4_4648,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5278,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2043,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2135,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2744,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2828,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3136,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3279,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3753,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3777,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3878,
+      Verified.single ChartWalshPrice.Adaptive.checked4_4790,
+      Verified.single ChartWalshPrice.Adaptive.checked4_4818,
+      Verified.single ChartWalshPrice.Adaptive.checked4_4825,
+      Verified.single ChartWalshPrice.Adaptive.checked4_4853,
+      Verified.single ChartWalshPrice.Adaptive.checked4_4915,
+      Verified.single ChartWalshPrice.Adaptive.checked4_4955,
+      Verified.single ChartWalshPrice.Adaptive.checked4_4986,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5116,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5368,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5474,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5912,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2700,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3100,
+      Verified.single ChartWalshPrice.Adaptive.checked4_640,
+      Verified.single ChartWalshPrice.Adaptive.checked4_4267,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3131,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3836,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5400,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2564,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2877,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3132,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3798,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5272,
+      Verified.single ChartWalshPrice.Adaptive.checked4_4854,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5107,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5248,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5766,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3297,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3769,
+      Verified.single ChartWalshPrice.Adaptive.checked4_4710,
+      Verified.single ChartWalshPrice.Adaptive.checked4_4982,
+      Verified.single ChartWalshPrice.Adaptive.checked4_4785,
+      Verified.single ChartWalshPrice.Adaptive.checked4_4991,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5277,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2900,
+      Verified.single ChartWalshPrice.Adaptive.checked4_4885,
+      Verified.single ChartWalshPrice.Adaptive.checked4_4547,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5038,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3797,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5949,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5753,
+      Verified.single ChartWalshPrice.Adaptive.checked4_1533,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2647,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3604,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3765,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2938,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3768,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3997,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3530,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3846,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2948,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5638,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3117,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3573,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5065,
+      Verified.single ChartWalshPrice.Adaptive.checked4_1297,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5950,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3154,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3822,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5683,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5012,
+      Verified.single ChartWalshPrice.Adaptive.checked4_434,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5048,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2340,
+      Verified.single ChartWalshPrice.Adaptive.checked4_1875,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2528,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3115,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3298,
+      Verified.single ChartWalshPrice.Adaptive.checked4_481,
+      Verified.single ChartWalshPrice.Adaptive.checked4_206,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3119,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3617,
+      Verified.single ChartWalshPrice.Adaptive.checked4_4002,
+      Verified.single ChartWalshPrice.Adaptive.checked4_1215,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2835,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2935,
+      Verified.single ChartWalshPrice.Adaptive.checked4_4592,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5682,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2704,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2974,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5749,
+      Verified.single ChartWalshPrice.Adaptive.checked4_833,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2478,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5751,
+      Verified.single ChartWalshPrice.Adaptive.checked4_880,
+      Verified.single ChartWalshPrice.Adaptive.checked4_5746,
+      Verified.single ChartWalshPrice.Adaptive.checked4_2482,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3254,
+      Verified.single ChartWalshPrice.Adaptive.checked4_4660,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3638,
+      Verified.single ChartWalshPrice.Adaptive.checked4_1802,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3658,
+      Verified.single ChartWalshPrice.Adaptive.checked4_3039]
+end Levine.OldMiddleRankFour

@@ -1,0 +1,1 @@
+import Levine.ChartWalshData.SignedPivot5_2572Batched.Batch010

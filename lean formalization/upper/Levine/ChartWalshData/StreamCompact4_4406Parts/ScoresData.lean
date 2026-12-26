@@ -1,0 +1,18 @@
+import Levine.ChartWalshIntervals
+import Levine.ChartWalshCompact
+import Levine.ChartWalshPeak
+import Levine.LocalDoublePolarData.Star4406
+import Levine.Quotient.Archive.Dims4
+
+namespace Levine.ChartWalshPrice.StreamCompact4_4406
+open Adaptive SpaceCensus
+
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+def scores : GraphCutSpan.Peaks := ⟨0xff033cccccdf0f13ec3ff0000003c3cdc330ff0f0f1cccdff00c33c3c3c0000, 0xc00ce818d7bfff976b3ce87e7dbe3ffddffce818ebbfffaba9fcd7bf7e7f0000, 0xdfffffffdffefff67dffffff7fff3ffccffffffffbfeffeeffffd7be7e7e0000, 0x2000000020000008800000008000c0022000000004000010000028408180fffe⟩
+
+
+
+end Levine.ChartWalshPrice.StreamCompact4_4406

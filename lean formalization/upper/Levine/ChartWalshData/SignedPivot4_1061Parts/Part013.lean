@@ -1,0 +1,17 @@
+import Levine.ChartWalshData.SignedPivot4_1061Parts.Part012
+
+namespace Levine.ChartWalshPrice.SignedPivot4_1061
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def rate0_1 : Section.Common := Section.Common.byCols 4 16 ![0x8a0000000000000000000000a8a8a088a2, 0x48800000000000000000000040c0000ccc4, 0x40200000000000000000000042400004046, 0x80000000000000000000000080f0f0f0f0, 0x12000000000000000000000000525a5a5a, 0x28383c3c, 0x9200000000000000000000000082929696, 0x400000000000000000000000400dd00dd00, 0x4020000000000000000000004a055a055a2, 0x208010c4, 0x200000000000000000000002088209866, 0x800fe00ff0, 0x1a000000000000000000000008a55aa55a, 0x800000000000000000000000cc338c33c, 0x1200000000000000000000000469926996]
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot4_1061

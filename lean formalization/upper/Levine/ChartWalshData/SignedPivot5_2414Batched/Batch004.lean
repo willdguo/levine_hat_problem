@@ -1,0 +1,180 @@
+import Levine.ChartWalshData.SignedPivot5_2414Batched.Batch003
+
+namespace Levine.ChartWalshPrice.SignedPivot5_2414
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+theorem paid1 : Section.Scores.paid block1 = true :=
+  by kernel_check_true
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot5_2414
+
+namespace Levine.ChartWalshPrice.SignedPivot5_2414
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def extendPacket2 := widen 9 4 0
+
+def packet2 : Section.Packet :=
+  ⟨4, masks 9 4 [0x1dd01dd01dd01dd01dd01dd01dd001e0039013200bb003700b50093009201be], 8, ![
+    ⟨extendPacket2 0x132013201320132013201320132003901320031003901d10132017101d10031, extendPacket2 0x22022202220222022202220222022a81220255012a8108412202100108415501⟩,
+    ⟨extendPacket2 0x171017101710171017101710171013200ec01a401a4019200f1010401040132, extendPacket2 0x100110011001100110011001100122021e88240824083a424c213c483c482202⟩,
+    ⟨extendPacket2 0xec00ec00ec00ec00ec00ec00ec00ec00390008007a014801480148014801a4, extendPacket2 0x1e881e881e881e881e881e881e881e882a817f8018823a803a803a803a802408⟩,
+    ⟨extendPacket2 0x158015801580158015801580158015801580132015800b00190013201320150, extendPacket2 0x3a843a843a843a843a843a843a843a843a8422023a8418445c24220222024504⟩,
+    ⟨extendPacket2 0x1c801c801c801c801c801c801c800800080015001c801a400240020002001c0, extendPacket2 0x2290229022902290229022902290181018104504229024087828005000505d10⟩,
+    ⟨extendPacket2 0x18001800180018001800180018001800180008000c800800100012001200180, extendPacket2 0x5c205c205c205c205c205c205c205c205c20181066a018104430446044605c20⟩,
+    ⟨extendPacket2 0x1e801e801e801e801e801e801e800a001e800c000a0018000a000b000b000a0, extendPacket2 0x22c022c022c022c022c022c022c0184022c0192018405c201840184418441840⟩,
+    ⟨extendPacket2 0x1400140014001400140014001400140014001e0014001400140014001400148, extendPacket2 0x4500450045004500450045004500450045005d40450045004500450045003a80⟩], [
+    ⟨16, [
+      ⟨extendPacket2 0x4300430043004300430043004300d500d500310039004301480148004c0006, extendPacket2 0x300030003000300030003000300050006000100010003000400040006001e, extendPacket2 0x30033003300330033003300330032409240955002a8030032a802a8004c80a0a⟩,
+      ⟨extendPacket2 0x6a006a006a006a006a006a006a006c006c0008004301480029004c01ab0024, extendPacket2 0x900090009000900090009000900140012000400050004000e0006000d0024, extendPacket2 0x180618061806180618061806180606180618780030032a80028504c810c22828⟩,
+      ⟨extendPacket2 0x2900290029002900290029002901d801d800f4001600290024001900240172, extendPacket2 0xa000a000a000a000a000a000a0018001800120016000d0010001500220032, extendPacket2 0x28502850285028502850285028520942094210c1e0002857800285050282222⟩,
+      ⟨extendPacket2 0x16001600160016001600160016016c016c006a002f006a000d006c00120006, extendPacket2 0x1500150015001500150015001500240022001c0017000e001e00160028001e, extendPacket2 0xa0a0a0a0a0a0a0a0a0a0a0a0a0a02a802a81806048318065005061844220000⟩,
+      ⟨extendPacket2 0x17a017a017a017a017a017a017a000d000d00160039004301480148004c0006, extendPacket2 0x31003100310031003100310031002d002e002a00010003000400040006001e, extendPacket2 0x4092409240924092409240924092002d002d140a000000000000000000000000⟩,
+      ⟨extendPacket2 0xa400a400a400a400a400a400a400d500d500310039004301480148004c0006, extendPacket2 0x3400340034003400340034003400050006000100010003000400040006001e, extendPacket2 0x6018601860186018601860186018000000000000000000000000000000000000⟩], [
+      ⟨0, 1, extendPacket2 0x307b307b307b307b307b307b307b0000000034b60ac5388b0000280615a40528⟩,
+      ⟨0, 2, extendPacket2 0x175b175b175b175b175b175b175b08f02208695a383c02c50000000002820000⟩,
+      ⟨0, 3, extendPacket2 0x25e025e025e025e025e025e025e28f722080528000008b70000000002820000⟩,
+      ⟨0, 4, extendPacket2 0x22d422d422d422d422d422d422d42208220800000ac500000000007c00000000⟩,
+      ⟨0, 5, extendPacket2 0x645e645e645e645e645e645e645e0727000019e40dd80000000000000dd80000⟩,
+      ⟨1, 2, extendPacket2 0x2820282028202820282028202820000028200001046307b5b9e028237ac208a⟩,
+      ⟨1, 3, extendPacket2 0x102d102d102d102d102d102d102d00002f1d208a000010b649d0000037d10282⟩,
+      ⟨1, 4, extendPacket2 0xdd8216f00000000051525de000009e5⟩,
+      ⟨1, 5, extendPacket2 0x28204cd000000000000000054f906bf⟩,
+      ⟨2, 3, extendPacket2 0x25a225a225a225a225a225a225a2252f00cd287a000002821a830000208a0528⟩,
+      ⟨2, 4, extendPacket2 0x8f008f008f008f008f008f008f00dd800001b661046000028470a0e0000296f⟩,
+      ⟨2, 5, extendPacket2 0x490c490c490c490c490c490c490c000005e503670ac50000000000000a0f043d⟩,
+      ⟨2, 7, extendPacket2 0xa72⟩,
+      ⟨3, 4, extendPacket2 0x87d083d0367000000000515000000000000⟩,
+      ⟨3, 5, extendPacket2 0xdd80dd80dd80dd80dd80dd80dd805a505e50282000000000000000043a20dd8⟩,
+      ⟨4, 5, extendPacket2 0x9e5⟩]⟩,
+    ⟨16, [
+      ⟨extendPacket2 0x86008600860086008600860086006a003900390086017e00f10039014800f4, extendPacket2 0xd000d000d000d000d000d000d000a00040005000e0016000200050004000c, extendPacket2 0x60606060606060606060606060618062a802a800606208a0c212a802a80210c⟩,
+      ⟨extendPacket2 0xf100f100f100f100f100f100f10086006a00270177001f017a017e017e0015, extendPacket2 0x22002200220022002200220022000e0009002b001f001f0025000e000e0025, extendPacket2 0xc210c210c210c210c210c210c21060618060a0a0a0a004b08a2208a208a0528⟩,
+      ⟨extendPacket2 0xb000b000b000b000b000b000b00060086001e00f10019002b001600160022, extendPacket2 0x33003300330033003300330033001e000b002e002100250047001a001a003a, extendPacket2 0x48034803480348034803480348030a0a0606208a0c2120c104830a0a0a0a2424⟩,
+      ⟨extendPacket2 0x2200220022002200220022002201ab000b0039000d017e00f10039014800f4, extendPacket2 0x39003900390039003900390039004300350005002b0016000200050004000c, extendPacket2 0x422442244224422442244224422410c204830000002d00000000000000000000⟩,
+      ⟨extendPacket2 0x86008600860086008600860086004c000f00390086017e00f10039014800f4, extendPacket2 0xd000d000d000d000d000d000d004400470005000e0016000200050004000c, extendPacket2 0x4c830030000000000000000000000000000⟩], [
+      ⟨0, 1, extendPacket2 0x12731273127312731273127312730a722a3505280847307b0f67280600000528⟩,
+      ⟨0, 2, extendPacket2 0x3857385738573857385738573857380600003ec40a7208f00000028200000528⟩,
+      ⟨0, 3, extendPacket2 0x2820282028202820282028202820282000007aa28cd10f10000000008f00000⟩,
+      ⟨0, 4, extendPacket2 0x282028202820282028202820282188c024f00002208056f0000000000000528⟩,
+      ⟨0, 5, extendPacket2 0x7760776077607760776077607760000024f1ccc0dd800470282000000000528⟩,
+      ⟨0, 6, extendPacket2 0x12fe208a000000000dd80282000000000000⟩,
+      ⟨1, 2, extendPacket2 0x776077607760776077607760776052812730dd8052808f01fab088c088d2635⟩,
+      ⟨1, 3, extendPacket2 0x2821f6626c525a2208a00002a8422750115⟩,
+      ⟨1, 4, extendPacket2 0x102d102d102d102d102d102d102d020f07670000208a272015e4088c088d0000⟩,
+      ⟨1, 5, extendPacket2 0x412041204120412041204120412000000f97244705282208000000000000043d⟩,
+      ⟨1, 6, extendPacket2 0xa721801000000000dd80515000000000000⟩,
+      ⟨2, 3, extendPacket2 0x2a242a242a242a242a242a242a2435de00000b9702350000000002820282043d⟩,
+      ⟨2, 4, extendPacket2 0x1505150515051505150515051505008d00cd00000847028200000000000025a2⟩,
+      ⟨2, 5, extendPacket2 0xd040d040d040d040d040d040d0400000d151a8300000282028200000000287a⟩,
+      ⟨2, 6, extendPacket2 0x15d9083d0000000000000282000000000000⟩,
+      ⟨2, 7, extendPacket2 0xa72⟩,
+      ⟨3, 4, extendPacket2 0x82c082c082c082c082c082c082c0000000000000000208a00000282028209e5⟩,
+      ⟨3, 5, extendPacket2 0x4c244c244c244c244c244c244c2400000000000000b7000000000000000009e5⟩,
+      ⟨4, 5, extendPacket2 0x528052805280528052805280528000000000000000000000de5000000000528⟩]⟩]⟩
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot5_2414
+
+namespace Levine.ChartWalshPrice.SignedPivot5_2414
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+theorem packet2_ok : packet2.valid 5 2414 ledger0.rates = true :=
+  Section.Fast.valid
+    (by kernel_check_true : Section.Fast.check 5 2414 ledger0.rates packet2 = true)
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot5_2414
+
+namespace Levine.ChartWalshPrice.SignedPivot5_2414
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def block2 : Section.Block 5 2414 := ⟨ledger0, packet2, ⟨packet2_ok⟩⟩
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot5_2414
+
+namespace Levine.ChartWalshPrice.SignedPivot5_2414
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+theorem paid2 : Section.Scores.paid block2 = true :=
+  by kernel_check_true
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot5_2414
+
+namespace Levine.ChartWalshPrice.SignedPivot5_2414
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def extendPacket3 := widen 9 0 0
+
+def packet3 : Section.Packet :=
+  ⟨0, masks 9 0 [0x1e8], 3, ![
+    ⟨extendPacket3 0x1, extendPacket3 0x5555⟩,
+    ⟨extendPacket3 0x2, extendPacket3 0x6666⟩,
+    ⟨extendPacket3 0x4, extendPacket3 0x7878⟩], [
+    ⟨16, [
+      ⟨extendPacket3 0x4, extendPacket3 0x4, extendPacket3 0x6060⟩,
+      ⟨extendPacket3 0x5, extendPacket3 0x5, extendPacket3 0x2828⟩,
+      ⟨extendPacket3 0x7, extendPacket3 0x7, extendPacket3 0x4848⟩], [
+      ⟨0, 1, extendPacket3 0x1068⟩,
+      ⟨0, 2, extendPacket3 0x6482⟩,
+      ⟨1, 2, extendPacket3 0x5c09⟩]⟩,
+    ⟨16, [
+      ⟨extendPacket3 0x1, extendPacket3 0x1, extendPacket3 0x5500⟩,
+      ⟨extendPacket3 0x2, extendPacket3 0x2, extendPacket3 0x4422⟩,
+      ⟨extendPacket3 0x3, extendPacket3 0x3, extendPacket3 0x1122⟩], [
+      ⟨0, 1, extendPacket3 0x3d3a⟩,
+      ⟨0, 2, extendPacket3 0x6482⟩,
+      ⟨1, 2, extendPacket3 0x4491⟩]⟩]⟩
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot5_2414
