@@ -57,7 +57,7 @@ def split(text, byte_limit, page_limit):
         elif line == "end" or line.startswith("end "):
             if not scope or line != closing(scope.pop()):
                 raise ValueError(f"scope mismatch at {line}")
-        elif line.startswith(("private def ", "private theorem ", "theorem ")):
+        elif line.startswith(("private def ", "private noncomputable def ", "private theorem ", "theorem ")):
             page = re.match(r"private theorem page\d+ :", line) is not None
             length = len(block.encode())
             if size and (size + length > byte_limit or (page and pages >= page_limit)):

@@ -17,6 +17,7 @@ from tempfile import TemporaryDirectory
 
 from adaptive_walsh import OUT, data
 from star_walsh import emit
+from image_walsh import SEPARATE_IMAGES
 from pack_chart import expand, replay_index
 
 
@@ -64,7 +65,8 @@ def propose(rank, keys, *, compact=False, use_pages=True):
                 stacked_occupancy=rank in (4, 5) and count >= 66,
                 lift_orbits=rank == 4 and count == 67,
                 page_descent=rank == 6 and count == 67,
-                partial_prices=rank == 6 and count == 67,
+                # Keep large three-dimensional image price checks separate.
+                partial_prices=rank == 6 and (count == 67 or key in SEPARATE_IMAGES),
                 priced_packets=True, share=True, orbit=True, image_orbits=True)
             # A chart with a known fixed-space search may also have a
             # shorter, purely numerical proof. Try the latter first.
