@@ -61,39 +61,56 @@ theorem upper (old : RequiredFor earlier) (rest : RequiredFor pending) :
 def rows (p : ℕ → ℕ → Bool) (r : ℕ) : ℕ :=
   ((List.range (Archive.count r)).filter (p r)).length
 
-private theorem countViaMask {r : ℕ} (lo : 4 ≤ r) (hi : r ≤ 6) (p : ℕ → Bool)
-    (q : ℕ → ℕ → Bool) (eq : ∀ k, q r k = (remaining r k && p k)) :
-    rows q r = ((List.range (Archive.count r)).filter
-      (fun k => (openBits r).testBit k && p k)).length := by
-  unfold rows
-  apply congrArg List.length
+/-- Enumerate the exact obligations for ranks four through six. Passing
+`true` selects earlier proofs still needed by the incremental build.
+Passing `false` selects the cases not present in any of the indices. -/
+def requestedKeys (old : Bool) (r : ℕ) : List ℕ :=
+  (List.range (Archive.count r)).filter fun k =>
+    (openBits r).testBit k &&
+      (!(mask r).testBit k && !(Replayed.mask r).testBit k) &&
+      ((previousBits r).testBit k == old)
+
+theorem requestedKeys_eq {r : ℕ} (lo : 4 ≤ r) (hi : r ≤ 6) (old : Bool) :
+    requestedKeys old r =
+      (List.range (Archive.count r)).filter (if old then earlier r else pending r) := by
+  have ne : r ≠ 3 := by omega
   apply List.filter_congr
   intro k hk
-  rw [eq, openBits_eq lo hi ⟨k, List.mem_range.mp hk⟩]
+  have h := openBits_eq lo hi ⟨k, List.mem_range.mp hk⟩
+  change remaining r k = _ at h
+  cases old <;> simp [earlier, pending, prior, unjoined, h, ne]
+
+theorem requestedKeys_nodup (old : Bool) (r : ℕ) : (requestedKeys old r).Nodup :=
+  List.nodup_range.filter _
+
+/-- No rank-three case is pending. This equivalence allows the next
+certificate search to work entirely with the enumerated archive IDs. -/
+theorem pending_iff :
+    RequiredFor pending ↔
+      ∀ r, 4 ≤ r → r ≤ 6 → ∀ k ∈ requestedKeys false r,
+        Checked (Archive.basis r k) := by
+  constructor
+  · intro h r lo hi k hk
+    rw [requestedKeys_eq lo hi] at hk
+    obtain ⟨mem, keep⟩ := List.mem_filter.mp hk
+    exact h r (by omega) hi ⟨k, List.mem_range.mp mem⟩ keep
+  · intro h r lo hi k keep
+    by_cases eq : r = 3
+    · simp [pending, prior, eq] at keep
+    have lo' : 4 ≤ r := by omega
+    apply h r lo' hi k.val
+    rw [requestedKeys_eq lo' hi]
+    exact List.mem_filter.mpr ⟨List.mem_range.mpr k.isLt, keep⟩
 
 private theorem pending_size {r n : ℕ} (lo : 4 ≤ r) (hi : r ≤ 6)
-    (computed : ((List.range (Archive.count r)).filter
-      (fun k => (openBits r).testBit k &&
-        ((!(mask r).testBit k && !(Replayed.mask r).testBit k) && !(previousBits r).testBit k))).length = n) :
-    rows pending r = n := by
-  have h : r ≠ 3 := by omega
-  refine (countViaMask lo hi (fun k =>
-    (!(mask r).testBit k && !(Replayed.mask r).testBit k) && !(previousBits r).testBit k) pending ?_).trans computed
-  intro k
-  simp [pending, unjoined, prior, h, Bool.and_assoc]
+    (computed : (requestedKeys false r).length = n) : rows pending r = n := by
+  rw [requestedKeys_eq lo hi] at computed
+  exact computed
 
-/-- These are exactly the earlier rows still requested by `upper`.
-Counting them separately detects overlaps with the new receipts. -/
 private theorem earlier_size {r n : ℕ} (lo : 4 ≤ r) (hi : r ≤ 6)
-    (computed : ((List.range (Archive.count r)).filter
-      (fun k => (openBits r).testBit k &&
-        ((!(mask r).testBit k && !(Replayed.mask r).testBit k) && (previousBits r).testBit k))).length = n) :
-    rows earlier r = n := by
-  have h : r ≠ 3 := by omega
-  refine (countViaMask lo hi (fun k =>
-    (!(mask r).testBit k && !(Replayed.mask r).testBit k) && (previousBits r).testBit k) earlier ?_).trans computed
-  intro k
-  simp [earlier, unjoined, prior, h, Bool.and_assoc]
+    (computed : (requestedKeys true r).length = n) : rows earlier r = n := by
+  rw [requestedKeys_eq lo hi] at computed
+  exact computed
 
 theorem earlier_three : rows earlier 3 = 419 := by
   have eq : earlier 3 = remaining 3 := by
@@ -101,33 +118,33 @@ theorem earlier_three : rows earlier 3 = 419 := by
     simp [earlier, unjoined, prior, mask, Replayed.mask]
   exact (congrArg (fun f => ((List.range (Archive.count 3)).filter f).length) eq).trans three_count
 
-theorem earlier_four : rows earlier 4 = 628 :=
+theorem earlier_four : rows earlier 4 = 590 :=
   earlier_size (by decide) (by decide) (by decide +kernel)
 
-theorem earlier_five : rows earlier 5 = 568 :=
+theorem earlier_five : rows earlier 5 = 542 :=
   earlier_size (by decide) (by decide) (by decide +kernel)
 
 theorem earlier_six : rows earlier 6 = 86 :=
   earlier_size (by decide) (by decide) (by decide +kernel)
 
 theorem earlier_total :
-    rows earlier 3 + rows earlier 4 + rows earlier 5 + rows earlier 6 = 1701 := by
+    rows earlier 3 + rows earlier 4 + rows earlier 5 + rows earlier 6 = 1637 := by
   rw [earlier_three, earlier_four, earlier_five, earlier_six]
 
 theorem pending_three : rows pending 3 = 0 := by
   simp [rows, pending, prior]
 
-theorem pending_four : rows pending 4 = 820 :=
+theorem pending_four : rows pending 4 = 736 :=
   pending_size (by decide) (by decide) (by decide +kernel)
 
-theorem pending_five : rows pending 5 = 832 :=
+theorem pending_five : rows pending 5 = 820 :=
   pending_size (by decide) (by decide) (by decide +kernel)
 
 theorem pending_six : rows pending 6 = 174 :=
   pending_size (by decide) (by decide) (by decide +kernel)
 
 theorem pending_total :
-    rows pending 3 + rows pending 4 + rows pending 5 + rows pending 6 = 1826 :=
+    rows pending 3 + rows pending 4 + rows pending 5 + rows pending 6 = 1730 :=
   by rw [pending_three, pending_four, pending_five, pending_six]
 
 theorem partition (r : ℕ) :
@@ -146,7 +163,7 @@ private theorem sum_parts {a b c d x y z w n m : ℕ}
 
 theorem unjoined_total :
     rows unjoined 3 + rows unjoined 4 + rows unjoined 5 + rows unjoined 6 =
-      1701 + 1826 := by
+      1637 + 1730 := by
   simp only [partition]
   exact sum_parts earlier_total pending_total
 

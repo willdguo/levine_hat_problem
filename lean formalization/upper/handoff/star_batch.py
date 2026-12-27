@@ -6,7 +6,7 @@ to compare the proposals to the checked-in module. Use --write for a new
 group. This is discovery only. Check the resulting Lean module and the
 axioms of its index before counting any of the cases.
 
-Use --audit-index to compare all imports with GraphBatch.lean. Add
+Use --audit-index to compare both proof indices with their imports. Add
 --replay to also regenerate every grouped proposal in a temporary folder.
 The comparison is a packaging test and is independent of Lean's proofs.
 """
@@ -17,6 +17,7 @@ from tempfile import TemporaryDirectory
 
 from adaptive_walsh import OUT, data
 from star_walsh import emit
+from pack_chart import expand, replay_index
 
 
 def propose(rank, keys):
@@ -26,10 +27,12 @@ def propose(rank, keys):
     with TemporaryDirectory() as tmp:
         for key in keys:
             count = len(rows[rank, key][2])
-            if count != 51 and (rank != 4 or count != 66):
+            if count != 51 and (rank not in (4, 5) or count != 66):
                 raise ValueError(f"unsupported image count {count} in {rank}/{key}")
             emit(rows, weights, rank, key, Path(tmp),
-                 frames=count == 66, stacked_occupancy=count == 66,
+                 frames=rank == 4 and count == 66,
+                 five_frames=rank == 5 and count == 66,
+                 stacked_occupancy=count == 66,
                  priced_packets=True, share=True, orbit=True, image_orbits=True)
             path = Path(tmp) / f"SignedPivot{rank}_{key}.lean"
             namespace = "namespace Levine.ChartWalshPrice."
@@ -95,7 +98,18 @@ def audit_index(replay):
                 raise ValueError(f"could not reproduce {path.name}")
     if expected != found:
         raise ValueError(f"index mismatch: {set(expected.items()) ^ set(found.items())}")
+    archived = replay_index()
+    shared = found.keys() & archived.keys()
+    if shared:
+        raise ValueError(f"replayed and new cases overlap: {sorted(shared)}")
+    parts = 0
+    for (rank, key), name in archived.items():
+        text, count = expand(name)
+        parts += count
+        if f"theorem checked : PhysicalChartRanks.Checked (Archive.basis {rank} {key})" not in text:
+            raise ValueError(f"missing archived theorem in {name}")
     print(f"Matched {len(found)} distinct chart proofs across {len(modules)} modules.")
+    print(f"Matched {len(archived)} separate archived charts across {parts} source files.")
 
 
 def main():

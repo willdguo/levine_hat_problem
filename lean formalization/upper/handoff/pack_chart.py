@@ -2,6 +2,7 @@
 
 The generated file retains all declarations, in dependency order. Only the
 import lines change. Check it with the same Lean version as the project.
+Use --index to pack all the charts named in GraphBatchReplayed.lean.
 No file in Levine is modified. Example from the upper project
 
     python3 -B handoff/pack_chart.py SignedPivot4_5857
@@ -58,9 +59,32 @@ def write_chart(name):
     return file, count
 
 
+def replay_index():
+    """Check that every replayed entry imports its original proof module."""
+    source = (ROOT / "Levine" / "GraphBatchReplayed.lean").read_text()
+    imports = re.findall(r"^import Levine\.ChartWalshData\.(\w+)$", source, re.M)
+    entries = re.findall(r"⟨(\d+), (SignedPivot(\d+)_(\d+))\.checked⟩", source)
+    found = {}
+    for key, name, rank, suffix in entries:
+        item = (int(rank), int(key))
+        if item in found or suffix != key:
+            raise ValueError(f"inconsistent replayed case {name}")
+        found[item] = name
+    if not found or len(found) != source.count(".checked⟩"):
+        raise ValueError("unrecognized replayed entry")
+    if sorted(imports) != sorted(found.values()):
+        raise ValueError("replayed imports differ from the proof index")
+    return found
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("name", nargs="+")
-    for key in parser.parse_args().name:
+    parser.add_argument("--index", action="store_true")
+    parser.add_argument("name", nargs="*")
+    args = parser.parse_args()
+    if args.index == bool(args.name):
+        parser.error("supply a list of names or --index")
+    keys = replay_index().values() if args.index else args.name
+    for key in keys:
         dest, n = write_chart(key)
         print(f"{n} source files -> {dest.relative_to(ROOT)}")
