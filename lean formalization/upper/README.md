@@ -13,9 +13,9 @@ Here a rule takes an entire infinite sequence of bits as input and returns a nat
 
 ## Proof status
 
-**December 27, 2026.** Lean has checked 551 more graph cases against the [new proof index](Levine/GraphBatch.lean). This includes [case 798 in dimension five](Levine/ChartWalshData/Mixed5_798.lean), which already had a proof file but was missing from the December 26 count. Across all batches, 2,288 of the original 3,882 cases have individual proofs. **1,594 cases still need proofs.**
+**December 27, 2026.** Lean has checked 652 more graph cases against the [new proof index](Levine/GraphBatch.lean). This includes [case 798 in dimension five](Levine/ChartWalshData/Mixed5_798.lean), which already had a proof file but was missing from the December 26 count. Across all batches, 2,389 of the original 3,882 cases have individual proofs. **1,493 cases still need proofs.**
 
-The [incremental build](Levine/GraphBatchCoverage.lean) uses the 551 new cases and [directly replays 134 earlier proofs](Levine/GraphBatchReplayed.lean) from the December 26 snapshot. Its theorem `GraphBatch.upper` still requires the other 1,603 earlier cases and the 1,594 pending cases. Lean checks both counts. The replayed cases are included in the original 1,737.
+The [incremental build](Levine/GraphBatchCoverage.lean) uses the 652 new cases and [directly replays 134 earlier proofs](Levine/GraphBatchReplayed.lean) from the December 26 snapshot. Its theorem `GraphBatch.upper` still requires the other 1,603 earlier cases and the 1,493 pending cases. Lean checks both counts. The replayed cases are included in the original 1,737.
 
 The [assembly proof](Levine/GraphBatchEarlier.lean) shows how to supply the earlier cases from rank three and the six archived indices for ranks four through six. Lean checked this implication, including the two rank-six overlaps. The [full build target](Levine/GraphBatchJoin.lean) applies it to the historical proof modules. **The full target has not been verified end to end.** It requires the archived dependency tree, including the rank-three certificates. Its intended conclusion still requires proofs of the pending cases.
 
@@ -36,11 +36,11 @@ A short-cut count and a weighted vertex-degree inequality give the first graph t
 | Quotient dimension | Original cases | Checked through Dec 26 | Added Dec 27 | Pending |
 | --- | ---: | ---: | ---: | ---: |
 | 3 | 419 | 419 | 0 | 0 |
-| 4 | 1,722 | 650 | 455 | 617 |
-| 5 | 1,478 | 582 | 90 | 806 |
+| 4 | 1,722 | 650 | 529 | 543 |
+| 5 | 1,478 | 582 | 117 | 779 |
 | 6 | 263 | 86 | 6 | 171 |
 | 7 | 0 | 0 | 0 | 0 |
-| **Total** | **3,882** | **1,737** | **551** | **1,594** |
+| **Total** | **3,882** | **1,737** | **652** | **1,493** |
 
 The [original counts](Levine/CurrentGraphCounts.lean) come from the graph predicate in the combined theorem. Lean [compares the open masks](Levine/GraphOpenMasks.lean) with that predicate at each archive ID in dimensions four through six. The [ordered index](Levine/OrderedGraphIndex.lean) attaches a proof to every bit used to discharge a case. Repeated IDs set the same bit.
 

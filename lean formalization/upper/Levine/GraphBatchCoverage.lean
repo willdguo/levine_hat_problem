@@ -134,17 +134,17 @@ theorem earlier_total :
 theorem pending_three : rows pending 3 = 0 := by
   simp [rows, pending, prior]
 
-theorem pending_four : rows pending 4 = 617 :=
+theorem pending_four : rows pending 4 = 543 :=
   pending_size (by decide) (by decide) (by decide +kernel)
 
-theorem pending_five : rows pending 5 = 806 :=
+theorem pending_five : rows pending 5 = 779 :=
   pending_size (by decide) (by decide) (by decide +kernel)
 
 theorem pending_six : rows pending 6 = 171 :=
   pending_size (by decide) (by decide) (by decide +kernel)
 
 theorem pending_total :
-    rows pending 3 + rows pending 4 + rows pending 5 + rows pending 6 = 1594 :=
+    rows pending 3 + rows pending 4 + rows pending 5 + rows pending 6 = 1493 :=
   by rw [pending_three, pending_four, pending_five, pending_six]
 
 theorem partition (r : ℕ) :
@@ -163,7 +163,7 @@ private theorem sum_parts {a b c d x y z w n m : ℕ}
 
 theorem unjoined_total :
     rows unjoined 3 + rows unjoined 4 + rows unjoined 5 + rows unjoined 6 =
-      1603 + 1594 := by
+      1603 + 1493 := by
   simp only [partition]
   exact sum_parts earlier_total pending_total
 

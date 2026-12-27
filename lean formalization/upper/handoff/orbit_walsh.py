@@ -3,8 +3,6 @@
 Every action is checked on a basis of the entire address space. The
 generated Lean guard also checks each proposed mask at lookup time.
 """
-from functools import cache
-
 import numpy as np
 
 from fixed_signed import stabilizer
@@ -42,21 +40,31 @@ def quotient(r, k, words, misses, pinned=()):
                for g, row in zip(group, maps, strict=True)]
     order = sorted(range(len(group)), key=lambda j: (len(actions[j][1]), j))
 
-    @cache
-    def zero(normal):
-        return np.array([(x & normal).bit_count() % 2 == 0 for x in range(len(words))])
+    # If a change of coordinates V acts on the cuts, an equation with
+    # normal z is taken to one with normal (V^-1)^T z. Two annihilators
+    # coincide exactly when their spaces of equations coincide.
+    dual_maps = []
+    for row in maps:
+        inv = np.argsort(row)
+        columns = [int(inv[1 << j]) for j in range(r + 4)]
+        transposed = [0]
+        for i in range(r + 4):
+            image = sum(((a >> i) & 1) << j for j, a in enumerate(columns))
+            transposed += [a ^ image for a in transposed]
+        dual_maps.append(transposed)
 
     used, known, targets, links = {}, {}, {}, {}
     # Fixed-space proofs have separate imports. Keep their input masks
     # even when two belong to the same orbit.
     assert set(pinned) <= misses.keys()
     for dual in [*pinned, *(d for d in misses if d not in pinned)]:
-        keep = np.ones(len(words), dtype=bool)
-        for normal in dual:
-            keep &= zero(normal)
-        active = np.flatnonzero(keep)
+        normals = {0}
+        for z in dual:
+            if z not in normals:
+                normals |= {a ^ z for a in normals}
+        normals.remove(0)
         for j in (() if dual in pinned else order):
-            key = frozenset(maps[j, active])
+            key = frozenset(map(dual_maps[j].__getitem__, normals))
             if key in known:
                 target = known[key]
                 break
@@ -65,7 +73,7 @@ def quotient(r, k, words, misses, pinned=()):
             assert actions[j] == ([], [])
             target = dual
             targets[dual] = len(targets)
-            known[frozenset(active)] = dual
+            known[frozenset(normals)] = dual
         links[dual] = (target, used.setdefault(j, len(used)))
     print(f"{r}/{k} orbit representatives {len(targets)} of {len(misses)}, "
           f"using {len(used)} coordinate changes", flush=True)
