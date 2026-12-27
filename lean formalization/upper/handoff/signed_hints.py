@@ -88,4 +88,8 @@ SIGNED = {
     # Chart 4/2394
     (17, 10880, 68, 30760, 12322, 21760):
         ((41, 17, 8, 0, 9, 49, 32, 0, 41, 17, 0, 36, 9, 49, 40), (1, 2, 4, 5, 0, 3)),
+    # Chart 6/62, dual (28,). The uniform price covers all 68 units of
+    # excess with 18 two-unit groups and 32 one-unit groups in this order.
+    (10881, 6786, 136, 31364, 16, 64, 256, 544, 1024):
+        ((1,) * 15, (3, 2, 0, 4, 7, 1, 5, 6, 8)),
 }

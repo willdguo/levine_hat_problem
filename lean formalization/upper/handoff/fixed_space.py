@@ -132,12 +132,21 @@ def split_ranges(slots, allowed, keep, first):
     return ranges + [(start, len(costs))]
 
 
+# Only opt in charts whose fixed searches use the wide simple checker.
+WIDE_SIMPLE = {(5, 1111)}
+
+
 def generate(r, k, dual, *, keep=None):
     name = module(r, k, dual)
     address = space(r, k, dual)
     mask = sum(1 << a for a in address.values())
-    slots, flats, layouts = search(address)
-    assert (3 <= r <= 4 or (r == 5 and keep is None)) and len(layouts) < 65536
+    wide = (r, k) in WIDE_SIMPLE
+    if wide:
+        import fixed_wide
+        slots, flats, layouts, keep, costs = fixed_wide.search(address, REPLAY)
+    else:
+        slots, flats, layouts = search(address)
+    assert (3 <= r <= 4 or (r == 5 and (keep is None or wide))) and len(layouts) < 65536
     buckets = ",\n  ".join(str(row) for row in slots)
     data = ",\n  ".join(str(row) for row in layouts)
     leaf = f"""private def index : LayoutIndex := {layout_index(layouts)}
@@ -157,7 +166,13 @@ theorem exact_row (s : List Nat) (pass : leaf s = true) : record (locate s) = s 
     parts = []
     proofs = []
     count = len(slots[0])
-    if keep is None:
+    if wide:
+        span = "GraphSpanWideSimple"
+        terminal = f"-- The active cuts separate the edge labels in {keep}."
+        final = f"(Table.guarded {keep} leaf)"
+        run = f"wideSimple_segment allowed possible {keep} target leaf"
+        parts, proofs = fixed_wide.proofs(keep, costs, REPLAY)
+    elif keep is None:
         span = "GraphSpanTarget"
         width = 4
         slot = "table.targetSlot allowed terminal"
@@ -175,7 +190,7 @@ theorem exact_row (s : List Nat) (pass : leaf s = true) : record (locate s) = s 
         terminal = "-- The selected edge labels are separated by cuts in this space."
         final = f"(Table.guarded {keep} leaf)"
         run = f"simple_segment (by decide) allowed possible {keep} target leaf"
-    for j in range(0, count, width):
+    for j in (() if wide else range(0, count, width)):
         parts.append(f"part{j}")
         ranges = split_ranges(slots, flats, keep, slots[0][j][0]) if width == 1 else []
         if ranges:

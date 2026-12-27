@@ -270,8 +270,14 @@ def generate(r, k, duals, groups=None):
     if r not in (4, 5):
         raise ValueError("expected a rank-four or rank-five chart")
     stem = f"Chart{r}_{k}"
+    separated = {}
+    if (r, k) in fixed.WIDE_SIMPLE:
+        import fixed_wide
+        separated = {fixed.module(r, k, d): fixed_wide.separation(fixed.space(r, k, d))
+                     for d in duals}
     if groups is None:
-        groups = [(fixed.module(r,k,d), fixed.search(fixed.space(r,k,d))[2]) for d in duals]
+        search = (lambda a: fixed_wide.search(a, fixed.REPLAY)) if separated else fixed.search
+        groups = [(fixed.module(r,k,d), search(fixed.space(r,k,d))[2]) for d in duals]
     targets, links = canonical(r, k, [s for _, layouts in groups for s in layouts])
     sources, files = local_certificates(stem, targets, r)
     published = sorted({-1-q for q, _, _ in links.values() if q < 0})
@@ -303,8 +309,12 @@ def generate(r, k, duals, groups=None):
   @segment _ {i} {stop-i} (by kernel_check_true)
 
 """
+        theorem = "safe"
+        if name in separated:
+            keep, tests = separated[name]
+            theorem = f"safeSimple {keep} {tests} (by kernel_check_true)"
         body += f"""theorem safe : Spaces.Safe {r} {k} (GraphCutSpan.Fixed.gate target) :=
-  FixedSpaces.safe (by decide) table tags valid leaf run rows locate exact_row
+  FixedSpaces.{theorem} (by decide) table tags valid leaf run rows locate exact_row
     route {stem}.select {fixed.REPLAY['combined'](parts)}
 """
         sources[name+"Routes"] = source(["Levine.FixedSpaces." + name + "Valid",

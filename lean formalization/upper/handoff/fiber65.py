@@ -1,4 +1,4 @@
-"""Generate small translated-cut certificates for chart 6/65.
+"""Generate translated-cut certificates for charts 6/65 and 6/1.
 
 Run with PYTHONPATH=handoff and a destination file. Each listed space
 is checked independently in Lean, including membership, the test lifts, all
@@ -18,6 +18,11 @@ CASES = {
     (36,): 4452, (84,): 4468, (260,): 4436, (644,): 4468,
     (38,): 4452, (154,): 4468, (586,): 4468, (172,): 4468, (): 4468,
 }
+# In chart 6/1 the first row needs three tracked edges. Two leave an
+# excess of four over the allowed sum of 1,536 on the sixteen fibers.
+CASES1 = {(17, 66, 83): 1360, (66, 28, 94): 1360}
+
+
 def edges(mask):
     return [e for e in range(15) if mask >> e & 1]
 
@@ -28,7 +33,8 @@ def span(tests):
     return out
 
 class Geometry:
-    def __init__(self, words, blocked):
+    def __init__(self, words, blocked, tracked=2):
+        self.tracked = tracked
         self.words = sorted(words)
         self.keep = 32767 ^ blocked
         self.drop = edges(blocked)
@@ -96,7 +102,7 @@ class Geometry:
         active = edges(o & ~self.keep)
         base = np.arange(1024)
         variants = []
-        for size in range(min(2,len(active))+1):
+        for size in range(min(self.tracked,len(active))+1):
             best = 2**16
             for selected in combinations(active,size):
                 p = self.profiles(o,selected)
@@ -143,7 +149,7 @@ def find_shapes(k=65,cases=CASES):
     for d,b in cases.items():
         key=tuple(sorted(w for w in fs.space(6,k,d) if not w & b))
         if key not in shapes:
-            shapes[key]=Geometry(key,b)
+            shapes[key]=Geometry(key,b,tracked=3 if k==1 else 2)
         shapes[key].add(k,d)
     for geo in shapes.values():
         geo.select()
@@ -166,7 +172,9 @@ theorem sound : geo.check = true := by kernel_check_true
 def ticket_source(geo, o, number):
     bill,selected=geo.tickets[o]
     free=[e for e in geo.drop if e not in selected]
-    first,second=(selected+(free[0],free[0]))[:2]
+    selectors = (selected + (free[0],) * geo.tracked)[:geo.tracked]
+    labels = ", ".join(map(str, selectors))
+    prefix = "Triple" if geo.tracked == 3 else ""
     lines=[f'private def free{number} : List Edge := {free}']
     names=[]
     for y,delta in enumerate(geo.deltas):
@@ -180,15 +188,16 @@ def ticket_source(geo, o, number):
             entry=f'Bridge.widen free{number} b{c}.original.profile {planes(table)} (by kernel_check_true)'
         lines.append(f'private def {name} : Bridge.Sheet free{number} :=\n  {entry}')
     lines.append(f"""private def tray{number} : Array (Bridge.Sheet free{number}) := #[{', '.join(names)}]
-private def packet{number} : Packet :=
-  ⟨{o}, free{number}, {first}, {second}, fun y => tray{number}[y.val]?.getD {names[0]}, {bill}⟩
-def t{number} : Ticket geo := ⟨packet{number}, by kernel_check_true⟩""")
+private def packet{number} : {prefix}Packet :=
+  ⟨{o}, free{number}, {labels}, fun y => tray{number}[y.val]?.getD {names[0]}, {bill}⟩
+def t{number} : {prefix}Ticket geo := ⟨packet{number}, by kernel_check_true⟩""")
     return '\n'.join(lines) + '\n'
 
 def single_row(k, geo, index, dual, addr, origins, skip):
     name=fs.module(6,k,dual)
     mask=sum(1<<v for v in addr.values())
     slot=0
+    suffix = "Triple" if geo.tracked == 3 else ""
     packet_numbers={o:i for i,o in enumerate(geo.tickets)}
     assert len(packet_numbers)<=64
     for o in origins:
@@ -208,15 +217,17 @@ private theorem fit : fits geo 6 {k} target ix = true := by kernel_check_true
 private def slot (x : PhysicalCutMasks.Cells 6) := ({hex(slot)} >>> (10*x.val))
 private def which (x : PhysicalCutMasks.Cells 6) := stock[(slot x / 16) % 64]?.getD t0
 private def offset (x : PhysicalCutMasks.Cells 6) : Phase := ⟨slot x % 16, Nat.mod_lt _ (by decide)⟩
-private theorem price : checked {k} target which offset = true := by kernel_check_true
+private theorem price : checked{suffix} {k} target which offset = true := by kernel_check_true
 
 theorem safe : Spaces.Safe 6 {k} (GraphCutSpan.Fixed.gate target) :=
-  FiberCut.safe (a:=geo) (which:=which) (offset:=offset) fit sound price
+  FiberCut.safe{suffix} (a:=geo) (which:=which) (offset:=offset) fit sound price
 
 end {name}
 """
 
 def generate(shapes, k=65, skip=False, module='Levine.FiberCut'):
+    if k == 1 and module == "Levine.FiberCut":
+        module = "Levine.FiberCutThree"
     extra = "" if skip else "\nimport Levine.RankThreeFastBracket\nimport Levine.LowSignedBrackets"
     text=[f"""import {module}{extra}
 
@@ -241,7 +252,8 @@ namespace Fiber{k}
             for j,o in enumerate(g.tickets):
                 text.append(ticket_source(g,o,j))
             refs=', '.join(f't{j}' for j in range(len(g.tickets)))
-            text.append(f'def stock : Array (Ticket geo) := #[{refs}]\n')
+            prefix = "Triple" if g.tracked == 3 else ""
+            text.append(f'def stock : Array ({prefix}Ticket geo) := #[{refs}]\n')
         text.append(f'end G{i}\n')
     text.append(f'end Fiber{k}\n')
     for i,g in enumerate(shapes):
@@ -253,22 +265,25 @@ namespace Fiber{k}
 def guard(r, k, words, exceptions, **options):
     """Keep the unpinned orbit schedule. Intercept only the residual representatives."""
     import section_batch
-    if (r,k) != (6,65) or not CASES.keys() <= exceptions.keys():
-        raise ValueError('Expected all of the residual tag spaces for the unpinned chart 6/65')
-    other = {d:value for d,value in exceptions.items() if d not in CASES}
+    cases = CASES1 if k == 1 else CASES
+    if r != 6 or k not in (1,65) or not cases.keys() <= exceptions.keys():
+        raise ValueError(f'Expected all residual spaces for chart {r}/{k}')
+    other = {d:value for d,value in exceptions.items() if d not in cases}
     original = section_batch.signed_cases(r,k,words,other,**options)
     body = 'namespace Remainder\n\n'+original+'end Remainder\n\n'
-    return fs.branch_guard(r,k,body,list(CASES),other,exceptions)
+    return fs.branch_guard(r,k,body,list(cases),other,exceptions)
 
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('output',type=Path)
+    cli.add_argument('--chart',type=int,choices=(1,65),default=65)
     cli.add_argument('--module',default='Levine.FiberCut')
     cli.add_argument('--geometry-only',action='store_true')
     cli.add_argument('--rows',nargs='+',type=int,choices=range(len(CASES)))
     args=cli.parse_args()
-    cases={k:b for i,(k,b) in enumerate(CASES.items()) if args.rows is None or i in args.rows}
-    shapes=find_shapes(cases=cases)
-    args.output.write_text(generate(shapes,skip=args.geometry_only,module=args.module))
+    source = CASES1 if args.chart == 1 else CASES
+    cases={k:b for i,(k,b) in enumerate(source.items()) if args.rows is None or i in args.rows}
+    shapes=find_shapes(k=args.chart,cases=cases)
+    args.output.write_text(generate(shapes,k=args.chart,skip=args.geometry_only,module=args.module))
     print(args.output,args.output.stat().st_size)

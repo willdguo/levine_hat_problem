@@ -68,15 +68,20 @@ def propose(rank, keys, *, compact=False, use_pages=True):
                 priced_packets=True, share=True, orbit=True, image_orbits=True)
             # A chart with a known fixed-space search may also have a
             # shorter, purely numerical proof. Try the latter first.
-            fixed = False
-            try:
-                emit(rows, weights, rank, key, Path(tmp), **options)
-            except ValueError as error:
-                from fixed_space import FIXED
-                if ((rank, key) not in FIXED or rank not in (4, 5) or count < 66 or
-                        not str(error).startswith("no loss certificate for ")):
-                    raise
-                fixed = True
+            # Case 4/2195 was checked with its graph search before the
+            # numerical search acquired a second solution. Retain the
+            # original choice so that replay matches the Lean source.
+            fixed = (rank, key) == (4, 2195)
+            if not fixed:
+                try:
+                    emit(rows, weights, rank, key, Path(tmp), **options)
+                except ValueError as error:
+                    from fixed_space import FIXED
+                    if ((rank, key) not in FIXED or rank not in (4, 5) or count < 66 or
+                            not str(error).startswith("no loss certificate for ")):
+                        raise
+                    fixed = True
+            if fixed:
                 emit(rows, weights, rank, key, Path(tmp), fixed=True, **options)
             path = Path(tmp) / f"SignedPivot{rank}_{key}.lean"
             namespace = "namespace Levine.ChartWalshPrice."
@@ -129,6 +134,51 @@ end {title}
     return OUT / f"{name}.lean", text
 
 
+def separate_chart(module):
+    """Follow the split rank-six proof and locate its one public theorem."""
+    match = re.fullmatch(r"SignedPivot6_(\d+)", module)
+    if not match:
+        raise ValueError(f"no chart proofs in {module}")
+    key = match[1]
+    root = "Levine.ChartWalshData." + module
+    namespace = "Levine.ChartWalshPrice." + module
+    expected = f"theorem checked : PhysicalChartRanks.Checked (Archive.basis 6 {key}) :="
+    visiting, seen = set(), set()
+    proofs = []
+
+    def visit(name):
+        if name in seen:
+            return
+        if name in visiting:
+            raise ValueError(f"cycle in {name}")
+        visiting.add(name)
+        path = OUT.joinpath(*name.split(".")[2:]).with_suffix(".lean")
+        scope = []
+        for line in path.read_text().splitlines():
+            if line.startswith("import Levine.ChartWalshData."):
+                target = line.removeprefix("import ")
+                if not re.fullmatch(re.escape(root) + r"[A-Z]\w*(?:\.\w+)+", target):
+                    raise ValueError(f"unexpected chart dependency {target}")
+                visit(target)
+            elif line.startswith("namespace "):
+                scope.append(line.split()[1])
+            elif line.startswith("end "):
+                scope.pop()
+            elif line.startswith("theorem checked "):
+                if ".".join(scope) != namespace or line != expected:
+                    raise ValueError(f"inconsistent chart theorem in {name}")
+                proofs.append(name)
+        if scope:
+            raise ValueError(f"unclosed namespace in {name}")
+        visiting.remove(name)
+        seen.add(name)
+
+    visit(root)
+    if len(proofs) != 1:
+        raise ValueError(f"expected one checked theorem for {module}")
+    return module, "6", key
+
+
 def audit_index(replay):
     """Ensure the modules contain precisely the cases in the index, once each."""
     source = (OUT.parent / "GraphBatch.lean").read_text()
@@ -151,7 +201,7 @@ def audit_index(replay):
             r"^namespace Levine\.ChartWalshPrice\.((?:Mixed|SignedPivot)(\d+)_(\d+))$",
             text, re.M)
         if not proofs:
-            raise ValueError(f"no chart proofs in {module}")
+            proofs = [separate_chart(module)]
         for name, rank, key in proofs:
             item = (int(rank), int(key))
             if item in found:
@@ -198,6 +248,10 @@ def main():
     keys = [first, *args.others]
     if len(keys) != len(set(keys)):
         parser.error("duplicate ID")
+    if args.write:
+        for key in keys:
+            if (OUT / f"SignedPivot{rank}_{key}.lean").is_file():
+                parser.error(f"the existing chart for {rank}/{key} already owns that theorem name")
     path, text = propose(rank, keys, compact=args.compact)
     if args.write:
         with path.open("x") as out:

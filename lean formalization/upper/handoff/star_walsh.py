@@ -496,7 +496,7 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
                 import section_batch
                 # The rank-six translation argument prices the exceptional
                 # spaces after the ordinary image and symmetry reductions.
-                if (r, k) == (6, 65) and page_descent:
+                if r == 6 and k in (1, 65) and page_descent:
                     from fiber65 import guard as signed_guard
                 else:
                     signed_guard = section_batch.signed_cases
@@ -549,7 +549,7 @@ private theorem valid : fastValid {r} {k} plan = true := by kernel_check_true
 private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
 
 {evidence}"""
-    if fixed or ((r, k) == (6, 65) and page_descent):
+    if fixed or (r == 6 and k in (1, 65) and page_descent):
         if (r, k) == (4, 307):
             imports = "".join("import Levine.FixedSpaces." + fixed_space.module(r, k, d) +
                               "Routes\n" for d in fixed_space.FIXED[r, k])

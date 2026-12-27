@@ -13,9 +13,9 @@ Here a rule takes an entire infinite sequence of bits as input and returns a nat
 
 ## Proof status
 
-**December 27, 2026.** Lean has checked 1,065 more graph cases against the [new proof index](Levine/GraphBatch.lean). This includes [case 798 in dimension five](Levine/ChartWalshData/Mixed5_798.lean), which already had a proof file but was missing from the December 26 count. Across all batches, 2,802 of the original 3,882 cases have individual proofs. **1,080 cases still need proofs.**
+**December 27, 2026.** Lean has checked 1,166 more graph cases against the [new proof index](Levine/GraphBatch.lean). This includes [case 798 in dimension five](Levine/ChartWalshData/Mixed5_798.lean), which already had a proof file but was missing from the December 26 count. Across all batches, 2,903 of the original 3,882 cases have individual proofs. **979 cases still need proofs.**
 
-The [incremental build](Levine/GraphBatchCoverage.lean) uses the 1,065 new cases and [directly replays 327 earlier proofs](Levine/GraphBatchReplayed.lean) from the December 26 snapshot. Its theorem `GraphBatch.upper` still requires the other 1,410 earlier cases and the 1,080 pending cases. Lean checks both counts. The replayed cases are included in the original 1,737.
+The [incremental build](Levine/GraphBatchCoverage.lean) uses the 1,166 new cases and [directly replays 374 earlier proofs](Levine/GraphBatchReplayed.lean) from the December 26 snapshot. Its theorem `GraphBatch.upper` still requires the other 1,363 earlier cases and the 979 pending cases. Lean checks both counts. The replayed cases are included in the original 1,737.
 
 The [assembly proof](Levine/GraphBatchEarlier.lean) shows how to supply the earlier cases from rank three and the six archived indices for ranks four through six. Lean checked this implication, including the two rank-six overlaps. The [full build target](Levine/GraphBatchJoin.lean) applies it to the historical proof modules. **The full target has not been verified end to end.** It requires the archived dependency tree, including the rank-three certificates. Its intended conclusion still requires proofs of the pending cases.
 
@@ -36,11 +36,11 @@ A short-cut count and a weighted vertex-degree inequality give the first graph t
 | Quotient dimension | Original cases | Checked through Dec 26 | Added Dec 27 | Pending |
 | --- | ---: | ---: | ---: | ---: |
 | 3 | 419 | 419 | 0 | 0 |
-| 4 | 1,722 | 650 | 709 | 363 |
-| 5 | 1,478 | 582 | 335 | 561 |
-| 6 | 263 | 86 | 21 | 156 |
+| 4 | 1,722 | 650 | 758 | 314 |
+| 5 | 1,478 | 582 | 379 | 517 |
+| 6 | 263 | 86 | 29 | 148 |
 | 7 | 0 | 0 | 0 | 0 |
-| **Total** | **3,882** | **1,737** | **1,065** | **1,080** |
+| **Total** | **3,882** | **1,737** | **1,166** | **979** |
 
 The [original counts](Levine/CurrentGraphCounts.lean) come from the graph predicate in the combined theorem. Lean [compares the open masks](Levine/GraphOpenMasks.lean) with that predicate at each archive ID in dimensions four through six. The [ordered index](Levine/OrderedGraphIndex.lean) attaches a proof to every bit used to discharge a case. Repeated IDs set the same bit.
 
@@ -156,9 +156,26 @@ The [parity test for case 65](Levine/FixedSpaces/Batch6_65.lean) divides the tab
 python3 -B handoff/polar_pages.py 6/65
 ```
 
+The new proof index counts each of the independently developed rank-six cases ([61](Levine/ChartWalshData/SignedPivot6_61.lean), [140](Levine/ChartWalshData/SignedPivot6_140.lean), [383](Levine/ChartWalshData/SignedPivot6_383.lean), [408](Levine/ChartWalshData/SignedPivot6_408.lean)) once. Their proofs span several files. The audit follows their imports to the theorem for the stated archive ID. The grouped proof generator does not regenerate those files. To check them with the original module boundaries, run
+
+```sh
+LEAN_NUM_THREADS=1 lake build Levine.ChartWalshData.SignedPivot6_61 Levine.ChartWalshData.SignedPivot6_140 Levine.ChartWalshData.SignedPivot6_383 Levine.ChartWalshData.SignedPivot6_408
+```
+
+The [graph search for case 1111 in dimension five](Levine/GraphSpanWideSimple.lean) discards a partial layout when two vertex stars already share two retained edges. The separation condition excludes every such layout. Lean proves that checking the surviving branches separately suffices for the full search. The [generator](handoff/fixed_wide.py) chooses where to split the work.
+
+The [rank-six page calculation](Levine/ChartWalshPageMerge.lean) groups the sixteen summands by the coordinates they use. Lean checks their labels, linear address maps and the bounds that prevent a carry from changing the next packed entry. The theorem `Merge.test_eq` identifies this calculation with the original test.
+
+[Two exceptional spaces in case 1 of dimension six](Levine/FixedSpaces/Chart6_1Relabel.lean) use the translated cuts with a [third tracked edge](Levine/FiberCutThree.lean). In the first space the best two-edge calculation found a sum four above the required bound. The three-edge calculation attains the bound exactly. Lean checks the inequality for both spaces. These two lemmas supply only part of the chart proof.
+
+```sh
+python3 -B handoff/fiber65.py --chart 1 .lake/CheckFibers1.lean
+cmp .lake/CheckFibers1.lean Levine/FixedSpaces/Chart6_1Relabel.lean
+```
+
 To check for duplicate case IDs across the new and replayed modules, run `python3 -B handoff/star_batch.py --audit-index`. Adding `--replay` regenerates the grouped proofs with NumPy in a temporary directory and compares them with the committed modules. The replay checks reproducibility. Lean checks the proof itself.
 
-The 327 earlier charts used directly in this build span 8,707 source files. For local verification, [pack_chart.py](handoff/pack_chart.py) combined each chart's private parts in dependency order and Lean checked the resulting module. The command `python3 -B handoff/pack_chart.py --index` reproduces these grouped sources in `.lake/packed`. Local checks used a compiled dependency cache. A regular build follows the original imports. To check the full historical assembly from those imports, run
+The 374 earlier charts used directly in this build span 10,341 source files. For local verification, [pack_chart.py](handoff/pack_chart.py) combined each chart's private parts in dependency order and Lean checked the resulting module. The command `python3 -B handoff/pack_chart.py --index` reproduces these grouped sources in `.lake/packed`. Local checks used a compiled dependency cache. A regular build follows the original imports. To check the full historical assembly from those imports, run
 
 ```sh
 LEAN_NUM_THREADS=1 lake build Levine.GraphBatchJoin
