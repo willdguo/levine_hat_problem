@@ -1,0 +1,86 @@
+import Levine.ChartWalshData.SignedPivot6_140Affine.Prefix002
+
+namespace Levine.ChartWalshPrice.SignedPivot6_140
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def fill := widen 10 5 0
+
+def blocks := masks 10 5 [
+  0x71007100710071007100710071007100710071007100710071007100710071007103d10071007103d1007103d10071007103d103b103d103b1001100710071,
+  0x1de01de01de01de01de01de01de01de01de01de01de01de01de01de01be02ca02ba03b80358032802a802a800c803b603260212021201c201a203d603d203d2,
+  0x32a02f801f8]
+
+def casesByBlock : System 4 :=
+  ⟨![
+  ⟨fill 0xd200d200d200d200d200d200d200d200d200d200d200d200d200d201d200e400e400e403d203d202d203d201d20071027100e400e400e400e4037903e403e4, fill 0x670267026702670267026702670267026702670267026702670267026102790879087908790279027f027902610255014d017908790879087908348167086708⟩,
+  ⟨fill 0x71007100710071007100710071007100710071007100710071007103e40271007101790071027100e4027100e4025000e40008000800080008018803710371, fill 0x5501550155015501550155015501550155015501550155015501550167084d0155012c8155014d0179084d017908184479087f807f807f807f8078a04b014b01⟩,
+  ⟨fill 0x1800180018001800180018001800180018001800180018001800180007102800280032803000300027102800179028003000271027101710171030003d203d2, fill 0x720072007200720072007200720072007200720072007200720072055011920192061901e001e004d0119202c8119201e004d014d01530153011e0079027902⟩,
+  ⟨fill 0x308030803080308030803080308030803080308030803080308030801800308030800000000000003200308030003000000018000d2018000d2000000000000, fill 0x618061806180618061806180618061806180618061806180618061800720618061800000000000001e1061801e001e0000000720670207206702000000000000⟩], [
+  ⟨0, 1, fill 0x22b022b022b022b022b022b022b022b022b022b022b022b022b022b0060130b428b421f21e001e000f9130b0000000001e0006010601000000001e0029022932⟩,
+  ⟨0, 2, fill 0x60016001600160016001600160016001600160016001600160016001251c600160012ae715390d391790600100001e0019aa15c615940bc60b9418f00b910b91⟩,
+  ⟨0, 3, fill 0x6010601060106010601060106010601060106010601060106010601431c000018010000000000000c6c0000212119aa00000bc60b9413c71395000000000000⟩,
+  ⟨1, 2, fill 0x431a431a431a431a431a431a431a431a431a431a431a431a431a431a22b6511e491e2b4c19aa19aa15c6511a1e0018010db3126c123e0c6c0c3e149123382308⟩,
+  ⟨1, 3, fill 0x251a251a251a251a251a251a251a251a251a251a251a251a251a251a0000291e311e0000000000000bc6291a0d26180100000000000000000000000000000000⟩,
+  ⟨2, 3, fill 0x231b231b231b231b231b231b231b231b231b231b231b231b231b231b431c291e291f00000000000007aa291a386a0d9e00000bc60b9415c61594000000000000⟩]⟩
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot6_140
+
+namespace Levine.ChartWalshPrice.SignedPivot6_140
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+theorem noGraph : casesByBlock.test 6 140 5 blocks = true := by kernel_check_true
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot6_140
+
+namespace Levine.ChartWalshPrice.SignedPivot6_140
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+def blockGate (a b : ℕ) := decide (a < 32) && (lane 10 a blocks == b)
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot6_140
+
+namespace Levine.ChartWalshPrice.SignedPivot6_140
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+namespace Representatives
+open LocalDoubleCut.Polar.Batch
+theorem blockGate_ok : Pivot.Spaces.Safe 6 140 blockGate :=
+  LocalDoubleCut.Polar.Batch.safe patterns6 casesByBlock noGraph
+
+
+
+
+end Representatives
+
+end Levine.ChartWalshPrice.SignedPivot6_140
