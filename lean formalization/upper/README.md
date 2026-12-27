@@ -13,9 +13,11 @@ Here a rule takes an entire infinite sequence of bits as input and returns a nat
 
 ## Proof status
 
-**December 27, 2026.** Lean has checked 211 more graph cases against the [new proof index](Levine/GraphBatch.lean). This includes [case 798 in dimension five](Levine/ChartWalshData/Mixed5_798.lean), which already had a proof file but was missing from the December 26 count. Across all batches, 1,948 of the original 3,882 cases have individual proofs. **1,934 cases still need proofs.**
+**December 27, 2026.** Lean has checked 319 more graph cases against the [new proof index](Levine/GraphBatch.lean). This includes [case 798 in dimension five](Levine/ChartWalshData/Mixed5_798.lean), which already had a proof file but was missing from the December 26 count. Across all batches, 2,056 of the original 3,882 cases have individual proofs. **1,826 cases still need proofs.**
 
-The [count theorems](Levine/GraphBatchCoverage.lean) split the 3,671 rows left after applying this batch into two disjoint sets. The theorem `GraphBatch.upper` has one hypothesis for each set. The first requires the 1,737 earlier cases to be assembled from their separate proofs. The second requires proofs of the 1,934 pending cases. A mistake in the December 26 list can only move a row between the two sets. It cannot remove a row from the proof.
+The [incremental build](Levine/GraphBatchCoverage.lean) uses the 319 new cases and [directly replays 36 earlier proofs](Levine/GraphBatchReplayed.lean) from the December 26 snapshot. Its theorem `GraphBatch.upper` still requires the other 1,701 earlier cases and the 1,826 pending cases. Lean checks both counts. The replayed cases are included in the original 1,737.
+
+The [assembly proof](Levine/GraphBatchEarlier.lean) shows how to supply the earlier cases from rank three and the six archived indices for ranks four through six. Lean checked this implication, including the two rank-six overlaps. The [full build target](Levine/GraphBatchJoin.lean) applies it to the historical proof modules. **The full target has not been verified end to end.** It requires the archived dependency tree, including the rank-three certificates. Its intended conclusion still requires proofs of the pending cases.
 
 **The unrestricted upper bound is still incomplete in Lean.** The theorem [`Levine.unrestrictedUpperBound_of_physicalRemainder`](Levine/UpperGraphCases.lean) has one hypothesis left. It asks for the classification of the high-scoring physical graphs above the remaining quotient representatives in dimensions three through six. Each graph uses at most thirty hats. The rules may depend on additional hats, and the two players may use different rules. [Remaining cases](Levine/PhysicalRemainder.lean) · [Physical classification](Levine/PhysicalChartPredicate.lean)
 
@@ -34,11 +36,11 @@ A short-cut count and a weighted vertex-degree inequality give the first graph t
 | Quotient dimension | Original cases | Checked through Dec 26 | Added Dec 27 | Pending |
 | --- | ---: | ---: | ---: | ---: |
 | 3 | 419 | 419 | 0 | 0 |
-| 4 | 1,722 | 650 | 168 | 904 |
-| 5 | 1,478 | 582 | 40 | 856 |
+| 4 | 1,722 | 650 | 252 | 820 |
+| 5 | 1,478 | 582 | 64 | 832 |
 | 6 | 263 | 86 | 3 | 174 |
 | 7 | 0 | 0 | 0 | 0 |
-| **Total** | **3,882** | **1,737** | **211** | **1,934** |
+| **Total** | **3,882** | **1,737** | **319** | **1,826** |
 
 The [original counts](Levine/CurrentGraphCounts.lean) come from the graph predicate in the combined theorem. Lean [compares the open masks](Levine/GraphOpenMasks.lean) with that predicate at each archive ID in dimensions four through six. The [ordered index](Levine/OrderedGraphIndex.lean) attaches a proof to every bit used to discharge a case. Repeated IDs set the same bit.
 
@@ -85,14 +87,16 @@ lake exe cache get
 sh check.sh
 ```
 
-The December 27 work has a separate build target. The [batch generator](handoff/star_batch.py) can reproduce the grouped certificates for inspection. The Lean build uses the committed proof files and does not run Python.
+The incremental work has a separate build target. The [batch generator](handoff/star_batch.py) can reproduce the grouped certificates for inspection. The Lean build uses the committed proof files and does not run Python.
 
 ```sh
-LEAN_NUM_THREADS=1 lake build Levine.GraphBatchCoverage
+LEAN_NUM_THREADS=1 lake build Levine.GraphBatchEarlier
 lake env lean --stdin <<'LEAN'
-import Levine.GraphBatchCoverage
+import Levine.GraphBatchEarlier
 #check Levine.GraphBatch.upper
 #check Levine.GraphBatch.pending_total
+#print axioms Levine.GraphBatch.assembleEarlier
+#print axioms Levine.GraphBatch.Replayed.index
 #print axioms Levine.GraphBatch.index
 #print axioms Levine.GraphBatch.bits_eq
 #print axioms Levine.GraphBatch.earlier_total
@@ -104,7 +108,19 @@ LEAN
 
 To check for duplicate case IDs across the imported modules, run `python3 -B handoff/star_batch.py --audit-index`. Adding `--replay` regenerates the grouped proofs with NumPy in a temporary directory and compares them with the committed modules. The replay checks reproducibility. Lean checks the proof itself.
 
-The script checks the larger numerical tables in sequence to limit memory use. To inspect the target, the remaining hypothesis, and the axiom dependencies of the checked theorem, run
+The 36 earlier charts used directly in this build span 748 source files. For local verification, [pack_chart.py](handoff/pack_chart.py) combined each chart's private parts in dependency order and Lean checked the resulting module. A regular build follows the original imports. To check the full historical assembly from those imports, run
+
+```sh
+LEAN_NUM_THREADS=1 lake build Levine.GraphBatchJoin
+lake env lean --stdin <<'LEAN'
+import Levine.GraphBatchJoin
+#check Levine.GraphBatch.upper_of_pending
+#print axioms Levine.GraphBatch.earlier_checked
+#print axioms Levine.GraphBatch.upper_of_pending
+LEAN
+```
+
+The original `check.sh` script checks the larger numerical tables in sequence to limit memory use. To inspect the target, the remaining hypothesis, and the axiom dependencies of the checked theorem, run
 
 ```sh
 lake env lean --stdin <<'LEAN'

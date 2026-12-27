@@ -1,4 +1,5 @@
 import Levine.GraphBatch
+import Levine.GraphBatchReplayed
 import Levine.GraphOpenMasks
 import Levine.UpperGraphCases
 
@@ -24,8 +25,8 @@ def previousBits : ℕ → ℕ
 def prior (r k : ℕ) : Bool := decide (r = 3) || (previousBits r).testBit k
 
 /-- This predicate is the exact remaining graph hypothesis after using
-the new proofs alone. It still includes earlier independent work. -/
-def unjoined (r k : ℕ) : Bool := remaining r k && !(mask r).testBit k
+the new cases and the earlier cases already replayed in this build. -/
+def unjoined (r k : ℕ) : Bool := remaining r k && (!(mask r).testBit k && !(Replayed.mask r).testBit k)
 
 /-- The two parts of the remaining hypothesis. A wrong previousBits
 literal can only move a row from one part to the other. -/
@@ -40,7 +41,9 @@ theorem discharge (rest : RequiredFor unjoined) : PhysicalRemainder.Required := 
   intro r lo hi k keep
   by_cases pass : (mask r).testBit k.val = true
   · exact (index r).sound k (by rw [bits_eq]; exact pass)
-  · exact rest r lo hi k (by simp [unjoined, keep, pass])
+  · by_cases archived : (Replayed.mask r).testBit k.val = true
+    · exact (Replayed.index r).sound k (by rw [Replayed.bits_eq]; exact archived)
+    · exact rest r lo hi k (by simp [unjoined, keep, pass, archived])
 
 theorem join (old : RequiredFor earlier) (rest : RequiredFor pending) :
     RequiredFor unjoined := by
@@ -71,11 +74,11 @@ private theorem countViaMask {r : ℕ} (lo : 4 ≤ r) (hi : r ≤ 6) (p : ℕ �
 private theorem pending_size {r n : ℕ} (lo : 4 ≤ r) (hi : r ≤ 6)
     (computed : ((List.range (Archive.count r)).filter
       (fun k => (openBits r).testBit k &&
-        (!(mask r).testBit k && !(previousBits r).testBit k))).length = n) :
+        ((!(mask r).testBit k && !(Replayed.mask r).testBit k) && !(previousBits r).testBit k))).length = n) :
     rows pending r = n := by
   have h : r ≠ 3 := by omega
   refine (countViaMask lo hi (fun k =>
-    !(mask r).testBit k && !(previousBits r).testBit k) pending ?_).trans computed
+    (!(mask r).testBit k && !(Replayed.mask r).testBit k) && !(previousBits r).testBit k) pending ?_).trans computed
   intro k
   simp [pending, unjoined, prior, h, Bool.and_assoc]
 
@@ -84,47 +87,47 @@ Counting them separately detects overlaps with the new receipts. -/
 private theorem earlier_size {r n : ℕ} (lo : 4 ≤ r) (hi : r ≤ 6)
     (computed : ((List.range (Archive.count r)).filter
       (fun k => (openBits r).testBit k &&
-        (!(mask r).testBit k && (previousBits r).testBit k))).length = n) :
+        ((!(mask r).testBit k && !(Replayed.mask r).testBit k) && (previousBits r).testBit k))).length = n) :
     rows earlier r = n := by
   have h : r ≠ 3 := by omega
   refine (countViaMask lo hi (fun k =>
-    !(mask r).testBit k && (previousBits r).testBit k) earlier ?_).trans computed
+    (!(mask r).testBit k && !(Replayed.mask r).testBit k) && (previousBits r).testBit k) earlier ?_).trans computed
   intro k
   simp [earlier, unjoined, prior, h, Bool.and_assoc]
 
 theorem earlier_three : rows earlier 3 = 419 := by
   have eq : earlier 3 = remaining 3 := by
     funext k
-    simp [earlier, unjoined, prior, mask]
+    simp [earlier, unjoined, prior, mask, Replayed.mask]
   exact (congrArg (fun f => ((List.range (Archive.count 3)).filter f).length) eq).trans three_count
 
-theorem earlier_four : rows earlier 4 = 650 :=
+theorem earlier_four : rows earlier 4 = 628 :=
   earlier_size (by decide) (by decide) (by decide +kernel)
 
-theorem earlier_five : rows earlier 5 = 582 :=
+theorem earlier_five : rows earlier 5 = 568 :=
   earlier_size (by decide) (by decide) (by decide +kernel)
 
 theorem earlier_six : rows earlier 6 = 86 :=
   earlier_size (by decide) (by decide) (by decide +kernel)
 
 theorem earlier_total :
-    rows earlier 3 + rows earlier 4 + rows earlier 5 + rows earlier 6 = 1737 := by
+    rows earlier 3 + rows earlier 4 + rows earlier 5 + rows earlier 6 = 1701 := by
   rw [earlier_three, earlier_four, earlier_five, earlier_six]
 
 theorem pending_three : rows pending 3 = 0 := by
   simp [rows, pending, prior]
 
-theorem pending_four : rows pending 4 = 904 :=
+theorem pending_four : rows pending 4 = 820 :=
   pending_size (by decide) (by decide) (by decide +kernel)
 
-theorem pending_five : rows pending 5 = 856 :=
+theorem pending_five : rows pending 5 = 832 :=
   pending_size (by decide) (by decide) (by decide +kernel)
 
 theorem pending_six : rows pending 6 = 174 :=
   pending_size (by decide) (by decide) (by decide +kernel)
 
 theorem pending_total :
-    rows pending 3 + rows pending 4 + rows pending 5 + rows pending 6 = 1934 :=
+    rows pending 3 + rows pending 4 + rows pending 5 + rows pending 6 = 1826 :=
   by rw [pending_three, pending_four, pending_five, pending_six]
 
 theorem partition (r : ℕ) :
@@ -143,7 +146,7 @@ private theorem sum_parts {a b c d x y z w n m : ℕ}
 
 theorem unjoined_total :
     rows unjoined 3 + rows unjoined 4 + rows unjoined 5 + rows unjoined 6 =
-      1737 + 1934 := by
+      1701 + 1826 := by
   simp only [partition]
   exact sum_parts earlier_total pending_total
 
