@@ -137,7 +137,7 @@ def generate(r, k, dual, *, keep=None):
     address = space(r, k, dual)
     mask = sum(1 << a for a in address.values())
     slots, flats, layouts = search(address)
-    assert 3 <= r <= 4 and len(layouts) < 65536
+    assert (3 <= r <= 4 or (r == 5 and keep is None)) and len(layouts) < 65536
     buckets = ",\n  ".join(str(row) for row in slots)
     data = ",\n  ".join(str(row) for row in layouts)
     leaf = f"""private def index : LayoutIndex := {layout_index(layouts)}
@@ -164,6 +164,10 @@ theorem exact_row (s : List Nat) (pass : leaf s = true) : record (locate s) = s 
         terminal = f"private def terminal := Table.onSpan {r} target leaf"
         final = "leaf"
         run = "target_segment (by decide) allowed possible terminal"
+        if r == 5:
+            span = "GraphSpanWideTarget"
+            slot = "table.wideTargetSlot allowed terminal"
+            run = "wideTarget_segment allowed possible terminal"
     else:
         span = "GraphSpanSimpleSplit"
         width = 4 if len(dual) >= 3 else 1
@@ -232,6 +236,10 @@ end Levine.FixedSpaces.{name}
 
 
 FIXED = {
+    (5, 155): [(97, 130, 227, 36, 69, 166, 199), (130, 36, 166)],
+    (5, 1111): [(33, 18, 51), (193, 18, 211), (114, 68, 54), (17,), (193,), (54,), ()],
+    (5, 173): [(161, 84, 245), (18, 20, 6), (18, 36, 54), (98, 36, 70),
+               (65,), (18,), (98,), (130,), ()],
     (4, 202): [(54, 72, 126), (23, 9, 30), (54, 9, 63), (9,)],
     (4, 286): [(130,), (54,), (70,), ()],
     (4, 302): [(49, 6, 55, 104, 89, 110, 95), (200,)],
@@ -597,7 +605,7 @@ def guard(r, k, words, exceptions, **options):
     assert set(duals) == set(exceptions) - set(other)
     # The whole cut space is accessed through a 24-bit tree address.
     # Lay out its proof first, before assigning the 32-bit table entries.
-    if () in other and len(duals) > 4:
+    if () in other and (r == 5 or len(duals) > 4):
         other = {(): other[()]} | other
     original = section_batch.signed_cases(r, k, words, other, **options)
     body = "namespace Remainder\n\n" + original + "end Remainder\n\n"

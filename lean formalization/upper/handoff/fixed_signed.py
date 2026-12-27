@@ -32,7 +32,9 @@ def locations(src, dst):
 def canonical(r, k, layouts):
     """Route each ordered leaf through its orbit of star multisets."""
     group = stabilizer(r, k)
-    published = {tuple(sorted(s)): (i, s) for i, (_, s) in signed.records('sources',1193,1466)}
+    stop = 1685 if r == 5 else 1466
+    local_diagrams = {}
+    published = {tuple(sorted(s)): (i, s) for i, (_, s) in signed.records('sources', 1193, stop)}
     known, targets, links = {}, [], {}
     for s in layouts:
         images = move(s, group)
@@ -60,7 +62,15 @@ def canonical(r, k, layouts):
                 f, lo, hi, step = generators[g]
                 transformed = [(x & f) | ((x & lo) << step) | ((x & hi) >> step)
                                for x in transformed]
-            code = -1-code
+            if r == 5 and 334 <= code < 443:
+                # Keep the exact order of the published target. Data.flat checks
+                # its signed records below without importing the rank-five bank.
+                if names not in local_diagrams:
+                    local_diagrams[names] = len(targets)
+                    targets.append(names)
+                code = local_diagrams[names]
+            else:
+                code = -1-code
         else:
             code = idx
         links[tuple(s)] = code, turns, locations(transformed, names)
@@ -136,19 +146,41 @@ def extra_price(stars, z):
     raise ValueError(f"no orientation certificate for {stars}, {z}")
 
 
-def individual(targets):
+def diagram_links():
+    """A single star list can have multiple published sign indices."""
+    result = defaultdict(dict)
+    for j, (z, stars) in signed.records('targets', 334, 443):
+        result[stars][z] = j
+    return result
+
+
+def tag_array(ids, compact):
+    """Recognize index arrays obtained by taking XORs of vertex labels."""
+    if compact:
+        values, labels = [0], []
+        while len(values) < len(ids):
+            labels.append(ids[len(values)])
+            values.extend([x ^ labels[-1] for x in values])
+        if values == ids:
+            return f"RankThreeLowModel.cuts {labels}"
+    return f"#{ids}"
+
+
+def individual(targets, links=None):
     """Only signs not closed by the uniform inequality need extra prices."""
+    links = links or {}
     prices, specials = {}, []
     for stars in targets:
-        report = signed.analyze(stars, {})
+        expected = links.get(stars, {})
+        report = signed.analyze(stars, expected)
         weights = {z: tuple(map(int, signed.weights[i])) for z, i in report["prices"].items()}
         weights.update((z, extra_price(stars, z)) for z in report["fails"])
-        assert sorted(weights) == sorted(report["uniform"])
+        assert sorted(weights) == sorted(set(report["uniform"]) - set(expected))
         specials.append([(z, prices.setdefault(w, len(prices))) for z, w in sorted(weights.items())])
     return prices, specials
 
 
-def local_certificates(stem, targets):
+def local_certificates(stem, targets, rank=4):
     """Generate profiles only for cuts outside the existing rank-four bank."""
     ids = cut_ids()
     used = {int(c) for s in targets for c in signed.local(s)[2]}
@@ -157,7 +189,8 @@ def local_certificates(stem, targets):
                "Levine.FixedSpaceRoutes", "Levine.SignedStarPairs", "Levine.Quotient.CensusBoolean"}
     bank = "RankFourSigned.bank"
     sources = {}
-    prices, specials = individual(targets)
+    links = diagram_links() if rank == 5 else {}
+    prices, specials = individual(targets, links)
     price_bank = "RankFourSigned.prices"
     if prices:
         body = "open LowSigned\n\n"
@@ -197,7 +230,11 @@ def bank (i : Nat) : LowSigned.Profile :=
     if compact:
         from fixed_flat import build
         imports.add("Levine.SignedStarFlat")
-        text, reads, masks = build(targets, ids, specials, bank)
+        # A marked sign is checked as either an individual price or an
+        # exact terminal, and the uniform comparison covers all other signs.
+        exceptions = [ws + sorted(links.get(s, {}).items())
+                      for s, ws in zip(targets, specials, strict=True)]
+        text, reads, masks = build(targets, ids, exceptions, bank)
         sources[stem+"Flat"] = source(imports, stem, text)
         imports = {"Levine.FixedSpaces." + stem + "Flat"}
         bank = f"(flatBook.profile {bank})"
@@ -208,10 +245,11 @@ def bank (i : Nat) : LowSigned.Profile :=
             a, b, cuts, _ = signed.local(stars)
             aa, bb = hex(fixed.pack(map(int, a), 4)), hex(fixed.pack(map(int, b), 4))
             read = reads[j] if compact else [ids[int(c)] for c in cuts]
+            terminals = sorted(links.get(stars, {}).items())
             checker = f"Data.flat flatValid {hex(masks[j])}" if compact else "Data.checked"
             body += f"""private def row{j} : Data :=
   ⟨⟨{j}, {list(stars)}, ⟨{len(stars)-1}, {aa}, {bb}⟩,
-    #{read}, {specials[j]}, []⟩, []⟩
+    {tag_array(read, rank == 5)}, {specials[j]}, {[z for z, _ in terminals]}⟩, {terminals}⟩
 
 def dest{j} : Destination :=
   destination (⟨row{j}, {checker} (by kernel_check_true)⟩ : Certificate {bank} {price_bank})
@@ -223,13 +261,14 @@ def dest{j} : Destination :=
     return sources, files
 
 
-def generate(r, k, duals):
-    if r != 4:
-        raise ValueError("expected a rank-four chart")
+def generate(r, k, duals, groups=None):
+    if r not in (4, 5):
+        raise ValueError("expected a rank-four or rank-five chart")
     stem = f"Chart{r}_{k}"
-    groups = [(fixed.module(r,k,d), fixed.search(fixed.space(r,k,d))[2]) for d in duals]
+    if groups is None:
+        groups = [(fixed.module(r,k,d), fixed.search(fixed.space(r,k,d))[2]) for d in duals]
     targets, links = canonical(r, k, [s for _, layouts in groups for s in layouts])
-    sources, files = local_certificates(stem, targets)
+    sources, files = local_certificates(stem, targets, r)
     published = sorted({-1-q for q, _, _ in links.values() if q < 0})
     extra, reps = certificate_sources(published)
     slots = {(-1-q): len(targets)+i for i,q in enumerate(published)}
@@ -296,11 +335,13 @@ def all_sources(r, k, duals):
         reps, links = duals, {}
     else:
         reps, links = orbits(r, k, duals)
+    groups = []
     for dual in reps:
-        name, body, _ = fixed.generate(r, k, dual)
+        name, body, rows = fixed.generate(r, k, dual)
+        groups.append((name, rows))
         files[name] = body
         files[name + "Valid"] = fixed.validation(r, k, dual)
-    files.update(generate(r, k, reps))
+    files.update(generate(r, k, reps, groups))
     if (r, k) == (4, 307):
         return files
 

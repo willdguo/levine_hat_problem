@@ -373,6 +373,39 @@ private theorem resolved{p} : Star.Resolved 4 {k} (pool.extend plan {p}) guard {
     return text, proof
 
 
+def reserve_short_pointer(r, k, misses, evidence):
+    """The empty image uses only 24 bits instead of a full guide entry.
+
+    Its address is encoded as 256 * (1 + a). Exchange its pointer with
+    zero if needed. Every other lookup still goes through the same checker
+    at the original pointer, with the cut mask supplied by Lean unchanged.
+    """
+    wide = misses.get((), 0)
+    if wide < (1 << 24) - 1:
+        return misses, evidence
+
+    def swap(i):
+        return 0 if i == wide else (wide if i == 0 else i)
+
+    pointers = {d: swap(i) for d, i in misses.items()}
+    wrapped = f"""namespace OriginalGuide
+
+{evidence}
+end OriginalGuide
+
+private def exchangePointer (a : ℕ) :=
+  if a = {wide} then 0 else if a = 0 then {wide} else a
+
+private def guard (a b : ℕ) := OriginalGuide.guard (exchangePointer a) b
+
+private theorem guard_ok : Pivot.Spaces.Safe {r} {k} guard := by
+  intro n i j distinct odd image rank a b rep pass
+  exact OriginalGuide.guard_ok i j distinct odd image rank (exchangePointer a) b rep pass
+
+"""
+    return pointers, wrapped
+
+
 def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
          frames=False, five=False, packed=False, six=False, six_pages=False,
          packed_rates=False, fast_packets=False, priced_packets=False, fixed=False,
@@ -422,8 +455,8 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
     if graphic and (r != 4 or not pages):
         raise ValueError("expected rank four with the full image")
     graphic_payments = [] if sparse_occupancy else None
-    # Fixed-space replays retain their original exception lists.
-    if not fixed and (r, k) in EXTRA:
+    # The rank-four fixed tables predate the additional prices.
+    if (not fixed or r == 5) and (r, k) in EXTRA:
         weights = np.vstack((weights, np.asarray(EXTRA[r, k], dtype=np.int32)))
     if lift_orbits:
         if not graphic:
@@ -476,6 +509,7 @@ private theorem guard_ok : Pivot.Spaces.Safe {r} {k} guard := by
 """
     if orbit:
         misses, evidence = orbit_walsh.expand(r, k, misses, actions, links, evidence)
+    misses, evidence = reserve_short_pointer(r, k, misses, evidence)
     if small_sections and " : Section.Packet :=" in evidence:
         evidence = "-- Generated with --small-sections.\n" + evidence
     rot, ok = f"grid{r}.rotate", f"layout{r}.rotate"

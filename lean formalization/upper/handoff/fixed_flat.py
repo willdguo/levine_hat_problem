@@ -37,17 +37,29 @@ def _select(cuts, negative, special):
         return 0
     orientation = np.arange(1024)[None, :] ^ signed.Z[negative[:n], None]
     gains = caps[:, None] - profiles[np.arange(n)[:, None], orientation]
+    gains = np.ascontiguousarray(gains.T)
+    top = int(caps.max())
     remaining = np.full(1024, deficit, dtype=np.int64)
     for z, _ in special:
         remaining[int(z)] = 0
+    # Only residuals below the maximum attainable gain can change a
+    # candidate's score. Update those columns and preserve tie-breaking.
+    active = np.minimum(remaining, top).astype(np.int16)
+    score = np.minimum(gains, active[:, None]).sum(axis=0)
     mask = 0
     while remaining.max() > 0:
-        score = np.minimum(gains, remaining).sum(axis=1)
         i = int(score.argmax())
         if score[i] <= 0:
             raise ValueError("an orientation needs an individual price")
-        remaining = np.maximum(remaining - gains[i], 0)
-        gains[i] = 0
+        remaining = np.maximum(remaining - gains[:, i], 0)
+        new = np.minimum(remaining, top).astype(np.int16)
+        changed = np.flatnonzero(new != active)
+        if len(changed):
+            subset = gains[changed]
+            score -= (np.minimum(subset, active[changed, None]) -
+                      np.minimum(subset, new[changed, None])).sum(axis=0)
+        active = new
+        score[i] = 0
         mask |= 1 << i
     return mask
 

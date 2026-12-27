@@ -73,7 +73,7 @@ def propose(rank, keys, *, compact=False):
                 emit(rows, weights, rank, key, Path(tmp), **options)
             except ValueError as error:
                 from fixed_space import FIXED
-                if ((rank, key) not in FIXED or rank != 4 or count < 66 or
+                if ((rank, key) not in FIXED or rank not in (4, 5) or count < 66 or
                         not str(error).startswith("no loss certificate for ")):
                     raise
                 fixed = True
