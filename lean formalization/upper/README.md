@@ -13,9 +13,9 @@ Here a rule takes an entire infinite sequence of bits as input and returns a nat
 
 ## Proof status
 
-**December 27, 2026.** Lean has checked 468 more graph cases against the [new proof index](Levine/GraphBatch.lean). This includes [case 798 in dimension five](Levine/ChartWalshData/Mixed5_798.lean), which already had a proof file but was missing from the December 26 count. Across all batches, 2,205 of the original 3,882 cases have individual proofs. **1,677 cases still need proofs.**
+**December 27, 2026.** Lean has checked 551 more graph cases against the [new proof index](Levine/GraphBatch.lean). This includes [case 798 in dimension five](Levine/ChartWalshData/Mixed5_798.lean), which already had a proof file but was missing from the December 26 count. Across all batches, 2,288 of the original 3,882 cases have individual proofs. **1,594 cases still need proofs.**
 
-The [incremental build](Levine/GraphBatchCoverage.lean) uses the 468 new cases and [directly replays 134 earlier proofs](Levine/GraphBatchReplayed.lean) from the December 26 snapshot. Its theorem `GraphBatch.upper` still requires the other 1,603 earlier cases and the 1,677 pending cases. Lean checks both counts. The replayed cases are included in the original 1,737.
+The [incremental build](Levine/GraphBatchCoverage.lean) uses the 551 new cases and [directly replays 134 earlier proofs](Levine/GraphBatchReplayed.lean) from the December 26 snapshot. Its theorem `GraphBatch.upper` still requires the other 1,603 earlier cases and the 1,594 pending cases. Lean checks both counts. The replayed cases are included in the original 1,737.
 
 The [assembly proof](Levine/GraphBatchEarlier.lean) shows how to supply the earlier cases from rank three and the six archived indices for ranks four through six. Lean checked this implication, including the two rank-six overlaps. The [full build target](Levine/GraphBatchJoin.lean) applies it to the historical proof modules. **The full target has not been verified end to end.** It requires the archived dependency tree, including the rank-three certificates. Its intended conclusion still requires proofs of the pending cases.
 
@@ -36,11 +36,11 @@ A short-cut count and a weighted vertex-degree inequality give the first graph t
 | Quotient dimension | Original cases | Checked through Dec 26 | Added Dec 27 | Pending |
 | --- | ---: | ---: | ---: | ---: |
 | 3 | 419 | 419 | 0 | 0 |
-| 4 | 1,722 | 650 | 377 | 695 |
-| 5 | 1,478 | 582 | 86 | 810 |
-| 6 | 263 | 86 | 5 | 172 |
+| 4 | 1,722 | 650 | 455 | 617 |
+| 5 | 1,478 | 582 | 90 | 806 |
+| 6 | 263 | 86 | 6 | 171 |
 | 7 | 0 | 0 | 0 | 0 |
-| **Total** | **3,882** | **1,737** | **468** | **1,677** |
+| **Total** | **3,882** | **1,737** | **551** | **1,594** |
 
 The [original counts](Levine/CurrentGraphCounts.lean) come from the graph predicate in the combined theorem. Lean [compares the open masks](Levine/GraphOpenMasks.lean) with that predicate at each archive ID in dimensions four through six. The [ordered index](Levine/OrderedGraphIndex.lean) attaches a proof to every bit used to discharge a case. Repeated IDs set the same bit.
 
@@ -126,6 +126,13 @@ These modules use `--compact` to skip runtime code generation for the certificat
 for chart in 4/29 4/2628 5/2728 6/610 6/597; do
   python3 -B handoff/star_batch.py --compact "$chart"
 done
+```
+
+For [case 1313 in dimension five](Levine/ChartWalshData/StarBatch5_1313.lean), we chose an extra price on the cuts orthogonal to address 97. For [case 491 in dimension six](Levine/ChartWalshData/StarBatch6_491.lean), we chose one on the entire cut space. The [search](handoff/lift_price.py) uses SciPy to find candidate weights, rounds them to integers and evaluates their margins exactly. The [weights](handoff/exterior_hints.py) are recorded, so verifying the proofs does not require the optimizer. Lean checks every use of each price. To repeat the searches with SciPy and NumPy installed, run
+
+```sh
+python3 -B handoff/lift_price.py 5/1313 97
+python3 -B handoff/lift_price.py 6/491
 ```
 
 To check for duplicate case IDs across the new and replayed modules, run `python3 -B handoff/star_batch.py --audit-index`. Adding `--replay` regenerates the grouped proofs with NumPy in a temporary directory and compares them with the committed modules. The replay checks reproducibility. Lean checks the proof itself.

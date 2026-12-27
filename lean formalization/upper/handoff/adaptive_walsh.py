@@ -111,6 +111,11 @@ def choose(top, weights, masks, on_missing=None):
 
 def packed(xs, bits):
     assert all(0 <= int(x) < (1 << bits) for x in xs)
+    # The range check makes each field independent. Packing little-endian
+    # bytes avoids re-adding a growing integer at every step for long lists.
+    if bits % 8 == 0 and isinstance(xs, (list, tuple, np.ndarray)) and len(xs) >= 512:
+        raw = b"".join(int(x).to_bytes(bits // 8, "little") for x in xs)
+        return hex(int.from_bytes(raw, "little"))
     return hex(sum(int(x) << (bits*i) for i, x in enumerate(xs)))
 
 

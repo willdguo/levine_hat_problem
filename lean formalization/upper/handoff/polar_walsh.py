@@ -7,16 +7,57 @@ Only the final XOR certificates are sent to Lean.
 from argparse import ArgumentParser
 from collections import defaultdict
 from itertools import combinations
+from functools import lru_cache
 
 from adaptive_walsh import OUT, caps, choose, cuts, data, packed
 from pivot_walsh import plan_tree
 import polar
 
 
+@lru_cache(maxsize=4)
+def _linear(words):
+    """Check that XORs of addresses give XORs of cut rows."""
+    n = len(words)
+    return (n and not (n & (n-1)) and words[0] == 0 and
+            all(words[i] == words[i & -i] ^ words[i & (i-1)] for i in range(1, n)))
+
+
+def kernel_basis(size, normals):
+    """Enumerate the first independent addresses for a power-of-two array.
+
+    Eliminate the least significant set bit of each independent normal.
+    Each free bit determines the next independent address. Solving for the
+    lower pivot bits gives precisely the first address with this free bit.
+    Higher addresses with the same leading bit are already in the span.
+    """
+    rows = {}
+    for n in normals:
+        n = int(n) & (size - 1)
+        while n:
+            pivot = n & -n
+            if pivot not in rows:
+                rows[pivot] = n
+                break
+            n ^= rows[pivot]
+    pivots = sorted(rows.items(), reverse=True)
+    for i in range(size.bit_length() - 1):
+        a = 1 << i
+        if a in rows:
+            continue
+        for pivot, n in pivots:
+            if (a & n).bit_count() & 1:
+                a |= pivot
+        yield a
+
+
 def conflict(words, normals):
     """Eliminate endpoint bits and return a linear combination giving 0 = 1."""
-    rows, cycles = polar.standard(x for i, x in enumerate(words)
-                                  if all((i & v).bit_count() % 2 == 0 for v in normals))
+    if _linear(tuple(words)):
+        cuts = (words[a] for a in kernel_basis(len(words), normals))
+    else:
+        cuts = (x for i, x in enumerate(words)
+                if all((i & v).bit_count() % 2 == 0 for v in normals))
+    rows, cycles = polar.standard(cuts)
     equations = []
     echelon = {}
     for i, j in combinations(range(len(rows)), 2):

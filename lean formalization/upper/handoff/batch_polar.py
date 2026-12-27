@@ -29,15 +29,16 @@ def basis(dual):
     return rows
 
 
-def produce(r, k, words, duals):
+def produce(r, k, words, duals, *, proofs=None):
     """Use one block per exception, padding to the next power of two."""
     if not duals:
         raise ValueError("no exceptional lifts")
     p = (len(duals)-1).bit_length()
     w = r + 4
     normals, addresses, cycles = [], [], []
-    for dual in duals:
-        proof = conflict(words, dual)
+    if proofs is None:
+        proofs = (conflict(words, dual) for dual in duals)
+    for dual, proof in zip(duals, proofs, strict=True):
         if proof is None:
             raise ValueError(f"no parity contradiction at {dual}")
         ids, eqs = proof

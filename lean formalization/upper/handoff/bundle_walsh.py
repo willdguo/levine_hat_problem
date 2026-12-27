@@ -48,7 +48,86 @@ def routes(rank, basis):
 HYBRID = "import Levine.ChartWalshHybrid\nimport Levine.ChartWalshStripes\n"
 
 
-def addresses(r, ss, exceptions, compact=False):
+def _compact_modulus(entries, zeros):
+    """First modulus preserving every lookup, including requested zero slots.
+
+    Two addresses collide modulo n exactly when n divides their difference.
+    Such a collision matters if at least one pointer is nonzero. Compute the
+    positive differences in parallel by shifting a mask of larger addresses.
+    No modulus below len(entries) can give all nonzero entries distinct slots.
+    """
+    import numpy as np
+
+    lower = len(entries)
+    top = int(max(max(entries), max(zeros, default=-1)))
+    if top < lower:
+        return lower
+    bits = bytearray(1 + top // 8)
+    for i in entries:
+        bits[i >> 3] |= 1 << (int(i) & 7)
+    live = int.from_bytes(bits, 'little') >> lower
+    for i in zeros:
+        bits[i >> 3] |= 1 << (int(i) & 7)
+    occupied = int.from_bytes(bits, 'little') >> lower
+    # Bit j of bad flags the distance lower+j. Two zero pointers may share.
+    bad = 0
+    for i in entries:
+        bad |= occupied >> int(i)
+    for i in zeros:
+        bad |= live >> int(i)
+    blocked = np.unpackbits(np.frombuffer(
+        (bad << lower).to_bytes(len(bits), 'little'), dtype=np.uint8), bitorder='little')
+    # Check multiples starting with 2n after excluding n itself.
+    for offset in np.flatnonzero(blocked[lower:top+1] == 0):
+        n = lower + int(offset)
+        if not blocked[2*n::n].any():
+            return n
+    return top + 1
+
+
+def _displaced_guide(values, count):
+    """Use a small shift for each bucket of consecutive addresses.
+
+    Occupied residues in different buckets may share a column index before
+    shifting. Translate each bucket until all its occupied slots are free.
+    A separate mask preserves every zero slot, including unused addresses.
+    """
+    width = 1 << max(0, 21 - count.bit_length())
+    buckets = [[] for _ in range((len(values) + width - 1) // width)]
+    mask = [0] * ((len(values) + 31) // 32)
+    for i, v in enumerate(values):
+        if v:
+            buckets[i // width].append(i % width)
+            mask[i // 32] |= 1 << (i % 32)
+    shifts = [0] * len(buckets)
+    occupied = 0
+    for i in sorted(range(len(buckets)), key=lambda j: -len(buckets[j])):
+        # Bit s of forbidden means a slot r + s is already taken.
+        forbidden = row = 0
+        for r in buckets[i]:
+            forbidden |= occupied >> r
+            row |= 1 << r
+        shifts[i] = (forbidden ^ (forbidden + 1)).bit_length() - 1
+        occupied |= row << shifts[i]
+    assert occupied.bit_count() == count
+    if occupied.bit_length() + len(shifts) + len(mask) >= len(values):
+        return None
+    table = [0] * occupied.bit_length()
+    for i, group in enumerate(buckets):
+        for r in group:
+            table[shifts[i] + r] = values[i * width + r]
+
+    def guide(xs):
+        return "#[" + ",\n    ".join(packed(xs[i:i+256], 32)
+                                     for i in range(0, len(xs), 256)) + "]"
+
+    return (f"fun j => let i := j % {len(values)}; "
+            f"if (readGuide {guide(mask)} (i / 32)).testBit (i % 32) then "
+            f"readGuide {guide(table)} (readGuide {guide(shifts)} (i / {width}) + i % {width}) "
+            "else 0")
+
+
+def addresses(r, ss, exceptions, compact=False, *, displaced=False):
     """Index the lifts in basis order. Missing hints default to zero."""
     entries, zeros = {}, []
     for dual, pointer in exceptions.items():
@@ -65,15 +144,14 @@ def addresses(r, ss, exceptions, compact=False):
     if not entries:
         return "fun _ => 0"
     if compact and len(entries) >= 5:
-        for n in range(len(entries), (1 << (len(ss)*r))+1):
-            # A live pointer may be zero. Its slot must still read zero
-            # after the address is reduced modulo the table length.
-            slots = {i % n for i in entries}
-            if len(slots) == len(entries) and all(i % n not in slots for i in zeros):
-                break
+        n = _compact_modulus(entries, zeros)
         values = [0]*n
         for i,a in entries.items():
             values[i%n] = a
+        if displaced and r == 6 and len(ss) == 3 and len(entries) >= 1024:
+            lookup = _displaced_guide(values, len(entries))
+            if lookup is not None:
+                return lookup
         pages = ",\n    ".join(packed(values[i:i+256], 32) for i in range(0,n,256))
         return f"fun j => readGuide #[{pages}] (j % {n})"
     cases = [f"      | {i} => {a}" for i, a in sorted(entries.items())]

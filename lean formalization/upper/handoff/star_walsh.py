@@ -571,7 +571,7 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
                     hints.append(0)
                 hints[i] = 256*(1+misses[()])
             continue
-        addr = addresses(r, ss, misses, True)
+        addr = addresses(r, ss, misses, True, displaced=(r == 6 and pages and partial_prices))
         dim = r*len(ss)
         text += f"private def scheme{p} : Scheme {dim} := {routes(r, ss)}\n"
         text += f"private def addr{p} : ℕ → ℕ := {addr}\n\n"

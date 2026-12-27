@@ -20,6 +20,7 @@ from compact_walsh import certified_tickets
 import polar
 import polar_linear
 import polar_price
+from polar_walsh import kernel_basis
 
 
 HEADER = "import Levine.PolarSectionBatch\nimport Levine.ChartWalshTickets\n"
@@ -154,8 +155,13 @@ def _weighted(words, compact=False):
 
 def _record(words, dual, weighted=None, shared=False, small_sections=False):
     """Choose the basis once per mask, and express every target in it."""
-    address = {v: a for a, v in enumerate(words)
-               if all((a & z).bit_count() % 2 == 0 for z in dual)}
+    if not len(words) or len(words) & (len(words) - 1):
+        address = {v: a for a, v in enumerate(words)
+                   if all((a & z).bit_count() % 2 == 0 for z in dual)}
+    else:
+        # Preserve increasing address order for deterministic parity choices.
+        active = polar.m.span(kernel_basis(len(words), dual))
+        address = {words[a]: a for a in sorted(active)}
     mask = sum(1 << a for a in address.values())
     if small_sections:
         from small_sections import search
@@ -340,12 +346,16 @@ def signed_cases(r, k, words, exceptions, max_lanes=256, packed_rates=False,
     """Drop-in alternative to batch_polar.signed_cases, including tickets."""
     words = list(map(int, words))
     impossible, records, tickets = [], {}, {}
+    # Reuse the exact parity witnesses in the block that Lean checks.
+    witnesses = []
     compact = (r, k) == (4, 10)
     weighted = _weighted(words, compact)
     for dual in exceptions:
-        if batch_polar.conflict(words, dual) is not None:
+        proof = batch_polar.conflict(words, dual)
+        if proof is not None:
             exceptions[dual] = 4 * len(impossible)
             impossible.append(dual)
+            witnesses.append(proof)
             continue
         mask, record = _record(words, dual, weighted, compact or (r, k) in ((4, 0), (4, 1)),
                                small_sections)
@@ -361,7 +371,7 @@ def signed_cases(r, k, words, exceptions, max_lanes=256, packed_rates=False,
                         packed_rates=packed_rates, fast_packets=fast_packets,
                         priced_packets=priced_packets)
     if impossible:
-        text = batch_polar.produce(r, k, words, impossible).replace("guard", "blockGate")
+        text = batch_polar.produce(r, k, words, impossible, proofs=witnesses).replace("guard", "blockGate")
     else:
         text = _empty(r, k, "blockGate")
     if records:
