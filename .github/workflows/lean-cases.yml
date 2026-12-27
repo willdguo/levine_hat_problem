@@ -1,0 +1,47 @@
+name: Lean case checks
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/lean-ci]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-cases-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    defaults:
+      run:
+        working-directory: lean formalization/upper
+        shell: bash
+    env:
+      LEAN_NUM_THREADS: "2"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: lean formalization/upper
+      - name: Install Lean 4.24.0
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 4 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+          df -h .
+      - name: Fetch the required mathlib modules
+        run: python3 handoff/ci_cases.py dependencies
+      - name: Compile the common Lean imports
+        run: python3 handoff/ci_cases.py common
+      - name: Check the four charts and their axioms
+        run: python3 handoff/ci_cases.py check
