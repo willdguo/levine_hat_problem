@@ -2,9 +2,9 @@
 
 ## Current proof status (December 27, 2026)
 
-**The unrestricted upper bound remains open in Lean.** Of the original 3,882 graph cases, 2,602 have individual proofs and 1,280 still need proofs. The book-pair checks for all 8,371 diagrams, the measurable lower bound and the transfer from finite games are complete.
+**The unrestricted upper bound remains open in Lean.** Of the original 3,882 graph cases, 2,702 have individual proofs and 1,180 still need proofs. The book-pair checks for all 8,371 diagrams, the measurable lower bound and the transfer from finite games are complete.
 
-The [incremental theorem](upper/Levine/GraphBatchCoverage.lean) uses 865 new cases and 259 earlier cases directly. It still assumes the remaining 1,478 earlier cases, including rank three, as well as the 1,280 pending cases. The [full historical assembly](upper/Levine/GraphBatchJoin.lean) has yet to pass an end-to-end build. See the [proof status and build instructions](upper/README.md) for the breakdown by rank.
+The [incremental theorem](upper/Levine/GraphBatchCoverage.lean) uses 965 new cases and 287 earlier cases directly. It still assumes the remaining 1,450 earlier cases, including rank three, as well as the 1,180 pending cases. The [full historical assembly](upper/Levine/GraphBatchJoin.lean) has yet to pass an end-to-end build. See the [proof status and build instructions](upper/README.md) for the breakdown by rank.
 
 ## Historical December 3, 2026 pause checkpoint
 

@@ -60,12 +60,18 @@ private theorem {name}_ok : {name}.valid {k} = true := by kernel_check_true
         else:
             first = "Or.inl (Or.inl (by kernel_check_true))"
         tail = f"(Star.Tail.step (a:={p}) (by decide) ({first})\n      {tail})"
-    return text + f"""private theorem finished : Star.Tail (fun p =>
+        # Each large direct test in 6/604 is a separate declaration so
+        # that the kernel can release its reduction cache between images.
+        if p == 0 or ((r, k) == (6, 604) and (p >= 51 or p in (17, 34))):
+            label = f"finished{p}" if p else "finished"
+            text += f"""private theorem {label} : Star.Tail (fun p =>
     (Star.test {rotation} plan pool guard hints bank p = true ∨
-      Star.Resolved {r} {k} (pool.extend plan p) guard p) ∨ Star.Redirect {r} {k} (pool.extend plan p) p) 0 :=
+      Star.Resolved {r} {k} (pool.extend plan p) guard p) ∨ Star.Redirect {r} {k} (pool.extend plan p) p) {p} :=
     {tail}
 
-theorem checked : PhysicalChartRanks.Checked (Archive.basis {r} {k}) :=
+"""
+            tail = label
+    return text + f"""theorem checked : PhysicalChartRanks.Checked (Archive.basis {r} {k}) :=
   Star.checked_of_descent (Archive.dims{r} {k} (by decide) (by decide))
     patterns{r} plan pool guard hints (by decide +kernel) (Star.Pool.of_fast star_ok) valid guard_ok
     (rot:={rotation}) {layout} bank (fun p => finished p (Nat.zero_le _))

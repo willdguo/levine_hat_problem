@@ -185,6 +185,10 @@ def local_certificates(stem, targets, rank=4):
     """Generate profiles only for cuts outside the existing rank-four bank."""
     ids = cut_ids()
     used = {int(c) for s in targets for c in signed.local(s)[2]}
+    chart = fixed.space(5, 62, ()) if stem == "Chart5_62" else None
+    if chart is not None:
+        assert used <= chart.keys()
+        used = set(chart)
     new = sorted(used - ids.keys())
     imports = {"Levine.RankFourSigned.Bank", "Levine.RankFourSigned.Prices",
                "Levine.FixedSpaceRoutes", "Levine.SignedStarPairs", "Levine.Quotient.CensusBoolean"}
@@ -235,7 +239,7 @@ def bank (i : Nat) : LowSigned.Profile :=
         # exact terminal, and the uniform comparison covers all other signs.
         exceptions = [ws + sorted(links.get(s, {}).items())
                       for s, ws in zip(targets, specials, strict=True)]
-        text, reads, masks = build(targets, ids, exceptions, bank)
+        text, reads, masks = build(targets, ids, exceptions, bank, chart=chart)
         sources[stem+"Flat"] = source(imports, stem, text)
         imports = {"Levine.FixedSpaces." + stem + "Flat"}
         bank = f"(flatBook.profile {bank})"
@@ -331,6 +335,12 @@ def orbits(r, k, duals):
 
 def all_sources(r, k, duals):
     files = {}
+    if (r, k) == (5, 62) and () in duals:
+        import fixed_core
+        shared, duals = fixed_core.classify(k, duals)
+        if not duals:
+            return {"Chart5_62Relabel": fixed_core.module(k, shared)}
+        files["Chart5_62Core"] = fixed_core.module(k, shared)
     if (r, k) == (4, 307):
         # Preserve the two independent search certificates for this chart.
         reps, links = duals, {}
@@ -349,6 +359,8 @@ def all_sources(r, k, duals):
     stem = f"Chart{r}_{k}Relabel"
     imports = {"Levine.ChartWalshRelabel", "Levine.Quotient.CensusBoolean"}
     imports.update("Levine.FixedSpaces." + fixed.module(r, k, d) + "Routes" for d in reps)
+    if "Chart5_62Core" in files:
+        imports.add("Levine.FixedSpaces.Chart5_62Core")
     field = fixed.pack(fixed.space(r, k, ()), 15)
     text = source(imports, stem, f"""def table : Nat := {hex(field)}
 
@@ -386,6 +398,8 @@ def grouped(files, r, k):
     prefix = f"Row{r}_{k}_"
     rows = sorted(n for n in result if n == prefix or (n.startswith(prefix) and n[-1].isdigit()))
     if not rows:
+        if (r, k) == (5, 62) and set(result) == {last}:
+            return result
         raise ValueError("no row proofs to combine")
     keys = [name + ext for name in rows for ext in ("", "Valid", "Routes")]
     if last in result:

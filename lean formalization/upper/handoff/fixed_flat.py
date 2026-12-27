@@ -64,7 +64,7 @@ def _select(cuts, negative, special):
     return mask
 
 
-def build(targets, ids, specials, bank):
+def build(targets, ids, specials, bank, *, chart=None):
     """Return the shared Lean definitions, per-row local tags and exact masks.
 
     Emit the definitions in a module importing Levine.SignedStarFlat and
@@ -73,7 +73,10 @@ def build(targets, ids, specials, bank):
     """
     if len(targets) != len(specials):
         raise ValueError("expected one list of individual prices per layout")
-    cuts = sorted({int(c) for stars in targets for c in signed.local(stars)[2]})
+    # A full chart is a binary vector space. Its sorted indices commute
+    # with XOR, so the cut lookup in each layout needs only basis entries.
+    cuts = sorted(chart if chart is not None else
+                  {int(c) for stars in targets for c in signed.local(stars)[2]})
     if not cuts:
         raise ValueError("a compact profile book needs at least one layout")
     local_id = {c: i for i, c in enumerate(cuts)}
