@@ -494,7 +494,13 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
         except ValueError:
             if packed:
                 import section_batch
-                evidence = section_batch.signed_cases(
+                # The rank-six translation argument prices the exceptional
+                # spaces after the ordinary image and symmetry reductions.
+                if (r, k) == (6, 65) and page_descent:
+                    from fiber65 import guard as signed_guard
+                else:
+                    signed_guard = section_batch.signed_cases
+                evidence = signed_guard(
                     r, k, words, misses, packed_rates=packed_rates, fast_packets=fast_packets,
                     priced_packets=priced_packets, small_sections=small_sections)
             else:
@@ -543,7 +549,7 @@ private theorem valid : fastValid {r} {k} plan = true := by kernel_check_true
 private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
 
 {evidence}"""
-    if fixed:
+    if fixed or ((r, k) == (6, 65) and page_descent):
         if (r, k) == (4, 307):
             imports = "".join("import Levine.FixedSpaces." + fixed_space.module(r, k, d) +
                               "Routes\n" for d in fixed_space.FIXED[r, k])

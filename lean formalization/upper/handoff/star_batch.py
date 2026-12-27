@@ -49,7 +49,7 @@ def fixed_inputs(rank, key):
     return imports, bodies
 
 
-def propose(rank, keys, *, compact=False):
+def propose(rank, keys, *, compact=False, use_pages=True):
     rows, weights = data()
     imports = ["import Levine.MiddleRankIndex"]
     bodies = []
@@ -115,7 +115,18 @@ def index : Verified {rank} := Verified.ofList [
 
 end {title}
 """
-    return OUT / f"{name}.lean", "\n\n".join(["\n".join(imports), *bodies, index])
+    text = "\n\n".join(["\n".join(imports), *bodies, index])
+    # For very large single charts the parity systems have their own
+    # compiled files. Check their exact source before using the import.
+    if use_pages and compact and len(keys) == 1:
+        directory = OUT.parent / "FixedSpaces"
+        if (directory / f"Batch{rank}_{keys[0]}.lean").is_file():
+            from polar_pages import split
+            text, files = split(text)
+            for stem, body in files.items():
+                if (directory / (stem + ".lean")).read_text() != body:
+                    raise ValueError(f"different parity proof in {stem}")
+    return OUT / f"{name}.lean", text
 
 
 def audit_index(replay):
