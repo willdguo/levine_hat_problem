@@ -13,9 +13,9 @@ Here a rule takes an entire infinite sequence of bits as input and returns a nat
 
 ## Proof status
 
-**December 27, 2026.** Lean has checked 74 more graph cases against the [new proof index](Levine/GraphBatch.lean). This includes [case 798 in dimension five](Levine/ChartWalshData/Mixed5_798.lean), which already had a proof file but was missing from the December 26 count. Across all batches, 1,811 of the original 3,882 cases have individual proofs. **2,071 cases still need proofs.**
+**December 27, 2026.** Lean has checked 211 more graph cases against the [new proof index](Levine/GraphBatch.lean). This includes [case 798 in dimension five](Levine/ChartWalshData/Mixed5_798.lean), which already had a proof file but was missing from the December 26 count. Across all batches, 1,948 of the original 3,882 cases have individual proofs. **1,934 cases still need proofs.**
 
-The [new count theorem](Levine/GraphBatchCoverage.lean) proves the size of the pending set. The accompanying upper-bound theorem uses the new proofs directly and has two remaining hypotheses. One asks for the earlier independent certificates to be joined. The other asks for the pending cases. The division between them is explicit, so an error in the earlier index cannot silently remove a graph from the proof.
+The [count theorems](Levine/GraphBatchCoverage.lean) split the 3,671 rows left after applying this batch into two disjoint sets. The theorem `GraphBatch.upper` has one hypothesis for each set. The first requires the 1,737 earlier cases to be assembled from their separate proofs. The second requires proofs of the 1,934 pending cases. A mistake in the December 26 list can only move a row between the two sets. It cannot remove a row from the proof.
 
 **The unrestricted upper bound is still incomplete in Lean.** The theorem [`Levine.unrestrictedUpperBound_of_physicalRemainder`](Levine/UpperGraphCases.lean) has one hypothesis left. It asks for the classification of the high-scoring physical graphs above the remaining quotient representatives in dimensions three through six. Each graph uses at most thirty hats. The rules may depend on additional hats, and the two players may use different rules. [Remaining cases](Levine/PhysicalRemainder.lean) · [Physical classification](Levine/PhysicalChartPredicate.lean)
 
@@ -34,11 +34,11 @@ A short-cut count and a weighted vertex-degree inequality give the first graph t
 | Quotient dimension | Original cases | Checked through Dec 26 | Added Dec 27 | Pending |
 | --- | ---: | ---: | ---: | ---: |
 | 3 | 419 | 419 | 0 | 0 |
-| 4 | 1,722 | 650 | 49 | 1,023 |
-| 5 | 1,478 | 582 | 25 | 871 |
-| 6 | 263 | 86 | 0 | 177 |
+| 4 | 1,722 | 650 | 168 | 904 |
+| 5 | 1,478 | 582 | 40 | 856 |
+| 6 | 263 | 86 | 3 | 174 |
 | 7 | 0 | 0 | 0 | 0 |
-| **Total** | **3,882** | **1,737** | **74** | **2,071** |
+| **Total** | **3,882** | **1,737** | **211** | **1,934** |
 
 The [original counts](Levine/CurrentGraphCounts.lean) come from the graph predicate in the combined theorem. Lean [compares the open masks](Levine/GraphOpenMasks.lean) with that predicate at each archive ID in dimensions four through six. The [ordered index](Levine/OrderedGraphIndex.lean) attaches a proof to every bit used to discharge a case. Repeated IDs set the same bit.
 
@@ -95,10 +95,14 @@ import Levine.GraphBatchCoverage
 #check Levine.GraphBatch.pending_total
 #print axioms Levine.GraphBatch.index
 #print axioms Levine.GraphBatch.bits_eq
+#print axioms Levine.GraphBatch.earlier_total
 #print axioms Levine.GraphBatch.pending_total
+#print axioms Levine.GraphBatch.unjoined_total
 #print axioms Levine.GraphBatch.upper
 LEAN
 ```
+
+To check for duplicate case IDs across the imported modules, run `python3 -B handoff/star_batch.py --audit-index`. Adding `--replay` regenerates the grouped proofs with NumPy in a temporary directory and compares them with the committed modules. The replay checks reproducibility. Lean checks the proof itself.
 
 The script checks the larger numerical tables in sequence to limit memory use. To inspect the target, the remaining hypothesis, and the axiom dependencies of the checked theorem, run
 

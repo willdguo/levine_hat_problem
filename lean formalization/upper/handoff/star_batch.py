@@ -5,9 +5,14 @@ For example, from the upper project run
 to compare the proposals to the checked-in module. Use --write for a new
 group. This is discovery only. Check the resulting Lean module and the
 axioms of its index before counting any of the cases.
+
+Use --audit-index to compare all imports with GraphBatch.lean. Add
+--replay to also regenerate every grouped proposal in a temporary folder.
+The comparison is a packaging test and is independent of Lean's proofs.
 """
 from argparse import ArgumentParser
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 
 from adaptive_walsh import OUT, data
@@ -56,19 +61,66 @@ end {title}
     return OUT / f"{name}.lean", "\n\n".join(["\n".join(imports), *bodies, index])
 
 
+def audit_index(replay):
+    """Ensure the modules contain precisely the cases in the index, once each."""
+    source = (OUT.parent / "GraphBatch.lean").read_text()
+    entries = re.findall(r"⟨(\d+), ((?:Mixed|SignedPivot)(\d+)_(\d+))\.checked⟩", source)
+    expected = {}
+    for key, name, rank, suffix in entries:
+        item = (int(rank), int(key))
+        if item in expected or key != suffix:
+            raise ValueError(f"duplicate or inconsistent entry {name}")
+        expected[item] = name
+    if not expected or len(expected) != source.count(".checked⟩"):
+        raise ValueError("unrecognized index entry")
+
+    found = {}
+    modules = re.findall(r"^import Levine\.ChartWalshData\.(\w+)$", source, re.M)
+    for module in modules:
+        path = OUT / f"{module}.lean"
+        text = path.read_text()
+        proofs = re.findall(
+            r"^namespace Levine\.ChartWalshPrice\.((?:Mixed|SignedPivot)(\d+)_(\d+))$",
+            text, re.M)
+        if not proofs:
+            raise ValueError(f"no chart proofs in {module}")
+        for name, rank, key in proofs:
+            item = (int(rank), int(key))
+            if item in found:
+                raise ValueError(f"{name} occurs in more than one module")
+            found[item] = name
+        if replay and module.startswith("StarBatch"):
+            keys = [int(key) for _, _, key in proofs]
+            if propose(int(proofs[0][1]), keys) != (path, text):
+                raise ValueError(f"could not reproduce {path.name}")
+    if expected != found:
+        raise ValueError(f"index mismatch: {set(expected.items()) ^ set(found.items())}")
+    print(f"Matched {len(found)} distinct chart proofs across {len(modules)} modules.")
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("first", metavar="RANK/ID")
+    parser.add_argument("--audit-index", action="store_true")
+    parser.add_argument("--replay", action="store_true")
+    parser.add_argument("first", metavar="RANK/ID", nargs="?")
     parser.add_argument("others", metavar="ID", type=int, nargs="*")
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
+    if args.audit_index:
+        if args.first or args.write:
+            parser.error("--audit-index does not take case IDs or --write")
+        audit_index(args.replay)
+        return
+    if not args.first or args.replay:
+        parser.error("provide RANK/ID or use --audit-index [--replay]")
     rank, first = map(int, args.first.split("/"))
     keys = [first, *args.others]
     if len(keys) != len(set(keys)):
         parser.error("duplicate ID")
     path, text = propose(rank, keys)
     if args.write:
-        path.write_text(text)
+        with path.open("x") as out:
+            out.write(text)
     elif path.read_text() != text:
         raise SystemExit(f"proposal differs from {path.name}")
     print(path.name)
