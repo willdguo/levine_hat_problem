@@ -20,23 +20,72 @@ from star_walsh import emit
 from pack_chart import expand, replay_index
 
 
-def propose(rank, keys):
+def fixed_inputs(rank, key):
+    """Pack an extra graph search when a residual space can actually occur."""
+    import fixed_signed as signed
+    from fixed_space import FIXED
+
+    root = f"Chart{rank}_{key}Relabel"
+    files = signed.grouped(signed.all_sources(rank, key, FIXED[rank, key]), rank, key)
+    imports, bodies, seen = [], [], set()
+
+    def visit(name):
+        if name in seen:
+            return
+        header, body = files[name].split("\n\n", 1)
+        for line in header.splitlines():
+            target = line.removeprefix("import Levine.FixedSpaces.")
+            if target in files:
+                visit(target)
+            elif line.startswith("import "):
+                if line not in imports:
+                    imports.append(line)
+            else:
+                raise ValueError(f"unexpected input in {name}: {line}")
+        bodies.append(body.strip())
+        seen.add(name)
+
+    visit(root)
+    return imports, bodies
+
+
+def propose(rank, keys, *, compact=False):
     rows, weights = data()
     imports = ["import Levine.MiddleRankIndex"]
     bodies = []
     with TemporaryDirectory() as tmp:
         for key in keys:
             count = len(rows[rank, key][2])
-            if count != 51 and (rank not in (4, 5) or count != 66):
+            if rank not in (4, 5, 6) or count not in (51, 66, 67):
                 raise ValueError(f"unsupported image count {count} in {rank}/{key}")
-            emit(rows, weights, rank, key, Path(tmp),
-                 frames=rank == 4 and count == 66,
-                 five_frames=rank == 5 and count == 66,
-                 stacked_occupancy=count == 66,
-                 priced_packets=True, share=True, orbit=True, image_orbits=True)
+            options = dict(
+                frames=rank == 4 and count >= 66,
+                five_frames=rank == 5 and count >= 66,
+                stacked_occupancy=rank in (4, 5) and count >= 66,
+                lift_orbits=rank == 4 and count == 67,
+                page_descent=rank == 6 and count == 67,
+                partial_prices=rank == 6 and count == 67,
+                priced_packets=True, share=True, orbit=True, image_orbits=True)
+            # A chart with a known fixed-space search may also have a
+            # shorter, purely numerical proof. Try the latter first.
+            fixed = False
+            try:
+                emit(rows, weights, rank, key, Path(tmp), **options)
+            except ValueError as error:
+                from fixed_space import FIXED
+                if ((rank, key) not in FIXED or rank != 4 or count < 66 or
+                        not str(error).startswith("no loss certificate for ")):
+                    raise
+                fixed = True
+                emit(rows, weights, rank, key, Path(tmp), fixed=True, **options)
             path = Path(tmp) / f"SignedPivot{rank}_{key}.lean"
             namespace = "namespace Levine.ChartWalshPrice."
             header, body = path.read_text().split(namespace, 1)
+            if fixed and not (OUT.parent / "FixedSpaces" / f"Chart{rank}_{key}Relabel.lean").exists():
+                more, certificates = fixed_inputs(rank, key)
+                bodies.extend(certificates)
+                header = header.replace(f"import Levine.FixedSpaces.Chart{rank}_{key}Relabel\n", "")
+                header += "\n" + "\n".join(more)
             for line in header.splitlines():
                 if line.strip() and line not in imports:
                     if not line.startswith("import "):
@@ -44,6 +93,11 @@ def propose(rank, keys):
                     imports.append(line)
             bodies.append(namespace + body.strip())
 
+    if compact:
+        # The checker reduces these in the kernel. They need no runtime code.
+        bodies = [re.sub(r"^private def ", "private noncomputable def ", body, flags=re.M)
+                  if body.startswith("namespace Levine.ChartWalshPrice.") else body
+                  for body in bodies]
     name = f"StarBatch{rank}_{keys[0]}"
     title = f"Levine.ChartWalshPrice.{name}"
     entries = ",\n  ".join(
@@ -94,7 +148,7 @@ def audit_index(replay):
             found[item] = name
         if replay and module.startswith("StarBatch"):
             keys = [int(key) for _, _, key in proofs]
-            if propose(int(proofs[0][1]), keys) != (path, text):
+            if propose(int(proofs[0][1]), keys, compact="private noncomputable def " in text) != (path, text):
                 raise ValueError(f"could not reproduce {path.name}")
     if expected != found:
         raise ValueError(f"index mismatch: {set(expected.items()) ^ set(found.items())}")
@@ -116,13 +170,15 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--audit-index", action="store_true")
     parser.add_argument("--replay", action="store_true")
+    parser.add_argument("--compact", action="store_true",
+                        help="omit runtime code for kernel-only certificate data")
     parser.add_argument("first", metavar="RANK/ID", nargs="?")
     parser.add_argument("others", metavar="ID", type=int, nargs="*")
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
     if args.audit_index:
-        if args.first or args.write:
-            parser.error("--audit-index does not take case IDs or --write")
+        if args.first or args.write or args.compact:
+            parser.error("--audit-index does not take case IDs, --compact or --write")
         audit_index(args.replay)
         return
     if not args.first or args.replay:
@@ -131,7 +187,7 @@ def main():
     keys = [first, *args.others]
     if len(keys) != len(set(keys)):
         parser.error("duplicate ID")
-    path, text = propose(rank, keys)
+    path, text = propose(rank, keys, compact=args.compact)
     if args.write:
         with path.open("x") as out:
             out.write(text)

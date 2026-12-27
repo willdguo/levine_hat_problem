@@ -45,12 +45,18 @@ def columns(words, ss, freqs):
             (np.array(upper, dtype=np.int32)[:, None] << 5))
 
 
-def obstructions(z):
+def obstructions(z, *, live=None):
+    """In the feasibility pass, skip lifts already excluded by a previous pair.
+
+    Greedy pivot selection still uses the full obstruction sets.
+    """
     high = z >> 4
     low = z & 15
     for i, j in combinations(range(15), 2):
         a, b = high[i], high[j]
         eligible = (a != 0) & (b != 0) & (a != b)
+        if live is not None:
+            eligible &= live
         if not eligible.any():
             continue
         # On eligible assignments, each nonzero high coordinate is a,
@@ -68,7 +74,7 @@ def obstructions(z):
 def permitted(words, ss, freqs):
     z = columns(words, ss, freqs)
     keep = np.all(z != 0, axis=0)
-    for _, bad in obstructions(z):
+    for _, bad in obstructions(z, live=keep):
         keep &= ~bad
     return keep
 

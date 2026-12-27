@@ -7,13 +7,17 @@ import Levine.ChartWalshData.SignedPivot4_1712
 import Levine.ChartWalshData.SignedPivot4_1969
 import Levine.ChartWalshData.SignedPivot4_362
 import Levine.ChartWalshData.StarBatch4_105
+import Levine.ChartWalshData.StarBatch4_1114
 import Levine.ChartWalshData.StarBatch4_1142
+import Levine.ChartWalshData.StarBatch4_1281
 import Levine.ChartWalshData.StarBatch4_1286
 import Levine.ChartWalshData.StarBatch4_1315
 import Levine.ChartWalshData.StarBatch4_1487
 import Levine.ChartWalshData.StarBatch4_1501
 import Levine.ChartWalshData.StarBatch4_1548
 import Levine.ChartWalshData.StarBatch4_1549
+import Levine.ChartWalshData.StarBatch4_1563
+import Levine.ChartWalshData.StarBatch4_1573
 import Levine.ChartWalshData.StarBatch4_1690
 import Levine.ChartWalshData.StarBatch4_1745
 import Levine.ChartWalshData.StarBatch4_1758
@@ -26,8 +30,10 @@ import Levine.ChartWalshData.StarBatch4_2008
 import Levine.ChartWalshData.StarBatch4_2049
 import Levine.ChartWalshData.StarBatch4_2058
 import Levine.ChartWalshData.StarBatch4_2077
+import Levine.ChartWalshData.StarBatch4_2097
 import Levine.ChartWalshData.StarBatch4_21
 import Levine.ChartWalshData.StarBatch4_2103
+import Levine.ChartWalshData.StarBatch4_2139
 import Levine.ChartWalshData.StarBatch4_2148
 import Levine.ChartWalshData.StarBatch4_2212
 import Levine.ChartWalshData.StarBatch4_2223
@@ -47,13 +53,17 @@ import Levine.ChartWalshData.StarBatch4_2536
 import Levine.ChartWalshData.StarBatch4_2580
 import Levine.ChartWalshData.StarBatch4_2596
 import Levine.ChartWalshData.StarBatch4_2606
+import Levine.ChartWalshData.StarBatch4_2628
 import Levine.ChartWalshData.StarBatch4_2658
+import Levine.ChartWalshData.StarBatch4_2691
 import Levine.ChartWalshData.StarBatch4_2699
 import Levine.ChartWalshData.StarBatch4_2764
 import Levine.ChartWalshData.StarBatch4_2785
 import Levine.ChartWalshData.StarBatch4_2808
+import Levine.ChartWalshData.StarBatch4_29
 import Levine.ChartWalshData.StarBatch4_335
 import Levine.ChartWalshData.StarBatch4_3357
+import Levine.ChartWalshData.StarBatch4_340
 import Levine.ChartWalshData.StarBatch4_3547
 import Levine.ChartWalshData.StarBatch4_3566
 import Levine.ChartWalshData.StarBatch4_361
@@ -61,6 +71,7 @@ import Levine.ChartWalshData.StarBatch4_3692
 import Levine.ChartWalshData.StarBatch4_3711
 import Levine.ChartWalshData.StarBatch4_3716
 import Levine.ChartWalshData.StarBatch4_374
+import Levine.ChartWalshData.StarBatch4_376
 import Levine.ChartWalshData.StarBatch4_3763
 import Levine.ChartWalshData.StarBatch4_378
 import Levine.ChartWalshData.StarBatch4_3799
@@ -97,21 +108,26 @@ import Levine.ChartWalshData.StarBatch4_5020
 import Levine.ChartWalshData.StarBatch4_5023
 import Levine.ChartWalshData.StarBatch4_5030
 import Levine.ChartWalshData.StarBatch4_5031
+import Levine.ChartWalshData.StarBatch4_51
 import Levine.ChartWalshData.StarBatch4_5132
 import Levine.ChartWalshData.StarBatch4_5235
 import Levine.ChartWalshData.StarBatch4_5249
 import Levine.ChartWalshData.StarBatch4_5254
 import Levine.ChartWalshData.StarBatch4_5315
 import Levine.ChartWalshData.StarBatch4_5380
+import Levine.ChartWalshData.StarBatch4_549
 import Levine.ChartWalshData.StarBatch4_5538
 import Levine.ChartWalshData.StarBatch4_5595
 import Levine.ChartWalshData.StarBatch4_5694
 import Levine.ChartWalshData.StarBatch4_5741
 import Levine.ChartWalshData.StarBatch4_59
+import Levine.ChartWalshData.StarBatch4_590
 import Levine.ChartWalshData.StarBatch4_699
 import Levine.ChartWalshData.StarBatch4_701
+import Levine.ChartWalshData.StarBatch4_87
 import Levine.ChartWalshData.StarBatch5_1235
 import Levine.ChartWalshData.StarBatch5_1410
+import Levine.ChartWalshData.StarBatch5_1437
 import Levine.ChartWalshData.StarBatch5_1591
 import Levine.ChartWalshData.StarBatch5_1594
 import Levine.ChartWalshData.StarBatch5_1660
@@ -123,7 +139,9 @@ import Levine.ChartWalshData.StarBatch5_2580
 import Levine.ChartWalshData.StarBatch5_2596
 import Levine.ChartWalshData.StarBatch5_2626
 import Levine.ChartWalshData.StarBatch5_2629
+import Levine.ChartWalshData.StarBatch5_2728
 import Levine.ChartWalshData.StarBatch5_2999
+import Levine.ChartWalshData.StarBatch5_3067
 import Levine.ChartWalshData.StarBatch5_3390
 import Levine.ChartWalshData.StarBatch5_3560
 import Levine.ChartWalshData.StarBatch5_3680
@@ -140,10 +158,13 @@ import Levine.ChartWalshData.StarBatch5_4246
 import Levine.ChartWalshData.StarBatch5_4251
 import Levine.ChartWalshData.StarBatch5_48
 import Levine.ChartWalshData.StarBatch5_521
+import Levine.ChartWalshData.StarBatch5_879
 import Levine.ChartWalshData.StarBatch5_888
 import Levine.ChartWalshData.StarBatch6_28
 import Levine.ChartWalshData.StarBatch6_322
 import Levine.ChartWalshData.StarBatch6_53
+import Levine.ChartWalshData.StarBatch6_597
+import Levine.ChartWalshData.StarBatch6_610
 
 /-! New physical graph cases after the December 26 index. Each entry
 must prove the exact graph statement at its indicated archive ID. -/
@@ -161,29 +182,42 @@ def rank4 : Verified 4 := Verified.ordered [
   ⟨23, SignedPivot4_23.checked⟩,
   ⟨24, SignedPivot4_24.checked⟩,
   ⟨28, SignedPivot4_28.checked⟩,
+  ⟨29, SignedPivot4_29.checked⟩,
   ⟨30, SignedPivot4_30.checked⟩,
   ⟨40, SignedPivot4_40.checked⟩,
   ⟨47, SignedPivot4_47.checked⟩,
   ⟨48, SignedPivot4_48.checked⟩,
+  ⟨51, SignedPivot4_51.checked⟩,
   ⟨59, SignedPivot4_59.checked⟩,
   ⟨64, SignedPivot4_64.checked⟩,
   ⟨79, SignedPivot4_79.checked⟩,
+  ⟨86, SignedPivot4_86.checked⟩,
+  ⟨87, SignedPivot4_87.checked⟩,
   ⟨91, SignedPivot4_91.checked⟩,
   ⟨105, SignedPivot4_105.checked⟩,
+  ⟨114, SignedPivot4_114.checked⟩,
+  ⟨149, SignedPivot4_149.checked⟩,
+  ⟨150, SignedPivot4_150.checked⟩,
+  ⟨152, SignedPivot4_152.checked⟩,
   ⟨156, SignedPivot4_156.checked⟩,
+  ⟨157, SignedPivot4_157.checked⟩,
   ⟨163, SignedPivot4_163.checked⟩,
+  ⟨167, SignedPivot4_167.checked⟩,
   ⟨174, SignedPivot4_174.checked⟩,
+  ⟨225, SignedPivot4_225.checked⟩,
   ⟨226, SignedPivot4_226.checked⟩,
   ⟨236, SignedPivot4_236.checked⟩,
   ⟨250, SignedPivot4_250.checked⟩,
   ⟨292, SignedPivot4_292.checked⟩,
   ⟨319, SignedPivot4_319.checked⟩,
   ⟨335, SignedPivot4_335.checked⟩,
+  ⟨340, SignedPivot4_340.checked⟩,
   ⟨361, SignedPivot4_361.checked⟩,
   ⟨362, SignedPivot4_362.checked⟩,
   ⟨368, SignedPivot4_368.checked⟩,
   ⟨372, SignedPivot4_372.checked⟩,
   ⟨374, SignedPivot4_374.checked⟩,
+  ⟨376, SignedPivot4_376.checked⟩,
   ⟨378, SignedPivot4_378.checked⟩,
   ⟨396, SignedPivot4_396.checked⟩,
   ⟨403, SignedPivot4_403.checked⟩,
@@ -197,6 +231,10 @@ def rank4 : Verified 4 := Verified.ordered [
   ⟨469, SignedPivot4_469.checked⟩,
   ⟨479, SignedPivot4_479.checked⟩,
   ⟨483, SignedPivot4_483.checked⟩,
+  ⟨549, SignedPivot4_549.checked⟩,
+  ⟨590, SignedPivot4_590.checked⟩,
+  ⟨622, SignedPivot4_622.checked⟩,
+  ⟨655, SignedPivot4_655.checked⟩,
   ⟨665, SignedPivot4_665.checked⟩,
   ⟨670, SignedPivot4_670.checked⟩,
   ⟨699, SignedPivot4_699.checked⟩,
@@ -207,17 +245,26 @@ def rank4 : Verified 4 := Verified.ordered [
   ⟨784, SignedPivot4_784.checked⟩,
   ⟨846, SignedPivot4_846.checked⟩,
   ⟨872, SignedPivot4_872.checked⟩,
+  ⟨878, SignedPivot4_878.checked⟩,
   ⟨976, SignedPivot4_976.checked⟩,
+  ⟨1035, SignedPivot4_1035.checked⟩,
+  ⟨1042, SignedPivot4_1042.checked⟩,
+  ⟨1044, SignedPivot4_1044.checked⟩,
   ⟨1112, SignedPivot4_1112.checked⟩,
+  ⟨1114, SignedPivot4_1114.checked⟩,
   ⟨1142, SignedPivot4_1142.checked⟩,
   ⟨1177, SignedPivot4_1177.checked⟩,
+  ⟨1196, SignedPivot4_1196.checked⟩,
   ⟨1217, SignedPivot4_1217.checked⟩,
+  ⟨1281, SignedPivot4_1281.checked⟩,
   ⟨1286, SignedPivot4_1286.checked⟩,
   ⟨1288, SignedPivot4_1288.checked⟩,
   ⟨1315, SignedPivot4_1315.checked⟩,
   ⟨1342, SignedPivot4_1342.checked⟩,
   ⟨1359, SignedPivot4_1359.checked⟩,
   ⟨1369, SignedPivot4_1369.checked⟩,
+  ⟨1370, SignedPivot4_1370.checked⟩,
+  ⟨1379, SignedPivot4_1379.checked⟩,
   ⟨1380, SignedPivot4_1380.checked⟩,
   ⟨1389, SignedPivot4_1389.checked⟩,
   ⟨1433, SignedPivot4_1433.checked⟩,
@@ -236,7 +283,10 @@ def rank4 : Verified 4 := Verified.ordered [
   ⟨1548, SignedPivot4_1548.checked⟩,
   ⟨1549, SignedPivot4_1549.checked⟩,
   ⟨1553, SignedPivot4_1553.checked⟩,
+  ⟨1557, SignedPivot4_1557.checked⟩,
+  ⟨1563, SignedPivot4_1563.checked⟩,
   ⟨1568, SignedPivot4_1568.checked⟩,
+  ⟨1573, SignedPivot4_1573.checked⟩,
   ⟨1582, SignedPivot4_1582.checked⟩,
   ⟨1587, SignedPivot4_1587.checked⟩,
   ⟨1620, SignedPivot4_1620.checked⟩,
@@ -267,7 +317,9 @@ def rank4 : Verified 4 := Verified.ordered [
   ⟨1969, SignedPivot4_1969.checked⟩,
   ⟨1971, SignedPivot4_1971.checked⟩,
   ⟨1972, SignedPivot4_1972.checked⟩,
+  ⟨1975, SignedPivot4_1975.checked⟩,
   ⟨1976, SignedPivot4_1976.checked⟩,
+  ⟨1983, SignedPivot4_1983.checked⟩,
   ⟨1994, SignedPivot4_1994.checked⟩,
   ⟨1995, SignedPivot4_1995.checked⟩,
   ⟨1996, SignedPivot4_1996.checked⟩,
@@ -291,6 +343,7 @@ def rank4 : Verified 4 := Verified.ordered [
   ⟨2077, SignedPivot4_2077.checked⟩,
   ⟨2083, SignedPivot4_2083.checked⟩,
   ⟨2095, SignedPivot4_2095.checked⟩,
+  ⟨2097, SignedPivot4_2097.checked⟩,
   ⟨2098, SignedPivot4_2098.checked⟩,
   ⟨2103, SignedPivot4_2103.checked⟩,
   ⟨2106, SignedPivot4_2106.checked⟩,
@@ -298,7 +351,10 @@ def rank4 : Verified 4 := Verified.ordered [
   ⟨2109, SignedPivot4_2109.checked⟩,
   ⟨2117, SignedPivot4_2117.checked⟩,
   ⟨2120, SignedPivot4_2120.checked⟩,
+  ⟨2138, SignedPivot4_2138.checked⟩,
+  ⟨2139, SignedPivot4_2139.checked⟩,
   ⟨2148, SignedPivot4_2148.checked⟩,
+  ⟨2149, SignedPivot4_2149.checked⟩,
   ⟨2155, SignedPivot4_2155.checked⟩,
   ⟨2158, SignedPivot4_2158.checked⟩,
   ⟨2159, SignedPivot4_2159.checked⟩,
@@ -311,6 +367,7 @@ def rank4 : Verified 4 := Verified.ordered [
   ⟨2227, SignedPivot4_2227.checked⟩,
   ⟨2228, SignedPivot4_2228.checked⟩,
   ⟨2234, SignedPivot4_2234.checked⟩,
+  ⟨2249, SignedPivot4_2249.checked⟩,
   ⟨2251, SignedPivot4_2251.checked⟩,
   ⟨2259, SignedPivot4_2259.checked⟩,
   ⟨2260, SignedPivot4_2260.checked⟩,
@@ -350,6 +407,7 @@ def rank4 : Verified 4 := Verified.ordered [
   ⟨2606, SignedPivot4_2606.checked⟩,
   ⟨2614, SignedPivot4_2614.checked⟩,
   ⟨2620, SignedPivot4_2620.checked⟩,
+  ⟨2628, SignedPivot4_2628.checked⟩,
   ⟨2641, SignedPivot4_2641.checked⟩,
   ⟨2646, SignedPivot4_2646.checked⟩,
   ⟨2658, SignedPivot4_2658.checked⟩,
@@ -357,6 +415,8 @@ def rank4 : Verified 4 := Verified.ordered [
   ⟨2660, SignedPivot4_2660.checked⟩,
   ⟨2678, SignedPivot4_2678.checked⟩,
   ⟨2689, SignedPivot4_2689.checked⟩,
+  ⟨2691, SignedPivot4_2691.checked⟩,
+  ⟨2697, SignedPivot4_2697.checked⟩,
   ⟨2699, SignedPivot4_2699.checked⟩,
   ⟨2703, SignedPivot4_2703.checked⟩,
   ⟨2722, SignedPivot4_2722.checked⟩,
@@ -405,6 +465,7 @@ def rank4 : Verified 4 := Verified.ordered [
   ⟨3954, SignedPivot4_3954.checked⟩,
   ⟨3959, SignedPivot4_3959.checked⟩,
   ⟨3972, SignedPivot4_3972.checked⟩,
+  ⟨3979, SignedPivot4_3979.checked⟩,
   ⟨3986, SignedPivot4_3986.checked⟩,
   ⟨3991, SignedPivot4_3991.checked⟩,
   ⟨4074, SignedPivot4_4074.checked⟩,
@@ -415,6 +476,7 @@ def rank4 : Verified 4 := Verified.ordered [
   ⟨4168, SignedPivot4_4168.checked⟩,
   ⟨4178, SignedPivot4_4178.checked⟩,
   ⟨4186, SignedPivot4_4186.checked⟩,
+  ⟨4209, SignedPivot4_4209.checked⟩,
   ⟨4211, SignedPivot4_4211.checked⟩,
   ⟨4310, SignedPivot4_4310.checked⟩,
   ⟨4334, SignedPivot4_4334.checked⟩,
@@ -493,16 +555,21 @@ def rank4 : Verified 4 := Verified.ordered [
 
 def rank5 : Verified 5 := Verified.ordered [
   ⟨4, SignedPivot5_4.checked⟩,
+  ⟨7, SignedPivot5_7.checked⟩,
+  ⟨26, SignedPivot5_26.checked⟩,
+  ⟨36, SignedPivot5_36.checked⟩,
   ⟨40, SignedPivot5_40.checked⟩,
   ⟨48, SignedPivot5_48.checked⟩,
   ⟨521, SignedPivot5_521.checked⟩,
   ⟨685, SignedPivot5_685.checked⟩,
   ⟨798, Mixed5_798.checked⟩,
+  ⟨879, SignedPivot5_879.checked⟩,
   ⟨888, SignedPivot5_888.checked⟩,
   ⟨1169, SignedPivot5_1169.checked⟩,
   ⟨1235, SignedPivot5_1235.checked⟩,
   ⟨1405, SignedPivot5_1405.checked⟩,
   ⟨1410, SignedPivot5_1410.checked⟩,
+  ⟨1437, SignedPivot5_1437.checked⟩,
   ⟨1591, SignedPivot5_1591.checked⟩,
   ⟨1594, SignedPivot5_1594.checked⟩,
   ⟨1660, SignedPivot5_1660.checked⟩,
@@ -525,16 +592,21 @@ def rank5 : Verified 5 := Verified.ordered [
   ⟨2626, SignedPivot5_2626.checked⟩,
   ⟨2629, SignedPivot5_2629.checked⟩,
   ⟨2682, SignedPivot5_2682.checked⟩,
+  ⟨2688, SignedPivot5_2688.checked⟩,
+  ⟨2728, SignedPivot5_2728.checked⟩,
   ⟨2834, SignedPivot5_2834.checked⟩,
+  ⟨2862, SignedPivot5_2862.checked⟩,
   ⟨2873, SignedPivot5_2873.checked⟩,
   ⟨2881, SignedPivot5_2881.checked⟩,
   ⟨2912, SignedPivot5_2912.checked⟩,
   ⟨2978, SignedPivot5_2978.checked⟩,
   ⟨2999, SignedPivot5_2999.checked⟩,
+  ⟨3067, SignedPivot5_3067.checked⟩,
   ⟨3225, SignedPivot5_3225.checked⟩,
   ⟨3361, SignedPivot5_3361.checked⟩,
   ⟨3375, SignedPivot5_3375.checked⟩,
   ⟨3390, SignedPivot5_3390.checked⟩,
+  ⟨3492, SignedPivot5_3492.checked⟩,
   ⟨3511, SignedPivot5_3511.checked⟩,
   ⟨3559, SignedPivot5_3559.checked⟩,
   ⟨3560, SignedPivot5_3560.checked⟩,
@@ -572,7 +644,9 @@ def rank5 : Verified 5 := Verified.ordered [
 def rank6 : Verified 6 := Verified.ordered [
   ⟨28, SignedPivot6_28.checked⟩,
   ⟨53, SignedPivot6_53.checked⟩,
-  ⟨322, SignedPivot6_322.checked⟩]
+  ⟨322, SignedPivot6_322.checked⟩,
+  ⟨597, SignedPivot6_597.checked⟩,
+  ⟨610, SignedPivot6_610.checked⟩]
 
 def index : (r : ℕ) → Verified r
   | 4 => rank4
@@ -581,9 +655,9 @@ def index : (r : ℕ) → Verified r
   | r => Verified.empty r
 
 def mask : ℕ → ℕ
-  | 4 => 0x2000000000000000000000000a20000000008040000000000000000201000108000000000000040000000000000000000000001000000000200010001000000000000800090008000008d2900800080000000000000002000010000000000000000800000000e09100011000040c00000000002000000000000000400000400400000400000000000000000000000000282000aa200210000000000000002000002000000800010010000000000010000080008000002500420040040040000040000000000000000000000008000004040100040000000080000004000c00000000000000000000840010008500000000020000000408318000000040000000800000000800000000001080001000000000000000000000000000800040001900000000000000000000000400000000004000000040002000000200000000000000000000000000400000000080000000000000000000008000000000040021800000002100000000000000000000000000000000000000000000013400020008100000a00004000088020040001c004200001040401020100008000001009000d000000000000011110002602002080040048500000002040803001080002018080004188030000048000100c810000001203484800828000c223084400451065c00011a2c0000000000450000000180000010000000000000000000080077020000000100000c00004000060000005000000008400100023011030002012420810000000040020000000000201002008000400000080000014000000000000000020000000002000000004000000100000000000000000000000000000000010000000000000000000000000100000040000000000000010000006000000000000428000000420000000000000000000000000000000000000000000008802000200050800040c81000045106000000800080000010000000000400100400000000000040081000000000000200080080010801810051b00140
-  | 5 => 0x80000000000000000000018420400000000000000000000400000001100000000000004100000000000000000000000000000000080000000000000000c0010400000030600000800800080004800000018090000008000000000000000000000018000000000008000000000000000000000000000004000800200000000000000000000000000000000020000000000000000000000000000000000000000000000000000000080000400000000000000010000000202000000000400000000000000000000000000000000000004000000000000240000001000100000000000000000000000000008000000000000000000000000000000000000080000000000090000c000000000000200000060000000000000000000000000000000000000000000000001000000001000000000000006000000000000000000000000000000000000000000020000000010000000000000000480000000000000000000000000000000000000000000042000000000000000000000000000000000000000000800000000000000020000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000040000000000000000000000000002000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001010000000010
-  | 6 => 0x400000000000000000000000000000000000000000000000000000000000000000020000010000000
+  | 4 => 0x2000000000000000000000000a20000000008040000000000000000201000108000000000000040000000000000000000000001000000000200010001000000000000800090008000008d2900800080000000000000002000010000000000000000800000000e09100011000040c00000000002000000000000000400000400400000400000000000000000000000000282000aa20021000000000000000200000200000080001001000000000001000008000800000250042004004004000004000000000000000000000000a000004040100040000000080000004000c00000000000000000000840810008500000000020000000408318000000040000000800000000800000000001080001000000000000000000000000000800040001900000000000000000000000400000000004000000040002000000200000000000000000000000000400000000080000000000000000000008000000000040021800000002100000000000000000000000000000000000000000000013400020008100000a0000400008a0a0040001c004200101040401020100008000001009000d0000000000000111100026020020800400485000000020408030010800020180a0004188030000048000100c8300c0001203486800828000c223084400451065c00819a2c0000000000450000000180000010000000000000000000080077020000000100000c00004000060000005000000008402108223011030002012420810000000040020000000000201806008000400000080000014200000000000000020000100002000000004000000500000000000000001408000000000000010000000000000000000000004100000040000000000000010000006000000000000428000000420080000000400000004000000000200000000000000008802000200050800040c8100005510600001080008000001000000000040010060000000000004088316000000004020008c080010809810071b00140
+  | 5 => 0x80000000000000000000018420400000000000000000000400000001100000000000004100000000000000000000000000000000080000000000000000c0010400000030600000800800080004800000018090000008000000000000000000000018000000000008000100000000000000000000000004000800200000000000000000000000000000000020000000000000000000000000000000000000008000000000000000080000400000000000000010000000202004000000400000000000000000000000001000000000104000000000000240000001000100000000000000000000000000008000000000000000000000000000000000000080000000000090000c000000000000200000060000000000000000000000000000000000000000000000001000000001000000000000006000000000000000000000000000000000000000000020000000010000000000000000480000000000000000000000000000000000000200000042000000000000000000000000000000000000000000800000000000000020000000000000000000000000000000000000000000000000000000000000000000001008000000000000000000040000000000000000000000000002000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001011004000090
+  | 6 => 0x400200000000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000020000010000000
   | _ => 0
 
 theorem bits_eq (r : ℕ) : (index r).bits = mask r := by

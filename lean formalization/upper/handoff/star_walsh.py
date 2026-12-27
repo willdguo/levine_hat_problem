@@ -1,5 +1,6 @@
 """Propose prices for entire tables of lifts, including vertex shortfalls."""
 from argparse import ArgumentParser
+from functools import partial
 
 import numpy as np
 
@@ -31,16 +32,29 @@ def page_frequencies(r, page):
     return xs
 
 
-def select(f, xs, reused):
+def select(f, xs, reused, *, cache_failed=False):
     """Greedily cover the lifts. Sampling affects only the choice of prices."""
     keep = []
     left = np.arange(xs.shape[1], dtype=np.int32)
+    failed = np.zeros(len(left), dtype=bool) if cache_failed else None
+
+    def passing(ids):
+        # Reuse affects only the selection weights. An address that
+        # failed every price can never contribute to any subsequent gain.
+        # Filter within each sample or chunk to preserve its boundaries.
+        if failed is not None:
+            ids = ids[~failed[ids]]
+        scores = f[xs[0, ids]]
+        for a in xs[1:]:
+            scores += f[a[ids]]
+        success = scores >= 0
+        if failed is not None:
+            failed[ids] = ~success.any(axis=1)
+        return success
+
     while left.size:
         sample = left if left.size <= 384 else left[(np.arange(384) * left.size)//384]
-        scores = f[xs[0, sample]]
-        for a in xs[1:]:
-            scores += f[a[sample]]
-        passers = scores >= 0
+        passers = passing(sample)
         gain = passers.sum(axis=0)
         if not gain.any():
             # Remaining successes, if any, could be outside the sample.
@@ -49,10 +63,9 @@ def select(f, xs, reused):
             rest = np.setdiff1d(left, sample, assume_unique=True)
             for i in range(0, len(rest), 384):
                 chunk = rest[i:i+384]
-                test = f[xs[0, chunk]]
-                for a in xs[1:]:
-                    test += f[a[chunk]]
-                avail = test >= 0
+                if failed is not None and failed[chunk].all():
+                    continue
+                avail = passing(chunk)
                 if avail.any():
                     passers = avail
                     break
@@ -81,7 +94,7 @@ def select(f, xs, reused):
 
 def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=None, page_pivots=None,
             graphic_payments=None, omitted=(), page_subset=None, selector=None,
-            page_scores=None):
+            page_scores=None, select_prices=select):
     cost, bs, masks = rows[r, k]
     masks = sorted(masks, key=lambda m: (m.bit_count(),m))
     if len(masks) > 66 and max_dim < 4:
@@ -129,7 +142,7 @@ def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=
         if selector is not None and d in (1, 2, 3):
             sel, missing = selector(key, f, xs, reused)
         else:
-            sel, missing = select(f, xs, reused)
+            sel, missing = select_prices(f, xs, reused)
         if page_scores is not None and d == 4:
             page_scores[key[1]] = np.array([f[xs, j].sum(axis=0) >= 0 for j in sel])
         if graphic and d == 4 and graphic_payments is not None and len(sel) > 6:
@@ -220,7 +233,8 @@ def propose(rows, weights, r, k, max_dim=3, graphic=False, filters=None, frames=
 HEADER = "import Levine.ChartWalshStarPacked\n"
 
 
-def page_proof(r, choices, misses, page_pivots=None, words=None, k=None, sparse=False, stacked=False):
+def page_proof(r, choices, misses, page_pivots=None, words=None, k=None, sparse=False, stacked=False,
+               page_steps=None):
     from itertools import combinations
     from bundle_walsh import route
     from paged_walsh import rearrange, segments
@@ -238,7 +252,8 @@ def page_proof(r, choices, misses, page_pivots=None, words=None, k=None, sparse=
         x = sum((t & 15) << (4*j) for j,t in enumerate(tails))
         cases.append(f"  | {y}, {x} => {code}")
     addr = "\n".join(cases)
-    entry = "\n".join(f"  | {j} => {choices[66,j]}" for j in range(count))
+    retained = range(count) if page_steps is None else sorted(page_pivots)
+    entry = "\n".join(f"  | {j} => {choices[66,j]}" for j in retained)
     pages, completed = segments("page", "checkPage", [(i,i+1) for i in range(count)])
     shared = f"""private def scheme : Scheme {4*r} := {routes(r,[1,2,4,8])}
 
@@ -266,14 +281,14 @@ private def lastPlan := pool.extend plan 66
         method = 'Five' if r == 5 else 'Six'
         algorithm = "stacked" if stacked else "sparse"
         test = algorithm + "Test" if sparse else "test"
-        if sparse:
+        if sparse and page_steps is None:
             completed = f"(LocalDoubleCut.{method}.Page.covered_of_{algorithm} {completed})"
         base = [sum(((int(words[16 << j]) >> e) & 1) << j for j in range(r))
                 for e in range(15)]
         columns = ",\n  ".join(route(r, [j for j in range(4) if (v >> j) & 1])
                                for v in range(1, 16))
-        pivots = "\n".join(f"  | {y} => {page_pivots[y]}" for y in range(count))
-        return shared + f"""
+        pivots = "\n".join(f"  | {y} => {page_pivots[y]}" for y in retained)
+        shared += f"""
 private def columns : LocalDoubleCut.Full.Table {r} {4*r} := ⟨!{base}, ![
   {columns}]⟩
 private def pivots : ℕ → List LocalDoubleCut.{method}.Pivot
@@ -282,7 +297,11 @@ private def pivots : ℕ → List LocalDoubleCut.{method}.Pivot
 private theorem columns_ok : columns.valid {k} scheme.basis = true := by kernel_check_true
 private theorem routes_ok : LocalDoubleCut.{method}.Page.routesOk columns layout = true :=
   by kernel_check_true
-private def checkPage :=
+"""
+        if page_steps is not None:
+            import rank6_descent
+            return shared + rank6_descent.render(k, page_steps, pages, completed)
+        return shared + f"""private def checkPage :=
   LocalDoubleCut.{method}.Page.{test} grid4.rotate columns layout scheme lastPlan
     pagePrices pivots guard address
 
@@ -359,8 +378,15 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
          packed_rates=False, fast_packets=False, priced_packets=False, fixed=False,
          sparse_occupancy=False, stacked_occupancy=False, share=False, orbit=False,
          small_sections=False, image_orbits=False, lift_orbits=False, five_frames=False,
-         partial_prices=False):
+         partial_prices=False, page_descent=False):
     import batch_polar
+    page_subset = page_steps = None
+    if page_descent:
+        if r != 6 or len(rows[r, k][2]) != 67 or fixed:
+            raise ValueError("page descent requires an unpinned rank-six chart with the full image")
+        import rank6_descent
+        six_pages = stacked_occupancy = image_orbits = True
+        page_subset, page_steps = rank6_descent.schedule(k, cuts(rows[r, k][1]))
     sparse_occupancy = sparse_occupancy or stacked_occupancy
     fast_packets = fast_packets or priced_packets
     packed_rates = packed_rates or fast_packets
@@ -368,11 +394,12 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
     pages = len(rows[r,k][2]) == 67
     portions = {}
     selector = None
+    select_prices = partial(select, cache_failed=True) if page_descent or partial_prices else select
     if partial_prices:
         if r != 6 or len(rows[r,k][2]) < 66:
             raise ValueError("partial prices need rank-six charts with three-dimensional images")
         import payment_walsh
-        selector = payment_walsh.collect(select, portions)
+        selector = payment_walsh.collect(select_prices, portions)
         image_orbits = True
     if five_frames:
         six = image_orbits = True
@@ -413,7 +440,8 @@ def emit(rows, weights, r, k, out=OUT, graphic=False, contracted=False,
         omitted = image_walsh.schedule(r, k, len(rows[r,k][2]), pinned)
     cost, words, certs, prices, choices, misses = propose(
         rows, weights, r, k, 4 if pages else 3, graphic, filters, chosen, page_pivots,
-        graphic_payments, omitted, selector=selector)
+        graphic_payments, omitted, page_subset=page_subset, selector=selector,
+        select_prices=select_prices)
     if orbit:
         import orbit_walsh
         pinned = ()
@@ -522,7 +550,10 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
                 text = "import Levine.LocalDoubleFivePage\n" + text
             if six_pages:
                 text = "import Levine.LocalDoubleSixPage\n" + text
-            text += page_proof(r, choices, misses, page_pivots, words, k, sparse_occupancy, stacked_occupancy)
+            if page_steps is not None:
+                text = "import Levine.ChartWalshPageSix\n" + text
+            text += page_proof(r, choices, misses, page_pivots, words, k, sparse_occupancy,
+                               stacked_occupancy, page_steps)
     hints = [0]*67
     patterns = []
     for p, ss in enumerate(bases()):
@@ -586,11 +617,14 @@ private theorem star_ok : pool.fast {r} {k} = true := by kernel_check_true
             text += proofs
         if contracted or six:
             resolved.update({p: f"resolved{p}" for p in range(51, 66) if p in choices})
-        if pages:
+        redirects = None
+        if page_steps is not None:
+            redirects = {66: "(Star.Redirect.other fullSafe (Symmetry.resolved patterns6 order))"}
+        elif pages:
             resolved[66] = ("full" if graphic or five or six_pages
                             else "(Star.resolved_of_pages full)")
         text += image_walsh.finish(r, k, words, omitted, resolved, rot, ok, bool(full_plan),
-                                   checked=checked)
+                                   redirects=redirects, checked=checked)
         if share:
             from walsh_groups import contractions
             merged = contractions(text, r)
@@ -672,6 +706,8 @@ if __name__ == "__main__":
                         help="use fast packets and verify gains once for every packet")
     parser.add_argument("--six", action="store_true")
     parser.add_argument("--six-pages", action="store_true")
+    parser.add_argument("--page-descent", action="store_true",
+                        help="reduce the 256 rank-six pages by checked affine transformations")
     parser.add_argument("--fixed", action="store_true")
     parser.add_argument("--sparse-occupancy", action="store_true",
                         help="check only the forbidden column labels in each roster entry")
@@ -698,4 +734,5 @@ if __name__ == "__main__":
              priced_packets=args.priced_packets, fixed=args.fixed,
              sparse_occupancy=args.sparse_occupancy, stacked_occupancy=args.stacked_occupancy,
              share=args.share, orbit=args.orbit, small_sections=args.small_sections,
-             image_orbits=args.image_orbits, lift_orbits=args.lift_orbits)
+             image_orbits=args.image_orbits, lift_orbits=args.lift_orbits,
+             page_descent=args.page_descent)

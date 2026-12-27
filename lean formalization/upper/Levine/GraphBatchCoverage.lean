@@ -118,33 +118,33 @@ theorem earlier_three : rows earlier 3 = 419 := by
     simp [earlier, unjoined, prior, mask, Replayed.mask]
   exact (congrArg (fun f => ((List.range (Archive.count 3)).filter f).length) eq).trans three_count
 
-theorem earlier_four : rows earlier 4 = 590 :=
+theorem earlier_four : rows earlier 4 = 571 :=
   earlier_size (by decide) (by decide) (by decide +kernel)
 
-theorem earlier_five : rows earlier 5 = 542 :=
+theorem earlier_five : rows earlier 5 = 527 :=
   earlier_size (by decide) (by decide) (by decide +kernel)
 
 theorem earlier_six : rows earlier 6 = 86 :=
   earlier_size (by decide) (by decide) (by decide +kernel)
 
 theorem earlier_total :
-    rows earlier 3 + rows earlier 4 + rows earlier 5 + rows earlier 6 = 1637 := by
+    rows earlier 3 + rows earlier 4 + rows earlier 5 + rows earlier 6 = 1603 := by
   rw [earlier_three, earlier_four, earlier_five, earlier_six]
 
 theorem pending_three : rows pending 3 = 0 := by
   simp [rows, pending, prior]
 
-theorem pending_four : rows pending 4 = 736 :=
+theorem pending_four : rows pending 4 = 695 :=
   pending_size (by decide) (by decide) (by decide +kernel)
 
-theorem pending_five : rows pending 5 = 820 :=
+theorem pending_five : rows pending 5 = 810 :=
   pending_size (by decide) (by decide) (by decide +kernel)
 
-theorem pending_six : rows pending 6 = 174 :=
+theorem pending_six : rows pending 6 = 172 :=
   pending_size (by decide) (by decide) (by decide +kernel)
 
 theorem pending_total :
-    rows pending 3 + rows pending 4 + rows pending 5 + rows pending 6 = 1730 :=
+    rows pending 3 + rows pending 4 + rows pending 5 + rows pending 6 = 1677 :=
   by rw [pending_three, pending_four, pending_five, pending_six]
 
 theorem partition (r : ℕ) :
@@ -163,7 +163,7 @@ private theorem sum_parts {a b c d x y z w n m : ℕ}
 
 theorem unjoined_total :
     rows unjoined 3 + rows unjoined 4 + rows unjoined 5 + rows unjoined 6 =
-      1637 + 1730 := by
+      1603 + 1677 := by
   simp only [partition]
   exact sum_parts earlier_total pending_total
 

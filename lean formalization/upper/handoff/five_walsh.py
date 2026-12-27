@@ -69,7 +69,11 @@ def projection(j):
     return 1 << (x & 15)
 
 
-def obstructions(z):
+def obstructions(z, *, live=None):
+    """Yield rejected lifts. Only the feasibility pass can skip earlier rejections.
+
+    The pivot selection pass needs each full rejection set for its greedy cover.
+    """
     # The fixed high coordinate gives the first eight pivots for rank four.
     for j in reversed(range(5)):
         rows = projection(j)
@@ -77,17 +81,23 @@ def obstructions(z):
             if j < 4 and (pivot[0] >> 4):
                 continue
             active = ((pivot >> j) & 1) != 0
+            if live is not None:
+                active &= live
             if not active.any():
                 continue
-            mask = np.bitwise_or.reduce(rows[pivot, z], axis=0)
-            yield (e, j), active & ~possible()[mask & ~1]
+            # A contraction with zero pivot bit has no effect. Project the
+            # remaining columns once for each still eligible lift.
+            mask = np.bitwise_or.reduce(rows[pivot[active, None], z.T[active]], axis=1)
+            bad = np.zeros_like(active)
+            bad[active] = ~possible()[mask & ~1]
+            yield (e, j), bad
 
 
 def permitted(words, ss, freqs):
     """Keep precisely the lifts passing each proposed contraction."""
     z = columns(words, ss, freqs)
     keep = np.all(z != 0, axis=0)
-    for _, bad in obstructions(z):
+    for _, bad in obstructions(z, live=keep):
         keep &= ~bad
     return keep
 
