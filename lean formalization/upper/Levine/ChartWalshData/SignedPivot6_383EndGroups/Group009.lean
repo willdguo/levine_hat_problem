@@ -1,0 +1,94 @@
+import Levine.ChartWalshData.SignedPivot6_383EndGroups.Group008
+
+namespace Levine.ChartWalshPrice.SignedPivot6_383
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+open GraphCutSpan.Fixed
+theorem paidTiny53_2_ok : Payments.tinyCheck 6 scheme53 (pool.extend plan 53) paidTiny53_2 = true := by kernel_check_true
+
+end Levine.ChartWalshPrice.SignedPivot6_383
+
+
+namespace Levine.ChartWalshPrice.SignedPivot6_383
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+open GraphCutSpan.Fixed
+theorem paidTiny53_2_paid : Payments.Paid rotation6 scheme53 (pool.extend plan 53) (Payments.tinyMask paidTiny53_2) :=
+  Payments.tinyPaid paidTiny53_2 paidTiny53_2_ok
+
+end Levine.ChartWalshPrice.SignedPivot6_383
+
+
+namespace Levine.ChartWalshPrice.SignedPivot6_383
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+open GraphCutSpan.Fixed
+def covered53 : ℕ := (paidBulk53_0 ||| (paidBulk53_1 ||| (Payments.tinyMask paidTiny53_2)))
+
+end Levine.ChartWalshPrice.SignedPivot6_383
+
+
+namespace Levine.ChartWalshPrice.SignedPivot6_383
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+open GraphCutSpan.Fixed
+theorem covered53_paid : Payments.Paid rotation6 scheme53 (pool.extend plan 53) covered53 :=
+  (Payments.join paidBulk53_0_paid (Payments.join paidBulk53_1_paid paidTiny53_2_paid))
+
+end Levine.ChartWalshPrice.SignedPivot6_383
+
+namespace Levine.ChartWalshPrice.SignedPivot6_383
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+open GraphCutSpan.Fixed
+theorem rest53 : Payments.test 6 scheme53 guard addr53 53 covered53 = true := by kernel_check_true
+
+end Levine.ChartWalshPrice.SignedPivot6_383
+
+
+namespace Levine.ChartWalshPrice.SignedPivot6_383
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+open GraphCutSpan.Fixed
+theorem resolved53 : Star.Resolved 6 383 (pool.extend plan 53) guard 53 :=
+  Payments.resolved (rot:=rotation6) rotation6_ok patterns6 scheme53 (pool.extend plan 53)
+    guard addr53 53 covered53_paid rest53
+
+end Levine.ChartWalshPrice.SignedPivot6_383
+
+
+namespace Levine.ChartWalshPrice.SignedPivot6_383
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+open GraphCutSpan.Fixed
+def paidBulk54_0 : ℕ := ((1 <<< 262144) - 1) ^^^ (Payments.sparse 18 500 0xff8cbfe09fd69fee73fb7f7ed73fadabeb67fa3abe8e9f9d5fe4d9f89abe243f87abe1cdf7edbdf95f7acfde13f782fdcfaf7363dba7f6b63dad5f6b4fd9eef6657d797f577bd2d5f4a0fd27af49bbd176f432bbf93ef8dbbe15ef837bd76ef563b993ec3dbaf6eeadbba66ee99b7a4e7e89f7a26ee83df9fade7e479e17e783f9dfae63bb96ade537b91cadf9eb7b6eded8f775edc98f724adc3eb6e3ddb8ef6e15db84f6d5edb5636d4ddab7b6ad8dab4f67e7d95b7617dd83ef5f9dd786f5e03d56b73fa7cfdeb3f67cfaf73e3ecf8173ba9cee9f3b67ce9bb3799cda9f3667cd97b334acca9f328dcc99eee3dbb88eee15bb82eecfabb32eeb7ab9b8ee5fab978ee27db89eaddeeb63ead4cab477abf83af89abe05add0eae67ab7a6ad67aadfaab73aa3f6a743a9336a27ea895ea1d9a7ef69ea7a73f69ceea6ef69bb3a67ea98fda5e0e977aa5af695fda572a92bda4a5e91fda437a8fbda3ee68fa7a3e8e8f93a3e368d72a359e8d5ea354e8d4ba351a87639fe3e7f6e9faa67e2a9f8267bbd9edce7a7a9de36764a9cd7a72999c9ce5f8d978da5e2e9784e5e0b95dda576e956f63fb78feda3f958fe2e3e6e8f8ba3e158f8363d6e8f5623d4d8f52e3b7a8edde374a8dbda36ee8dade35fa8d7ba35bb8d6ba32778c979ef4a7b855ee137b5f5ed767ad29eaf67ab4de75579929e24a77ed9dfb577e29df89778cdde2b77779dd27769e9d97676329d68975615d4fa7539dd2d8747b9d1d46f8b5ae576b85dae156b765ad726aff5abf26ad39ab436a339a8cd69dcda772693f5a26768939a1f2687a5a1d5687399e97673799b836672997b3657e995d464a9d90ee643518f9563e4d8eed635d98d63633f58c6762bf58af662b55899561b5585956054d80d55fe297f835fd797f435fa657e215f4b57bf65ee357b835ed0d7a4a5e3e978ee5def576835d9e9766d5d95176435d63d736e5cd5172a95ca0d72435c1616e1b5b8556d7e5b5f56d5b5b56168fd58b555fbd578ed5e2356bf55ad8566f558fd55b6150d853eb54fa753e654f9353db94f67537b94ded52a654a87517e945d9509e9426e5094d4247503b940d94feed3fb64f9793e3d4f8d93e254f8793d7d4f5793b4a4ed1d3afd4ebd93ade4ea7939bb4e679377a4dd61327d4c9b932544c91d315847ee51e3f4789cffa73f884fd673b90cee153b80cedcd3ad68eb573a364e767393a4e27338968e1fd37ed8dfa537e64df9537e28df8637a0cde3e378ecde36378c8de2e378a8de263788cde1e37818dd76375ccdd6e3759cdd6337578dcd937328db9936e5cda9e36778d8d935e9cd6d835a64d5ee3578cd5d935750d59534accd29934764d0fa343dcbfbd2fe8cbf932fe18be3d2f8b8be252f818bd7d2f58cbd582f518bcee2dd60b5932b378ab5e29778a25e27de89f6e277289c762637897d8253b894d4247e891d41fe4c7f8a1f9287b5e1ed4c776e1dd5076931c9f4727a1c95072531b8546e0b1b5f43fb60feac3f4a0fbd83e8d0f8b43dfa0f5f43d6b0ee643b570e97837a90d9b836540d560337a0caf432570b8542e0f0b5602d4f)
+
+end Levine.ChartWalshPrice.SignedPivot6_383
