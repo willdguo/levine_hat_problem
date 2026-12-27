@@ -15,6 +15,11 @@ concurrency:
 jobs:
   check:
     if: github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
     runs-on: ubuntu-24.04
     timeout-minutes: 345
     defaults:
@@ -22,6 +27,9 @@ jobs:
         working-directory: lean formalization/upper
         shell: bash
     env:
+      CASE_SHARD: ${{ matrix.shard }}
+      CASE_SHARDS: "4"
+      CASES_PER_SHARD: "40"
       LEAN_NUM_THREADS: "2"
       MATHLIB_NO_CACHE_ON_UPDATE: "1"
     steps:
@@ -42,6 +50,36 @@ jobs:
       - name: Fetch the required mathlib modules
         run: python3 handoff/ci_cases.py dependencies
       - name: Compile the common Lean imports
+        id: common
         run: python3 handoff/ci_cases.py common
-      - name: Check the four charts and their axioms
-        run: python3 handoff/ci_cases.py check
+      - name: Check the size of the shared build
+        if: matrix.shard == 0
+        id: capacity
+        run: |
+          if test "$(du -sb .lake/build | cut -f1)" -lt 1800000000; then
+            echo 'fits=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Save one copy of the shared Lean imports
+        if: steps.capacity.outputs.fits == 'true'
+        continue-on-error: true
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: lean formalization/upper/.lake/build
+          key: lean-linux-4.24.0-common-d5f6129f7
+      - name: Check charts 1 through 8 and their axioms
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: python3 handoff/ci_cases.py check --start 0 --stop 8
+      - name: Check charts 9 through 16 and their axioms
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: python3 handoff/ci_cases.py check --start 8 --stop 16
+      - name: Check charts 17 through 24 and their axioms
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: python3 handoff/ci_cases.py check --start 16 --stop 24
+      - name: Check charts 25 through 32 and their axioms
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: python3 handoff/ci_cases.py check --start 24 --stop 32
+      - name: Check charts 33 through 40 and their axioms
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: python3 handoff/ci_cases.py check --start 32 --stop 40
+      - name: Verify the combined index and exact set of 40 archive IDs
+        run: python3 handoff/ci_cases.py join
