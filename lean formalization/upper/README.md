@@ -13,9 +13,9 @@ Here a rule takes an entire infinite sequence of bits as input and returns a nat
 
 ## Proof status
 
+**December 27, 2026.** Lean has checked 74 more graph cases against the [new proof index](Levine/GraphBatch.lean). This includes [case 798 in dimension five](Levine/ChartWalshData/Mixed5_798.lean), which already had a proof file but was missing from the December 26 count. Across all batches, 1,811 of the original 3,882 cases have individual proofs. **2,071 cases still need proofs.**
 
-**December 26, 2026 progress.** A total of 1,737 distinct original outstanding physical-chart cases of 3,882 have independently passed the Lean kernel and axiom audit: 419 in dimension three, 650 in dimension four, 582 in dimension five and 86 in dimension six. The [previous verified index](Levine/NewPhysicalVerifiedBatch6.lean) covers 198 cases, and the separately checked rank indices ([3](Levine/RecoveredPhysicalVerifiedParts/Rank3.lean), [4](Levine/RecoveredPhysicalVerifiedParts/Rank4AfterD20261226_0600.lean), [5](Levine/RecoveredPhysicalVerifiedParts/Rank5AfterD20261226_0700.lean), [6](Levine/RecoveredPhysicalVerifiedParts/Rank6AfterD20261226_0600.lean)) cover 1,541, with two rank-six duplicates in the union. The [remainder filter](Levine/PhysicalRemainderFilter.lean) proves how independently checked indices may be removed from a remaining predicate. A separate comparison against the original open rows leaves 2,145 still to cover. The combined predicate has not yet been recomputed in Lean for all remaining ranks; the unconditional upper bound is still open.
-
+The [new count theorem](Levine/GraphBatchCoverage.lean) proves the size of the pending set. The accompanying upper-bound theorem uses the new proofs directly and has two remaining hypotheses. One asks for the earlier independent certificates to be joined. The other asks for the pending cases. The division between them is explicit, so an error in the earlier index cannot silently remove a graph from the proof.
 
 **The unrestricted upper bound is still incomplete in Lean.** The theorem [`Levine.unrestrictedUpperBound_of_physicalRemainder`](Levine/UpperGraphCases.lean) has one hypothesis left. It asks for the classification of the high-scoring physical graphs above the remaining quotient representatives in dimensions three through six. Each graph uses at most thirty hats. The rules may depend on additional hats, and the two players may use different rules. [Remaining cases](Levine/PhysicalRemainder.lean) · [Physical classification](Levine/PhysicalChartPredicate.lean)
 
@@ -31,17 +31,18 @@ Lean has verified [1,288 rank-six layouts](handoff/RANK6_SIGNED.md). Relabeling 
 
 A short-cut count and a weighted vertex-degree inequality give the first graph tests. Lean has checked all 530 selected short-cut rows and all 1,956 selected weighted rows. The latter comprise 149 rows in dimension three and [1,807 in dimension four](Levine/WeightedStarData/Complete.lean). A further test assigns a price to a marked edge. Lean verifies this test on all 166 selected representatives in dimension three and all 413 selected representatives in dimension four. [Short-cut estimate](Levine/SmallCutBound.lean) · [Weighted degree inequality](Levine/WeightedStarBudget.lean) · [Dimension-three marked rows](Levine/RankThreeSingleCharts.lean) · [Dimension-four marked rows](Levine/RankFourMarkedData/All.lean)
 
-| Quotient dimension | Original combined remainder (Lean-checked) | Newly covered (independently checked) | Provisional uncovered |
-| --- | ---: | ---: | ---: |
-| 3 | 419 | 419 | 0 |
-| 4 | 1,722 | 650 | 1,072 |
-| 5 | 1,478 | 582 | 896 |
-| 6 | 263 | 86 | 177 |
-| 7 | 0 | 0 | 0 |
+| Quotient dimension | Original cases | Checked through Dec 26 | Added Dec 27 | Pending |
+| --- | ---: | ---: | ---: | ---: |
+| 3 | 419 | 419 | 0 | 0 |
+| 4 | 1,722 | 650 | 49 | 1,023 |
+| 5 | 1,478 | 582 | 25 | 871 |
+| 6 | 263 | 86 | 0 | 177 |
+| 7 | 0 | 0 | 0 | 0 |
+| **Total** | **3,882** | **1,737** | **74** | **2,071** |
 
-As of December 26, 2026, the verified distinct union covers 1,737 of 3,882 originally outstanding representatives; 2,145 remain. The earlier December 24 count double-counted two rank-six representatives. The [rank-four](Levine/RecoveredPhysicalVerifiedParts/Rank4AfterD20261226_0600.lean), [rank-five](Levine/RecoveredPhysicalVerifiedParts/Rank5AfterD20261226_0700.lean), and [rank-six](Levine/RecoveredPhysicalVerifiedParts/Rank6AfterD20261226_0600.lean) indices have been checked and independently audited. The [rank-four conditional assembly](Levine/RankFourConditionalJoin.lean) now checks the old index and its connection to the remaining predicate. The earlier [rank-six conditional coverage theorem](Levine/RankSixPublicCurrentD20261225_0200.lean) isolates its then-remaining 178 obligations, and the [rank-five conditional assembly](Levine/RankFiveConditionalJoin.lean) is checked; none establishes unconditional coverage.
+The [original counts](Levine/CurrentGraphCounts.lean) come from the graph predicate in the combined theorem. Lean [compares the open masks](Levine/GraphOpenMasks.lean) with that predicate at each archive ID in dimensions four through six. The [ordered index](Levine/OrderedGraphIndex.lean) attaches a proof to every bit used to discharge a case. Repeated IDs set the same bit.
 
-The original counts refer to the graph predicate in the combined theorem. [Kernel-checked counts and indices](Levine/CurrentGraphCounts.lean) The newly covered column comes from the individual checked graph certificates; the last column is arithmetic against the original counts, not yet a new kernel-checked count theorem.
+The December 26 snapshot combines the [first 198 cases](Levine/NewPhysicalVerifiedBatch6.lean) with the separate indices for [dimension three](Levine/RecoveredPhysicalVerifiedParts/Rank3.lean), [four](Levine/RecoveredPhysicalVerifiedParts/Rank4AfterD20261226_0600.lean), [five](Levine/RecoveredPhysicalVerifiedParts/Rank5AfterD20261226_0700.lean) and [six](Levine/RecoveredPhysicalVerifiedParts/Rank6AfterD20261226_0600.lean). The two dimension-six overlaps are counted once. [Dimension three](Levine/RankThreeConditionalJoin.lean) has a separate completeness theorem.
 
 Lean checks the marked-edge price for all 32,768 possible crossing patterns of fifteen edges. When the cut space is defined by two linear equations, the three nonzero combinations of their normals determine its total price. Bounds for normals with a shared binary prefix allow Lean to check many completions together. A separate affine estimate applies after some of the vertex stars of a physical graph have been fixed. For one explicit prefix in dimension three, Lean proves that every completion is excluded, even when the scoring rule consults hats outside the graph. [Marked-edge table](Levine/MarkedCutTests.lean) · [Two-normal calculation](Levine/DoubleMarkedCharts.lean) · [Shared-prefix bounds](Levine/DoubleMarkedBounds.lean) · [Uniform affine estimate](Levine/AffineWordBounds.lean) · [Checked graph prefix](Levine/AffinePrefixEleven.lean)
 
@@ -82,6 +83,21 @@ The project uses Lean 4.24.0. Its mathlib revision is pinned in `lake-manifest.j
 ```sh
 lake exe cache get
 sh check.sh
+```
+
+The December 27 work has a separate build target. The [batch generator](handoff/star_batch.py) can reproduce the grouped certificates for inspection. The Lean build uses the committed proof files and does not run Python.
+
+```sh
+LEAN_NUM_THREADS=1 lake build Levine.GraphBatchCoverage
+lake env lean --stdin <<'LEAN'
+import Levine.GraphBatchCoverage
+#check Levine.GraphBatch.upper
+#check Levine.GraphBatch.pending_total
+#print axioms Levine.GraphBatch.index
+#print axioms Levine.GraphBatch.bits_eq
+#print axioms Levine.GraphBatch.pending_total
+#print axioms Levine.GraphBatch.upper
+LEAN
 ```
 
 The script checks the larger numerical tables in sequence to limit memory use. To inspect the target, the remaining hypothesis, and the axiom dependencies of the checked theorem, run

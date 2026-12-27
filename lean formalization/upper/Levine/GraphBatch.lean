@@ -1,0 +1,132 @@
+import Levine.OrderedGraphIndex
+import Levine.ChartWalshData.Mixed5_798
+import Levine.ChartWalshData.SignedPivot4_1446
+import Levine.ChartWalshData.SignedPivot4_1528
+import Levine.ChartWalshData.SignedPivot4_1553
+import Levine.ChartWalshData.SignedPivot4_1712
+import Levine.ChartWalshData.SignedPivot4_1969
+import Levine.ChartWalshData.SignedPivot4_362
+import Levine.ChartWalshData.StarBatch4_1549
+import Levine.ChartWalshData.StarBatch4_1879
+import Levine.ChartWalshData.StarBatch4_2049
+import Levine.ChartWalshData.StarBatch4_2077
+import Levine.ChartWalshData.StarBatch4_2292
+import Levine.ChartWalshData.StarBatch4_2367
+import Levine.ChartWalshData.StarBatch4_2596
+import Levine.ChartWalshData.StarBatch4_2658
+import Levine.ChartWalshData.StarBatch4_3357
+import Levine.ChartWalshData.StarBatch4_3799
+import Levine.ChartWalshData.StarBatch4_3875
+import Levine.ChartWalshData.StarBatch4_5023
+import Levine.ChartWalshData.StarBatch5_3560
+import Levine.ChartWalshData.StarBatch5_3680
+import Levine.ChartWalshData.StarBatch5_3683
+import Levine.ChartWalshData.StarBatch5_3759
+import Levine.ChartWalshData.StarBatch5_3851
+import Levine.ChartWalshData.StarBatch5_4234
+import Levine.ChartWalshData.StarBatch5_4246
+import Levine.ChartWalshData.StarBatch5_4251
+
+/-! New physical graph cases after the December 26 index. Each entry
+must prove the exact graph statement at its indicated archive ID. -/
+namespace Levine.GraphBatch
+open MiddleRankIndex ChartWalshPrice
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+set_option Elab.async false
+
+def rank4 : Verified 4 := Verified.ordered [
+  ⟨362, SignedPivot4_362.checked⟩,
+  ⟨846, SignedPivot4_846.checked⟩,
+  ⟨1342, SignedPivot4_1342.checked⟩,
+  ⟨1359, SignedPivot4_1359.checked⟩,
+  ⟨1446, SignedPivot4_1446.checked⟩,
+  ⟨1493, SignedPivot4_1493.checked⟩,
+  ⟨1498, SignedPivot4_1498.checked⟩,
+  ⟨1513, SignedPivot4_1513.checked⟩,
+  ⟨1528, SignedPivot4_1528.checked⟩,
+  ⟨1536, SignedPivot4_1536.checked⟩,
+  ⟨1549, SignedPivot4_1549.checked⟩,
+  ⟨1553, SignedPivot4_1553.checked⟩,
+  ⟨1568, SignedPivot4_1568.checked⟩,
+  ⟨1649, SignedPivot4_1649.checked⟩,
+  ⟨1691, SignedPivot4_1691.checked⟩,
+  ⟨1712, SignedPivot4_1712.checked⟩,
+  ⟨1852, SignedPivot4_1852.checked⟩,
+  ⟨1879, SignedPivot4_1879.checked⟩,
+  ⟨1912, SignedPivot4_1912.checked⟩,
+  ⟨1969, SignedPivot4_1969.checked⟩,
+  ⟨2014, SignedPivot4_2014.checked⟩,
+  ⟨2049, SignedPivot4_2049.checked⟩,
+  ⟨2053, SignedPivot4_2053.checked⟩,
+  ⟨2077, SignedPivot4_2077.checked⟩,
+  ⟨2117, SignedPivot4_2117.checked⟩,
+  ⟨2187, SignedPivot4_2187.checked⟩,
+  ⟨2190, SignedPivot4_2190.checked⟩,
+  ⟨2228, SignedPivot4_2228.checked⟩,
+  ⟨2292, SignedPivot4_2292.checked⟩,
+  ⟨2360, SignedPivot4_2360.checked⟩,
+  ⟨2362, SignedPivot4_2362.checked⟩,
+  ⟨2367, SignedPivot4_2367.checked⟩,
+  ⟨2401, SignedPivot4_2401.checked⟩,
+  ⟨2421, SignedPivot4_2421.checked⟩,
+  ⟨2444, SignedPivot4_2444.checked⟩,
+  ⟨2527, SignedPivot4_2527.checked⟩,
+  ⟨2596, SignedPivot4_2596.checked⟩,
+  ⟨2658, SignedPivot4_2658.checked⟩,
+  ⟨2659, SignedPivot4_2659.checked⟩,
+  ⟨3031, SignedPivot4_3031.checked⟩,
+  ⟨3095, SignedPivot4_3095.checked⟩,
+  ⟨3222, SignedPivot4_3222.checked⟩,
+  ⟨3357, SignedPivot4_3357.checked⟩,
+  ⟨3374, SignedPivot4_3374.checked⟩,
+  ⟨3544, SignedPivot4_3544.checked⟩,
+  ⟨3799, SignedPivot4_3799.checked⟩,
+  ⟨3875, SignedPivot4_3875.checked⟩,
+  ⟨4168, SignedPivot4_4168.checked⟩,
+  ⟨5023, SignedPivot4_5023.checked⟩]
+
+def rank5 : Verified 5 := Verified.ordered [
+  ⟨798, Mixed5_798.checked⟩,
+  ⟨1968, SignedPivot5_1968.checked⟩,
+  ⟨3375, SignedPivot5_3375.checked⟩,
+  ⟨3559, SignedPivot5_3559.checked⟩,
+  ⟨3560, SignedPivot5_3560.checked⟩,
+  ⟨3655, SignedPivot5_3655.checked⟩,
+  ⟨3680, SignedPivot5_3680.checked⟩,
+  ⟨3683, SignedPivot5_3683.checked⟩,
+  ⟨3691, SignedPivot5_3691.checked⟩,
+  ⟨3723, SignedPivot5_3723.checked⟩,
+  ⟨3743, SignedPivot5_3743.checked⟩,
+  ⟨3759, SignedPivot5_3759.checked⟩,
+  ⟨3771, SignedPivot5_3771.checked⟩,
+  ⟨3800, SignedPivot5_3800.checked⟩,
+  ⟨3830, SignedPivot5_3830.checked⟩,
+  ⟨3851, SignedPivot5_3851.checked⟩,
+  ⟨3919, SignedPivot5_3919.checked⟩,
+  ⟨4052, SignedPivot5_4052.checked⟩,
+  ⟨4058, SignedPivot5_4058.checked⟩,
+  ⟨4112, SignedPivot5_4112.checked⟩,
+  ⟨4234, SignedPivot5_4234.checked⟩,
+  ⟨4246, SignedPivot5_4246.checked⟩,
+  ⟨4251, SignedPivot5_4251.checked⟩,
+  ⟨4252, SignedPivot5_4252.checked⟩,
+  ⟨4339, SignedPivot5_4339.checked⟩]
+
+def index : (r : ℕ) → Verified r
+  | 4 => rank4
+  | 5 => rank5
+  | r => Verified.empty r
+
+def mask : ℕ → ℕ
+  | 4 => 0x800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000800000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000040002000000000000000000000000000000000400000000000000000000000000000008000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c0000000000000010000000000000000080000000000000000000100000200002000000008500000000000000001000000000000000100000000048000000000000000020000000002000002200000000400000000002000000000000010000000080000010000000000000000000000000000000000100000800000000020000000000000000000100022001010002000420000000000040000000000000000000008000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  | 5 => 0x80000000000000000000018400400000000000000000000000000000100000000000004100000000000000000000000000000000080000000000000000800004000000100000008008000800008000000080900000080000000000000000000000180000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  | _ => 0
+
+theorem bits_eq (r : ℕ) : (index r).bits = mask r := by
+  match r with
+  | 4 => decide +kernel
+  | 5 => decide +kernel
+  | 0 | 1 | 2 | 3 | 6 | _ + 7 => rfl
+
+end Levine.GraphBatch
