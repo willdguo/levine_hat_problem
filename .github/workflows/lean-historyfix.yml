@@ -1,0 +1,225 @@
+name: Lean historical shard zero recovery
+on:
+  push:
+    branches: [codex/lean-ci]
+    paths: ["lean formalization/upper/handoff/ci_historyfix.tsv"]
+permissions:
+  contents: read
+concurrency:
+  group: lean-historyfix
+  cancel-in-progress: false
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        group: [u5648, plain0, u3528, plain1, u4225, u5371, u5644, u2396, u5234, u2369, u3521]
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    defaults:
+      run:
+        working-directory: lean formalization/upper
+        shell: bash
+    env:
+      HISTORY_JOB: ${{ matrix.group }}
+      LEAN_NUM_THREADS: "1"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      SEGMENT_DOWNLOAD_TIMEOUT_MINS: "4"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: lean formalization/upper
+      - name: Skip a previously checked group with identical inputs
+        id: available
+        timeout-minutes: 5
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/histfix/${{ matrix.group }}.tar.zst
+          key: levine-historypart-v1-${{ matrix.group }}-${{ hashFiles('lean formalization/upper/handoff/ci_historyfix.tsv') }}
+          lookup-only: true
+      - name: Restore base proof objects
+        if: steps.available.outputs.cache-hit != 'true'
+        id: base
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        timeout-minutes: 10
+        with:
+          path: lean formalization/upper/.lake/foundation-base.tar.zst
+          key: levine-foundation-base-v1-${{ hashFiles('lean formalization/upper/handoff/ci_base.tsv', 'lean formalization/upper/handoff/ci_foundation.py') }}
+          fail-on-cache-miss: true
+      - name: Require exact hits and install pinned Lean
+        if: steps.available.outputs.cache-hit != 'true'
+        timeout-minutes: 12
+        run: |
+          test "${{ steps.base.outputs.cache-hit }}" = true
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 4 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+          echo "::notice::Runner storage $(df -h . | tail -1)"
+      - name: Validate the foundation and generated sources
+        if: steps.available.outputs.cache-hit != 'true'
+        timeout-minutes: 35
+        run: python3 -u -B handoff/ci_historyfix.py prepare
+      - name: Prove the chart references and check axioms
+        if: steps.available.outputs.cache-hit != 'true'
+        run: lake env python3 -u -B handoff/ci_historyfix.py verify
+      - name: Checkpoint the checked objects
+        if: steps.available.outputs.cache-hit != 'true'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        timeout-minutes: 10
+        with:
+          path: lean formalization/upper/.lake/histfix/${{ matrix.group }}.tar.zst
+          key: levine-historypart-v1-${{ matrix.group }}-${{ hashFiles('lean formalization/upper/handoff/ci_historyfix.tsv') }}
+  join:
+    needs: verify
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    defaults:
+      run:
+        working-directory: lean formalization/upper
+        shell: bash
+    env:
+      HISTORY_JOB: join
+      LEAN_NUM_THREADS: "1"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      SEGMENT_DOWNLOAD_TIMEOUT_MINS: "4"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: lean formalization/upper
+      - name: Restore base proof objects
+        id: base
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        timeout-minutes: 10
+        with:
+          path: lean formalization/upper/.lake/foundation-base.tar.zst
+          key: levine-foundation-base-v1-${{ hashFiles('lean formalization/upper/handoff/ci_base.tsv', 'lean formalization/upper/handoff/ci_foundation.py') }}
+          fail-on-cache-miss: true
+      - name: Restore u5648 proof objects
+        id: u5648
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        timeout-minutes: 10
+        with:
+          path: lean formalization/upper/.lake/histfix/u5648.tar.zst
+          key: levine-historypart-v1-u5648-${{ hashFiles('lean formalization/upper/handoff/ci_historyfix.tsv') }}
+          fail-on-cache-miss: true
+      - name: Restore u3528 proof objects
+        id: u3528
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        timeout-minutes: 10
+        with:
+          path: lean formalization/upper/.lake/histfix/u3528.tar.zst
+          key: levine-historypart-v1-u3528-${{ hashFiles('lean formalization/upper/handoff/ci_historyfix.tsv') }}
+          fail-on-cache-miss: true
+      - name: Restore u4225 proof objects
+        id: u4225
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        timeout-minutes: 10
+        with:
+          path: lean formalization/upper/.lake/histfix/u4225.tar.zst
+          key: levine-historypart-v1-u4225-${{ hashFiles('lean formalization/upper/handoff/ci_historyfix.tsv') }}
+          fail-on-cache-miss: true
+      - name: Restore u5371 proof objects
+        id: u5371
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        timeout-minutes: 10
+        with:
+          path: lean formalization/upper/.lake/histfix/u5371.tar.zst
+          key: levine-historypart-v1-u5371-${{ hashFiles('lean formalization/upper/handoff/ci_historyfix.tsv') }}
+          fail-on-cache-miss: true
+      - name: Restore u5644 proof objects
+        id: u5644
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        timeout-minutes: 10
+        with:
+          path: lean formalization/upper/.lake/histfix/u5644.tar.zst
+          key: levine-historypart-v1-u5644-${{ hashFiles('lean formalization/upper/handoff/ci_historyfix.tsv') }}
+          fail-on-cache-miss: true
+      - name: Restore u2396 proof objects
+        id: u2396
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        timeout-minutes: 10
+        with:
+          path: lean formalization/upper/.lake/histfix/u2396.tar.zst
+          key: levine-historypart-v1-u2396-${{ hashFiles('lean formalization/upper/handoff/ci_historyfix.tsv') }}
+          fail-on-cache-miss: true
+      - name: Restore u5234 proof objects
+        id: u5234
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        timeout-minutes: 10
+        with:
+          path: lean formalization/upper/.lake/histfix/u5234.tar.zst
+          key: levine-historypart-v1-u5234-${{ hashFiles('lean formalization/upper/handoff/ci_historyfix.tsv') }}
+          fail-on-cache-miss: true
+      - name: Restore u2369 proof objects
+        id: u2369
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        timeout-minutes: 10
+        with:
+          path: lean formalization/upper/.lake/histfix/u2369.tar.zst
+          key: levine-historypart-v1-u2369-${{ hashFiles('lean formalization/upper/handoff/ci_historyfix.tsv') }}
+          fail-on-cache-miss: true
+      - name: Restore u3521 proof objects
+        id: u3521
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        timeout-minutes: 10
+        with:
+          path: lean formalization/upper/.lake/histfix/u3521.tar.zst
+          key: levine-historypart-v1-u3521-${{ hashFiles('lean formalization/upper/handoff/ci_historyfix.tsv') }}
+          fail-on-cache-miss: true
+      - name: Restore plain0 proof objects
+        id: plain0
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        timeout-minutes: 10
+        with:
+          path: lean formalization/upper/.lake/histfix/plain0.tar.zst
+          key: levine-historypart-v1-plain0-${{ hashFiles('lean formalization/upper/handoff/ci_historyfix.tsv') }}
+          fail-on-cache-miss: true
+      - name: Restore plain1 proof objects
+        id: plain1
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        timeout-minutes: 10
+        with:
+          path: lean formalization/upper/.lake/histfix/plain1.tar.zst
+          key: levine-historypart-v1-plain1-${{ hashFiles('lean formalization/upper/handoff/ci_historyfix.tsv') }}
+          fail-on-cache-miss: true
+      - name: Require exact hits and install pinned Lean
+        timeout-minutes: 12
+        run: |
+          test "${{ steps.base.outputs.cache-hit }}" = true
+          test "${{ steps.u5648.outputs.cache-hit }}" = true
+          test "${{ steps.u3528.outputs.cache-hit }}" = true
+          test "${{ steps.u4225.outputs.cache-hit }}" = true
+          test "${{ steps.u5371.outputs.cache-hit }}" = true
+          test "${{ steps.u5644.outputs.cache-hit }}" = true
+          test "${{ steps.u2396.outputs.cache-hit }}" = true
+          test "${{ steps.u5234.outputs.cache-hit }}" = true
+          test "${{ steps.u2369.outputs.cache-hit }}" = true
+          test "${{ steps.u3521.outputs.cache-hit }}" = true
+          test "${{ steps.plain0.outputs.cache-hit }}" = true
+          test "${{ steps.plain1.outputs.cache-hit }}" = true
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 4 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+          echo "::notice::Runner storage $(df -h . | tail -1)"
+      - name: Validate the foundation and generated sources
+        timeout-minutes: 35
+        run: python3 -u -B handoff/ci_historyfix.py prepare
+      - name: Check the exact index and axioms
+        run: lake env python3 -u -B handoff/ci_historyfix.py verify
+      - name: Save the checked historical shard
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        timeout-minutes: 10
+        with:
+          path: lean formalization/upper/.lake/history.tar.zst
+          key: levine-historyfix-v1-${{ github.sha }}

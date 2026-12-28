@@ -1,0 +1,270 @@
+name: Lean ordinary charts
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/lean-ci]
+    paths: ["lean formalization/upper/handoff/ci_ordinary53.sha256"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  prove:
+    name: chart_${{ matrix.rank }}_${{ matrix.chart }}_window_1
+    if: github.event.repository.private == false && github.ref == 'refs/heads/codex/lean-ci'
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - rank: 6
+            chart: 189
+            cap: 42260356
+          - rank: 6
+            chart: 93
+            cap: 36559625
+          - rank: 5
+            chart: 683
+            cap: 25600292
+          - rank: 6
+            chart: 145
+            cap: 24686581
+          - rank: 5
+            chart: 379
+            cap: 16588213
+          - rank: 6
+            chart: 248
+            cap: 14421221
+          - rank: 5
+            chart: 1627
+            cap: 13145661
+          - rank: 5
+            chart: 2520
+            cap: 12080420
+          - rank: 5
+            chart: 1846
+            cap: 11179264
+          - rank: 4
+            chart: 75
+            cap: 11083091
+          - rank: 6
+            chart: 98
+            cap: 10910360
+          - rank: 5
+            chart: 83
+            cap: 10903651
+          - rank: 5
+            chart: 2250
+            cap: 10319731
+          - rank: 4
+            chart: 15
+            cap: 9922159
+          - rank: 5
+            chart: 2045
+            cap: 9888571
+          - rank: 5
+            chart: 184
+            cap: 9774041
+          - rank: 5
+            chart: 662
+            cap: 9471770
+          - rank: 4
+            chart: 39
+            cap: 9138055
+          - rank: 5
+            chart: 2200
+            cap: 8781603
+          - rank: 4
+            chart: 161
+            cap: 8713006
+          - rank: 5
+            chart: 2196
+            cap: 8597701
+          - rank: 4
+            chart: 696
+            cap: 8111026
+          - rank: 5
+            chart: 640
+            cap: 7996611
+          - rank: 5
+            chart: 663
+            cap: 7948304
+          - rank: 5
+            chart: 1046
+            cap: 7761447
+          - rank: 5
+            chart: 1251
+            cap: 7669464
+          - rank: 5
+            chart: 1599
+            cap: 7587101
+          - rank: 4
+            chart: 77
+            cap: 7486555
+          - rank: 5
+            chart: 3220
+            cap: 7161162
+          - rank: 4
+            chart: 553
+            cap: 7011055
+          - rank: 5
+            chart: 2060
+            cap: 6972700
+          - rank: 4
+            chart: 37
+            cap: 6910474
+          - rank: 4
+            chart: 584
+            cap: 6851794
+          - rank: 5
+            chart: 628
+            cap: 6817391
+          - rank: 5
+            chart: 2478
+            cap: 6784015
+          - rank: 5
+            chart: 1632
+            cap: 6767454
+          - rank: 6
+            chart: 490
+            cap: 6687621
+          - rank: 5
+            chart: 214
+            cap: 6547607
+          - rank: 5
+            chart: 1216
+            cap: 6515691
+          - rank: 5
+            chart: 245
+            cap: 6472398
+          - rank: 5
+            chart: 3394
+            cap: 6441232
+          - rank: 4
+            chart: 1193
+            cap: 6361644
+          - rank: 4
+            chart: 1241
+            cap: 6350278
+          - rank: 4
+            chart: 1125
+            cap: 6307864
+          - rank: 4
+            chart: 108
+            cap: 6307764
+          - rank: 5
+            chart: 1228
+            cap: 6280522
+          - rank: 5
+            chart: 746
+            cap: 6232317
+          - rank: 4
+            chart: 2231
+            cap: 6218531
+          - rank: 5
+            chart: 225
+            cap: 6176800
+          - rank: 5
+            chart: 2163
+            cap: 5925859
+          - rank: 5
+            chart: 2249
+            cap: 5819071
+          - rank: 5
+            chart: 696
+            cap: 5790571
+          - rank: 5
+            chart: 913
+            cap: 5702305
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    defaults:
+      run:
+        working-directory: lean formalization/upper
+        shell: bash
+    env:
+      RANK: ${{ matrix.rank }}
+      CHART: ${{ matrix.chart }}
+      BATCH: ordinary53
+      CAP_BYTES: ${{ matrix.cap }}
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      LEAN_NUM_THREADS: "2"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: lean formalization/upper
+      - name: Install Lean 4.24.0
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 4 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+          df -h .
+      - name: Regenerate the Lean proof from its checked input
+        run: |
+          set -euo pipefail
+          python3 -m pip install --target "$RUNNER_TEMP/gridpy" --only-binary=:all: 'numpy==1.26.2'
+          export PYTHONPATH="$RUNNER_TEMP/gridpy"
+          sha256sum --check "handoff/ci_$BATCH.sha256"
+          cat handoff/grid/StarBatch${RANK}_${CHART}.part* > .lake-input.lean.gz
+          python3 -B handoff/ordinary_grid.py "$RANK/$CHART" --source .lake-input.lean.gz --output .lake/grid
+          python3 -B handoff/ci_grid.py stats .lake/grid
+      - name: Fetch the required mathlib modules
+        run: python3 -B handoff/ci_grid.py dependencies .lake/grid
+      - name: Restore the shared Lean imports
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        continue-on-error: true
+        with:
+          path: lean formalization/upper/.lake/build
+          key: lean-linux-4.24.0-common-d5f6129f7
+      - name: Compile the common Lean imports
+        run: python3 -B handoff/ci_grid.py common .lake/grid
+      - name: Check every module with ordinary Lean
+        run: |
+          set -euo pipefail
+          status=0
+          timeout --kill-after=45s 285m lake env python3 -B handoff/ci_grid.py all .lake/grid \
+            --jobs 2 --pool 9700 --memory 5600 --timeout 14400 || status=$?
+          if test "$status" -ne 0; then
+            count=$(find .lake/grid/cache -name '*.json' -type f | wc -l) || count=0
+            reason="Lean verification failed"
+            case "$status" in
+              124) reason="The 285 minute proof window expired" ;;
+              137) reason="The process was killed. Inspect memory events" ;;
+              143) reason="The process received SIGTERM. Inspect the final pressure sample" ;;
+            esac
+            echo "::error::Chart $RANK/$CHART. $reason. Exit $status with $count module receipts."
+            grep -E '^(MemAvailable|SwapFree)' /proc/meminfo || true
+            cat /sys/fs/cgroup/memory.events 2>/dev/null || true
+            exit "$status"
+          fi
+      - name: Confirm the full chart and all axiom checks passed
+        run: |
+          set -euo pipefail
+          lake env python3 -B handoff/ci_grid.py verify .lake/grid --jobs 2 --memory 5600
+      - name: Pack the complete chart within its allocation
+        run: |
+          set -euo pipefail
+          python3 -B handoff/grid_delta.py pack
+          bytes=$(stat -c%s .lake/grid.tar.zst)
+          echo "Chart $RANK/$CHART uses $bytes of $CAP_BYTES bytes"
+          if test "$bytes" -gt "$CAP_BYTES"; then
+            echo "::error::The chart exceeds its cache allocation"
+            exit 1
+          fi
+      - name: Save a distinct checkpoint for this window
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-ordinary-v1-${{ github.sha }}-${{ matrix.rank }}_${{ matrix.chart }}-${{ github.run_id }}-1-${{ github.run_attempt }}

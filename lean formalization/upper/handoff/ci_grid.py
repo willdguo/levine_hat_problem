@@ -51,13 +51,15 @@ def details(path):
     cfg=json.loads((path/'manifest.json').read_text())
     jobs=cfg['jobs']
     key=cfg['key']
-    root=ROOT+str(key)
+    rank=cfg.get('rank',6)
+    require(rank in (4,5,6) and isinstance(key,int) and key>=0,'Bad chart rank or key')
+    root=f'Levine.ChartWalshData.StarBatch{rank}_{key}'
     require(cfg['root']==root and root in jobs, 'Incorrect chart identity')
     require(list(jobs)==(path/'plan').read_text().splitlines(), 'Plan changed')
     seen=set()
     for mod,j in jobs.items():
         require(mod==root or re.fullmatch(re.escape(root)+r'Parts\.Part\d+',mod)
-                or re.fullmatch(rf'Levine\.FixedSpaces\.Batch6_{key}(?:Part\d+)?',mod),mod)
+                or re.fullmatch(rf'Levine\.FixedSpaces\.Batch{rank}_{key}(?:Part\d+)?',mod),mod)
         f=path/'src'/rel(mod)
         require(digest(f)==j['sha256'], f'Changed source {mod}')
         text=f.read_text()
@@ -170,10 +172,11 @@ def safe(log):
 
 def verify_join(cfg, command, env, timeout):
     key=cfg['key']
-    thms=[f'Levine.ChartWalshPrice.SignedPivot6_{key}.checked',
-          f'Levine.ChartWalshPrice.StarBatch6_{key}.index']
+    rank=cfg.get('rank',6)
+    thms=[f'Levine.ChartWalshPrice.SignedPivot{rank}_{key}.checked',
+          f'Levine.ChartWalshPrice.StarBatch{rank}_{key}.index']
     code=(f'import {cfg["root"]}\nopen Levine Levine.SpaceCensus\n'
-          f'example : PhysicalChartRanks.Checked (Archive.basis 6 {key}) := {thms[0]}\n'
+          f'example : PhysicalChartRanks.Checked (Archive.basis {rank} {key}) := {thms[0]}\n'
           f'example : {thms[1]}.bits = {hex(1 << key)} := by decide +kernel\n'
           + ''.join(f'#print axioms {t}\n' for t in thms))
     proc=subprocess.run([*command,'--stdin'],input=code,text=True,stdout=subprocess.PIPE,
@@ -184,7 +187,7 @@ def verify_join(cfg, command, env, timeout):
     for t in thms:
         expected=f"'{t}' depends on axioms: [propext, Classical.choice, Quot.sound]"
         require(expected in ' '.join(proc.stdout.split()), 'Unexpected axiom report '+t)
-    print(f'::notice::Combined proof and index accepted for 6/{key}',flush=True)
+    print(f'::notice::Combined proof and index accepted for {rank}/{key}',flush=True)
 
 
 def check(args,cfg,local,mapping):
@@ -231,6 +234,9 @@ def check(args,cfg,local,mapping):
     context=sha256(json.dumps(identity).encode()).hexdigest()
     command=['lean'] if not args.guard else [sys.executable,'-B',str(args.guard)]
     command+=['-j1','-s131072','-M'+str(args.memory)]
+    from grid_pressure import Pressure
+    pressure=Pressure(args,key,jobs,len(needed))
+    pressure.label=f"Chart {cfg.get('rank',6)}/{key}"
     signatures={}
     def run(m):
         j=jobs[m]
@@ -250,11 +256,13 @@ def check(args,cfg,local,mapping):
         start=time.monotonic()
         print('checking',mapping[m],j['role'],m,flush=True)
         with log.open('w') as out:
-            result=subprocess.run([*command,'-R',str(root/'src'),'-o',str(obj),str(inp)],
-                env=env,stdout=out,stderr=subprocess.STDOUT,timeout=args.timeout)
+            status=pressure.execute(m,[*command,'-R',str(root/'src'),'-o',str(obj),str(inp)],
+                                    env,out,args.timeout)
+        if status is None:
+            return None
         transcript=log.read_text()
-        require(result.returncode==0 and obj.is_file() and obj.stat().st_size,
-                f'{m} exited {result.returncode}: {transcript[-620:]}')
+        require(status==0 and obj.is_file() and obj.stat().st_size,
+                f'{m} exited {status}: {transcript[-620:]}')
         safe(transcript)
         require(digest(inp)==j['sha256'],'Source changed while checking '+m)
         data={'input':claim,'output':digest(obj)}
@@ -274,24 +282,41 @@ def check(args,cfg,local,mapping):
             priority[m]+=jobs[m]['weight']
             for dep in jobs[m]['deps']:
                 priority[dep]=max(priority[dep],priority[m])
-    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+    idle_since=None
+    with pressure, ThreadPoolExecutor(max_workers=args.jobs) as pool:
         while todo or future:
+            pressure.tick(len(signatures),cached)
             ready=[m for m in todo if all(d in signatures for d in jobs[m]['deps'])]
-            free=args.pool-sum(jobs[m]['reserve'] for m in future.values())
+            free=args.pool-sum(pressure.reserve(m) for m in future.values())
             for m in sorted(ready,key=lambda x:(-priority[x],x)):
                 if len(future)==args.jobs:
                     break
-                if future and jobs[m]['reserve']>free:
+                if not pressure.allow(m,set(future.values()),free):
                     continue
                 todo.remove(m)
-                free-=jobs[m]['reserve']
+                free-=pressure.reserve(m)
                 future[pool.submit(run,m)]=m
-            require(future,'Dependency cycle')
-            for f in wait(future,return_when=FIRST_COMPLETED).done:
+            if not future:
+                require(ready,'Dependency cycle')
+                if idle_since is None:
+                    idle_since=time.monotonic()
+                require(time.monotonic()-idle_since<90,'No available memory to launch Lean. '+pressure.msg)
+                time.sleep(1)
+                continue
+            idle_since=None
+            for f in wait(future,timeout=1,return_when=FIRST_COMPLETED).done:
                 name=future.pop(f)
-                sig,hit=f.result()
+                result=f.result()
+                if result is None:
+                    require(name not in pressure.exclusive,'Repeated resource failure for '+name)
+                    pressure.exclusive.add(name)
+                    priority[name]=max(priority.values())+1
+                    todo.add(name)
+                    continue
+                sig,hit=result
                 signatures[name]=sig
                 cached+=int(hit)
+        pressure.tick(len(signatures),cached,force=True)
     require(set(signatures)==needed,'Some proof files were missed')
     print('Accepted',len(needed),'modules including',cached,'cached inputs',flush=True)
     if complete:
