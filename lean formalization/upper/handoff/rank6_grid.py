@@ -280,9 +280,11 @@ def parity_files(source, key, single=False):
     body=b''.join(block).decode()
     del block
     width = int(re.match(r'private (?:noncomputable )?def fill := widen 10 (\d+) 0',body)[1])
-    if width not in range(13,21):
+    if width not in range(7,21):
         raise ValueError('Unexpected parity table width')
-    if single:
+    # A two-level split needs four 1024-lane pages. With fewer lanes
+    # retain the original table, selector and proof in one support file.
+    if single or width <= 11:
         # Retain the exact original bit table, selector and theorem. The two
         # exported declarations are precisely the aliases used by source_lines.
         stem = f'Batch6_{key}'
@@ -313,7 +315,7 @@ def compact(source, key, support, panels):
             panels = actual
         if panels != actual:
             raise ValueError(f'Parity panel mismatch, expected {actual}, received {panels}')
-    if panels not in (1,8,16,32,64,128,256,512,1024):
+    if panels not in (1,4,8,16,32,64,128,256,512,1024):
         raise ValueError('Unexpected parity panel count')
     # The routing modulus only affects the untrusted ordering of residual
     # address groups. Refining the low-bit buckets preserves panel locality.
@@ -369,7 +371,7 @@ def build(source, output, key, support=None, pages=8, packet_bytes=1_850_000, co
     stem = f'Batch6_{key}'
     def support_order(files):
         count=len(files)-1
-        if count not in (0,4,8,16):
+        if count not in (0,2,4,8,16):
             raise ValueError('Unexpected parity support group count')
         return [stem + f'Part{i:02}' for i in range(count)] + [stem]
     if support is not None:
@@ -424,7 +426,7 @@ if __name__=='__main__':
     parser.add_argument('--source', type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--support',type=Path)
-    parser.add_argument('--panels',type=int,choices=(1,8,16,32,64,128,256,512,1024),
+    parser.add_argument('--panels',type=int,choices=(1,4,8,16,32,64,128,256,512,1024),
                         help='parity panel count for compact sources, inferred from --support')
     parser.add_argument('--pages',type=int,default=8)
     parser.add_argument('--packet-bytes',type=int,default=1_850_000)
