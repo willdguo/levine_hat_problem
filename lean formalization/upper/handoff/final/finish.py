@@ -1,0 +1,151 @@
+"""Use ordinary Lean under lake env for the remaining imports, aggregate indices and final axiom reports."""
+from pathlib import Path
+import json, os, re, subprocess, sys, time, shutil, hashlib
+from consume import inside, HERE, LIB, STATE, require, digest, obj, canon
+from audit_join import audit
+from unrestricted import build
+OUT=Path('.lake/unrestricted')
+def validate(plan,inventory):
+    require(plan['inventory_sha256']==digest(HERE/'inventory.json'),'Wrong frozen proof inventory')
+    for n,h in inventory['config'].items():
+        require(digest(Path(n))==h,'Changed project input '+n)
+    for m in plan.get('probe_support',inventory['support']):
+        f=Path(*m.split('.')).with_suffix('.lean')
+        require(digest(f)==inventory['graph'][m][0],'Changed additional source '+m)
+def closure(inventory,missing):
+    ordered=[]
+    for m in inventory['support']:
+        required=inventory['graph'][m][1]
+        if set(required)&missing:
+            missing.add(m)
+        else:ordered.append(m)
+    return ordered
+def inspect(plan,inventory):
+    objects={};packed=raw=0
+    evidence={}
+    for row in plan['archives']:
+        rec=json.loads((STATE/(row['name']+'.receipt')).read_text())
+        require(not objects.keys() & rec['objects'].keys(),'Overlapping caches')
+        objects.update(rec['objects']);packed+=rec['size'];raw+=rec['bytes']
+        evidence[row['name']]=rec['archive']
+        print(row['name'],rec['archive'])
+    expected={obj(m) for m in objects}
+    found=set((LIB/'Levine').rglob('*.olean'))
+    require(found==expected,'Stale or missing project objects')
+    print('::notice::Loaded',len(objects),'objects from',len(evidence),'archives,',
+          f'{packed/1e9:.3f} GB compressed, {raw/1e9:.3f} GB logical, {shutil.disk_usage(LIB).free/1e9:.2f} GB free')
+    print(f'::notice::Archive expansion {raw/packed:.2f}x. Workspace usage {shutil.disk_usage(LIB).used/1e9:.2f} GB. '
+          f'Loaded {len(objects)} Levine objects in the shared package.',flush=True)
+    print('Archive inventory sha256',canon(evidence),'object inventory sha256',canon(objects),flush=True)
+    return objects
+def run(cmd,env,label):
+    log=STATE/(label+'.log')
+    start=time.monotonic()
+    peak={};last_notice=start
+    with log.open('w') as f:
+        child=subprocess.Popen(cmd,env=env,stdout=f,stderr=subprocess.STDOUT)
+        try:
+            while child.poll() is None:
+                try:
+                    status=Path(f'/proc/{child.pid}/status').read_text()
+                    for k,n in re.findall(r'(?m)^(VmRSS|VmSize|VmHWM|RssAnon|RssFile|VmSwap):\s*(\d+)',status):
+                        peak[k]=max(int(n)//1024,peak.get(k,0))
+                except (FileNotFoundError,ProcessLookupError):pass
+                if time.monotonic()-last_notice>=55:
+                    print(f'::notice::Checking {label}, elapsed {time.monotonic()-start:.0f}s, peak MiB {peak}',flush=True)
+                    last_notice=time.monotonic()
+                try:child.wait(timeout=1)
+                except subprocess.TimeoutExpired:pass
+        finally:
+            if child.poll() is None:child.kill();child.wait()
+    text=log.read_text()
+    if label in ('CIJoin','GraphBatch','Probe'):
+        for line in text.splitlines():
+            if line.startswith(('number of ','trust level:',"'Levine.")) and not line.startswith('number of imported entries:'):
+                print(line,flush=True)
+    if child.returncode or label.startswith(('New','Earlier')):
+        print(text[-6500:],flush=True)
+    print(f'{label} {time.monotonic()-start:.1f}s, MiB maxima {peak}',flush=True)
+    if label in ('CIJoin','Probe','GraphBatch'):
+        stats=re.findall(r'(?m)^number of (imported modules|memory-mapped modules|imported bytes|imported consts):\s*(\d+)',text)
+        print(f'::notice::{label} '+', '.join(f'{count} {name}' for name,count in stats)+f'. Peak MiB {peak}',flush=True)
+    require(child.returncode==0,'Lean failed for '+label+' (exit '+str(child.returncode)+')')
+    return text
+def compile_module(src,target,base,env,label):
+    require(not target.exists(),'Duplicate output '+str(target))
+    inside(target).parent.mkdir(exist_ok=True,parents=True)
+    cmd=['lean','-j1','-s131072','-R',str(base.resolve()),'-o',str(target.resolve())]
+    if label in ('CIJoin','Probe','GraphBatch'):cmd.append('--stats')
+    return run([*cmd,str(src.resolve())],env,label)
+def finish(plan,inventory):
+    objects=inspect(plan,inventory)
+    require('LEAN_PATH' in os.environ,'Use lake env')
+    env=dict(os.environ,LEAN_NUM_THREADS='1',LEAN_PATH=os.pathsep.join([str(OUT.resolve()),str(LIB.resolve()),os.environ['LEAN_PATH']]))
+    roots=[Path(p).resolve() for p in env['LEAN_PATH'].split(os.pathsep) if p]
+    primary=next((root for root in roots if (root/'Levine').is_dir()),None)
+    require(primary==LIB.resolve() and not (OUT/'Levine').exists(),'Shadowed Levine package')
+    print(f'::notice::First Levine import directory is {primary}/Levine. GraphJoin is kept separate.',flush=True)
+    if plan.get('probe'):
+        # A probe imports the saved objects and reports environment size only.
+        unsup=set(inventory['graph'])-set(inventory['support'])-set(objects)
+    else:
+        unsup=set()
+        expected=set((HERE/'expected.txt').read_text().splitlines())
+        require(len(expected)==778 and all('Levine.ChartWalshData.StarBatch'+k.replace('/','_') in objects
+                for k in expected),'Missing a new chart')
+        for row in inventory['archives']:
+            require(set(row['modules'])<=objects.keys(),'Missing required archive '+row['name'])
+    support=closure(inventory,unsup)
+    if plan.get('probe') and all(r['kind']=='foundation' for r in plan['archives']):support=[]
+    if 'probe_support' in plan:
+        selected=set(plan['probe_support'])
+        require(selected<=set(support),'Probe dependencies missing')
+        support=[m for m in support if m in selected]
+    available=set(objects)
+    for m in support:
+        require(set(inventory['graph'][m][1])<=available,'Unknown or unordered support dependency '+m)
+        available.add(m)
+        src=Path(*m.split('.')).with_suffix('.lean')
+        compile_module(src,obj(m),Path('.'),env,m)
+    inside(OUT).mkdir(exist_ok=False)
+    if plan.get('small'):
+        from probe import run as check_probe
+        check_probe(plan,OUT,env,compile_module)
+        return
+    if plan.get('probe'):
+        probe=OUT/'Probe.lean'
+        probe.write_text(''.join('import '+m+'\n' for m in sorted(objects))+'\n#check True\n')
+        compile_module(probe,probe.with_suffix('.olean'),OUT,env,'Probe')
+        print('::notice::Import capacity test only. The unrestricted theorem has not been checked.')
+        return
+    compile_module(Path('Levine/GraphBatch.lean'),obj('Levine.GraphBatch'),Path('.'),env,'GraphBatch')
+    build(OUT)
+    require((OUT/'expected.txt').read_bytes()==(HERE/'expected.txt').read_bytes() and not (OUT/'missing.txt').read_bytes(),
+            'The reference theorem inventory has changed')
+    modules=(OUT/'order.txt').read_text().splitlines()
+    require(len(modules)==28 and len(set(modules))==28 and modules[-1]=='CIJoin','Wrong assembly order')
+    manifest={}
+    for m in modules:
+        src=OUT/'GraphJoin'/(m+'.lean')
+        code=src.read_text()
+        require(not re.search(r'\b(?:axiom|sorry|sorryAx|admit|native_decide|unsafe|ofReduceBool)\b',code),'Unexpected command in '+m)
+        names=re.findall(r'^#print axioms ([\w.]+)$',code,re.M)
+        if m=='CIJoin':
+            require({'Levine.CI.'+n for n in ['graphs','upper','value','total','Plan.exact4','Plan.exact5','Plan.exact6']}==set(names),
+                    'Wrong final targets')
+            require('OfMissing' not in code and 'theorem graphs : PhysicalRemainder.Required :=' in code and
+                    'theorem upper : UnrestrictedUpperBound :=' in code and 'theorem value : gameValue = 7 / 20 :=' in code,
+                    'Changed unrestricted statements')
+        out=src.with_suffix('.olean')
+        audit(compile_module(src,out,OUT,env,m),names)
+        for f in (src,out):manifest[str(f)]=digest(f)
+    print('Aggregate proof inventory sha256',canon(manifest))
+    print('::notice::Lean checked 3,882 chart proofs, the unrestricted upper bound and gameValue = 7/20.')
+if __name__=='__main__':
+    plan=json.loads((HERE/'ci_final.json').read_text())
+    inventory=json.loads((HERE/'inventory.json').read_text())
+    validate(plan,inventory)
+    if sys.argv[1]=='dependencies':
+        subprocess.run(['lake','exe','cache','get',*inventory['external']],check=True)
+    elif sys.argv[1]=='finish':finish(plan,inventory)
+    else:raise ValueError('Unknown mode')

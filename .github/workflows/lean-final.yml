@@ -1,0 +1,139 @@
+name: Lean Linux import probe
+on:
+  push:
+    branches: [codex/lean-ci]
+    paths: ["lean formalization/upper/handoff/ci_final.lock"]
+permissions:
+  contents: read
+jobs:
+  assemble:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    defaults:
+      run:
+        shell: bash
+        working-directory: lean formalization/upper
+    env:
+      LEAN_NUM_THREADS: "1"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      SEGMENT_DOWNLOAD_TIMEOUT_MINS: "3"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        timeout-minutes: 12
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lean formalization/upper/handoff/final/
+            /lean formalization/upper/handoff/ci_final.lock
+            /lean formalization/upper/lean-toolchain
+            /lean formalization/upper/lakefile.toml
+            /lean formalization/upper/lake-manifest.json
+            /lean formalization/upper/Levine/GraphBatch.lean
+            /lean formalization/upper/Levine/OldMiddleRankFourMasks.lean
+            /lean formalization/upper/Levine/OldMiddleRankFiveMasks.lean
+            /lean formalization/upper/Levine/OldMiddleRankSixMasks.lean
+            /lean formalization/upper/handoff/ci_foundation.py
+            /lean formalization/upper/handoff/ci_branches.py
+            /lean formalization/upper/handoff/ci_base.tsv
+            /lean formalization/upper/handoff/ci_branches.tsv
+            /lean formalization/upper/Levine/ChartWalshPageMerge.lean
+            /lean formalization/upper/Levine/ChartWalshPairCover.lean
+            /lean formalization/upper/Levine/ChartWalshTripleMerge.lean
+      - name: Check the selected plan and report runner resources
+        timeout-minutes: 5
+        run: |
+          sha256sum --check handoff/ci_final.lock
+          echo "::notice::Project storage $(df -h . | tail -1)"
+          grep -E 'MemTotal|MemAvailable|SwapTotal' /proc/meminfo
+          cat /proc/sys/vm/max_map_count
+          if test -r /sys/fs/cgroup/memory.max; then cat /sys/fs/cgroup/memory.max; fi
+      - name: Install the pinned Lean toolchain
+        timeout-minutes: 12
+        run: |
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --max-time 400 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned external imports
+        timeout-minutes: 35
+        run: |
+          python3 -B handoff/final/finish.py dependencies
+          echo "::notice::After external modules $(df -h . | tail -1)"
+      - name: Restore foundation-base
+        id: cache0
+        timeout-minutes: 8
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/foundation-base.tar.zst
+          key: levine-foundation-base-v1-${{ hashFiles('lean formalization/upper/handoff/ci_base.tsv', 'lean formalization/upper/handoff/ci_foundation.py') }}
+          fail-on-cache-miss: true
+      - name: Verify and merge foundation-base
+        timeout-minutes: 10
+        run: |
+          test "${{ steps.cache0.outputs.cache-hit }}" = true
+          python3 -B handoff/final/consume.py 0
+      - name: Restore heavy-4
+        id: cache1
+        timeout-minutes: 8
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/large.tar.zst
+          key: levine-large-v1-4
+          fail-on-cache-miss: true
+      - name: Verify and merge heavy-4
+        timeout-minutes: 10
+        run: |
+          test "${{ steps.cache1.outputs.cache-hit }}" = true
+          python3 -B handoff/final/consume.py 1
+      - name: Restore more-1
+        id: cache2
+        timeout-minutes: 8
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/more.tar.zst
+          key: levine-more-v1-1
+          fail-on-cache-miss: true
+      - name: Verify and merge more-1
+        timeout-minutes: 10
+        run: |
+          test "${{ steps.cache2.outputs.cache-hit }}" = true
+          python3 -B handoff/final/consume.py 2
+      - name: Restore grid-10
+        id: cache3
+        timeout-minutes: 8
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-grid-v1-10
+          fail-on-cache-miss: true
+      - name: Verify and merge grid-10
+        timeout-minutes: 10
+        run: |
+          test "${{ steps.cache3.outputs.cache-hit }}" = true
+          python3 -B handoff/final/consume.py 3
+      - name: Restore smallgrid-41
+        id: cache4
+        timeout-minutes: 8
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-smallgrid-v1-41
+          fail-on-cache-miss: true
+      - name: Verify and merge smallgrid-41
+        timeout-minutes: 10
+        run: |
+          test "${{ steps.cache4.outputs.cache-hit }}" = true
+          python3 -B handoff/final/consume.py 4
+      - name: Check dependencies and aggregate the verified proof objects
+        timeout-minutes: 16
+        run: lake env python3 -u -B handoff/final/finish.py finish
+      - name: Report final workspace capacity
+        if: always()
+        timeout-minutes: 3
+        run: |
+          echo "::notice::Final storage $(df -h . | tail -1)"
