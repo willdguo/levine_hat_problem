@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        case: [47, 206, 2, 208, 62, 175, 311, 155, 1580]
+        case: [1580, 155, 311]
     runs-on: ubuntu-24.04
     timeout-minutes: 345
     defaults:
@@ -36,7 +36,17 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-          sparse-checkout: lean formalization/upper
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lean formalization/upper/
+            !/lean formalization/upper/Levine/ChartWalshData/*
+            !/lean formalization/upper/handoff/grid/*
+            !/lean formalization/upper/handoff/ci_five/*
+            !/lean formalization/upper/handoff/ci_fixed/*
+            !/lean formalization/upper/handoff/ci_rest/*
+            !/lean formalization/upper/handoff/ci_rows/*
+            /lean formalization/upper/handoff/ci_fixed/StarBatch5_${{ matrix.case }}.lean.gz
+            /lean formalization/upper/handoff/ci_fixed/Chart5_${{ matrix.case }}.json.gz
       - name: Install Lean 4.24.0
         run: |
           set -euo pipefail
