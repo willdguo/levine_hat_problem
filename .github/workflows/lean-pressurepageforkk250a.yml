@@ -1,0 +1,100 @@
+name: Lean pressurepageforkk250a
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/lean-ci]
+    paths: ["lean formalization/upper/handoff/ci_pressurepageforkk250a.sha256"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  fork_1:
+    uses: ./.github/workflows/lean-pressurepageforkk250a-worker.yml
+    with:
+      slot: 1
+  fork_2:
+    uses: ./.github/workflows/lean-pressurepageforkk250a-worker.yml
+    with:
+      slot: 2
+  fork_3:
+    uses: ./.github/workflows/lean-pressurepageforkk250a-worker.yml
+    with:
+      slot: 3
+  fork_4:
+    uses: ./.github/workflows/lean-pressurepageforkk250a-worker.yml
+    with:
+      slot: 4
+  fork_5:
+    uses: ./.github/workflows/lean-pressurepageforkk250a-worker.yml
+    with:
+      slot: 5
+  fork_6:
+    uses: ./.github/workflows/lean-pressurepageforkk250a-worker.yml
+    with:
+      slot: 6
+  fork_7:
+    uses: ./.github/workflows/lean-pressurepageforkk250a-worker.yml
+    with:
+      slot: 7
+  fork_8:
+    uses: ./.github/workflows/lean-pressurepageforkk250a-worker.yml
+    with:
+      slot: 8
+  fork_9:
+    uses: ./.github/workflows/lean-pressurepageforkk250a-worker.yml
+    with:
+      slot: 9
+  fork_10:
+    uses: ./.github/workflows/lean-pressurepageforkk250a-worker.yml
+    with:
+      slot: 10
+  fork_11:
+    uses: ./.github/workflows/lean-pressurepageforkk250a-worker.yml
+    with:
+      slot: 11
+  fork_12:
+    uses: ./.github/workflows/lean-pressurepageforkk250a-worker.yml
+    with:
+      slot: 12
+  fork_13:
+    uses: ./.github/workflows/lean-pressurepageforkk250a-worker.yml
+    with:
+      slot: 13
+
+  chart_6_250_window_1:
+    needs: [fork_1, fork_2, fork_3, fork_4, fork_5, fork_6, fork_7, fork_8, fork_9, fork_10, fork_11, fork_12, fork_13]
+    uses: ./.github/workflows/lean-pressurepageforkk250a-worker.yml
+    with:
+      slot: 0
+      attempt1: ${{ needs.fork_1.outputs.attempt }}
+      digest1: ${{ needs.fork_1.outputs.digest }}
+      attempt2: ${{ needs.fork_2.outputs.attempt }}
+      digest2: ${{ needs.fork_2.outputs.digest }}
+      attempt3: ${{ needs.fork_3.outputs.attempt }}
+      digest3: ${{ needs.fork_3.outputs.digest }}
+      attempt4: ${{ needs.fork_4.outputs.attempt }}
+      digest4: ${{ needs.fork_4.outputs.digest }}
+      attempt5: ${{ needs.fork_5.outputs.attempt }}
+      digest5: ${{ needs.fork_5.outputs.digest }}
+      attempt6: ${{ needs.fork_6.outputs.attempt }}
+      digest6: ${{ needs.fork_6.outputs.digest }}
+      attempt7: ${{ needs.fork_7.outputs.attempt }}
+      digest7: ${{ needs.fork_7.outputs.digest }}
+      attempt8: ${{ needs.fork_8.outputs.attempt }}
+      digest8: ${{ needs.fork_8.outputs.digest }}
+      attempt9: ${{ needs.fork_9.outputs.attempt }}
+      digest9: ${{ needs.fork_9.outputs.digest }}
+      attempt10: ${{ needs.fork_10.outputs.attempt }}
+      digest10: ${{ needs.fork_10.outputs.digest }}
+      attempt11: ${{ needs.fork_11.outputs.attempt }}
+      digest11: ${{ needs.fork_11.outputs.digest }}
+      attempt12: ${{ needs.fork_12.outputs.attempt }}
+      digest12: ${{ needs.fork_12.outputs.digest }}
+      attempt13: ${{ needs.fork_13.outputs.attempt }}
+      digest13: ${{ needs.fork_13.outputs.digest }}

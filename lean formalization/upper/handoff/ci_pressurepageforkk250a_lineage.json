@@ -1,0 +1,31 @@
+{
+  "repo": "willdguo/levine_hat_problem",
+  "branch": "codex/lean-ci",
+  "label": "pressurepageforkk250a",
+  "chart": "6/250",
+  "origin": {
+    "label": "pressurepagetail250",
+    "sha": "14b485fd741e658c19c00600371486d29d919ca0",
+    "run": 52378436574
+  },
+  "previous": [
+    {
+      "producer": "14b485fd741e658c19c00600371486d29d919ca0",
+      "run": 52378436574,
+      "slot": 1,
+      "attempt": 1,
+      "job": 162012417063,
+      "key": "levine-pressurepage-v1-14b485fd741e658c19c00600371486d29d919ca0-6_250-52378436574-1-1",
+      "label": "pressurepagetail250"
+    }
+  ],
+  "pins": {
+    "manifest": "c51fb4f9c6c09eb1ea617a9f6f7f43c68ac780da4859e1e209c1a0e0e146b69e",
+    "closure": "cffafd9783438386af377347d1d4c92b858dc301dc571080e395f799d375a922",
+    "planner": "77a3eb1b2534170623135ec90d22428047b9d61f44fd0c84a3d463408a776491",
+    "config": "942d6f491b4e10d5c1df709f2f4eba75db9a16b6c0055c1e532dc9dbf73817b6"
+  },
+  "inputs": "86dc8bd76c65f801e1e5f783bcd31a87729109958779a4839572e7f7047d68d9",
+  "lanes": 13,
+  "maxbytes": 90000000
+}
