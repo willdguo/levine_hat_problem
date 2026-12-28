@@ -52,8 +52,21 @@ runs:
         run: |
           test "${{ steps.cache2.outputs.cache-hit }}" = true
           timeout 10m python3 -B handoff/final/consume.py 2
-      - name: Restore older-lit0
+      - name: Restore foundation-join
         id: cache3
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/foundation-join.tar.zst
+          key: levine-joinfix-v1-8efd3e518869ec1ce60610938db28d7188850cd7b5154ece3fa91d73a1fc0aa1
+          fail-on-cache-miss: true
+      - name: Verify and merge foundation-join
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache3.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 3
+      - name: Restore older-lit0
+        id: cache4
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/older-lit0.tar.zst
@@ -63,10 +76,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache3.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 3
+          test "${{ steps.cache4.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 4
       - name: Restore older-lit1
-        id: cache4
+        id: cache5
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/older-lit1.tar.zst
@@ -76,10 +89,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache4.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 4
+          test "${{ steps.cache5.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 5
       - name: Restore older-lit2
-        id: cache5
+        id: cache6
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/older-lit2.tar.zst
@@ -89,10 +102,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache5.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 5
+          test "${{ steps.cache6.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 6
       - name: Restore main-0
-        id: cache6
+        id: cache7
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/main.tar.zst
@@ -102,10 +115,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache6.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 6
+          test "${{ steps.cache7.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 7
       - name: Restore main-1
-        id: cache7
+        id: cache8
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/main.tar.zst
@@ -115,10 +128,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache7.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 7
+          test "${{ steps.cache8.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 8
       - name: Restore main-2
-        id: cache8
+        id: cache9
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/main.tar.zst
@@ -128,10 +141,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache8.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 8
+          test "${{ steps.cache9.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 9
       - name: Restore main-3
-        id: cache9
+        id: cache10
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/main.tar.zst
@@ -141,10 +154,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache9.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 9
+          test "${{ steps.cache10.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 10
       - name: Restore main-4
-        id: cache10
+        id: cache11
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/main.tar.zst
@@ -154,10 +167,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache10.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 10
+          test "${{ steps.cache11.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 11
       - name: Restore main-5
-        id: cache11
+        id: cache12
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/main.tar.zst
@@ -167,10 +180,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache11.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 11
+          test "${{ steps.cache12.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 12
       - name: Restore main-6
-        id: cache12
+        id: cache13
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/main.tar.zst
@@ -180,10 +193,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache12.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 12
+          test "${{ steps.cache13.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 13
       - name: Restore main-7
-        id: cache13
+        id: cache14
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/main.tar.zst
@@ -193,10 +206,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache13.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 13
+          test "${{ steps.cache14.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 14
       - name: Restore main-8
-        id: cache14
+        id: cache15
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/main.tar.zst
@@ -206,10 +219,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache14.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 14
+          test "${{ steps.cache15.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 15
       - name: Restore main-9
-        id: cache15
+        id: cache16
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/main.tar.zst
@@ -219,10 +232,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache15.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 15
+          test "${{ steps.cache16.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 16
       - name: Restore main-10
-        id: cache16
+        id: cache17
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/main.tar.zst
@@ -232,10 +245,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache16.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 16
+          test "${{ steps.cache17.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 17
       - name: Restore main-11
-        id: cache17
+        id: cache18
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/main.tar.zst
@@ -245,29 +258,16 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache17.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 17
+          test "${{ steps.cache18.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 18
       - name: Restore main-12
-        id: cache18
+        id: cache19
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/main.tar.zst
           key: levine-main-v1-b19f9574c62dc645d2d5049646362a5f7b5db239-12
           fail-on-cache-miss: true
       - name: Verify and merge main-12
-        shell: bash
-        working-directory: lean formalization/upper
-        run: |
-          test "${{ steps.cache18.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 18
-      - name: Restore main-14
-        id: cache19
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/main.tar.zst
-          key: levine-main-v1-b19f9574c62dc645d2d5049646362a5f7b5db239-14
-          fail-on-cache-miss: true
-      - name: Verify and merge main-14
         shell: bash
         working-directory: lean formalization/upper
         run: |

@@ -123,6 +123,10 @@ def ingest(row,inventory,tool):
     inside(STATE)
     require(archive.is_file() and not archive.is_symlink(),f'No archive {archive}')
     size=archive.stat().st_size
+    if kind=='foundation' and sh=='support':
+        require(row['name']=='foundation-support' and row['label']=='supportcache' and
+                row['modules']==inventory['support'] and len(row['modules'])==316 and
+                0<size<=190_000_000,'Unexpected supplemental archive')
     h=digest(archive)
     require(0<size<1_000_000_000 and h==row.get('sha256',h),'Unexpected archive size or checksum')
     print(f"{row['name']} archive {size} bytes sha256 {h}",flush=True)
@@ -134,6 +138,10 @@ def ingest(row,inventory,tool):
     elif kind=='history':metadata={'.lake/replay/verified.sha256','.lake/replay/roots'}
     elif kind in ('five','ordinary'):metadata={row['checksum']}
     else:raise ValueError('Unknown cache format '+kind)
+    previous=set(row.get('superseded',[]))
+    require(not previous or (kind=='foundation' and sh=='counts' and
+            row['label'].startswith('piececountsfix') and not previous.intersection(row['modules'])),
+            'Invalid predecessor object list')
     frames={}; hashes={}; mods={}; stamp={}; seen=set(); raw_bytes=0; written=0
     with subprocess.Popen(['zstd','-qdc','-M128MB',str(archive)],stdout=subprocess.PIPE) as dec:
         with tarfile.open(fileobj=dec.stdout,mode='r|',bufsize=1024*128) as tar:
@@ -165,6 +173,11 @@ def ingest(row,inventory,tool):
                         hashes[n]=hashlib.file_digest(data,'sha256').hexdigest();continue
                 m=module(rel)
                 require(m not in mods,'Duplicate module '+m)
+                if m in previous:
+                    # Verify the exact predecessor bytes, withholding only the
+                    # superseded modules from the shared Lean search directory.
+                    mods[m]=hashes[n]=hashlib.file_digest(data,'sha256').hexdigest()
+                    continue
                 if 'modules' in row:require(m in row['modules'],'Unlisted module '+m)
                 target=inside(obj(m))
                 target.parent.mkdir(parents=True,exist_ok=True)
@@ -176,8 +189,14 @@ def ingest(row,inventory,tool):
         while dec.stdout.read(1024**2):pass
         require(dec.wait()==0,'Incomplete zstd stream')
     require(frames.keys()==metadata and mods,'Incomplete archive metadata')
-    object_checks(row,inventory,frames,hashes,mods,stamp,tool)
-    inside(STATE/(row['name']+'.receipt')).write_text(json.dumps(dict(archive=h,size=size,bytes=written,objects=mods)))
+    expected=dict(row,modules=row['modules']+sorted(previous)) if previous else row
+    object_checks(expected,inventory,frames,hashes,mods,stamp,tool)
+    prior={m:mods.pop(m) for m in sorted(previous)}
+    receipt=dict(archive=h,size=size,bytes=written,objects=mods)
+    if prior:
+        receipt['superseded']=prior
+        print(f"Verified {len(prior)} prior objects rechecked in the shared predicate join.",flush=True)
+    inside(STATE/(row['name']+'.receipt')).write_text(json.dumps(receipt))
     archive.unlink()
     print('::notice::'+row['name']+f' validated {len(mods)} Linux modules, {written} bytes, '
           f'{shutil.disk_usage(LIB).free/1e9:.2f} GB free in workspace',flush=True)

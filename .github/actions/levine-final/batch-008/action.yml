@@ -3,8 +3,34 @@ description: Restore exact proof archives and verify their receipts
 runs:
   using: composite
   steps:
-      - name: Restore retry5a-532
+      - name: Restore retry5a-2719
         id: cache160
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-2719-bc98f5afa9be0a58
+          fail-on-cache-miss: true
+      - name: Verify and merge retry5a-2719
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache160.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 160
+      - name: Restore retry5a-46
+        id: cache161
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-46-9e88061a8d66ee4f
+          fail-on-cache-miss: true
+      - name: Verify and merge retry5a-46
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache161.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 161
+      - name: Restore retry5a-532
+        id: cache162
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/retry.tar.zst
@@ -14,10 +40,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache160.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 160
+          test "${{ steps.cache162.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 162
       - name: Restore retry5a-533
-        id: cache161
+        id: cache163
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/retry.tar.zst
@@ -27,10 +53,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache161.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 161
+          test "${{ steps.cache163.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 163
       - name: Restore retry5a-572
-        id: cache162
+        id: cache164
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/retry.tar.zst
@@ -40,10 +66,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache162.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 162
+          test "${{ steps.cache164.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 164
       - name: Restore retry5a-715
-        id: cache163
+        id: cache165
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/retry.tar.zst
@@ -53,10 +79,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache163.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 163
+          test "${{ steps.cache165.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 165
       - name: Restore retry5a-98
-        id: cache164
+        id: cache166
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/retry.tar.zst
@@ -66,10 +92,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache164.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 164
+          test "${{ steps.cache166.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 166
       - name: Restore pressurelane1-6_13-1
-        id: cache165
+        id: cache167
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/grid.tar.zst
@@ -79,10 +105,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache165.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 165
+          test "${{ steps.cache167.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 167
       - name: Restore pressurelane1-6_13-2
-        id: cache166
+        id: cache168
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/grid.tar.zst
@@ -92,10 +118,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache166.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 166
+          test "${{ steps.cache168.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 168
       - name: Restore pressurelane1-6_203-1
-        id: cache167
+        id: cache169
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/grid.tar.zst
@@ -105,10 +131,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache167.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 167
+          test "${{ steps.cache169.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 169
       - name: Restore pressurelane1-6_203-2
-        id: cache168
+        id: cache170
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/grid.tar.zst
@@ -118,10 +144,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache168.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 168
+          test "${{ steps.cache170.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 170
       - name: Restore pressurelane1-6_411-1
-        id: cache169
+        id: cache171
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/grid.tar.zst
@@ -131,10 +157,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache169.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 169
+          test "${{ steps.cache171.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 171
       - name: Restore pressurelane1-6_411-2
-        id: cache170
+        id: cache172
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/grid.tar.zst
@@ -144,10 +170,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache170.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 170
+          test "${{ steps.cache172.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 172
       - name: Restore pressurelane1-6_175-1
-        id: cache171
+        id: cache173
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/grid.tar.zst
@@ -157,10 +183,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache171.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 171
+          test "${{ steps.cache173.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 173
       - name: Restore pressurelane2-6_540-1
-        id: cache172
+        id: cache174
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/grid.tar.zst
@@ -170,10 +196,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache172.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 172
+          test "${{ steps.cache174.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 174
       - name: Restore pressurelane2-6_540-2
-        id: cache173
+        id: cache175
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/grid.tar.zst
@@ -183,10 +209,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache173.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 173
+          test "${{ steps.cache175.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 175
       - name: Restore pressurelane2-6_6-1
-        id: cache174
+        id: cache176
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/grid.tar.zst
@@ -196,10 +222,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache174.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 174
+          test "${{ steps.cache176.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 176
       - name: Restore pressurelane2-6_6-2
-        id: cache175
+        id: cache177
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/grid.tar.zst
@@ -209,10 +235,10 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache175.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 175
+          test "${{ steps.cache177.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 177
       - name: Restore pressurelane2-6_118-1
-        id: cache176
+        id: cache178
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/grid.tar.zst
@@ -222,42 +248,16 @@ runs:
         shell: bash
         working-directory: lean formalization/upper
         run: |
-          test "${{ steps.cache176.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 176
+          test "${{ steps.cache178.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 178
       - name: Restore pressurelane2-6_118-2
-        id: cache177
+        id: cache179
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/grid.tar.zst
           key: levine-ordinary-v1-63c18ff5914bda558fe0b5ce5090a6748c96f68b-6_118-52254575097-2-1
           fail-on-cache-miss: true
       - name: Verify and merge pressurelane2-6_118-2
-        shell: bash
-        working-directory: lean formalization/upper
-        run: |
-          test "${{ steps.cache177.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 177
-      - name: Restore older-rank3-0
-        id: cache178
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-rank3-0.tar.zst
-          key: levine-piece-v1-rank3-0-563fd1bf3bc81c09fafc271d4d57895f572de77f86f4bb998769394b19a9ba66
-          fail-on-cache-miss: true
-      - name: Verify and merge older-rank3-0
-        shell: bash
-        working-directory: lean formalization/upper
-        run: |
-          test "${{ steps.cache178.outputs.cache-hit }}" = true
-          timeout 10m python3 -B handoff/final/consume.py 178
-      - name: Restore older-rank3-1
-        id: cache179
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-rank3-1.tar.zst
-          key: levine-piece-v1-rank3-1-563fd1bf3bc81c09fafc271d4d57895f572de77f86f4bb998769394b19a9ba66
-          fail-on-cache-miss: true
-      - name: Verify and merge older-rank3-1
         shell: bash
         working-directory: lean formalization/upper
         run: |

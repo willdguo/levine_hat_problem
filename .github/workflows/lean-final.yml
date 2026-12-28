@@ -1,4 +1,4 @@
-name: Lean Linux import probe
+name: Lean Linux final assembly
 on:
   push:
     branches: [codex/lean-ci]
@@ -446,8 +446,17 @@ jobs:
       - name: Verify archives 401 through 420
         uses: ./.github/actions/levine-final/batch-020
         timeout-minutes: 90
-      - name: Verify archives 421 through 425
+      - name: Verify archives 421 through 440
         uses: ./.github/actions/levine-final/batch-021
+        timeout-minutes: 90
+      - name: Verify archives 441 through 460
+        uses: ./.github/actions/levine-final/batch-022
+        timeout-minutes: 90
+      - name: Verify archives 461 through 480
+        uses: ./.github/actions/levine-final/batch-023
+        timeout-minutes: 90
+      - name: Verify archives 481 through 486
+        uses: ./.github/actions/levine-final/batch-024
         timeout-minutes: 90
       - name: Check dependencies and aggregate the verified proof objects
         timeout-minutes: 300

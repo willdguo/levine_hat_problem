@@ -118,6 +118,20 @@ def finish(plan,inventory):
         for row in inventory['archives']:
             require(set(row['modules'])<=objects.keys(),'Missing required archive '+row['name'])
     support=closure(inventory,unsup)
+    cached=[r for r in plan['archives'] if r['name']=='foundation-support']
+    if cached:
+        require(len(cached)==1 and cached[0]['modules']==inventory['support'] and
+                len(inventory['support'])==316 and 'probe_support' not in plan,
+                'Unexpected supplemental proof set')
+        base=next(r for r in inventory['archives'] if r['name']=='foundation-base')
+        available=set(base['modules'])
+        require(available<=objects.keys(),'Missing support base objects')
+        for m in inventory['support']:
+            require(m in objects and m not in available and set(inventory['graph'][m][1])<=available,
+                    'Missing or incorrectly ordered supplemental proof '+m)
+            available.add(m)
+        print('::notice::All 316 supplemental modules verified from the pinned archive.',flush=True)
+        support=[]
     if plan.get('probe') and all(r['kind']=='foundation' for r in plan['archives']):support=[]
     if 'probe_support' in plan:
         selected=set(plan['probe_support'])
@@ -139,7 +153,7 @@ def finish(plan,inventory):
         return
     if plan.get('probe'):
         probe=OUT/'Probe.lean'
-        probe.write_text(''.join('import '+m+'\n' for m in sorted(objects) if m.startswith(('Levine.ChartWalshData.','Levine.FixedSpaces.')))+'\n#check True\n')
+        probe.write_text(''.join('import '+m+'\n' for m in sorted(objects))+'\n#check True\n')
         compile_module(probe,probe.with_suffix('.olean'),OUT,env,'Probe')
         print('::notice::Import capacity test only. The unrestricted theorem has not been checked.')
         return
@@ -149,6 +163,7 @@ def finish(plan,inventory):
             'The reference theorem inventory has changed')
     modules=(OUT/'order.txt').read_text().splitlines()
     require(len(modules)==28 and len(set(modules))==28 and modules[-1]=='CIJoin','Wrong assembly order')
+    require({m:digest(OUT/'GraphJoin'/(m+'.lean')) for m in modules}=={'CIBridge': 'e31188d0c6b396d07716648b993313c85e30f3d309c8e178f0f255fa149542bb', 'CIIndex': '5b10ef819d6e9c37ee1fba2b0aafd35986bb784c9186d48f5bfef2b719fc8e75', 'CIJoin': '7ddcf34d18201b0c0c243df2e591424fd64b404c1e1bc9d112fa3206c956eadc', 'CIPartition': '38f5ea9c0afc310a0f0399b66d0c66ca5f32740cda287e96a9e8eb0375f61ab0', 'Earlier00': '70a841ef7606ee1d3b19eceae08cfec9228874aec9bb93a0b6a66b48a03271ad', 'Earlier01': 'ce9b0d8ebfa57c7c1b9e99b42b84744f6f4137fa5adfaefcc295affd6cbf30fc', 'Earlier02': '66bec7fb4a2c8abcb36625b6c2983b34ef8aa35330c23b11fd7b55a8daa33c0d', 'Earlier03': 'edd1b600c584b73c3ab059a98f1d10cb521c364b56c99dabfaae112e674eee4f', 'Earlier04': '691658375658c368ca6a14d366ed74d464d2605cba44ea0854e1365ef19683a1', 'Earlier05': '89bc22fbbc82c61e24d829f6a31cda0507b280e80a05053d7d85388afbb2e136', 'Earlier06': '3917931797ee32994316797aee97d20f07ecd2bac72c659ab452bbeaa76caea0', 'Earlier07': 'b1c93a24591c55fda9e2ec4340dfe95a65ea19dfe96351af55512a6df65b32a0', 'Earlier08': '7c5b94489ddca246c76db20ed5f394e10b19df9f469adb252c3bc1dd0c9d23a3', 'Earlier09': '254de355a663b73d0c1fc23e925cc9c77cd15bf50af21108d41a8ec1f9b74dd0', 'Earlier10': 'dca59d9581d8c0b6991ba1b0e1090c36fd39194b303217ecf512812c28fe1fa5', 'Earlier11': '6ae36c289a0332afd3f7ae845070e62e006e3f3227315dda134130392b90c338', 'Earlier12': '184f785accf4883b2bc740f9e4c71e56af3a9f3d375980ea052045c19235c3bb', 'Earlier13': 'cfdd2d7c4301a77e81b35f0c16a48be49daad340ac5e2512d529128f61d69b2b', 'Earlier14': '1ea851e94dfce65cabd25c04d5c70e84623de52a8d8d91b00492ea0698216176', 'New00': 'd5c900812a8991defe87919bd508915439b28fcfe15901771edd464cabe535ff', 'New01': '9d9485ef2fda16aa31651502fa0e449b73db5fbaf82c46e654f4ac04028266a2', 'New02': '94f366f2c3b9c436955e1e199997ae0271a653f7b17b7f56a0aa06cf0cbbfa49', 'New03': 'a958bad16a53f7729fd3e0ed6d02cda2badb9aa396024fc6b2a3eca7f837bd9a', 'New04': '76209eb7e783bbda32bf8e9d97398815b570c8e16a7808596f8ce74b8d73e2fc', 'New05': 'e843a74501f1bb7c4be65907f0b3c7d3baf455038d93ff6c2e33ba1b93186b4a', 'New06': '348771323410e19b52c2f4248a20e2f5289acf3de4d924f10f3093d40d09f851', 'New07': 'fe1c272cb2d8585b9d027c793b63d3e35b86a25e2459f86be87aeaeccec57a27', 'New08': '3369e15418a6521abdf31c9d66e810581625f8ea0374c19cd4d24cbbff37edc3'}, 'Generated proof differs from the 28 published Lean files')
     manifest={}
     for m in modules:
         src=OUT/'GraphJoin'/(m+'.lean')
