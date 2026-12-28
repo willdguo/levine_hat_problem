@@ -39,7 +39,7 @@ def main():
         return
     if mode == 'quota':
         amount = record['budget']
-        if not 0 < amount <= (175_000_000 if key == 47 else 60_000_000):
+        if not 0 < amount <= 128_000_000:
             raise ValueError('Invalid archive size cap')
         print(amount)
         return
