@@ -1,0 +1,69 @@
+name: Lean pressurepagefastk92
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/lean-ci]
+    paths: ["lean formalization/upper/handoff/ci_pressurepagefastk92.sha256"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  chart_6_92_window_1:
+    uses: ./.github/workflows/lean-pressurepagefast-window.yml
+    with:
+      rank: 6
+      chart: 92
+      batch: pressurepagefastk92
+      cap: 159142861
+      minutes: 35
+      attempt: 1
+  chart_6_92_window_2:
+    needs: chart_6_92_window_1
+    if: always() && !cancelled() && needs.chart_6_92_window_1.result == 'success' && needs.chart_6_92_window_1.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepagefast-window.yml
+    with:
+      rank: 6
+      chart: 92
+      batch: pressurepagefastk92
+      cap: 159142861
+      minutes: 170
+      attempt: 2
+  chart_6_92_window_3:
+    needs: chart_6_92_window_2
+    if: always() && !cancelled() && needs.chart_6_92_window_2.result == 'success' && needs.chart_6_92_window_2.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepagefast-window.yml
+    with:
+      rank: 6
+      chart: 92
+      batch: pressurepagefastk92
+      cap: 159142861
+      minutes: 252
+      attempt: 3
+  chart_6_92_window_4:
+    needs: chart_6_92_window_3
+    if: always() && !cancelled() && needs.chart_6_92_window_3.result == 'success' && needs.chart_6_92_window_3.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepagefast-window.yml
+    with:
+      rank: 6
+      chart: 92
+      batch: pressurepagefastk92
+      cap: 159142861
+      minutes: 252
+      attempt: 4
+  chart_6_92_window_5:
+    needs: chart_6_92_window_4
+    if: always() && !cancelled() && needs.chart_6_92_window_4.result == 'success' && needs.chart_6_92_window_4.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepagefast-window.yml
+    with:
+      rank: 6
+      chart: 92
+      batch: pressurepagefastk92
+      cap: 159142861
+      minutes: 0
+      attempt: 5
