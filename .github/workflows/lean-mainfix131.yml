@@ -1,0 +1,224 @@
+name: Lean main chart 13 serial recovery mainfix131
+
+on:
+  push:
+    branches: [codex/lean-ci]
+    paths: [".github/workflows/lean-mainfix131.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        shard: [13]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    defaults:
+      run:
+        working-directory: lean formalization/upper
+        shell: bash
+    env:
+      MAIN_SHARD: ${{ matrix.shard }}
+      LEAN_NUM_THREADS: "1"
+      MALLOC_ARENA_MAX: "1"
+      MIMALLOC_EAGER_COMMIT: "0"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lean formalization/upper/
+            !/lean formalization/upper/handoff/*
+            /lean formalization/upper/handoff/ci_main.py
+            /lean formalization/upper/handoff/ci_main131.py
+            /lean formalization/upper/handoff/ci_main610.lean
+            /lean formalization/upper/handoff/ci_main.tsv
+      - name: Install Lean 4.24.0
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 4 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+          echo "::notice::Space $(df -B1 "$RUNNER_TEMP" "$GITHUB_WORKSPACE" /mnt | tr '\n' ' ')"
+          echo "::notice::Memory $(grep -E 'MemTotal|MemAvailable|SwapTotal' /proc/meminfo | tr '\n' ' '), maps $(cat /proc/sys/vm/max_map_count), max $(cat /sys/fs/cgroup/memory.max || true)"
+          echo "::notice::Compression $(command -v mkfs.btrfs || true) $(grep btrfs /proc/filesystems || true)"
+      - name: Pin chart 610 and recheck its original theorem map
+        run: python3 -B handoff/ci_main131.py install
+      - name: Fetch the required mathlib modules
+        run: python3 handoff/ci_main.py dependencies
+      - name: Check the original shard source digests before building
+        run: python3 -B handoff/ci_main131.py check
+      - name: Restore the shared Lean imports
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        continue-on-error: true
+        with:
+          path: lean formalization/upper/.lake/build
+          key: lean-linux-4.24.0-common-d5f6129f7
+      - name: Compile the common Lean imports
+        id: common
+        run: python3 handoff/ci_main.py common
+      - name: Check 3 of 61 - StarBatch6_610
+        run: lake env python3 -B handoff/ci_main131.py verify 2 3
+      - name: Check 1 of 61 - StarBatch6_195
+        run: lake env python3 -B handoff/ci_main131.py verify 0 1
+      - name: Check 2 of 61 - StarBatch6_322
+        run: lake env python3 -B handoff/ci_main131.py verify 1 2
+      - name: Check 4 of 61 - StarBatch4_5238
+        run: lake env python3 -B handoff/ci_main131.py verify 3 4
+      - name: Check 5 of 61 - StarBatch4_1194
+        run: lake env python3 -B handoff/ci_main131.py verify 4 5
+      - name: Check 6 of 61 - StarBatch4_2475
+        run: lake env python3 -B handoff/ci_main131.py verify 5 6
+      - name: Check 7 of 61 - StarBatch4_3818
+        run: lake env python3 -B handoff/ci_main131.py verify 6 7
+      - name: Check 8 of 61 - StarBatch4_5604
+        run: lake env python3 -B handoff/ci_main131.py verify 7 8
+      - name: Check 9 of 61 - StarBatch4_1306
+        run: lake env python3 -B handoff/ci_main131.py verify 8 9
+      - name: Check 10 of 61 - StarBatch4_701
+        run: lake env python3 -B handoff/ci_main131.py verify 9 10
+      - name: Check 11 of 61 - StarBatch4_2305
+        run: lake env python3 -B handoff/ci_main131.py verify 10 11
+      - name: Check 12 of 61 - StarBatch4_1341
+        run: lake env python3 -B handoff/ci_main131.py verify 11 12
+      - name: Check 13 of 61 - StarBatch4_2195
+        run: lake env python3 -B handoff/ci_main131.py verify 12 13
+      - name: Check 14 of 61 - StarBatch5_2999
+        run: lake env python3 -B handoff/ci_main131.py verify 13 14
+      - name: Check 15 of 61 - StarBatch5_4149
+        run: lake env python3 -B handoff/ci_main131.py verify 14 15
+      - name: Check 16 of 61 - StarBatch4_2764
+        run: lake env python3 -B handoff/ci_main131.py verify 15 16
+      - name: Check 17 of 61 - StarBatch5_2596
+        run: lake env python3 -B handoff/ci_main131.py verify 16 17
+      - name: Check 18 of 61 - StarBatch4_5132
+        run: lake env python3 -B handoff/ci_main131.py verify 17 18
+      - name: Check 19 of 61 - StarBatch4_3294
+        run: lake env python3 -B handoff/ci_main131.py verify 18 19
+      - name: Check 20 of 61 - StarBatch5_2424
+        run: lake env python3 -B handoff/ci_main131.py verify 19 20
+      - name: Check 21 of 61 - StarBatch4_1212
+        run: lake env python3 -B handoff/ci_main131.py verify 20 21
+      - name: Check 22 of 61 - StarBatch4_2810
+        run: lake env python3 -B handoff/ci_main131.py verify 21 22
+      - name: Check 23 of 61 - StarBatch4_2230
+        run: lake env python3 -B handoff/ci_main131.py verify 22 23
+      - name: Check 24 of 61 - StarBatch4_402
+        run: lake env python3 -B handoff/ci_main131.py verify 23 24
+      - name: Check 25 of 61 - StarBatch4_2151
+        run: lake env python3 -B handoff/ci_main131.py verify 24 25
+      - name: Check 26 of 61 - StarBatch4_1575
+        run: lake env python3 -B handoff/ci_main131.py verify 25 26
+      - name: Check 27 of 61 - StarBatch4_823
+        run: lake env python3 -B handoff/ci_main131.py verify 26 27
+      - name: Check 28 of 61 - StarBatch4_835
+        run: lake env python3 -B handoff/ci_main131.py verify 27 28
+      - name: Check 29 of 61 - StarBatch4_762
+        run: lake env python3 -B handoff/ci_main131.py verify 28 29
+      - name: Check 30 of 61 - StarBatch4_3278
+        run: lake env python3 -B handoff/ci_main131.py verify 29 30
+      - name: Check 31 of 61 - StarBatch4_1944
+        run: lake env python3 -B handoff/ci_main131.py verify 30 31
+      - name: Check 32 of 61 - StarBatch5_1351
+        run: lake env python3 -B handoff/ci_main131.py verify 31 32
+      - name: Check 33 of 61 - StarBatch4_3142
+        run: lake env python3 -B handoff/ci_main131.py verify 32 33
+      - name: Check 34 of 61 - StarBatch4_55
+        run: lake env python3 -B handoff/ci_main131.py verify 33 34
+      - name: Check 35 of 61 - StarBatch5_120
+        run: lake env python3 -B handoff/ci_main131.py verify 34 35
+      - name: Check 36 of 61 - StarBatch5_1344
+        run: lake env python3 -B handoff/ci_main131.py verify 35 36
+      - name: Check 37 of 61 - StarBatch4_107
+        run: lake env python3 -B handoff/ci_main131.py verify 36 37
+      - name: Check 38 of 61 - StarBatch5_1692
+        run: lake env python3 -B handoff/ci_main131.py verify 37 38
+      - name: Check 39 of 61 - StarBatch5_313
+        run: lake env python3 -B handoff/ci_main131.py verify 38 39
+      - name: Check 40 of 61 - StarBatch4_2459
+        run: lake env python3 -B handoff/ci_main131.py verify 39 40
+      - name: Check 41 of 61 - StarBatch5_1273
+        run: lake env python3 -B handoff/ci_main131.py verify 40 41
+      - name: Check 42 of 61 - StarBatch5_776
+        run: lake env python3 -B handoff/ci_main131.py verify 41 42
+      - name: Check 43 of 61 - StarBatch5_2833
+        run: lake env python3 -B handoff/ci_main131.py verify 42 43
+      - name: Check 44 of 61 - StarBatch5_322
+        run: lake env python3 -B handoff/ci_main131.py verify 43 44
+      - name: Check 45 of 61 - StarBatch5_2216
+        run: lake env python3 -B handoff/ci_main131.py verify 44 45
+      - name: Check 46 of 61 - StarBatch5_659
+        run: lake env python3 -B handoff/ci_main131.py verify 45 46
+      - name: Check 47 of 61 - StarBatch5_2774
+        run: lake env python3 -B handoff/ci_main131.py verify 46 47
+      - name: Check 48 of 61 - StarBatch5_955
+        run: lake env python3 -B handoff/ci_main131.py verify 47 48
+      - name: Check 49 of 61 - StarBatch5_426
+        run: lake env python3 -B handoff/ci_main131.py verify 48 49
+      - name: Check 50 of 61 - StarBatch5_140
+        run: lake env python3 -B handoff/ci_main131.py verify 49 50
+      - name: Check 51 of 61 - StarBatch4_595
+        run: lake env python3 -B handoff/ci_main131.py verify 50 51
+      - name: Check 52 of 61 - StarBatch5_1861
+        run: lake env python3 -B handoff/ci_main131.py verify 51 52
+      - name: Check 53 of 61 - StarBatch5_1835
+        run: lake env python3 -B handoff/ci_main131.py verify 52 53
+      - name: Check 54 of 61 - StarBatch5_584
+        run: lake env python3 -B handoff/ci_main131.py verify 53 54
+      - name: Check 55 of 61 - StarBatch5_3742
+        run: lake env python3 -B handoff/ci_main131.py verify 54 55
+      - name: Check 56 of 61 - StarBatch4_562
+        run: lake env python3 -B handoff/ci_main131.py verify 55 56
+      - name: Check 57 of 61 - StarBatch5_93
+        run: lake env python3 -B handoff/ci_main131.py verify 56 57
+      - name: Check 58 of 61 - StarBatch5_202
+        run: lake env python3 -B handoff/ci_main131.py verify 57 58
+      - name: Check 59 of 61 - StarBatch5_5
+        run: lake env python3 -B handoff/ci_main131.py verify 58 59
+      - name: Check 60 of 61 - StarBatch4_1004
+        run: lake env python3 -B handoff/ci_main131.py verify 59 60
+      - name: Check 61 of 61 - StarBatch5_1359
+        run: lake env python3 -B handoff/ci_main131.py verify 60 61
+      - name: Recheck every serial acceptance record
+        run: python3 -B handoff/ci_main131.py ready
+      - name: Verify the ordered indices, exact masks and allowed axioms
+        run: lake env python3 handoff/ci_main.py join
+      - name: Pack only checked objects and SHA-256 manifests
+        run: |
+          set -euo pipefail
+          sha256sum --check --quiet .lake/main/objects.sha256
+          output=.lake/main.tar.zst
+          for level in 7 15; do
+            tar --no-recursion -cf - -T .lake/main/members | zstd -q -f "-$level" -T2 -o "$output"
+            bytes=$(stat -c%s "$output")
+            echo "Packed $bytes bytes at level $level"
+            if (( bytes <= 120000000 )); then
+              break
+            fi
+          done
+          if (( bytes > 120000000 )); then
+            echo "::error::Checked shard exceeds the 120 MB cache limit"
+            exit 1
+          fi
+          sha256sum "$output"
+      - name: Retain checked chart objects for the Linux join
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: lean formalization/upper/.lake/main.tar.zst
+          key: levine-main-v1-${{ github.sha }}-${{ matrix.shard }}
