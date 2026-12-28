@@ -4,13 +4,14 @@ on:
   workflow_dispatch:
   push:
     branches: [codex/lean-ci]
+    paths: ["lean formalization/upper/handoff/ci_cases.txt"]
 
 permissions:
   contents: read
 
 concurrency:
-  group: lean-cases-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   check:
