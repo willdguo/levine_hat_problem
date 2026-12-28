@@ -1,0 +1,212 @@
+name: Lean recoverheavy
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/lean-ci]
+    paths: ["lean formalization/upper/handoff/ci_recoverheavy.sha256"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  chart_5_58_window_1:
+    uses: ./.github/workflows/lean-recover-any.yml
+    with:
+      rank: 5
+      chart: 58
+      batch: recoverheavy
+      cap: 39000000
+      minutes: 90
+      attempt: 1
+  chart_5_58_window_2:
+    needs: chart_5_58_window_1
+    if: always() && !cancelled() && needs.chart_5_58_window_1.result == 'success' && needs.chart_5_58_window_1.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-recover-any.yml
+    with:
+      rank: 5
+      chart: 58
+      batch: recoverheavy
+      cap: 39000000
+      minutes: 240
+      attempt: 2
+  chart_5_58_window_3:
+    needs: chart_5_58_window_2
+    if: always() && !cancelled() && needs.chart_5_58_window_2.result == 'success' && needs.chart_5_58_window_2.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-recover-any.yml
+    with:
+      rank: 5
+      chart: 58
+      batch: recoverheavy
+      cap: 39000000
+      minutes: 0
+      attempt: 3
+  chart_5_683_window_1:
+    needs: [chart_5_58_window_1, chart_5_58_window_2, chart_5_58_window_3]
+    if: always() && !cancelled()
+    uses: ./.github/workflows/lean-recover-any.yml
+    with:
+      rank: 5
+      chart: 683
+      batch: recoverheavy
+      cap: 39000000
+      minutes: 90
+      attempt: 1
+  chart_5_683_window_2:
+    needs: chart_5_683_window_1
+    if: always() && !cancelled() && needs.chart_5_683_window_1.result == 'success' && needs.chart_5_683_window_1.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-recover-any.yml
+    with:
+      rank: 5
+      chart: 683
+      batch: recoverheavy
+      cap: 39000000
+      minutes: 240
+      attempt: 2
+  chart_5_683_window_3:
+    needs: chart_5_683_window_2
+    if: always() && !cancelled() && needs.chart_5_683_window_2.result == 'success' && needs.chart_5_683_window_2.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-recover-any.yml
+    with:
+      rank: 5
+      chart: 683
+      batch: recoverheavy
+      cap: 39000000
+      minutes: 0
+      attempt: 3
+  chart_5_2991_window_1:
+    needs: [chart_5_683_window_1, chart_5_683_window_2, chart_5_683_window_3]
+    if: always() && !cancelled()
+    uses: ./.github/workflows/lean-recover-any.yml
+    with:
+      rank: 5
+      chart: 2991
+      batch: recoverheavy
+      cap: 39000000
+      minutes: 90
+      attempt: 1
+  chart_5_2991_window_2:
+    needs: chart_5_2991_window_1
+    if: always() && !cancelled() && needs.chart_5_2991_window_1.result == 'success' && needs.chart_5_2991_window_1.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-recover-any.yml
+    with:
+      rank: 5
+      chart: 2991
+      batch: recoverheavy
+      cap: 39000000
+      minutes: 240
+      attempt: 2
+  chart_5_2991_window_3:
+    needs: chart_5_2991_window_2
+    if: always() && !cancelled() && needs.chart_5_2991_window_2.result == 'success' && needs.chart_5_2991_window_2.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-recover-any.yml
+    with:
+      rank: 5
+      chart: 2991
+      batch: recoverheavy
+      cap: 39000000
+      minutes: 0
+      attempt: 3
+  chart_5_1823_window_1:
+    needs: [chart_5_2991_window_1, chart_5_2991_window_2, chart_5_2991_window_3]
+    if: always() && !cancelled()
+    uses: ./.github/workflows/lean-recover-any.yml
+    with:
+      rank: 5
+      chart: 1823
+      batch: recoverheavy
+      cap: 39000000
+      minutes: 90
+      attempt: 1
+  chart_5_1823_window_2:
+    needs: chart_5_1823_window_1
+    if: always() && !cancelled() && needs.chart_5_1823_window_1.result == 'success' && needs.chart_5_1823_window_1.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-recover-any.yml
+    with:
+      rank: 5
+      chart: 1823
+      batch: recoverheavy
+      cap: 39000000
+      minutes: 240
+      attempt: 2
+  chart_5_1823_window_3:
+    needs: chart_5_1823_window_2
+    if: always() && !cancelled() && needs.chart_5_1823_window_2.result == 'success' && needs.chart_5_1823_window_2.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-recover-any.yml
+    with:
+      rank: 5
+      chart: 1823
+      batch: recoverheavy
+      cap: 39000000
+      minutes: 0
+      attempt: 3
+  chart_5_653_window_1:
+    needs: [chart_5_1823_window_1, chart_5_1823_window_2, chart_5_1823_window_3]
+    if: always() && !cancelled()
+    uses: ./.github/workflows/lean-recover-any.yml
+    with:
+      rank: 5
+      chart: 653
+      batch: recoverheavy
+      cap: 39000000
+      minutes: 90
+      attempt: 1
+  chart_5_653_window_2:
+    needs: chart_5_653_window_1
+    if: always() && !cancelled() && needs.chart_5_653_window_1.result == 'success' && needs.chart_5_653_window_1.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-recover-any.yml
+    with:
+      rank: 5
+      chart: 653
+      batch: recoverheavy
+      cap: 39000000
+      minutes: 240
+      attempt: 2
+  chart_5_653_window_3:
+    needs: chart_5_653_window_2
+    if: always() && !cancelled() && needs.chart_5_653_window_2.result == 'success' && needs.chart_5_653_window_2.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-recover-any.yml
+    with:
+      rank: 5
+      chart: 653
+      batch: recoverheavy
+      cap: 39000000
+      minutes: 0
+      attempt: 3
+  chart_5_3358_window_1:
+    needs: [chart_5_653_window_1, chart_5_653_window_2, chart_5_653_window_3]
+    if: always() && !cancelled()
+    uses: ./.github/workflows/lean-recover-any.yml
+    with:
+      rank: 5
+      chart: 3358
+      batch: recoverheavy
+      cap: 39000000
+      minutes: 90
+      attempt: 1
+  chart_5_3358_window_2:
+    needs: chart_5_3358_window_1
+    if: always() && !cancelled() && needs.chart_5_3358_window_1.result == 'success' && needs.chart_5_3358_window_1.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-recover-any.yml
+    with:
+      rank: 5
+      chart: 3358
+      batch: recoverheavy
+      cap: 39000000
+      minutes: 240
+      attempt: 2
+  chart_5_3358_window_3:
+    needs: chart_5_3358_window_2
+    if: always() && !cancelled() && needs.chart_5_3358_window_2.result == 'success' && needs.chart_5_3358_window_2.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-recover-any.yml
+    with:
+      rank: 5
+      chart: 3358
+      batch: recoverheavy
+      cap: 39000000
+      minutes: 0
+      attempt: 3
