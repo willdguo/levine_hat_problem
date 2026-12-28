@@ -11,10 +11,12 @@ from pathlib import Path
 import re
 
 from page_guide import dense_guide
+import page_chunks as mask_chunks
+import mask_values as masks
 
 DATA = 'Levine.ChartWalshData.'
 NS = 'Levine.ChartWalshPrice.'
-SCAN = 'Levine.ChartWalshFivePageScan'
+SCAN = 'Levine.ChartWalshFiveMasks'
 BAD = re.compile(r'\b(?:sorry|sorryAx|admit|axiom|native_decide|unsafe|implemented_by)\b')
 DEF = 'private noncomputable def '
 THM = 'private theorem '
@@ -178,32 +180,32 @@ theorem {label}_ok : Parts.block (Parts.visit layout scheme guard address {y}) 1
         proofs = pairs
     bits,proof = proofs[0]
     yield f'Page{y:02}', f'''noncomputable def defaultBits{y} : ℕ :=
-  stackedRemaining grid4.rotate columns layout scheme lastPlan pagePrices pivots
-    (GraphicMinor.Codes.fromNat 4 {y}) ^^^ {bits}
+  residual{y} ^^^ {bits}
 theorem defaultBits{y}_ok :
     Parts.block (Parts.visit layout scheme guard address {y}) 16 0 defaultBits{y} = true :=
   by kernel_check_true
 theorem page{y} : Segment checkPage {y} {y+1} :=
-  Parts.checked patterns5 grid4.rotate columns layout scheme lastPlan pagePrices pivots
-    guard address {y} ({bits} ||| defaultBits{y}) (by kernel_check_true)
+  Chunks.checked patterns5 grid4.rotate columns layout scheme lastPlan pagePrices pivots
+    guard address {y} ({bits} ||| defaultBits{y}) residual{y} residual{y}_ok (by kernel_check_true)
     (Parts.merge {proof} defaultBits{y}_ok)
 '''
 
 
 # Keep the independent proof declarations small on memory-limited runners.
-SMALL = {1621, 572, 2719, 715}
+SMALL = {0, 2, 3, 13, 14, 15, 25, 44, 46, 47, 54, 57, 60, 64, 65, 66, 79, 81, 97, 98, 100, 106, 108, 110, 119, 121, 122, 123, 132, 133, 154, 155, 158, 173, 175, 183, 186, 190, 192, 195, 206, 208, 217, 221, 223, 231, 233, 270, 271, 299, 311, 312, 375, 395, 398, 401, 404, 405, 448, 449, 451, 453, 488, 532, 533, 542, 544, 550, 570, 572, 573, 574, 578, 588, 619, 630, 655, 658, 676, 680, 681, 715, 740, 760, 779, 789, 814, 828, 861, 892, 897, 928, 941, 956, 1064, 1115, 1117, 1125, 1132, 1133, 1213, 1253, 1281, 1506, 1534, 1540, 1570, 1578, 1580, 1585, 1589, 1590, 1609, 1620, 1621, 1622, 1642, 1659, 1670, 1684, 1704, 1715, 1724, 1757, 1758, 1772, 1806, 1930, 1952, 1953, 2287, 2600, 2717, 2719, 2807, 2947, 2958, 2959, 2985, 2996, 3007, 3033, 3194, 3694}
 
 
 def split_plan(key, source, cap=16):
     marker='noncomputable def plan : Plan := ⟨'
     start = source.index(marker)
     info, body = source[start+len(marker):].split(', [\n',1)
-    assert info.isdecimal()
+    require(info.isdecimal(), 'Unexpected lower bound')
     rows, tail = body.split(']⟩\n',1)
     entries=rows.split(',\n')
-    assert all(row.startswith('  ⟨') and row.endswith('⟩') for row in entries)
+    require(all(row.startswith('  ⟨') and row.endswith('⟩') for row in entries),
+            'Unexpected price list')
     old = f'theorem valid : fastValid 5 {key} plan = true := by kernel_check_true'
-    assert tail.strip().startswith(old)
+    require(tail.strip().startswith(old), 'Unexpected plan check')
     text=source[:start]
     groups=[]
     for i in range(0,len(entries),cap):
@@ -288,6 +290,9 @@ def modules(key, source):
         name = prefix+f'Packets{i:03}'
         packets.append(name)
         yield name,lines([prefix+'Rates'])+packet_head+public(block)+end
+    prices, pivots = mask_chunks.page_data(src[g:h])
+    certs = masks.certificates(src[a:c])
+    base = masks.basis(src[g:h])
     setup, addresses = pack(src[g:h])
     require('LocalDoubleCut.Five.Page.stackedTest ' in setup, 'Expected full stacked pages')
     libs = [prefix+'Plan',prefix+'Pool',*packets,SCAN]
@@ -301,14 +306,14 @@ def modules(key, source):
     for y,row in enumerate(addresses):
         name = prefix+f'Page{y:02}'
         page_names.append(name)
+        mask = mask_chunks.predict(y,prices[y],pivots[y],certs,base)
         if len(row)<=12:
-            direct = f'theorem page{y} : Segment checkPage {y} {y+1} :=\n  @segment _ {y} 1 (by kernel_check_true)\n'
-            yield name,lines([prefix+'Setup'])+common+direct+finish
+            yield name,lines([prefix+'Setup'])+scan+mask+mask_chunks.direct_body(y)+finish
         else:
             checked = []
             for tag,code in scan_pieces(y,row):
                 if prefix+tag == name:
-                    yield name,lines(checked)+scan+code+finish
+                    yield name,lines(checked)+scan+mask+mask_chunks.mask_body(y)+code+finish
                 else:
                     checked.append(prefix+tag)
                     yield prefix+tag,lines([prefix+'Setup'])+scan+code+finish

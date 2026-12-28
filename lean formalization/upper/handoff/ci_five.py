@@ -129,10 +129,8 @@ def compile_one(module):
     log = location(module,STAGE/'logs','.log')
     log.parent.mkdir(exist_ok=True, parents=True)
     start = time.monotonic()
-    # Page checks enumerate a full address space. Give them the runner to themselves.
-    single = bool(re.search(r'\.Page[0-9]+$', module))
-    max_rss = 11000 if single else 5650
-    memory = 8500 if single else 4300
+    max_rss = 5650
+    memory = 4300
     peak = 0
     with log.open('w') as handle:
         child = subprocess.Popen(['lean','-j1','-s131072',f'-M{memory}','-R',str(SRC.resolve()),
@@ -171,10 +169,6 @@ def build(record, workers):
             ready = [m for m,deps in pending.items() if deps <= completed.keys()]
             # Release packet and table work early. Run the longest ready inputs first.
             ready.sort(key=lambda m:(not re.search(r'\.(Rates|Tables\d+)$',m),-location(m).stat().st_size))
-            pages = [m for m in ready if re.search(r'\.Page[0-9]+$', m)]
-            # Drain the other workers before starting a full page.
-            if pages or any(re.search(r'\.Page[0-9]+$', m) for m in running.values()):
-                ready = [] if running else pages[:1]
             for mod in ready[:workers-len(running)]:
                 del pending[mod]
                 running[pool.submit(compile_one,mod)] = mod
