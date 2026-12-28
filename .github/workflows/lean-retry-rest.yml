@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        case: [233, 186, 828, 1064, 217, 57, 0, 2985, 897, 122, 1704, 676, 60, 44, 3194, 1758, 3, 404, 375, 1757, 81, 108, 814, 15]
+        case: [3]
     runs-on: ubuntu-24.04
     timeout-minutes: 345
     defaults:
@@ -58,7 +58,7 @@ jobs:
           echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
           df -h .
       - name: Fetch the required mathlib modules
-        run: python3 handoff/ci_retry_batch.py dependencies
+        run: python3 handoff/ci_retry_single.py dependencies
       - name: Restore the shared Lean imports
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
         continue-on-error: true
@@ -67,11 +67,11 @@ jobs:
           key: lean-linux-4.24.0-common-d5f6129f7
       - name: Compile the common Lean imports
         id: common
-        run: python3 handoff/ci_retry_batch.py common
+        run: python3 handoff/ci_retry_single.py common
       - name: Check one chart and audit both proofs
-        run: lake env python3 handoff/ci_retry_batch.py verify
+        run: lake env python3 handoff/ci_retry_single.py verify
       - name: Verify its exact archive index and every object digest
-        run: lake env python3 handoff/ci_retry_batch.py join
+        run: lake env python3 handoff/ci_retry_single.py join
       - name: Compress verified Lean objects and their digests
         id: pack
         run: |
@@ -84,8 +84,8 @@ jobs:
           fi
           xargs sha256sum < "$list" > "$sha"
           tar -cf - -T "$list" "$sha" | zstd -17 --long=26 -T2 -o .lake/retry.tar.zst
-          if test "$(stat -c%s .lake/retry.tar.zst)" -lt "$(python3 handoff/ci_retry_batch.py quota)"; then
-            cacheid="$(python3 handoff/ci_retry_batch.py cache)"
+          if test "$(stat -c%s .lake/retry.tar.zst)" -lt "$(python3 handoff/ci_retry_single.py quota)"; then
+            cacheid="$(python3 handoff/ci_retry_single.py cache)"
             echo "cacheid=$cacheid" >> "$GITHUB_OUTPUT"
             echo "fits=true" >> "$GITHUB_OUTPUT"
           else
