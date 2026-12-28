@@ -1,0 +1,40 @@
+import Levine.ChartWalshData.SignedPivot6_233TinyBatched.Batch024
+
+namespace Levine.ChartWalshPrice.SignedPivot6_233
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+open GraphCutSpan.Fixed
+theorem paidBulk52_6_ok : Payments.check rotation6 scheme52 (pool.extend plan 52) [56] paidBulk52_6 = true := by kernel_check_true
+
+end Levine.ChartWalshPrice.SignedPivot6_233
+
+
+namespace Levine.ChartWalshPrice.SignedPivot6_233
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+open GraphCutSpan.Fixed
+theorem paidBulk52_6_paid : Payments.Paid rotation6 scheme52 (pool.extend plan 52) paidBulk52_6 :=
+  Payments.paid [56] paidBulk52_6_ok
+
+end Levine.ChartWalshPrice.SignedPivot6_233
+
+
+namespace Levine.ChartWalshPrice.SignedPivot6_233
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+open GraphCutSpan.Fixed
+def paidBulk52_7 : ℕ := Payments.sparse 18 120 0xfde33f389f8e27e1ccf5e33d389f4733c456f0e27c24cf090bb782ed15bb389e8e27a1cce5e0b9389e495f924ce47338506e0e278257e090b7782dc90b6686d893361ccd5e0b5389d47334389cde333389cc9333242c8e2721ccc5e3311ccbde32d78cb115ab782ad15aa686a941a97829de0a72579895e57828de32178c79b25e54974e61d39774e25c6c96de31b6866d859b5c66d419b3986ce5db38969719978c65419778c5da19639b55e31561655719539b54e6153895171943974ce6d33984ce25254948e5d039b3de30f6c93d524d78c35b24c39030e24b6162d718b25729718a39028e24a25725a18750615a1856161571855061495c45c610e4043891095c378c0d524239008e24178c
+
+end Levine.ChartWalshPrice.SignedPivot6_233

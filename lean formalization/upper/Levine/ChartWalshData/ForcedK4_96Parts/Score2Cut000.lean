@@ -1,0 +1,13 @@
+import Levine.ChartWalshData.ForcedK4_96Parts.ScoreCut
+
+namespace Levine.ChartWalshPrice.ForcedK4_96
+open Adaptive SpaceCensus GraphCutSpan.Kernel ChartWalsh.Intervals
+open Levine.ChartForcedK4
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+theorem score2_0 : Segment (scoreCut 2) 0 64 :=
+  @segment _ 0 64 (by kernel_check_true)
+
+end Levine.ChartWalshPrice.ForcedK4_96

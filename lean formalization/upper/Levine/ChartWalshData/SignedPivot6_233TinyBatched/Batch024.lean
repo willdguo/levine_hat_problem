@@ -1,0 +1,40 @@
+import Levine.ChartWalshData.SignedPivot6_233TinyBatched.Batch023
+
+namespace Levine.ChartWalshPrice.SignedPivot6_233
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+open GraphCutSpan.Fixed
+theorem paidBulk52_5_ok : Payments.check rotation6 scheme52 (pool.extend plan 52) [4] paidBulk52_5 = true := by kernel_check_true
+
+end Levine.ChartWalshPrice.SignedPivot6_233
+
+
+namespace Levine.ChartWalshPrice.SignedPivot6_233
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+open GraphCutSpan.Fixed
+theorem paidBulk52_5_paid : Payments.Paid rotation6 scheme52 (pool.extend plan 52) paidBulk52_5 :=
+  Payments.paid [4] paidBulk52_5_ok
+
+end Levine.ChartWalshPrice.SignedPivot6_233
+
+
+namespace Levine.ChartWalshPrice.SignedPivot6_233
+
+open Adaptive SpaceCensus
+open Levine.LocalDoubleCut.Grid Pivot.Parallel.Bundle GraphCutSpan.Kernel ChartWalsh.Intervals
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+set_option Elab.async false
+open GraphCutSpan.Fixed
+def paidBulk52_6 : ℕ := Payments.sparse 18 212 0xf870bd497f1d5bc1c2ec70b91c2e125f7756ddd1b61c2d445b41c2cc70b11c2c445ac7469c45a64d68d35a311679a7de0df75e5dd79075719d51f75309d39674e55d3907495dd1d67465dc5c671309c3977095dc1d67065db7826d255b4566ce59b3956ce41b2966c459b11569f0da79769e55a51f68e5da2d76845597c365e09975665d0d969f65a1994d664b5d92966445990df5de5577825dd5977435d41974d65d30972965c459711559f0d64c259255639558b5d611555f0d579755e41578255a19550655159539754e59539054b5d52965445950df4d71933974ce5933904c95d31d64c65d27974971922574875921974837d03953de08f2d53ca6cf2963c56cf1163c454e7c338b5ce29b3876ce1d53855ce11535f0cd78235718d4c234b5cd29b34a58d2573476cd1d63465cd11631e5cc79531d58c74331a7cc5c631358c4c231254c45630b54c29b3095cc1d630754c1973056cc1572de5cb7902da7cb6862d418b1d52c55c95062475491571da1874c21947c64c218754615711e5c41d51055c37970de4037820d71832960c95c31d60c75431970c55c31160c45427c309d5827430971824d60915822d708b5422570876c21d60865c215b0845417c305e5417820547c149504b5c12d504a5811db04754115b0455c1116
+
+end Levine.ChartWalshPrice.SignedPivot6_233
