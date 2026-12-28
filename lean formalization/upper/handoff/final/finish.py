@@ -89,6 +89,8 @@ def run(cmd,env,label):
     if label in ('CIJoin','Probe','GraphBatch'):
         stats=re.findall(r'(?m)^number of (imported modules|memory-mapped modules|imported bytes|imported consts):\s*(\d+)',text)
         print(f'::notice::{label} '+', '.join(f'{count} {name}' for name,count in stats)+f'. Peak memory MiB and map count {peak}',flush=True)
+    if child.returncode:
+        print('::error::'+label+' '+(' '.join(text.split())[:1800].replace('%','%25')),flush=True)
     require(child.returncode==0,'Lean failed for '+label+' (exit '+str(child.returncode)+')')
     return text
 def compile_module(src,target,base,env,label):
@@ -137,7 +139,7 @@ def finish(plan,inventory):
         return
     if plan.get('probe'):
         probe=OUT/'Probe.lean'
-        probe.write_text(''.join('import '+m+'\n' for m in sorted(objects))+'\n#check True\n')
+        probe.write_text(''.join('import '+m+'\n' for m in sorted(objects) if m.startswith(('Levine.ChartWalshData.','Levine.FixedSpaces.')))+'\n#check True\n')
         compile_module(probe,probe.with_suffix('.olean'),OUT,env,'Probe')
         print('::notice::Import capacity test only. The unrestricted theorem has not been checked.')
         return
@@ -160,10 +162,21 @@ def finish(plan,inventory):
                     'theorem upper : UnrestrictedUpperBound :=' in code and 'theorem value : gameValue = 7 / 20 :=' in code,
                     'Changed unrestricted statements')
         out=src.with_suffix('.olean')
-        audit(compile_module(src,out,OUT,env,m),names)
+        report=compile_module(src,out,OUT,env,m)
+        audit(report,names)
+        if m=='CIJoin':
+            for name in ['Levine.CI.upper','Levine.CI.value']:
+                actual=re.search(r"'"+re.escape(name)+r"' depends on axioms: \[[^\]]*\]",' '.join(report.split()))
+                require(actual is not None,'Cannot report final dependencies')
+                print('::notice::'+actual[0],flush=True)
         for f in (src,out):manifest[str(f)]=digest(f)
     print('Aggregate proof inventory sha256',canon(manifest))
     print('::notice::Lean checked 3,882 chart proofs, the unrestricted upper bound and gameValue = 7/20.')
+def diagnose(t,v,tb):
+    msg=' '.join((t.__name__+' '+str(v)).split()).replace('%','%25')[:1500]
+    print('::error::'+msg,flush=True)
+    sys.__excepthook__(t,v,tb)
+sys.excepthook=diagnose
 if __name__=='__main__':
     plan=json.loads((HERE/'ci_final.json').read_text())
     inventory=json.loads((HERE/'inventory.json').read_text())

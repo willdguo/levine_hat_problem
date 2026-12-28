@@ -1,0 +1,265 @@
+name: Verify archives 201 through 220
+description: Restore exact proof archives and verify their receipts
+runs:
+  using: composite
+  steps:
+      - name: Restore foundation-book-5
+        id: cache200
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-book-5.tar.zst
+          key: levine-piece-v1-book-5-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          fail-on-cache-miss: true
+      - name: Verify and merge foundation-book-5
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache200.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 200
+      - name: Restore foundation-book-6
+        id: cache201
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-book-6.tar.zst
+          key: levine-piece-v1-book-6-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          fail-on-cache-miss: true
+      - name: Verify and merge foundation-book-6
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache201.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 201
+      - name: Restore foundation-book-7
+        id: cache202
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-book-7.tar.zst
+          key: levine-piece-v1-book-7-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          fail-on-cache-miss: true
+      - name: Verify and merge foundation-book-7
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache202.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 202
+      - name: Restore foundation-book-8
+        id: cache203
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-book-8.tar.zst
+          key: levine-piece-v1-book-8-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          fail-on-cache-miss: true
+      - name: Verify and merge foundation-book-8
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache203.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 203
+      - name: Restore foundation-book-9
+        id: cache204
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-book-9.tar.zst
+          key: levine-piece-v1-book-9-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          fail-on-cache-miss: true
+      - name: Verify and merge foundation-book-9
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache204.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 204
+      - name: Restore foundation-book-10
+        id: cache205
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-book-10.tar.zst
+          key: levine-piece-v1-book-10-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          fail-on-cache-miss: true
+      - name: Verify and merge foundation-book-10
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache205.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 205
+      - name: Restore foundation-book-11
+        id: cache206
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-book-11.tar.zst
+          key: levine-piece-v1-book-11-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          fail-on-cache-miss: true
+      - name: Verify and merge foundation-book-11
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache206.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 206
+      - name: Restore foundation-book-12
+        id: cache207
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-book-12.tar.zst
+          key: levine-piece-v1-book-12-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          fail-on-cache-miss: true
+      - name: Verify and merge foundation-book-12
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache207.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 207
+      - name: Restore foundation-book-13
+        id: cache208
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-book-13.tar.zst
+          key: levine-piece-v1-book-13-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          fail-on-cache-miss: true
+      - name: Verify and merge foundation-book-13
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache208.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 208
+      - name: Restore foundation-book-14
+        id: cache209
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-book-14.tar.zst
+          key: levine-piece-v1-book-14-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          fail-on-cache-miss: true
+      - name: Verify and merge foundation-book-14
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache209.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 209
+      - name: Restore foundation-book-15
+        id: cache210
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-book-15.tar.zst
+          key: levine-piece-v1-book-15-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          fail-on-cache-miss: true
+      - name: Verify and merge foundation-book-15
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache210.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 210
+      - name: Restore foundation-book-16
+        id: cache211
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-book-16.tar.zst
+          key: levine-piece-v1-book-16-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          fail-on-cache-miss: true
+      - name: Verify and merge foundation-book-16
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache211.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 211
+      - name: Restore foundation-book-17
+        id: cache212
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-book-17.tar.zst
+          key: levine-piece-v1-book-17-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          fail-on-cache-miss: true
+      - name: Verify and merge foundation-book-17
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache212.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 212
+      - name: Restore foundation-book-18
+        id: cache213
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-book-18.tar.zst
+          key: levine-piece-v1-book-18-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          fail-on-cache-miss: true
+      - name: Verify and merge foundation-book-18
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache213.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 213
+      - name: Restore foundation-book-19
+        id: cache214
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-book-19.tar.zst
+          key: levine-piece-v1-book-19-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          fail-on-cache-miss: true
+      - name: Verify and merge foundation-book-19
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache214.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 214
+      - name: Restore foundation-book-20
+        id: cache215
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-book-20.tar.zst
+          key: levine-piece-v1-book-20-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          fail-on-cache-miss: true
+      - name: Verify and merge foundation-book-20
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache215.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 215
+      - name: Restore foundation-book-21
+        id: cache216
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-book-21.tar.zst
+          key: levine-piece-v1-book-21-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          fail-on-cache-miss: true
+      - name: Verify and merge foundation-book-21
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache216.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 216
+      - name: Restore foundation-book-22
+        id: cache217
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-book-22.tar.zst
+          key: levine-piece-v1-book-22-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          fail-on-cache-miss: true
+      - name: Verify and merge foundation-book-22
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache217.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 217
+      - name: Restore foundation-book-23
+        id: cache218
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-book-23.tar.zst
+          key: levine-piece-v1-book-23-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          fail-on-cache-miss: true
+      - name: Verify and merge foundation-book-23
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache218.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 218
+      - name: Restore foundation-book-24
+        id: cache219
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-book-24.tar.zst
+          key: levine-piece-v1-book-24-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          fail-on-cache-miss: true
+      - name: Verify and merge foundation-book-24
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache219.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 219

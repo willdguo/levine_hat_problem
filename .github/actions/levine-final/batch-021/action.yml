@@ -1,0 +1,70 @@
+name: Verify archives 421 through 425
+description: Restore exact proof archives and verify their receipts
+runs:
+  using: composite
+  steps:
+      - name: Restore recoverheavy-5_58-1
+        id: cache420
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-ordinary-v1-b34a09eea07542ee55877ce191d27455d02345d0-5_58-52362226906-1-1
+          fail-on-cache-miss: true
+      - name: Verify and merge recoverheavy-5_58-1
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache420.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 420
+      - name: Restore recoverheavy-5_683-1
+        id: cache421
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-ordinary-v1-b34a09eea07542ee55877ce191d27455d02345d0-5_683-52362226906-1-1
+          fail-on-cache-miss: true
+      - name: Verify and merge recoverheavy-5_683-1
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache421.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 421
+      - name: Restore recoverheavy-5_2991-1
+        id: cache422
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-ordinary-v1-b34a09eea07542ee55877ce191d27455d02345d0-5_2991-52362226906-1-1
+          fail-on-cache-miss: true
+      - name: Verify and merge recoverheavy-5_2991-1
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache422.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 422
+      - name: Restore recoverheavy-5_1823-1
+        id: cache423
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-ordinary-v1-b34a09eea07542ee55877ce191d27455d02345d0-5_1823-52362226906-1-1
+          fail-on-cache-miss: true
+      - name: Verify and merge recoverheavy-5_1823-1
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache423.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 423
+      - name: Restore retryrestlarge-3
+        id: cache424
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-3-d7f3f60555fc4a1a
+          fail-on-cache-miss: true
+      - name: Verify and merge retryrestlarge-3
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache424.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 424

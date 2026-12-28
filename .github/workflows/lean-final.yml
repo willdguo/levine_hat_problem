@@ -356,6 +356,7 @@ jobs:
             /lean formalization/upper/Levine/RankFourSigned/Terminals18.lean
             /lean formalization/upper/Levine/ChartWalshFiveMasks.lean
             /lean formalization/upper/Levine/ChartWalshProperSix.lean
+            /lean formalization/upper/Levine/ChartWalshSixChunks.lean
       - name: Check the selected plan and report runner resources
         timeout-minutes: 5
         run: |
@@ -399,6 +400,54 @@ jobs:
         timeout-minutes: 90
       - name: Verify archives 101 through 120
         uses: ./.github/actions/levine-final/batch-005
+        timeout-minutes: 90
+      - name: Verify archives 121 through 140
+        uses: ./.github/actions/levine-final/batch-006
+        timeout-minutes: 90
+      - name: Verify archives 141 through 160
+        uses: ./.github/actions/levine-final/batch-007
+        timeout-minutes: 90
+      - name: Verify archives 161 through 180
+        uses: ./.github/actions/levine-final/batch-008
+        timeout-minutes: 90
+      - name: Verify archives 181 through 200
+        uses: ./.github/actions/levine-final/batch-009
+        timeout-minutes: 90
+      - name: Verify archives 201 through 220
+        uses: ./.github/actions/levine-final/batch-010
+        timeout-minutes: 90
+      - name: Verify archives 221 through 240
+        uses: ./.github/actions/levine-final/batch-011
+        timeout-minutes: 90
+      - name: Verify archives 241 through 260
+        uses: ./.github/actions/levine-final/batch-012
+        timeout-minutes: 90
+      - name: Verify archives 261 through 280
+        uses: ./.github/actions/levine-final/batch-013
+        timeout-minutes: 90
+      - name: Verify archives 281 through 300
+        uses: ./.github/actions/levine-final/batch-014
+        timeout-minutes: 90
+      - name: Verify archives 301 through 320
+        uses: ./.github/actions/levine-final/batch-015
+        timeout-minutes: 90
+      - name: Verify archives 321 through 340
+        uses: ./.github/actions/levine-final/batch-016
+        timeout-minutes: 90
+      - name: Verify archives 341 through 360
+        uses: ./.github/actions/levine-final/batch-017
+        timeout-minutes: 90
+      - name: Verify archives 361 through 380
+        uses: ./.github/actions/levine-final/batch-018
+        timeout-minutes: 90
+      - name: Verify archives 381 through 400
+        uses: ./.github/actions/levine-final/batch-019
+        timeout-minutes: 90
+      - name: Verify archives 401 through 420
+        uses: ./.github/actions/levine-final/batch-020
+        timeout-minutes: 90
+      - name: Verify archives 421 through 425
+        uses: ./.github/actions/levine-final/batch-021
         timeout-minutes: 90
       - name: Check dependencies and aggregate the verified proof objects
         timeout-minutes: 300

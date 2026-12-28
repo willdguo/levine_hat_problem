@@ -1,0 +1,265 @@
+name: Verify archives 381 through 400
+description: Restore exact proof archives and verify their receipts
+runs:
+  using: composite
+  steps:
+      - name: Restore retryrestb-550
+        id: cache380
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-550-0ac25b65ba9c1413
+          fail-on-cache-miss: true
+      - name: Verify and merge retryrestb-550
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache380.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 380
+      - name: Restore retryrestb-574
+        id: cache381
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-574-868dff7a964d7c94
+          fail-on-cache-miss: true
+      - name: Verify and merge retryrestb-574
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache381.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 381
+      - name: Restore retryrestb-630
+        id: cache382
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-630-fb71bd961625bc7f
+          fail-on-cache-miss: true
+      - name: Verify and merge retryrestb-630
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache382.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 382
+      - name: Restore retryrestb-66
+        id: cache383
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-66-8b82f2a6895136bf
+          fail-on-cache-miss: true
+      - name: Verify and merge retryrestb-66
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache383.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 383
+      - name: Restore retryrestb-740
+        id: cache384
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-740-0106558be11a1a67
+          fail-on-cache-miss: true
+      - name: Verify and merge retryrestb-740
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache384.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 384
+      - name: Restore retryrestc-0
+        id: cache385
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-0-c02d6e252085beb0
+          fail-on-cache-miss: true
+      - name: Verify and merge retryrestc-0
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache385.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 385
+      - name: Restore retryrestc-1064
+        id: cache386
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-1064-58badd671819058b
+          fail-on-cache-miss: true
+      - name: Verify and merge retryrestc-1064
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache386.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 386
+      - name: Restore retryrestc-108
+        id: cache387
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-108-7c1ccc3a49488d17
+          fail-on-cache-miss: true
+      - name: Verify and merge retryrestc-108
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache387.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 387
+      - name: Restore retryrestc-122
+        id: cache388
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-122-97af4a79cfcc4fd0
+          fail-on-cache-miss: true
+      - name: Verify and merge retryrestc-122
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache388.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 388
+      - name: Restore retryrestc-1704
+        id: cache389
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-1704-ee5593be9de0dcb3
+          fail-on-cache-miss: true
+      - name: Verify and merge retryrestc-1704
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache389.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 389
+      - name: Restore retryrestc-1757
+        id: cache390
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-1757-0317378515c41fae
+          fail-on-cache-miss: true
+      - name: Verify and merge retryrestc-1757
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache390.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 390
+      - name: Restore retryrestc-1758
+        id: cache391
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-1758-ab6303129b900d7f
+          fail-on-cache-miss: true
+      - name: Verify and merge retryrestc-1758
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache391.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 391
+      - name: Restore retryrestc-186
+        id: cache392
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-186-b341b802f1a349b8
+          fail-on-cache-miss: true
+      - name: Verify and merge retryrestc-186
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache392.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 392
+      - name: Restore retryrestc-217
+        id: cache393
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-217-dd49656300c84adb
+          fail-on-cache-miss: true
+      - name: Verify and merge retryrestc-217
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache393.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 393
+      - name: Restore retryrestc-233
+        id: cache394
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-233-6aa6d9e65093997c
+          fail-on-cache-miss: true
+      - name: Verify and merge retryrestc-233
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache394.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 394
+      - name: Restore retryrestc-2985
+        id: cache395
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-2985-0ba12f9533fa682c
+          fail-on-cache-miss: true
+      - name: Verify and merge retryrestc-2985
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache395.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 395
+      - name: Restore retryrestc-3194
+        id: cache396
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-3194-a2de6ffa25e93d4a
+          fail-on-cache-miss: true
+      - name: Verify and merge retryrestc-3194
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache396.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 396
+      - name: Restore retryrestc-375
+        id: cache397
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-375-9b6a2ff55c0095b4
+          fail-on-cache-miss: true
+      - name: Verify and merge retryrestc-375
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache397.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 397
+      - name: Restore retryrestc-404
+        id: cache398
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-404-b0025d5f1242a026
+          fail-on-cache-miss: true
+      - name: Verify and merge retryrestc-404
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache398.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 398
+      - name: Restore retryrestc-44
+        id: cache399
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-44-b591a08b72430d10
+          fail-on-cache-miss: true
+      - name: Verify and merge retryrestc-44
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache399.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 399

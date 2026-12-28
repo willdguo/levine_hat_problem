@@ -181,6 +181,11 @@ def ingest(row,inventory,tool):
     archive.unlink()
     print('::notice::'+row['name']+f' validated {len(mods)} Linux modules, {written} bytes, '
           f'{shutil.disk_usage(LIB).free/1e9:.2f} GB free in workspace',flush=True)
+def diagnose(t,v,tb):
+    msg=' '.join((t.__name__+' '+str(v)).split()).replace('%','%25')[:1500]
+    print('::error::'+msg,flush=True)
+    sys.__excepthook__(t,v,tb)
+sys.excepthook=diagnose
 if __name__=='__main__':
     require(sys.version_info>=(3,11),'Python 3.11 required')
     plan=json.loads((HERE/'ci_final.json').read_text())
