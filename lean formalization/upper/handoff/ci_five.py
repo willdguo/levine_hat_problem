@@ -117,7 +117,7 @@ def rss(pid):
     """Current resident KiB on the Linux runner."""
     try:
         text = Path(f'/proc/{pid}/status').read_text()
-    except FileNotFoundError:
+    except (FileNotFoundError, ProcessLookupError):
         return 0
     m = re.search(r'(?m)^VmRSS:\s*(\d+) kB',text)
     return int(m[1]) if m else 0
@@ -138,7 +138,7 @@ def compile_one(module):
             while child.poll() is None:
                 peak = max(peak,rss(child.pid))
                 if peak > 4500*1024:
-                    raise RuntimeError(f'{module} exceeded the resident memory limit')
+                    raise RuntimeError(f'{module} exceeded the resident memory limit at {peak//1024} MiB')
                 try:
                     child.wait(timeout=.5)
                 except subprocess.TimeoutExpired:
@@ -150,6 +150,8 @@ def compile_one(module):
     report = log.read_text()
     if child.returncode or not target.is_file() or re.search(r'\b(sorry|sorryAx|admit|error)\b',report):
         print(report[:1200],flush=True)
+        details = ' '.join(report.split())[:700].replace('%', '%25')
+        print(f'::error::{module} returned {child.returncode}, {details}',flush=True)
         raise RuntimeError(f'Lean rejected {module} (exit {child.returncode})')
     print(f'Accepted {module} after {time.monotonic()-start:.1f}s, peak {peak//1024} MiB',flush=True)
     return sha256(target.read_bytes()).hexdigest()
@@ -256,4 +258,9 @@ def main():
         join(selected)
 
 if __name__=='__main__':
-    main()
+    try:
+        main()
+    except Exception as exc:
+        details = ' '.join(str(exc).split())[:950].replace('%', '%25')
+        print(f'::error::{type(exc).__name__} {details}', flush=True)
+        raise

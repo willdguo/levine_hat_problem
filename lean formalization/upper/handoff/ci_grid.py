@@ -332,4 +332,9 @@ def main():
 
 
 if __name__=='__main__':
-    main()
+    try:
+        main()
+    except Exception as exc:
+        details = ' '.join(str(exc).split())[:950].replace('%', '%25')
+        print(f'::error::{type(exc).__name__} {details}', flush=True)
+        raise
