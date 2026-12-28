@@ -17,6 +17,7 @@ from tempfile import TemporaryDirectory
 
 from adaptive_walsh import OUT, data
 from star_walsh import emit
+from image_walsh import SEPARATE_IMAGES
 from pack_chart import expand, replay_index
 
 
@@ -64,7 +65,8 @@ def propose(rank, keys, *, compact=False, use_pages=True):
                 stacked_occupancy=rank in (4, 5) and count >= 66,
                 lift_orbits=rank == 4 and count == 67,
                 page_descent=rank == 6 and count == 67,
-                partial_prices=rank == 6 and count == 67,
+                # Keep large three-dimensional image price checks separate.
+                partial_prices=rank == 6 and (count == 67 or key in SEPARATE_IMAGES),
                 priced_packets=True, share=True, orbit=True, image_orbits=True)
             # A chart with a known fixed-space search may also have a
             # shorter, purely numerical proof. Try the latter first.
@@ -131,6 +133,14 @@ end {title}
             for stem, body in files.items():
                 if (directory / (stem + ".lean")).read_text() != body:
                     raise ValueError(f"different parity proof in {stem}")
+    if compact and use_pages and len(keys) == 1 and (OUT / (name + "Parts")).is_dir():
+        if rank == 6:
+            from rank6_full import replay
+        elif rank == 5:
+            from split_five import replay
+        else:
+            raise ValueError(f"Unexpected split chart {name}")
+        text = replay(OUT, keys[0], text)
     return OUT / f"{name}.lean", text
 
 
@@ -209,7 +219,8 @@ def audit_index(replay):
             found[item] = name
         if replay and module.startswith("StarBatch"):
             keys = [int(key) for _, _, key in proofs]
-            if propose(int(proofs[0][1]), keys, compact="private noncomputable def " in text) != (path, text):
+            compact = "private noncomputable def " in text or (OUT / (module + "Parts")).is_dir()
+            if propose(int(proofs[0][1]), keys, compact=compact) != (path, text):
                 raise ValueError(f"could not reproduce {path.name}")
     if expected != found:
         raise ValueError(f"index mismatch: {set(expected.items()) ^ set(found.items())}")

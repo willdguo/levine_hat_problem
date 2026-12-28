@@ -7,6 +7,14 @@ from orbit_walsh import _moves
 from rank4.rotations import move, rot
 
 
+# These 66-image charts use smaller groups of price checks. Explicit
+# selection preserves the earlier compact proofs when regenerating them.
+SEPARATE_IMAGES = {
+    81, 93, 98, 111, 113, 117, 145, 162, 182, 189, 233, 248, 256, 306,
+    315, 344, 409, 413, 414, 416, 449, 490, 523, 525, 536, 582, 603,
+}
+
+
 def schedule(r, k, count, pinned=()):
     """Choose a short list of moves decreasing all nonminimal image masks."""
     group = stabilizer(r, k)
@@ -60,9 +68,9 @@ private theorem {name}_ok : {name}.valid {k} = true := by kernel_check_true
         else:
             first = "Or.inl (Or.inl (by kernel_check_true))"
         tail = f"(Star.Tail.step (a:={p}) (by decide) ({first})\n      {tail})"
-        # Each large direct test in 6/604 is a separate declaration so
-        # that the kernel can release its reduction cache between images.
-        if p == 0 or ((r, k) == (6, 604) and (p >= 51 or p in (17, 34))):
+        # Release the kernel reduction cache between these image checks.
+        if (p == 0 or (r == 6 and k in SEPARATE_IMAGES) or
+                ((r, k) == (6, 604) and (p >= 51 or p in (17, 34)))):
             label = f"finished{p}" if p else "finished"
             text += f"""private theorem {label} : Star.Tail (fun p =>
     (Star.test {rotation} plan pool guard hints bank p = true ∨

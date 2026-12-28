@@ -132,8 +132,10 @@ def split_ranges(slots, allowed, keep, first):
     return ranges + [(start, len(costs))]
 
 
-# Only opt in charts whose fixed searches use the wide simple checker.
-WIDE_SIMPLE = {(5, 1111)}
+# For these charts a single two-star prefix can have thousands of descendants.
+# Keep the earlier one-level split for 5/1111 so its proof replays unchanged.
+WIDE_STEPS = {(5, 2), (5, 175)}
+WIDE_SIMPLE = {(5, 1111)} | WIDE_STEPS
 
 
 def generate(r, k, dual, *, keep=None):
@@ -142,7 +144,10 @@ def generate(r, k, dual, *, keep=None):
     mask = sum(1 << a for a in address.values())
     wide = (r, k) in WIDE_SIMPLE
     if wide:
-        import fixed_wide
+        if (r, k) in WIDE_STEPS:
+            import fixed_step as fixed_wide
+        else:
+            import fixed_wide
         slots, flats, layouts, keep, costs = fixed_wide.search(address, REPLAY)
     else:
         slots, flats, layouts = search(address)
@@ -167,7 +172,7 @@ theorem exact_row (s : List Nat) (pass : leaf s = true) : record (locate s) = s 
     proofs = []
     count = len(slots[0])
     if wide:
-        span = "GraphSpanWideSimple"
+        span = "GraphSpanWideStep" if (r, k) in WIDE_STEPS else "GraphSpanWideSimple"
         terminal = f"-- The active cuts separate the edge labels in {keep}."
         final = f"(Table.guarded {keep} leaf)"
         run = f"wideSimple_segment allowed possible {keep} target leaf"
