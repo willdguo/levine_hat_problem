@@ -83,13 +83,17 @@ jobs:
             exit 1
           fi
           xargs sha256sum < "$list" > "$sha"
-          tar -cf - -T "$list" "$sha" | zstd -17 --long=26 -T2 -o .lake/retry.tar.zst
-          if test "$(stat -c%s .lake/retry.tar.zst)" -lt "$(python3 handoff/ci_retry_rows.py quota)"; then
+          tar -cf - -T "$list" "$sha" | zstd -19 --long=27 -T2 -o .lake/retry.tar.zst
+          actual=$(stat -c%s .lake/retry.tar.zst)
+          budget=$(python3 handoff/ci_retry_rows.py quota)
+          echo "::notice::Packed $actual bytes with a $budget limit"
+          if test "$actual" -lt "$budget"; then
             cacheid="$(python3 handoff/ci_retry_rows.py cache)"
             echo "cacheid=$cacheid" >> "$GITHUB_OUTPUT"
             echo "fits=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::warning::Archive for 5/$CASE_KEY exceeded its storage budget"
+            echo "::error::Archive for 5/$CASE_KEY exceeded its storage budget"
+            exit 1
           fi
       - name: Save the verified chart
         if: steps.pack.outputs.fits == 'true'

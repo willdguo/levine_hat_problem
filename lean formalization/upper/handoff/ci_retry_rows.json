@@ -8,7 +8,7 @@
       "support": "e8f8c73be86cd9d704f9de68fbbb86cf0f5c63f72f3464a955bb30c56f404889",
       "fixed": 216,
       "family": "rows",
-      "budget": 128000000,
+      "budget": 480000000,
       "cache": "levine-retry-v2-208-6aff370215ab79ef"
     }
   ]
