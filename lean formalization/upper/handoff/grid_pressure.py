@@ -134,6 +134,7 @@ class Pressure:
     """Track only subprocesses launched by this scheduler instance."""
     def __init__(self,args,key,jobs,total,proc=Path('/proc'),cgroup=Path('/sys/fs/cgroup')):
         self.enabled=sys.platform.startswith('linux') and args.guard is None
+        self.conservative=bool(getattr(args,'solo_memory',0))
         self.label=f'Chart 6/{key}'
         self.proc=proc
         self.groups=cgroups(proc,cgroup) if self.enabled else []
@@ -142,6 +143,12 @@ class Pressure:
         self.lock=RLock()
         self.children={}
         self.exclusive=set()
+        if self.conservative:
+            # A direct kernel reduction can consume several GiB in seconds.
+            # Wide signed packets are also safer in a process of their own.
+            self.exclusive.update(n for n,j in jobs.items() if
+                                  j['role']=='direct' or
+                                  (j['role']=='packet' and j['reserve']>=5300))
         self.peak=Counter()
         self.cooldown=self.last=self.last_sample=self.critical_since=0.0
         self.start=time.monotonic()
@@ -181,10 +188,12 @@ class Pressure:
         return max(job['reserve'], int(self.peak[job['role']]*1.12))
 
     def allow(self,name,outstanding,free):
+        if outstanding and (name in self.exclusive or self.exclusive.intersection(outstanding)):
+            return False
         if not self.enabled:
             return not outstanding or self.jobs[name]['reserve']<=free
         if not outstanding:
-            return self.state.available>=2200
+            return self.state.available>=(6500 if name in self.exclusive and self.conservative else 2200)
         s=self.state
         if (time.monotonic()<self.cooldown or s.stall>=1.0 or
                 name in self.exclusive or self.exclusive.intersection(outstanding)):
@@ -192,19 +201,20 @@ class Pressure:
         with self.lock:
             growth=sum(max(0,self.reserve(m)-(self.children[m].anonymous if m in self.children else 0))
                        for m in outstanding)
-        return self.reserve(name)<=min(free,s.available-2200-growth,s.soft-768-growth)
+        headroom=4000 if self.conservative else 2200
+        return self.reserve(name)<=min(free,s.available-headroom-growth,s.soft-768-growth)
 
     def tick(self,done,cached,force=False):
         if not self.enabled:
             return
         now=time.monotonic()
-        if not force and now-self.last_sample<0.65:
+        if not force and now-self.last_sample<(0.28 if self.conservative else 0.65):
             return
         self.last_sample=now
         s=self.state=snapshot(self.proc,self.groups)
         changed=s.events-self.events
         self.events=s.events
-        danger=(s.available<1450 or (s.available<3300 and s.stall>=4.0)
+        danger=(s.available<(3600 if self.conservative else 1450) or (s.available<4400 and s.stall>=4.0)
                 or changed['oom'] or changed['oom_kill'])
         if s.available<700:
             self.critical_since=self.critical_since or now
@@ -231,7 +241,7 @@ class Pressure:
             self.msg=(f'{self.label} completed={done}/{self.total} reused={cached} '
                       f'elapsed={int(now-self.start)}s {s.summary()} '
                       f'active={", ".join(labels) or "none"}')
-            if force or not self.last or now-self.last>=210:
+            if force or not self.last or now-self.last>=(120 if self.conservative else 210):
                 self.last=now
                 peaks=' '.join(f'{r}:{n}' for r,n in self.peak.most_common(6))
                 report('notice',self.msg+' role peaks '+peaks)

@@ -227,12 +227,13 @@ def helper(ns):
 
 
 class ScanPlan:
-    def __init__(self, key, panels, pairs=False):
+    def __init__(self, key, panels, pairs=False, keep_first=True):
         if panels not in (256, 512, 1024):
             raise ValueError('Expected 256, 512 or 1024 parity panels')
         self.key = key
         self.panels = panels
         self.pairs = pairs
+        self.keep_first = keep_first
         self.paired_images = set()
         self.consumed = set()
         self.standard = False
@@ -287,7 +288,7 @@ class ScanPlan:
         if union != bits:
             raise ValueError(f'Incomplete residual groups for image {p}')
         print(f'Image {p}: {bits.bit_count()} residual addresses, {len(masks)} groups', flush=True)
-        if self.pairs and (self.key != 65 or p >= 52):
+        if self.pairs and (self.key != 65 or p >= 52 or not self.keep_first):
             from rank6_pairs import emit
             self.paired_images.add(p)
             return emit(p, masks, pointer)
@@ -407,7 +408,9 @@ def narrow(name, text, key, kinds, recorded=False):
 
 def grouped_modules(stream, key, panels, repack=False, narrow_rest=False, pairs=False, triples=False):
     """Keep the checked import chain and pass on each module as it is ready."""
-    plan = ScanPlan(key, panels, pairs)
+    # A preserved 6/65 prefix already contains the older scan at image 51.
+    # A fresh grid can use the same paired proof as every later image.
+    plan = ScanPlan(key, panels, pairs, keep_first=repack)
     merged = set()
     for name, text in stream:
         if repack and name == 'Levine.ChartWalshData.StarBatch6_65Parts.Part073':

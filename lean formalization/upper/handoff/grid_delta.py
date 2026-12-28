@@ -82,7 +82,7 @@ def restore(folder,archive):
     print(f'Restored {len(received)} modules, total {len(original)+len(received)}',flush=True)
 
 
-def pack(folder,archive):
+def pack(folder,archive,dense=False):
     previous=prior(folder)
     objects=inventory(folder)
     require(set(previous)<=set(objects),'Changed manifest')
@@ -94,7 +94,8 @@ def pack(folder,archive):
             claim(folder,obj)
             files.extend([obj,obj.with_suffix('.json')])
     require(len(files)>1,'No additional closed modules to save')
-    with subprocess.Popen(['zstd','-q','-f','-T2','-10','-o',str(archive)],stdin=subprocess.PIPE) as stream:
+    compression=['-T1','-15','--long=27'] if dense else ['-T2','-10']
+    with subprocess.Popen(['zstd','-q','-f',*compression,'-o',str(archive)],stdin=subprocess.PIPE) as stream:
         try:
             with tarfile.open(fileobj=stream.stdin,mode='w|',format=tarfile.GNU_FORMAT) as tar:
                 for f in files:
@@ -112,8 +113,12 @@ def main():
     parser.add_argument('mode',choices=['pack','restore'])
     parser.add_argument('--folder',type=Path,default=Path('.lake/grid'))
     parser.add_argument('--archive',type=Path,default=Path('.lake/grid.tar.zst'))
+    parser.add_argument('--dense',action='store_true',help='compress a staging window with a larger dictionary')
     args=parser.parse_args()
-    (pack if args.mode=='pack' else restore)(args.folder,args.archive)
+    if args.mode=='pack':
+        pack(args.folder,args.archive,args.dense)
+    else:
+        restore(args.folder,args.archive)
 
 
 if __name__=='__main__':

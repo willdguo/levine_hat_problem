@@ -42,6 +42,8 @@ def reserve(job, text):
         return 3800 if 'Payments.Triple.checked ' in text else 1900
     if kind=='page':
         return 3600
+    if kind=='narrowGuard':
+        return 3900
     if kind in {'lookup','base','direct','mask','paid'}:
         return 2950
     return 2300
@@ -237,6 +239,7 @@ def check(args,cfg,local,mapping):
     from grid_pressure import Pressure
     pressure=Pressure(args,key,jobs,len(needed))
     pressure.label=f"Chart {cfg.get('rank',6)}/{key}"
+    checkpoint=time.monotonic()+60*args.checkpoint_minutes if args.checkpoint_minutes else None
     signatures={}
     def run(m):
         j=jobs[m]
@@ -255,12 +258,19 @@ def check(args,cfg,local,mapping):
         log=logs/(m+'.log')
         start=time.monotonic()
         print('checking',mapping[m],j['role'],m,flush=True)
+        isolated=bool(args.solo_memory and m in pressure.exclusive)
+        limit=args.solo_memory if isolated else args.memory
+        child=[*command[:-1],f'-M{limit}']
         with log.open('w') as out:
-            status=pressure.execute(m,[*command,'-R',str(root/'src'),'-o',str(obj),str(inp)],
+            status=pressure.execute(m,[*child,'-R',str(root/'src'),'-o',str(obj),str(inp)],
                                     env,out,args.timeout)
         if status is None:
             return None
         transcript=log.read_text()
+        if (args.solo_memory and not isolated and status and
+            (status in (-9,137) or re.search('out of memory|memory limit|maximum memory',transcript,re.I))):
+            print(f'::warning::Retrying {m} in an isolated Lean process with a higher ceiling',flush=True)
+            return None
         require(status==0 and obj.is_file() and obj.stat().st_size,
                 f'{m} exited {status}: {transcript[-620:]}')
         safe(transcript)
@@ -286,10 +296,17 @@ def check(args,cfg,local,mapping):
     with pressure, ThreadPoolExecutor(max_workers=args.jobs) as pool:
         while todo or future:
             pressure.tick(len(signatures),cached)
+            pause=checkpoint is not None and time.monotonic()>=checkpoint
+            if pause and not future:
+                # Complete records only. The workflow requires strictly more
+                # verified receipts and the next window checks all of them.
+                print(f'::notice::{pressure.label} stopping between modules after '
+                      f'{len(signatures)} checks, {cached} reused, {len(todo)} still pending',flush=True)
+                raise SystemExit(124)
             ready=[m for m in todo if all(d in signatures for d in jobs[m]['deps'])]
             free=args.pool-sum(pressure.reserve(m) for m in future.values())
             for m in sorted(ready,key=lambda x:(-priority[x],x)):
-                if len(future)==args.jobs:
+                if pause or len(future)==args.jobs:
                     break
                 if not pressure.allow(m,set(future.values()),free):
                     continue
@@ -304,7 +321,7 @@ def check(args,cfg,local,mapping):
                 time.sleep(1)
                 continue
             idle_since=None
-            for f in wait(future,timeout=1,return_when=FIRST_COMPLETED).done:
+            for f in wait(future,timeout=0.32 if args.solo_memory else 1,return_when=FIRST_COMPLETED).done:
                 name=future.pop(f)
                 result=f.result()
                 if result is None:
@@ -334,12 +351,19 @@ def main():
                         help='optionally put packets, pools and parity leaves in N independent jobs')
     parser.add_argument('--target', action='append')
     parser.add_argument('--memory',type=int,default=3300)
+    parser.add_argument('--solo-memory',type=int,default=0,
+                        help='use a higher Lean memory ceiling only for an exclusive process')
+    parser.add_argument('--checkpoint-minutes',type=int,default=0,
+                        help='stop dispatching after this many minutes and return 124 between modules')
     parser.add_argument('--timeout',type=int,default=3600)
     parser.add_argument('--pool',type=int,default=13900,help='total estimated memory budget in MiB')
     parser.add_argument('--packed-common',action='store_true',
                         help='local builds with packed dependencies, bind receipts to their object hashes')
     parser.add_argument('--guard',type=Path,help='local optional subprocess monitor')
     args=parser.parse_args()
+    require((args.solo_memory==0 or args.solo_memory>=args.memory) and
+            (args.checkpoint_minutes==0 or 0<args.checkpoint_minutes and args.mode=='all'),
+            'Bad isolated memory or checkpoint interval')
     lanes=args.feeders if args.mode=='feeder' else args.shards
     require(0<=args.shard<lanes and min(args.jobs,args.pool,args.timeout,args.memory)>0
             and args.feeders>=0, 'Invalid runner limits')

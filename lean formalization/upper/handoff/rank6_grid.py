@@ -109,12 +109,45 @@ def parse(text, old, external, key):
         raise ValueError(f'Open namespaces {stack}')
 
 
-def classified(stream, external, key, pages, budget):
+def narrow_batches(parts):
+    """Check prices by image, then combine guards sharing an eight-panel bucket."""
+    for tag,rows in sorted(parts.items()):
+        if tag[0]=='price':
+            for row in rows:
+                yield ('narrowPrice',tag[1]),row
+    for tag,rows in sorted(parts.items()):
+        if tag[0]!='guard':
+            continue
+        _,kind,bucket=tag
+        limit=350 if kind==0 else 500
+        if len(rows)%2:
+            raise ValueError('Unpaired guard mask')
+        visits=batch=0
+        for mask,proof in zip(rows[::2],rows[1::2]):
+            count=re.search(r'Payments\.Pairs\.of_test patterns6 (\d+) ',proof.body)
+            if proof.name!=mask.name+'_ok' or not count or not 1<=int(count[1])<=160:
+                raise ValueError('Unexpected guard theorem '+proof.name)
+            n=int(count[1])
+            if visits+n>limit:
+                visits=0
+                batch+=1
+            out=('narrowGuard',kind,bucket,batch)
+            yield out,mask
+            yield out,proof
+            visits+=n
+    for tag,rows in sorted(parts.items()):
+        if tag[0]=='resolve':
+            for row in rows:
+                yield ('narrowResolve',tag[1]//5),row
+
+
+def classified(stream, external, key, pages, budget, split=None):
     """Assign short batches to independent jobs without changing their proofs."""
     last = []
     packet_id = used = 0
     count = 0
     all_pages, tail_ids, names = [], [], set()
+    parts=defaultdict(list)
     for old, (source, text) in enumerate(stream):
         for row in parse(text, old, external, key):
             n = row.name
@@ -122,6 +155,8 @@ def classified(stream, external, key, pages, budget):
             if unique in names or UNSAFE.search(row.body):
                 raise ValueError('Repeated or disallowed command ' + str(unique))
             names.add(unique)
+            if split is not None and not tail_ids and not TAIL.fullmatch(n):
+                split.remember(n,row.body)
             if x := TAIL.fullmatch(n):
                 i = int(x[1] or 0)
                 tail_ids.append(i)
@@ -130,10 +165,25 @@ def classified(stream, external, key, pages, budget):
                     test = 'Star.test rotation6 plan pool guard hints bank'
                     if test + ' p = true' not in row.body or row.body.count(call) != 1:
                         raise ValueError(f'Unexpected direct test in {n}')
-                    lemma = f'gridTest{i}'
-                    yield ('direct', i//6), row.replace(lemma,
-                        f'theorem {lemma} : {test} {i} = true := by kernel_check_true\n')
-                    row = row.replace(n, row.body.replace(call, f'(Or.inl (Or.inl {lemma}))'))
+                    if split is not None and split.has(i):
+                        resolution=f'narrowResolved{i}'
+                        for tag,symbol,body in split.proof(i):
+                            identity=unique[:-1]+(symbol,)
+                            decl=DECL.match(body)
+                            if (identity in names or not decl or decl[1]!=symbol or UNSAFE.search(body)
+                                    or tag[0] not in ('price','guard','resolve')):
+                                raise ValueError('Unexpected narrow helper '+symbol)
+                            names.add(identity)
+                            parts[tag].append(row.replace(symbol,body.rstrip()+'\n'))
+                        if unique[:-1]+(resolution,) not in names:
+                            raise ValueError('Missing image resolution '+resolution)
+                        replacement=f'(Or.inl (Or.inr {resolution}))'
+                    else:
+                        lemma = f'gridTest{i}'
+                        yield ('direct', i//6), row.replace(lemma,
+                            f'theorem {lemma} : {test} {i} = true := by kernel_check_true\n')
+                        replacement=f'(Or.inl (Or.inl {lemma}))'
+                    row = row.replace(n, row.body.replace(call, replacement))
                 last.append(row)
             elif n in {'checked','index','fullSafe'}:
                 last.append(row)
@@ -180,14 +230,23 @@ def classified(stream, external, key, pages, budget):
         raise ValueError('Unexpected chart join')
     if f'theorem checked : PhysicalChartRanks.Checked (Archive.basis 6 {key})' not in last[-2].body:
         raise ValueError('Unexpected chart identity')
+    if parts:
+        if 'Levine.ChartWalshPairCover' not in external:
+            external.append('Levine.ChartWalshPairCover')
+        yield from narrow_batches(parts)
     for row in last:
         yield ('join',0),row
 
 
-def batches(stream):
+def batches(stream, low_memory=False):
     from itertools import groupby
     for tag, group in groupby(stream, key=lambda x: x[0]):
-        yield tag, [r for _,r in group]
+        rows = [r for _,r in group]
+        # Each row is an entire declaration. Split the costliest reductions
+        # using the same dependency and scope reconstruction as other cuts.
+        span = {'direct':1, 'lookup':4, 'mask':32}.get(tag[0], len(rows)) if low_memory else len(rows)
+        for i in range(0,len(rows),span):
+            yield tag,rows[i:i+span]
 
 
 def render(rows):
@@ -213,6 +272,10 @@ def phase(tag):
 
 def cost(tag, content, n):
     """Scheduling hints only. No timeout depends on these estimates."""
+    if tag[0]=='narrowGuard':
+        return 5+sum(map(int,re.findall(r'Payments\.Pairs\.of_test patterns6 (\d+) ',content)))//18
+    if tag[0]=='narrowPrice':
+        return 6+n
     if tag[0] == 'page':
         return 30*n
     if tag[0] == 'packet':
@@ -226,15 +289,15 @@ def cost(tag, content, n):
     return 10 + len(content)//38000
 
 
-def forest(stream, key, pages=8, packet_bytes=1_850_000):
+def forest(stream, key, pages=8, packet_bytes=1_850_000, low_memory=False, split=None):
     """Yield (module name, Lean source, role, shard unit, time hint, declaration count)."""
     if pages <= 0 or packet_bytes <= 0:
         raise ValueError('Need positive page and packet limits')
     root = ROOT + str(key)
     externals, refs, deps, leaves = [], defaultdict(set), {}, set()
     roles = {}
-    claims = classified(stream, externals, key, pages, packet_bytes)
-    for i, (tag,rows) in enumerate(batches(claims)):
+    claims = classified(stream, externals, key, pages, packet_bytes,split)
+    for i, (tag,rows) in enumerate(batches(claims,low_memory)):
         mod = root if tag[0] == 'join' else f'{root}Parts.Part{i:03}'
         code = render(rows)
         unit = phase(tag)
@@ -280,7 +343,7 @@ def parity_files(source, key, single=False):
     body=b''.join(block).decode()
     del block
     width = int(re.match(r'private (?:noncomputable )?def fill := widen 10 (\d+) 0',body)[1])
-    if width not in range(7,21):
+    if width not in range(5,21):
         raise ValueError('Unexpected parity table width')
     # A two-level split needs four 1024-lane pages. With fewer lanes
     # retain the original table, selector and proof in one support file.
@@ -350,7 +413,8 @@ def replay(out, key, original, panels):
     return last
 
 
-def build(source, output, key, support=None, pages=8, packet_bytes=1_850_000, compare=False, panels=None):
+def build(source, output, key, support=None, pages=8, packet_bytes=1_850_000, compare=False, panels=None,
+          low_memory=False,narrow=False):
     root = ROOT+str(key)
     if not compare:
         output.mkdir(parents=True, exist_ok=True)
@@ -402,9 +466,21 @@ def build(source, output, key, support=None, pages=8, packet_bytes=1_850_000, co
         stream = from_plan(source,key)
     else:
         stream = compact(source,key,support,panels)
-    for name, body, role, unit, secs, count in forest(stream,key,pages,packet_bytes):
+    split=None
+    if narrow:
+        from narrow_split import Split
+        if panels is None and support is not None:
+            panels=sum(f.read_text().count('\nnamespace Panel') for f in support.glob(f'Batch6_{key}Part*.lean')) or 1
+        if not panels:
+            raise ValueError('Narrow-image grouping requires the number of panels')
+        split=Split(key,panels)
+    for name, body, role, unit, secs, count in forest(stream,key,pages,packet_bytes,low_memory,split):
         save(name, body.encode(), role,unit,secs,count)
     meta = dict(key=key,root=root,pages=pages,packet_bytes=packet_bytes,jobs=jobs)
+    if low_memory:
+        meta['low_memory']=True
+    if narrow:
+        meta['narrow_panels']=panels
     for name, data in [('plan',''.join(x+'\n' for x in jobs)),('manifest.json',json.dumps(meta,indent=2)+'\n')]:
         dest = output/name
         if compare or dest.exists():
@@ -430,6 +506,10 @@ if __name__=='__main__':
                         help='parity panel count for compact sources, inferred from --support')
     parser.add_argument('--pages',type=int,default=8)
     parser.add_argument('--packet-bytes',type=int,default=1_850_000)
+    parser.add_argument('--low-memory',action='store_true',
+                        help='separate the direct tests and shorten residual lookup modules')
+    parser.add_argument('--narrow',action='store_true',help='pay and discharge 12-bit images in small proofs')
     parser.add_argument('--compare',action='store_true')
     args=parser.parse_args()
-    build(args.source,args.output,args.key,args.support,args.pages,args.packet_bytes,args.compare,args.panels)
+    build(args.source,args.output,args.key,args.support,args.pages,args.packet_bytes,args.compare,args.panels,
+          args.low_memory,args.narrow)
