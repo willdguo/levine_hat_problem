@@ -1,0 +1,113 @@
+name: Lean fixrowall
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/lean-ci]
+    paths: ["lean formalization/upper/handoff/ci_fixrowall.sha256"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  chart_4_15_window_1:
+    uses: ./.github/workflows/lean-fixrow-any.yml
+    with:
+      rank: 4
+      chart: 15
+      batch: fixrowall
+      cap: 135000000
+      minutes: 90
+      attempt: 1
+  chart_4_15_window_2:
+    needs: chart_4_15_window_1
+    if: always() && !cancelled() && needs.chart_4_15_window_1.result == 'success' && needs.chart_4_15_window_1.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-fixrow-any.yml
+    with:
+      rank: 4
+      chart: 15
+      batch: fixrowall
+      cap: 135000000
+      minutes: 240
+      attempt: 2
+  chart_4_15_window_3:
+    needs: chart_4_15_window_2
+    if: always() && !cancelled() && needs.chart_4_15_window_2.result == 'success' && needs.chart_4_15_window_2.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-fixrow-any.yml
+    with:
+      rank: 4
+      chart: 15
+      batch: fixrowall
+      cap: 135000000
+      minutes: 0
+      attempt: 3
+  chart_4_39_window_1:
+    needs: [chart_4_15_window_1, chart_4_15_window_2, chart_4_15_window_3]
+    if: always() && !cancelled()
+    uses: ./.github/workflows/lean-fixrow-any.yml
+    with:
+      rank: 4
+      chart: 39
+      batch: fixrowall
+      cap: 135000000
+      minutes: 90
+      attempt: 1
+  chart_4_39_window_2:
+    needs: chart_4_39_window_1
+    if: always() && !cancelled() && needs.chart_4_39_window_1.result == 'success' && needs.chart_4_39_window_1.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-fixrow-any.yml
+    with:
+      rank: 4
+      chart: 39
+      batch: fixrowall
+      cap: 135000000
+      minutes: 240
+      attempt: 2
+  chart_4_39_window_3:
+    needs: chart_4_39_window_2
+    if: always() && !cancelled() && needs.chart_4_39_window_2.result == 'success' && needs.chart_4_39_window_2.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-fixrow-any.yml
+    with:
+      rank: 4
+      chart: 39
+      batch: fixrowall
+      cap: 135000000
+      minutes: 0
+      attempt: 3
+  chart_4_161_window_1:
+    needs: [chart_4_39_window_1, chart_4_39_window_2, chart_4_39_window_3]
+    if: always() && !cancelled()
+    uses: ./.github/workflows/lean-fixrow-any.yml
+    with:
+      rank: 4
+      chart: 161
+      batch: fixrowall
+      cap: 135000000
+      minutes: 90
+      attempt: 1
+  chart_4_161_window_2:
+    needs: chart_4_161_window_1
+    if: always() && !cancelled() && needs.chart_4_161_window_1.result == 'success' && needs.chart_4_161_window_1.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-fixrow-any.yml
+    with:
+      rank: 4
+      chart: 161
+      batch: fixrowall
+      cap: 135000000
+      minutes: 240
+      attempt: 2
+  chart_4_161_window_3:
+    needs: chart_4_161_window_2
+    if: always() && !cancelled() && needs.chart_4_161_window_2.result == 'success' && needs.chart_4_161_window_2.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-fixrow-any.yml
+    with:
+      rank: 4
+      chart: 161
+      batch: fixrowall
+      cap: 135000000
+      minutes: 0
+      attempt: 3
