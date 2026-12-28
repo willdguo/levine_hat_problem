@@ -1,4 +1,4 @@
-name: Lean book proof all
+name: Lean checkpointed counts repair
 on:
   push:
     branches: [codex/lean-ci]
@@ -6,11 +6,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: lean-checkpoints-book
+  group: lean-checkpoints-counts
   cancel-in-progress: false
 jobs:
   part0:
-    name: piece (book 0)
+    name: piece (counts 0)
     if: github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 345
@@ -19,73 +19,29 @@ jobs:
         working-directory: lean formalization/upper
         shell: bash
     env:
-      PIECE_GROUP: book
+      PIECE_GROUP: counts
       PIECE_INDEX: "0"
       SPLIT_GROUPS: ""
       LEAN_NUM_THREADS: "1"
       MATHLIB_NO_CACHE_ON_UPDATE: "1"
       SEGMENT_DOWNLOAD_TIMEOUT_MINS: "4"
     steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        timeout-minutes: 15
+        with:
+          persist-credentials: false
+          sparse-checkout: lean formalization/upper
       - name: Check for an existing exact checkpoint
         id: existing
         timeout-minutes: 5
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
-          path: lean formalization/upper/.lake/piece-book-0.tar.zst
-          key: levine-piece-v1-book-0-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          path: lean formalization/upper/.lake/piece-counts-0.tar.zst
+          key: levine-piece-v1-counts-0-2329db5ccaae3f84f9ca5ccd97e6dd431fec296778655a1edd024a02a99bbb24
           lookup-only: true
       - name: Confirm existing checkpoint
-        working-directory: .
         if: steps.existing.outputs.cache-hit == 'true'
-        run: echo "::notice::Exact book piece 0 already retained."
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        if: steps.existing.outputs.cache-hit != 'true'
-        timeout-minutes: 15
-        with:
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /lean formalization/upper/lakefile.toml
-            /lean formalization/upper/lake-manifest.json
-            /lean formalization/upper/lean-toolchain
-            /lean formalization/upper/Levine.lean
-            /lean formalization/upper/handoff/ci_*.py
-            /lean formalization/upper/handoff/ci_*.tsv
-            /lean formalization/upper/Levine/*.lean
-            /lean formalization/upper/Levine/AnchorPrices/
-            /lean formalization/upper/Levine/BookJoint/
-            /lean formalization/upper/Levine/BookPairClassModels/
-            /lean formalization/upper/Levine/BookPairClassNumbers/
-            /lean formalization/upper/Levine/BookPairInteger/
-            /lean formalization/upper/Levine/BookPairLossChecks/
-            /lean formalization/upper/Levine/BookPairLossRouting/
-            /lean formalization/upper/Levine/BookPairNumbers/
-            /lean formalization/upper/Levine/BookPairPriceArithmetic/
-            /lean formalization/upper/Levine/BookPairPriceChecks/
-            /lean formalization/upper/Levine/BookPairPriceData/
-            /lean formalization/upper/Levine/BookPairPriceRankData/
-            /lean formalization/upper/Levine/BookPairProgress/
-            /lean formalization/upper/Levine/BookPairShapeChecks/
-            /lean formalization/upper/Levine/BookPriceWindows/
-            /lean formalization/upper/Levine/BookSingles/
-            /lean formalization/upper/Levine/CoreGeometryValues/
-            /lean formalization/upper/Levine/FourTableChecks/
-            /lean formalization/upper/Levine/GradientBracketData/
-            /lean formalization/upper/Levine/LowSignedSheets/
-            /lean formalization/upper/Levine/LowUnsignedData/
-            /lean formalization/upper/Levine/MarkedCutChecks/
-            /lean formalization/upper/Levine/Quotient/
-            /lean formalization/upper/Levine/RankFourSigned/
-            /lean formalization/upper/Levine/RankSevenFifteen/
-            /lean formalization/upper/Levine/RankSevenLiftBatch/
-            /lean formalization/upper/Levine/RankThreeSingleChecks/
-            /lean formalization/upper/Levine/RankThreeSparseData/
-            /lean formalization/upper/Levine/RawPhysical/
-            /lean formalization/upper/Levine/ResidualTransfers/
-            /lean formalization/upper/Levine/Terminal/
-            /lean formalization/upper/Levine/TriangleBalance/
-            /lean formalization/upper/Levine/TrianglePrices/
-            /lean formalization/upper/Levine/WeightedStarData/
+        run: echo "::notice::Exact counts piece 0 already retained."
       - name: Restore checked base
         if: steps.existing.outputs.cache-hit != 'true'
         id: base
@@ -110,19 +66,19 @@ jobs:
       - name: Verify prerequisites and fetch external imports
         if: steps.existing.outputs.cache-hit != 'true'
         timeout-minutes: 40
-        run: python3 -u -B handoff/ci_book.py prepare
+        run: python3 -u -B handoff/ci_piece.py prepare
       - name: Compile each module and validate the checkpoint
         if: steps.existing.outputs.cache-hit != 'true'
-        run: lake env python3 -u -B handoff/ci_book.py verify
+        run: lake env python3 -u -B handoff/ci_piece.py verify
       - name: Save verified checkpoint
         if: steps.existing.outputs.cache-hit != 'true'
         timeout-minutes: 12
         uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
         with:
-          path: lean formalization/upper/.lake/piece-book-0.tar.zst
-          key: levine-piece-v1-book-0-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          path: lean formalization/upper/.lake/piece-counts-0.tar.zst
+          key: levine-piece-v1-counts-0-2329db5ccaae3f84f9ca5ccd97e6dd431fec296778655a1edd024a02a99bbb24
   part1:
-    name: piece (book 1)
+    name: piece (counts 1)
     needs: part0
     if: github.event.repository.private == false
     runs-on: ubuntu-24.04
@@ -132,73 +88,29 @@ jobs:
         working-directory: lean formalization/upper
         shell: bash
     env:
-      PIECE_GROUP: book
+      PIECE_GROUP: counts
       PIECE_INDEX: "1"
       SPLIT_GROUPS: ""
       LEAN_NUM_THREADS: "1"
       MATHLIB_NO_CACHE_ON_UPDATE: "1"
       SEGMENT_DOWNLOAD_TIMEOUT_MINS: "4"
     steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        timeout-minutes: 15
+        with:
+          persist-credentials: false
+          sparse-checkout: lean formalization/upper
       - name: Check for an existing exact checkpoint
         id: existing
         timeout-minutes: 5
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
-          path: lean formalization/upper/.lake/piece-book-1.tar.zst
-          key: levine-piece-v1-book-1-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          path: lean formalization/upper/.lake/piece-counts-1.tar.zst
+          key: levine-piece-v1-counts-1-2329db5ccaae3f84f9ca5ccd97e6dd431fec296778655a1edd024a02a99bbb24
           lookup-only: true
       - name: Confirm existing checkpoint
-        working-directory: .
         if: steps.existing.outputs.cache-hit == 'true'
-        run: echo "::notice::Exact book piece 1 already retained."
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        if: steps.existing.outputs.cache-hit != 'true'
-        timeout-minutes: 15
-        with:
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /lean formalization/upper/lakefile.toml
-            /lean formalization/upper/lake-manifest.json
-            /lean formalization/upper/lean-toolchain
-            /lean formalization/upper/Levine.lean
-            /lean formalization/upper/handoff/ci_*.py
-            /lean formalization/upper/handoff/ci_*.tsv
-            /lean formalization/upper/Levine/*.lean
-            /lean formalization/upper/Levine/AnchorPrices/
-            /lean formalization/upper/Levine/BookJoint/
-            /lean formalization/upper/Levine/BookPairClassModels/
-            /lean formalization/upper/Levine/BookPairClassNumbers/
-            /lean formalization/upper/Levine/BookPairInteger/
-            /lean formalization/upper/Levine/BookPairLossChecks/
-            /lean formalization/upper/Levine/BookPairLossRouting/
-            /lean formalization/upper/Levine/BookPairNumbers/
-            /lean formalization/upper/Levine/BookPairPriceArithmetic/
-            /lean formalization/upper/Levine/BookPairPriceChecks/
-            /lean formalization/upper/Levine/BookPairPriceData/
-            /lean formalization/upper/Levine/BookPairPriceRankData/
-            /lean formalization/upper/Levine/BookPairProgress/
-            /lean formalization/upper/Levine/BookPairShapeChecks/
-            /lean formalization/upper/Levine/BookPriceWindows/
-            /lean formalization/upper/Levine/BookSingles/
-            /lean formalization/upper/Levine/CoreGeometryValues/
-            /lean formalization/upper/Levine/FourTableChecks/
-            /lean formalization/upper/Levine/GradientBracketData/
-            /lean formalization/upper/Levine/LowSignedSheets/
-            /lean formalization/upper/Levine/LowUnsignedData/
-            /lean formalization/upper/Levine/MarkedCutChecks/
-            /lean formalization/upper/Levine/Quotient/
-            /lean formalization/upper/Levine/RankFourSigned/
-            /lean formalization/upper/Levine/RankSevenFifteen/
-            /lean formalization/upper/Levine/RankSevenLiftBatch/
-            /lean formalization/upper/Levine/RankThreeSingleChecks/
-            /lean formalization/upper/Levine/RankThreeSparseData/
-            /lean formalization/upper/Levine/RawPhysical/
-            /lean formalization/upper/Levine/ResidualTransfers/
-            /lean formalization/upper/Levine/Terminal/
-            /lean formalization/upper/Levine/TriangleBalance/
-            /lean formalization/upper/Levine/TrianglePrices/
-            /lean formalization/upper/Levine/WeightedStarData/
+        run: echo "::notice::Exact counts piece 1 already retained."
       - name: Restore checked base
         if: steps.existing.outputs.cache-hit != 'true'
         id: base
@@ -208,21 +120,21 @@ jobs:
           path: lean formalization/upper/.lake/foundation-base.tar.zst
           key: levine-foundation-base-v1-${{ hashFiles('lean formalization/upper/handoff/ci_base.tsv', 'lean formalization/upper/handoff/ci_foundation.py') }}
           fail-on-cache-miss: true
-      - name: Restore checked book0
+      - name: Restore checked counts0
         if: steps.existing.outputs.cache-hit != 'true'
-        id: book0
+        id: counts0
         timeout-minutes: 10
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
-          path: lean formalization/upper/.lake/piece-book-0.tar.zst
-          key: levine-piece-v1-book-0-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          path: lean formalization/upper/.lake/piece-counts-0.tar.zst
+          key: levine-piece-v1-counts-0-2329db5ccaae3f84f9ca5ccd97e6dd431fec296778655a1edd024a02a99bbb24
           fail-on-cache-miss: true
       - name: Require exact checkpoint hits and install pinned Lean
         if: steps.existing.outputs.cache-hit != 'true'
         timeout-minutes: 12
         run: |
           test "${{ steps.base.outputs.cache-hit }}" = true
-          test "${{ steps.book0.outputs.cache-hit }}" = true
+          test "${{ steps.counts0.outputs.cache-hit }}" = true
           test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
           archive="$RUNNER_TEMP/lean.tar.zst"
           curl --fail --location --retry 4 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
@@ -233,25 +145,20 @@ jobs:
       - name: Verify prerequisites and fetch external imports
         if: steps.existing.outputs.cache-hit != 'true'
         timeout-minutes: 40
-        run: python3 -u -B handoff/ci_book.py prepare
+        run: python3 -u -B handoff/ci_piece.py prepare
       - name: Compile each module and validate the checkpoint
         if: steps.existing.outputs.cache-hit != 'true'
-        run: lake env python3 -u -B handoff/ci_book.py verify
+        run: lake env python3 -u -B handoff/ci_piece.py verify
       - name: Save verified checkpoint
         if: steps.existing.outputs.cache-hit != 'true'
         timeout-minutes: 12
         uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
         with:
-          path: lean formalization/upper/.lake/piece-book-1.tar.zst
-          key: levine-piece-v1-book-1-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          path: lean formalization/upper/.lake/piece-counts-1.tar.zst
+          key: levine-piece-v1-counts-1-2329db5ccaae3f84f9ca5ccd97e6dd431fec296778655a1edd024a02a99bbb24
   part2:
-    name: piece (book ${{ matrix.id }})
+    name: piece (counts 2)
     needs: part1
-    strategy:
-      fail-fast: false
-      max-parallel: 3
-      matrix:
-        id: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58]
     if: github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 345
@@ -260,73 +167,29 @@ jobs:
         working-directory: lean formalization/upper
         shell: bash
     env:
-      PIECE_GROUP: book
-      PIECE_INDEX: "${{ matrix.id }}"
+      PIECE_GROUP: counts
+      PIECE_INDEX: "2"
       SPLIT_GROUPS: ""
       LEAN_NUM_THREADS: "1"
       MATHLIB_NO_CACHE_ON_UPDATE: "1"
       SEGMENT_DOWNLOAD_TIMEOUT_MINS: "4"
     steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        timeout-minutes: 15
+        with:
+          persist-credentials: false
+          sparse-checkout: lean formalization/upper
       - name: Check for an existing exact checkpoint
         id: existing
         timeout-minutes: 5
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
-          path: lean formalization/upper/.lake/piece-book-${{ matrix.id }}.tar.zst
-          key: levine-piece-v1-book-${{ matrix.id }}-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          path: lean formalization/upper/.lake/piece-counts-2.tar.zst
+          key: levine-piece-v1-counts-2-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
           lookup-only: true
       - name: Confirm existing checkpoint
-        working-directory: .
         if: steps.existing.outputs.cache-hit == 'true'
-        run: echo "::notice::Exact book piece ${{ matrix.id }} already retained."
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        if: steps.existing.outputs.cache-hit != 'true'
-        timeout-minutes: 15
-        with:
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /lean formalization/upper/lakefile.toml
-            /lean formalization/upper/lake-manifest.json
-            /lean formalization/upper/lean-toolchain
-            /lean formalization/upper/Levine.lean
-            /lean formalization/upper/handoff/ci_*.py
-            /lean formalization/upper/handoff/ci_*.tsv
-            /lean formalization/upper/Levine/*.lean
-            /lean formalization/upper/Levine/AnchorPrices/
-            /lean formalization/upper/Levine/BookJoint/
-            /lean formalization/upper/Levine/BookPairClassModels/
-            /lean formalization/upper/Levine/BookPairClassNumbers/
-            /lean formalization/upper/Levine/BookPairInteger/
-            /lean formalization/upper/Levine/BookPairLossChecks/
-            /lean formalization/upper/Levine/BookPairLossRouting/
-            /lean formalization/upper/Levine/BookPairNumbers/
-            /lean formalization/upper/Levine/BookPairPriceArithmetic/
-            /lean formalization/upper/Levine/BookPairPriceChecks/
-            /lean formalization/upper/Levine/BookPairPriceData/
-            /lean formalization/upper/Levine/BookPairPriceRankData/
-            /lean formalization/upper/Levine/BookPairProgress/
-            /lean formalization/upper/Levine/BookPairShapeChecks/
-            /lean formalization/upper/Levine/BookPriceWindows/
-            /lean formalization/upper/Levine/BookSingles/
-            /lean formalization/upper/Levine/CoreGeometryValues/
-            /lean formalization/upper/Levine/FourTableChecks/
-            /lean formalization/upper/Levine/GradientBracketData/
-            /lean formalization/upper/Levine/LowSignedSheets/
-            /lean formalization/upper/Levine/LowUnsignedData/
-            /lean formalization/upper/Levine/MarkedCutChecks/
-            /lean formalization/upper/Levine/Quotient/
-            /lean formalization/upper/Levine/RankFourSigned/
-            /lean formalization/upper/Levine/RankSevenFifteen/
-            /lean formalization/upper/Levine/RankSevenLiftBatch/
-            /lean formalization/upper/Levine/RankThreeSingleChecks/
-            /lean formalization/upper/Levine/RankThreeSparseData/
-            /lean formalization/upper/Levine/RawPhysical/
-            /lean formalization/upper/Levine/ResidualTransfers/
-            /lean formalization/upper/Levine/Terminal/
-            /lean formalization/upper/Levine/TriangleBalance/
-            /lean formalization/upper/Levine/TrianglePrices/
-            /lean formalization/upper/Levine/WeightedStarData/
+        run: echo "::notice::Exact counts piece 2 already retained."
       - name: Restore checked base
         if: steps.existing.outputs.cache-hit != 'true'
         id: base
@@ -336,31 +199,31 @@ jobs:
           path: lean formalization/upper/.lake/foundation-base.tar.zst
           key: levine-foundation-base-v1-${{ hashFiles('lean formalization/upper/handoff/ci_base.tsv', 'lean formalization/upper/handoff/ci_foundation.py') }}
           fail-on-cache-miss: true
-      - name: Restore checked book0
+      - name: Restore checked counts0
         if: steps.existing.outputs.cache-hit != 'true'
-        id: book0
+        id: counts0
         timeout-minutes: 10
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
-          path: lean formalization/upper/.lake/piece-book-0.tar.zst
-          key: levine-piece-v1-book-0-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          path: lean formalization/upper/.lake/piece-counts-0.tar.zst
+          key: levine-piece-v1-counts-0-2329db5ccaae3f84f9ca5ccd97e6dd431fec296778655a1edd024a02a99bbb24
           fail-on-cache-miss: true
-      - name: Restore checked book1
+      - name: Restore checked counts1
         if: steps.existing.outputs.cache-hit != 'true'
-        id: book1
+        id: counts1
         timeout-minutes: 10
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
-          path: lean formalization/upper/.lake/piece-book-1.tar.zst
-          key: levine-piece-v1-book-1-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          path: lean formalization/upper/.lake/piece-counts-1.tar.zst
+          key: levine-piece-v1-counts-1-2329db5ccaae3f84f9ca5ccd97e6dd431fec296778655a1edd024a02a99bbb24
           fail-on-cache-miss: true
       - name: Require exact checkpoint hits and install pinned Lean
         if: steps.existing.outputs.cache-hit != 'true'
         timeout-minutes: 12
         run: |
           test "${{ steps.base.outputs.cache-hit }}" = true
-          test "${{ steps.book0.outputs.cache-hit }}" = true
-          test "${{ steps.book1.outputs.cache-hit }}" = true
+          test "${{ steps.counts0.outputs.cache-hit }}" = true
+          test "${{ steps.counts1.outputs.cache-hit }}" = true
           test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
           archive="$RUNNER_TEMP/lean.tar.zst"
           curl --fail --location --retry 4 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
@@ -371,19 +234,19 @@ jobs:
       - name: Verify prerequisites and fetch external imports
         if: steps.existing.outputs.cache-hit != 'true'
         timeout-minutes: 40
-        run: python3 -u -B handoff/ci_book.py prepare
+        run: python3 -u -B handoff/ci_counts.py prepare
       - name: Compile each module and validate the checkpoint
         if: steps.existing.outputs.cache-hit != 'true'
-        run: lake env python3 -u -B handoff/ci_book.py verify
+        run: lake env python3 -u -B handoff/ci_counts.py verify
       - name: Save verified checkpoint
         if: steps.existing.outputs.cache-hit != 'true'
         timeout-minutes: 12
         uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
         with:
-          path: lean formalization/upper/.lake/piece-book-${{ matrix.id }}.tar.zst
-          key: levine-piece-v1-book-${{ matrix.id }}-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-  part59:
-    name: piece (book 59)
+          path: lean formalization/upper/.lake/piece-counts-2.tar.zst
+          key: levine-piece-v1-counts-2-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+  part3:
+    name: piece (counts 3)
     needs: part2
     if: github.event.repository.private == false
     runs-on: ubuntu-24.04
@@ -393,73 +256,29 @@ jobs:
         working-directory: lean formalization/upper
         shell: bash
     env:
-      PIECE_GROUP: book
-      PIECE_INDEX: "59"
+      PIECE_GROUP: counts
+      PIECE_INDEX: "3"
       SPLIT_GROUPS: ""
       LEAN_NUM_THREADS: "1"
       MATHLIB_NO_CACHE_ON_UPDATE: "1"
       SEGMENT_DOWNLOAD_TIMEOUT_MINS: "4"
     steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        timeout-minutes: 15
+        with:
+          persist-credentials: false
+          sparse-checkout: lean formalization/upper
       - name: Check for an existing exact checkpoint
         id: existing
         timeout-minutes: 5
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
-          path: lean formalization/upper/.lake/piece-book-59.tar.zst
-          key: levine-piece-v1-book-59-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          path: lean formalization/upper/.lake/piece-counts-3.tar.zst
+          key: levine-piece-v1-counts-3-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
           lookup-only: true
       - name: Confirm existing checkpoint
-        working-directory: .
         if: steps.existing.outputs.cache-hit == 'true'
-        run: echo "::notice::Exact book piece 59 already retained."
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        if: steps.existing.outputs.cache-hit != 'true'
-        timeout-minutes: 15
-        with:
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /lean formalization/upper/lakefile.toml
-            /lean formalization/upper/lake-manifest.json
-            /lean formalization/upper/lean-toolchain
-            /lean formalization/upper/Levine.lean
-            /lean formalization/upper/handoff/ci_*.py
-            /lean formalization/upper/handoff/ci_*.tsv
-            /lean formalization/upper/Levine/*.lean
-            /lean formalization/upper/Levine/AnchorPrices/
-            /lean formalization/upper/Levine/BookJoint/
-            /lean formalization/upper/Levine/BookPairClassModels/
-            /lean formalization/upper/Levine/BookPairClassNumbers/
-            /lean formalization/upper/Levine/BookPairInteger/
-            /lean formalization/upper/Levine/BookPairLossChecks/
-            /lean formalization/upper/Levine/BookPairLossRouting/
-            /lean formalization/upper/Levine/BookPairNumbers/
-            /lean formalization/upper/Levine/BookPairPriceArithmetic/
-            /lean formalization/upper/Levine/BookPairPriceChecks/
-            /lean formalization/upper/Levine/BookPairPriceData/
-            /lean formalization/upper/Levine/BookPairPriceRankData/
-            /lean formalization/upper/Levine/BookPairProgress/
-            /lean formalization/upper/Levine/BookPairShapeChecks/
-            /lean formalization/upper/Levine/BookPriceWindows/
-            /lean formalization/upper/Levine/BookSingles/
-            /lean formalization/upper/Levine/CoreGeometryValues/
-            /lean formalization/upper/Levine/FourTableChecks/
-            /lean formalization/upper/Levine/GradientBracketData/
-            /lean formalization/upper/Levine/LowSignedSheets/
-            /lean formalization/upper/Levine/LowUnsignedData/
-            /lean formalization/upper/Levine/MarkedCutChecks/
-            /lean formalization/upper/Levine/Quotient/
-            /lean formalization/upper/Levine/RankFourSigned/
-            /lean formalization/upper/Levine/RankSevenFifteen/
-            /lean formalization/upper/Levine/RankSevenLiftBatch/
-            /lean formalization/upper/Levine/RankThreeSingleChecks/
-            /lean formalization/upper/Levine/RankThreeSparseData/
-            /lean formalization/upper/Levine/RawPhysical/
-            /lean formalization/upper/Levine/ResidualTransfers/
-            /lean formalization/upper/Levine/Terminal/
-            /lean formalization/upper/Levine/TriangleBalance/
-            /lean formalization/upper/Levine/TrianglePrices/
-            /lean formalization/upper/Levine/WeightedStarData/
+        run: echo "::notice::Exact counts piece 3 already retained."
       - name: Restore checked base
         if: steps.existing.outputs.cache-hit != 'true'
         id: base
@@ -469,601 +288,41 @@ jobs:
           path: lean formalization/upper/.lake/foundation-base.tar.zst
           key: levine-foundation-base-v1-${{ hashFiles('lean formalization/upper/handoff/ci_base.tsv', 'lean formalization/upper/handoff/ci_foundation.py') }}
           fail-on-cache-miss: true
-      - name: Restore checked book0
+      - name: Restore checked counts0
         if: steps.existing.outputs.cache-hit != 'true'
-        id: book0
+        id: counts0
         timeout-minutes: 10
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
-          path: lean formalization/upper/.lake/piece-book-0.tar.zst
-          key: levine-piece-v1-book-0-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          path: lean formalization/upper/.lake/piece-counts-0.tar.zst
+          key: levine-piece-v1-counts-0-2329db5ccaae3f84f9ca5ccd97e6dd431fec296778655a1edd024a02a99bbb24
           fail-on-cache-miss: true
-      - name: Restore checked book1
+      - name: Restore checked counts1
         if: steps.existing.outputs.cache-hit != 'true'
-        id: book1
+        id: counts1
         timeout-minutes: 10
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
-          path: lean formalization/upper/.lake/piece-book-1.tar.zst
-          key: levine-piece-v1-book-1-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          path: lean formalization/upper/.lake/piece-counts-1.tar.zst
+          key: levine-piece-v1-counts-1-2329db5ccaae3f84f9ca5ccd97e6dd431fec296778655a1edd024a02a99bbb24
           fail-on-cache-miss: true
-      - name: Restore checked book2
+      - name: Restore checked counts2
         if: steps.existing.outputs.cache-hit != 'true'
-        id: book2
+        id: counts2
         timeout-minutes: 10
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
-          path: lean formalization/upper/.lake/piece-book-2.tar.zst
-          key: levine-piece-v1-book-2-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book3
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book3
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-3.tar.zst
-          key: levine-piece-v1-book-3-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book4
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book4
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-4.tar.zst
-          key: levine-piece-v1-book-4-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book5
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book5
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-5.tar.zst
-          key: levine-piece-v1-book-5-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book6
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book6
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-6.tar.zst
-          key: levine-piece-v1-book-6-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book7
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book7
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-7.tar.zst
-          key: levine-piece-v1-book-7-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book8
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book8
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-8.tar.zst
-          key: levine-piece-v1-book-8-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book9
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book9
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-9.tar.zst
-          key: levine-piece-v1-book-9-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book10
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book10
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-10.tar.zst
-          key: levine-piece-v1-book-10-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book11
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book11
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-11.tar.zst
-          key: levine-piece-v1-book-11-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book12
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book12
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-12.tar.zst
-          key: levine-piece-v1-book-12-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book13
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book13
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-13.tar.zst
-          key: levine-piece-v1-book-13-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book14
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book14
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-14.tar.zst
-          key: levine-piece-v1-book-14-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book15
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book15
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-15.tar.zst
-          key: levine-piece-v1-book-15-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book16
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book16
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-16.tar.zst
-          key: levine-piece-v1-book-16-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book17
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book17
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-17.tar.zst
-          key: levine-piece-v1-book-17-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book18
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book18
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-18.tar.zst
-          key: levine-piece-v1-book-18-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book19
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book19
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-19.tar.zst
-          key: levine-piece-v1-book-19-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book20
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book20
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-20.tar.zst
-          key: levine-piece-v1-book-20-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book21
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book21
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-21.tar.zst
-          key: levine-piece-v1-book-21-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book22
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book22
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-22.tar.zst
-          key: levine-piece-v1-book-22-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book23
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book23
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-23.tar.zst
-          key: levine-piece-v1-book-23-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book24
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book24
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-24.tar.zst
-          key: levine-piece-v1-book-24-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book25
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book25
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-25.tar.zst
-          key: levine-piece-v1-book-25-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book26
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book26
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-26.tar.zst
-          key: levine-piece-v1-book-26-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book27
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book27
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-27.tar.zst
-          key: levine-piece-v1-book-27-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book28
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book28
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-28.tar.zst
-          key: levine-piece-v1-book-28-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book29
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book29
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-29.tar.zst
-          key: levine-piece-v1-book-29-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book30
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book30
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-30.tar.zst
-          key: levine-piece-v1-book-30-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book31
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book31
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-31.tar.zst
-          key: levine-piece-v1-book-31-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book32
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book32
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-32.tar.zst
-          key: levine-piece-v1-book-32-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book33
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book33
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-33.tar.zst
-          key: levine-piece-v1-book-33-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book34
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book34
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-34.tar.zst
-          key: levine-piece-v1-book-34-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book35
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book35
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-35.tar.zst
-          key: levine-piece-v1-book-35-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book36
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book36
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-36.tar.zst
-          key: levine-piece-v1-book-36-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book37
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book37
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-37.tar.zst
-          key: levine-piece-v1-book-37-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book38
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book38
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-38.tar.zst
-          key: levine-piece-v1-book-38-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book39
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book39
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-39.tar.zst
-          key: levine-piece-v1-book-39-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book40
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book40
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-40.tar.zst
-          key: levine-piece-v1-book-40-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book41
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book41
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-41.tar.zst
-          key: levine-piece-v1-book-41-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book42
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book42
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-42.tar.zst
-          key: levine-piece-v1-book-42-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book43
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book43
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-43.tar.zst
-          key: levine-piece-v1-book-43-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book44
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book44
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-44.tar.zst
-          key: levine-piece-v1-book-44-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book45
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book45
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-45.tar.zst
-          key: levine-piece-v1-book-45-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book46
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book46
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-46.tar.zst
-          key: levine-piece-v1-book-46-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book47
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book47
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-47.tar.zst
-          key: levine-piece-v1-book-47-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book48
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book48
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-48.tar.zst
-          key: levine-piece-v1-book-48-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book49
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book49
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-49.tar.zst
-          key: levine-piece-v1-book-49-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book50
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book50
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-50.tar.zst
-          key: levine-piece-v1-book-50-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book51
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book51
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-51.tar.zst
-          key: levine-piece-v1-book-51-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book52
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book52
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-52.tar.zst
-          key: levine-piece-v1-book-52-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book53
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book53
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-53.tar.zst
-          key: levine-piece-v1-book-53-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book54
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book54
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-54.tar.zst
-          key: levine-piece-v1-book-54-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book55
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book55
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-55.tar.zst
-          key: levine-piece-v1-book-55-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book56
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book56
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-56.tar.zst
-          key: levine-piece-v1-book-56-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book57
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book57
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-57.tar.zst
-          key: levine-piece-v1-book-57-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
-          fail-on-cache-miss: true
-      - name: Restore checked book58
-        if: steps.existing.outputs.cache-hit != 'true'
-        id: book58
-        timeout-minutes: 10
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/piece-book-58.tar.zst
-          key: levine-piece-v1-book-58-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          path: lean formalization/upper/.lake/piece-counts-2.tar.zst
+          key: levine-piece-v1-counts-2-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
           fail-on-cache-miss: true
       - name: Require exact checkpoint hits and install pinned Lean
         if: steps.existing.outputs.cache-hit != 'true'
         timeout-minutes: 12
         run: |
           test "${{ steps.base.outputs.cache-hit }}" = true
-          test "${{ steps.book0.outputs.cache-hit }}" = true
-          test "${{ steps.book1.outputs.cache-hit }}" = true
-          test "${{ steps.book2.outputs.cache-hit }}" = true
-          test "${{ steps.book3.outputs.cache-hit }}" = true
-          test "${{ steps.book4.outputs.cache-hit }}" = true
-          test "${{ steps.book5.outputs.cache-hit }}" = true
-          test "${{ steps.book6.outputs.cache-hit }}" = true
-          test "${{ steps.book7.outputs.cache-hit }}" = true
-          test "${{ steps.book8.outputs.cache-hit }}" = true
-          test "${{ steps.book9.outputs.cache-hit }}" = true
-          test "${{ steps.book10.outputs.cache-hit }}" = true
-          test "${{ steps.book11.outputs.cache-hit }}" = true
-          test "${{ steps.book12.outputs.cache-hit }}" = true
-          test "${{ steps.book13.outputs.cache-hit }}" = true
-          test "${{ steps.book14.outputs.cache-hit }}" = true
-          test "${{ steps.book15.outputs.cache-hit }}" = true
-          test "${{ steps.book16.outputs.cache-hit }}" = true
-          test "${{ steps.book17.outputs.cache-hit }}" = true
-          test "${{ steps.book18.outputs.cache-hit }}" = true
-          test "${{ steps.book19.outputs.cache-hit }}" = true
-          test "${{ steps.book20.outputs.cache-hit }}" = true
-          test "${{ steps.book21.outputs.cache-hit }}" = true
-          test "${{ steps.book22.outputs.cache-hit }}" = true
-          test "${{ steps.book23.outputs.cache-hit }}" = true
-          test "${{ steps.book24.outputs.cache-hit }}" = true
-          test "${{ steps.book25.outputs.cache-hit }}" = true
-          test "${{ steps.book26.outputs.cache-hit }}" = true
-          test "${{ steps.book27.outputs.cache-hit }}" = true
-          test "${{ steps.book28.outputs.cache-hit }}" = true
-          test "${{ steps.book29.outputs.cache-hit }}" = true
-          test "${{ steps.book30.outputs.cache-hit }}" = true
-          test "${{ steps.book31.outputs.cache-hit }}" = true
-          test "${{ steps.book32.outputs.cache-hit }}" = true
-          test "${{ steps.book33.outputs.cache-hit }}" = true
-          test "${{ steps.book34.outputs.cache-hit }}" = true
-          test "${{ steps.book35.outputs.cache-hit }}" = true
-          test "${{ steps.book36.outputs.cache-hit }}" = true
-          test "${{ steps.book37.outputs.cache-hit }}" = true
-          test "${{ steps.book38.outputs.cache-hit }}" = true
-          test "${{ steps.book39.outputs.cache-hit }}" = true
-          test "${{ steps.book40.outputs.cache-hit }}" = true
-          test "${{ steps.book41.outputs.cache-hit }}" = true
-          test "${{ steps.book42.outputs.cache-hit }}" = true
-          test "${{ steps.book43.outputs.cache-hit }}" = true
-          test "${{ steps.book44.outputs.cache-hit }}" = true
-          test "${{ steps.book45.outputs.cache-hit }}" = true
-          test "${{ steps.book46.outputs.cache-hit }}" = true
-          test "${{ steps.book47.outputs.cache-hit }}" = true
-          test "${{ steps.book48.outputs.cache-hit }}" = true
-          test "${{ steps.book49.outputs.cache-hit }}" = true
-          test "${{ steps.book50.outputs.cache-hit }}" = true
-          test "${{ steps.book51.outputs.cache-hit }}" = true
-          test "${{ steps.book52.outputs.cache-hit }}" = true
-          test "${{ steps.book53.outputs.cache-hit }}" = true
-          test "${{ steps.book54.outputs.cache-hit }}" = true
-          test "${{ steps.book55.outputs.cache-hit }}" = true
-          test "${{ steps.book56.outputs.cache-hit }}" = true
-          test "${{ steps.book57.outputs.cache-hit }}" = true
-          test "${{ steps.book58.outputs.cache-hit }}" = true
+          test "${{ steps.counts0.outputs.cache-hit }}" = true
+          test "${{ steps.counts1.outputs.cache-hit }}" = true
+          test "${{ steps.counts2.outputs.cache-hit }}" = true
           test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
           archive="$RUNNER_TEMP/lean.tar.zst"
           curl --fail --location --retry 4 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
@@ -1074,14 +333,987 @@ jobs:
       - name: Verify prerequisites and fetch external imports
         if: steps.existing.outputs.cache-hit != 'true'
         timeout-minutes: 40
-        run: python3 -u -B handoff/ci_book.py prepare
+        run: python3 -u -B handoff/ci_counts.py prepare
       - name: Compile each module and validate the checkpoint
         if: steps.existing.outputs.cache-hit != 'true'
-        run: lake env python3 -u -B handoff/ci_book.py verify
+        run: lake env python3 -u -B handoff/ci_counts.py verify
       - name: Save verified checkpoint
         if: steps.existing.outputs.cache-hit != 'true'
         timeout-minutes: 12
         uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
         with:
-          path: lean formalization/upper/.lake/piece-book-59.tar.zst
-          key: levine-piece-v1-book-59-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
+          path: lean formalization/upper/.lake/piece-counts-3.tar.zst
+          key: levine-piece-v1-counts-3-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+  part4:
+    name: piece (counts 4)
+    needs: part3
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    defaults:
+      run:
+        working-directory: lean formalization/upper
+        shell: bash
+    env:
+      PIECE_GROUP: counts
+      PIECE_INDEX: "4"
+      SPLIT_GROUPS: ""
+      LEAN_NUM_THREADS: "1"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      SEGMENT_DOWNLOAD_TIMEOUT_MINS: "4"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        timeout-minutes: 15
+        with:
+          persist-credentials: false
+          sparse-checkout: lean formalization/upper
+      - name: Check for an existing exact checkpoint
+        id: existing
+        timeout-minutes: 5
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-4.tar.zst
+          key: levine-piece-v1-counts-4-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          lookup-only: true
+      - name: Confirm existing checkpoint
+        if: steps.existing.outputs.cache-hit == 'true'
+        run: echo "::notice::Exact counts piece 4 already retained."
+      - name: Restore checked base
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: base
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/foundation-base.tar.zst
+          key: levine-foundation-base-v1-${{ hashFiles('lean formalization/upper/handoff/ci_base.tsv', 'lean formalization/upper/handoff/ci_foundation.py') }}
+          fail-on-cache-miss: true
+      - name: Restore checked counts0
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts0
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-0.tar.zst
+          key: levine-piece-v1-counts-0-2329db5ccaae3f84f9ca5ccd97e6dd431fec296778655a1edd024a02a99bbb24
+          fail-on-cache-miss: true
+      - name: Restore checked counts1
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts1
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-1.tar.zst
+          key: levine-piece-v1-counts-1-2329db5ccaae3f84f9ca5ccd97e6dd431fec296778655a1edd024a02a99bbb24
+          fail-on-cache-miss: true
+      - name: Restore checked counts2
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts2
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-2.tar.zst
+          key: levine-piece-v1-counts-2-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts3
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts3
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-3.tar.zst
+          key: levine-piece-v1-counts-3-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Require exact checkpoint hits and install pinned Lean
+        if: steps.existing.outputs.cache-hit != 'true'
+        timeout-minutes: 12
+        run: |
+          test "${{ steps.base.outputs.cache-hit }}" = true
+          test "${{ steps.counts0.outputs.cache-hit }}" = true
+          test "${{ steps.counts1.outputs.cache-hit }}" = true
+          test "${{ steps.counts2.outputs.cache-hit }}" = true
+          test "${{ steps.counts3.outputs.cache-hit }}" = true
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 4 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+          echo "::notice::Runner storage $(df -h . | tail -1)"
+      - name: Verify prerequisites and fetch external imports
+        if: steps.existing.outputs.cache-hit != 'true'
+        timeout-minutes: 40
+        run: python3 -u -B handoff/ci_counts.py prepare
+      - name: Compile each module and validate the checkpoint
+        if: steps.existing.outputs.cache-hit != 'true'
+        run: lake env python3 -u -B handoff/ci_counts.py verify
+      - name: Save verified checkpoint
+        if: steps.existing.outputs.cache-hit != 'true'
+        timeout-minutes: 12
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-4.tar.zst
+          key: levine-piece-v1-counts-4-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+  part5:
+    name: piece (counts 5)
+    needs: part4
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    defaults:
+      run:
+        working-directory: lean formalization/upper
+        shell: bash
+    env:
+      PIECE_GROUP: counts
+      PIECE_INDEX: "5"
+      SPLIT_GROUPS: ""
+      LEAN_NUM_THREADS: "1"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      SEGMENT_DOWNLOAD_TIMEOUT_MINS: "4"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        timeout-minutes: 15
+        with:
+          persist-credentials: false
+          sparse-checkout: lean formalization/upper
+      - name: Check for an existing exact checkpoint
+        id: existing
+        timeout-minutes: 5
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-5.tar.zst
+          key: levine-piece-v1-counts-5-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          lookup-only: true
+      - name: Confirm existing checkpoint
+        if: steps.existing.outputs.cache-hit == 'true'
+        run: echo "::notice::Exact counts piece 5 already retained."
+      - name: Restore checked base
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: base
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/foundation-base.tar.zst
+          key: levine-foundation-base-v1-${{ hashFiles('lean formalization/upper/handoff/ci_base.tsv', 'lean formalization/upper/handoff/ci_foundation.py') }}
+          fail-on-cache-miss: true
+      - name: Restore checked counts0
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts0
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-0.tar.zst
+          key: levine-piece-v1-counts-0-2329db5ccaae3f84f9ca5ccd97e6dd431fec296778655a1edd024a02a99bbb24
+          fail-on-cache-miss: true
+      - name: Restore checked counts1
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts1
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-1.tar.zst
+          key: levine-piece-v1-counts-1-2329db5ccaae3f84f9ca5ccd97e6dd431fec296778655a1edd024a02a99bbb24
+          fail-on-cache-miss: true
+      - name: Restore checked counts2
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts2
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-2.tar.zst
+          key: levine-piece-v1-counts-2-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts3
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts3
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-3.tar.zst
+          key: levine-piece-v1-counts-3-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts4
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts4
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-4.tar.zst
+          key: levine-piece-v1-counts-4-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Require exact checkpoint hits and install pinned Lean
+        if: steps.existing.outputs.cache-hit != 'true'
+        timeout-minutes: 12
+        run: |
+          test "${{ steps.base.outputs.cache-hit }}" = true
+          test "${{ steps.counts0.outputs.cache-hit }}" = true
+          test "${{ steps.counts1.outputs.cache-hit }}" = true
+          test "${{ steps.counts2.outputs.cache-hit }}" = true
+          test "${{ steps.counts3.outputs.cache-hit }}" = true
+          test "${{ steps.counts4.outputs.cache-hit }}" = true
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 4 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+          echo "::notice::Runner storage $(df -h . | tail -1)"
+      - name: Verify prerequisites and fetch external imports
+        if: steps.existing.outputs.cache-hit != 'true'
+        timeout-minutes: 40
+        run: python3 -u -B handoff/ci_counts.py prepare
+      - name: Compile each module and validate the checkpoint
+        if: steps.existing.outputs.cache-hit != 'true'
+        run: lake env python3 -u -B handoff/ci_counts.py verify
+      - name: Save verified checkpoint
+        if: steps.existing.outputs.cache-hit != 'true'
+        timeout-minutes: 12
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-5.tar.zst
+          key: levine-piece-v1-counts-5-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+  part6:
+    name: piece (counts 6)
+    needs: part5
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    defaults:
+      run:
+        working-directory: lean formalization/upper
+        shell: bash
+    env:
+      PIECE_GROUP: counts
+      PIECE_INDEX: "6"
+      SPLIT_GROUPS: ""
+      LEAN_NUM_THREADS: "1"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      SEGMENT_DOWNLOAD_TIMEOUT_MINS: "4"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        timeout-minutes: 15
+        with:
+          persist-credentials: false
+          sparse-checkout: lean formalization/upper
+      - name: Check for an existing exact checkpoint
+        id: existing
+        timeout-minutes: 5
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-6.tar.zst
+          key: levine-piece-v1-counts-6-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          lookup-only: true
+      - name: Confirm existing checkpoint
+        if: steps.existing.outputs.cache-hit == 'true'
+        run: echo "::notice::Exact counts piece 6 already retained."
+      - name: Restore checked base
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: base
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/foundation-base.tar.zst
+          key: levine-foundation-base-v1-${{ hashFiles('lean formalization/upper/handoff/ci_base.tsv', 'lean formalization/upper/handoff/ci_foundation.py') }}
+          fail-on-cache-miss: true
+      - name: Restore checked counts0
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts0
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-0.tar.zst
+          key: levine-piece-v1-counts-0-2329db5ccaae3f84f9ca5ccd97e6dd431fec296778655a1edd024a02a99bbb24
+          fail-on-cache-miss: true
+      - name: Restore checked counts1
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts1
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-1.tar.zst
+          key: levine-piece-v1-counts-1-2329db5ccaae3f84f9ca5ccd97e6dd431fec296778655a1edd024a02a99bbb24
+          fail-on-cache-miss: true
+      - name: Restore checked counts2
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts2
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-2.tar.zst
+          key: levine-piece-v1-counts-2-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts3
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts3
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-3.tar.zst
+          key: levine-piece-v1-counts-3-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts4
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts4
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-4.tar.zst
+          key: levine-piece-v1-counts-4-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts5
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts5
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-5.tar.zst
+          key: levine-piece-v1-counts-5-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Require exact checkpoint hits and install pinned Lean
+        if: steps.existing.outputs.cache-hit != 'true'
+        timeout-minutes: 12
+        run: |
+          test "${{ steps.base.outputs.cache-hit }}" = true
+          test "${{ steps.counts0.outputs.cache-hit }}" = true
+          test "${{ steps.counts1.outputs.cache-hit }}" = true
+          test "${{ steps.counts2.outputs.cache-hit }}" = true
+          test "${{ steps.counts3.outputs.cache-hit }}" = true
+          test "${{ steps.counts4.outputs.cache-hit }}" = true
+          test "${{ steps.counts5.outputs.cache-hit }}" = true
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 4 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+          echo "::notice::Runner storage $(df -h . | tail -1)"
+      - name: Verify prerequisites and fetch external imports
+        if: steps.existing.outputs.cache-hit != 'true'
+        timeout-minutes: 40
+        run: python3 -u -B handoff/ci_counts.py prepare
+      - name: Compile each module and validate the checkpoint
+        if: steps.existing.outputs.cache-hit != 'true'
+        run: lake env python3 -u -B handoff/ci_counts.py verify
+      - name: Save verified checkpoint
+        if: steps.existing.outputs.cache-hit != 'true'
+        timeout-minutes: 12
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-6.tar.zst
+          key: levine-piece-v1-counts-6-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+  part7:
+    name: piece (counts 7)
+    needs: part6
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    defaults:
+      run:
+        working-directory: lean formalization/upper
+        shell: bash
+    env:
+      PIECE_GROUP: counts
+      PIECE_INDEX: "7"
+      SPLIT_GROUPS: ""
+      LEAN_NUM_THREADS: "1"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      SEGMENT_DOWNLOAD_TIMEOUT_MINS: "4"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        timeout-minutes: 15
+        with:
+          persist-credentials: false
+          sparse-checkout: lean formalization/upper
+      - name: Check for an existing exact checkpoint
+        id: existing
+        timeout-minutes: 5
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-7.tar.zst
+          key: levine-piece-v1-counts-7-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          lookup-only: true
+      - name: Confirm existing checkpoint
+        if: steps.existing.outputs.cache-hit == 'true'
+        run: echo "::notice::Exact counts piece 7 already retained."
+      - name: Restore checked base
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: base
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/foundation-base.tar.zst
+          key: levine-foundation-base-v1-${{ hashFiles('lean formalization/upper/handoff/ci_base.tsv', 'lean formalization/upper/handoff/ci_foundation.py') }}
+          fail-on-cache-miss: true
+      - name: Restore checked counts0
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts0
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-0.tar.zst
+          key: levine-piece-v1-counts-0-2329db5ccaae3f84f9ca5ccd97e6dd431fec296778655a1edd024a02a99bbb24
+          fail-on-cache-miss: true
+      - name: Restore checked counts1
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts1
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-1.tar.zst
+          key: levine-piece-v1-counts-1-2329db5ccaae3f84f9ca5ccd97e6dd431fec296778655a1edd024a02a99bbb24
+          fail-on-cache-miss: true
+      - name: Restore checked counts2
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts2
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-2.tar.zst
+          key: levine-piece-v1-counts-2-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts3
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts3
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-3.tar.zst
+          key: levine-piece-v1-counts-3-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts4
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts4
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-4.tar.zst
+          key: levine-piece-v1-counts-4-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts5
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts5
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-5.tar.zst
+          key: levine-piece-v1-counts-5-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts6
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts6
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-6.tar.zst
+          key: levine-piece-v1-counts-6-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Require exact checkpoint hits and install pinned Lean
+        if: steps.existing.outputs.cache-hit != 'true'
+        timeout-minutes: 12
+        run: |
+          test "${{ steps.base.outputs.cache-hit }}" = true
+          test "${{ steps.counts0.outputs.cache-hit }}" = true
+          test "${{ steps.counts1.outputs.cache-hit }}" = true
+          test "${{ steps.counts2.outputs.cache-hit }}" = true
+          test "${{ steps.counts3.outputs.cache-hit }}" = true
+          test "${{ steps.counts4.outputs.cache-hit }}" = true
+          test "${{ steps.counts5.outputs.cache-hit }}" = true
+          test "${{ steps.counts6.outputs.cache-hit }}" = true
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 4 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+          echo "::notice::Runner storage $(df -h . | tail -1)"
+      - name: Verify prerequisites and fetch external imports
+        if: steps.existing.outputs.cache-hit != 'true'
+        timeout-minutes: 40
+        run: python3 -u -B handoff/ci_counts.py prepare
+      - name: Compile each module and validate the checkpoint
+        if: steps.existing.outputs.cache-hit != 'true'
+        run: lake env python3 -u -B handoff/ci_counts.py verify
+      - name: Save verified checkpoint
+        if: steps.existing.outputs.cache-hit != 'true'
+        timeout-minutes: 12
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-7.tar.zst
+          key: levine-piece-v1-counts-7-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+  part8:
+    name: piece (counts 8)
+    needs: part7
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    defaults:
+      run:
+        working-directory: lean formalization/upper
+        shell: bash
+    env:
+      PIECE_GROUP: counts
+      PIECE_INDEX: "8"
+      SPLIT_GROUPS: ""
+      LEAN_NUM_THREADS: "1"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      SEGMENT_DOWNLOAD_TIMEOUT_MINS: "4"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        timeout-minutes: 15
+        with:
+          persist-credentials: false
+          sparse-checkout: lean formalization/upper
+      - name: Check for an existing exact checkpoint
+        id: existing
+        timeout-minutes: 5
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-8.tar.zst
+          key: levine-piece-v1-counts-8-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          lookup-only: true
+      - name: Confirm existing checkpoint
+        if: steps.existing.outputs.cache-hit == 'true'
+        run: echo "::notice::Exact counts piece 8 already retained."
+      - name: Restore checked base
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: base
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/foundation-base.tar.zst
+          key: levine-foundation-base-v1-${{ hashFiles('lean formalization/upper/handoff/ci_base.tsv', 'lean formalization/upper/handoff/ci_foundation.py') }}
+          fail-on-cache-miss: true
+      - name: Restore checked counts0
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts0
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-0.tar.zst
+          key: levine-piece-v1-counts-0-2329db5ccaae3f84f9ca5ccd97e6dd431fec296778655a1edd024a02a99bbb24
+          fail-on-cache-miss: true
+      - name: Restore checked counts1
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts1
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-1.tar.zst
+          key: levine-piece-v1-counts-1-2329db5ccaae3f84f9ca5ccd97e6dd431fec296778655a1edd024a02a99bbb24
+          fail-on-cache-miss: true
+      - name: Restore checked counts2
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts2
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-2.tar.zst
+          key: levine-piece-v1-counts-2-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts3
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts3
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-3.tar.zst
+          key: levine-piece-v1-counts-3-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts4
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts4
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-4.tar.zst
+          key: levine-piece-v1-counts-4-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts5
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts5
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-5.tar.zst
+          key: levine-piece-v1-counts-5-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts6
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts6
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-6.tar.zst
+          key: levine-piece-v1-counts-6-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts7
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts7
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-7.tar.zst
+          key: levine-piece-v1-counts-7-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Require exact checkpoint hits and install pinned Lean
+        if: steps.existing.outputs.cache-hit != 'true'
+        timeout-minutes: 12
+        run: |
+          test "${{ steps.base.outputs.cache-hit }}" = true
+          test "${{ steps.counts0.outputs.cache-hit }}" = true
+          test "${{ steps.counts1.outputs.cache-hit }}" = true
+          test "${{ steps.counts2.outputs.cache-hit }}" = true
+          test "${{ steps.counts3.outputs.cache-hit }}" = true
+          test "${{ steps.counts4.outputs.cache-hit }}" = true
+          test "${{ steps.counts5.outputs.cache-hit }}" = true
+          test "${{ steps.counts6.outputs.cache-hit }}" = true
+          test "${{ steps.counts7.outputs.cache-hit }}" = true
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 4 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+          echo "::notice::Runner storage $(df -h . | tail -1)"
+      - name: Verify prerequisites and fetch external imports
+        if: steps.existing.outputs.cache-hit != 'true'
+        timeout-minutes: 40
+        run: python3 -u -B handoff/ci_counts.py prepare
+      - name: Compile each module and validate the checkpoint
+        if: steps.existing.outputs.cache-hit != 'true'
+        run: lake env python3 -u -B handoff/ci_counts.py verify
+      - name: Save verified checkpoint
+        if: steps.existing.outputs.cache-hit != 'true'
+        timeout-minutes: 12
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-8.tar.zst
+          key: levine-piece-v1-counts-8-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+  part9:
+    name: piece (counts 9)
+    needs: part8
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    defaults:
+      run:
+        working-directory: lean formalization/upper
+        shell: bash
+    env:
+      PIECE_GROUP: counts
+      PIECE_INDEX: "9"
+      SPLIT_GROUPS: ""
+      LEAN_NUM_THREADS: "1"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      SEGMENT_DOWNLOAD_TIMEOUT_MINS: "4"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        timeout-minutes: 15
+        with:
+          persist-credentials: false
+          sparse-checkout: lean formalization/upper
+      - name: Check for an existing exact checkpoint
+        id: existing
+        timeout-minutes: 5
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-9.tar.zst
+          key: levine-piece-v1-counts-9-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          lookup-only: true
+      - name: Confirm existing checkpoint
+        if: steps.existing.outputs.cache-hit == 'true'
+        run: echo "::notice::Exact counts piece 9 already retained."
+      - name: Restore checked base
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: base
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/foundation-base.tar.zst
+          key: levine-foundation-base-v1-${{ hashFiles('lean formalization/upper/handoff/ci_base.tsv', 'lean formalization/upper/handoff/ci_foundation.py') }}
+          fail-on-cache-miss: true
+      - name: Restore checked counts0
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts0
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-0.tar.zst
+          key: levine-piece-v1-counts-0-2329db5ccaae3f84f9ca5ccd97e6dd431fec296778655a1edd024a02a99bbb24
+          fail-on-cache-miss: true
+      - name: Restore checked counts1
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts1
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-1.tar.zst
+          key: levine-piece-v1-counts-1-2329db5ccaae3f84f9ca5ccd97e6dd431fec296778655a1edd024a02a99bbb24
+          fail-on-cache-miss: true
+      - name: Restore checked counts2
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts2
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-2.tar.zst
+          key: levine-piece-v1-counts-2-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts3
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts3
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-3.tar.zst
+          key: levine-piece-v1-counts-3-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts4
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts4
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-4.tar.zst
+          key: levine-piece-v1-counts-4-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts5
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts5
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-5.tar.zst
+          key: levine-piece-v1-counts-5-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts6
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts6
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-6.tar.zst
+          key: levine-piece-v1-counts-6-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts7
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts7
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-7.tar.zst
+          key: levine-piece-v1-counts-7-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts8
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts8
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-8.tar.zst
+          key: levine-piece-v1-counts-8-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Require exact checkpoint hits and install pinned Lean
+        if: steps.existing.outputs.cache-hit != 'true'
+        timeout-minutes: 12
+        run: |
+          test "${{ steps.base.outputs.cache-hit }}" = true
+          test "${{ steps.counts0.outputs.cache-hit }}" = true
+          test "${{ steps.counts1.outputs.cache-hit }}" = true
+          test "${{ steps.counts2.outputs.cache-hit }}" = true
+          test "${{ steps.counts3.outputs.cache-hit }}" = true
+          test "${{ steps.counts4.outputs.cache-hit }}" = true
+          test "${{ steps.counts5.outputs.cache-hit }}" = true
+          test "${{ steps.counts6.outputs.cache-hit }}" = true
+          test "${{ steps.counts7.outputs.cache-hit }}" = true
+          test "${{ steps.counts8.outputs.cache-hit }}" = true
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 4 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+          echo "::notice::Runner storage $(df -h . | tail -1)"
+      - name: Verify prerequisites and fetch external imports
+        if: steps.existing.outputs.cache-hit != 'true'
+        timeout-minutes: 40
+        run: python3 -u -B handoff/ci_counts.py prepare
+      - name: Compile each module and validate the checkpoint
+        if: steps.existing.outputs.cache-hit != 'true'
+        run: lake env python3 -u -B handoff/ci_counts.py verify
+      - name: Save verified checkpoint
+        if: steps.existing.outputs.cache-hit != 'true'
+        timeout-minutes: 12
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-9.tar.zst
+          key: levine-piece-v1-counts-9-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+  part10:
+    name: piece (counts 10)
+    needs: part9
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    defaults:
+      run:
+        working-directory: lean formalization/upper
+        shell: bash
+    env:
+      PIECE_GROUP: counts
+      PIECE_INDEX: "10"
+      SPLIT_GROUPS: ""
+      LEAN_NUM_THREADS: "1"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      SEGMENT_DOWNLOAD_TIMEOUT_MINS: "4"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        timeout-minutes: 15
+        with:
+          persist-credentials: false
+          sparse-checkout: lean formalization/upper
+      - name: Check for an existing exact checkpoint
+        id: existing
+        timeout-minutes: 5
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-10.tar.zst
+          key: levine-piece-v1-counts-10-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          lookup-only: true
+      - name: Confirm existing checkpoint
+        if: steps.existing.outputs.cache-hit == 'true'
+        run: echo "::notice::Exact counts piece 10 already retained."
+      - name: Restore checked base
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: base
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/foundation-base.tar.zst
+          key: levine-foundation-base-v1-${{ hashFiles('lean formalization/upper/handoff/ci_base.tsv', 'lean formalization/upper/handoff/ci_foundation.py') }}
+          fail-on-cache-miss: true
+      - name: Restore checked counts0
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts0
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-0.tar.zst
+          key: levine-piece-v1-counts-0-2329db5ccaae3f84f9ca5ccd97e6dd431fec296778655a1edd024a02a99bbb24
+          fail-on-cache-miss: true
+      - name: Restore checked counts1
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts1
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-1.tar.zst
+          key: levine-piece-v1-counts-1-2329db5ccaae3f84f9ca5ccd97e6dd431fec296778655a1edd024a02a99bbb24
+          fail-on-cache-miss: true
+      - name: Restore checked counts2
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts2
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-2.tar.zst
+          key: levine-piece-v1-counts-2-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts3
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts3
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-3.tar.zst
+          key: levine-piece-v1-counts-3-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts4
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts4
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-4.tar.zst
+          key: levine-piece-v1-counts-4-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts5
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts5
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-5.tar.zst
+          key: levine-piece-v1-counts-5-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts6
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts6
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-6.tar.zst
+          key: levine-piece-v1-counts-6-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts7
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts7
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-7.tar.zst
+          key: levine-piece-v1-counts-7-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts8
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts8
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-8.tar.zst
+          key: levine-piece-v1-counts-8-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Restore checked counts9
+        if: steps.existing.outputs.cache-hit != 'true'
+        id: counts9
+        timeout-minutes: 10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-9.tar.zst
+          key: levine-piece-v1-counts-9-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
+          fail-on-cache-miss: true
+      - name: Require exact checkpoint hits and install pinned Lean
+        if: steps.existing.outputs.cache-hit != 'true'
+        timeout-minutes: 12
+        run: |
+          test "${{ steps.base.outputs.cache-hit }}" = true
+          test "${{ steps.counts0.outputs.cache-hit }}" = true
+          test "${{ steps.counts1.outputs.cache-hit }}" = true
+          test "${{ steps.counts2.outputs.cache-hit }}" = true
+          test "${{ steps.counts3.outputs.cache-hit }}" = true
+          test "${{ steps.counts4.outputs.cache-hit }}" = true
+          test "${{ steps.counts5.outputs.cache-hit }}" = true
+          test "${{ steps.counts6.outputs.cache-hit }}" = true
+          test "${{ steps.counts7.outputs.cache-hit }}" = true
+          test "${{ steps.counts8.outputs.cache-hit }}" = true
+          test "${{ steps.counts9.outputs.cache-hit }}" = true
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 4 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+          echo "::notice::Runner storage $(df -h . | tail -1)"
+      - name: Verify prerequisites and fetch external imports
+        if: steps.existing.outputs.cache-hit != 'true'
+        timeout-minutes: 40
+        run: python3 -u -B handoff/ci_counts.py prepare
+      - name: Compile each module and validate the checkpoint
+        if: steps.existing.outputs.cache-hit != 'true'
+        run: lake env python3 -u -B handoff/ci_counts.py verify
+      - name: Save verified checkpoint
+        if: steps.existing.outputs.cache-hit != 'true'
+        timeout-minutes: 12
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/piece-counts-10.tar.zst
+          key: levine-piece-v1-counts-10-0868ceb5dc4ca985f6053890e66e59277df1509ecca6aea100239890eee6d787
