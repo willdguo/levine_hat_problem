@@ -1,0 +1,58 @@
+{
+  "repo": "willdguo/levine_hat_problem",
+  "branch": "codex/lean-ci",
+  "label": "pressurepagefastforkk2a",
+  "chart": "6/2",
+  "origin": {
+    "label": "pressurepagefastk2",
+    "sha": "986903c4b5d16bd2efc6544e79e2617804e20bfa",
+    "run": 52262344432
+  },
+  "previous": [
+    {
+      "producer": "986903c4b5d16bd2efc6544e79e2617804e20bfa",
+      "run": 52262344432,
+      "slot": 1,
+      "attempt": 1,
+      "job": 161619076231,
+      "key": "levine-pressurepage-v1-986903c4b5d16bd2efc6544e79e2617804e20bfa-6_2-52262344432-1-1",
+      "label": "pressurepagefastk2"
+    },
+    {
+      "producer": "986903c4b5d16bd2efc6544e79e2617804e20bfa",
+      "run": 52262344432,
+      "slot": 2,
+      "attempt": 1,
+      "job": 161641094403,
+      "key": "levine-pressurepage-v1-986903c4b5d16bd2efc6544e79e2617804e20bfa-6_2-52262344432-2-1",
+      "label": "pressurepagefastk2"
+    },
+    {
+      "producer": "986903c4b5d16bd2efc6544e79e2617804e20bfa",
+      "run": 52262344432,
+      "slot": 3,
+      "attempt": 1,
+      "job": 161727666978,
+      "key": "levine-pressurepage-v1-986903c4b5d16bd2efc6544e79e2617804e20bfa-6_2-52262344432-3-1",
+      "label": "pressurepagefastk2"
+    },
+    {
+      "producer": "986903c4b5d16bd2efc6544e79e2617804e20bfa",
+      "run": 52262344432,
+      "slot": 4,
+      "attempt": 1,
+      "job": 161882893052,
+      "key": "levine-pressurepage-v1-986903c4b5d16bd2efc6544e79e2617804e20bfa-6_2-52262344432-4-1",
+      "label": "pressurepagefastk2"
+    }
+  ],
+  "pins": {
+    "manifest": "e8419c4355497f698b4f3a4ad8ee25f83f71b18d18a40bacc5b1fd6472c8cac1",
+    "closure": "cffafd9783438386af377347d1d4c92b858dc301dc571080e395f799d375a922",
+    "planner": "2836b835a5a26f4732c45ad25554015e24d6fad255b98fcac3e4f5b97928d37f",
+    "config": "942d6f491b4e10d5c1df709f2f4eba75db9a16b6c0055c1e532dc9dbf73817b6"
+  },
+  "inputs": "dc5c228b09810adeed15b9bbd3efc6ce36447bf5189c056774b33c1ad3502464",
+  "lanes": 12,
+  "maxbytes": 277000000
+}

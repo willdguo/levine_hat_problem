@@ -1,0 +1,796 @@
+name: Split the verified chart 6/2 frontier
+
+on:
+  workflow_call:
+    inputs:
+      slot:
+        type: number
+        required: true
+      attempt1:
+        type: string
+        required: false
+      digest1:
+        type: string
+        required: false
+      attempt2:
+        type: string
+        required: false
+      digest2:
+        type: string
+        required: false
+      attempt3:
+        type: string
+        required: false
+      digest3:
+        type: string
+        required: false
+      attempt4:
+        type: string
+        required: false
+      digest4:
+        type: string
+        required: false
+      attempt5:
+        type: string
+        required: false
+      digest5:
+        type: string
+        required: false
+      attempt6:
+        type: string
+        required: false
+      digest6:
+        type: string
+        required: false
+      attempt7:
+        type: string
+        required: false
+      digest7:
+        type: string
+        required: false
+      attempt8:
+        type: string
+        required: false
+      digest8:
+        type: string
+        required: false
+      attempt9:
+        type: string
+        required: false
+      digest9:
+        type: string
+        required: false
+      attempt10:
+        type: string
+        required: false
+      digest10:
+        type: string
+        required: false
+      attempt11:
+        type: string
+        required: false
+      digest11:
+        type: string
+        required: false
+      attempt12:
+        type: string
+        required: false
+      digest12:
+        type: string
+        required: false
+    outputs:
+      attempt:
+        description: Run attempt for this lane
+        value: ${{ jobs.prove.outputs.attempt }}
+      digest:
+        description: SHA256 of this lane's archive
+        value: ${{ jobs.prove.outputs.digest }}
+
+permissions:
+  contents: read
+
+jobs:
+  prove:
+    if: github.repository == 'willdguo/levine_hat_problem' && github.event.repository.private == false && github.ref == 'refs/heads/codex/lean-ci'
+    outputs:
+      attempt: ${{ steps.lane_result.outputs.attempt }}
+      digest: ${{ steps.lane_result.outputs.digest }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    defaults:
+      run:
+        working-directory: lean formalization/upper
+        shell: bash
+    env:
+      RANK: "6"
+      CHART: "2"
+      BATCH: "pressurepagefastk2"
+      SLOT: ${{ inputs.slot }}
+      MALLOC_ARENA_MAX: "2"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      LEAN_NUM_THREADS: "2"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: '986903c4b5d16bd2efc6544e79e2617804e20bfa'
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lean formalization/upper/
+            !/lean formalization/upper/handoff/grid/*
+            /lean formalization/upper/handoff/grid/StarBatch6_2.part*
+      - name: Verify the exact original proof inputs
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "986903c4b5d16bd2efc6544e79e2617804e20bfa"
+          sha256sum --check --strict --quiet <<'PINS'
+          e6b6ddad2c8650a5091ce44b3029faf20ac3ed386c36672d1d9ddf2d74f81fb0  Levine/ChartWalshSixChunks.lean
+          831d3542af62f9989438bf4592c02b272d3cf60450c2ed6f96f27786bd733f81  handoff/adaptive_walsh.py
+          fb340990b69929a5fd42f0bea8bf15c11c9e768585b09caef4fa95e37f3ed028  handoff/batch_polar.py
+          97d8117fd1053c8537b76d8b711a1b835fe45371d78f8ae218512ab774901ad5  handoff/bundle_walsh.py
+          48c8d2044c2483b9b299fb30f0e164f6de0c9f996ad77607a0d018c176f364e8  handoff/ci_grid.py
+          dc5c228b09810adeed15b9bbd3efc6ce36447bf5189c056774b33c1ad3502464  handoff/ci_pressurepagefastk2.sha256
+          e96317574f1e92147cf1d46d6fd73add975c873175420c84c64ef919f8a08efd  handoff/compact_walsh.py
+          6d3fb3b7e59c1068ec210f28d636f8b2a022fb4a8ac5a0aadcc259f9452c8751  handoff/exterior_hints.py
+          4620ea0fa91a4bd0129a6215881e3e194c9c9f68ff318681a8f7ba00e65127df  handoff/fiber65.py
+          824262528f1714765a36fe8b6ffe238dc0e558f6d616b36f0d53efb352e127c3  handoff/five_frame_walsh.py
+          7c1f0875215333092b38bf6df1df685651338ac9605c74a63116ae8df32b5c5b  handoff/five_walsh.py
+          d110de78471fc44a283647b62f5fc9b6ccd21c5ee2127ff851d294a034f26ed3  handoff/fixed_bridge.py
+          9d03e9fee3cb7a11202f246befc5a604ee590536170bff7b134993d35c2b9471  handoff/fixed_core.py
+          5a20c3edc8dec8ef575e5fa78aaf637cac8f76b3e37eea676508a42a335c5bd8  handoff/fixed_flat.py
+          0caa37b792b4a13dc1d5e4cfaa9d46c39329d1fd0aa3f2303fc6882f6d7bae4b  handoff/fixed_signed.py
+          7059741a38b4f6b83881632e889de5c71b27d0927b7acabc253904a4ba5a39f2  handoff/fixed_space.py
+          3a5c80f9ef0f9e3c676a9adc36a01ea62f2d2a33691ec93ec8f1680a69f140c3  handoff/fixed_step.py
+          51030b5fcd3cf8248e7a79d168c0d41ccd1380ea709c577fc5380a3340b6bbac  handoff/fixed_wide.py
+          c8819ccc6e90d6dc9c62ab3208ee5bb4b65b25165b9e58d2a8292d08af7b5172  handoff/frame_walsh.py
+          0d2f0d6aa673340122ffc15c409229578db53cdf39251cd3c1f06b2a8e4e7c47  handoff/full_image.py
+          95f7841f72771cb929a2c8d8ac270ec96efb0117e52f2af86f7b7f7d2df4ea9e  handoff/full_orbits.py
+          84e7357a499eca9f5ee4824805ee85ff60aba8569fdc6f71177529c2621606c2  handoff/full_walsh.py
+          906bdbce202700242c90b9ed0c47f429b1ef55c0a93ec2de25e4c905a89152a9  handoff/grid_delta.py
+          ec747dc94082e0953c0c1afc7f366f93f2f7c3ea1d4601db0299e67e17754ae9  handoff/grid_pressure.py
+          e548381c7aedfe1a028fa7f2b0d7ac75948f01a5d8ce5b27fe294d04b051f36c  handoff/grid_source.py
+          7b2866dd76560c3c3a045cd6906883ffeddd7f67ffa0471f0a24cc2f3f679229  handoff/image_walsh.py
+          b4b736dd029cabf63cd25439e6205a83a601a7954aaf686aec796f9d0c90fd47  handoff/middle_rows.py
+          3b049b746dcc24531e6c545e4bc590f6724beea7da327298cae46e871e53d822  handoff/mixed_walsh.py
+          c875eef55767c0c552e8285ae0b509a2eb60791ef5be661c3de8390a81cf171e  handoff/narrow_split.py
+          b196d1136f0dece6b8d5e8fd3d6dff521f81e6dc26d0efd30af7c3f34f07d93d  handoff/orbit_pages.py
+          7060bf4807629c98ed7e3100af4f3bfbd9fbe0d4ae7855a634dba22181ac5541  handoff/orbit_six.py
+          523df44099afb5199f8d926991681c36d57b47e953141eaea2aaec3e1e998f65  handoff/orbit_walsh.py
+          7a4b5a4f5d194a77f79ea15dc21d23ee26ddbf58825a30a405b45d6918af5c78  handoff/pack_chart.py
+          738cbecc2074ab15b9bdf0b5db4c5b44326c8c4688e152ccf51e3150146a588d  handoff/page_guide.py
+          c3446a402e4e7c08ca87a3fc2320bcaaae13f6894b7892f340c81c071fdca6aa  handoff/paged_walsh.py
+          57d9a55b81d5dc7479e7de243880ff1c6607ba4609aae0b0c190d4e1274be8a3  handoff/parallel_pivot.py
+          98c27fd5cfc2b6530d03b6d16bd55fa51507181cd92a5a6d5fb48b36a5c143d2  handoff/payment_walsh.py
+          2eb5aa37690d01f005e7039ac80d68ab222457415a0524e0b37d160a23337b91  handoff/pivot_intervals.py
+          7038df8d9a0d23b6b7b6e3ca1c6a1f1aca0f047cd8cfea889a34e54dc1f0dec1  handoff/pivot_walsh.py
+          08af665cd74597481d604e53854423d03a43e2a9505cb45cf25bcc48b581b856  handoff/polar.py
+          d748d7f76f1d05fc59ff82c08b38690aa8e0f1ffce6afc46dea15194f282cd1d  handoff/polar_linear.py
+          e902ba043c6fde392c26bb13b726e9daeb9638d7675bf842b85e3b2a2ec48f83  handoff/polar_pages.py
+          f9a765aada2ebd8f6194541f5ab07ce8971c495c1404f77abe3bb25aa4774f45  handoff/polar_price.py
+          3b9775cc122cdaa7f82cfb80c76617c79e01d3906320b96b131a2627acbca9e6  handoff/polar_walsh.py
+          aa0ded4d200c29783eee4d4d96d86452dbca6ce2967b6efd89c0a42a9e04163a  handoff/pressurepagefast-v1.sha256
+          c7305dafcd234c2e43943923ec0f8f66a5f483d7f0b27bc8bf720c0684e0c6bc  handoff/quick_pivot.py
+          1dc6fb5cde489fb839a7ec2c335ea4a4597c5bd774d676126ee86747adcf632c  handoff/rank6_descent.py
+          5493540668b3589eb52f9d6b5f47e4bccfe2998afa9ab69c41b7e01c091db3cf  handoff/rank6_full.py
+          71178c030e0f86f32fea9da0cabe684555b2083c80ce435dd0380ad9cbc93857  handoff/rank6_grid.py
+          59bcef0b0f8a047ca6370540ab997a18ed1b99e25eb32b3fefce246a28fc97d0  handoff/rank6_packet_order.py
+          6b5ed69706eee18957f3384c68756c7fa1a4e1c81e0faea2f760081cb161056d  handoff/rank6_pairs.py
+          bf4ab20a9fa1aecd3d8357e1d87b1c6c78ad04a23f45ee8734c55684369897f6  handoff/rank6_panels.py
+          5d45ac5dfe074d9d4d5e5ee0460278513ccdef674c403897e169efca2a56c414  handoff/rank6_triples.py
+          4aee3b825a1cb056cfa452746a38f1e06bf834467349e4502c21f2920df3bcfe  handoff/section_batch.py
+          7bc1e373ad76399902642aaa3d468272c1c182544ad1acccc379ea31c9729339  handoff/signed_hints.py
+          a138ced3b1359ba46b4aaf2b3e4041db5f86a4926adb4030a20ae7258b1adc90  handoff/six_walsh.py
+          0f9f1049186ed83626dc2903caafacfe03195ec804628ccf79888bd156862d6e  handoff/small_sections.py
+          71affa3f369ecfba8b3b80fee9a673d2e07b130c778273d0723b24f1914be45a  handoff/split_five.py
+          cbfc117d48ea95dee0ad2d81e6681776878b5d5eefcf9cf76ec258376d61e187  handoff/star_batch.py
+          33eca5b526e5ac82bc6c3e8b235aa7e8a1fede25fb7bbff6b6646a240511eb6a  handoff/star_walsh.py
+          693ded65632fe012f4f4865952b0ddf10ae0311158ab2399a7c4a7ba2c1dc9df  handoff/vertex_prices.py
+          3741afc141e56f10db6dd433c2d7d5757811bd64e492a73bc73beb7789ee1c3b  handoff/vertex_walsh.py
+          287343fc8a5deff5cf6819c8eb94023a754afd80f972503dd1f19d9b8ae9518e  handoff/walsh_groups.py
+          66f3bda3cfc106a782e6e8c622c80640021cb4a513318399b61205653f6c20ee  lake-manifest.json
+          a72aa0c846b8d9bd1a9188ddfcbe702106f0084436938b0a6ac2f938f047879b  lakefile.toml
+          42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434  lean-toolchain
+          PINS
+      - name: Install Lean 4.24.0
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 4 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+          df -h .
+      - name: Regenerate the Lean proof from its checked input
+        run: |
+          set -euo pipefail
+          python3 -m pip install --target "$RUNNER_TEMP/gridpy" --only-binary=:all: 'numpy==1.26.2'
+          export PYTHONPATH="$RUNNER_TEMP/gridpy"
+          test "$RANK" = 6
+          python3 -B handoff/grid_source.py "$BATCH" "$CHART" .lake-input.lean.gz
+          sha256sum --check handoff/pressurepagefast-v1.sha256
+          python3 -B handoff/rank6_packet_order.py "$CHART" --source .lake-input.lean.gz \
+            --output .lake/grid --narrow --low-memory --pages 4 --packet-bytes 1200000
+          python3 -B handoff/ci_grid.py stats .lake/grid
+          echo "e8419c4355497f698b4f3a4ad8ee25f83f71b18d18a40bacc5b1fd6472c8cac1  .lake/grid/manifest.json" | sha256sum --check --strict
+      - name: Fetch the required mathlib modules
+        run: python3 -B handoff/ci_grid.py dependencies .lake/grid
+      - name: Restore the shared Lean imports
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        continue-on-error: true
+        with:
+          path: lean formalization/upper/.lake/build
+          key: lean-linux-4.24.0-common-d5f6129f7
+      - name: Compile the common Lean imports
+        run: python3 -B handoff/ci_grid.py common .lake/grid
+      - name: Fetch pinned checkpoint 1
+        id: prior1
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-pressurepage-v1-986903c4b5d16bd2efc6544e79e2617804e20bfa-6_2-52262344432-1-1
+          fail-on-cache-miss: true
+      - name: Check the exact key and restore pinned checkpoint 1
+        env:
+          HIT: ${{ steps.prior1.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          test "$HIT" = true || { echo "::error::Exact cache key missing for prior1"; exit 1; }
+          python3 -B handoff/grid_delta.py restore
+          mv .lake/grid.tar.zst "$RUNNER_TEMP/previous-prior1.tar.zst"
+      - name: Fetch pinned checkpoint 2
+        id: prior2
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-pressurepage-v1-986903c4b5d16bd2efc6544e79e2617804e20bfa-6_2-52262344432-2-1
+          fail-on-cache-miss: true
+      - name: Check the exact key and restore pinned checkpoint 2
+        env:
+          HIT: ${{ steps.prior2.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          test "$HIT" = true || { echo "::error::Exact cache key missing for prior2"; exit 1; }
+          python3 -B handoff/grid_delta.py restore
+          mv .lake/grid.tar.zst "$RUNNER_TEMP/previous-prior2.tar.zst"
+      - name: Fetch pinned checkpoint 3
+        id: prior3
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-pressurepage-v1-986903c4b5d16bd2efc6544e79e2617804e20bfa-6_2-52262344432-3-1
+          fail-on-cache-miss: true
+      - name: Check the exact key and restore pinned checkpoint 3
+        env:
+          HIT: ${{ steps.prior3.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          test "$HIT" = true || { echo "::error::Exact cache key missing for prior3"; exit 1; }
+          python3 -B handoff/grid_delta.py restore
+          mv .lake/grid.tar.zst "$RUNNER_TEMP/previous-prior3.tar.zst"
+      - name: Fetch pinned checkpoint 4
+        id: prior4
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-pressurepage-v1-986903c4b5d16bd2efc6544e79e2617804e20bfa-6_2-52262344432-4-1
+          fail-on-cache-miss: true
+      - name: Check the exact key and restore pinned checkpoint 4
+        env:
+          HIT: ${{ steps.prior4.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          test "$HIT" = true || { echo "::error::Exact cache key missing for prior4"; exit 1; }
+          python3 -B handoff/grid_delta.py restore
+          mv .lake/grid.tar.zst "$RUNNER_TEMP/previous-prior4.tar.zst"
+      - name: Validate every prior receipt and prove the assigned independent modules
+        run: |
+          set -euo pipefail
+          ulimit -n 16384 2>/dev/null || true
+          cat > "$RUNNER_TEMP/grid_fork.py" <<'PYTHON'
+          """Disjoint scheduler around the original pinned ci_grid.py checker."""
+          from collections import Counter
+          from pathlib import Path
+          from hashlib import sha256
+          import json, os, subprocess, sys, tarfile
+          sys.path.insert(0,'handoff')
+          from ci_grid import digest,external,require
+          from grid_delta import inventory,prior,claim
+          N=12
+          ROOT='Levine.ChartWalshData.StarBatch6_2'
+          GRID=Path('.lake/grid')
+          PLAN=Path('.lake/fork.json')
+          MANIFEST='e8419c4355497f698b4f3a4ad8ee25f83f71b18d18a40bacc5b1fd6472c8cac1'
+          CLOSURE='cffafd9783438386af377347d1d4c92b858dc301dc571080e395f799d375a922'
+          ARCHIVE=Path('.lake/grid.tar.zst')
+
+          def stamp(data):return sha256(json.dumps(data).encode()).hexdigest()
+          def validate(grid,manifest_digest,closure_digest):
+              manifest=grid/'manifest.json'
+              require(digest(manifest)==manifest_digest,'Unexpected proof planner output')
+              cfg=json.loads(manifest.read_bytes())
+              jobs=cfg['jobs']
+              require(len(jobs)==1319 and cfg['root']==ROOT and ROOT in jobs,'Wrong chart')
+              _,local,_=external(jobs)
+              tool=subprocess.check_output(['lean','--version'],text=True).strip()
+              require(stamp(sorted(local.items()))==closure_digest,'Changed supporting Lean declarations')
+              context=stamp([digest(manifest),tool,sorted(local.items()),[]]+[digest(Path(n)) for n in
+                            ('lean-toolchain','lakefile.toml','lake-manifest.json')])
+              files=inventory(grid)
+              receipts=prior(grid)
+              outputs={};claims={};paths=set()
+              for m,j in jobs.items():
+                  obj=files[m]
+                  path=grid/obj
+                  if not path.exists() and not path.with_suffix('.json').exists():continue
+                  parents=[d for d in j['imports'] if d in jobs]
+                  require(set(parents)<=outputs.keys(),'Incomplete dependency closure at '+m)
+                  claims[m]=claim(grid,obj)
+                  paths.update((path,path.with_suffix('.json')))
+                  data=json.loads(path.with_suffix('.json').read_bytes())
+                  expected=stamp([context,m,j['sha256'],[(d,outputs[d]) for d in parents]])
+                  require(data['input']==expected,'Mismatched tool, source or dependency context at '+m)
+                  outputs[m]=data['output']
+              require(set(receipts.items())<=set(claims.items()),'Missing or changed original object or receipt')
+              actual={p for p in (grid/'cache').rglob('*') if not p.is_dir()}
+              require(actual==paths and not any(p.is_symlink() for p in actual),'Unexpected file under the module cache')
+              return jobs,receipts,claims
+
+          def cost(j):
+              r=j['role']
+              if r=='page':return 3+j['size']//320
+              if r in ('direct','packet'):return 95
+              if r=='mask':return 4+j['size']//90000
+              return 4+j['weight']//2
+
+          def distribute(jobs,done):
+              # Partition only new work. Remove edges to previously checked modules,
+              # then take connected components of the remaining graph except joins.
+              remaining=set(jobs)-set(done)
+              barrier={m for m in remaining if jobs[m]['role'] in {'narrowResolve','join'}}
+              active=remaining-barrier
+              graph={m:set() for m in active}
+              for m in active:
+                  for d in jobs[m]['imports']:
+                      if d in active:graph[m].add(d);graph[d].add(m)
+              chunks=[]
+              seen=set()
+              for m in jobs:
+                  if m not in active or m in seen:continue
+                  todo=[m];group=[]
+                  while todo:
+                      node=todo.pop()
+                      if node in seen:continue
+                      seen.add(node);group.append(node);todo.extend(graph[node]-seen)
+                  group.sort()
+                  dense=any(jobs[k]['role']=='page' and jobs[k]['size']>20000 for k in group)
+                  chunks.append((dense,sum(cost(jobs[k]) for k in group),group))
+              assigned=[set() for _ in range(N)];loads=[0]*N
+              for dense,weight,group in sorted(chunks,key=lambda x:(not x[0],-x[1],x[2][0])):
+                  slot=min(range(N),key=lambda i:(loads[i],len(assigned[i]),i))
+                  assigned[slot].update(group);loads[slot]+=weight
+              for group in assigned:
+                  require(group,'Insufficient independent branches')
+                  for m in group:
+                      require(all(d in done or d in group for d in jobs[m]['imports'] if d in jobs),
+                              'Cross-worker dependency '+m)
+              require(sum(map(len,assigned))+len(barrier)==len(remaining)
+                      and set.union(*assigned,barrier)==remaining and ROOT in barrier,'Incomplete or overlapping plan')
+              return [[m for m in jobs if m in group] for group in assigned]
+
+          def summary(jobs,lane):
+              roles=Counter(jobs[m]['role'] for m in lane)
+              pages=[m for m in lane if jobs[m]['role']=='page']
+              return (f'{len(lane)} modules, {sum(jobs[m]["size"] for m in pages)} page bytes '
+                      f'{[m.split(".")[-1] for m in pages]} {dict(roles)}')
+
+          def check_targets(names,dense=False,verify=False):
+              require(names and ROOT not in names,'Empty or invalid lane target')
+              cmd=[sys.executable,'-B','handoff/ci_grid.py','verify' if verify else 'all',str(GRID),
+                   '--jobs','1' if dense or verify else '2','--memory','10900' if dense or verify else '5300',
+                   '--pool','8600','--solo-memory','10900','--timeout','14400']
+              for m in names:cmd+=['--target',m]
+              subprocess.run(cmd,check=True)
+
+          def prove(jobs,names):
+              # Grouped pages can individually require more than the parallel Lean heap.
+              pages=[m for m in names if jobs[m]['role']=='page']
+              others=[m for m in names if m not in pages]
+              if pages:check_targets(pages,dense=True)
+              if others:check_targets(others)
+              check_targets(names,verify=True)
+
+          def audit_archive(grid,archive):
+              # Stream-check every archived byte against its already audited source.
+              expected={'.lake/grid/manifest.json':digest(grid/'manifest.json')}
+              for obj in inventory(grid).values():
+                  for f in (obj,obj.with_suffix('.json')):
+                      expected['.lake/grid/'+str(f)]=digest(grid/f)
+              with subprocess.Popen(['zstd','-q','-dc',str(archive)],stdout=subprocess.PIPE) as stream:
+                  try:
+                      with tarfile.open(fileobj=stream.stdout,mode='r|') as tar:
+                          for member in tar:
+                              require(member.isfile() and member.name in expected,'Unexpected archive member '+member.name)
+                              f=tar.extractfile(member);h=sha256()
+                              while data:=f.read(1<<20):h.update(data)
+                              require(expected.pop(member.name)==h.hexdigest(),'Archive disagrees with checked data')
+                      while stream.stdout.read(1<<20):pass
+                  finally:stream.stdout.close()
+                  require(stream.wait()==0 and not expected,'Truncated or incomplete final archive')
+
+          def main():
+              mode=sys.argv[1]
+              s=int(os.environ['SLOT'])
+              require(0<=s<=N,'Wrong lane')
+              if mode=='received':
+                  data=json.loads(PLAN.read_bytes())
+                  last=int(sys.argv[2])
+                  require(s==0 and 1<=last<=N,'Unexpected restore step')
+                  expected=set(data['prior']).union(*[set(a) for a in data['lanes'][:last]])
+                  require(set(prior(GRID))==expected,'Unexpected lane membership '+str(last))
+                  return
+              jobs,old,claims=validate(GRID,MANIFEST,CLOSURE)
+              if mode=='prefix':
+                  require(old and claims==old and ROOT not in old and not PLAN.exists(),'Wrong starting cache')
+                  lanes=distribute(jobs,old)
+                  PLAN.write_text(json.dumps(dict(prior=old,lanes=lanes),sort_keys=True))
+                  print('::notice::Checked all',len(old),'original module receipts. Outstanding',dict(Counter(
+                        jobs[m]['role'] for m in jobs if m not in old)),flush=True)
+                  for i,names in enumerate(lanes,1):print('::notice::Lane',i,summary(jobs,names),flush=True)
+                  if s:prove(jobs,lanes[s-1])
+                  return
+              data=json.loads(PLAN.read_bytes())
+              initial=data['prior']
+              lanes=distribute(jobs,initial)
+              require(data['lanes']==lanes and set(initial.items())<=set(claims.items()),'Changed partition or original receipts')
+              expected=set(initial).union(*[set(a) for a in lanes])
+              if mode=='lane':
+                  require(s>0 and old==initial and set(claims)==set(initial)|set(lanes[s-1]),'Unexpected new receipts')
+                  print('::notice::Verified exclusive lane',s,summary(jobs,lanes[s-1]),flush=True)
+              elif mode=='merged':
+                  require(s==0 and set(old)==expected and claims==old,'Unexpected merged receipt set')
+                  print('::notice::Validated',len(old),'complete and disjoint modules. Final Lean checks',
+                        [m.rsplit('.',1)[-1] for m in jobs if m not in old],flush=True)
+              elif mode=='full':
+                  require(s==0 and set(old)==expected and set(claims)==set(jobs),'Missing module in full chart')
+                  # grid_delta packs everything when prior.json is absent. Keep the original
+                  # claims as a separate record, never change a single Lean object or receipt.
+                  (GRID/'prior.json').rename(Path('.lake/consumed-prior.json'))
+              elif mode=='archive':
+                  require(s==0 and not old and set(claims)==set(jobs),'Expected full chart')
+                  audit_archive(GRID,ARCHIVE)
+                  print('::notice::Audited full archive containing all',len(claims),'objects and receipts')
+              else:raise ValueError('Unexpected mode')
+          if __name__=='__main__':
+              try:main()
+              except Exception as exc:
+                  print('::error::'+' '.join(str(exc).split())[:920].replace('%','%25'),flush=True)
+                  raise
+          PYTHON
+          timeout --kill-after=45s 295m lake env python3 -B "$RUNNER_TEMP/grid_fork.py" prefix
+      - name: Validate lane coverage and pack only its verified objects
+        if: inputs.slot != 0
+        id: lane_result
+        run: |
+          set -euo pipefail
+          lake env python3 -B "$RUNNER_TEMP/grid_fork.py" lane
+          python3 -B handoff/grid_delta.py pack --dense
+          echo "digest=$(sha256sum .lake/grid.tar.zst | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Store the checked lane separately
+        if: inputs.slot != 0
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-pagefork-v1-${{ github.sha }}-6_2-${{ github.run_id }}-${{ inputs.slot }}-${{ github.run_attempt }}
+      - name: Restore lane 1
+        if: inputs.slot == 0
+        id: lane1
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-pagefork-v1-${{ github.sha }}-6_2-${{ github.run_id }}-1-${{ inputs.attempt1 }}
+          fail-on-cache-miss: true
+      - name: Check exact result and membership for lane 1
+        if: inputs.slot == 0
+        env:
+          HIT: ${{ steps.lane1.outputs.cache-hit }}
+          HASH: ${{ inputs.digest1 }}
+          ATTEMPT: ${{ inputs.attempt1 }}
+        run: |
+          set -euo pipefail
+          test "$HIT" = true
+          [[ "$ATTEMPT" =~ ^[1-9][0-9]*$ && "$HASH" =~ ^[0-9a-f]{64}$ ]]
+          test "$ATTEMPT" -le "$GITHUB_RUN_ATTEMPT"
+          echo "$HASH  .lake/grid.tar.zst" | sha256sum --check --strict
+          python3 -B handoff/grid_delta.py restore
+          python3 -B "$RUNNER_TEMP/grid_fork.py" received 1
+          mv .lake/grid.tar.zst "$RUNNER_TEMP/fork-1.tar.zst"
+      - name: Restore lane 2
+        if: inputs.slot == 0
+        id: lane2
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-pagefork-v1-${{ github.sha }}-6_2-${{ github.run_id }}-2-${{ inputs.attempt2 }}
+          fail-on-cache-miss: true
+      - name: Check exact result and membership for lane 2
+        if: inputs.slot == 0
+        env:
+          HIT: ${{ steps.lane2.outputs.cache-hit }}
+          HASH: ${{ inputs.digest2 }}
+          ATTEMPT: ${{ inputs.attempt2 }}
+        run: |
+          set -euo pipefail
+          test "$HIT" = true
+          [[ "$ATTEMPT" =~ ^[1-9][0-9]*$ && "$HASH" =~ ^[0-9a-f]{64}$ ]]
+          test "$ATTEMPT" -le "$GITHUB_RUN_ATTEMPT"
+          echo "$HASH  .lake/grid.tar.zst" | sha256sum --check --strict
+          python3 -B handoff/grid_delta.py restore
+          python3 -B "$RUNNER_TEMP/grid_fork.py" received 2
+          mv .lake/grid.tar.zst "$RUNNER_TEMP/fork-2.tar.zst"
+      - name: Restore lane 3
+        if: inputs.slot == 0
+        id: lane3
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-pagefork-v1-${{ github.sha }}-6_2-${{ github.run_id }}-3-${{ inputs.attempt3 }}
+          fail-on-cache-miss: true
+      - name: Check exact result and membership for lane 3
+        if: inputs.slot == 0
+        env:
+          HIT: ${{ steps.lane3.outputs.cache-hit }}
+          HASH: ${{ inputs.digest3 }}
+          ATTEMPT: ${{ inputs.attempt3 }}
+        run: |
+          set -euo pipefail
+          test "$HIT" = true
+          [[ "$ATTEMPT" =~ ^[1-9][0-9]*$ && "$HASH" =~ ^[0-9a-f]{64}$ ]]
+          test "$ATTEMPT" -le "$GITHUB_RUN_ATTEMPT"
+          echo "$HASH  .lake/grid.tar.zst" | sha256sum --check --strict
+          python3 -B handoff/grid_delta.py restore
+          python3 -B "$RUNNER_TEMP/grid_fork.py" received 3
+          mv .lake/grid.tar.zst "$RUNNER_TEMP/fork-3.tar.zst"
+      - name: Restore lane 4
+        if: inputs.slot == 0
+        id: lane4
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-pagefork-v1-${{ github.sha }}-6_2-${{ github.run_id }}-4-${{ inputs.attempt4 }}
+          fail-on-cache-miss: true
+      - name: Check exact result and membership for lane 4
+        if: inputs.slot == 0
+        env:
+          HIT: ${{ steps.lane4.outputs.cache-hit }}
+          HASH: ${{ inputs.digest4 }}
+          ATTEMPT: ${{ inputs.attempt4 }}
+        run: |
+          set -euo pipefail
+          test "$HIT" = true
+          [[ "$ATTEMPT" =~ ^[1-9][0-9]*$ && "$HASH" =~ ^[0-9a-f]{64}$ ]]
+          test "$ATTEMPT" -le "$GITHUB_RUN_ATTEMPT"
+          echo "$HASH  .lake/grid.tar.zst" | sha256sum --check --strict
+          python3 -B handoff/grid_delta.py restore
+          python3 -B "$RUNNER_TEMP/grid_fork.py" received 4
+          mv .lake/grid.tar.zst "$RUNNER_TEMP/fork-4.tar.zst"
+      - name: Restore lane 5
+        if: inputs.slot == 0
+        id: lane5
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-pagefork-v1-${{ github.sha }}-6_2-${{ github.run_id }}-5-${{ inputs.attempt5 }}
+          fail-on-cache-miss: true
+      - name: Check exact result and membership for lane 5
+        if: inputs.slot == 0
+        env:
+          HIT: ${{ steps.lane5.outputs.cache-hit }}
+          HASH: ${{ inputs.digest5 }}
+          ATTEMPT: ${{ inputs.attempt5 }}
+        run: |
+          set -euo pipefail
+          test "$HIT" = true
+          [[ "$ATTEMPT" =~ ^[1-9][0-9]*$ && "$HASH" =~ ^[0-9a-f]{64}$ ]]
+          test "$ATTEMPT" -le "$GITHUB_RUN_ATTEMPT"
+          echo "$HASH  .lake/grid.tar.zst" | sha256sum --check --strict
+          python3 -B handoff/grid_delta.py restore
+          python3 -B "$RUNNER_TEMP/grid_fork.py" received 5
+          mv .lake/grid.tar.zst "$RUNNER_TEMP/fork-5.tar.zst"
+      - name: Restore lane 6
+        if: inputs.slot == 0
+        id: lane6
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-pagefork-v1-${{ github.sha }}-6_2-${{ github.run_id }}-6-${{ inputs.attempt6 }}
+          fail-on-cache-miss: true
+      - name: Check exact result and membership for lane 6
+        if: inputs.slot == 0
+        env:
+          HIT: ${{ steps.lane6.outputs.cache-hit }}
+          HASH: ${{ inputs.digest6 }}
+          ATTEMPT: ${{ inputs.attempt6 }}
+        run: |
+          set -euo pipefail
+          test "$HIT" = true
+          [[ "$ATTEMPT" =~ ^[1-9][0-9]*$ && "$HASH" =~ ^[0-9a-f]{64}$ ]]
+          test "$ATTEMPT" -le "$GITHUB_RUN_ATTEMPT"
+          echo "$HASH  .lake/grid.tar.zst" | sha256sum --check --strict
+          python3 -B handoff/grid_delta.py restore
+          python3 -B "$RUNNER_TEMP/grid_fork.py" received 6
+          mv .lake/grid.tar.zst "$RUNNER_TEMP/fork-6.tar.zst"
+      - name: Restore lane 7
+        if: inputs.slot == 0
+        id: lane7
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-pagefork-v1-${{ github.sha }}-6_2-${{ github.run_id }}-7-${{ inputs.attempt7 }}
+          fail-on-cache-miss: true
+      - name: Check exact result and membership for lane 7
+        if: inputs.slot == 0
+        env:
+          HIT: ${{ steps.lane7.outputs.cache-hit }}
+          HASH: ${{ inputs.digest7 }}
+          ATTEMPT: ${{ inputs.attempt7 }}
+        run: |
+          set -euo pipefail
+          test "$HIT" = true
+          [[ "$ATTEMPT" =~ ^[1-9][0-9]*$ && "$HASH" =~ ^[0-9a-f]{64}$ ]]
+          test "$ATTEMPT" -le "$GITHUB_RUN_ATTEMPT"
+          echo "$HASH  .lake/grid.tar.zst" | sha256sum --check --strict
+          python3 -B handoff/grid_delta.py restore
+          python3 -B "$RUNNER_TEMP/grid_fork.py" received 7
+          mv .lake/grid.tar.zst "$RUNNER_TEMP/fork-7.tar.zst"
+      - name: Restore lane 8
+        if: inputs.slot == 0
+        id: lane8
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-pagefork-v1-${{ github.sha }}-6_2-${{ github.run_id }}-8-${{ inputs.attempt8 }}
+          fail-on-cache-miss: true
+      - name: Check exact result and membership for lane 8
+        if: inputs.slot == 0
+        env:
+          HIT: ${{ steps.lane8.outputs.cache-hit }}
+          HASH: ${{ inputs.digest8 }}
+          ATTEMPT: ${{ inputs.attempt8 }}
+        run: |
+          set -euo pipefail
+          test "$HIT" = true
+          [[ "$ATTEMPT" =~ ^[1-9][0-9]*$ && "$HASH" =~ ^[0-9a-f]{64}$ ]]
+          test "$ATTEMPT" -le "$GITHUB_RUN_ATTEMPT"
+          echo "$HASH  .lake/grid.tar.zst" | sha256sum --check --strict
+          python3 -B handoff/grid_delta.py restore
+          python3 -B "$RUNNER_TEMP/grid_fork.py" received 8
+          mv .lake/grid.tar.zst "$RUNNER_TEMP/fork-8.tar.zst"
+      - name: Restore lane 9
+        if: inputs.slot == 0
+        id: lane9
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-pagefork-v1-${{ github.sha }}-6_2-${{ github.run_id }}-9-${{ inputs.attempt9 }}
+          fail-on-cache-miss: true
+      - name: Check exact result and membership for lane 9
+        if: inputs.slot == 0
+        env:
+          HIT: ${{ steps.lane9.outputs.cache-hit }}
+          HASH: ${{ inputs.digest9 }}
+          ATTEMPT: ${{ inputs.attempt9 }}
+        run: |
+          set -euo pipefail
+          test "$HIT" = true
+          [[ "$ATTEMPT" =~ ^[1-9][0-9]*$ && "$HASH" =~ ^[0-9a-f]{64}$ ]]
+          test "$ATTEMPT" -le "$GITHUB_RUN_ATTEMPT"
+          echo "$HASH  .lake/grid.tar.zst" | sha256sum --check --strict
+          python3 -B handoff/grid_delta.py restore
+          python3 -B "$RUNNER_TEMP/grid_fork.py" received 9
+          mv .lake/grid.tar.zst "$RUNNER_TEMP/fork-9.tar.zst"
+      - name: Restore lane 10
+        if: inputs.slot == 0
+        id: lane10
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-pagefork-v1-${{ github.sha }}-6_2-${{ github.run_id }}-10-${{ inputs.attempt10 }}
+          fail-on-cache-miss: true
+      - name: Check exact result and membership for lane 10
+        if: inputs.slot == 0
+        env:
+          HIT: ${{ steps.lane10.outputs.cache-hit }}
+          HASH: ${{ inputs.digest10 }}
+          ATTEMPT: ${{ inputs.attempt10 }}
+        run: |
+          set -euo pipefail
+          test "$HIT" = true
+          [[ "$ATTEMPT" =~ ^[1-9][0-9]*$ && "$HASH" =~ ^[0-9a-f]{64}$ ]]
+          test "$ATTEMPT" -le "$GITHUB_RUN_ATTEMPT"
+          echo "$HASH  .lake/grid.tar.zst" | sha256sum --check --strict
+          python3 -B handoff/grid_delta.py restore
+          python3 -B "$RUNNER_TEMP/grid_fork.py" received 10
+          mv .lake/grid.tar.zst "$RUNNER_TEMP/fork-10.tar.zst"
+      - name: Restore lane 11
+        if: inputs.slot == 0
+        id: lane11
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-pagefork-v1-${{ github.sha }}-6_2-${{ github.run_id }}-11-${{ inputs.attempt11 }}
+          fail-on-cache-miss: true
+      - name: Check exact result and membership for lane 11
+        if: inputs.slot == 0
+        env:
+          HIT: ${{ steps.lane11.outputs.cache-hit }}
+          HASH: ${{ inputs.digest11 }}
+          ATTEMPT: ${{ inputs.attempt11 }}
+        run: |
+          set -euo pipefail
+          test "$HIT" = true
+          [[ "$ATTEMPT" =~ ^[1-9][0-9]*$ && "$HASH" =~ ^[0-9a-f]{64}$ ]]
+          test "$ATTEMPT" -le "$GITHUB_RUN_ATTEMPT"
+          echo "$HASH  .lake/grid.tar.zst" | sha256sum --check --strict
+          python3 -B handoff/grid_delta.py restore
+          python3 -B "$RUNNER_TEMP/grid_fork.py" received 11
+          mv .lake/grid.tar.zst "$RUNNER_TEMP/fork-11.tar.zst"
+      - name: Restore lane 12
+        if: inputs.slot == 0
+        id: lane12
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-pagefork-v1-${{ github.sha }}-6_2-${{ github.run_id }}-12-${{ inputs.attempt12 }}
+          fail-on-cache-miss: true
+      - name: Check exact result and membership for lane 12
+        if: inputs.slot == 0
+        env:
+          HIT: ${{ steps.lane12.outputs.cache-hit }}
+          HASH: ${{ inputs.digest12 }}
+          ATTEMPT: ${{ inputs.attempt12 }}
+        run: |
+          set -euo pipefail
+          test "$HIT" = true
+          [[ "$ATTEMPT" =~ ^[1-9][0-9]*$ && "$HASH" =~ ^[0-9a-f]{64}$ ]]
+          test "$ATTEMPT" -le "$GITHUB_RUN_ATTEMPT"
+          echo "$HASH  .lake/grid.tar.zst" | sha256sum --check --strict
+          python3 -B handoff/grid_delta.py restore
+          python3 -B "$RUNNER_TEMP/grid_fork.py" received 12
+          mv .lake/grid.tar.zst "$RUNNER_TEMP/fork-12.tar.zst"
+      - name: Validate the disjoint union and complete the original Lean proof
+        if: inputs.slot == 0
+        run: |
+          set -euo pipefail
+          ulimit -n 16384 2>/dev/null || true
+          lake env python3 -B "$RUNNER_TEMP/grid_fork.py" merged
+          timeout --kill-after=45s 285m lake env python3 -B handoff/ci_grid.py all .lake/grid \
+            --jobs 2 --pool 8600 --memory 5300 --solo-memory 10900 --timeout 14400
+      - name: Verify the assembled chart again or request the next window
+        if: inputs.slot == 0
+        run: |
+          set -euo pipefail
+          ulimit -n 16384 2>/dev/null || true
+          lake env python3 -B handoff/ci_grid.py verify .lake/grid --jobs 1 --memory 10900
+          lake env python3 -B "$RUNNER_TEMP/grid_fork.py" full
+      - name: Confirm the full chart and all axiom checks passed
+        if: inputs.slot == 0
+        run: echo "Verified 1319 Lean modules, both axiom reports and the exact singleton index for 6/2"
+      - name: Package and audit the complete chart once
+        if: inputs.slot == 0
+        run: |
+          set -euo pipefail
+          python3 -B handoff/grid_delta.py pack --dense
+          total=$(stat -c%s .lake/grid.tar.zst)
+          echo "::notice::Full archive $total of 277000000 bytes"
+          test "$total" -le 277000000
+          lake env python3 -B "$RUNNER_TEMP/grid_fork.py" archive
+      - name: Save a distinct checkpoint for this window
+        if: inputs.slot == 0
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-pressurepage-v1-${{ github.sha }}-6_2-${{ github.run_id }}-1-${{ github.run_attempt }}
