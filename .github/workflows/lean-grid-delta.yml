@@ -1,0 +1,180 @@
+name: Lean incremental check
+
+on:
+  workflow_call:
+    inputs:
+      chart:
+        type: number
+        required: true
+      batch:
+        type: string
+        required: true
+      attempt:
+        type: number
+        required: true
+    outputs:
+      complete:
+        description: True only after checking the whole chart and the exact singleton index
+        value: ${{ jobs.prove.outputs.complete }}
+
+permissions:
+  contents: read
+
+jobs:
+  prove:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/codex/lean-ci'
+    outputs:
+      complete: ${{ steps.verify.outputs.complete }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    defaults:
+      run:
+        working-directory: lean formalization/upper
+        shell: bash
+    env:
+      CHART: ${{ inputs.chart }}
+      BATCH: ${{ inputs.batch }}
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      LEAN_NUM_THREADS: "2"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: lean formalization/upper
+      - name: Install Lean 4.24.0
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 4 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+          df -h .
+      - name: Regenerate the Lean proof from its checked input
+        run: |
+          set -euo pipefail
+          python3 -m pip install --target "$RUNNER_TEMP/gridpy" --only-binary=:all: 'numpy==1.26.2'
+          export PYTHONPATH="$RUNNER_TEMP/gridpy"
+          sha256sum --check "handoff/ci_$BATCH.sha256"
+          cat handoff/grid/StarBatch6_${CHART}.part* > .lake-input.lean.gz
+          python3 -B handoff/rank6_grid.py "$CHART" --source .lake-input.lean.gz --output .lake/grid
+          python3 -B handoff/ci_grid.py stats .lake/grid
+      - name: Fetch the required mathlib modules
+        run: python3 -B handoff/ci_grid.py dependencies .lake/grid
+      - name: Restore the shared Lean imports
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        continue-on-error: true
+        with:
+          path: lean formalization/upper/.lake/build
+          key: lean-linux-4.24.0-common-d5f6129f7
+      - name: Compile the common Lean imports
+        run: python3 -B handoff/ci_grid.py common .lake/grid
+      - name: Fetch window 1
+        if: inputs.attempt > 1
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-delta-v1-${{ github.sha }}-${{ inputs.chart }}-${{ github.run_id }}-1-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+          restore-keys: |
+            levine-delta-v1-${{ github.sha }}-${{ inputs.chart }}-${{ github.run_id }}-1-
+      - name: Check the manifest and restore window 1
+        if: inputs.attempt > 1
+        run: |
+          set -euo pipefail
+          python3 -B handoff/grid_delta.py restore
+          mv .lake/grid.tar.zst "$RUNNER_TEMP/previous-1.tar.zst"
+      - name: Fetch window 2
+        if: inputs.attempt > 2
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-delta-v1-${{ github.sha }}-${{ inputs.chart }}-${{ github.run_id }}-2-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+          restore-keys: |
+            levine-delta-v1-${{ github.sha }}-${{ inputs.chart }}-${{ github.run_id }}-2-
+      - name: Check the manifest and restore window 2
+        if: inputs.attempt > 2
+        run: |
+          set -euo pipefail
+          python3 -B handoff/grid_delta.py restore
+          mv .lake/grid.tar.zst "$RUNNER_TEMP/previous-2.tar.zst"
+      - name: Count recovered module receipts
+        id: restore
+        run: |
+          set -euo pipefail
+          mkdir -p .lake/grid/cache
+          count=$(find .lake/grid/cache -type f -name '*.json' | wc -l | tr -d ' ')
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+      - name: Check the chart in ordinary Lean for up to 285 minutes
+        id: proof
+        run: |
+          set -euo pipefail
+          (
+            while true; do
+              used=$(grep -E 'MemAvailable|SwapFree' /proc/meminfo | tr '\n' ' ')
+              count=$(find .lake/grid/cache -type f -name '*.json' 2>/dev/null | wc -l) || count=0
+              echo "::notice::Chart $CHART has $count module receipts, $used"
+              sleep 240
+            done
+          ) &
+          monitor=$!
+          trap 'kill "$monitor" 2>/dev/null || true' EXIT
+          status=0
+          timeout --kill-after=45s 285m lake env python3 -B handoff/ci_grid.py all .lake/grid \
+            --jobs 2 --pool 9700 --memory 5600 --timeout 14400 || status=$?
+          case "$status" in
+            0) echo "finished=true" >> "$GITHUB_OUTPUT" ;;
+            124)
+              echo "finished=false" >> "$GITHUB_OUTPUT"
+              echo "::notice::The 285-minute check stopped. This chart still requires a complete Lean audit."
+              ;;
+            *) exit "$status" ;;
+          esac
+      - name: Verify the assembled chart again or request the next window
+        id: verify
+        env:
+          FINISHED: ${{ steps.proof.outputs.finished }}
+          PREVIOUS: ${{ steps.restore.outputs.count }}
+        run: |
+          set -euo pipefail
+          count=$(find .lake/grid/cache -type f -name '*.json' | wc -l | tr -d ' ')
+          echo "Previous receipts $PREVIOUS, current receipts $count"
+          if test "$FINISHED" = true; then
+            lake env python3 -B handoff/ci_grid.py verify .lake/grid --jobs 2 --memory 5600
+            echo "complete=true" >> "$GITHUB_OUTPUT"
+          else
+            if test "$count" -le "$PREVIOUS"; then
+              echo "::error::No module completed. Inspect the blocking module before retrying."
+              exit 1
+            fi
+            echo "complete=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Confirm the full chart and all axiom checks passed
+        if: steps.verify.outputs.complete == 'true'
+        run: echo "Lean verified every module and both axiom reports for chart $CHART"
+      - name: Package only objects and receipts completed in this window
+        id: pack
+        if: always() && !cancelled() && steps.restore.outcome == 'success'
+        env:
+          PRIOR_COUNT: ${{ steps.restore.outputs.count }}
+        run: |
+          set -euo pipefail
+          count=$(find .lake/grid/cache -type f -name '*.json' | wc -l | tr -d ' ')
+          test "$count" -gt "$PRIOR_COUNT" || exit 0
+          python3 -B handoff/grid_delta.py pack
+          echo "fits=true" >> "$GITHUB_OUTPUT"
+      - name: Save a distinct checkpoint for this window
+        if: always() && !cancelled() && steps.pack.outputs.fits == 'true'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-delta-v1-${{ github.sha }}-${{ inputs.chart }}-${{ github.run_id }}-${{ inputs.attempt }}-${{ github.run_attempt }}
+      - name: Reject incomplete final results
+        if: inputs.attempt == 3 && steps.verify.outputs.complete != 'true'
+        run: |
+          echo "::error::The final window stopped short. Retain the disjoint checkpoints for a longer follow-up run."
+          exit 1

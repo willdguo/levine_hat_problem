@@ -1,0 +1,38 @@
+name: Lean extended giantgrid
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/lean-ci]
+    paths: ["lean formalization/upper/handoff/ci_giantgrid.sha256"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  chart_2_window_1:
+    uses: ./.github/workflows/lean-grid-delta.yml
+    with:
+      chart: 2
+      batch: giantgrid
+      attempt: 1
+  chart_2_window_2:
+    needs: chart_2_window_1
+    if: needs.chart_2_window_1.result == 'success' && needs.chart_2_window_1.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-grid-delta.yml
+    with:
+      chart: 2
+      batch: giantgrid
+      attempt: 2
+  chart_2_window_3:
+    needs: chart_2_window_2
+    if: needs.chart_2_window_2.result == 'success' && needs.chart_2_window_2.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-grid-delta.yml
+    with:
+      chart: 2
+      batch: giantgrid
+      attempt: 3
