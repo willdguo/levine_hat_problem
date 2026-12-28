@@ -115,11 +115,12 @@ def star_parts(key, pool):
     require(all(row.startswith('  ⟨') and row.endswith('⟩') for row in entries),
             'Unexpected pool entries')
     labels = []
-    for i in range(0,len(entries),POOL_ROWS):
+    width = 14 if key in SMALL else POOL_ROWS
+    for i in range(0,len(entries),width):
         label = f'starGroup{i}'
         labels.append(label)
-        rows = ',\n'.join(entries[i:i+POOL_ROWS])
-        yield f'Stars{i//POOL_ROWS:03}', f'''noncomputable def {label} : Star.Pool := ⟨[
+        rows = ',\n'.join(entries[i:i+width])
+        yield f'Stars{i//width:03}', f'''noncomputable def {label} : Star.Pool := ⟨[
 {rows}]⟩
 theorem {label}_ok : {label}.fast 5 {key} = true := by kernel_check_true
 '''
@@ -189,6 +190,56 @@ theorem page{y} : Segment checkPage {y} {y+1} :=
 '''
 
 
+# Keep the independent proof declarations small on memory-limited runners.
+SMALL = {1621, 572, 2719, 715}
+
+
+def split_plan(key, source, cap=16):
+    marker='noncomputable def plan : Plan := ⟨'
+    start = source.index(marker)
+    info, body = source[start+len(marker):].split(', [\n',1)
+    assert info.isdecimal()
+    rows, tail = body.split(']⟩\n',1)
+    entries=rows.split(',\n')
+    assert all(row.startswith('  ⟨') and row.endswith('⟩') for row in entries)
+    old = f'theorem valid : fastValid 5 {key} plan = true := by kernel_check_true'
+    assert tail.strip().startswith(old)
+    text=source[:start]
+    groups=[]
+    for i in range(0,len(entries),cap):
+        name=f'pricesAt{i}'
+        entry=',\n'.join(entries[i:i+cap])
+        text+=f'''noncomputable def {name} : List PhysicalCutMasks.Exterior.Certificate := [
+{entry}]
+theorem {name}_ok : {name}.all (shape 5 (fastColumn 5 {key})) = true :=
+  by kernel_check_true
+
+'''
+        groups.append(name)
+    text+=marker+info+', '+' ++ '.join(groups)+'⟩\n'
+    proofs=', '.join(name+'_ok' for name in groups)
+    return text+tail.replace(old, f'''theorem valid : fastValid 5 {key} plan = true := by
+  unfold fastValid
+  apply Bool.and_eq_true_iff.mpr
+  constructor
+  · decide +kernel
+  · simp only [plan, List.all_append, {proofs}, Bool.and_self]''',1)
+
+
+def plan_pieces(key, prefix, source, common, finish):
+    """The final proof preserves the lower bound and the ordered price list."""
+    text=split_plan(key, source)
+    head,body=text.split('noncomputable def pricesAt0 ',1)
+    chunks,tail=('noncomputable def pricesAt0 '+body).split('noncomputable def plan :',1)
+    names=[]
+    for n,chunk in enumerate(re.split(r'(?m)(?=^noncomputable def pricesAt)',chunks.strip())[1:]):
+        label=prefix+f'PlanGroup{n:03}'
+        yield label,head+chunk.rstrip()+'\n'+finish
+        names.append(label)
+    require(names and len(names)==chunks.count('noncomputable def pricesAt'),'Price grouping failed')
+    yield prefix+'Plan',lines(names)+common+'noncomputable def plan :'+tail
+
+
 def modules(key, source):
     """Yield a topologically sorted family of (module, source) pairs."""
     ns, head, src = unpack(key, source)
@@ -204,7 +255,11 @@ def modules(key, source):
             'Unexpected star proof')
     common = src[:a]
     top = head+'\n\n'+common
-    yield prefix+'Plan',top+public(src[a:b]+src[c:d])+finish
+    plan = top+public(src[a:b]+src[c:d])+finish
+    if key in SMALL:
+        yield from plan_pieces(key,prefix,plan,common,finish)
+    else:
+        yield prefix+'Plan',plan
     stars = []
     for tag,text in star_parts(key,src[b:c]):
         if tag == 'Pool':
@@ -228,7 +283,8 @@ def modules(key, source):
     end = ''.join(f'end {s}\n' for s in reversed(nested))+finish
     yield prefix+'Rates',top+public(rate)+end
     packets = []
-    for i,block in enumerate(groups(packet_fragments(src[f:g]),PACKET_KIB,12)):
+    kib, count = (320,4) if key in SMALL else (PACKET_KIB,12)
+    for i,block in enumerate(groups(packet_fragments(src[f:g]),kib,count)):
         name = prefix+f'Packets{i:03}'
         packets.append(name)
         yield name,lines([prefix+'Rates'])+packet_head+public(block)+end
