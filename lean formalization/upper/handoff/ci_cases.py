@@ -1,7 +1,7 @@
 """Check the selected Lean chart modules from the upper project directory.
 
-The Linux runner starts without any local Levine build products. Only
-mathlib and its dependencies may use the upstream Lean cache.
+The runner may restore the common imports from a previous build. Lake
+checks the dependencies before the individual chart proofs are used.
 """
 import argparse
 from collections import deque
@@ -131,12 +131,18 @@ def join():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['dependencies', 'common', 'check', 'join'])
+    parser.add_argument('mode', choices=['dependencies', 'common', 'check', 'join', 'objects'])
     parser.add_argument('--start', type=int, default=0)
     parser.add_argument('--stop', type=int, default=len(CASES))
     args = parser.parse_args()
     if len(CASES) != int(os.environ['CASES_PER_SHARD']):
         sys.exit('Workflow and manifest disagree on case count')
+    if args.mode == 'objects':
+        for module in MODULES:
+            obj = Path('.lake/build/lib/lean') / source(module).with_suffix('.olean')
+            if not obj.is_file():
+                sys.exit(f'Missing Lean output {obj}')
+            print(obj)
     if args.mode == 'dependencies':
         run('lean', '--version')
         run('lake', 'exe', 'cache', 'get', *dependencies())
