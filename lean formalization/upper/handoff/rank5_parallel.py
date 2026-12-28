@@ -242,6 +242,36 @@ def plan_pieces(key, prefix, source, common, finish):
     yield prefix+'Plan',lines(names)+common+'noncomputable def plan :'+tail
 
 
+def image_proofs(raw):
+    """Replace each shared reduction with the original test for each image."""
+    expected = {}
+    for piece in raw:
+        if not piece.strip():
+            continue
+        if piece.startswith(THM + 'shared'):
+            group = re.match(THM + r'(shared\d+) :', piece)
+            require(group and piece.rstrip().endswith('= true := by kernel_check_true'),
+                    'Unexpected shared image proof')
+            tests = re.findall(r'LocalDoubleCut\.FiveFrame\.test grid5\.rotate \d+ frames\d+ entry\d+\n'
+                               r'      \(pool\.extend plan \d+\) guard \d+', piece)
+            require(len(tests) == piece.count('&&') + 1, 'Unexpected shared test')
+            for test in tests:
+                require(test not in expected, 'Duplicate shared image')
+                expected[test] = group[1]
+            continue
+        if re.search(r'\bshared\d+\b', piece):
+            goal, sep, rest = piece.partition(' = true := by exact ')
+            test = goal.split(':', 1)[1].strip()
+            line, newline, remainder = rest.partition('\n')
+            target = expected.pop(test, None)
+            require(sep and newline and target and re.findall(r'\bshared\d+\b', line) == [target],
+                    'Mismatched shared image')
+            piece = goal + ' = true := by kernel_check_true\n' + remainder
+        require(not re.search(r'\bshared\d+\b', piece), 'Unresolved shared image')
+        yield piece
+    require(not expected, 'Missing shared image proof')
+
+
 def modules(key, source):
     """Yield a topologically sorted family of (module, source) pairs."""
     ns, head, src = unpack(key, source)
@@ -327,17 +357,9 @@ def modules(key, source):
         name = prefix+f'Tables{i:03}'
         yield name,lines([previous])+common+public(text)+finish
         previous = name
-    proof_groups = []
     raw = re.split(r'(?m)(?=^private theorem (?:ok|shared)\d+ )',tail[start.start():])
-    for piece in raw:
-        if not piece.strip():
-            continue
-        if piece.startswith(THM+'ok') and re.search(r'\bshared\d+\b',piece):
-            proof_groups[-1] += piece
-        else:
-            proof_groups.append(piece)
     proper = []
-    for i,pieces in enumerate(groups(proof_groups,320,3)):
+    for i,pieces in enumerate(groups(image_proofs(raw),320,3)):
         name = prefix+f'Proper{i:03}'
         proper.append(name)
         yield name,lines([previous])+common+public(pieces)+finish
