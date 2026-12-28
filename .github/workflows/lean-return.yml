@@ -1,0 +1,97 @@
+name: Lean return checks
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/lean-ci]
+    paths: ["lean formalization/upper/handoff/ci_return.txt"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    defaults:
+      run:
+        working-directory: lean formalization/upper
+        shell: bash
+    env:
+      CASE_SHARD: ${{ matrix.shard }}
+      CASE_SHARDS: "6"
+      CASES_PER_SHARD: "24"
+      LEAN_NUM_THREADS: "2"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: lean formalization/upper
+      - name: Install Lean 4.24.0
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 4 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+          df -h .
+      - name: Fetch the required mathlib modules
+        run: python3 handoff/ci_return.py dependencies
+      - name: Restore the shared Lean imports
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        continue-on-error: true
+        with:
+          path: lean formalization/upper/.lake/build
+          key: lean-linux-4.24.0-common-d5f6129f7
+      - name: Compile the common Lean imports
+        id: common
+        run: python3 handoff/ci_return.py common
+      - name: Check charts 1 through 4 and their axioms
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: lake env python3 -B handoff/ci_return.py check --start 0 --stop 4
+      - name: Check charts 5 through 8 and their axioms
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: lake env python3 -B handoff/ci_return.py check --start 4 --stop 8
+      - name: Check charts 9 through 12 and their axioms
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: lake env python3 -B handoff/ci_return.py check --start 8 --stop 12
+      - name: Check charts 13 through 16 and their axioms
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: lake env python3 -B handoff/ci_return.py check --start 12 --stop 16
+      - name: Check charts 17 through 20 and their axioms
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: lake env python3 -B handoff/ci_return.py check --start 16 --stop 20
+      - name: Check charts 21 through 24 and their axioms
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: lake env python3 -B handoff/ci_return.py check --start 20 --stop 24
+      - name: Verify the combined index and exact set of 24 archive IDs
+        run: python3 handoff/ci_return.py join
+      - name: Save the object digests and compress the checked modules
+        id: pack
+        run: |
+          set -euo pipefail
+          python3 handoff/ci_return.py objects > .lake/objects
+          xargs sha256sum < .lake/objects > .lake/objects.sha256
+          tar -cf - -T .lake/objects .lake/objects.sha256 | zstd -5 -T2 -o .lake/return.tar.zst
+          if test "$(stat -c%s .lake/return.tar.zst)" -lt 62000000; then
+            echo "fits=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Save the verified objects for integration
+        if: steps.pack.outputs.fits == 'true'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: lean formalization/upper/.lake/return.tar.zst
+          key: levine-return-v1-${{ matrix.shard }}
