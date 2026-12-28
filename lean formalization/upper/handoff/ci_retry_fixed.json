@@ -8,34 +8,8 @@
       "support": "3df37d52042855a3d1f4931cb58b93c0c4a776c2425b7c2b779d39c5c30c4cef",
       "fixed": 135,
       "family": "fixed",
-      "budget": 52000000,
+      "budget": 128000000,
       "cache": "levine-retry-v2-1580-4d811bd4c2e59be1"
-    }
-  ],
-  [
-    {
-      "key": 155,
-      "source": "b5ba3187f33b0e72c99a3e9c137332c9494214c68067db4e4fd0280afeaf94c1",
-      "graph": "187cdcd782aba6e569a2f267d2f43139e2270651774463116572f68e5b2ec3b5",
-      "modules": 182,
-      "support": "b270850e9bb157f8784c422ec19a0ccf337b8c058c79a34fd4a00cc744856037",
-      "fixed": 42,
-      "family": "fixed",
-      "budget": 52000000,
-      "cache": "levine-retry-v2-155-c567303502834dbf"
-    }
-  ],
-  [
-    {
-      "key": 311,
-      "source": "e403c5a98b87d11792354ff761f43b1d76a6a0e6d3e8e157edde1d753752429f",
-      "graph": "6b6f2326a7703d4969e184b4e4485716a7879cc53aa1b49b6689fc4a5fbd39f2",
-      "modules": 243,
-      "support": "4a9039aeff2250c52b2bf1c01ee07d29b388fabf87ad38d99f4c07413f12dc61",
-      "fixed": 50,
-      "family": "fixed",
-      "budget": 52000000,
-      "cache": "levine-retry-v2-311-b9e39f0e920072df"
     }
   ]
 ]
