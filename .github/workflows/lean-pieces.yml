@@ -1,4 +1,4 @@
-name: Lean checkpointed recovery seven
+name: Lean book proof prelude
 on:
   push:
     branches: [codex/lean-ci]
@@ -6,11 +6,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: lean-checkpoints-seven
+  group: lean-checkpoints-book
   cancel-in-progress: false
 jobs:
   part0:
-    name: piece (seven 0)
+    name: piece (book 0)
     if: github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 345
@@ -19,7 +19,7 @@ jobs:
         working-directory: lean formalization/upper
         shell: bash
     env:
-      PIECE_GROUP: seven
+      PIECE_GROUP: book
       PIECE_INDEX: "0"
       SPLIT_GROUPS: ""
       LEAN_NUM_THREADS: "1"
@@ -36,12 +36,12 @@ jobs:
         timeout-minutes: 5
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
-          path: lean formalization/upper/.lake/piece-seven-0.tar.zst
-          key: levine-piece-v1-seven-0-74ecf4fe2745443bb558847d474906894e393f1ac47eeee535acc902a7be5589
+          path: lean formalization/upper/.lake/piece-book-0.tar.zst
+          key: levine-piece-v1-book-0-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
           lookup-only: true
       - name: Confirm existing checkpoint
         if: steps.existing.outputs.cache-hit == 'true'
-        run: echo "::notice::Exact seven piece 0 already retained."
+        run: echo "::notice::Exact book piece 0 already retained."
       - name: Restore checked base
         if: steps.existing.outputs.cache-hit != 'true'
         id: base
@@ -66,19 +66,19 @@ jobs:
       - name: Verify prerequisites and fetch external imports
         if: steps.existing.outputs.cache-hit != 'true'
         timeout-minutes: 40
-        run: python3 -u -B handoff/ci_piece.py prepare
+        run: python3 -u -B handoff/ci_book.py prepare
       - name: Compile each module and validate the checkpoint
         if: steps.existing.outputs.cache-hit != 'true'
-        run: lake env python3 -u -B handoff/ci_piece.py verify
+        run: lake env python3 -u -B handoff/ci_book.py verify
       - name: Save verified checkpoint
         if: steps.existing.outputs.cache-hit != 'true'
         timeout-minutes: 12
         uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
         with:
-          path: lean formalization/upper/.lake/piece-seven-0.tar.zst
-          key: levine-piece-v1-seven-0-74ecf4fe2745443bb558847d474906894e393f1ac47eeee535acc902a7be5589
+          path: lean formalization/upper/.lake/piece-book-0.tar.zst
+          key: levine-piece-v1-book-0-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
   part1:
-    name: piece (seven 1)
+    name: piece (book 1)
     needs: part0
     if: github.event.repository.private == false
     runs-on: ubuntu-24.04
@@ -88,7 +88,7 @@ jobs:
         working-directory: lean formalization/upper
         shell: bash
     env:
-      PIECE_GROUP: seven
+      PIECE_GROUP: book
       PIECE_INDEX: "1"
       SPLIT_GROUPS: ""
       LEAN_NUM_THREADS: "1"
@@ -105,12 +105,12 @@ jobs:
         timeout-minutes: 5
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
-          path: lean formalization/upper/.lake/piece-seven-1.tar.zst
-          key: levine-piece-v1-seven-1-74ecf4fe2745443bb558847d474906894e393f1ac47eeee535acc902a7be5589
+          path: lean formalization/upper/.lake/piece-book-1.tar.zst
+          key: levine-piece-v1-book-1-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
           lookup-only: true
       - name: Confirm existing checkpoint
         if: steps.existing.outputs.cache-hit == 'true'
-        run: echo "::notice::Exact seven piece 1 already retained."
+        run: echo "::notice::Exact book piece 1 already retained."
       - name: Restore checked base
         if: steps.existing.outputs.cache-hit != 'true'
         id: base
@@ -120,21 +120,21 @@ jobs:
           path: lean formalization/upper/.lake/foundation-base.tar.zst
           key: levine-foundation-base-v1-${{ hashFiles('lean formalization/upper/handoff/ci_base.tsv', 'lean formalization/upper/handoff/ci_foundation.py') }}
           fail-on-cache-miss: true
-      - name: Restore checked seven0
+      - name: Restore checked book0
         if: steps.existing.outputs.cache-hit != 'true'
-        id: seven0
+        id: book0
         timeout-minutes: 10
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
-          path: lean formalization/upper/.lake/piece-seven-0.tar.zst
-          key: levine-piece-v1-seven-0-74ecf4fe2745443bb558847d474906894e393f1ac47eeee535acc902a7be5589
+          path: lean formalization/upper/.lake/piece-book-0.tar.zst
+          key: levine-piece-v1-book-0-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
           fail-on-cache-miss: true
       - name: Require exact checkpoint hits and install pinned Lean
         if: steps.existing.outputs.cache-hit != 'true'
         timeout-minutes: 12
         run: |
           test "${{ steps.base.outputs.cache-hit }}" = true
-          test "${{ steps.seven0.outputs.cache-hit }}" = true
+          test "${{ steps.book0.outputs.cache-hit }}" = true
           test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
           archive="$RUNNER_TEMP/lean.tar.zst"
           curl --fail --location --retry 4 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
@@ -145,14 +145,14 @@ jobs:
       - name: Verify prerequisites and fetch external imports
         if: steps.existing.outputs.cache-hit != 'true'
         timeout-minutes: 40
-        run: python3 -u -B handoff/ci_piece.py prepare
+        run: python3 -u -B handoff/ci_book.py prepare
       - name: Compile each module and validate the checkpoint
         if: steps.existing.outputs.cache-hit != 'true'
-        run: lake env python3 -u -B handoff/ci_piece.py verify
+        run: lake env python3 -u -B handoff/ci_book.py verify
       - name: Save verified checkpoint
         if: steps.existing.outputs.cache-hit != 'true'
         timeout-minutes: 12
         uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
         with:
-          path: lean formalization/upper/.lake/piece-seven-1.tar.zst
-          key: levine-piece-v1-seven-1-74ecf4fe2745443bb558847d474906894e393f1ac47eeee535acc902a7be5589
+          path: lean formalization/upper/.lake/piece-book-1.tar.zst
+          key: levine-piece-v1-book-1-faad0c806718fc3272b62f0dd88f95c3df603e81a57190cbaf936f149f5dddc1
