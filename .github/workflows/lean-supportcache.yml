@@ -1,0 +1,61 @@
+name: Lean Linux supplemental proofs
+on:
+  push:
+    branches: [codex/lean-ci]
+    paths: ["lean formalization/upper/handoff/ci_supportcache.tsv"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: verify (supportcache)
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    defaults:
+      run:
+        shell: bash
+        working-directory: lean formalization/upper
+    env:
+      LEAN_NUM_THREADS: "1"
+      MALLOC_ARENA_MAX: "2"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      SEGMENT_DOWNLOAD_TIMEOUT_MINS: "3"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        timeout-minutes: 12
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: lean formalization/upper
+      - name: Check pinned support sources
+        run: echo "b12e86b20e509950ea1387c250c07926c9437c0cb72f8c4eb17a34c1e109ed91  handoff/ci_supportcache.tsv" | sha256sum --check
+      - name: Restore exact checked foundation base
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        timeout-minutes: 12
+        id: base
+        with:
+          path: lean formalization/upper/.lake/foundation-base.tar.zst
+          key: levine-foundation-base-v1-a3d59d8faf642f8b89036b1099e8b9c05a1ccbea5bbb96d8a9a12459706d6c39
+          fail-on-cache-miss: true
+      - name: Require exact foundation base
+        run: test "${{ steps.base.outputs.cache-hit }}" = true
+      - name: Install the pinned Lean toolchain
+        timeout-minutes: 12
+        run: |
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --max-time 400 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Verify all base hashes and fetch external imports
+        timeout-minutes: 40
+        run: python3 -u -B handoff/ci_supportcache.py prepare
+      - name: Build and validate all 316 supplemental modules
+        run: lake env python3 -u -B handoff/ci_supportcache.py verify
+      - name: Save verified supplemental archive
+        timeout-minutes: 12
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/foundation-support.tar.zst
+          key: levine-supportcache-v1-${{ github.sha }}-b12e86b20e509950ea1387c250c07926c9437c0cb72f8c4eb17a34c1e109ed91
