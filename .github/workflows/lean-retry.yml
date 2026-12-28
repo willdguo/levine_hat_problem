@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        case: [154, 928, 451, 271, 892, 1670, 1724, 681, 195, 1133, 54, 119]
+        case: [398, 544, 401, 658, 14, 578, 223, 1772]
     runs-on: ubuntu-24.04
     timeout-minutes: 345
     defaults:
