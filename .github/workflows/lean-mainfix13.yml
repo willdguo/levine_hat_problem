@@ -1,0 +1,108 @@
+name: Lean main chart recovery 13
+
+on:
+  push:
+    branches: [codex/lean-ci]
+    paths: [".github/workflows/lean-mainfix13.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        shard: [13]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    defaults:
+      run:
+        working-directory: lean formalization/upper
+        shell: bash
+    env:
+      MAIN_SHARD: ${{ matrix.shard }}
+      LEAN_NUM_THREADS: "2"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lean formalization/upper/
+            !/lean formalization/upper/handoff/*
+            /lean formalization/upper/handoff/ci_main.py
+            /lean formalization/upper/handoff/ci_main.tsv
+      - name: Install Lean 4.24.0
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 4 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+          echo "::notice::Space $(df -B1 "$RUNNER_TEMP" "$GITHUB_WORKSPACE" /mnt | tr '\n' ' ')"
+          echo "::notice::Memory $(grep -E 'MemTotal|MemAvailable|SwapTotal' /proc/meminfo | tr '\n' ' '), maps $(cat /proc/sys/vm/max_map_count), max $(cat /sys/fs/cgroup/memory.max || true)"
+          echo "::notice::Compression $(command -v mkfs.btrfs || true) $(grep btrfs /proc/filesystems || true)"
+      - name: Fetch the required mathlib modules
+        run: python3 handoff/ci_main.py dependencies
+      - name: Restore the shared Lean imports
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        continue-on-error: true
+        with:
+          path: lean formalization/upper/.lake/build
+          key: lean-linux-4.24.0-common-d5f6129f7
+      - name: Compile the common Lean imports
+        id: common
+        run: python3 handoff/ci_main.py common
+      - name: Check main chart roots 1 through 10
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: lake env python3 handoff/ci_main.py verify 0 10
+      - name: Check main chart roots 11 through 20
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: lake env python3 handoff/ci_main.py verify 10 20
+      - name: Check main chart roots 21 through 30
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: lake env python3 handoff/ci_main.py verify 20 30
+      - name: Check main chart roots 31 through 40
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: lake env python3 handoff/ci_main.py verify 30 40
+      - name: Check main chart roots 41 through 50
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: lake env python3 handoff/ci_main.py verify 40 50
+      - name: Check main chart roots 51 through the end
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: lake env python3 handoff/ci_main.py verify 50 75
+      - name: Verify the ordered indices, exact masks and allowed axioms
+        run: lake env python3 handoff/ci_main.py join
+      - name: Pack only checked objects and SHA-256 manifests
+        run: |
+          set -euo pipefail
+          sha256sum --check --quiet .lake/main/objects.sha256
+          output=.lake/main.tar.zst
+          for level in 7 15; do
+            tar --no-recursion -cf - -T .lake/main/members | zstd -q -f "-$level" -T2 -o "$output"
+            bytes=$(stat -c%s "$output")
+            echo "Packed $bytes bytes at level $level"
+            if (( bytes <= 120000000 )); then
+              break
+            fi
+          done
+          if (( bytes > 120000000 )); then
+            echo "::error::Checked shard exceeds the 120 MB cache limit"
+            exit 1
+          fi
+          sha256sum "$output"
+      - name: Retain checked chart objects for the Linux join
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: lean formalization/upper/.lake/main.tar.zst
+          key: levine-main-v1-${{ github.sha }}-${{ matrix.shard }}
