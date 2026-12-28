@@ -1,0 +1,289 @@
+name: Lean pressurepagelane6
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/lean-ci]
+    paths: ["lean formalization/upper/handoff/ci_pressurepagelane6.sha256"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  chart_6_87_window_1:
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 87
+      batch: pressurepagelane6
+      cap: 59448573
+      minutes: 35
+      attempt: 1
+  chart_6_87_window_2:
+    needs: chart_6_87_window_1
+    if: always() && !cancelled() && needs.chart_6_87_window_1.result == 'success' && needs.chart_6_87_window_1.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 87
+      batch: pressurepagelane6
+      cap: 59448573
+      minutes: 170
+      attempt: 2
+  chart_6_87_window_3:
+    needs: chart_6_87_window_2
+    if: always() && !cancelled() && needs.chart_6_87_window_2.result == 'success' && needs.chart_6_87_window_2.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 87
+      batch: pressurepagelane6
+      cap: 59448573
+      minutes: 252
+      attempt: 3
+  chart_6_87_window_4:
+    needs: chart_6_87_window_3
+    if: always() && !cancelled() && needs.chart_6_87_window_3.result == 'success' && needs.chart_6_87_window_3.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 87
+      batch: pressurepagelane6
+      cap: 59448573
+      minutes: 252
+      attempt: 4
+  chart_6_87_window_5:
+    needs: chart_6_87_window_4
+    if: always() && !cancelled() && needs.chart_6_87_window_4.result == 'success' && needs.chart_6_87_window_4.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 87
+      batch: pressurepagelane6
+      cap: 59448573
+      minutes: 0
+      attempt: 5
+  chart_6_359_window_1:
+    needs: [chart_6_87_window_1, chart_6_87_window_2, chart_6_87_window_3, chart_6_87_window_4, chart_6_87_window_5]
+    if: always() && !cancelled()
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 359
+      batch: pressurepagelane6
+      cap: 64821643
+      minutes: 35
+      attempt: 1
+  chart_6_359_window_2:
+    needs: chart_6_359_window_1
+    if: always() && !cancelled() && needs.chart_6_359_window_1.result == 'success' && needs.chart_6_359_window_1.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 359
+      batch: pressurepagelane6
+      cap: 64821643
+      minutes: 170
+      attempt: 2
+  chart_6_359_window_3:
+    needs: chart_6_359_window_2
+    if: always() && !cancelled() && needs.chart_6_359_window_2.result == 'success' && needs.chart_6_359_window_2.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 359
+      batch: pressurepagelane6
+      cap: 64821643
+      minutes: 252
+      attempt: 3
+  chart_6_359_window_4:
+    needs: chart_6_359_window_3
+    if: always() && !cancelled() && needs.chart_6_359_window_3.result == 'success' && needs.chart_6_359_window_3.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 359
+      batch: pressurepagelane6
+      cap: 64821643
+      minutes: 252
+      attempt: 4
+  chart_6_359_window_5:
+    needs: chart_6_359_window_4
+    if: always() && !cancelled() && needs.chart_6_359_window_4.result == 'success' && needs.chart_6_359_window_4.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 359
+      batch: pressurepagelane6
+      cap: 64821643
+      minutes: 0
+      attempt: 5
+  chart_6_36_window_1:
+    needs: [chart_6_359_window_1, chart_6_359_window_2, chart_6_359_window_3, chart_6_359_window_4, chart_6_359_window_5]
+    if: always() && !cancelled()
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 36
+      batch: pressurepagelane6
+      cap: 46151400
+      minutes: 35
+      attempt: 1
+  chart_6_36_window_2:
+    needs: chart_6_36_window_1
+    if: always() && !cancelled() && needs.chart_6_36_window_1.result == 'success' && needs.chart_6_36_window_1.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 36
+      batch: pressurepagelane6
+      cap: 46151400
+      minutes: 170
+      attempt: 2
+  chart_6_36_window_3:
+    needs: chart_6_36_window_2
+    if: always() && !cancelled() && needs.chart_6_36_window_2.result == 'success' && needs.chart_6_36_window_2.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 36
+      batch: pressurepagelane6
+      cap: 46151400
+      minutes: 252
+      attempt: 3
+  chart_6_36_window_4:
+    needs: chart_6_36_window_3
+    if: always() && !cancelled() && needs.chart_6_36_window_3.result == 'success' && needs.chart_6_36_window_3.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 36
+      batch: pressurepagelane6
+      cap: 46151400
+      minutes: 252
+      attempt: 4
+  chart_6_36_window_5:
+    needs: chart_6_36_window_4
+    if: always() && !cancelled() && needs.chart_6_36_window_4.result == 'success' && needs.chart_6_36_window_4.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 36
+      batch: pressurepagelane6
+      cap: 46151400
+      minutes: 0
+      attempt: 5
+  chart_6_331_window_1:
+    needs: [chart_6_36_window_1, chart_6_36_window_2, chart_6_36_window_3, chart_6_36_window_4, chart_6_36_window_5]
+    if: always() && !cancelled()
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 331
+      batch: pressurepagelane6
+      cap: 23389165
+      minutes: 35
+      attempt: 1
+  chart_6_331_window_2:
+    needs: chart_6_331_window_1
+    if: always() && !cancelled() && needs.chart_6_331_window_1.result == 'success' && needs.chart_6_331_window_1.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 331
+      batch: pressurepagelane6
+      cap: 23389165
+      minutes: 170
+      attempt: 2
+  chart_6_331_window_3:
+    needs: chart_6_331_window_2
+    if: always() && !cancelled() && needs.chart_6_331_window_2.result == 'success' && needs.chart_6_331_window_2.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 331
+      batch: pressurepagelane6
+      cap: 23389165
+      minutes: 252
+      attempt: 3
+  chart_6_331_window_4:
+    needs: chart_6_331_window_3
+    if: always() && !cancelled() && needs.chart_6_331_window_3.result == 'success' && needs.chart_6_331_window_3.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 331
+      batch: pressurepagelane6
+      cap: 23389165
+      minutes: 252
+      attempt: 4
+  chart_6_331_window_5:
+    needs: chart_6_331_window_4
+    if: always() && !cancelled() && needs.chart_6_331_window_4.result == 'success' && needs.chart_6_331_window_4.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 331
+      batch: pressurepagelane6
+      cap: 23389165
+      minutes: 0
+      attempt: 5
+  chart_6_106_window_1:
+    needs: [chart_6_331_window_1, chart_6_331_window_2, chart_6_331_window_3, chart_6_331_window_4, chart_6_331_window_5]
+    if: always() && !cancelled()
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 106
+      batch: pressurepagelane6
+      cap: 25498560
+      minutes: 35
+      attempt: 1
+  chart_6_106_window_2:
+    needs: chart_6_106_window_1
+    if: always() && !cancelled() && needs.chart_6_106_window_1.result == 'success' && needs.chart_6_106_window_1.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 106
+      batch: pressurepagelane6
+      cap: 25498560
+      minutes: 170
+      attempt: 2
+  chart_6_106_window_3:
+    needs: chart_6_106_window_2
+    if: always() && !cancelled() && needs.chart_6_106_window_2.result == 'success' && needs.chart_6_106_window_2.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 106
+      batch: pressurepagelane6
+      cap: 25498560
+      minutes: 252
+      attempt: 3
+  chart_6_106_window_4:
+    needs: chart_6_106_window_3
+    if: always() && !cancelled() && needs.chart_6_106_window_3.result == 'success' && needs.chart_6_106_window_3.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 106
+      batch: pressurepagelane6
+      cap: 25498560
+      minutes: 252
+      attempt: 4
+  chart_6_106_window_5:
+    needs: chart_6_106_window_4
+    if: always() && !cancelled() && needs.chart_6_106_window_4.result == 'success' && needs.chart_6_106_window_4.outputs.complete == 'false'
+    uses: ./.github/workflows/lean-pressurepage-window.yml
+    with:
+      rank: 6
+      chart: 106
+      batch: pressurepagelane6
+      cap: 25498560
+      minutes: 0
+      attempt: 5
