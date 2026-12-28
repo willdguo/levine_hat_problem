@@ -1,0 +1,279 @@
+[
+  [
+    {
+      "key": 173,
+      "source": "14465233a56a5e6f7f30c531a464ad4c8aa9fd03fd64f9dcaf12c2f05208c709",
+      "graph": "590a5bf77ce1650c2b5e8a75186d64597d0f68a8a9f52028886dc4be4f8e227b",
+      "modules": 94,
+      "fixed": 864,
+      "support": "448642eb81d686a3e797a8913e3afbff6d81e01e657324e59c897a401974888f",
+      "family": "rest",
+      "budget": 60000000,
+      "cache": "levine-retry-v2-173-f8e93caf0e40895e"
+    }
+  ],
+  [
+    {
+      "key": 2717,
+      "source": "7be202da6485c800d0030d15498f3a8bef973904ece0c7ee642f076083a81f37",
+      "graph": "6b9b9f033e5284faf5322680bc16f786e9da03b01354a38733490c0283ecb228",
+      "modules": 157,
+      "family": "rest",
+      "budget": 17270000,
+      "cache": "levine-retry-v2-2717-5fa8cd24da428ece"
+    }
+  ],
+  [
+    {
+      "key": 13,
+      "source": "efa4afae87a2f920e858cf288054b3aaa219284e2f880bd3a4f2ed264d6d8c9e",
+      "graph": "ba496fe528d7ff3077966a392ecbb69658600b1f56184d83a3c0cabba659c63f",
+      "modules": 149,
+      "family": "rest",
+      "budget": 16390000,
+      "cache": "levine-retry-v2-13-62731f8e8cd3881e"
+    }
+  ],
+  [
+    {
+      "key": 779,
+      "source": "0904826242164e3f1589abe6d91858913c6612659983e03a2acb65678a4d5490",
+      "graph": "1d8e43d7319edd59b849a8642ee4ab64becf6b29d5495268f9db17e61247276b",
+      "modules": 142,
+      "family": "rest",
+      "budget": 15620000,
+      "cache": "levine-retry-v2-779-b42a01c90dabf627"
+    }
+  ],
+  [
+    {
+      "key": 1281,
+      "source": "ac80f166dd994c0efdbbb3a1ea6a3f7a64ab35c37f2862c103408546339e3600",
+      "graph": "ea162479e7e7bd8dffd673190ad8fece53cc2ddd04b7400c64d09d88d592bf1d",
+      "modules": 138,
+      "family": "rest",
+      "budget": 15180000,
+      "cache": "levine-retry-v2-1281-a10c64d6aef49980"
+    }
+  ],
+  [
+    {
+      "key": 789,
+      "source": "844076e2c9b384943497658e2f134bbdf46cac45d2def3267aa585850d32db6a",
+      "graph": "0e76932174f55e880c3f09c5c65dcccc4b8e5fe37c6af0fd1df3f538b0d6b5d3",
+      "modules": 131,
+      "family": "rest",
+      "budget": 14410000,
+      "cache": "levine-retry-v2-789-b72f85167f064f17"
+    }
+  ],
+  [
+    {
+      "key": 1253,
+      "source": "a45ebd0dd7e143558e40d700124f8bdd90dc642eccb2d679069cb084193559f4",
+      "graph": "8b02e17ea5d43b647c02b6e5581a56b9fb31d48eb0d1999d379bdb1af7b87ced",
+      "modules": 126,
+      "family": "rest",
+      "budget": 13860000,
+      "cache": "levine-retry-v2-1253-80cf1332fe49bf97"
+    }
+  ],
+  [
+    {
+      "key": 1578,
+      "source": "bbb0e7d107253c84e67ad6d485a77aed509e8b313e44a30e1b5b91f70da0e6db",
+      "graph": "a806ef6130d96e2465bbe1bd848874068a649fd33870c8a9b794f620889941b3",
+      "modules": 118,
+      "family": "rest",
+      "budget": 12980000,
+      "cache": "levine-retry-v2-1578-83999aa5ee2a9460"
+    }
+  ],
+  [
+    {
+      "key": 760,
+      "source": "b851cf05a52d53a7ea81d63f07a88b774de8116d4d3b80c86ad40811137af4bc",
+      "graph": "f18d1b92c100e14d6258945b2eb63c66163221d39b3f817f64bb23d45aef4fe4",
+      "modules": 112,
+      "family": "rest",
+      "budget": 12320000,
+      "cache": "levine-retry-v2-760-80db3275c8adf142"
+    }
+  ],
+  [
+    {
+      "key": 2287,
+      "source": "36fe46147530a002e3abf844709f109bf3270683a5c586e741ed28e500cd1ea1",
+      "graph": "707b492edb28608a9f86da02904a96e7be9b3ded91efd7c719de08cd616d5684",
+      "modules": 107,
+      "family": "rest",
+      "budget": 11770000,
+      "cache": "levine-retry-v2-2287-95786740f373c8d9"
+    }
+  ],
+  [
+    {
+      "key": 956,
+      "source": "384c601c987e86ace388b566389e02ee465f72f78b2d96611c1edf9cc64f407d",
+      "graph": "323b23cf1f0acc438b70ff7355c508c603fc9581421ab019ca400a8c69106843",
+      "modules": 102,
+      "family": "rest",
+      "budget": 11220000,
+      "cache": "levine-retry-v2-956-aef2c56aec56fee0"
+    }
+  ],
+  [
+    {
+      "key": 570,
+      "source": "0217e5bf1de10feaa5c397a83967290269f8cea482e92a505ce4d8c53109e319",
+      "graph": "2bd685fc7a24f5db63464437c3ee56f154443419c918f4cb953101b7efea1bca",
+      "modules": 99,
+      "family": "rest",
+      "budget": 10890000,
+      "cache": "levine-retry-v2-570-490a5abb7aae1b1c"
+    }
+  ],
+  [
+    {
+      "key": 110,
+      "source": "abb2617f863bed3521a6b5dee92241d242da6e53c7d3d14a0599a878160d8354",
+      "graph": "4d287d7c3192185dff92c15c2c0e71a38012edcb6b52d1b687b97be3d409ba52",
+      "modules": 94,
+      "family": "rest",
+      "budget": 10340000,
+      "cache": "levine-retry-v2-110-4c49607c91e23075"
+    }
+  ],
+  [
+    {
+      "key": 3694,
+      "source": "b33892816212bbb1bebb3fa18c5b2d94ce20d161b0941a0a3744584582ae2e92",
+      "graph": "a897f72393e0c695d684183292ac417e8ae9f40ad10a28ed829a181979d32639",
+      "modules": 92,
+      "family": "rest",
+      "budget": 10120000,
+      "cache": "levine-retry-v2-3694-be0b24e8a130d7da"
+    }
+  ],
+  [
+    {
+      "key": 861,
+      "source": "eb9a3426e3fd582c43074ad53196f44fd0dcb77711bacd3a15d7ec2f56f7e697",
+      "graph": "9ba8ec88589943a75e9e340597d64b2e9460c0ade7845956a69c423547a15950",
+      "modules": 88,
+      "family": "rest",
+      "budget": 9680000,
+      "cache": "levine-retry-v2-861-5fb3e26e18d19535"
+    }
+  ],
+  [
+    {
+      "key": 1659,
+      "source": "c00b24c975b8a61b7b0e321e4106d7f6eedb7b8dc18e069e9273fa8b8ea2421f",
+      "graph": "826a8c774e2ba0dc99f5845febe2e70056cf3ea999e9990cd4980348487a573e",
+      "modules": 87,
+      "family": "rest",
+      "budget": 9570000,
+      "cache": "levine-retry-v2-1659-9f249328e22b8536"
+    }
+  ],
+  [
+    {
+      "key": 1213,
+      "source": "5e1c16aefb94f7494274745cb724fbbb68904dbbf63637d0924ee5b3b017b699",
+      "graph": "a2074e6389efcad1521433cf56c8aec71d5cacfd2c7df81edcfacaeb392858eb",
+      "modules": 84,
+      "family": "rest",
+      "budget": 9240000,
+      "cache": "levine-retry-v2-1213-7e004e912cbe537a"
+    }
+  ],
+  [
+    {
+      "key": 2947,
+      "source": "28308f6b0f91f90b3b5433cab2c23853c6de301403762e30148c090020c4860a",
+      "graph": "86033df181cc1efde23a05782e97b7f35f315c2339b27abee6fa7bca0da5a191",
+      "modules": 82,
+      "family": "rest",
+      "budget": 9020000,
+      "cache": "levine-retry-v2-2947-473b2692a96a88de"
+    }
+  ],
+  [
+    {
+      "key": 3033,
+      "source": "73ff137676aebd985e0398b719e090faf7a03bf545a5f45aa52e202591c2392c",
+      "graph": "2a57c6ec3f980f8c8bdadec8298343805fed9ed8722f4ac9241cb1a1449c4ef1",
+      "modules": 80,
+      "family": "rest",
+      "budget": 8800000,
+      "cache": "levine-retry-v2-3033-29fb906cde1c3cba"
+    }
+  ],
+  [
+    {
+      "key": 588,
+      "source": "436cdb21e0f9161d17c1e5bb942bf7f12db25684125ceae53bd513891250c5c5",
+      "graph": "1a051faa71b1262c83819256e4e606e90eabdadee5917d5bbb95abd5aa025ace",
+      "modules": 78,
+      "family": "rest",
+      "budget": 8580000,
+      "cache": "levine-retry-v2-588-4cf28f3452026ff2"
+    }
+  ],
+  [
+    {
+      "key": 573,
+      "source": "35bffd276016a0c8b2389027f3aedde950ee2972d5f8e41c73e96e4b8cb27e6c",
+      "graph": "6ad109877c00a278f2c7f534dc18dd7ad3d40a231c230ce537a57d04e23769bc",
+      "modules": 78,
+      "family": "rest",
+      "budget": 8580000,
+      "cache": "levine-retry-v2-573-89e69f8569711ef1"
+    }
+  ],
+  [
+    {
+      "key": 1590,
+      "source": "01826796f842ca07f1f2fadad6ab3150c411a1291584777b9c8ca69f6a062d94",
+      "graph": "fddf6fa07d38770c808cbce328de9e9eb5dd0759c12001531413e288102835ac",
+      "modules": 77,
+      "family": "rest",
+      "budget": 8470000,
+      "cache": "levine-retry-v2-1590-fe71a59f13d9a77f"
+    }
+  ],
+  [
+    {
+      "key": 488,
+      "source": "a104d237d5764b6b7eebcab57f3ac255c65153d8b91c587784bd236e388bd920",
+      "graph": "166cd0ef5cf68ab24746116c9ce826eb6fbd8decb208d52cb5b2fa4587e0b440",
+      "modules": 73,
+      "family": "rest",
+      "budget": 8030000,
+      "cache": "levine-retry-v2-488-3808e9a1644f8ab7"
+    }
+  ],
+  [
+    {
+      "key": 1620,
+      "source": "a5cc2be1665a3542dfbe3aeac73a3a09406426cb41e4582ae285307006b6f750",
+      "graph": "d60cf7cc720c2fdb4d7af43ef68c740f203927e6227356219e0da03095704a48",
+      "modules": 70,
+      "family": "rest",
+      "budget": 7700000,
+      "cache": "levine-retry-v2-1620-33aecc96032b9f3b"
+    }
+  ],
+  [
+    {
+      "key": 449,
+      "source": "b465980eee8aa4e8c1754a882852ee09adcb061f218c50af3d787e7bff87c734",
+      "graph": "19d89a70f01662f436a7dbf147c1bbda6d65fbe212d4e2de0ec32e946085ef77",
+      "modules": 64,
+      "family": "rest",
+      "budget": 7040000,
+      "cache": "levine-retry-v2-449-513f830c3b2612ee"
+    }
+  ]
+]
