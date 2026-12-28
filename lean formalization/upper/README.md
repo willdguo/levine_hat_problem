@@ -13,13 +13,13 @@ Here a rule takes an entire infinite sequence of bits as input and returns a nat
 
 ## Proof status
 
-**December 27, 2026.** Lean has checked 1,367 more graph cases against the [new proof index](Levine/GraphBatch.lean). This includes [case 798 in dimension five](Levine/ChartWalshData/Mixed5_798.lean), which already had a proof file but was missing from the December 26 count. The [Linux checks](handoff/CHART_SHARDS.md) cover 236 cases, including 19 already in the index. They add **217 distinct proofs**. With the 1,737 earlier proofs, this checkout contains individual proofs for **3,321 of 3,882 cases**, leaving **561**.
+**December 27, 2026.** Lean has checked 1,367 more graph cases against the [new proof index](Levine/GraphBatch.lean). This includes [case 798 in dimension five](Levine/ChartWalshData/Mixed5_798.lean), which already had a proof file but was missing from the December 26 count. The [Linux checks](handoff/CHART_SHARDS.md) cover 364 cases, including 19 already in the index. They add **345 distinct proofs**. With the 1,737 earlier proofs, this checkout contains individual proofs for **3,449 of 3,882 cases**, leaving **433**.
 
 The Linux jobs checked each chart against its archive ID, joined the charts within each group and checked the resulting axiom reports. The [replay instructions](handoff/CHART_SHARDS.md#run-a-shard) use the checked-in Lean sources. The group proofs still need to be connected to the main theorem.
 
 The [incremental build](Levine/GraphBatchCoverage.lean) uses the 1,367 new cases and [directly replays 570 earlier proofs](Levine/GraphBatchReplayed.lean) from the December 26 snapshot. Its theorem `GraphBatch.upper` still requires the other 1,167 earlier cases and the 778 pending cases. Lean checks both counts. The replayed cases are included in the original 1,737.
 
-The [rank-three proof](Levine/GraphBatchRankThree.lean) supplies all 419 cases in dimension three. Lean checked `GraphBatch.RankThree.upper` after replaying 10,144 sources in 465 modules. This leaves 748 earlier proofs to connect in dimensions four through six and 778 cases outside the index, including the 217 additional Linux proofs. The 419 cases already belong to the original 1,737.
+The [rank-three proof](Levine/GraphBatchRankThree.lean) supplies all 419 cases in dimension three. Lean checked `GraphBatch.RankThree.upper` after replaying 10,144 sources in 465 modules. This leaves 748 earlier proofs to connect in dimensions four through six and 778 cases outside the index, including the 345 additional Linux proofs. The 419 cases already belong to the original 1,737.
 
 The [assembly proof](Levine/GraphBatchEarlier.lean) shows how to supply the earlier cases from rank three and the six archived indices for ranks four through six. Lean checked this implication, including the two rank-six overlaps. The [full build target](Levine/GraphBatchJoin.lean) applies it to the historical proof modules. **The full target has not been verified end to end.** It requires the archived dependency tree, including the rank-three certificates. Its intended conclusion still requires proofs of the pending cases.
 
@@ -40,11 +40,11 @@ A short-cut count and a weighted vertex-degree inequality give the first graph t
 | Quotient dimension | Original cases | Checked through Dec 26 | In GraphBatch | Additional Linux proofs | Still unproved |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 3 | 419 | 419 | 0 | 0 | 0 |
-| 4 | 1,722 | 650 | 879 | 115 | 78 |
-| 5 | 1,478 | 582 | 451 | 87 | 358 |
-| 6 | 263 | 86 | 37 | 15 | 125 |
+| 4 | 1,722 | 650 | 879 | 128 | 65 |
+| 5 | 1,478 | 582 | 451 | 161 | 284 |
+| 6 | 263 | 86 | 37 | 56 | 84 |
 | 7 | 0 | 0 | 0 | 0 | 0 |
-| **Total** | **3,882** | **1,737** | **1,367** | **217** | **561** |
+| **Total** | **3,882** | **1,737** | **1,367** | **345** | **433** |
 
 The [original counts](Levine/CurrentGraphCounts.lean) come from the graph predicate in the combined theorem. Lean [compares the open masks](Levine/GraphOpenMasks.lean) with that predicate at each archive ID in dimensions four through six. The [ordered index](Levine/OrderedGraphIndex.lean) attaches a proof to every bit used to discharge a case. Repeated IDs set the same bit.
 

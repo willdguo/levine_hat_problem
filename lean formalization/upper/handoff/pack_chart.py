@@ -1,6 +1,7 @@
-"""Join the private parts of one archived Walsh chart for a single Lean run.
+"""Join the private parts of one archived chart for a single Lean run.
 
-The generated file retains all declarations, in dependency order. Only the
+Chart parts are included in dependency order. The eleven rank-six charts
+with shared literal checks keep the original imports for those checks. Only the
 import lines change. Check it with the same Lean version as the project.
 Use --index to pack all the charts named in GraphBatchReplayed.lean.
 No file in Levine is modified. Example from the upper project
@@ -15,10 +16,28 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def case(name):
+    """Map an archive name to rank, index, source module and theorem."""
+    entry = re.fullmatch(r"(?:SignedPivot[3456]|Mixed5|ForcedK4|Unsigned4)_(\d+)", name)
+    if not entry:
+        raise ValueError(f"unrecognized archive chart {name}")
+    rank, key = int(name.split("_")[0][-1]), int(entry[1])
+    if name.startswith("Unsigned4_"):
+        family = f"Levine.RankFourUnsigned.Chart{key}"
+        return rank, key, family + ".Checked", family + ".checked"
+    return rank, key, "Levine.ChartWalshData." + name, "Levine.ChartWalshPrice." + name + ".checked"
+
+
 def expand(name):
-    if not re.fullmatch(r"SignedPivot[3456]_\d+", name):
-        raise ValueError("expected SignedPivotR_K")
-    root = "Levine.ChartWalshData." + name
+    _, _, root, _ = case(name)
+    # These charts use literal checks that import some earlier chart parts.
+    # Keep support imports intact when replaying their final declarations.
+    split = name in {f"SignedPivot6_{k}" for k in
+                     [8, 22, 37, 67, 110, 177, 210, 239, 240, 241, 440]}
+    if name.startswith("Unsigned4_"):
+        private = (root.removesuffix("Checked"),)
+    else:
+        private = tuple(root + suffix for suffix in ("Parts.", "Batched.", "CompactParts."))
     imports, sections, visited, visiting = {}, [], set(), set()
 
     def visit(module):
@@ -37,7 +56,7 @@ def expand(name):
                 body.append(line)
                 continue
             target = header[1]
-            if target.startswith((root + "Parts.", root + "Batched.")):
+            if target.startswith(private) and (not split or module == root):
                 visit(target)
             else:
                 imports[target] = None
@@ -53,7 +72,7 @@ def expand(name):
 
 def write_chart(name):
     text, count = expand(name)
-    file = ROOT / ".lake" / "packed" / "Levine" / "ChartWalshData" / (name + ".lean")
+    file = (ROOT / ".lake" / "packed").joinpath(*case(name)[2].split(".")).with_suffix(".lean")
     file.parent.mkdir(parents=True, exist_ok=True)
     file.write_text(text)
     return file, count
@@ -62,17 +81,19 @@ def write_chart(name):
 def replay_index():
     """Check that every replayed entry imports its original proof module."""
     source = (ROOT / "Levine" / "GraphBatchReplayed.lean").read_text()
-    imports = re.findall(r"^import Levine\.ChartWalshData\.(\w+)$", source, re.M)
-    entries = re.findall(r"⟨(\d+), (SignedPivot(\d+)_(\d+))\.checked⟩", source)
+    imports = re.findall(r"^import (Levine\.(?:ChartWalshData\.\w+|RankFourUnsigned\.Chart\d+\.Checked))$", source, re.M)
+    entries = re.findall(r"⟨(\d+), (\w+|RankFourUnsigned\.Chart\d+)\.checked⟩", source)
     found = {}
-    for key, name, rank, suffix in entries:
-        item = (int(rank), int(key))
-        if item in found or suffix != key:
+    for key, term in entries:
+        name = term.replace("RankFourUnsigned.Chart", "Unsigned4_")
+        rank, suffix, _, _ = case(name)
+        item = (rank, suffix)
+        if item in found or suffix != int(key):
             raise ValueError(f"inconsistent replayed case {name}")
         found[item] = name
     if not found or len(found) != source.count(".checked⟩"):
         raise ValueError("unrecognized replayed entry")
-    if sorted(imports) != sorted(found.values()):
+    if sorted(imports) != sorted(case(name)[2] for name in found.values()):
         raise ValueError("replayed imports differ from the proof index")
     return found
 
