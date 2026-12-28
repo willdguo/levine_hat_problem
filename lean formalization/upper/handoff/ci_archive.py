@@ -116,7 +116,20 @@ def join():
     lines += ['end ' + ns] + [f'#print axioms {t}' for t in thms]
     src = base / f'Levine/Replay{shard}.lean'
     src.write_text('\n'.join(lines) + '\n')
-    env = dict(os.environ, LEAN_PATH=str(base.resolve()) + ':' + os.environ['LEAN_PATH'])
+    # Lean resolves each top-level namespace in the first package in the
+    # search path. Install the new chart objects in the tree with the shared
+    # imports. An extra path containing only the charts hides those imports.
+    from shutil import copyfile
+    shared = Path('.lake/build/lib/lean')
+    for name in selected:
+        obj = location(name).with_suffix('.olean')
+        target = shared / obj.relative_to(base)
+        target.parent.mkdir(exist_ok=True, parents=True)
+        if target.exists() and target.read_bytes() != obj.read_bytes():
+            raise ValueError(f'Conflicting archive object {target}')
+        if not target.exists():
+            copyfile(obj, target)
+    env = os.environ.copy()
     report = subprocess.check_output(['lean', '-j1', '-s131072', '-R', str(base),
                                       '-o', str(src.with_suffix('.olean')), str(src)], text=True, env=env)
     check(report, thms)

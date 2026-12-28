@@ -1,0 +1,96 @@
+name: Lean history verification
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/lean-ci]
+    paths: ["lean formalization/upper/handoff/ci_history.txt"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    defaults:
+      run:
+        working-directory: lean formalization/upper
+        shell: bash
+    env:
+      REPLAY_SHARD: ${{ matrix.shard }}
+      LEAN_NUM_THREADS: "2"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: lean formalization/upper
+      - name: Install Lean 4.24.0
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 4 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+          df -h .
+      - name: Fetch the required mathlib modules
+        run: python3 handoff/ci_history.py dependencies
+      - name: Restore the shared Lean imports
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        continue-on-error: true
+        with:
+          path: lean formalization/upper/.lake/build
+          key: lean-linux-4.24.0-common-d5f6129f7
+      - name: Compile the common Lean imports
+        id: common
+        run: python3 handoff/ci_history.py common
+      - name: Check archived charts 1 through 15
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: lake env python3 handoff/ci_history.py verify 0 15
+      - name: Check archived charts 16 through 30
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: lake env python3 handoff/ci_history.py verify 15 30
+      - name: Check archived charts 31 through 45
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: lake env python3 handoff/ci_history.py verify 30 45
+      - name: Check archived charts 46 through 60
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: lake env python3 handoff/ci_history.py verify 45 60
+      - name: Check archived charts 61 through 75
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: lake env python3 handoff/ci_history.py verify 60 75
+      - name: Check archived charts 76 through 90
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: lake env python3 handoff/ci_history.py verify 75 90
+      - name: Check archived charts 91 through the end
+        if: ${{ !cancelled() && steps.common.outcome == 'success' }}
+        run: lake env python3 handoff/ci_history.py verify 90 109
+      - name: Check the combined index and the exact assigned archive IDs
+        run: lake env python3 handoff/ci_history.py join
+      - name: Pack the verified Lean objects within the cache budget
+        id: pack
+        run: |
+          set -euo pipefail
+          tar -cf - .lake/replay | zstd -5 -T2 -o .lake/history.tar.zst
+          if test "$(stat -c%s .lake/history.tar.zst)" -lt 150000000; then
+            echo "fits=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Save the checked archive for later integration
+        if: steps.pack.outputs.fits == 'true'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: lean formalization/upper/.lake/history.tar.zst
+          key: levine-history-v1-${{ matrix.shard }}
