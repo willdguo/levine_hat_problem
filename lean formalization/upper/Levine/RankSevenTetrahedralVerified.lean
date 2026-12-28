@@ -1,3 +1,4 @@
+import Levine.RankSevenRowIndices
 import Levine.RankSevenVerified
 import Levine.RankSevenData.Tetra05
 import Levine.RankSevenData.Tetra10
@@ -22,9 +23,6 @@ every diagram on those hats, with arbitrary ordered endpoints. -/
 namespace Levine.RankSeven.TetrahedralVerified
 
 open Anchor CutSpace QuotientBridge SpaceCensus PhysicalChartRanks
-
-def tetrahedral : List (Fin 37) := [5, 10, 12, 14, 17, 20, 22, 23, 24, 25, 26, 28, 32, 33, 36]
-def rows := tetrahedral ++ Verified.rows
 
 theorem price {n : ℕ} (d : Levine.Catalogue.Diagram n) (k : Fin 37) (h : k∈rows)
     (image : LinearMap.range (projected d.first d.second)=decode (Archive.basis 7 k.val)) :

@@ -1,3 +1,4 @@
+import Levine.RankSevenRowIndices
 import Levine.PhysicalChartRanks
 import Levine.RankSevenRowFilters
 import Levine.RankSevenSpikes
@@ -9,9 +10,6 @@ archive. The dimension of the underlying hat space is arbitrary. -/
 namespace Levine.RankSeven.Verified
 
 open Anchor CutSpace QuotientBridge SpaceCensus PhysicalChartRanks
-
-/-- Indices for which every physical realization is covered. -/
-def rows : List (Fin 37) := 1 :: 18 :: ShortRows.verified
 
 theorem price {n : ℕ} (d : Levine.Catalogue.Diagram n) (k : Fin 37) (h : k∈rows)
     (image : LinearMap.range (projected d.first d.second)=decode (Archive.basis 7 k.val)) :

@@ -1,3 +1,4 @@
+import Levine.RankSixMassSelect
 import Levine.PhysicalLeaderMass
 import Levine.Quotient.CensusBoolean
 
@@ -14,8 +15,6 @@ set_option Elab.async false
 set_option maxHeartbeats 0
 set_option maxRecDepth 32768
 set_option exponentiation.threshold 4096
-
-def heavy (k : ℕ) := (0xa7e5018000002000008ce8e8004b85ca400ea3f0232907c0000000008000000c61081443202102a2f3f00020ab001a40000000052221070452004340191044180000000a8000021001d0010100050000:ℕ).testBit k
 
 private def test (k : ℕ) := !heavy k || decide (222≤Packed.value (Packed.costPlanes (Archive.basis 6 k)) 0)
 

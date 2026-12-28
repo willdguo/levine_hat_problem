@@ -1,0 +1,191 @@
+import Levine.OrderedGraphIndex
+import Levine.ChartWalshData.ForcedK4_205
+import Levine.ChartWalshData.ForcedK4_96
+import Levine.ChartWalshData.SignedPivot4_116
+import Levine.ChartWalshData.SignedPivot4_117
+import Levine.ChartWalshData.SignedPivot4_119
+import Levine.ChartWalshData.SignedPivot4_123
+import Levine.ChartWalshData.SignedPivot4_131
+import Levine.ChartWalshData.SignedPivot4_136
+import Levine.ChartWalshData.SignedPivot4_145
+import Levine.ChartWalshData.SignedPivot4_146
+import Levine.ChartWalshData.SignedPivot4_153
+import Levine.ChartWalshData.SignedPivot4_158
+import Levine.ChartWalshData.SignedPivot4_164
+import Levine.ChartWalshData.SignedPivot4_165
+import Levine.ChartWalshData.SignedPivot4_173
+import Levine.ChartWalshData.SignedPivot4_179
+import Levine.ChartWalshData.SignedPivot4_182
+import Levine.ChartWalshData.SignedPivot4_189
+import Levine.ChartWalshData.SignedPivot4_192
+import Levine.ChartWalshData.SignedPivot4_193
+import Levine.ChartWalshData.SignedPivot4_195
+import Levine.ChartWalshData.SignedPivot4_198
+import Levine.ChartWalshData.SignedPivot4_203
+import Levine.ChartWalshData.SignedPivot4_204
+import Levine.ChartWalshData.SignedPivot4_209
+import Levine.ChartWalshData.SignedPivot4_211
+import Levine.ChartWalshData.SignedPivot4_222
+import Levine.ChartWalshData.SignedPivot4_224
+import Levine.ChartWalshData.SignedPivot4_227
+import Levine.ChartWalshData.SignedPivot4_229
+import Levine.ChartWalshData.SignedPivot4_232
+import Levine.ChartWalshData.SignedPivot4_233
+import Levine.ChartWalshData.SignedPivot4_235
+import Levine.ChartWalshData.SignedPivot4_238
+import Levine.ChartWalshData.SignedPivot4_241
+import Levine.ChartWalshData.SignedPivot4_244
+import Levine.ChartWalshData.SignedPivot4_246
+import Levine.ChartWalshData.SignedPivot4_257
+import Levine.ChartWalshData.SignedPivot4_260
+import Levine.ChartWalshData.SignedPivot4_262
+import Levine.ChartWalshData.SignedPivot4_279
+import Levine.ChartWalshData.SignedPivot4_287
+import Levine.ChartWalshData.SignedPivot4_290
+import Levine.ChartWalshData.SignedPivot4_293
+import Levine.ChartWalshData.SignedPivot4_296
+import Levine.ChartWalshData.SignedPivot4_297
+import Levine.ChartWalshData.SignedPivot4_300
+import Levine.ChartWalshData.SignedPivot4_303
+import Levine.ChartWalshData.SignedPivot4_306
+import Levine.ChartWalshData.SignedPivot4_31
+import Levine.ChartWalshData.SignedPivot4_315
+import Levine.ChartWalshData.SignedPivot4_316
+import Levine.ChartWalshData.SignedPivot4_320
+import Levine.ChartWalshData.SignedPivot4_329
+import Levine.ChartWalshData.SignedPivot4_345
+import Levine.ChartWalshData.SignedPivot4_346
+import Levine.ChartWalshData.SignedPivot4_348
+import Levine.ChartWalshData.SignedPivot4_353
+import Levine.ChartWalshData.SignedPivot4_358
+import Levine.ChartWalshData.SignedPivot4_36
+import Levine.ChartWalshData.SignedPivot4_363
+import Levine.ChartWalshData.SignedPivot4_364
+import Levine.ChartWalshData.SignedPivot4_365
+import Levine.ChartWalshData.SignedPivot4_366
+import Levine.ChartWalshData.SignedPivot4_371
+import Levine.ChartWalshData.SignedPivot4_385
+import Levine.ChartWalshData.SignedPivot4_395
+import Levine.ChartWalshData.SignedPivot4_399
+import Levine.ChartWalshData.SignedPivot4_408
+import Levine.ChartWalshData.SignedPivot4_412
+import Levine.ChartWalshData.SignedPivot4_413
+import Levine.ChartWalshData.SignedPivot4_415
+import Levine.ChartWalshData.SignedPivot4_419
+import Levine.ChartWalshData.SignedPivot4_422
+import Levine.ChartWalshData.SignedPivot4_435
+import Levine.ChartWalshData.SignedPivot4_437
+import Levine.ChartWalshData.SignedPivot4_439
+import Levine.ChartWalshData.SignedPivot4_441
+import Levine.ChartWalshData.SignedPivot4_45
+import Levine.ChartWalshData.SignedPivot4_451
+import Levine.ChartWalshData.SignedPivot4_457
+import Levine.ChartWalshData.SignedPivot4_5
+import Levine.ChartWalshData.SignedPivot4_50
+import Levine.ChartWalshData.SignedPivot4_53
+import Levine.ChartWalshData.SignedPivot4_65
+import Levine.ChartWalshData.SignedPivot4_66
+import Levine.ChartWalshData.SignedPivot4_68
+import Levine.ChartWalshData.SignedPivot4_7
+
+namespace Levine.CI.Earlier00
+open MiddleRankIndex
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+set_option Elab.async false
+
+def rank4 : Verified 4 := Verified.ordered [
+  ⟨5, Levine.ChartWalshPrice.SignedPivot4_5.checked⟩,
+  ⟨7, Levine.ChartWalshPrice.SignedPivot4_7.checked⟩,
+  ⟨31, Levine.ChartWalshPrice.SignedPivot4_31.checked⟩,
+  ⟨36, Levine.ChartWalshPrice.SignedPivot4_36.checked⟩,
+  ⟨45, Levine.ChartWalshPrice.SignedPivot4_45.checked⟩,
+  ⟨50, Levine.ChartWalshPrice.SignedPivot4_50.checked⟩,
+  ⟨53, Levine.ChartWalshPrice.SignedPivot4_53.checked⟩,
+  ⟨65, Levine.ChartWalshPrice.SignedPivot4_65.checked⟩,
+  ⟨66, Levine.ChartWalshPrice.SignedPivot4_66.checked⟩,
+  ⟨68, Levine.ChartWalshPrice.SignedPivot4_68.checked⟩,
+  ⟨96, Levine.ChartWalshPrice.ForcedK4_96.checked⟩,
+  ⟨116, Levine.ChartWalshPrice.SignedPivot4_116.checked⟩,
+  ⟨117, Levine.ChartWalshPrice.SignedPivot4_117.checked⟩,
+  ⟨119, Levine.ChartWalshPrice.SignedPivot4_119.checked⟩,
+  ⟨123, Levine.ChartWalshPrice.SignedPivot4_123.checked⟩,
+  ⟨131, Levine.ChartWalshPrice.SignedPivot4_131.checked⟩,
+  ⟨136, Levine.ChartWalshPrice.SignedPivot4_136.checked⟩,
+  ⟨145, Levine.ChartWalshPrice.SignedPivot4_145.checked⟩,
+  ⟨146, Levine.ChartWalshPrice.SignedPivot4_146.checked⟩,
+  ⟨153, Levine.ChartWalshPrice.SignedPivot4_153.checked⟩,
+  ⟨158, Levine.ChartWalshPrice.SignedPivot4_158.checked⟩,
+  ⟨164, Levine.ChartWalshPrice.SignedPivot4_164.checked⟩,
+  ⟨165, Levine.ChartWalshPrice.SignedPivot4_165.checked⟩,
+  ⟨173, Levine.ChartWalshPrice.SignedPivot4_173.checked⟩,
+  ⟨179, Levine.ChartWalshPrice.SignedPivot4_179.checked⟩,
+  ⟨182, Levine.ChartWalshPrice.SignedPivot4_182.checked⟩,
+  ⟨189, Levine.ChartWalshPrice.SignedPivot4_189.checked⟩,
+  ⟨192, Levine.ChartWalshPrice.SignedPivot4_192.checked⟩,
+  ⟨193, Levine.ChartWalshPrice.SignedPivot4_193.checked⟩,
+  ⟨195, Levine.ChartWalshPrice.SignedPivot4_195.checked⟩,
+  ⟨198, Levine.ChartWalshPrice.SignedPivot4_198.checked⟩,
+  ⟨203, Levine.ChartWalshPrice.SignedPivot4_203.checked⟩,
+  ⟨204, Levine.ChartWalshPrice.SignedPivot4_204.checked⟩,
+  ⟨205, Levine.ChartWalshPrice.ForcedK4_205.checked⟩,
+  ⟨209, Levine.ChartWalshPrice.SignedPivot4_209.checked⟩,
+  ⟨211, Levine.ChartWalshPrice.SignedPivot4_211.checked⟩,
+  ⟨222, Levine.ChartWalshPrice.SignedPivot4_222.checked⟩,
+  ⟨224, Levine.ChartWalshPrice.SignedPivot4_224.checked⟩,
+  ⟨227, Levine.ChartWalshPrice.SignedPivot4_227.checked⟩,
+  ⟨229, Levine.ChartWalshPrice.SignedPivot4_229.checked⟩,
+  ⟨232, Levine.ChartWalshPrice.SignedPivot4_232.checked⟩,
+  ⟨233, Levine.ChartWalshPrice.SignedPivot4_233.checked⟩,
+  ⟨235, Levine.ChartWalshPrice.SignedPivot4_235.checked⟩,
+  ⟨238, Levine.ChartWalshPrice.SignedPivot4_238.checked⟩,
+  ⟨241, Levine.ChartWalshPrice.SignedPivot4_241.checked⟩,
+  ⟨244, Levine.ChartWalshPrice.SignedPivot4_244.checked⟩,
+  ⟨246, Levine.ChartWalshPrice.SignedPivot4_246.checked⟩,
+  ⟨257, Levine.ChartWalshPrice.SignedPivot4_257.checked⟩,
+  ⟨260, Levine.ChartWalshPrice.SignedPivot4_260.checked⟩,
+  ⟨262, Levine.ChartWalshPrice.SignedPivot4_262.checked⟩,
+  ⟨279, Levine.ChartWalshPrice.SignedPivot4_279.checked⟩,
+  ⟨287, Levine.ChartWalshPrice.SignedPivot4_287.checked⟩,
+  ⟨290, Levine.ChartWalshPrice.SignedPivot4_290.checked⟩,
+  ⟨293, Levine.ChartWalshPrice.SignedPivot4_293.checked⟩,
+  ⟨296, Levine.ChartWalshPrice.SignedPivot4_296.checked⟩,
+  ⟨297, Levine.ChartWalshPrice.SignedPivot4_297.checked⟩,
+  ⟨300, Levine.ChartWalshPrice.SignedPivot4_300.checked⟩,
+  ⟨303, Levine.ChartWalshPrice.SignedPivot4_303.checked⟩,
+  ⟨306, Levine.ChartWalshPrice.SignedPivot4_306.checked⟩,
+  ⟨315, Levine.ChartWalshPrice.SignedPivot4_315.checked⟩,
+  ⟨316, Levine.ChartWalshPrice.SignedPivot4_316.checked⟩,
+  ⟨320, Levine.ChartWalshPrice.SignedPivot4_320.checked⟩,
+  ⟨329, Levine.ChartWalshPrice.SignedPivot4_329.checked⟩,
+  ⟨345, Levine.ChartWalshPrice.SignedPivot4_345.checked⟩,
+  ⟨346, Levine.ChartWalshPrice.SignedPivot4_346.checked⟩,
+  ⟨348, Levine.ChartWalshPrice.SignedPivot4_348.checked⟩,
+  ⟨353, Levine.ChartWalshPrice.SignedPivot4_353.checked⟩,
+  ⟨358, Levine.ChartWalshPrice.SignedPivot4_358.checked⟩,
+  ⟨363, Levine.ChartWalshPrice.SignedPivot4_363.checked⟩,
+  ⟨364, Levine.ChartWalshPrice.SignedPivot4_364.checked⟩,
+  ⟨365, Levine.ChartWalshPrice.SignedPivot4_365.checked⟩,
+  ⟨366, Levine.ChartWalshPrice.SignedPivot4_366.checked⟩,
+  ⟨371, Levine.ChartWalshPrice.SignedPivot4_371.checked⟩,
+  ⟨385, Levine.ChartWalshPrice.SignedPivot4_385.checked⟩,
+  ⟨395, Levine.ChartWalshPrice.SignedPivot4_395.checked⟩,
+  ⟨399, Levine.ChartWalshPrice.SignedPivot4_399.checked⟩,
+  ⟨408, Levine.ChartWalshPrice.SignedPivot4_408.checked⟩,
+  ⟨412, Levine.ChartWalshPrice.SignedPivot4_412.checked⟩,
+  ⟨413, Levine.ChartWalshPrice.SignedPivot4_413.checked⟩,
+  ⟨415, Levine.ChartWalshPrice.SignedPivot4_415.checked⟩,
+  ⟨419, Levine.ChartWalshPrice.SignedPivot4_419.checked⟩,
+  ⟨422, Levine.ChartWalshPrice.SignedPivot4_422.checked⟩,
+  ⟨435, Levine.ChartWalshPrice.SignedPivot4_435.checked⟩,
+  ⟨437, Levine.ChartWalshPrice.SignedPivot4_437.checked⟩,
+  ⟨439, Levine.ChartWalshPrice.SignedPivot4_439.checked⟩,
+  ⟨441, Levine.ChartWalshPrice.SignedPivot4_441.checked⟩,
+  ⟨451, Levine.ChartWalshPrice.SignedPivot4_451.checked⟩,
+  ⟨457, Levine.ChartWalshPrice.SignedPivot4_457.checked⟩]
+theorem bits4 : rank4.bits = 0x20802a80048b10088020008784216000201180493248080005200524b29400a384b204820304206010808b000010000001600242010800000a0 := by decide +kernel
+
+end Levine.CI.Earlier00
+
+#print axioms Levine.CI.Earlier00.rank4
+#print axioms Levine.CI.Earlier00.bits4

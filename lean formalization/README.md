@@ -1,10 +1,10 @@
 # Levine hat game: Lean formalization
 
-## Current proof status (December 27, 2026)
+## Verification checkpoint, 28 December 2026 at 21:19 UTC
 
-**The unrestricted upper bound remains open in Lean.** Of the original 3,882 graph cases, 3,449 have individual proofs in this checkout and 433 still need proofs. The [Linux checks](upper/handoff/CHART_SHARDS.md) contribute 345 distinct proofs outside the incremental index. The book-pair checks for all 8,371 diagrams, the measurable lower bound and the transfer from finite games are complete.
+Lean has checked **3,873 of the 3,882 graph cases** individually. The [combined foundation proof](https://github.com/willdguo/levine_hat_problem/actions/runs/52374310497) passed. Cases 1, 2, 11, 33, 35, 45, 102, 106 and 250 in dimension six still await complete checks.
 
-The [incremental theorem](upper/Levine/GraphBatchCoverage.lean) uses 1,367 new cases and 570 earlier cases directly. The [next theorem](upper/Levine/GraphBatchRankThree.lean) also supplies all 419 rank-three cases. It still requires 748 earlier proofs in ranks four through six and 778 cases outside the index, including the 345 additional Linux proofs. The [full historical assembly](upper/Levine/GraphBatchJoin.lean) has yet to pass an end-to-end build. See the [proof status and build instructions](upper/README.md) for the breakdown by rank.
+The [assembly source](upper/GraphJoin/CIJoin.lean) includes the statements of the unrestricted bound and the exact value. Their combined verification remains pending. See the [status and case counts](upper/README.md) and the [source replay guide](upper/handoff/REBUILD.md). The complete replay uses the project inside `upper`.
 
 ## Historical December 3, 2026 pause checkpoint
 

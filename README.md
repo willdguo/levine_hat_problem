@@ -8,6 +8,8 @@ Each player sees the other player’s infinite stack of hats and chooses a posit
 
 **1–3 December.** The Lean development established the winning probability of the finite three-hat strategies, the resulting lower bound $V_2\ge 7/20$ for measurable strategies, and the reduction of the measurable upper bound to finite games. It also checked parts of the finite classification. The unrestricted upper bound remains open in Lean. [Lean formalization and current status](lean%20formalization/README.md)
 
+**28 December, 21:19 UTC.** Lean has checked 3,873 of 3,882 graph cases individually. The nine remaining cases are all in dimension six. The repository now includes the [assembly source](lean%20formalization/upper/GraphJoin/CIJoin.lean) and [replay instructions](lean%20formalization/upper/handoff/REBUILD.md). Verification of the unrestricted theorem is still in progress.
+
 ## November 2026 · Upper bounds approaching 7/20
 
 The November manuscripts recorded the following bounds for arbitrary measurable strategies. Their authors released each proof with materials for reproducing the calculations. Independent review was pending when these versions were recorded. The original manuscripts and verification records are preserved on the [research archive branch](https://github.com/willdguo/levine_hat_problem/tree/archive/pre-publication-research).

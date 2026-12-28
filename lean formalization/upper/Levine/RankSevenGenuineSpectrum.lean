@@ -10,7 +10,7 @@ namespace Levine.RankSeven.GenuineSpectrum
 open Anchor Quotient GraphicMinor RankEight.Fourier RankSeven.TetrahedralRows
 open SpaceCensus SpaceCensus.Packed Finset
 open scoped BigOperators Classical
-open private sum_coordinates from Levine.RankEightFourier
+open private sum_coordinates from Levine.CubeFourier
 open private inputs inputs_eq from Levine.RankEightTetrahedronTransform
 
 private theorem encode_sum {d : ℕ} (l : List (Cube d)) :

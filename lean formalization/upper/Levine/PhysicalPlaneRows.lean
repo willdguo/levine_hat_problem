@@ -1,3 +1,4 @@
+import Levine.PhysicalPlaneNormalType
 import Levine.RankSevenPlane
 import Levine.FourCutLifts
 import Levine.QuotientCoding
@@ -12,8 +13,6 @@ namespace Levine.PhysicalPlaneRows
 
 open Anchor CutSpace QuotientBridge SpaceCensus GraphReduction RankSeven Finset
 open scoped BigOperators
-
-abbrev Normal := Fin 16
 
 def plane (a : Normal) : Finset Point := univ.filter (fun v => !(member (pointOfNat a.val) v))
 def mask (a : Normal) := 32767 ^^^ Quotient.simplexMask a.val

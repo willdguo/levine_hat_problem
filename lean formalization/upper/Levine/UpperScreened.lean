@@ -1,3 +1,4 @@
+import Levine.ScreenedChartsPredicate
 import Levine.PhysicalChartRanks
 import Levine.RankSixMass
 import Levine.PhysicalPlaneArchive
@@ -13,15 +14,8 @@ open Anchor CutSpace FiniteGame GraphRelabel QuotientBridge SpaceCensus Physical
 set_option maxRecDepth 65536
 set_option maxHeartbeats 0
 
-def remaining (r k : ℕ) : Bool :=
-  (PhysicalPlaneArchive.normal r k == 0) && (r != 6 || !RankSixMass.heavy k) &&
-    (r != 7 || (k != 3 && k != 9))
-
 theorem counts : [2,3,4,5,6,7].map (fun r => ((List.range (Archive.count r)).filter (remaining r)).length)
     = [112,1480,5906,4331,508,34] := by decide +kernel
-
-def Required : Prop := ∀ r, 2≤r → r≤7 → ∀ k : Fin (Archive.count r),
-  remaining r k.val=true → Checked (Archive.basis r k.val)
 
 private theorem from_price (b : Basis) (priced : ∀ (n : ℕ) (d : Levine.Catalogue.Diagram n),
     LinearMap.range (projected d.first d.second)=decode b → ∃ w,VisibleCensus.priceCheck d w) : Checked b := by

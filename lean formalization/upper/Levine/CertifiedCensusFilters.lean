@@ -1,3 +1,4 @@
+import Levine.CertifiedCensusPredicate
 import Levine.UpperIncidenceCensus
 import Levine.RankSevenPhysicalRows
 
@@ -6,13 +7,6 @@ entire physical graph, including any additional hats read by the rule. -/
 namespace Levine.CertifiedCensus
 
 open SpaceCensus PhysicalChartRanks
-
-def seven (k : ℕ) := RankSeven.PhysicalRows.rows.any (fun a => a.val==k)
-
-def beforeIncidence (r k : ℕ) := r != 2 && PhysicalCuts.remaining r k && (r != 7 || !seven k)
-
-def unresolvedSevenCount :=
-  ((List.finRange 37).filter fun k => !RankSeven.PhysicalRows.rows.contains k).length
 
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in
@@ -36,11 +30,6 @@ theorem counts_before_incidence : [3,4,5,6,7].map (fun r => ((List.range (Archiv
     rw [eq]
   have h := congrArg (fun xs : List ℕ => xs ++ [((List.range (Archive.count 7)).filter (beforeIncidence 7)).length]) mid
   simpa only [List.map_cons, List.map_nil, List.cons_append, List.nil_append, before_seven] using h
-
-def remaining (r k : ℕ) := r != 2 && IncidenceCensus.remaining r k && (r != 7 || !seven k)
-
-def Required : Prop := ∀ r,3 ≤ r → r ≤ 7 → ∀ k : Fin (Archive.count r),
-  remaining r k.val=true → Checked (Archive.basis r k.val)
 
 theorem incidence_of_two (twoChecked : ∀ k : Fin (Archive.count 2), Checked (Archive.basis 2 k.val))
     (rest : Required) : IncidenceCensus.Required := by

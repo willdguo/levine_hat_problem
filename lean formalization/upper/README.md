@@ -13,17 +13,21 @@ Here a rule takes an entire infinite sequence of bits as input and returns a nat
 
 ## Proof status
 
-**December 27, 2026.** Lean has checked 1,367 more graph cases against the [new proof index](Levine/GraphBatch.lean). This includes [case 798 in dimension five](Levine/ChartWalshData/Mixed5_798.lean), which already had a proof file but was missing from the December 26 count. The [Linux checks](handoff/CHART_SHARDS.md) cover 364 cases, including 19 already in the index. They add **345 distinct proofs**. With the 1,737 earlier proofs, this checkout contains individual proofs for **3,449 of 3,882 cases**, leaving **433**.
+**Checkpoint on 28 December 2026 at 21:19 UTC.** Lean has checked 3,873 individual cases. The unrestricted bound and the exact value still await the final combined Lean check.
 
-The Linux jobs checked each chart against its archive ID, joined the charts within each group and checked the resulting axiom reports. The [replay instructions](handoff/CHART_SHARDS.md#run-a-shard) use the checked-in Lean sources. The group proofs still need to be connected to the main theorem.
+| Dimension | Required | Checked individually | Remaining |
+| --- | ---: | ---: | ---: |
+| 3 | 419 | 419 | 0 |
+| 4 | 1,722 | 1,722 | 0 |
+| 5 | 1,478 | 1,478 | 0 |
+| 6 | 263 | 254 | 9 |
+| **Total** | **3,882** | **3,873** | **9** |
 
-The [incremental build](Levine/GraphBatchCoverage.lean) uses the 1,367 new cases and [directly replays 570 earlier proofs](Levine/GraphBatchReplayed.lean) from the December 26 snapshot. Its theorem `GraphBatch.upper` still requires the other 1,167 earlier cases and the 778 pending cases. Lean checks both counts. The replayed cases are included in the original 1,737.
+The remaining dimension-six IDs are 1, 2, 11, 33, 35, 45, 102, 106 and 250. The [foundation check](https://github.com/willdguo/levine_hat_problem/actions/runs/52374310497) passed. The Linux assembly also needs saved copies of two individually checked cases, 5/208 and 5/1580, and the [replay of group 13](https://github.com/willdguo/levine_hat_problem/actions/runs/52380835598).
 
-The [rank-three proof](Levine/GraphBatchRankThree.lean) supplies all 419 cases in dimension three. Lean checked `GraphBatch.RankThree.upper` after replaying 10,144 sources in 465 modules. This leaves 748 earlier proofs to connect in dimensions four through six and 778 cases outside the index, including the 345 additional Linux proofs. The 419 cases already belong to the original 1,737.
+The [assembly source](GraphJoin/CIJoin.lean) uses the [rank-three result](Levine/RankThreeConditionalJoin.lean) and checks [exact coverage](GraphJoin/CIPartition.lean) in dimensions four through six. The [source replay guide](handoff/REBUILD.md) explains how to regenerate proofs and run Lean. This checkpoint includes inputs for pending cases. Only a complete build with the final axiom reports establishes `Levine.CI.upper` and `Levine.CI.value`.
 
-The [assembly proof](Levine/GraphBatchEarlier.lean) shows how to supply the earlier cases from rank three and the six archived indices for ranks four through six. Lean checked this implication, including the two rank-six overlaps. The [full build target](Levine/GraphBatchJoin.lean) applies it to the historical proof modules. **The full target has not been verified end to end.** It requires the archived dependency tree, including the rank-three certificates. Its intended conclusion still requires proofs of the pending cases.
-
-**The unrestricted upper bound is still incomplete in Lean.** The theorem [`Levine.unrestrictedUpperBound_of_physicalRemainder`](Levine/UpperGraphCases.lean) has one hypothesis left. It asks for the classification of the high-scoring physical graphs above the remaining quotient representatives in dimensions three through six. Each graph uses at most thirty hats. The rules may depend on additional hats, and the two players may use different rules. [Remaining cases](Levine/PhysicalRemainder.lean) · [Physical classification](Levine/PhysicalChartPredicate.lean)
+## Supporting results
 
 **The book-pair proof is complete.** Lean has checked the [possible placements](Levine/BookPairProgress/CurrentSeatingProof.lean) and the [low-score or price condition](Levine/BookPairProgress/CurrentDiagramProof.lean) covering all 8,371 diagrams. [The list of outstanding diagrams](Levine/BookPairProgress/DiagramRemainder.lean) has length zero.
 
@@ -36,15 +40,6 @@ Lean has verified [1,288 rank-six layouts](handoff/RANK6_SIGNED.md). Relabeling 
 **Dimension seven is complete.** Lean proves `PhysicalRemainder.seven_complete` for every one of the 37 representatives. The first price checks cover 31 of them. The proofs for the last six combine bounds on whole families of linear maps with graph and orientation tests. The theorem allows additional hats outside the graph. [First 31 rows](Levine/RankSevenPhysicalRows.lean) · [Last row](Levine/RankSevenTwo/Checked.lean) · [Combined proof](Levine/PhysicalRemainder.lean)
 
 A short-cut count and a weighted vertex-degree inequality give the first graph tests. Lean has checked all 530 selected short-cut rows and all 1,956 selected weighted rows. The latter comprise 149 rows in dimension three and [1,807 in dimension four](Levine/WeightedStarData/Complete.lean). A further test assigns a price to a marked edge. Lean verifies this test on all 166 selected representatives in dimension three and all 413 selected representatives in dimension four. [Short-cut estimate](Levine/SmallCutBound.lean) · [Weighted degree inequality](Levine/WeightedStarBudget.lean) · [Dimension-three marked rows](Levine/RankThreeSingleCharts.lean) · [Dimension-four marked rows](Levine/RankFourMarkedData/All.lean)
-
-| Quotient dimension | Original cases | Checked through Dec 26 | In GraphBatch | Additional Linux proofs | Still unproved |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 3 | 419 | 419 | 0 | 0 | 0 |
-| 4 | 1,722 | 650 | 879 | 128 | 65 |
-| 5 | 1,478 | 582 | 451 | 161 | 284 |
-| 6 | 263 | 86 | 37 | 56 | 84 |
-| 7 | 0 | 0 | 0 | 0 | 0 |
-| **Total** | **3,882** | **1,737** | **1,367** | **345** | **433** |
 
 The [original counts](Levine/CurrentGraphCounts.lean) come from the graph predicate in the combined theorem. Lean [compares the open masks](Levine/GraphOpenMasks.lean) with that predicate at each archive ID in dimensions four through six. The [ordered index](Levine/OrderedGraphIndex.lean) attaches a proof to every bit used to discharge a case. Repeated IDs set the same bit.
 
@@ -82,7 +77,7 @@ For pairs of books, Lean proves that matching old edges determines how to align 
 
 For every real $\varepsilon>0$, there are measurable rules whose probability of winning is greater than $7/20-\varepsilon$. The proof lifts the finite cyclic strategies to infinite fair stacks without changing their win probability. This establishes the lower bound on the supremum without assuming any part of the upper bound. [Lower-bound theorem](Levine/LowerBridge.lean) · [Finite-to-infinite identity](Levine/Game.lean)
 
-## Building and inspecting the theorem
+## Inspecting the earlier incremental proofs
 
 The project uses Lean 4.24.0. Its mathlib revision is pinned in `lake-manifest.json`. With the Lean toolchain manager `elan` installed, run these commands from this directory.
 

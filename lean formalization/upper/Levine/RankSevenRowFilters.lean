@@ -1,3 +1,4 @@
+import Levine.RankSevenRowIndices
 import Levine.RankSevenRowCover
 import Levine.RankSevenData.R06M00
 import Levine.RankSevenData.R07M00
@@ -121,8 +122,6 @@ private theorem tested35 : ∀ (p : FourSubspaces.Index) (a : Fin 12),7≤a.val 
 theorem cover35 : RowCover 35 := by
   intro p a lo size dist
   exact ⟨0,Data.R35M00.upper,Data.R35M00.certificate,tested35 p a lo size dist⟩
-
-def verified : List (Fin 37) := [3,6,7,8,9,11,19,21,27,29,30,31,34,35]
 
 theorem price {n : ℕ} (d : Levine.Catalogue.Diagram n) (k : Fin 37) (member : k∈verified)
     (image : LinearMap.range (projected d.first d.second)=decode (Archive.basis 7 k.val)) :
