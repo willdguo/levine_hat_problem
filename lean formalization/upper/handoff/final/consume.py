@@ -198,7 +198,7 @@ def ingest(row,inventory,tool):
         print(f"Verified {len(prior)} prior objects rechecked in the shared predicate join.",flush=True)
     inside(STATE/(row['name']+'.receipt')).write_text(json.dumps(receipt))
     archive.unlink()
-    print('::notice::'+row['name']+f' validated {len(mods)} Linux modules, {written} bytes, '
+    print(row['name']+f' validated {len(mods)} Linux modules, {written} bytes, '
           f'{shutil.disk_usage(LIB).free/1e9:.2f} GB free in workspace',flush=True)
 def diagnose(t,v,tb):
     msg=' '.join((t.__name__+' '+str(v)).split()).replace('%','%25')[:1500]

@@ -72,7 +72,7 @@ def run(cmd,env,label):
                             with Path(f'/proc/{child.pid}/maps').open() as regions:
                                 peak['maps_count']=max(peak.get('maps_count',0),sum(1 for _ in regions))
                         except (FileNotFoundError,ProcessLookupError):pass
-                    print(f'::notice::Checking {label}, elapsed {time.monotonic()-start:.0f}s, memory MiB and map count {peak}',flush=True)
+                    print(f'Checking {label}, elapsed {time.monotonic()-start:.0f}s, memory MiB and map count {peak}',flush=True)
                     last_notice=time.monotonic()
                 try:child.wait(timeout=1)
                 except subprocess.TimeoutExpired:pass
@@ -186,6 +186,30 @@ def finish(plan,inventory):
                 print('::notice::'+actual[0],flush=True)
         for f in (src,out):manifest[str(f)]=digest(f)
     print('Aggregate proof inventory sha256',canon(manifest))
+    # Start a new Lean process and import the closed theorem only.
+    raw=HERE/'ProblemAudit.lean'
+    src=OUT/'GraphJoin'/'ProblemAudit.lean'
+    shutil.copyfile(raw,src)
+    names=re.findall(r'^#print axioms ([\w.]+)$',src.read_text(),re.M)
+    require(set(names)=={'Levine.CI.upper','Levine.CI.value','ProblemAudit.normalized',
+                         'ProblemAudit.allRules','ProblemAudit.measurableRules','ProblemAudit.measurableValue',
+                         'ProblemAudit.finiteUpper','ProblemAudit.finiteLimit'} and len(names)==8,
+            'Missing independent target')
+    report=compile_module(src,src.with_suffix('.olean'),OUT,env,'ProblemAudit')
+    audit(report,names)
+    results=[]
+    for name in names:
+        actual=re.search(r"'"+re.escape(name)+r"' depends on axioms: \[([^\]]*)\]",' '.join(report.split()))
+        require(actual is not None,'Cannot find axiom report for '+name)
+        used={s.strip() for s in actual[1].split(',') if s.strip()}
+        require(used=={'propext','Classical.choice','Quot.sound'},'Unexpected dependencies for '+name)
+        print('::notice::'+actual[0],flush=True)
+        results.append(actual[0])
+    with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as summary:
+        print('## Lean audit of the two-player hat problem',file=summary)
+        print('The original proof and the additional statements about measurable strategies and the limit of finite optima passed.\n',file=summary)
+        print('\n'.join(results),file=summary)
+
     print('::notice::Lean checked 3,882 chart proofs, the unrestricted upper bound and gameValue = 7/20.')
 def diagnose(t,v,tb):
     msg=' '.join((t.__name__+' '+str(v)).split()).replace('%','%25')[:1500]

@@ -1,6 +1,6 @@
 65caab013e05dd3ca7860a261d54192f10727082f79139402112be816e8c2bbc  handoff/final/inventory.json
-b8686464dc51b7c1895f96153283192e7ea4fbd6a88eba9d172f7626c94ef396  handoff/final/consume.py
-6371959d5ec6f45b0ac5797d391f57084ff12200c8704c701ccf7dd9b0ad1810  handoff/final/finish.py
+ef49c4cb2fae152f9b02d3347adf5843ef61f39653e6721fbddd69425414aeae  handoff/final/consume.py
+e6fdc4c2869639fa52e045cd657136a22657a5d756645d9047268f5795552ac2  handoff/final/finish.py
 400530c3c9aa8ab51a8f6aefcd3ae7461c3ccfe1a37d945e0f6de146f0814e88  handoff/final/probe.py
 432d3cd13961a37fc3640daa9ae749c278b897ea61f60457da8a4b4a138aea4a  handoff/final/unrestricted.py
 367e4089590b9e9ce996be1c41fc35e3fb77aeb29dd337663397e6e4f77f39a8  handoff/final/audit_join.py
@@ -36,3 +36,4 @@ dfc300ea8c49fe71476af26f804b3dba454f5f71aaf56fd6cde3f8f6764eef10  ../../.github/
 026dccdb39c91777e0bee5c86e9ee7675c5fe51d53cec059711d625f020305ac  ../../.github/actions/levine-final/batch-022/action.yml
 ec4432c20d572a3ec7525ab39acc894e30af7c6b0bbb71f845216db6b7dad881  ../../.github/actions/levine-final/batch-023/action.yml
 4d381d31d4daa4f68064aada50ccd7b1e6ca06399decfbeb661eeffa0177edfc  ../../.github/actions/levine-final/batch-024/action.yml
+b63b5e6e8e4f964908fcff2b09b3590bc032c22ee6316dfb858efd5eeff8c464  handoff/final/ProblemAudit.lean
