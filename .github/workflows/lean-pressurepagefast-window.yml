@@ -1,0 +1,235 @@
+name: Check grouped rank-six pages
+
+on:
+  workflow_call:
+    inputs:
+      rank:
+        type: number
+        required: true
+      chart:
+        type: number
+        required: true
+      batch:
+        type: string
+        required: true
+      cap:
+        type: number
+        required: true
+      minutes:
+        type: number
+        required: true
+      attempt:
+        type: number
+        required: true
+    outputs:
+      complete:
+        description: True only after checking the whole chart and the exact singleton index
+        value: ${{ jobs.prove.outputs.complete }}
+
+permissions:
+  contents: read
+
+jobs:
+  prove:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/codex/lean-ci'
+    outputs:
+      complete: ${{ steps.verify.outputs.complete }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    defaults:
+      run:
+        working-directory: lean formalization/upper
+        shell: bash
+    env:
+      RANK: ${{ inputs.rank }}
+      CHART: ${{ inputs.chart }}
+      BATCH: ${{ inputs.batch }}
+      MINUTES: ${{ inputs.minutes }}
+      CAP_BYTES: ${{ inputs.cap }}
+      MALLOC_ARENA_MAX: "2"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      LEAN_NUM_THREADS: "2"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lean formalization/upper/
+            !/lean formalization/upper/handoff/grid/*
+            /lean formalization/upper/handoff/grid/StarBatch6_${{ inputs.chart }}.part*
+      - name: Install Lean 4.24.0
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.24.0"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 4 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+          df -h .
+      - name: Regenerate the Lean proof from its checked input
+        run: |
+          set -euo pipefail
+          python3 -m pip install --target "$RUNNER_TEMP/gridpy" --only-binary=:all: 'numpy==1.26.2'
+          export PYTHONPATH="$RUNNER_TEMP/gridpy"
+          test "$RANK" = 6
+          python3 -B handoff/grid_source.py "$BATCH" "$CHART" .lake-input.lean.gz
+          sha256sum --check handoff/pressurepagefast-v1.sha256
+          python3 -B handoff/rank6_packet_order.py "$CHART" --source .lake-input.lean.gz \
+            --output .lake/grid --narrow --low-memory --pages 4 --packet-bytes 1200000
+          python3 -B handoff/ci_grid.py stats .lake/grid
+      - name: Fetch the required mathlib modules
+        run: python3 -B handoff/ci_grid.py dependencies .lake/grid
+      - name: Restore the shared Lean imports
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        continue-on-error: true
+        with:
+          path: lean formalization/upper/.lake/build
+          key: lean-linux-4.24.0-common-d5f6129f7
+      - name: Compile the common Lean imports
+        run: python3 -B handoff/ci_grid.py common .lake/grid
+      - name: Fetch window 1
+        if: inputs.attempt > 1
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-pressurepage-v1-${{ github.sha }}-${{ inputs.rank }}_${{ inputs.chart }}-${{ github.run_id }}-1-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+          restore-keys: |
+            levine-pressurepage-v1-${{ github.sha }}-${{ inputs.rank }}_${{ inputs.chart }}-${{ github.run_id }}-1-
+      - name: Check the manifest and restore window 1
+        if: inputs.attempt > 1
+        run: |
+          set -euo pipefail
+          python3 -B handoff/grid_delta.py restore
+          mv .lake/grid.tar.zst "$RUNNER_TEMP/previous-1.tar.zst"
+      - name: Fetch window 2
+        if: inputs.attempt > 2
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-pressurepage-v1-${{ github.sha }}-${{ inputs.rank }}_${{ inputs.chart }}-${{ github.run_id }}-2-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+          restore-keys: |
+            levine-pressurepage-v1-${{ github.sha }}-${{ inputs.rank }}_${{ inputs.chart }}-${{ github.run_id }}-2-
+      - name: Check the manifest and restore window 2
+        if: inputs.attempt > 2
+        run: |
+          set -euo pipefail
+          python3 -B handoff/grid_delta.py restore
+          mv .lake/grid.tar.zst "$RUNNER_TEMP/previous-2.tar.zst"
+      - name: Fetch window 3
+        if: inputs.attempt > 3
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-pressurepage-v1-${{ github.sha }}-${{ inputs.rank }}_${{ inputs.chart }}-${{ github.run_id }}-3-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+          restore-keys: |
+            levine-pressurepage-v1-${{ github.sha }}-${{ inputs.rank }}_${{ inputs.chart }}-${{ github.run_id }}-3-
+      - name: Check the manifest and restore window 3
+        if: inputs.attempt > 3
+        run: |
+          set -euo pipefail
+          python3 -B handoff/grid_delta.py restore
+          mv .lake/grid.tar.zst "$RUNNER_TEMP/previous-3.tar.zst"
+      - name: Fetch window 4
+        if: inputs.attempt > 4
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-pressurepage-v1-${{ github.sha }}-${{ inputs.rank }}_${{ inputs.chart }}-${{ github.run_id }}-4-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+          restore-keys: |
+            levine-pressurepage-v1-${{ github.sha }}-${{ inputs.rank }}_${{ inputs.chart }}-${{ github.run_id }}-4-
+      - name: Check the manifest and restore window 4
+        if: inputs.attempt > 4
+        run: |
+          set -euo pipefail
+          python3 -B handoff/grid_delta.py restore
+          mv .lake/grid.tar.zst "$RUNNER_TEMP/previous-4.tar.zst"
+      - name: Count recovered module receipts
+        id: restore
+        run: |
+          set -euo pipefail
+          mkdir -p .lake/grid/cache
+          count=$(find .lake/grid/cache -type f -name '*.json' | wc -l | tr -d ' ')
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+      - name: Check the chart in ordinary Lean for up to 285 minutes
+        id: proof
+        run: |
+          set -euo pipefail
+          echo "::notice::Checking $RANK/$CHART with a $MINUTES minute soft limit (zero means no early checkpoint)"
+          ulimit -n 16384 2>/dev/null || true
+          status=0
+          timeout --kill-after=45s 285m lake env python3 -B handoff/ci_grid.py all .lake/grid \
+            --jobs 2 --pool 8600 --memory 5300 --solo-memory 10200 --timeout 14400 --checkpoint-minutes "$MINUTES" || status=$?
+          case "$status" in
+            0) echo "finished=true" >> "$GITHUB_OUTPUT" ;;
+            124)
+              root=".lake/grid/cache/join/Levine/ChartWalshData/StarBatch6_$CHART.json"
+              if test -f "$root"; then mv "$root" "$RUNNER_TEMP/unverified-root.json"; fi
+              echo "finished=false" >> "$GITHUB_OUTPUT"
+              echo "::notice::The check paused. This chart still requires a complete Lean audit."
+              ;;
+            *)
+              count=$(find .lake/grid/cache -type f -name '*.json' | wc -l) || count=0
+              echo "::error::Chart $RANK/$CHART exited $status with $count module receipts"
+              grep -E '^(MemAvailable|SwapFree)' /proc/meminfo || true
+              cat /sys/fs/cgroup/memory.events 2>/dev/null || true
+              exit "$status" ;;
+          esac
+      - name: Verify the assembled chart again or request the next window
+        id: verify
+        env:
+          FINISHED: ${{ steps.proof.outputs.finished }}
+          PREVIOUS: ${{ steps.restore.outputs.count }}
+        run: |
+          set -euo pipefail
+          count=$(find .lake/grid/cache -type f -name '*.json' | wc -l | tr -d ' ')
+          echo "Previous receipts $PREVIOUS, current receipts $count"
+          if test "$FINISHED" = true; then
+            lake env python3 -B handoff/ci_grid.py verify .lake/grid --jobs 1 --memory 10200
+            echo "complete=true" >> "$GITHUB_OUTPUT"
+          else
+            if test "$count" -le "$PREVIOUS"; then
+              echo "::error::No module completed. Inspect the blocking module before retrying."
+              exit 1
+            fi
+            echo "complete=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Confirm the full chart and all axiom checks passed
+        if: steps.verify.outputs.complete == 'true'
+        run: echo "Lean verified every module and both axiom reports for chart $RANK/$CHART"
+      - name: Package only objects and receipts completed in this window
+        id: pack
+        env:
+          PRIOR_COUNT: ${{ steps.restore.outputs.count }}
+        run: |
+          set -euo pipefail
+          count=$(find .lake/grid/cache -type f -name '*.json' | wc -l | tr -d ' ')
+          test "$count" -gt "$PRIOR_COUNT"
+          python3 -B handoff/grid_delta.py pack --dense
+          total=$(stat -c%s .lake/grid.tar.zst)
+          for previous in "$RUNNER_TEMP"/previous-*.tar.zst; do
+            if test -f "$previous"; then total=$((total + $(stat -c%s "$previous"))); fi
+          done
+          echo "::notice::Archived $count receipts across $total bytes of the $CAP_BYTES allocation"
+          if test "$total" -gt "$CAP_BYTES"; then
+            echo "::error::Chart $RANK/$CHART exceeds the cumulative archive budget"
+            exit 1
+          fi
+          echo "fits=true" >> "$GITHUB_OUTPUT"
+      - name: Save a distinct checkpoint for this window
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-pressurepage-v1-${{ github.sha }}-${{ inputs.rank }}_${{ inputs.chart }}-${{ github.run_id }}-${{ inputs.attempt }}-${{ github.run_attempt }}
+      - name: Reject incomplete final results
+        if: inputs.attempt == 5 && steps.verify.outputs.complete != 'true'
+        run: |
+          echo "::error::The final window stopped short. Retain the disjoint checkpoints for a longer follow-up run."
+          exit 1
