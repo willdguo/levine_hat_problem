@@ -20,8 +20,13 @@ def separation(address):
     return keep, tests
 
 
-def search(address, replay):
-    """Return the original ordered leaves and the cost of each viable prefix."""
+def search(address, replay, *, split_above=None):
+    """Return the original ordered leaves and the cost of each viable prefix.
+
+    By default record just the sizes of the second-star subtrees. For
+    recursive splits retain child lists at each node over the threshold.
+    The choice of grouping has no effect on the leaves or their order.
+    """
     keep, _ = separation(address)
     buckets = [[] for _ in range(15)]
     for word, code in address.items():
@@ -51,8 +56,11 @@ def search(address, replay):
                 continue
             if any((w & v & keep).bit_count() > 1 for v in stars):
                 continue
-            size = visit(once ^ w, closed, 0 if closed & edge else w, stars + [w], None)
-            if children is not None:
+            branch = [] if split_above is not None else None
+            size = visit(once ^ w, closed, 0 if closed & edge else w, stars + [w], branch)
+            if split_above is not None:
+                children.append((size, branch if size > split_above else None))
+            elif children is not None:
                 children.append(size)
             cost += size
         return cost
@@ -61,7 +69,8 @@ def search(address, replay):
     for w, _ in buckets[0]:
         children = []
         cost = visit(w, 0, w, [w], children)
-        costs.append((cost, children))
+        split = split_above is None or cost > split_above
+        costs.append((cost, children if split else None))
     return buckets, flats, layouts, keep, costs
 
 
