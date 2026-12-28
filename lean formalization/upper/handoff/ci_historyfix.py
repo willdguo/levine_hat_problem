@@ -144,6 +144,7 @@ def audit_one(m,src,root,proof=None):
     report=(WORK/'last.log').read_text(errors='replace')
     if child.returncode or not dest.exists() or not dest.stat().st_size or BAD.search(report) or 'error:' in report:
         print(report[-2800:],flush=True)
+        print('::error::'+m+' '+(' '.join(report.split())[:1700]).replace('%','%25'),flush=True)
         raise RuntimeError(f'{m} Lean exit {child.returncode}')
     if proof:h.check(report,[proof])
     if m==HELPER:

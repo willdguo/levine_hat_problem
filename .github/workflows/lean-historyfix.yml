@@ -1,4 +1,4 @@
-name: Lean historical shard zero recovery
+name: Lean corrected historical shard zero
 on:
   push:
     branches: [codex/lean-ci]
@@ -6,15 +6,38 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: lean-historyfix
+  group: lean-historyfix-retry
   cancel-in-progress: false
 jobs:
   verify:
+    name: verify (${{ matrix.group }})
     strategy:
       fail-fast: false
       max-parallel: 2
       matrix:
-        group: [u5648, plain0, u3528, plain1, u4225, u5371, u5644, u2396, u5234, u2369, u3521]
+        include:
+          - group: u5648
+            manifest: "lean formalization/upper/handoff/ci_historyfix.tsv"
+          - group: u3528
+            manifest: "lean formalization/upper/handoff/ci_historyfix.tsv"
+          - group: u4225
+            manifest: "lean formalization/upper/handoff/ci_historyfix.tsv"
+          - group: u5371
+            manifest: "lean formalization/upper/handoff/ci_historyfix.tsv"
+          - group: u5644
+            manifest: "lean formalization/upper/handoff/ci_historyfix.tsv"
+          - group: u2396
+            manifest: "lean formalization/upper/handoff/ci_historyfix.tsv"
+          - group: u5234
+            manifest: "lean formalization/upper/handoff/ci_historyfix.tsv"
+          - group: u2369
+            manifest: "lean formalization/upper/handoff/ci_historyfix.tsv"
+          - group: u3521
+            manifest: "lean formalization/upper/handoff/ci_historyfix.tsv"
+          - group: plain0
+            manifest: "lean formalization/upper/handoff/ci_historyfix_plain.tsv"
+          - group: plain1
+            manifest: "lean formalization/upper/handoff/ci_historyfix_plain.tsv"
     if: github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 345
@@ -38,7 +61,7 @@ jobs:
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/histfix/${{ matrix.group }}.tar.zst
-          key: levine-historypart-v1-${{ matrix.group }}-${{ hashFiles('lean formalization/upper/handoff/ci_historyfix.tsv') }}
+          key: levine-historypart-v1-${{ matrix.group }}-${{ hashFiles(matrix.manifest) }}
           lookup-only: true
       - name: Restore base proof objects
         if: steps.available.outputs.cache-hit != 'true'
@@ -74,7 +97,7 @@ jobs:
         timeout-minutes: 10
         with:
           path: lean formalization/upper/.lake/histfix/${{ matrix.group }}.tar.zst
-          key: levine-historypart-v1-${{ matrix.group }}-${{ hashFiles('lean formalization/upper/handoff/ci_historyfix.tsv') }}
+          key: levine-historypart-v1-${{ matrix.group }}-${{ hashFiles(matrix.manifest) }}
   join:
     needs: verify
     if: github.event.repository.private == false
@@ -180,7 +203,7 @@ jobs:
         timeout-minutes: 10
         with:
           path: lean formalization/upper/.lake/histfix/plain0.tar.zst
-          key: levine-historypart-v1-plain0-${{ hashFiles('lean formalization/upper/handoff/ci_historyfix.tsv') }}
+          key: levine-historypart-v1-plain0-${{ hashFiles('lean formalization/upper/handoff/ci_historyfix_plain.tsv') }}
           fail-on-cache-miss: true
       - name: Restore plain1 proof objects
         id: plain1
@@ -188,7 +211,7 @@ jobs:
         timeout-minutes: 10
         with:
           path: lean formalization/upper/.lake/histfix/plain1.tar.zst
-          key: levine-historypart-v1-plain1-${{ hashFiles('lean formalization/upper/handoff/ci_historyfix.tsv') }}
+          key: levine-historypart-v1-plain1-${{ hashFiles('lean formalization/upper/handoff/ci_historyfix_plain.tsv') }}
           fail-on-cache-miss: true
       - name: Require exact hits and install pinned Lean
         timeout-minutes: 12

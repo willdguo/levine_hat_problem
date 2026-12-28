@@ -120,7 +120,7 @@ theorem recovered : Segment (table.quickSlot4 allowed stop) 0 128 :=
 
 theorem checked : PhysicalChartRanks.Checked (Archive.basis 4 {key}) := by
   have ready := recovered
-{rewrite}  exact of_search ready
+{rewrite}  exact @of_search ready
 
 end {ns}
 
