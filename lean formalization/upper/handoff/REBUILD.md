@@ -1,8 +1,12 @@
-# Rebuilding the Lean verification checkpoint
-
-The full theorem is still under verification. This snapshot includes inputs for the outstanding cases. See the [status table](../README.md#proof-status) for the checked counts. A source-only run checks reconstruction. A complete Lean build must also verify the final theorem and axiom reports.
+# Rechecking the complete proof from source
 
 Run the commands from `lean formalization/upper` in the published repository. The inputs are Lean source files plus compact chart data and deterministic Python generators. The reconstruction reads no prior project objects, hosted job logs, CI credentials or Git history. Python generates Lean terms. The Lean kernel checks the generated terms and exact chart indices.
+
+## How the published proof was checked
+
+The [Linux run](https://github.com/willdguo/levine_hat_problem/actions/runs/52407055866) used Lean objects compiled by earlier jobs. Its [archive list](https://github.com/willdguo/levine_hat_problem/blob/d5fa5fce86bb5f53a2322f67ce57cddd86775aef/lean%20formalization/upper/handoff/final/ci_final.json) identifies the producer revisions and the 486 archives. The job verified those archives and checked that the 28 generated files in `GraphJoin` matched the published files byte for byte. It then [compiled the combined proof](https://github.com/willdguo/levine_hat_problem/blob/d5fa5fce86bb5f53a2322f67ce57cddd86775aef/lean%20formalization/upper/handoff/final/finish.py) and [checked the axiom reports](https://github.com/willdguo/levine_hat_problem/blob/d5fa5fce86bb5f53a2322f67ce57cddd86775aef/lean%20formalization/upper/handoff/final/audit_join.py) for the two final theorems.
+
+The commands below rebuild from source in a fresh directory. They do not need the GitHub archives. The separate `sources` command checks that all 77,455 project modules can be reconstructed in dependency order. Use `build` for the Lean proof check.
 
 ## Environment
 
@@ -50,6 +54,7 @@ lake env sh -c 'LEAN_PATH="$PWD/.proof-rebuild/lib:$LEAN_PATH" lean --stdin' <<'
 import GraphJoin.CIJoin
 #check Levine.CI.upper
 #check Levine.CI.value
+#print axioms Levine.CI.upper
 #print axioms Levine.CI.value
 LEAN
 ```

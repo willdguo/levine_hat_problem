@@ -1,44 +1,25 @@
-# Levine hat game: Lean formalization
+# Levine’s two-player hat game in Lean
 
-## Verification checkpoint, 28 December 2026 at 21:19 UTC
+The value of the game is $7/20$. Each player sees the other player’s entire infinite stack of independent fair hats. The rules can differ and can depend on arbitrarily many coordinates.
 
-Lean has checked **3,873 of the 3,882 graph cases** individually. The [combined foundation proof](https://github.com/willdguo/levine_hat_problem/actions/runs/52374310497) passed. Cases 1, 2, 11, 33, 35, 45, 102, 106 and 250 in dimension six still await complete checks.
+The [final proof](upper/GraphJoin/CIJoin.lean) gives two theorems in the namespace `Levine.CI`.
 
-The [assembly source](upper/GraphJoin/CIJoin.lean) includes the statements of the unrestricted bound and the exact value. Their combined verification remains pending. See the [status and case counts](upper/README.md) and the [source replay guide](upper/handoff/REBUILD.md). The complete replay uses the project inside `upper`.
+```lean
+theorem upper : UnrestrictedUpperBound
+theorem value : gameValue = 7 / 20
+```
 
-## Historical December 3, 2026 pause checkpoint
+[The game definition](upper/Levine/Game.lean) allows all almost-everywhere measurable rules. The upper bound holds for each pair of rules. The [lower bound](upper/Levine/LowerBridge.lean) uses finite strategies that approach $7/20$. Together they determine the [supremum](upper/Levine/GameValue.lean).
 
-The full working snapshot is on `codex/lean-handoff-20261203` at `d106dc33e4afaa1b4181b3d210dc8aa221835484`. It contains all Lean source changes, certificate inputs, generators, and build diagnostics from the paused session. The handoff identifies which declarations passed Lean and which still require repair or replay. [Handoff and resume instructions](https://github.com/willdguo/levine_hat_problem/blob/d106dc33e4afaa1b4181b3d210dc8aa221835484/lean%20formalization/upper/handoff/README.md) · [Full checkpoint](https://github.com/willdguo/levine_hat_problem/commit/d106dc33e4afaa1b4181b3d210dc8aa221835484)
+## Verify the result
 
-On `main`, Lean checks the unconditional measurable lower bound `Levine.target_le_gameValue`, the implication from the unrestricted upper bound to the exact value, and all regular-book seatings. The unrestricted equality remains open. The historical checkpoint records the book-price and physical-graph obligations at that time. [Game value](upper/Levine/GameValue.lean) · [Seating proof](upper/Levine/BookPairProgress/CurrentSeatingProof.lean)
+Use the project in [upper](upper/README.md), which pins Lean 4.24.0 and mathlib. The [rebuild guide](upper/handoff/REBUILD.md) gives the commands for the complete proof and for smaller checks. A full run generates the chart proofs, checks all 3,882 cases and verifies the dependencies of the two final theorems. The [Linux verification](https://github.com/willdguo/levine_hat_problem/actions/runs/52407055866) reported only `propext`, `Classical.choice` and `Quot.sound` for both.
 
-**In progress.** The target is the unrestricted two-player theorem `V₂ = 7/20`
-for arbitrary measurable selectors on two independent fair stacks. The
-[sealed proof](https://github.com/willdguo/levine_hat_problem/commit/fce4205eeb33ea8f041ba3ce925b11fb9a53951e)
-is the reference, not a formal dependency. A successful build of the current
-project does **not** yet prove that theorem.
+The separate project in this directory contains the original finite-game development. Its `lake build` command covers that smaller project.
 
-With Elan installed, run `lake build` from this directory. The toolchain is
-pinned; the present modules use only the bundled Lean libraries.
+## December 3 checkpoint
 
-The upper-bound development has its own pinned Lean 4.24.0 and mathlib project. It defines the game on independent infinite stacks, proves the transfer from every finite game to all almost-everywhere measurable selectors, and verifies parts of the finite classification. Its top-level theorem lists the remaining assumptions explicitly. [Upper-bound proof and build instructions](upper/README.md)
-
-## Status
-
-| Component | Status |
-| --- | --- |
-| Two-triple sign count and monochrome count | Checked in `Levine/Finite.lean` |
-| Finite winning probability | Checked: the actual selectors win on a fraction `7/20 − 1/(10·16^m)` for `m` triples |
-| Final contraction arithmetic | Checked for a common denominator; not yet lifted to the real supremum |
-| Finite cyclic selectors and their first-block signed payoff | Checked in `Levine/Finite.lean`, including cancellation in the one-monochrome cases |
-| Uniform finite enumeration and signed payoff recurrence | Checked in `Levine/Finite.lean` |
-| Ordered prefix rules and finite lower bound | Checked in `Levine/Prefix.lean`: for each positive q, ordinary rules on 3q+1 hats win with probability greater than `7/20 − 1/(10q)` |
-| Padding | Checked in `Levine/Padding.lean`: appending an ignored fair hat to each stack preserves the win fraction; a cofinal family of finite lengths suffices for the upper bound. The cyclic witnesses use the same finite-game enumeration. |
-| Lower bound for the real supremum | For every positive error there are measurable rules with win probability above `7/20` minus that error. [Previously verified lower bound](upper/Levine/LowerBridge.lean) |
-| Transfer from finite upper bounds to measurable strategies | Proved for all almost-everywhere measurable selectors. [Game.lean](upper/Levine/Game.lean) |
-| Proof of completeness for the rank and physical-chart search | Verified in part. The exhaustive pruning to the 477 records remains open in Lean. |
-| Fixed-anchor reductions, family inequalities and certificate checks | Lean completes the physical graph classification in ranks one, two, seven and eight and the book-pair checks for all 8,371 regular book diagrams. It excludes 1,808 high-mass rank-five rows. The remaining proof requires the surviving graph cases and final integration of the checked indices. The seating theorem is complete. [Theorem](upper/Levine/UpperProgress.lean) · [Counts and proof status](upper/README.md) |
-| End-to-end theorem (upper and lower bounds) | Open |
+The December 3 snapshot is on `codex/lean-handoff-20261203` at `d106dc33e4afaa1b4181b3d210dc8aa221835484`. It contains all Lean source changes, certificate inputs, generators, and build diagnostics from the paused session. Its handoff records which declarations had passed Lean at that point. For the completed proof, use the rebuild guide above. [Handoff and resume instructions](https://github.com/willdguo/levine_hat_problem/blob/d106dc33e4afaa1b4181b3d210dc8aa221835484/lean%20formalization/upper/handoff/README.md) · [Full checkpoint](https://github.com/willdguo/levine_hat_problem/commit/d106dc33e4afaa1b4181b3d210dc8aa221835484)
 
 ## Simplifications before formalization
 

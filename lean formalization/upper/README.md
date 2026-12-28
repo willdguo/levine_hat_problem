@@ -11,21 +11,21 @@ The upper bound says that whatever rules the two players use, their probability 
 
 Here a rule takes an entire infinite sequence of bits as input and returns a natural-number index. Almost-everywhere measurability includes every measurable rule, together with modifications on sets of probability zero. The two players may use different rules. [Game and statement](Levine/Game.lean)
 
-## Proof status
+## The final proof
 
-**Checkpoint on 28 December 2026 at 21:19 UTC.** Lean has checked 3,873 individual cases. The unrestricted bound and the exact value still await the final combined Lean check.
+[GraphJoin.CIJoin](GraphJoin/CIJoin.lean) proves `Levine.CI.upper : UnrestrictedUpperBound` and `Levine.CI.value : gameValue = 7 / 20`. The [Linux verification](https://github.com/willdguo/levine_hat_problem/actions/runs/52407055866) checked these statements and printed their axiom dependencies. Each uses only `propext`, `Classical.choice` and `Quot.sound`.
 
-| Dimension | Required | Checked individually | Remaining |
-| --- | ---: | ---: | ---: |
-| 3 | 419 | 419 | 0 |
-| 4 | 1,722 | 1,722 | 0 |
-| 5 | 1,478 | 1,478 | 0 |
-| 6 | 263 | 254 | 9 |
-| **Total** | **3,882** | **3,873** | **9** |
+The last hypothesis of [the upper-bound reduction](Levine/UpperGraphCases.lean) asks for a proof of `PhysicalRemainder.Required`. The theorem `Levine.CI.graphs` supplies it. In dimension three, [the rank-three proof](Levine/RankThreeConditionalJoin.lean) covers 419 cases directly. In dimensions four through six, [the index](GraphJoin/CIIndex.lean) associates each checked case with a bit at its archive position. Lean verifies that [the masks](GraphJoin/CIPartition.lean) are pairwise disjoint and that their union equals the entire required mask. This equality catches a missing case even when an incorrect list has the right length. [The bridge](GraphJoin/CIBridge.lean) then turns the mask equalities into the graph classification.
 
-The remaining dimension-six IDs are 1, 2, 11, 33, 35, 45, 102, 106 and 250. The [foundation check](https://github.com/willdguo/levine_hat_problem/actions/runs/52374310497) passed. The Linux assembly also needs saved copies of two individually checked cases, 5/208 and 5/1580, and the [replay of group 13](https://github.com/willdguo/levine_hat_problem/actions/runs/52380835598).
+| Dimension | Rank-three proof | Earlier proofs | GraphBatch | New proofs | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 3 | 419 | 0 | 0 | 0 | 419 |
+| 4 | 0 | 650 | 879 | 193 | 1,722 |
+| 5 | 0 | 582 | 451 | 445 | 1,478 |
+| 6 | 0 | 86 | 37 | 140 | 263 |
+| **Total** | **419** | **1,318** | **1,367** | **778** | **3,882** |
 
-The [assembly source](GraphJoin/CIJoin.lean) uses the [rank-three result](Levine/RankThreeConditionalJoin.lean) and checks [exact coverage](GraphJoin/CIPartition.lean) in dimensions four through six. The [source replay guide](handoff/REBUILD.md) explains how to regenerate proofs and run Lean. This checkpoint includes inputs for pending cases. Only a complete build with the final axiom reports establishes `Levine.CI.upper` and `Levine.CI.value`.
+The [source replay](handoff/REBUILD.md) reconstructs the proof without relying on GitHub caches. Python prepares the inputs and Lean checks the proofs, including the archive position of each generated case.
 
 ## Supporting results
 
@@ -57,7 +57,7 @@ A [packed comparison](Levine/PackedComparison.lean) checks many 32-bit prices at
 
 The [first book checks](Levine/BookPairProgress/CurrentCases.lean) leave 86 diagrams. Lean has verified prices for all 86. For the final diagram, [91,120 price checks](Levine/ResidualTransfers/OrbitPrices0001.lean) and [the endpoint search](Levine/ResidualTransfers/OrbitSearch0001.lean) give [a price for every placement](Levine/ResidualTransfers/Row0001.lean). For [diagram 8227](Levine/ResidualTransfers/Row8227.lean), the proof uses verified prices to close every branch of the search over edge endpoints. For [diagram 8](Levine/ResidualTransfers/Row0008.lean), Lean checks witnesses for 10,647 prices and the symmetries of the endpoint search. For diagram 9, Lean verifies [215 numerical calculations](Levine/ResidualTransfers/OrbitPrices0009.lean) and proves that symmetries give all 4,226 required comparisons. A price can also be carried to another diagram by a checked relabeling of its hats and directed edges. [Verified diagram coverage](Levine/BookPairProgress/DiagramRemainder.lean) · [Transfer of a price](Levine/BookPriceTransfer.lean) · [Placement argument](Levine/BookPairCoverage.lean)
 
-Lean checks a relabeling into the 477 published records for each of the 2,973 signed records produced by the original graph search. In dimension three it also verifies all 193 relabelings from a separate orientation search. These comparisons include the order of the two endpoints on each of the fifteen edges. The outstanding graph hypothesis requires proving that every high-scoring physical graph in the remaining dimensions reaches one of the published records. [Relabelings from the original search](Levine/RawPhysical/Complete.lean) · [Dimension-three relabelings](Levine/RankThreeTerminal.lean) · [Manuscript and computational supplement](../../paper)
+Lean checks a relabeling into the 477 published records for each of the 2,973 signed records produced by the original graph search. In dimension three it also verifies all 193 relabelings from a separate orientation search. These comparisons include the order of the two endpoints on each of the fifteen edges. The theorem `Levine.CI.graphs` proves the required classification for the high-scoring physical graphs. [Relabelings from the original search](Levine/RawPhysical/Complete.lean) · [Dimension-three relabelings](Levine/RankThreeTerminal.lean) · [Manuscript and computational supplement](../../paper)
 
 ## Reading the proof
 
@@ -67,9 +67,9 @@ Lean checks a relabeling into the 477 published records for each of the 2,973 si
 4. **Bound the repeated triangles.** When one high observation is a repeated triangle, every other listed high observation at that anchor must also be a repeated triangle. For this family, 102 primary prices, 708 secondary prices, and 4,129 rational boxes give a bound for the entire continuous range of error parameters. [Separation](Levine/TriangleSeparation.lean) · [Price inequalities](Levine/TrianglePriceCases.lean) · [Continuous estimate](Levine/TriangleBalance.lean) · [Application to strategies](Levine/TrianglePhysicalFamily.lean)
 5. **Bound the five-hat family.** Each high observation may realize any of three five-hat records. In particular, record 464 can occur together with either of the two cycle records. The proof checks the possible joint placements, then uses one consistent average for the actual rule. The theorem `FiveHats.upper_of_three_five_hat_graphs` proves that the signed correlation in this branch is at most $2/5$. The rule can consult all its other hats. [Five-hat theorem](Levine/FiveHatThreeGraphs.lean)
 6. **Price the exceptional seven-hat family.** Two high copies at a common anchor reduce to thirty of the 960 normalized placements. Signed symmetries reduce their prices to eleven representative tables, comprising 5,299 checked records. The theorem `SevenProduct.joint_of_seven_self` constructs the required certificate for every such pair, including all choices of additional hats at the eight product edges. In the mixed cases, Lean also excludes the exceptional graph opposite any five-hat graph and opposite each of the six book types. The last two books, of types 5 and 9, contribute 3,528 and 2,976 layouts respectively. [Seven-hat theorem](Levine/SevenProductComplete.lean) · [Mixed five-hat placements](Levine/MixedFamilies.lean) · [All mixed book placements](Levine/MixedComplete.lean)
-7. **Return to the probability of winning.** Given the remaining graph classification, the family estimates bound the signed correlation by $2/5$. The finite scoring identity then gives $(1+2/5)/4=7/20$. The supremum in the upper-bound argument is taken over the attainable correlations together with $2/5$, so this argument uses no lower-bound theorem. [Family argument](Levine/Sharp.lean) · [Scoring identity](Levine/Finite.lean)
+7. **Return to the probability of winning.** With the graph classification established, the family estimates bound the signed correlation by $2/5$. The finite scoring identity then gives $(1+2/5)/4=7/20$. The supremum in the upper-bound argument is taken over the attainable correlations together with $2/5$, so this argument uses no lower-bound theorem. [Family argument](Levine/Sharp.lean) · [Scoring identity](Levine/Finite.lean)
 
-For the graph census, the eight verified lists contain 12, 130, 1,522, 5,952, 4,349, 648, 37, and 1 representatives in order of increasing dimension. Every eligible space is carried to a listed representative by a change of coordinates. Passing from a quotient to an actual graph requires a further choice of cut space and edge orientations. Lean proves when graph minors exclude a choice of cut space. It also proves that the integer tests on the 1,024 orientations exclude a high-scoring physical graph whenever the stated inequalities hold. The published enumeration visits 39,770,848 spaces in rank six and 6,070,099 in rank seven after its graph-minor tests. Lean's separate proof in dimension seven covers every graph there. Dimension six still needs the graph proofs listed above. [Complete quotient coverage](Levine/Quotient/Archive/Complete.lean) · [Normalized physical graphs](Levine/ArchivePhysical.lean) · [Graph-minor test](Levine/GraphicCriterion.lean) · [Integer orientation test](Levine/GradientNative.lean) · [Weighted test](Levine/GradientMixture.lean)
+For the graph census, the eight verified lists contain 12, 130, 1,522, 5,952, 4,349, 648, 37, and 1 representatives in order of increasing dimension. Every eligible space is carried to a listed representative by a change of coordinates. Passing from a quotient to an actual graph requires a further choice of cut space and edge orientations. Lean proves when graph minors exclude a choice of cut space. It also proves that the integer tests on the 1,024 orientations exclude a high-scoring physical graph whenever the stated inequalities hold. The published enumeration visits 39,770,848 spaces in rank six and 6,070,099 in rank seven after its graph-minor tests. Lean's separate proof in dimension seven covers every graph there. The 263 dimension-six cases are covered by the three groups of proofs in the table above. [Complete quotient coverage](Levine/Quotient/Archive/Complete.lean) · [Normalized physical graphs](Levine/ArchivePhysical.lean) · [Graph-minor test](Levine/GraphicCriterion.lean) · [Integer orientation test](Levine/GradientNative.lean) · [Weighted test](Levine/GradientMixture.lean)
 
 For pairs of books, Lean proves that matching old edges determines how to align the coordinates and signs on both charts. It checks every rotation of every single book against 155 local templates per axis. It also proves that the enumeration of additional shared hats includes every possible overlap. The seating proof reduces each physical pair to one of the 8,371 diagrams in the catalogue. For each diagram, Lean proves that the scores are too low or verifies a price. For example, Lean proves a complete product price for diagram 3385 using 728 numerical checks and a proof that its search covers every placement of the eight edges. It also proves a product price for diagram 8325, where the checking order can depend on earlier edges. [Diagram 3385](Levine/BookPairFirstPrice.lean) · [Diagram 8325](Levine/BookPairRoutedPrice.lean) · [Single-book templates](Levine/BookSingles/Complete.lean) · [Common coordinates](Levine/BookNormalizedFrames.lean) · [All overlaps](Levine/BookSeatings.lean) · [Relabeling](Levine/BookOrbitMoves.lean) · [Catalogue requirements](Levine/BookPairCoverage.lean) · [Upper bound from these checks](Levine/UpperCatalogue.lean)
 
@@ -77,7 +77,20 @@ For pairs of books, Lean proves that matching old edges determines how to align 
 
 For every real $\varepsilon>0$, there are measurable rules whose probability of winning is greater than $7/20-\varepsilon$. The proof lifts the finite cyclic strategies to infinite fair stacks without changing their win probability. This establishes the lower bound on the supremum without assuming any part of the upper bound. [Lower-bound theorem](Levine/LowerBridge.lean) · [Finite-to-infinite identity](Levine/Game.lean)
 
+## Checking the complete theorem
+
+From this directory, follow the [rebuild guide](handoff/REBUILD.md). The full check uses Python 3.11 or 3.12, NumPy 1.26.2, Elan and the pinned Lean and mathlib versions. It is a large computation. The guide covers disk use, resumable checks and individual examples.
+
+```sh
+python3 -B handoff/rebuild.py dependencies
+python3 -B handoff/rebuild.py build
+```
+
+The full build ends with the axiom reports in `.proof-rebuild/conclusion.log`.
+
 ## Inspecting the earlier incremental proofs
+
+The commands below are for the earlier stages of the development. They cover intermediate lemmas and conditional reductions.
 
 The project uses Lean 4.24.0. Its mathlib revision is pinned in `lake-manifest.json`. With the Lean toolchain manager `elan` installed, run these commands from this directory.
 
@@ -108,7 +121,7 @@ import Levine.GraphBatchEarlier
 LEAN
 ```
 
-To list the inputs still required by the incremental theorem, run the [case listing](handoff/GraphQueue.lean) after the incremental build. The first command prints one `rank/ID` per case outside the index, including the separately verified Linux groups. The second lists earlier proofs still needed in ranks four through six. Rank three has a separate index.
+To list the cases that the earlier incremental theorem treats as hypotheses, run the [case listing](handoff/GraphQueue.lean) after the incremental build. The first command prints one `rank/ID` per case outside the index, including the separately verified Linux groups. The second lists the earlier proofs used in dimensions four through six. Both lists describe intermediate steps of the proof. Rank three has a separate index.
 
 ```sh
 lake env lean --run handoff/GraphQueue.lean
@@ -206,7 +219,7 @@ lake env bash -c 'LEAN_PATH="$PWD/.lake/r3join/lib:$LEAN_PATH" lean -j1 -s131072
 
 A clean build can use `lake build Levine.GraphBatchRankThree` to follow the separate source files directly.
 
-The original `check.sh` script checks the larger numerical tables in sequence to limit memory use. To inspect the target, the remaining hypothesis, and the axiom dependencies of the checked theorem, run
+The original `check.sh` script checks the larger numerical tables in sequence to limit memory use. To inspect the statement, the graph hypothesis of the reduction and its axiom dependencies, run
 
 ```sh
 lake env lean --stdin <<'LEAN'

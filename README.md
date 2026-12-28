@@ -6,9 +6,9 @@ Each player sees the other player’s infinite stack of hats and chooses a posit
 
 **1 December.** The manuscript proves that $V_2=7/20$. The recursive three-hat strategy attains this probability. The new result is the matching upper bound for arbitrary measurable strategies. Its computer-assisted proof fixes seven pairs of hats, classifies the ways a fourth binary generator can extend that choice, and bounds the contribution of each surviving case. [Manuscript (PDF)](paper/Levine-Hat-Game.pdf) · [LaTeX source](paper/Levine-Hat-Game.tex) · [Offline proof certificates](paper/certificates.zip)
 
-**1–3 December.** The Lean development established the winning probability of the finite three-hat strategies, the resulting lower bound $V_2\ge 7/20$ for measurable strategies, and the reduction of the measurable upper bound to finite games. It also checked parts of the finite classification. The unrestricted upper bound remains open in Lean. [Lean formalization and current status](lean%20formalization/README.md)
+**1–3 December.** The Lean development established the winning probability of the finite three-hat strategies, the resulting lower bound $V_2\ge 7/20$ for measurable strategies, and the reduction of the measurable upper bound to finite games. It also checked parts of the finite classification.
 
-**28 December, 21:19 UTC.** Lean has checked 3,873 of 3,882 graph cases individually. The nine remaining cases are all in dimension six. The repository now includes the [assembly source](lean%20formalization/upper/GraphJoin/CIJoin.lean) and [replay instructions](lean%20formalization/upper/handoff/REBUILD.md). Verification of the unrestricted theorem is still in progress.
+**28 December.** Lean verified the upper bound for every pair of almost-everywhere measurable rules. The proof combines all 3,882 graph cases and gives the exact value $V_2=7/20$. [Lean proof guide](lean%20formalization/README.md) · [Final theorem](lean%20formalization/upper/GraphJoin/CIJoin.lean) · [How to check it](lean%20formalization/upper/handoff/REBUILD.md) · [Linux verification](https://github.com/willdguo/levine_hat_problem/actions/runs/52407055866)
 
 ## November 2026 · Upper bounds approaching 7/20
 
