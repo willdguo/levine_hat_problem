@@ -1,0 +1,64 @@
+name: Lean pressurepageforkk1a
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/lean-ci]
+    paths: ["lean formalization/upper/handoff/ci_pressurepageforkk1a.sha256"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  fork_1:
+    uses: ./.github/workflows/lean-pressurepageforkk1a-worker.yml
+    with:
+      slot: 1
+  fork_2:
+    uses: ./.github/workflows/lean-pressurepageforkk1a-worker.yml
+    with:
+      slot: 2
+  fork_3:
+    uses: ./.github/workflows/lean-pressurepageforkk1a-worker.yml
+    with:
+      slot: 3
+  fork_4:
+    uses: ./.github/workflows/lean-pressurepageforkk1a-worker.yml
+    with:
+      slot: 4
+  fork_5:
+    uses: ./.github/workflows/lean-pressurepageforkk1a-worker.yml
+    with:
+      slot: 5
+  fork_6:
+    uses: ./.github/workflows/lean-pressurepageforkk1a-worker.yml
+    with:
+      slot: 6
+  fork_7:
+    uses: ./.github/workflows/lean-pressurepageforkk1a-worker.yml
+    with:
+      slot: 7
+
+  chart_6_1_window_1:
+    needs: [fork_1, fork_2, fork_3, fork_4, fork_5, fork_6, fork_7]
+    uses: ./.github/workflows/lean-pressurepageforkk1a-worker.yml
+    with:
+      slot: 0
+      attempt1: ${{ needs.fork_1.outputs.attempt }}
+      digest1: ${{ needs.fork_1.outputs.digest }}
+      attempt2: ${{ needs.fork_2.outputs.attempt }}
+      digest2: ${{ needs.fork_2.outputs.digest }}
+      attempt3: ${{ needs.fork_3.outputs.attempt }}
+      digest3: ${{ needs.fork_3.outputs.digest }}
+      attempt4: ${{ needs.fork_4.outputs.attempt }}
+      digest4: ${{ needs.fork_4.outputs.digest }}
+      attempt5: ${{ needs.fork_5.outputs.attempt }}
+      digest5: ${{ needs.fork_5.outputs.digest }}
+      attempt6: ${{ needs.fork_6.outputs.attempt }}
+      digest6: ${{ needs.fork_6.outputs.digest }}
+      attempt7: ${{ needs.fork_7.outputs.attempt }}
+      digest7: ${{ needs.fork_7.outputs.digest }}
