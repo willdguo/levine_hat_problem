@@ -1,0 +1,15 @@
+[
+  [
+    {
+      "key": 47,
+      "source": "1e23d82b67618bffd7072b20dc6d0177c0893328de59f69d88051b0f738cbe43",
+      "graph": "bac7f60b84a6600a15547747b8e615bb7b899529eae54698eba6b34cda1a4734",
+      "modules": 463,
+      "support": "468aeceea58d74c77b62999c6510db558c8c824d831aa9abb622ba5fccdd3ae0",
+      "fixed": 1357,
+      "family": "rows",
+      "budget": 175000000,
+      "cache": "levine-retry-v2-47-62063e617b01d8be"
+    }
+  ]
+]
