@@ -1,4 +1,4 @@
-name: Lean checkpointed recovery join
+name: Lean shared predicate join
 on:
   push:
     branches: [codex/lean-ci]
@@ -33,13 +33,15 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: lean formalization/upper
+      - name: Check join plan digest
+        run: echo "8efd3e518869ec1ce60610938db28d7188850cd7b5154ece3fa91d73a1fc0aa1  handoff/ci_joinfix.tsv" | sha256sum --check
       - name: Check for an existing exact checkpoint
         id: existing
         timeout-minutes: 5
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/foundation-join.tar.zst
-          key: levine-foundation-join-v1-${{ hashFiles('lean formalization/upper/handoff/ci_base.tsv', 'lean formalization/upper/handoff/ci_foundation.py', 'lean formalization/upper/handoff/ci_branches.tsv', 'lean formalization/upper/handoff/ci_branches.py') }}
+          key: levine-joinfix-v1-8efd3e518869ec1ce60610938db28d7188850cd7b5154ece3fa91d73a1fc0aa1
           lookup-only: true
       - name: Confirm existing checkpoint
         if: steps.existing.outputs.cache-hit == 'true'
@@ -838,14 +840,14 @@ jobs:
       - name: Verify prerequisites and fetch external imports
         if: steps.existing.outputs.cache-hit != 'true'
         timeout-minutes: 40
-        run: python3 -u -B handoff/ci_book_join.py prepare
+        run: python3 -u -B handoff/ci_joinfix.py prepare
       - name: Compile each module and validate the checkpoint
         if: steps.existing.outputs.cache-hit != 'true'
-        run: lake env python3 -u -B handoff/ci_book_join.py verify
+        run: lake env python3 -u -B handoff/ci_joinfix.py verify
       - name: Save verified checkpoint
         if: steps.existing.outputs.cache-hit != 'true'
         timeout-minutes: 12
         uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: lean formalization/upper/.lake/foundation-join.tar.zst
-          key: levine-foundation-join-v1-${{ hashFiles('lean formalization/upper/handoff/ci_base.tsv', 'lean formalization/upper/handoff/ci_foundation.py', 'lean formalization/upper/handoff/ci_branches.tsv', 'lean formalization/upper/handoff/ci_branches.py') }}
+          key: levine-joinfix-v1-8efd3e518869ec1ce60610938db28d7188850cd7b5154ece3fa91d73a1fc0aa1
