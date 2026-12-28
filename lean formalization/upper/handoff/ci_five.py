@@ -129,15 +129,19 @@ def compile_one(module):
     log = location(module,STAGE/'logs','.log')
     log.parent.mkdir(exist_ok=True, parents=True)
     start = time.monotonic()
+    # Page checks enumerate a full address space. Give them the runner to themselves.
+    single = bool(re.search(r'\.Page[0-9]+$', module))
+    max_rss = 11000 if single else 5650
+    memory = 8500 if single else 4300
     peak = 0
     with log.open('w') as handle:
-        child = subprocess.Popen(['lean','-j1','-s131072','-M3200','-R',str(SRC.resolve()),
+        child = subprocess.Popen(['lean','-j1','-s131072',f'-M{memory}','-R',str(SRC.resolve()),
                                   '-o',str(target.resolve()),str(source.resolve())],
                                  stdout=handle,stderr=subprocess.STDOUT)
         try:
             while child.poll() is None:
                 peak = max(peak,rss(child.pid))
-                if peak > 4500*1024:
+                if peak > max_rss*1024:
                     raise RuntimeError(f'{module} exceeded the resident memory limit at {peak//1024} MiB')
                 try:
                     child.wait(timeout=.5)
@@ -167,6 +171,10 @@ def build(record, workers):
             ready = [m for m,deps in pending.items() if deps <= completed.keys()]
             # Release packet and table work early. Run the longest ready inputs first.
             ready.sort(key=lambda m:(not re.search(r'\.(Rates|Tables\d+)$',m),-location(m).stat().st_size))
+            pages = [m for m in ready if re.search(r'\.Page[0-9]+$', m)]
+            # Drain the other workers before starting a full page.
+            if pages or any(re.search(r'\.Page[0-9]+$', m) for m in running.values()):
+                ready = [] if running else pages[:1]
             for mod in ready[:workers-len(running)]:
                 del pending[mod]
                 running[pool.submit(compile_one,mod)] = mod
@@ -239,7 +247,7 @@ def main():
     parser.add_argument('--inputs',type=Path,default=HERE/'ci_five')
     parser.add_argument('--shard',type=int,default=int(os.environ.get('CASE_SHARD','0')))
     parser.add_argument('--position',type=int)
-    parser.add_argument('--workers',type=int,choices=[1,2,3],default=3)
+    parser.add_argument('--workers',type=int,choices=[1,2],default=2)
     args=parser.parse_args()
     selected=load_manifest(args.manifest,args.shard)
     if args.mode in ('prepare','dependencies'):
