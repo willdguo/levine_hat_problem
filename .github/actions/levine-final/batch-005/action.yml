@@ -1,0 +1,265 @@
+name: Verify archives 101 through 120
+description: Restore exact proof archives and verify their receipts
+runs:
+  using: composite
+  steps:
+      - name: Restore ordinary53-4_553-1
+        id: cache100
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-ordinary-v1-f51114a484e00b72c6da227dc9af7d61d85d250e-4_553-52231498466-1-1
+          fail-on-cache-miss: true
+      - name: Verify and merge ordinary53-4_553-1
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache100.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 100
+      - name: Restore ordinary53-5_1599-1
+        id: cache101
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-ordinary-v1-f51114a484e00b72c6da227dc9af7d61d85d250e-5_1599-52231498466-1-1
+          fail-on-cache-miss: true
+      - name: Verify and merge ordinary53-5_1599-1
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache101.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 101
+      - name: Restore ordinary53-5_3220-1
+        id: cache102
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-ordinary-v1-f51114a484e00b72c6da227dc9af7d61d85d250e-5_3220-52231498466-1-1
+          fail-on-cache-miss: true
+      - name: Verify and merge ordinary53-5_3220-1
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache102.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 102
+      - name: Restore ordinary53-4_77-1
+        id: cache103
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-ordinary-v1-f51114a484e00b72c6da227dc9af7d61d85d250e-4_77-52231498466-1-1
+          fail-on-cache-miss: true
+      - name: Verify and merge ordinary53-4_77-1
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache103.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 103
+      - name: Restore medium-0
+        id: cache104
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/medium.tar.zst
+          key: levine-medium-v1-0
+          fail-on-cache-miss: true
+      - name: Verify and merge medium-0
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache104.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 104
+      - name: Restore medium-1
+        id: cache105
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/medium.tar.zst
+          key: levine-medium-v1-1
+          fail-on-cache-miss: true
+      - name: Verify and merge medium-1
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache105.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 105
+      - name: Restore medium-2
+        id: cache106
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/medium.tar.zst
+          key: levine-medium-v1-2
+          fail-on-cache-miss: true
+      - name: Verify and merge medium-2
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache106.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 106
+      - name: Restore medium-3
+        id: cache107
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/medium.tar.zst
+          key: levine-medium-v1-3
+          fail-on-cache-miss: true
+      - name: Verify and merge medium-3
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache107.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 107
+      - name: Restore medium-4
+        id: cache108
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/medium.tar.zst
+          key: levine-medium-v1-4
+          fail-on-cache-miss: true
+      - name: Verify and merge medium-4
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache108.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 108
+      - name: Restore return-0
+        id: cache109
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/return.tar.zst
+          key: levine-return-v1-0
+          fail-on-cache-miss: true
+      - name: Verify and merge return-0
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache109.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 109
+      - name: Restore return-1
+        id: cache110
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/return.tar.zst
+          key: levine-return-v1-1
+          fail-on-cache-miss: true
+      - name: Verify and merge return-1
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache110.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 110
+      - name: Restore return-2
+        id: cache111
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/return.tar.zst
+          key: levine-return-v1-2
+          fail-on-cache-miss: true
+      - name: Verify and merge return-2
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache111.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 111
+      - name: Restore return-3
+        id: cache112
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/return.tar.zst
+          key: levine-return-v1-3
+          fail-on-cache-miss: true
+      - name: Verify and merge return-3
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache112.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 112
+      - name: Restore return-4
+        id: cache113
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/return.tar.zst
+          key: levine-return-v1-4
+          fail-on-cache-miss: true
+      - name: Verify and merge return-4
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache113.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 113
+      - name: Restore return-5
+        id: cache114
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/return.tar.zst
+          key: levine-return-v1-5
+          fail-on-cache-miss: true
+      - name: Verify and merge return-5
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache114.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 114
+      - name: Restore pressurepilot-6_51-1
+        id: cache115
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-ordinary-v1-c483ae91659d1607517c9cdc28f230d6fbc25200-6_51-52238484271-1-1
+          fail-on-cache-miss: true
+      - name: Verify and merge pressurepilot-6_51-1
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache115.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 115
+      - name: Restore retryfixed-2
+        id: cache116
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-2-8650d8b7ad95a897
+          fail-on-cache-miss: true
+      - name: Verify and merge retryfixed-2
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache116.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 116
+      - name: Restore repair6-0
+        id: cache117
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/repair6.tar.zst
+          key: levine-repair6-v1-0
+          fail-on-cache-miss: true
+      - name: Verify and merge repair6-0
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache117.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 117
+      - name: Restore repair6-1
+        id: cache118
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/repair6.tar.zst
+          key: levine-repair6-v1-1
+          fail-on-cache-miss: true
+      - name: Verify and merge repair6-1
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache118.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 118
+      - name: Restore retry5a-1621
+        id: cache119
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/retry.tar.zst
+          key: levine-retry-v2-1621-ccd0db107f456747
+          fail-on-cache-miss: true
+      - name: Verify and merge retry5a-1621
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache119.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 119

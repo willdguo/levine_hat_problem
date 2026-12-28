@@ -20,6 +20,18 @@ def closure(inventory,missing):
             missing.add(m)
         else:ordered.append(m)
     return ordered
+def report_capacity(count):
+    # Report limits only. Changing kernel settings is outside the assembly job.
+    mapping=Path('/proc/sys/vm/max_map_count')
+    memory=Path('/sys/fs/cgroup/memory.max')
+    if mapping.exists():
+        limit=int(mapping.read_text())
+        cap=memory.read_text().strip() if memory.exists() else 'unknown'
+        print(f'::notice::Before aggregate imports: {count} project objects, map limit {limit}, '
+              f'cgroup memory limit {cap} bytes.',flush=True)
+        if count+4500>=limit:
+            print('::warning::The loaded object count is close to the mapping limit. '
+                  'Check mapped modules and anonymous memory during the final import.',flush=True)
 def inspect(plan,inventory):
     objects={};packed=raw=0
     evidence={}
@@ -29,9 +41,12 @@ def inspect(plan,inventory):
         objects.update(rec['objects']);packed+=rec['size'];raw+=rec['bytes']
         evidence[row['name']]=rec['archive']
         print(row['name'],rec['archive'])
-    expected={obj(m) for m in objects}
-    found=set((LIB/'Levine').rglob('*.olean'))
-    require(found==expected,'Stale or missing project objects')
+    expected={str(obj(m)) for m in objects}
+    for actual in (LIB/'Levine').rglob('*.olean'):
+        name=str(actual)
+        require(name in expected,'Unlisted project object '+name)
+        expected.remove(name)
+    require(not expected,'Missing project objects')
     print('::notice::Loaded',len(objects),'objects from',len(evidence),'archives,',
           f'{packed/1e9:.3f} GB compressed, {raw/1e9:.3f} GB logical, {shutil.disk_usage(LIB).free/1e9:.2f} GB free')
     print(f'::notice::Archive expansion {raw/packed:.2f}x. Workspace usage {shutil.disk_usage(LIB).used/1e9:.2f} GB. '
@@ -52,7 +67,12 @@ def run(cmd,env,label):
                         peak[k]=max(int(n)//1024,peak.get(k,0))
                 except (FileNotFoundError,ProcessLookupError):pass
                 if time.monotonic()-last_notice>=55:
-                    print(f'::notice::Checking {label}, elapsed {time.monotonic()-start:.0f}s, peak MiB {peak}',flush=True)
+                    if label in ('Probe','CIJoin'):
+                        try:
+                            with Path(f'/proc/{child.pid}/maps').open() as regions:
+                                peak['maps_count']=max(peak.get('maps_count',0),sum(1 for _ in regions))
+                        except (FileNotFoundError,ProcessLookupError):pass
+                    print(f'::notice::Checking {label}, elapsed {time.monotonic()-start:.0f}s, memory MiB and map count {peak}',flush=True)
                     last_notice=time.monotonic()
                 try:child.wait(timeout=1)
                 except subprocess.TimeoutExpired:pass
@@ -65,10 +85,10 @@ def run(cmd,env,label):
                 print(line,flush=True)
     if child.returncode or label.startswith(('New','Earlier')):
         print(text[-6500:],flush=True)
-    print(f'{label} {time.monotonic()-start:.1f}s, MiB maxima {peak}',flush=True)
+    print(f'{label} {time.monotonic()-start:.1f}s, peak memory MiB and map count {peak}',flush=True)
     if label in ('CIJoin','Probe','GraphBatch'):
         stats=re.findall(r'(?m)^number of (imported modules|memory-mapped modules|imported bytes|imported consts):\s*(\d+)',text)
-        print(f'::notice::{label} '+', '.join(f'{count} {name}' for name,count in stats)+f'. Peak MiB {peak}',flush=True)
+        print(f'::notice::{label} '+', '.join(f'{count} {name}' for name,count in stats)+f'. Peak memory MiB and map count {peak}',flush=True)
     require(child.returncode==0,'Lean failed for '+label+' (exit '+str(child.returncode)+')')
     return text
 def compile_module(src,target,base,env,label):
@@ -107,6 +127,9 @@ def finish(plan,inventory):
         available.add(m)
         src=Path(*m.split('.')).with_suffix('.lean')
         compile_module(src,obj(m),Path('.'),env,m)
+    report_capacity(len(available))
+    if not plan.get('probe'):
+        del objects,available
     inside(OUT).mkdir(exist_ok=False)
     if plan.get('small'):
         from probe import run as check_probe
@@ -146,6 +169,14 @@ if __name__=='__main__':
     inventory=json.loads((HERE/'inventory.json').read_text())
     validate(plan,inventory)
     if sys.argv[1]=='dependencies':
+        import resource
+        def metric(p):
+            path=Path(p)
+            return path.read_text().strip() if path.is_file() else 'unknown'
+        print(f"::notice::Runner map limit {metric('/proc/sys/vm/max_map_count')}, "
+              f"open files {resource.getrlimit(resource.RLIMIT_NOFILE)}, "
+              f"cgroup RAM cap {metric('/sys/fs/cgroup/memory.max')}, "
+              f"free scratch {shutil.disk_usage('.').free/1e9:.2f} GB",flush=True)
         subprocess.run(['lake','exe','cache','get',*inventory['external']],check=True)
     elif sys.argv[1]=='finish':finish(plan,inventory)
     else:raise ValueError('Unknown mode')

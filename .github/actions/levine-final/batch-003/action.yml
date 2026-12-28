@@ -1,0 +1,265 @@
+name: Verify archives 61 through 80
+description: Restore exact proof archives and verify their receipts
+runs:
+  using: composite
+  steps:
+      - name: Restore tinygrid-128
+        id: cache60
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-tinygrid-v1-128
+          fail-on-cache-miss: true
+      - name: Verify and merge tinygrid-128
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache60.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 60
+      - name: Restore tinygrid-147
+        id: cache61
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-tinygrid-v1-147
+          fail-on-cache-miss: true
+      - name: Verify and merge tinygrid-147
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache61.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 61
+      - name: Restore tinygrid-212
+        id: cache62
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-tinygrid-v1-212
+          fail-on-cache-miss: true
+      - name: Verify and merge tinygrid-212
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache62.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 62
+      - name: Restore tinygrid-23
+        id: cache63
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-tinygrid-v1-23
+          fail-on-cache-miss: true
+      - name: Verify and merge tinygrid-23
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache63.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 63
+      - name: Restore tinygrid-235
+        id: cache64
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-tinygrid-v1-235
+          fail-on-cache-miss: true
+      - name: Verify and merge tinygrid-235
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache64.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 64
+      - name: Restore tinygrid-257
+        id: cache65
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-tinygrid-v1-257
+          fail-on-cache-miss: true
+      - name: Verify and merge tinygrid-257
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache65.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 65
+      - name: Restore tinygrid-26
+        id: cache66
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-tinygrid-v1-26
+          fail-on-cache-miss: true
+      - name: Verify and merge tinygrid-26
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache66.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 66
+      - name: Restore tinygrid-274
+        id: cache67
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-tinygrid-v1-274
+          fail-on-cache-miss: true
+      - name: Verify and merge tinygrid-274
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache67.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 67
+      - name: Restore tinygrid-351
+        id: cache68
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-tinygrid-v1-351
+          fail-on-cache-miss: true
+      - name: Verify and merge tinygrid-351
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache68.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 68
+      - name: Restore tinygrid-367
+        id: cache69
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-tinygrid-v1-367
+          fail-on-cache-miss: true
+      - name: Verify and merge tinygrid-367
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache69.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 69
+      - name: Restore tinygrid-368
+        id: cache70
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-tinygrid-v1-368
+          fail-on-cache-miss: true
+      - name: Verify and merge tinygrid-368
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache70.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 70
+      - name: Restore tinygrid-389
+        id: cache71
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-tinygrid-v1-389
+          fail-on-cache-miss: true
+      - name: Verify and merge tinygrid-389
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache71.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 71
+      - name: Restore tinygrid-441
+        id: cache72
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-tinygrid-v1-441
+          fail-on-cache-miss: true
+      - name: Verify and merge tinygrid-441
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache72.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 72
+      - name: Restore tinygrid-445
+        id: cache73
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-tinygrid-v1-445
+          fail-on-cache-miss: true
+      - name: Verify and merge tinygrid-445
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache73.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 73
+      - name: Restore tinygrid-468
+        id: cache74
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-tinygrid-v1-468
+          fail-on-cache-miss: true
+      - name: Verify and merge tinygrid-468
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache74.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 74
+      - name: Restore tinygrid-476
+        id: cache75
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-tinygrid-v1-476
+          fail-on-cache-miss: true
+      - name: Verify and merge tinygrid-476
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache75.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 75
+      - name: Restore tinygrid-512
+        id: cache76
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-tinygrid-v1-512
+          fail-on-cache-miss: true
+      - name: Verify and merge tinygrid-512
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache76.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 76
+      - name: Restore tinygrid-516
+        id: cache77
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-tinygrid-v1-516
+          fail-on-cache-miss: true
+      - name: Verify and merge tinygrid-516
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache77.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 77
+      - name: Restore tinygrid-576
+        id: cache78
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-tinygrid-v1-576
+          fail-on-cache-miss: true
+      - name: Verify and merge tinygrid-576
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache78.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 78
+      - name: Restore tinygrid-64
+        id: cache79
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: lean formalization/upper/.lake/grid.tar.zst
+          key: levine-tinygrid-v1-64
+          fail-on-cache-miss: true
+      - name: Verify and merge tinygrid-64
+        shell: bash
+        working-directory: lean formalization/upper
+        run: |
+          test "${{ steps.cache79.outputs.cache-hit }}" = true
+          timeout 10m python3 -B handoff/final/consume.py 79

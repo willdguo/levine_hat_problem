@@ -39,6 +39,8 @@ def module(rel):
 def object_checks(row,inventory,meta,files,objs,stamps,tool):
     kind,sh=row['kind'],row['shard']
     if kind=='grid':
+        if 'grid_manifest' in row:
+            require(sha(meta['.lake/grid/manifest.json'])==row['grid_manifest'],'Unexpected recovery grid manifest')
         cfg=json.loads(meta['.lake/grid/manifest.json'])
         rank=row.get('rank',6)
         require(type(rank) is int and rank in (4,5,6) and cfg.get('rank',6)==rank,'Wrong rank in grid manifest')
@@ -133,7 +135,7 @@ def ingest(row,inventory,tool):
     elif kind in ('five','ordinary'):metadata={row['checksum']}
     else:raise ValueError('Unknown cache format '+kind)
     frames={}; hashes={}; mods={}; stamp={}; seen=set(); raw_bytes=0; written=0
-    with subprocess.Popen(['zstd','-qdc',str(archive)],stdout=subprocess.PIPE) as dec:
+    with subprocess.Popen(['zstd','-qdc','-M128MB',str(archive)],stdout=subprocess.PIPE) as dec:
         with tarfile.open(fileobj=dec.stdout,mode='r|',bufsize=1024*128) as tar:
             for member in tar:
                 n=member.name

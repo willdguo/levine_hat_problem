@@ -9,13 +9,14 @@ jobs:
   assemble:
     if: github.event.repository.private == false
     runs-on: ubuntu-24.04
-    timeout-minutes: 55
+    timeout-minutes: 345
     defaults:
       run:
         shell: bash
         working-directory: lean formalization/upper
     env:
       LEAN_NUM_THREADS: "1"
+      MALLOC_ARENA_MAX: "2"
       MATHLIB_NO_CACHE_ON_UPDATE: "1"
       SEGMENT_DOWNLOAD_TIMEOUT_MINS: "3"
     steps:
@@ -26,6 +27,7 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /.github/actions/levine-final/
             /lean formalization/upper/handoff/final/
             /lean formalization/upper/handoff/ci_final.lock
             /lean formalization/upper/lean-toolchain
@@ -39,9 +41,321 @@ jobs:
             /lean formalization/upper/handoff/ci_branches.py
             /lean formalization/upper/handoff/ci_base.tsv
             /lean formalization/upper/handoff/ci_branches.tsv
-            /lean formalization/upper/Levine/ChartWalshPageMerge.lean
+            /lean formalization/upper/Levine/ChartForcedK4.lean
+            /lean formalization/upper/Levine/GraphSpanFlatPop4.lean
+            /lean formalization/upper/Levine/ChartForcedK4Packed.lean
+            /lean formalization/upper/Levine/ChartWalshMixedCached.lean
+            /lean formalization/upper/Levine/ChartWalshCacheEquality.lean
             /lean formalization/upper/Levine/ChartWalshPairCover.lean
+            /lean formalization/upper/Levine/ChartWalshFivePageScan.lean
+            /lean formalization/upper/Levine/ChartWalshPageGeneralDescent.lean
+            /lean formalization/upper/Levine/ChartWalshPageInternal.lean
+            /lean formalization/upper/Levine/ChartWalshPageMerge.lean
+            /lean formalization/upper/Levine/ChartWalshPagePrices.lean
+            /lean formalization/upper/Levine/ChartWalshPieces/R6K251Plan.lean
+            /lean formalization/upper/Levine/ChartWalshPieces/R6K251Rates1.lean
+            /lean formalization/upper/Levine/RankSixSigned/PageGeometry.lean
+            /lean formalization/upper/Levine/RankSixSigned/ChartPages.lean
+            /lean formalization/upper/Levine/RankSixSigned/Screen.lean
+            /lean formalization/upper/Levine/RankSixSigned/HubSigns.lean
+            /lean formalization/upper/Levine/SignedStarBridge.lean
+            /lean formalization/upper/Levine/RankSixSigned/CoreSigns.lean
+            /lean formalization/upper/Levine/RankSixSigned/PageScore.lean
+            /lean formalization/upper/Levine/RankSixSigned/PageTotals.lean
+            /lean formalization/upper/Levine/RankSixSigned/PageKeys.lean
+            /lean formalization/upper/Levine/RankSixSigned/Endpoint.lean
+            /lean formalization/upper/Levine/RankSixSigned/ColourSpectrum.lean
+            /lean formalization/upper/Levine/RankSixSigned/EndpointTest.lean
+            /lean formalization/upper/Levine/RankSixSigned/ColourLedger.lean
+            /lean formalization/upper/Levine/RankSixSigned/HubData.lean
+            /lean formalization/upper/Levine/RankSixSigned/LedgerCases.lean
+            /lean formalization/upper/Levine/RankSixSigned/LedgerPlanes.lean
+            /lean formalization/upper/Levine/RankSixSigned/LedgerColumns.lean
+            /lean formalization/upper/Levine/RankSixSigned/Ledger0.lean
+            /lean formalization/upper/Levine/RankSixSigned/Colour0_0.lean
+            /lean formalization/upper/Levine/RankSixSigned/Ledger10.lean
+            /lean formalization/upper/Levine/RankSixSigned/Colour10_0.lean
+            /lean formalization/upper/Levine/RankSixSigned/Ledger48.lean
+            /lean formalization/upper/Levine/RankSixSigned/Colour48_0.lean
+            /lean formalization/upper/Levine/RankSixSigned/Ledger58.lean
+            /lean formalization/upper/Levine/RankSixSigned/Colour58_0.lean
+            /lean formalization/upper/Levine/RankSixSigned/Cuts00.lean
+            /lean formalization/upper/Levine/RankSixSigned/Cuts01.lean
+            /lean formalization/upper/Levine/RankSixSigned/Cuts02.lean
+            /lean formalization/upper/Levine/RankSixSigned/Cuts03.lean
+            /lean formalization/upper/Levine/RankSixSigned/Cuts04.lean
+            /lean formalization/upper/Levine/RankSixSigned/Cuts05.lean
+            /lean formalization/upper/Levine/RankSixSigned/Cuts06.lean
+            /lean formalization/upper/Levine/RankSixSigned/Cuts07.lean
+            /lean formalization/upper/Levine/RankSixSigned/Cuts08.lean
+            /lean formalization/upper/Levine/RankSixSigned/Cuts09.lean
+            /lean formalization/upper/Levine/RankSixSigned/Cuts10.lean
+            /lean formalization/upper/Levine/RankSixSigned/Cuts11.lean
+            /lean formalization/upper/Levine/RankSixSigned/Cuts12.lean
+            /lean formalization/upper/Levine/RankSixSigned/Cuts13.lean
+            /lean formalization/upper/Levine/RankSixSigned/Bank.lean
+            /lean formalization/upper/Levine/RankSixSigned/Envelope0.lean
+            /lean formalization/upper/Levine/RankSixSigned/Envelope1.lean
+            /lean formalization/upper/Levine/RankSixSigned/Envelope2.lean
+            /lean formalization/upper/Levine/RankSixSigned/Envelope3.lean
+            /lean formalization/upper/Levine/RankSixSigned/Envelope4.lean
+            /lean formalization/upper/Levine/RankSixSigned/Envelope5.lean
+            /lean formalization/upper/Levine/RankSixSigned/Envelope6.lean
+            /lean formalization/upper/Levine/RankSixSigned/Envelope7.lean
+            /lean formalization/upper/Levine/RankSixSigned/EnvelopeBank.lean
+            /lean formalization/upper/Levine/RankSixSigned/Keys0.lean
+            /lean formalization/upper/Levine/RankSixSigned/Contact0.lean
+            /lean formalization/upper/Levine/RankSixSigned/Colour0_36.lean
+            /lean formalization/upper/Levine/RankSixSigned/Colour10_36.lean
+            /lean formalization/upper/Levine/RankSixSigned/Colour48_36.lean
+            /lean formalization/upper/Levine/RankSixSigned/Colour58_36.lean
+            /lean formalization/upper/Levine/RankSixSigned/Keys36.lean
+            /lean formalization/upper/Levine/RankSixSigned/Contact36.lean
+            /lean formalization/upper/Levine/RankSixSigned/Colour0_52.lean
+            /lean formalization/upper/Levine/RankSixSigned/Colour10_52.lean
+            /lean formalization/upper/Levine/RankSixSigned/Colour48_52.lean
+            /lean formalization/upper/Levine/RankSixSigned/Colour58_52.lean
+            /lean formalization/upper/Levine/RankSixSigned/Keys52.lean
+            /lean formalization/upper/Levine/RankSixSigned/Contact52.lean
+            /lean formalization/upper/Levine/RankSixSigned/Colour0_136.lean
+            /lean formalization/upper/Levine/RankSixSigned/Colour10_136.lean
+            /lean formalization/upper/Levine/RankSixSigned/Colour48_136.lean
+            /lean formalization/upper/Levine/RankSixSigned/Colour58_136.lean
+            /lean formalization/upper/Levine/RankSixSigned/Keys136.lean
+            /lean formalization/upper/Levine/RankSixSigned/Contact136.lean
+            /lean formalization/upper/Levine/RankSixSigned/UnsignedOrbits.lean
+            /lean formalization/upper/Levine/RankSixSigned/Numeric.lean
+            /lean formalization/upper/Levine/RankSixSigned/Score.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal.lean
+            /lean formalization/upper/Levine/RankSixSigned/Paired.lean
+            /lean formalization/upper/Levine/SignedStarTerminalChunked.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Payload.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price00.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price01.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price02.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price03.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price04.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price05.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price06.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price07.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price08.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price09.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price10.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price11.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price12.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price13.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price14.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price15.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price16.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price17.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price18.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price19.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price20.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price21.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price22.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price23.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price24.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price25.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price26.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price27.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price28.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price29.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price30.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Price31.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Pre.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Shape.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443Repair/Combine.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal443.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Payload.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price00.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price01.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price02.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price03.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price04.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price05.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price06.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price07.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price08.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price09.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price10.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price11.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price12.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price13.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price14.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price15.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price16.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price17.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price18.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price19.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price20.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price21.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price22.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price23.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price24.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price25.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price26.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price27.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price28.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price29.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price30.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Price31.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Pre.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Shape.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444Repair/Combine.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal444.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal445.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Payload.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price00.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price01.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price02.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price03.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price04.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price05.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price06.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price07.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price08.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price09.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price10.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price11.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price12.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price13.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price14.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price15.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price16.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price17.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price18.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price19.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price20.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price21.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price22.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price23.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price24.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price25.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price26.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price27.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price28.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price29.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price30.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Price31.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Pre.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Shape.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446Repair/Combine.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal446.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal447.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal448.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal449.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal450.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal451.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal452.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal453.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal454.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal455.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal456.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal457.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal458.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal459.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal460.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal461.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal462.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal463.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal464.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal465.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal466.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal467.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal468.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal469.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal470.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal471.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal472.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal473.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal474.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal475.lean
+            /lean formalization/upper/Levine/RankSixSigned/Terminal476.lean
+            /lean formalization/upper/Levine/RankSixSigned/PositiveLayouts.lean
+            /lean formalization/upper/Levine/RankSixSigned/HubDispatch.lean
+            /lean formalization/upper/Levine/RankSixSigned/HubIndex.lean
+            /lean formalization/upper/Levine/RankSixSigned/HubTurn.lean
+            /lean formalization/upper/Levine/RankSixSigned/HubTotals.lean
+            /lean formalization/upper/Levine/RankSixSigned/HubBank.lean
+            /lean formalization/upper/Levine/RankSixSigned/HubSums0.lean
+            /lean formalization/upper/Levine/RankSixSigned/HubList0.lean
+            /lean formalization/upper/Levine/RankSixSigned/HubSums36.lean
+            /lean formalization/upper/Levine/RankSixSigned/HubList36.lean
+            /lean formalization/upper/Levine/RankSixSigned/HubSums52.lean
+            /lean formalization/upper/Levine/RankSixSigned/HubList52.lean
+            /lean formalization/upper/Levine/RankSixSigned/HubSums136.lean
+            /lean formalization/upper/Levine/RankSixSigned/HubList136.lean
+            /lean formalization/upper/Levine/RankSixSigned/HubPatterns.lean
+            /lean formalization/upper/Levine/RankSixSigned/HubAssembly.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart6_251Relabel.lean
+            /lean formalization/upper/Levine/ChartWalshPieces/R6K251FixedLines.lean
+            /lean formalization/upper/Levine/ChartWalshPieces/R6K251Rates3.lean
+            /lean formalization/upper/Levine/ChartWalshPieces/R6K251Hyperplanes.lean
+            /lean formalization/upper/Levine/ChartWalshPieces/R6K251Image1.lean
+            /lean formalization/upper/Levine/ChartWalshPieces/R6K251Rates2.lean
+            /lean formalization/upper/Levine/ChartWalshPieces/R6K251Image16.lean
+            /lean formalization/upper/Levine/ChartWalshPieces/R6K251Image2.lean
+            /lean formalization/upper/Levine/ChartWalshPieces/R6K251Image51.lean
+            /lean formalization/upper/Levine/ChartWalshPieces/R6K251Pages.lean
+            /lean formalization/upper/Levine/ChartWalshPieces/R6K251Within.lean
+            /lean formalization/upper/Levine/ChartWalshPieces/R6K251Within0.lean
+            /lean formalization/upper/Levine/ChartWalshPieces/R6K251Within1.lean
+            /lean formalization/upper/Levine/ChartWalshPieces/R6K251Within2.lean
+            /lean formalization/upper/Levine/ChartWalshPieces/R6K251Image66.lean
+            /lean formalization/upper/Levine/ChartWalshPieces/R6K251Planes.lean
             /lean formalization/upper/Levine/ChartWalshTripleMerge.lean
+            /lean formalization/upper/Levine/GraphCoreCut.lean
+            /lean formalization/upper/Levine/FiberCut.lean
+            /lean formalization/upper/Levine/FiberCutThree.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16BridgeBankProfiles.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Envelope000.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Bridge000_000.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Envelope001.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Bridge001_000.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Attached000.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Envelope002.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Bridge002_000.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Attached001.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Bridge002_001.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Attached002.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Bridge002_002.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Attached003.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Bridge002_003.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Bridge002_004.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Envelope003.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Bridge003_000.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Attached004.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Prices.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Profiles.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Flat.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Local000.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Local001.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Local002.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Local003.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Local004.lean
+            /lean formalization/upper/Levine/RankFourSigned/Terminals01.lean
+            /lean formalization/upper/Levine/RankFourSigned/Terminals02.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Index.lean
+            /lean formalization/upper/Levine/GraphSpanSimpleSplit.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart4_16Relabel.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart6_1Relabel.lean
+            /lean formalization/upper/Levine/FixedSpaces/Chart6_65Relabel.lean
+            /lean formalization/upper/Levine/GraphSpanUnsignedSplit.lean
+            /lean formalization/upper/Levine/GraphSpanWideStep.lean
+            /lean formalization/upper/Levine/RankFourSigned/Terminals00.lean
+            /lean formalization/upper/Levine/RankFourSigned/Terminals03.lean
+            /lean formalization/upper/Levine/RankFourSigned/Terminals04.lean
+            /lean formalization/upper/Levine/RankFourSigned/Terminals06.lean
+            /lean formalization/upper/Levine/RankFourSigned/Terminals07.lean
+            /lean formalization/upper/Levine/RankFourSigned/Terminals09.lean
+            /lean formalization/upper/Levine/RankFourSigned/Terminals13.lean
+            /lean formalization/upper/Levine/RankFourSigned/Terminals14.lean
+            /lean formalization/upper/Levine/RankFourSigned/Terminals15.lean
+            /lean formalization/upper/Levine/RankFourSigned/Terminals16.lean
+            /lean formalization/upper/Levine/RankFourSigned/Terminals17.lean
+            /lean formalization/upper/Levine/RankFourSigned/Terminals18.lean
+            /lean formalization/upper/Levine/ChartWalshFiveMasks.lean
+            /lean formalization/upper/Levine/ChartWalshProperSix.lean
       - name: Check the selected plan and report runner resources
         timeout-minutes: 5
         run: |
@@ -64,73 +378,30 @@ jobs:
         run: |
           python3 -B handoff/final/finish.py dependencies
           echo "::notice::After external modules $(df -h . | tail -1)"
-      - name: Restore foundation-base
-        id: cache0
-        timeout-minutes: 8
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+      - name: Verify archives 1 through 20
+        uses: ./.github/actions/levine-final/batch-000
+        timeout-minutes: 90
         with:
-          path: lean formalization/upper/.lake/foundation-base.tar.zst
-          key: levine-foundation-base-v1-${{ hashFiles('lean formalization/upper/handoff/ci_base.tsv', 'lean formalization/upper/handoff/ci_foundation.py') }}
-          fail-on-cache-miss: true
-      - name: Verify and merge foundation-base
-        timeout-minutes: 10
-        run: |
-          test "${{ steps.cache0.outputs.cache-hit }}" = true
-          python3 -B handoff/final/consume.py 0
-      - name: Restore heavy-4
-        id: cache1
-        timeout-minutes: 8
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/large.tar.zst
-          key: levine-large-v1-4
-          fail-on-cache-miss: true
-      - name: Verify and merge heavy-4
-        timeout-minutes: 10
-        run: |
-          test "${{ steps.cache1.outputs.cache-hit }}" = true
-          python3 -B handoff/final/consume.py 1
-      - name: Restore more-1
-        id: cache2
-        timeout-minutes: 8
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/more.tar.zst
-          key: levine-more-v1-1
-          fail-on-cache-miss: true
-      - name: Verify and merge more-1
-        timeout-minutes: 10
-        run: |
-          test "${{ steps.cache2.outputs.cache-hit }}" = true
-          python3 -B handoff/final/consume.py 2
-      - name: Restore grid-10
-        id: cache3
-        timeout-minutes: 8
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/grid.tar.zst
-          key: levine-grid-v1-10
-          fail-on-cache-miss: true
-      - name: Verify and merge grid-10
-        timeout-minutes: 10
-        run: |
-          test "${{ steps.cache3.outputs.cache-hit }}" = true
-          python3 -B handoff/final/consume.py 3
-      - name: Restore smallgrid-41
-        id: cache4
-        timeout-minutes: 8
-        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
-        with:
-          path: lean formalization/upper/.lake/grid.tar.zst
-          key: levine-smallgrid-v1-41
-          fail-on-cache-miss: true
-      - name: Verify and merge smallgrid-41
-        timeout-minutes: 10
-        run: |
-          test "${{ steps.cache4.outputs.cache-hit }}" = true
-          python3 -B handoff/final/consume.py 4
+          key0: levine-foundation-base-v1-${{ hashFiles('lean formalization/upper/handoff/ci_base.tsv', 'lean formalization/upper/handoff/ci_foundation.py') }}
+          key1: levine-foundation-middle-v1-${{ hashFiles('lean formalization/upper/handoff/ci_base.tsv', 'lean formalization/upper/handoff/ci_foundation.py', 'lean formalization/upper/handoff/ci_branches.tsv', 'lean formalization/upper/handoff/ci_branches.py') }}
+          key2: levine-foundation-three-v1-${{ hashFiles('lean formalization/upper/handoff/ci_base.tsv', 'lean formalization/upper/handoff/ci_foundation.py', 'lean formalization/upper/handoff/ci_branches.tsv', 'lean formalization/upper/handoff/ci_branches.py') }}
+      - name: Verify archives 21 through 40
+        uses: ./.github/actions/levine-final/batch-001
+        timeout-minutes: 90
+      - name: Verify archives 41 through 60
+        uses: ./.github/actions/levine-final/batch-002
+        timeout-minutes: 90
+      - name: Verify archives 61 through 80
+        uses: ./.github/actions/levine-final/batch-003
+        timeout-minutes: 90
+      - name: Verify archives 81 through 100
+        uses: ./.github/actions/levine-final/batch-004
+        timeout-minutes: 90
+      - name: Verify archives 101 through 120
+        uses: ./.github/actions/levine-final/batch-005
+        timeout-minutes: 90
       - name: Check dependencies and aggregate the verified proof objects
-        timeout-minutes: 16
+        timeout-minutes: 300
         run: lake env python3 -u -B handoff/final/finish.py finish
       - name: Report final workspace capacity
         if: always()
