@@ -1,40 +1,42 @@
 # Levine’s two-player hat game in Lean
 
-The value of the game is $7/20$. Each player sees the other player’s entire infinite stack of independent fair hats. The rules can differ and can depend on arbitrarily many coordinates.
+**[Final proof](upper/GraphJoin/CIJoin.lean#L126-L146)** · [Proof guide](upper/README.md) · [Build from source](upper/handoff/REBUILD.md) · [Paper](../paper/Levine-Hat-Game.pdf)
 
-The [final proof](upper/GraphJoin/CIJoin.lean) gives two theorems in the namespace `Levine.CI`.
+Lean proves that **every pair of measurable rules wins with probability at most $7/20$**. It also proves that the supremum of these probabilities is exactly $7/20$.
+
+## What Lean proves
+
+Let $X$ and $Y$ be Alice’s and Bob’s independent stacks of fair hats. Alice sees $Y$ and chooses position $f(Y)$ on her own stack. Bob sees $X$ and chooses position $g(X)$ on his. They win when both $X_{f(Y)}$ and $Y_{g(X)}$ are white.
+
+In [`Game.lean`](upper/Levine/Game.lean#L28-L45), a stack is a sequence of bits and a rule returns a natural number. The upper bound is
 
 ```lean
-theorem upper : UnrestrictedUpperBound
-theorem value : gameValue = 7 / 20
+def UnrestrictedUpperBound : Prop :=
+  ∀ f g : Rule, AEMeasurable f stackLaw → AEMeasurable g stackLaw →
+    winProbability f g ≤ 7 / 20
 ```
 
-[The game definition](upper/Levine/Game.lean) allows all almost-everywhere measurable rules. The upper bound holds for each pair of rules. The [lower bound](upper/Levine/LowerBridge.lean) uses finite strategies that approach $7/20$. Together they determine the [supremum](upper/Levine/GameValue.lean).
+The rules can differ and can use the entire observed stack. `AEMeasurable` includes every measurable rule and allows changes on sets of probability zero.
 
-## Verify the result
+The [final file](upper/GraphJoin/CIJoin.lean#L126-L146) proves two theorems in the namespace `Levine.CI`.
 
-Use the project in [upper](upper/README.md), which pins Lean 4.24.0 and mathlib. The [rebuild guide](upper/handoff/REBUILD.md) gives the commands for the complete proof and for smaller checks. A full run generates the chart proofs, checks all 3,882 cases and verifies the dependencies of the two final theorems. The [Linux verification](https://github.com/willdguo/levine_hat_problem/actions/runs/52407055866) reported only `propext`, `Classical.choice` and `Quot.sound` for both.
+| Theorem | Meaning |
+| --- | --- |
+| `upper : UnrestrictedUpperBound` | The bound holds for each pair of rules. |
+| `value : gameValue = 7 / 20` | The bound is sharp. The [finite cyclic strategies](upper/Levine/LowerBridge.lean) approach it arbitrarily closely, which determines the [supremum](upper/Levine/GameValue.lean). |
 
-The separate project in this directory contains the original finite-game development. Its `lake build` command covers that smaller project.
+## The original finite-stack formulation
 
-## December 3 checkpoint
+Let $V_2(h)$ be the best win probability when each player wears $h$ hats. The [original conjecture](https://math.colgate.edu/~integers/graham8/graham8.pdf#page=10) asks for the limit of these probabilities.
 
-The December 3 snapshot is on `codex/lean-handoff-20261203` at `d106dc33e4afaa1b4181b3d210dc8aa221835484`. It contains all Lean source changes, certificate inputs, generators, and build diagnostics from the paused session. Its handoff records which declarations had passed Lean at that point. For the completed proof, use the rebuild guide above. [Handoff and resume instructions](https://github.com/willdguo/levine_hat_problem/blob/d106dc33e4afaa1b4181b3d210dc8aa221835484/lean%20formalization/upper/handoff/README.md) · [Full checkpoint](https://github.com/willdguo/levine_hat_problem/commit/d106dc33e4afaa1b4181b3d210dc8aa221835484)
+$$
+\lim_{h\to\infty} V_2(h) = \frac{7}{20}.
+$$
 
-## Simplifications before formalization
+A [separate Lean check](https://github.com/willdguo/levine_hat_problem/blob/3e87c517fcf5c5ed56cf03466cd57d43c70bd704/lean%20formalization/upper/handoff/final/ProblemAudit.lean#L34-L122) proves this limit. Every finite strategy can be played on infinite stacks by ignoring later hats. Conversely, once a finite strategy comes within a given error of $7/20$, it works at every larger height.
 
-- Use finite truncated cyclic strategies with a fresh fallback hat to prove the
-  lower bound on the supremum. This avoids relying on an infinite stopping rule.
-- Keep the upper proof and compressed games finite. At the end, truncate the
-  selected indices, fix both stacks’ tails, and apply the finite upper bound
-  to the resulting rules on the two independent prefixes. Then let the
-  truncation length tend to infinity.
-- The census need only prove coverage of all charts with exterior score
-  strictly above `16/5`. Exact minimax lower tables and uniqueness of the
-  canonical records are not needed for the end theorem. For quotient-space
-  coverage, check one-vector extensions with explicit equivalence witnesses and
-  use the averaging argument to establish an eligible parent.
-- Use untrusted search to generate certificates, then prove in Lean that
-  acceptance covers the whole search space. Native replay alone is not evidence
-  for the formal theorem. Check the final theorem's axiom dependencies and
-  reproducibility before marking it complete.
+## Verification
+
+The [verification run](https://github.com/willdguo/levine_hat_problem/actions/runs/52412956155) checked the combined proof and the finite-stack limit. Lean reported only `propext`, `Classical.choice` and `Quot.sound` for the final theorems. No cases remain as hypotheses.
+
+For the full proof, use the [`upper` project](upper/README.md) and its [rebuild instructions](upper/handoff/REBUILD.md). Running `lake build` in this directory checks only the smaller [finite-game library](Levine/).
